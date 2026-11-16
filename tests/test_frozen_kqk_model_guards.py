@@ -8,6 +8,7 @@ import subprocess
 import sys
 import unittest
 from unittest.mock import patch
+import chess
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -91,7 +92,124 @@ class HalfBoardComparison(unittest.TestCase):
         graph = (f'source\t{source_digest()}\nmethod\t{METHODS["queen-half"]}\n'
                  'node\t0\t1\t0\t9\t4k3/2Q5/8/8/8/8/8/4K3 w - - 0 1\tignored\n'
                  'edge\t0\t0\te1d2\te8f8\t0\t2.R7\n')
+        board = chess.Board(graph.splitlines()[2].split('\t')[5])
+        for uci in ('e1d2', 'e8f8'):
+            move = chess.Move.from_uci(uci)
+            self.assertIn(move, board.legal_moves)
+            board.push(move)
+        self.assertNotEqual(board.board_fen(), graph.splitlines()[2].split('\t')[5].split()[0])
         self.assertTrue(half.compare(graph)['differences'])
+
+
+def frames():
+    """All eight symmetries, independently applied to explicit squares."""
+    for transpose in (False, True):
+        for flip_file in (False, True):
+            for flip_rank in (False, True):
+                def transform(name, transpose=transpose, ff=flip_file, fr=flip_rank):
+                    f, r = ord(name[0]) - ord('a'), int(name[1]) - 1
+                    if transpose:
+                        f, r = r, f
+                    return chess.square(7 - f if ff else f, 7 - r if fr else r)
+                yield transpose, transform
+
+
+class BoundaryContinuations(unittest.TestCase):
+    def setUp(self):
+        table = quarter.finish_table((ROOT / 'docs/methods/kqk-quarter-board-method.md')
+                                     .read_text(encoding='utf-8'))
+        self.table_patch = patch.object(quarter, 'TABLE', table)
+        self.table_patch.start()
+        self.addCleanup(self.table_patch.stop)
+
+    def test_half_free_selection_and_held_direction_are_distinct(self):
+        for transpose, at in frames():
+            k, q, b = map(at, ('a1', 'c3', 'e4'))
+            gaps = {}
+            self.assertEqual({after for _, _, after in half.choices('start', k, q, b, gaps)}, {'R', 'F'})
+            for held in ('R', 'F'):
+                choices = half.choices(held, k, q, b, gaps)
+                self.assertTrue(choices)
+                self.assertTrue(all(label.startswith('2.' + held) and after == held
+                                    for label, _, after in choices))
+            self.assertFalse(gaps)
+
+    def test_quarter_queen_restoration_overrides_phase_entry_after_every_reply(self):
+        for _, at in frames():
+            k, q, b = map(at, ('a1', 'b1', 'd2'))
+            gaps = []
+            self.assertEqual(quarter.rules_for(('R',), k, q, b, gaps),
+                             ('R5', [(at('b2'), q)], ('restore',)))
+            board = chess.Board(None)
+            for square, piece in ((k, chess.Piece(chess.KING, chess.WHITE)),
+                                  (q, chess.Piece(chess.QUEEN, chess.WHITE)),
+                                  (b, chess.Piece(chess.KING, chess.BLACK))):
+                board.set_piece_at(square, piece)
+            king_move = chess.Move(k, at('b2'))
+            self.assertIn(king_move, board.legal_moves)
+            board.push(king_move)
+            replies = list(board.legal_moves)
+            self.assertTrue(replies)
+            for reply in replies:
+                with self.subTest(reply=reply, corner=at('a1')):
+                    child = board.copy()
+                    child.push(reply)
+                    self.assertFalse(quarter.entry(3, at('b2'), q, reply.to_square))
+                    self.assertEqual(quarter.rules_for(('restore',), at('b2'), q, reply.to_square, gaps),
+                                     ('R5.2', [(at('b2'), at('c1'))], ('after-restore',)))
+                    self.assertIn(chess.Move(q, at('c1')), child.legal_moves)
+            self.assertFalse(gaps)
+
+    def test_quarter_edge_opposition_bars_the_king_target(self):
+        for _, at in frames():
+            k, q, b = map(at, ('d1', 'c1', 'a2'))
+            gaps = []
+            self.assertEqual(quarter.rules_for(('R',), k, q, b, gaps),
+                             ('R4', [(at('d2'), q)], ('R',)))
+            self.assertFalse(gaps)
+
+    def test_push_equal_spans_keep_both_memories_even_for_the_same_move(self):
+        for transpose, at in frames():
+            k, q, b = map(at, ('a1', 'c3', 'f4'))
+            move = chess.Move(q, at('d3')).uci()
+            choices = push.decide('proceed3', k, q, b)
+            self.assertEqual({(label, uci) for label, uci, _ in choices},
+                             {('FR1', move), ('FF1', move)})
+            continuations = {push.after_white(c, k, at('d3'), b) for _, _, c in choices}
+            self.assertEqual(continuations, {'FR1|line', 'FF1|line'})
+            # After ...Ke5 the shorter span would select file play (rank
+            # after transposition), but a previously chosen axis stays held.
+            nk, nq, nb = k, at('d3'), at('e5')
+            fresh_axis = 'R' if transpose else 'F'
+            self.assertTrue(all(label.startswith('F' + fresh_axis)
+                                for label, _, _ in push.selection(nk, nq, nb)))
+            for held in ('R', 'F'):
+                follow = push.decide('F' + held + '1|line', nk, nq, nb)
+                self.assertTrue(follow)
+                self.assertTrue(all(label.startswith('F' + held) for label, _, _ in follow))
+
+    def test_push_knight_reach_has_priority_over_one_line_construction(self):
+        for transpose, at in frames():
+            k, q, b = map(at, ('a1', 'c6', 'f8'))
+            first = 'FF1' if transpose else 'FR1'
+            actual = push.decide(first, k, q, b)
+            self.assertEqual({(label, move) for label, move, _ in actual},
+                             {(first, chess.Move(q, at(s)).uci()) for s in ('d7', 'e6')})
+            # The later one-line rule has a candidate, but cannot discard
+            # the earlier rule's other permitted choice.
+            self.assertIsNotNone(push.rule(first[:2] + '2', k, q, b))
+
+    def test_push_one_line_continuations_distinguish_final_cages(self):
+        for transpose, at in frames():
+            first = 'FF1' if transpose else 'FR1'
+            for king, queen, black, expected_rule, destination in (
+                    ('f5', 'e7', 'g8', 'M1', 'g6'),
+                    ('a1', 'd7', 'g8', 'L1', 'e7')):
+                k, q, b = map(at, (king, queen, black))
+                actual = push.decide(first + '|final', k, q, b)
+                origin = k if expected_rule == 'M1' else q
+                self.assertEqual({(label, move) for label, move, _ in actual},
+                                 {(expected_rule, chess.Move(origin, at(destination)).uci())})
 
 
 if __name__ == '__main__':

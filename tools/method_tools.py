@@ -67,6 +67,20 @@ def source_digest():
     return f'{value:016x}'
 
 
+def checked_graph_source(text, method):
+    """Bind a model comparison to the current source and requested method.
+
+    This checks the producer's identity headers, not chess legality or graph
+    completeness. Those remain the independent graph verifier's job.
+    """
+    first = text.split('\n', 2)
+    expected = source_digest()
+    if (len(first) < 2 or first[0].rstrip('\r') != 'source\t' + expected
+            or first[1].rstrip('\r') != 'method\t' + METHODS[method]):
+        raise ValueError('graph identity or method mismatch; rebuild the selected binary')
+    return expected
+
+
 def artifact_identity(method):
     reported = checked_run(command(method, 'build-id')).strip()
     expected = source_digest()

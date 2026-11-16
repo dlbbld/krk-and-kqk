@@ -25,8 +25,12 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from method_tools import checked_graph_source
+
 FILES = "abcdefgh"
 CORNERS = (0, 7, 56, 63)
 
@@ -448,8 +452,8 @@ def choices(memory, k, q, b, gaps):
 # ---- Comparison with the controller's graph -------------------------------
 
 def read_graph(text):
+    source = checked_graph_source(text, 'queen-half')
     lines = text.splitlines()
-    source = lines[0].split("\t")[1]
     nodes, roots, edges = {}, [], {}
     for line in lines[2:]:
         f = line.split("\t")
@@ -501,13 +505,16 @@ def compare(text):
             replies = {name(b) + name(r) for r in black_replies(nk, nq, b)}
             listed = {reply for reply, _ in graph[key]}
             if not replies:
-                if listed != {"-"} or not in_check(nk, nq, b):
+                if graph[key] != [("-", None)] or not in_check(nk, nq, b):
                     differences["terminal"] += 1
                 continue
-            if replies != listed:
+            if replies != listed or len(graph[key]) != len(replies):
                 differences["black replies"] += 1
                 continue
             for reply, target in graph[key]:
+                if nodes.get(target) != (nk, nq, parse(reply[2:])):
+                    differences["successor board"] += 1
+                    continue
                 state = (target, after)
                 if state not in seen:
                     seen.add(state)
@@ -526,13 +533,17 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "target" / "kqk-half-document-model.json")
     args = parser.parse_args()
     if args.graph:
-        text = args.graph.read_text()
+        text = args.graph.read_text(encoding='utf-8')
     else:
         text = subprocess.run([str(args.binary_dir / "kqk_daniel"), "--half", "graph"],
                               check=True, capture_output=True, text=True).stdout
     result = compare(text)
     checker = Path(__file__).read_bytes().replace(b"\r\n", b"\n")
     result["checker_sha256_lf"] = hashlib.sha256(checker).hexdigest()
+    result["graph_sha256"] = hashlib.sha256(text.encode()).hexdigest()
+    document = ROOT / 'docs/methods/kqk-half-board-method.md'
+    result["document_sha256_lf"] = hashlib.sha256(
+        document.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
     expected = {f"1.{i}" for i in range(1, 5)} | {f"2.{axis}{i}" for axis in "RF" for i in range(1, 9)}
     result["passed"] = (not result["differences"] and not result["gaps"]
                         and result["starts"] == 144508
