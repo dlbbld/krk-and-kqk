@@ -19,6 +19,10 @@
   rule-number table use the new names and numbers; small wording slips in
   the three method texts are corrected, and KRK half-board's explanations
   say "guards" throughout. No permitted move changed.
+- Surface check, 2026-11-16: `method_surface_check.py` reads a step label
+  such as 0.1(2) as numbered step 2 inside rule 0.1, as the documents write
+  it, and accepts the quarter-board label shared by two internal rules. It
+  passes again for all six methods. No method text or program changed.
 - High-level review, 2026-11-15: a second, faster level of independent AI
   review for development. The reviewer gets the method document and the
   illustrated companion with the measured figures removed, plays every
