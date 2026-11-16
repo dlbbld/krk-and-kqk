@@ -180,7 +180,8 @@ so it can be repeated. `--list` prints the check names that `--only` accepts.
 
 **Release 0.7.0 verification:** the
 [release verification record](decisions/release-0.7.0-verification.md) records
-the fresh checks of the versioned candidate. This development release does
+141 Rust tests, 131 Python tests, seven complete graph checks,
+2,800 sample games and 34 live checks passing for the versioned candidate. This development release does
 not certify scientific publication readiness.
 
 **Historical release 0.6.0 verification:** the
@@ -197,24 +198,20 @@ optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
 games per variant. These are implementation checks, not human usability trials.
 
-The table below records the verified 0.6.0 candidate, runtime source identity
-`584796f78a4b951f`. **Maximum** is the longest game, in White moves,
-under every permitted White choice and Black reply. **Mean** averages each
-legal start's longest game. Release 0.5.0 recorded 47 for KQK half-board and
-37 for KQK quarter-board; their adopted current bounds are 26 and 30.
+The table below records the verified 0.7.0 candidate, runtime source identity
+`37070183f472de43`. Maximum is the longest permitted continuation
+in White moves; the mean averages each legal starting position's longest game.
+The starting halfmove clock is zero.
 
-| Method | Mating / legal starts | Maximum White moves | Mean White moves |
-| --- | --- | ---: | ---: |
-| KRK half-board | 175,168 / 175,168 | 47 | 21.985 |
-| KRK half-board with optional optimization | 175,168 / 175,168 | 31 | 16.773 |
-| KRK quarter-board | 175,168 / 175,168 | 36 | 25.038 |
-| KQK knight follow | 144,508 / 144,508 | 33 | 15.154 |
-| KQK half-board | 144,508 / 144,508 | 37 | 16.449 |
-| KQK quarter-board | 144,508 / 144,508 | 30 | 13.695 |
-| KQK Knight Push (development) | 144,508 / 144,508 | 30 | 13.022 |
-
-Knight Push first joins the development release in 0.6.0; its row comes from
-the complete technical check and independent chess validator.
+| Method / variant | Mating / legal starts | Reached states | Maximum White moves | Mean per-start longest line |
+| --- | ---: | ---: | ---: | ---: |
+| KRK half-board | 175,168 / 175,168 | 242,840 | 37 | 18.143610705 |
+| KRK half-board axis-switch experiment | 175,168 / 175,168 | 241,040 | 31 | 16.770574534 |
+| KRK quarter-board | 175,168 / 175,168 | 176,672 | 36 | 24.908864633 |
+| KQK Knight Follow | 144,508 / 144,508 | 176,756 | 32 | 14.725080964 |
+| KQK half-board | 144,508 / 144,508 | 202,508 | 26 | 11.771251419 |
+| KQK quarter-board | 144,508 / 144,508 | 279,368 | 30 | 13.694660503 |
+| KQK Knight Push | 144,508 / 144,508 | 293,968 | 30 | 13.021673541 |
 
 Release 0.6.0 retains its 47-move KRK half-board core. Release 0.7.0 integrates the already measured
 [37-move edge-push refinement](decisions/krk-half-edge-push-2026-11-01.md),

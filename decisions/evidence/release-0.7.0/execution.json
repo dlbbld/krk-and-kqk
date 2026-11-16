@@ -1,0 +1,106 @@
+{
+  "candidate_commit": "cef03ef253a9e7deccce6eb23c8936116dc03bdf",
+  "platform": "Ubuntu/WSL isolated committed checkout",
+  "commands": [
+    {
+      "label": "cargo-check",
+      "command": [
+        "cargo",
+        "check",
+        "--all-targets"
+      ],
+      "started_utc": "2026-11-16T09:21:49.113413+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:21:50.851603+00:00"
+    },
+    {
+      "label": "full-verification",
+      "command": [
+        "python3",
+        "-u",
+        "tools/stage_three_checks.py"
+      ],
+      "started_utc": "2026-11-16T09:21:50.851947+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:38.924844+00:00"
+    },
+    {
+      "label": "krk-half-audit",
+      "command": [
+        "target/release/krk_daniel",
+        "--half",
+        "audit"
+      ],
+      "started_utc": "2026-11-16T09:53:38.936954+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:39.437643+00:00"
+    },
+    {
+      "label": "krk-half-optimized-audit",
+      "command": [
+        "target/release/krk_daniel",
+        "--half-optimized",
+        "audit"
+      ],
+      "started_utc": "2026-11-16T09:53:39.438183+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:39.915130+00:00"
+    },
+    {
+      "label": "krk-quarter-audit",
+      "command": [
+        "target/release/krk_daniel",
+        "--quarter",
+        "audit"
+      ],
+      "started_utc": "2026-11-16T09:53:39.915713+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:40.474205+00:00"
+    },
+    {
+      "label": "kqk-knight-follow-audit",
+      "command": [
+        "target/release/kqk_daniel",
+        "audit"
+      ],
+      "started_utc": "2026-11-16T09:53:40.474696+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:41.008219+00:00"
+    },
+    {
+      "label": "kqk-half-audit",
+      "command": [
+        "target/release/kqk_daniel",
+        "--half",
+        "audit"
+      ],
+      "started_utc": "2026-11-16T09:53:41.008766+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:41.451066+00:00"
+    },
+    {
+      "label": "kqk-quarter-audit",
+      "command": [
+        "target/release/kqk_daniel",
+        "--quarter",
+        "audit"
+      ],
+      "started_utc": "2026-11-16T09:53:41.451605+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:42.173962+00:00"
+    },
+    {
+      "label": "kqk-knight-push-audit",
+      "command": [
+        "target/release/kqk_daniel",
+        "--knight-push",
+        "audit"
+      ],
+      "started_utc": "2026-11-16T09:53:42.174480+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T09:53:42.936737+00:00"
+    }
+  ],
+  "passed": true,
+  "clean_after_verification": true
+}
