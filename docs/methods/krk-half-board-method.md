@@ -383,7 +383,7 @@ The individual rules also supply safety through the moves they prescribe:
 
 - 1.2, 1.3 and same-axis tightening explicitly use squares Black's king does
   not attack.
-- 1.1 may use an attacked square when our king protects it.
+- 1.1 may use an attacked square when our king guards it.
 - 2.R2/2.F2 and 2.R3/2.F3 take the rook to the specified far end. In the positions
   where these rules apply, that move is reachable and safe.
 - The prescribed checking and waiting moves are safe in their applicable
@@ -391,8 +391,8 @@ The individual rules also supply safety through the moves they prescribe:
 - The king-approach rule is reached only after any attack on the rook has
   already been handled. Its prescribed step does not expose the rook to capture.
 
-Thus a player need not add a general “keep the rook protected” test. The rook is
-often unprotected, which is harmless when Black's king cannot capture it.
+Thus a player need not add a general “keep the rook guarded” test. The rook is
+often unguarded, which is harmless when Black's king cannot capture it.
 The all-choices audit includes every legal Black reply, not merely replies that
 leave the rook alone.
 
@@ -528,9 +528,9 @@ White king C4, White rook D1, Black king A6.
 
 White may play **Rb1** or **Rd5**.
 
-**Example — 1.1: an attacked but protected half cage square**
+**Example — 1.1: an attacked but guarded half cage square**
 
-The rook arrives on a square attacked by Black's king, but our king protects
+The rook arrives on a square attacked by Black's king, but our king guards
 it. 1.1 permits this because the rook cannot be captured.
 
 White king B1, White rook H1, Black king D2.
@@ -641,12 +641,12 @@ White plays **Rh2**.
 ##### 2.R3 — evade along the rank
 
 Here Black's king attacks the rook where it stands. Evade even if our king
-protects it. The destination is the edge file farthest from Black's king's
+guards it. The destination is the edge file farthest from Black's king's
 file, not merely any safe square along the rank.
 
-**Example — 2.R3: evade even when our king protects the rook**
+**Example — 2.R3: evade even when our king guards the rook**
 
-The rook is currently attacked and protected. Protection does not cancel the
+The rook is currently attacked and guarded. Being guarded does not cancel the
 Evade instruction.
 
 Following **rank instructions**. White king A1, White rook B2, Black king C3.
@@ -849,13 +849,13 @@ White plays **Rb8**.
 
 ##### 2.F3 — evade along the file
 
-Black's king attacks the rook where it stands. Whether our king protects it
+Black's king attacks the rook where it stands. Whether our king guards it
 makes no difference: the rook goes along its file to the edge rank farthest from
 Black's king's rank.
 
-**Example — 2.F3: evade even when our king protects the rook**
+**Example — 2.F3: evade even when our king guards the rook**
 
-The rook is currently attacked and protected. Protection does not cancel the
+The rook is currently attacked and guarded. Being guarded does not cancel the
 Evade instruction.
 
 Following **file instructions**. White king A1, White rook B2, Black king C3.
