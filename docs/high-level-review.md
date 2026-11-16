@@ -90,5 +90,5 @@ Findings about the instructions go to Daniel; a method change needs his
 agreement, as always. Findings about the companion are feedback for the
 companion.
 
-Packets are defined per method in the builder. On 2026-11-15 one is defined:
-KRK half-board.
+Packets are defined per method in the builder. Two are defined: KRK
+half-board (2026-11-15) and KRK quarter-board (2026-11-16).

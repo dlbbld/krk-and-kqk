@@ -40,6 +40,9 @@ PACKETS = (
            ('### Measurements and source status', '### Implementation and verification'),
            (('The current core, measured on', 'No independent review of this revised text is claimed.'),),
            ('47', '31'), ('18.146', '16.77')),
+    Packet('krk-quarter', 'krk-quarter-board', 'krk-quarter-illustrated-',
+           ('### Verification and scope',), (),
+           ('33',), ('24.95', '25.03', '25.04', '24.26', '24.07')),
 )
 
 
