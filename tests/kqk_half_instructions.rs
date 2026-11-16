@@ -76,6 +76,35 @@ fn b1_excludes_the_diagonal_corner_trap_before_selecting_a_rule() {
 }
 
 #[test]
+fn tightening_prefers_knight_distance_only_among_equally_small_cages() {
+    for frame in 0..8 {
+        let at = |name: &str| corner_frame(frame, sq(name));
+        let axis = if at("a1") % 8 == at("a8") % 8 {
+            Axis::Rank
+        } else {
+            Axis::File
+        };
+        for (black, targets) in [("b8", vec!["d7"]), ("a8", vec!["d7", "f7"])] {
+            let (king, queen, black) = (at("a1"), at("d5"), at(black));
+            let choices = Play::ordinary(Some(axis)).moves(king, queen, black);
+            assert!(choices.iter().all(|a| a.rule == rule_for_tighten(axis)));
+            let actual: std::collections::BTreeSet<_> =
+                choices.iter().map(|a| a.movement).collect();
+            let expected = targets.into_iter().map(|s| (king, at(s))).collect();
+            assert_eq!(actual, expected);
+        }
+    }
+}
+
+fn rule_for_tighten(axis: Axis) -> Rule {
+    if axis == Axis::Rank {
+        Rule::FR1
+    } else {
+        Rule::FF1
+    }
+}
+
+#[test]
 fn noncorner_edge_king_does_not_exclude_a_safe_king_approach() {
     for orientation in 0..8 {
         let t = |s| corner_frame(orientation, s);
