@@ -84,10 +84,7 @@ fn tightening_prefers_knight_distance_only_among_equally_small_cages() {
         } else {
             Axis::File
         };
-        for (queen, black, targets) in [
-            ("d5", "b8", vec!["d7"]),
-            ("h5", "a8", vec!["f7", "h7"]),
-        ] {
+        for (queen, black, targets) in [("d5", "b8", vec!["d7"]), ("h5", "a8", vec!["f7", "h7"])] {
             let (king, queen, black) = (at("a1"), at(queen), at(black));
             assert!(legal_wtm(king, queen, black));
             let choices = Play::ordinary(Some(axis)).moves(king, queen, black);
