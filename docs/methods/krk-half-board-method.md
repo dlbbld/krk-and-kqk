@@ -86,6 +86,9 @@ A **manoeuvre** is a sequence of numbered White moves, with a Black reply
 between successive moves. Perform its steps in order before resuming the
 rule checks as instructed.
 
+Each rule begins with a bold heading that describes its purpose. The heading
+adds no instruction.
+
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
 **0.1** and **0.2** are the rules of phase zero.

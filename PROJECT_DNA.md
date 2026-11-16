@@ -28,6 +28,12 @@ contains the full scope and fresh verification. These are development changes;
 renewed isolated instruction-first reviews and practical-usability limitations
 remain as stated in the publication policy.
 
+Daniel also approved clarifying the role of rule headings after checking that
+the bodies contain every required action. All 55 article-method rules passed
+that check. Under How to play, state: "Each rule begins with a bold heading
+that describes its purpose. The heading adds no instruction." Rule numbers
+continue to identify rules for continuations; no playing rule changes.
+
 ## Preparation before the next independent AI review
 
 On 2026-10-31 Daniel requested three stages of technical verification across

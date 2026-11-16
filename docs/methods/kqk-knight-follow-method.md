@@ -100,6 +100,9 @@ affect whether the chosen line is king-free.
 
 ## How to play
 
+Each rule begins with a bold heading that describes its purpose. The heading
+adds no instruction.
+
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one.
 
