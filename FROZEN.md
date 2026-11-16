@@ -90,6 +90,23 @@ and shared chess/geometry helpers match the original freeze. The
 scope, repaired harness and new verification. This does not reopen the
 parked tasks or change the publication status.
 
+## Mid-level verification review, 2026-11-16
+
+Daniel explicitly authorized a deeper check, repairs and return to the frozen
+state. Two checker weaknesses were closed: all three document models now reject
+graphs for a stale runtime or the wrong method, and the half-board comparison
+now checks successor boards and terminal-edge structure. The separate chess
+replay already checked those edges; the previous complete-graph results remain
+valid.
+
+All 130 Python tests, 66 focused Rust tests and the three full document-model
+comparisons pass. Five deliberately broken controller variants were each
+detected by their focused tests. No playing instruction, runtime controller,
+example, companion or PDF changed. All three methods remain frozen. The
+[mid-level review record](decisions/frozen-kqk-midlevel-2026-11-16.md) retains
+the findings, boundary controls, mutation experiments and evidence identities.
+This does not reopen the parked tasks or change the publication status.
+
 ## Parked tasks
 
 These were open in [TASKS.md](TASKS.md) at the freeze. They are parked, not

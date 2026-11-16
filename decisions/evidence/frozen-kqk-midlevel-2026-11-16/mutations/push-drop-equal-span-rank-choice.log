@@ -1,0 +1,24 @@
+   Compiling krk-and-kqk v0.6.0 (/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/frozen-midlevel-mutations/work)
+    Finished `release` profile [optimized] target(s) in 16.81s
+     Running tests/kqk_knight_push_instructions.rs (/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/wsl-midlevel-mutants/release/deps/kqk_knight_push_instructions-180890307cd16cec)
+
+running 1 test
+test a1_shrinks_once_and_equal_spans_permit_either_direction ... FAILED
+
+failures:
+
+---- a1_shrinks_once_and_equal_spans_permit_either_direction stdout ----
+
+thread 'a1_shrinks_once_and_equal_spans_permit_either_direction' (1270) panicked at tests/kqk_knight_push_instructions.rs:339:5:
+assertion `left == right` failed
+  left: {("3.F1 Reach knight distance", 0, 19, "AfterReach(File)")}
+ right: {("3.F1 Reach knight distance", 0, 19, "AfterReach(File)"), ("3.R1 Reach knight distance", 0, 19, "AfterReach(Rank)")}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a1_shrinks_once_and_equal_spans_permit_either_direction
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test kqk_knight_push_instructions`

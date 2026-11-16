@@ -1,0 +1,11 @@
+--- a/src/kqk/quarter.rs
++++ b/src/kqk/quarter.rs
+@@ -453,7 +453,7 @@
+     let arrivals: Vec<_> = legal
+         .iter()
+         .copied()
+-        .filter(|&(k, q)| q == queen && targets.contains(&k) && !edge_opposition(k, black))
++        .filter(|&(k, q)| q == queen && targets.contains(&k))
+         .collect();
+     if !arrivals.is_empty() {
+         return (Rule::R5, arrivals);

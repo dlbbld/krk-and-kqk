@@ -1,0 +1,11 @@
+--- a/src/kqk/half.rs
++++ b/src/kqk/half.rs
+@@ -330,7 +330,7 @@
+             .filter(|&(_, q)| cage(king, q, black, axis).map(|c| c.0) == Some(minimum))
+             .collect();
+         // 2.R1: if any of these squares is at knight distance from Black, use one of those.
+-        if best.iter().any(|&(_, q)| knight_distance(q, black)) {
++        if false && best.iter().any(|&(_, q)| knight_distance(q, black)) {
+             best.retain(|&(_, q)| knight_distance(q, black));
+         }
+         return actions(best, rule(axis, 1), Some(axis));

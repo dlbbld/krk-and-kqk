@@ -1,0 +1,11 @@
+--- a/src/kqk/knight_push.rs
++++ b/src/kqk/knight_push.rs
+@@ -375,7 +375,7 @@
+         .filter(|&q| {
+             knight_distance(q, black)
+                 && cage(king, q, black).is_some_and(|next| {
+-                    next.corner() == here.corner() && span(&next) <= span(&here)
++                    next.corner() == here.corner() && span(&next) < span(&here)
+                 })
+         })
+         .map(|q| (king, q))

@@ -1,0 +1,24 @@
+   Compiling krk-and-kqk v0.6.0 (/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/frozen-midlevel-mutations/work)
+    Finished `release` profile [optimized] target(s) in 16.81s
+     Running tests/kqk_knight_push_instructions.rs (/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/target/wsl-midlevel-mutants/release/deps/kqk_knight_push_instructions-180890307cd16cec)
+
+running 1 test
+test reaching_knight_distance_never_increases_the_span ... FAILED
+
+failures:
+
+---- reaching_knight_distance_never_increases_the_span stdout ----
+
+thread 'reaching_knight_distance_never_increases_the_span' (1406) panicked at tests/kqk_knight_push_instructions.rs:284:9:
+assertion `left == right` failed: Rank play
+  left: {("3.R4 Waiting move approach", 1, 19, "Push(Rank)"), ("3.R4 Waiting move approach", 9, 19, "Push(Rank)")}
+ right: {("3.R1 Reach knight distance", 0, 20, "AfterReach(Rank)")}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    reaching_knight_distance_never_increases_the_span
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test kqk_knight_push_instructions`
