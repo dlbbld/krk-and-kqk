@@ -1,6 +1,23 @@
 # Changelog
 
-## Unreleased development work
+## 0.7.0 — Three article methods, refined instructions — 2026-11-16
+
+This is a development release; practical usability has not been tested.
+It collects the refined KRK half-board, KRK quarter-board and KQK Knight
+Follow instructions, the current paper draft and the instruction-only printing
+copy. Further method changes and renewed independent AI reviews are expected.
+It is not cleared for scientific publication and creates no archival deposit.
+
+- Clarify after checking all 55 article rules that their bold headings add
+  no instruction. Refresh the paper appendices and both reading PDFs.
+- Strengthen verification: discover the complete Python suite, reject stale
+  or wrong-method model graphs, validate half-board successor edges, and
+  retain boundary and deliberate-fault rejection tests. The three non-article
+  KQK methods remain frozen after focused completeness and mid-level reviews.
+- Fresh candidate verification is recorded in
+  [the release record](decisions/release-0.7.0-verification.md).
+
+### Changes since 0.6.0
 
 - Approved refinements of the three article methods, 2026-11-16: KRK
   half-board phase zero is **Stalemate prevention** and its second rook move
@@ -51,7 +68,8 @@
   explicit refusal wait and mate steps. Retain the depth-one edge finish and
   the existing axis-switch variant's playing choices. Reuse the retained
   37-move experiment with focused integration checks while refining wording;
-  a fresh whole-method measurement and independent review remain pending.
+  fresh whole-method verification is part of this release; renewed independent
+  instruction review remains pending.
 - Name 2.R4/2.F4 **Check in king opposition**, as requested by Daniel.
 - KRK half-board, 2026-11-12: drop the optional rank/file switching rules
   2.R0/2.F0 from the instructions; the controller keeps them as an experiment

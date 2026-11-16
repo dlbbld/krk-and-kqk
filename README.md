@@ -54,7 +54,7 @@ whole written material without program or results and compares its result
 files with the author's graph; it is a development check, defined for KRK
 half-board so far.
 
-Current release: [0.6.0 — Six methods, explicit instructions](CHANGELOG.md#060--six-methods-explicit-instructions--2026-11-01), a development release; practical usability has not been tested.
+Current release: [0.7.0 — Three article methods, refined instructions](CHANGELOG.md#070--three-article-methods-refined-instructions--2026-11-16), a development release; practical usability has not been tested.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -178,7 +178,12 @@ published example game. It needs a clean, committed checkout and writes only
 to `target/live/`: each run uses a fresh directory under `target/live/runs/`,
 so it can be repeated. `--list` prints the check names that `--only` accepts.
 
-**Release 0.6.0 verification:** the
+**Release 0.7.0 verification:** the
+[release verification record](decisions/release-0.7.0-verification.md) records
+the fresh checks of the versioned candidate. This development release does
+not certify scientific publication readiness.
+
+**Historical release 0.6.0 verification:** the
 [release verification record](decisions/release-0.6.0-verification.md) pins the
 versioned candidate and source `584796f78a4b951f`. All
 138 Rust tests, 83 Python tests, seven complete graph checks,
@@ -211,13 +216,11 @@ legal start's longest game. Release 0.5.0 recorded 47 for KQK half-board and
 Knight Push first joins the development release in 0.6.0; its row comes from
 the complete technical check and independent chess validator.
 
-Release 0.6.0 retains its 47-move KRK half-board core. On the current
-development branch, Daniel has now requested integrating the already measured
+Release 0.6.0 retains its 47-move KRK half-board core. Release 0.7.0 integrates the already measured
 [37-move edge-push refinement](decisions/krk-half-edge-push-2026-11-01.md),
-excluding depth-one cages. The new instructions and controller reuse that
-experimental evidence with focused integration checks; another complete
-measurement is deferred while the wording is refined. Fresh independent
-instruction review and updated illustrated examples remain pending. On
+excluding depth-one cages. The instructions and controller were adopted with focused integration
+checks; fresh complete verification is part of release 0.7.0. Illustrated
+examples are updated. Renewed independent instruction review remains pending. On
 2026-11-12 Daniel dropped the optional rank/file switching extension from the
 instructions. As an experimental variant it has a 31-move maximum, six fewer
 than the current core. See the [KRK half-board switching comparison](decisions/krk-half-switching-comparison.md)
