@@ -42,6 +42,15 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
 ## Existing publication and method work
 
+- [ ] Complete the Gemini high-level review of KRK quarter-board launched
+  on 2026-11-17 for candidate `d27452c`: freeze the independent implementation
+  and verification source before exhaustive execution, check its controls,
+  retain exact-source results, compare both result tables and receive the
+  final written assessment. Keep the author graph and Grok findings outside
+  the reviewer workspace. The [run record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
+  identifies the isolated session and frozen inputs. No method change is
+  authorized by a review finding.
+
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since
   2026-11-16 the draft includes the approved instruction refinements and

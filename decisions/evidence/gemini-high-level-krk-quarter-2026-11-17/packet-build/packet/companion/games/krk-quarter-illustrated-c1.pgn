@@ -1,0 +1,20 @@
+[Event "Quarter-board: the 1.1 corner mating task"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.10.29"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/7R/k1K5 w - - 0 1"]
+[SetUp "1"]
+[Source "4d241a147da76bb8"]
+[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[WhiteMoveCount "3"]
+[RulesCovered "1.1(1) 1.1(2) 1.1(3)"]
+
+1. Rh3
+{ [%rule 1.1(1)] [%phase 1] The kings share a rank. The rook is on the adjacent rank: move it along its file to the rank two ranks away from the kings' edge rank. Black has only one reply. }
+1... Ka2 2. Rg3
+{ [%rule 1.1(2)] [%phase 1] The rook cannot move one square farther from Black's file because it is on the h-file. Move it one square the other way. Black must return to the corner. }
+2... Ka1 3. Ra3#
+{ [%rule 1.1(3)] [%phase 1] Move the rook along its rank onto Black's file: checkmate. Our king has stayed on c1 throughout. }
+1-0
