@@ -67,7 +67,9 @@
   has no half cage and that any pale squares there are the rook's rank or
   file; the green ring is described as the king approach square; and the
   second overview caption gives the rank cage's depth, two, instead of "one
-  rank behind the rook". Pictures, games and instructions are unchanged.
+  rank behind the rook". The paper draft's caption of the same picture
+  (Figure 1) is corrected likewise. Pictures, games and instructions are
+  unchanged.
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

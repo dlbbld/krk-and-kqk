@@ -206,7 +206,9 @@ says "In a mating diagram Black's king stands on the rook's rank or file, so
 there is no half cage; any pale squares are that rank or file." and "A green
 ring marks the king approach square when the illustrated rule uses it."; the
 second overview caption reads "The rank cage is down to depth two: the rook's
-rank and rank 1." The pictures and games are unchanged.
+rank and rank 1." The paper draft's caption of the same picture (Figure 1)
+says "the rank cage is down to depth two, the rook's rank and rank 1". The
+pictures and games are unchanged.
 
 Still open for the companion: the colour of the mated king's square, and
 which of the five coverage points to draw.
