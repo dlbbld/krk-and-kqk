@@ -2,6 +2,19 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Gemini high-level review follow-up, 2026-11-17
+
+Daniel approved three KRK half-board editorial improvements: explicitly describe
+the first selection of file play in the corner example, explain parenthesized
+manoeuvre-step numbers in the companion, and name Black's king as the attacker
+in 2.R2/2.F2. He also approved one short interior opposition-check example.
+Keep the existing corner-move captions and opposition overview. Daniel also
+approved replacing "axis" with "playing direction" in the half-board
+explanations, keeping rook fence and cage distinct, and publishing all approved
+changes. No playing-rule change is adopted.
+The [review record](decisions/gemini-high-level-krk-half-2026-11-16.md)
+records the findings and their disposition.
+
 ## Article feedback after development release 0.7.0, 2026-11-16
 
 Daniel approved the item-by-item discussion and then explicitly requested

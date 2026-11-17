@@ -1,6 +1,6 @@
 # Gemini high-level review of KRK half-board
 
-**Status: final high-level assessment received; exhaustive execution and comparison passed. Editorial suggestions await Daniel's discussion.**
+**Status: final high-level assessment received; exhaustive execution and comparison passed. Daniel approved GHL-1 through GHL-3, playing-direction terminology and one short interior-check example.**
 
 Daniel requested pulling the active branch, preparing the packet and starting
 this review on the Windows notebook on 2026-11-16. The fast-forward pull reached
@@ -232,3 +232,33 @@ must accompany them rather than silently editing reviewer evidence:
 
 No method, companion or production implementation was changed for these
 findings. The final reports are development evidence, not publication clearance.
+
+## Approved editorial follow-up, 2026-11-17
+
+After receiving the findings, Daniel approved GHL-1, GHL-2 and GHL-3, and the
+short interior-check example proposed under GHL-7. He chose to keep the
+corner-move captions (GHL-4) and opposition overview (GHL-5). For GHL-6 he
+subsequently approved replacing "axis" with "playing direction" in the
+explanations, while keeping rook fence and cage distinct, and requested
+publishing all approved changes. The terminology edit is applied throughout
+the half-board explanations; references to comparing cage depths name the
+cages, since a playing direction does not itself have a size.
+
+The approved edits were applied to the method, corner PGN and companion
+builder. The companion and its PDF were rebuilt. The new
+[interior-check example](../docs/methods/examples/krk-half-illustrated-interior-check.pgn)
+starts with White Kc5, Ra6 and Black Kc7 and gives the complete line
+1. Ra7+ Kc8 2. Kd6 Kd8 3. Ra8#. Its first check forces a retreat to rank 8;
+the last check mates there. Its source pin is the already committed candidate
+8d74408, runtime e5b9fdf83240b99e. This is a selected illustrative line, not
+a claim of longest defence. The README now describes the fourth short case
+and correctly identifies the previously swapped phase-zero example numbers.
+
+Focused validation used a freshly linked WSL controller and the existing
+illustrated-game checker: all ten half-board games, 51 White choices and
+28 rule/step labels passed, including legal mate endings, draw-history checks
+and rejection of the false-rule negative control. The companion PDF and the
+three-method instruction printing PDF were rebuilt; their changed pages were
+rendered and inspected. Document links and the exchange dependency gate pass.
+Production controller sources are unchanged;
+no new exhaustive measurement or instruction-first review is claimed.

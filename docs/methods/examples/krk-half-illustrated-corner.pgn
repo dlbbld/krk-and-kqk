@@ -18,7 +18,7 @@
 1... Kb1 2. Rc8
 { [%rule 1.1] [%phase 1] The rook now separates the kings. After Black replies, choose an available playing direction and keep it. }
 2... Ka1 3. Rb8
-{ [%rule 2.F1] [%phase 2] Move the fence towards Black as far as the safe tightening permits. The held playing direction stays the same. }
+{ [%rule 2.F1] [%phase 2] Enter phase two and select file play: only a file cage exists. Tighten the file cage as far as safe tightening permits. }
 3... Ka2 4. Kd2
 { [%rule 2.F6] [%phase 2] Recompute the king approach square from the current position: c3. Step towards it while the rook holds its fence. }
 4... Ka1 5. Kc2

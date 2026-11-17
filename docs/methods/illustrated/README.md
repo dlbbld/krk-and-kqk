@@ -45,10 +45,12 @@ The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
 The half-board guide has two main games and four short mate-trap walkthroughs,
-showing retreat and refusal in both directions, plus three short entry cases:
-stalemate prevention with the kings sharing a rank (0.1) and a file (0.2), and
-rule 1.4. The 0.1 case starts with a file cage on the board, to show that
-phase zero comes first.
+showing retreat and refusal in both directions, plus four short entry cases:
+stalemate prevention with the kings sharing a file (0.1) and a rank (0.2),
+rule 1.4, and an interior opposition check (2.R4). The 0.2 case starts with
+a file cage on the board, to show that phase zero comes first. The interior
+check forces Black's king back to the edge; the three-move line then shows
+a king approach and an opposition check that mates.
 The quarter-board guide has two main games and six entry cases, including 1.1,
 2.1 and the one-move mates 5.R1 and 5.F1. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for

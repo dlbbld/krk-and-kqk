@@ -203,7 +203,7 @@ make a move.
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If moving the rook one square along
-  its file towards Black's king would tighten the rank cage, but that square is attacked,
+  its file towards Black's king would tighten the rank cage, but Black's king attacks that square,
   move the rook along its rank to the edge file farthest from Black's
   king's file - Then after any Black move, continue with 2.R1.
 - **2.R3 Evade rook.** *  If Black's king attacks the rook (it does not matter
@@ -237,7 +237,7 @@ make a move.
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If moving the rook one square along
-  its rank towards Black's king would tighten the file cage, but that square is attacked,
+  its rank towards Black's king would tighten the file cage, but Black's king attacks that square,
   move the rook along its file to the edge rank farthest from Black's
   king's rank - Then after any Black move, continue with 2.F1.
 - **2.F3 Evade rook.** *  If Black's king attacks the rook (it does not matter
@@ -328,7 +328,7 @@ Both directions are written out explicitly.
 #### Select rank or file
 
 Choose from the half cages that exist at the beginning of White's turn. 1.1 does
-not commit you to an axis: make this choice after 1.1 and Black's reply.
+not commit you to a playing direction: make this choice after 1.1 and Black's reply.
 Choose rank play when only a rank cage exists, file play when only a file
 cage exists, or either direction when both exist, even if one half cage can
 still be tightened. If a half cage already exists at startup, make this choice
@@ -383,7 +383,7 @@ the attack. Safety is not part of the half cage definition.
 
 The individual rules also supply safety through the moves they prescribe:
 
-- 1.2, 1.3 and same-axis tightening explicitly use squares Black's king does
+- 1.2, 1.3 and tightening in the chosen playing direction explicitly use squares Black's king does
   not attack.
 - 1.1 may use an attacked square when our king guards it.
 - 2.R2/2.F2 and 2.R3/2.F3 take the rook to the specified far end. In the positions
@@ -398,13 +398,13 @@ often unguarded, which is harmless when Black's king cannot capture it.
 The all-choices audit includes every legal Black reply, not merely replies that
 leave the rook alone.
 
-#### Axis choice is part of playing the method
+#### Choosing a playing direction is part of playing the method
 
-Only half cages that already exist are available for the initial axis choice. A
+Only half cages that already exist are available for the initial choice of playing direction. A
 half cage that could be made on the next move is not an existing half cage.
 
-1.1 does not fix the later axis: after Black replies, choose from the half cages then
-present. Once chosen, the axis is remembered. A second half cage appearing does not
+1.1 does not fix the later playing direction: after Black replies, choose from the half cages then
+present. Once chosen, the playing direction is remembered. A second half cage appearing does not
 by itself change the instructions being followed.
 
 A variant in which the rook may also switch between rank play and file play
@@ -445,13 +445,13 @@ and legal Black reply, not average game lengths or human-usability results.
 
 ### The rules in detail, with examples
 
-The examples below do not add playing rules. Each gives the axis already
+The examples below do not add playing rules. Each gives the playing direction already
 being followed where relevant, the three pieces and their squares, the FEN,
 and **every White move the method permits in that position**, in SAN.
 Alternatives are choices for the current turn, not a sequence. 0.1, 0.2, 2.R5
 and 2.F5 show the first move of their rule.
 
-The move lists are generated from the current program with the stated axis
+The move lists are generated from the current program with the stated playing direction
 remembered, and a test compares them with this section.
 
 The rank and file cases are written out separately below so the reader need not
@@ -498,8 +498,8 @@ White plays **Rc6**.
 Find the smallest available rank cage and the smallest available file cage,
 using squares on which the rook cannot be captured. If both are available,
 either may be chosen: 1.1 does not require
-choosing the smaller of the two axes. After Black replies, choose your playing
-axis from the half cages that then exist.
+choosing the smaller of the two cages. After Black replies, choose your playing
+direction from the half cages that then exist.
 
 1.1 describes what the eligible rook moves can make. It does not classify half
 cages already on the board: 1.1 starts without a half cage. One rook move
@@ -510,7 +510,7 @@ after Black's reply; phase two then permits either playing direction.
 
 **Example — 1.1: choose the smallest rank cage**
 
-This starting position offers a smallest half cage on each axis. Rd5 makes the
+This starting position offers a smallest half cage in each playing direction. Rd5 makes the
 rank cage; Rb1 makes the file cage. Both are permitted.
 
 White king C4, White rook D1, Black king A6.
@@ -522,7 +522,7 @@ White may play **Rb1** or **Rd5**.
 **Example — 1.1: choose the smallest file cage**
 
 In the same position, Rb1 makes the file cage and Rd5 makes the rank cage. 1.1
-does not require comparing the two depths to choose the smaller axis.
+does not require comparing the two depths to choose the playing direction with the smaller cage.
 
 White king C4, White rook D1, Black king A6.
 
@@ -1022,9 +1022,9 @@ White plays **Rb2**.
 ### Implementation and verification
 
 The code follows the short instructions through one complete stateful method.
-The chosen axis is remembered, and so is the current move of the 0.1, 0.2,
+The chosen playing direction is remembered, and so is the current move of the 0.1, 0.2,
 2.R5 or 2.F5 manoeuvre.
-Every permitted ordinary move is returned with its deciding rule and next axis.
+Every permitted ordinary move is returned with its deciding rule and next playing direction.
 
 The [1.0 adoption
 verification](../../decisions/krk-half-b0-adopted-2026-10-28.md) identifies
@@ -1055,7 +1055,7 @@ python tools/krk_validate.py --half --graph
 python tools/krk_pgn.py --half-board-examples
 ```
 
-The example generator queries the current permitted moves with the held axis
+The example generator queries the current permitted moves with the held playing direction
 carried from turn to turn. Its lines use illustrative legal Black replies.
 The measurement separately checks every permitted continuation and counts
 the longest line.

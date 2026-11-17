@@ -21,7 +21,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 These games use the core method and keep the chosen direction.
 
-The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero and rule 1.4.
+The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero, rule 1.4 and an interior opposition check.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
 
@@ -473,9 +473,21 @@ The rook is already in a corner. Move to another safe corner, then resume at 1.1
 
 [Annotated PGN](../examples/krk-half-illustrated-corner.pgn)
 
+### 2.R4: an interior opposition check
+
+White king c5, rook a6; Black king c7. White to move.
+
+![2.R4: an interior opposition check; White to move](images/krk-half-board/krk-half-illustrated-interior-check-01.svg)
+
+Only a rank cage exists, so select rank play. The kings are in opposition. Ra7+ checks on an interior rank: it does not mate. Black must retreat to rank 8; the selected reply is ...Kc8. Continue with 2.R1 after the reply.
+
+**Complete line:** 1. Ra7+ Kc8 2. Kd6 Kd8 3. Ra8# 1-0
+
+[Annotated PGN](../examples/krk-half-illustrated-interior-check.pgn)
+
 ## Rule map
 
-The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.
+The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three. Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.
 
 | Rule | First illustrated occurrence |
 | --- | --- |

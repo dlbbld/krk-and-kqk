@@ -54,13 +54,15 @@ SPECS = [
                ('krk-half-illustrated-file-refusal', 'File mate trap: Black refuses to retreat')],
          extras=[('krk-half-illustrated-trap-rank', '0.2: stalemate prevention first, although a file cage exists'),
                  ('krk-half-illustrated-trap', '0.1: stalemate prevention with the kings sharing a file'),
-                 ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner')],
+                 ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner'),
+                 ('krk-half-illustrated-interior-check', '2.R4: an interior opposition check')],
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='These games use the core method and keep the chosen direction.',
-         rule_note='The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero and rule 1.4.',
+         rule_note='The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero, rule 1.4 and an interior opposition check.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
+         step_notation_note='Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.',
          phases='Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
     dict(key='krk-quarter-board', method='quarter', title='KRK quarter-board',
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
@@ -547,7 +549,8 @@ def build(spec):
                 f'![{label}; White to move]({rel+card["image"]})','',card['why'],'',
                 '**Complete line:** '+card['line'],'',f'[Annotated PGN](../examples/{stem}.pgn)','']
     lines += ['## Rule map','',
-              spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.'),'',
+              spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.')
+              + (' ' + spec['step_notation_note'] if spec.get('step_notation_note') else ''),'',
               '| Rule | First illustrated occurrence |','| --- | --- |']
     for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
         lines.append(f'| {rule} - {rule_titles[rule]} | {location} |')
@@ -623,6 +626,8 @@ def build(spec):
     page_no+=1;page(c,spec,'Rule map and sources',page_no)
     y=h-58;y-=paragraph(c,'Rule map',36,y,w-72,22,26,bold=True)+12
     y-=paragraph(c,escape(spec['rule_note']),36,y,w-72,10.5,14)+12
+    if spec.get('step_notation_note'):
+        y-=paragraph(c,escape(spec['step_notation_note']),36,y,w-72,9,12)+8
     for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
         label=f'<b>{escape(rule)}</b> - {escape(rule_titles[rule])}'
         lh=paragraph(c,label,36,y,265,9,12)
