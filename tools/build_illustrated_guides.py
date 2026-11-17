@@ -57,9 +57,10 @@ SPECS = [
                  ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner'),
                  ('krk-half-illustrated-interior-check', '2.R4: an interior opposition check')],
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
-                   (8, 'Tighten the fence', 'Black is down to one rank behind the rook.'),
+                   (8, 'Tighten the fence', 'The rank cage is down to depth two: the rook\'s rank and rank 1.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='These games use the core method and keep the chosen direction.',
+         mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage; any pale squares are that rank or file.',
          rule_note='The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero, rule 1.4 and an interior opposition check.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.',
@@ -525,7 +526,7 @@ def build(spec):
     one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
     # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
     ring_note=(('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] in ('quarter','queen-quarter') else
-               ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method']=='queen-half' else
+               ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] in ('half','queen-half') else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
     mate_note=spec['mate_note']+' ' if spec.get('mate_note') else ''

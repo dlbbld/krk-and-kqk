@@ -62,6 +62,12 @@
   smallest quarter cage in 2.1, and a 3.4 move after which phase three
   continues. The longest defence of 32 White moves is shown with the rule of
   each White move. The playing instructions are unchanged.
+- KRK half-board companion, 2026-11-17, approved by Daniel after Grok's
+  second high-level review: the diagram legend says that a mating diagram
+  has no half cage and that any pale squares there are the rook's rank or
+  file; the green ring is described as the king approach square; and the
+  second overview caption gives the rank cage's depth, two, instead of "one
+  rank behind the rook". Pictures, games and instructions are unchanged.
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

@@ -201,9 +201,15 @@ Already decided on 2026-11-17, after Gemini's review: the captions of the
 corner moves in games 1 and 2 stay as they are. That covers the tied 1.3
 moves of point 3.
 
-Open for the companion: the two legend sentences (shading on mate diagrams,
-the green ring), the colour of the mated king's square, the overview caption
-"one rank behind the rook", and which of the five coverage points to draw.
+Approved by Daniel on 2026-11-17 and made in the companion: the legend now
+says "In a mating diagram Black's king stands on the rook's rank or file, so
+there is no half cage; any pale squares are that rank or file." and "A green
+ring marks the king approach square when the illustrated rule uses it."; the
+second overview caption reads "The rank cage is down to depth two: the rook's
+rank and rank 1." The pictures and games are unchanged.
+
+Still open for the companion: the colour of the mated king's square, and
+which of the five coverage points to draw.
 
 ## Frozen outputs
 
