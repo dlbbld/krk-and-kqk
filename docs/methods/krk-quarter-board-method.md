@@ -313,8 +313,8 @@ three-move manoeuvre:
 
 Otherwise:
 
-1. **Rank mate.** Move the rook along its file onto Black's king's rank. This
-   is mate. *
+1. **Rank mate.** Move the rook along its file onto Black's king's rank.
+   This is mate. *
 
 #### B: kings sharing a rank
 
@@ -331,8 +331,8 @@ three-move manoeuvre:
 
 Otherwise:
 
-1. **File mate.** Move the rook along its rank onto Black's king's file. This
-   is mate. *
+1. **File mate.** Move the rook along its rank onto Black's king's file.
+   This is mate. *
 
 **Note:** In either three-move manoeuvre, Black has exactly one legal reply after
 the first move and exactly one after the second. No mating search is required.

@@ -43,6 +43,9 @@ PACKETS = (
     Packet('krk-quarter', 'krk-quarter-board', 'krk-quarter-illustrated-',
            ('### Verification and scope',), (),
            ('33',), ('24.95', '25.03', '25.04', '24.26', '24.07')),
+    # The Knight Follow document has no section that reports measurements.
+    Packet('kqk-knight-follow', 'kqk-knight-follow', 'kqk-knight-follow-illustrated-',
+           (), (), ('33',), ('15.15',)),
 )
 
 
@@ -163,7 +166,7 @@ def build(key, ref, date, graph):
         for byte in blob(name).replace(b'\r\n', b'\n'):
             identity = ((identity ^ byte) * 0x100000001b3) & 0xffffffffffffffff
     if headers != [['source', f'{identity:016x}'], ['method', headers[1][1]]] or \
-            headers[1][1].lower() != method.name.lower():
+            headers[1][1].lower().removesuffix(' method') != method.name.lower():
         raise ValueError(f'the graph is not this method at this commit: {headers}')
     measured = figures(starts)
     if measured['maximum'] is None:
