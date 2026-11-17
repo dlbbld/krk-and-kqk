@@ -1,8 +1,7 @@
 # Gemini high-level review of KQK Knight Follow
 
-Status: version-four bounded-cache exhaustive execution running after source
-freeze and successful coordinator control replay. No completed exhaustive
-measurement or final assessment is claimed at this checkpoint.
+Status: exhaustive verification and author-table comparison complete; Gemini's
+final written assessment is running from its frozen independent results.
 
 Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
@@ -124,6 +123,48 @@ eviction at completed-root boundaries after 20,000 entries and the same
 instantaneous cache-size or memory bound. The earlier reports' resource
 forecasts remain estimates. The final-assessment pipeline was updated to use
 only the complete v4 outputs.
+
+## Complete exhaustive result and comparison
+
+The [v4 result](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/summary.json)
+completed from the exact frozen source in 419.66 seconds (about seven minutes),
+with 1,281.96 MiB worker peak RSS and 15 cache evictions. The original selector,
+verifier source and all packet inputs remained unchanged. The retained
+[manifest](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/manifest.json)
+records reconstruction from Git at recording time and hashes of the raw and
+compressed result tables.
+
+| Indicator | Independent result |
+| --- | ---: |
+| Legal starts / starts mating under every permitted choice | 144,508 / 144,508 |
+| Maximum longest line, White moves | 32 |
+| Exact sum of longest lines | 2,127,892 |
+| Mean longest line | 14.725080964 |
+| Distinct board-and-memory states reached | 270,392 |
+| White-to-move boards reached | 144,508 |
+| Failures, gaps, one-move anomalies, continuation endings | 0 in each category |
+| Threefold repetition possible | No |
+
+The [author comparison](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/author-comparison.json)
+agrees on every start's initial move set and longest line, all 439,976 reached
+board/move pairs and every rule number. This is the high-level comparison by
+board; it is not the instruction-first comparison of individual remembered
+states. The disclosed maximum is not a blind comparison.
+
+The [coordinator result check](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/coordinator-result-check.json)
+recomputes the exact sum and mean, finds 64 starts attaining 32, and legally
+replays the complete 63-ply witness with the frozen selector and correct
+post-Black transitions, ending in mate without board repetition.
+
+The [companion check](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/companion-evidence-check.json)
+replays ten games, verifies all 106 White moves and rule labels, covers all
+twelve rules and matches piece placements and diagram timing in all 34 SVGs.
+This coordinator check does not claim raster rendering or a complete
+arrow/shading audit. The [geometric check](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/disposition-checks.json)
+examines 880 legal phase-four geometries: all 16 diagonal-detour cases have
+exactly one straight step outside the cage. It also corrects the preliminary
+invalid-cage example's active rule: Ke4/Qf3 against Ka1 starts with 2.1 Qc3+,
+not 3.4. Final wording disposition remains pending Gemini's final reports.
 
 ## Initial checkpoint and measurement-engine audit
 

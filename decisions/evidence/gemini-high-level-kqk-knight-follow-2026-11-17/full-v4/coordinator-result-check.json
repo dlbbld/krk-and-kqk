@@ -1,0 +1,16 @@
+{
+  "starts": 144508,
+  "exact_sum": 2127892,
+  "maximum": 32,
+  "mean": "14.725080964",
+  "starts_attaining_maximum": 64,
+  "longest_witness": {
+    "root_fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+    "plies": 63,
+    "white_moves": 32,
+    "legal_and_method_permitted": true,
+    "post_black_memory_transitions": true,
+    "ends_in_mate": true,
+    "maximum_board_occurrences_on_same_turn": 1
+  }
+}

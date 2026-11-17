@@ -1,0 +1,14 @@
+{
+  "timestamp": 1794943274.223572,
+  "status": "COMPLETED",
+  "starts_examined": 144508,
+  "total_starts": 144508,
+  "starts_succeeded": 144508,
+  "states_reached_count": 270392,
+  "state_cache_size": 19872,
+  "cache_evictions_count": 15,
+  "global_reached_boards_count": 144508,
+  "peak_rss_mb": 1281.95703125,
+  "elapsed_seconds": 419.63563418388367,
+  "rate_starts_per_sec": 344.3654166335093
+}
