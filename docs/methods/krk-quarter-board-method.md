@@ -103,9 +103,7 @@ its purpose. The headings add no instruction.
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
 The numbered steps in 3.2, 5.R2, 5.F2 and the corner mating task are the
-moves of a manoeuvre within their rule or task. **3.2(2)** identifies step 2
-of rule **3.2**, not a separate rule. **1.1(2)** identifies step 2 of the corner
-mating task performed under rule **1.1**.
+moves of a manoeuvre within their rule or task.
 
 Start with the first phase. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
