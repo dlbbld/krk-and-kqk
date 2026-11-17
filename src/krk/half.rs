@@ -54,11 +54,11 @@ pub enum Rule {
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::TrapStep => "0.2(1) Prepare corner push",
-            Self::TrapWait => "0.2(2) Corner push",
+            Self::TrapStep => "0.2(1) Prepare rook waiting move",
+            Self::TrapWait => "0.2(2) Rook waiting move",
             Self::TrapMate => "0.2(3) File mate",
-            Self::TrapStepF => "0.1(1) Prepare corner push",
-            Self::TrapWaitF => "0.1(2) Corner push",
+            Self::TrapStepF => "0.1(1) Prepare rook waiting move",
+            Self::TrapWaitF => "0.1(2) Rook waiting move",
             Self::TrapMateF => "0.1(3) Rank mate",
             Self::B1 => "1.1 Half cage now",
             Self::B2 => "1.2 Reach a king-free edge line",
@@ -80,10 +80,10 @@ impl Rule {
             Self::FF6 => "2.F7 Rook waiting move",
             Self::PushR => "2.R5 Check with mate trap",
             Self::PushF => "2.F5 Check with mate trap",
-            Self::WaitR => "2.R5(1) Refusal wait",
-            Self::WaitF => "2.F5(1) Refusal wait",
-            Self::MateR => "2.R5(2) Refusal mate",
-            Self::MateF => "2.F5(2) Refusal mate",
+            Self::WaitR => "2.R5(1) Rook waiting move",
+            Self::WaitF => "2.F5(1) Rook waiting move",
+            Self::MateR => "2.R5(2) File mate",
+            Self::MateF => "2.F5(2) Rank mate",
         }
     }
 }

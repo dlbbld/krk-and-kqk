@@ -17,12 +17,18 @@ Since 2026-11-17 each manoeuvre step of KRK quarter-board and KRK half-board
 begins with a bold name in the instructions, and the program prints that name
 after the step number. The moves of the quarter-board corner mating task are
 **1.1(1)**-**1.1(3)** and **2.1(1)**-**2.1(3)**, after the rule that started
-the task: **Prepare corner push**, **Corner push**, then **Rank mate** or
+the task: **Prepare rook waiting move**, **Rook waiting move**, then **Rank mate** or
 **File mate**. The task's single mating move is step 1 of its own list,
 **1.1(1) Rank mate** or **1.1(1) File mate**. Rules 1.1 and 2.1 label no move
 themselves. Until then the program labelled the first move **1.1** or **2.1
 Stalemate prevention** and the later moves **Quick mating task**; checkers
 written before keep **C1**, **B1** and **Quick** as internal identifiers.
+
+Quarter-board **3.2**, **5.R2** and **5.F2** retain the existing shorthand
+number for their first move. Their move labels now name step 1: **King to
+shrink target**, **Rook waiting move** and **Rook waiting move**, respectively.
+The parent rule headings remain **Shrink with king and rook** and **Wait and
+mate**. The second moves retain **3.2(2)**, **5.R2(2)** and **5.F2(2)**.
 
 Descriptive rule titles, phase numbers, move choices, order, continuations and
 method memory are unchanged. Shared numbers in different methods do not imply

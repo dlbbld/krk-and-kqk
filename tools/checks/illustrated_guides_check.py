@@ -71,6 +71,35 @@ def approved_runtime_match(name, original, current):
     whole-file pair is retained below. Its finishing code is unchanged.
     Earlier scoped body changes retain their exact before/after identities.
     """
+    # Approved 2026-11-17 naming follow-up. Normalize exact quoted labels,
+    # preserving the original source pins and all move-selection code.
+    step_renames = {
+        'src/krk/half.rs': {
+            '0.1(1) Prepare corner push': '0.1(1) Prepare rook waiting move',
+            '0.2(1) Prepare corner push': '0.2(1) Prepare rook waiting move',
+            '0.1(2) Corner push': '0.1(2) Rook waiting move',
+            '0.2(2) Corner push': '0.2(2) Rook waiting move',
+            '2.R5(1) Refusal wait': '2.R5(1) Rook waiting move',
+            '2.F5(1) Refusal wait': '2.F5(1) Rook waiting move',
+            '2.R5(2) Refusal mate': '2.R5(2) File mate',
+            '2.F5(2) Refusal mate': '2.F5(2) Rank mate',
+        },
+        'src/krk/quarter.rs': {
+            '1.1(1) Prepare corner push': '1.1(1) Prepare rook waiting move',
+            '2.1(1) Prepare corner push': '2.1(1) Prepare rook waiting move',
+            '1.1(2) Corner push': '1.1(2) Rook waiting move',
+            '2.1(2) Corner push': '2.1(2) Rook waiting move',
+            '3.2 Shrink with king and rook': '3.2 King to shrink target',
+            '3.2(2) Restore the quarter cage': '3.2(2) Shrink with rook',
+            '5.R2 Wait and mate': '5.R2 Rook waiting move',
+            '5.F2 Wait and mate': '5.F2 Rook waiting move',
+            '5.R2(2) Mate': '5.R2(2) Rank mate',
+            '5.F2(2) Mate': '5.F2(2) File mate',
+        },
+    }
+    for old, new in step_renames.get(name, {}).items():
+        original = original.replace('"'+new+'"', '"'+old+'"')
+        current = current.replace('"'+new+'"', '"'+old+'"')
     # Approved 2026-11-16 article display edits. Normalize only these exact
     # label/comment strings before the existing pinned-source comparison.
     replacements = {}

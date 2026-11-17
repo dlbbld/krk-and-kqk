@@ -55,7 +55,7 @@ Black replies **2... Kd3**.
 
 ### Game 1, move 3: Kb3
 
-**Phase 3 - 3.2: Shrink with king and rook.**
+**Phase 3 - 3.2: King to shrink target.**
 
 ![KRK quarter-board, game 1, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-03.svg)
 
@@ -65,7 +65,7 @@ Black replies **3... Kd2**.
 
 ### Game 1, move 4: Rc4
 
-**Phase 3 - 3.2(2): Restore the quarter cage.**
+**Phase 3 - 3.2(2): Shrink with rook.**
 
 ![KRK quarter-board, game 1, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-04.svg)
 
@@ -75,7 +75,7 @@ Black replies **4... Ke3**.
 
 ### Game 1, move 5: Kc3
 
-**Phase 3 - 3.2: Shrink with king and rook.**
+**Phase 3 - 3.2: King to shrink target.**
 
 ![KRK quarter-board, game 1, move 5; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-05.svg)
 
@@ -85,7 +85,7 @@ Black replies **5... Ke2**.
 
 ### Game 1, move 6: Rd4
 
-**Phase 3 - 3.2(2): Restore the quarter cage.**
+**Phase 3 - 3.2(2): Shrink with rook.**
 
 ![KRK quarter-board, game 1, move 6; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-06.svg)
 
@@ -125,7 +125,7 @@ Black replies **9... Ke1**.
 
 ### Game 1, move 10: Ke3
 
-**Phase 3 - 3.2: Shrink with king and rook.**
+**Phase 3 - 3.2: King to shrink target.**
 
 ![KRK quarter-board, game 1, move 10; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-10.svg)
 
@@ -135,7 +135,7 @@ Black replies **10... Kf1**.
 
 ### Game 1, move 11: Rd2
 
-**Phase 3 - 3.2(2): Restore the quarter cage.**
+**Phase 3 - 3.2(2): Shrink with rook.**
 
 ![KRK quarter-board, game 1, move 11; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-11.svg)
 
@@ -205,7 +205,7 @@ Black replies **17... Kg1**.
 
 ### Game 1, move 18: Rf3
 
-**Phase 5 - 5.R2: Wait and mate.**
+**Phase 5 - 5.R2: Rook waiting move.**
 
 ![KRK quarter-board, game 1, move 18; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-18.svg)
 
@@ -215,7 +215,7 @@ Black replies **18... Kh1**.
 
 ### Game 1, move 19: Rf1#
 
-**Phase 5 - 5.R2(2): Mate.**
+**Phase 5 - 5.R2(2): Rank mate.**
 
 ![KRK quarter-board, game 1, move 19; after checkmate](images/krk-quarter-board/krk-quarter-illustrated-rank-19.svg)
 
@@ -253,7 +253,7 @@ Black replies **2... Kc5**.
 
 ### Game 2, move 3: Kc3
 
-**Phase 3 - 3.2: Shrink with king and rook.**
+**Phase 3 - 3.2: King to shrink target.**
 
 ![KRK quarter-board, game 2, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-03.svg)
 
@@ -263,7 +263,7 @@ Black replies **3... Kb5**.
 
 ### Game 2, move 4: Rd4
 
-**Phase 3 - 3.2(2): Restore the quarter cage.**
+**Phase 3 - 3.2(2): Shrink with rook.**
 
 ![KRK quarter-board, game 2, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-04.svg)
 
@@ -303,7 +303,7 @@ Black replies **7... Ka5**.
 
 ### Game 2, move 8: Kc5
 
-**Phase 3 - 3.2: Shrink with king and rook.**
+**Phase 3 - 3.2: King to shrink target.**
 
 ![KRK quarter-board, game 2, move 8; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-08.svg)
 
@@ -313,7 +313,7 @@ Black replies **8... Ka6**.
 
 ### Game 2, move 9: Rb4
 
-**Phase 3 - 3.2(2): Restore the quarter cage.**
+**Phase 3 - 3.2(2): Shrink with rook.**
 
 ![KRK quarter-board, game 2, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-09.svg)
 
@@ -383,7 +383,7 @@ Black replies **15... Ka7**.
 
 ### Game 2, move 16: Rc6
 
-**Phase 5 - 5.F2: Wait and mate.**
+**Phase 5 - 5.F2: Rook waiting move.**
 
 ![KRK quarter-board, game 2, move 16; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-16.svg)
 
@@ -393,7 +393,7 @@ Black replies **16... Ka8**.
 
 ### Game 2, move 17: Ra6#
 
-**Phase 5 - 5.F2(2): Mate.**
+**Phase 5 - 5.F2(2): File mate.**
 
 ![KRK quarter-board, game 2, move 17; after checkmate](images/krk-quarter-board/krk-quarter-illustrated-file-17.svg)
 
@@ -507,17 +507,17 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 1.1(1) - Prepare corner push | 1.1: the corner mating task before connection |
+| 1.1(1) - Prepare rook waiting move | 1.1: the corner mating task before connection |
 | 1.1(1) - Rank mate | 1.1: the corner mating task's single mating move |
 | 1.2 - Build the quarter cage | Game 1, move 2 |
 | 1.3 - Connect | Game 2, move 1 |
 | 1.4 - Prepare the connection | Game 1, move 1 |
-| 2.1(1) - Prepare corner push | 2.1: the corner mating task after connection |
+| 2.1(1) - Prepare rook waiting move | 2.1: the corner mating task after connection |
 | 2.2 - Build with the rook | Game 2, move 2 |
 | 2.3 - Step the rook off the shared line | 2.3: step off the shared line, in either direction |
 | 3.1 - Shrink | Game 1, move 8 |
-| 3.2 - Shrink with king and rook | Game 1, move 3 |
-| 3.2(2) - Restore the quarter cage | Game 1, move 4 |
+| 3.2 - King to shrink target | Game 1, move 3 |
+| 3.2(2) - Shrink with rook | Game 1, move 4 |
 | 3.3 - King waiting move | Game 1, move 7 |
 | 3.4 - Approach | Game 1, move 9 |
 | 4.R1 - Approach or reach the rook cage lock square | Game 1, move 13 |
@@ -529,11 +529,11 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 4.F3 - King backward step to force shrinking | Game 2, move 10 |
 | 4.F4 - Approach the king cage lock square | Game 2, move 12 |
 | 5.R1 - Mate | 5.R1: mate at once, one-rank quarter cage |
-| 5.R2 - Wait and mate | Game 1, move 18 |
-| 5.R2(2) - Mate | Game 1, move 19 |
+| 5.R2 - Rook waiting move | Game 1, move 18 |
+| 5.R2(2) - Rank mate | Game 1, move 19 |
 | 5.F1 - Mate | 5.F1: mate at once, one-file quarter cage |
-| 5.F2 - Wait and mate | Game 2, move 16 |
-| 5.F2(2) - Mate | Game 2, move 17 |
+| 5.F2 - Rook waiting move | Game 2, move 16 |
+| 5.F2(2) - File mate | Game 2, move 17 |
 
 ## Scope and sources
 

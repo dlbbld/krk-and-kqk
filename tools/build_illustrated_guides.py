@@ -362,19 +362,21 @@ def start_text(board):
 def titles(spec):
     text=(ROOT/'docs/methods'/spec['instruction']).read_text(encoding='utf-8')
     result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
-    result.update({'3.2(2)':'Restore the quarter cage'})
     if spec['method'] == 'queen-quarter':
         # Step 2 of the king-and-queen manoeuvre; the controller's title for it.
         result['3.3(2)'] = 'Restore the quarter cage'
     if spec['method'] == 'quarter':
         # The instructions name each manoeuvre step (2026-11-17).
-        result.update({'5.R2(2)':'Mate','5.F2(2)':'Mate'})
+        result.update({'3.2':'King to shrink target','3.2(2)':'Shrink with rook',
+                       '5.R2':'Rook waiting move','5.F2':'Rook waiting move',
+                       '5.R2(2)':'Rank mate','5.F2(2)':'File mate'})
     if spec['method'] == 'half':
         # The instructions name each manoeuvre step (2026-11-17).
-        result.update({'0.1(1)':'Prepare corner push','0.1(2)':'Corner push','0.1(3)':'Rank mate',
-                       '0.2(1)':'Prepare corner push','0.2(2)':'Corner push','0.2(3)':'File mate'})
+        result.update({'0.1(1)':'Prepare rook waiting move','0.1(2)':'Rook waiting move','0.1(3)':'Rank mate',
+                       '0.2(1)':'Prepare rook waiting move','0.2(2)':'Rook waiting move','0.2(3)':'File mate'})
         for axis in 'RF':
-            result.update({f'2.{axis}5(1)':'Refusal wait',f'2.{axis}5(2)':'Refusal mate'})
+            result.update({f'2.{axis}5(1)':'Rook waiting move',
+                           f'2.{axis}5(2)': 'File mate' if axis == 'R' else 'Rank mate'})
     return result
 
 
@@ -387,7 +389,7 @@ def card_title(card, method, rule_titles):
         return rule_titles[card['rule']]
     # Kings sharing an edge file: the rook mates on Black's king's rank.
     mate = 'Rank mate' if chess.square_file(card['board'].king(chess.WHITE)) in (0, 7) else 'File mate'
-    return 'Corner push' if step[1] == '2' else mate if step[1] == '3' or card['mate'] else 'Prepare corner push'
+    return 'Rook waiting move' if step[1] == '2' else mate if step[1] == '3' or card['mate'] else 'Prepare rook waiting move'
 
 
 def cards_for(game, stem, method, rule_titles):

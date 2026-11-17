@@ -530,9 +530,9 @@ for direction, line in (("R", "rank"), ("F", "file")):
         parent: ("Then after Black's reply, if we still have a "
                  + line + " cage, continue with F" + direction
                  + "1. Otherwise continue with this two-move manoeuvre: "
-                 "1. **Refusal wait.** Move the rook along its " + line + " to the edge " + other
+                 "1. **Rook waiting move.** Move the rook along its " + line + " to the edge " + other
                  + " farthest from Black's king's " + other + ". If it is already on that " + other
-                 + ", move it one square inward instead. 2. **Refusal mate.** After Black's reply, move the rook "
+                 + ", move it one square inward instead. 2. **" + other.capitalize() + " mate.** After Black's reply, move the rook "
                  "along its " + line + " onto Black's king's " + other + ": mate."),
     })
 DOCS = {
@@ -954,8 +954,8 @@ def maneuver_text_problems(name, markdown):
         # Phase zero as two three-move manoeuvres (Daniel, 2026-11-14). 0.2 is
         # 0.1 with rank and file swapped and without the condition.
         rank = ("If the kings share a rank, perform this three-move manoeuvre: "
-                "1. **Prepare corner push.** Move the rook along its file one square further from the kings' rank. "
-                "2. **Corner push.** After Black's reply, move the rook one square along its rank farther "
+                "1. **Prepare rook waiting move.** Move the rook along its file one square further from the kings' rank. "
+                "2. **Rook waiting move.** After Black's reply, move the rook one square along its rank farther "
                 "from Black's king's file. If that would leave the board, move it one "
                 "square the other way instead. 3. **File mate.** After Black's reply, move the rook "
                 "along its rank onto Black's king's file: mate.")
@@ -969,15 +969,15 @@ def maneuver_text_problems(name, markdown):
         return []
     # Rook step worded from the king's line and Black's side (Daniel, 2026-11-14),
     # replacing the corner lookup of 2026-10-26; still read from the current board.
-    required = ("perform this two-move manoeuvre: 1. **King step.** Move our king to the king shrink target. "
-                "2. **Restore the quarter cage.** After Black's reply, if our king is on the rook's rank, move the rook "
+    required = ("perform this two-move manoeuvre: 1. **King to shrink target.** Move our king to the king shrink target. "
+                "2. **Shrink with rook.** After Black's reply, if our king is on the rook's rank, move the rook "
                 "one square along its file towards Black's king's rank. Otherwise move "
                 "the rook one square along its rank towards Black's king's file.")
     problems = [] if required in rule_bullets(markdown).get("R2", "") else ["R2: two-move manoeuvre steps differ"]
     # Wait and mate as one manoeuvre (Daniel, 2026-11-13): no remembered corner.
     for rule, along, edge in (("MR2", "file", "rank"), ("MF2", "rank", "file")):
-        required = (f"Perform this two-move manoeuvre: 1. **Wait.** Move the rook one square along its {along} "
-                    "to the square guarded by our king. 2. **Mate.** After Black's reply, move the rook "
+        required = (f"Perform this two-move manoeuvre: 1. **Rook waiting move.** Move the rook one square along its {along} "
+                    f"to the square guarded by our king. 2. **{edge.capitalize()} mate.** After Black's reply, move the rook "
                     f"along its {along} onto Black's king's {edge}. That is mate.")
         if rule_bullets(markdown).get(rule, "") != required:
             problems.append(f"{rule}: two-move manoeuvre steps differ")

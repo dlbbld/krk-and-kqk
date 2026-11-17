@@ -86,8 +86,8 @@ impl Rule {
             Self::B2 => "2.2 Build with the rook",
             Self::B4 => "2.3 Step the rook off the shared line",
             Self::R1 => "3.1 Shrink",
-            Self::R2 => "3.2 Shrink with king and rook",
-            Self::R2Rook => "3.2(2) Restore the quarter cage",
+            Self::R2 => "3.2 King to shrink target",
+            Self::R2Rook => "3.2(2) Shrink with rook",
             Self::R3 => "3.3 King waiting move",
             Self::R4 => "3.4 Approach",
             // 4.R1/4.F1 is one shrink rule since 2026-11-14: reaching the final
@@ -101,11 +101,11 @@ impl Rule {
             Self::FF4 => "4.F3 King backward step to force shrinking",
             Self::FF5 => "4.F4 Approach the king cage lock square",
             Self::MR1 => "5.R1 Mate",
-            Self::MR2 => "5.R2 Wait and mate",
-            Self::MR2Mate => "5.R2(2) Mate",
+            Self::MR2 => "5.R2 Rook waiting move",
+            Self::MR2Mate => "5.R2(2) Rank mate",
             Self::MF1 => "5.F1 Mate",
-            Self::MF2 => "5.F2 Wait and mate",
-            Self::MF2Mate => "5.F2(2) Mate",
+            Self::MF2 => "5.F2 Rook waiting move",
+            Self::MF2Mate => "5.F2(2) File mate",
         }
     }
 }
@@ -127,16 +127,16 @@ pub struct Play {
 /// A connected rook is always on the kings' line or next to it, so 2.1 never
 /// reaches the task's single mating move.
 pub const TASK_LABELS_C1: [&str; 6] = [
-    "1.1(1) Prepare corner push",
-    "1.1(2) Corner push",
+    "1.1(1) Prepare rook waiting move",
+    "1.1(2) Rook waiting move",
     "1.1(3) Rank mate",
     "1.1(3) File mate",
     "1.1(1) Rank mate",
     "1.1(1) File mate",
 ];
 pub const TASK_LABELS_B1: [&str; 4] = [
-    "2.1(1) Prepare corner push",
-    "2.1(2) Corner push",
+    "2.1(1) Prepare rook waiting move",
+    "2.1(2) Rook waiting move",
     "2.1(3) Rank mate",
     "2.1(3) File mate",
 ];
@@ -152,16 +152,16 @@ fn task_label(from_b1: bool, step: u8, king: u8, rook: u8) -> &'static str {
         (rank_of(rook) - rank_of(king)).abs() <= 1
     };
     match (from_b1, step, near, rank_mate) {
-        (false, 1, true, _) => "1.1(1) Prepare corner push",
+        (false, 1, true, _) => "1.1(1) Prepare rook waiting move",
         (false, 1, false, true) => "1.1(1) Rank mate",
         (false, 1, false, false) => "1.1(1) File mate",
-        (false, 2, _, _) => "1.1(2) Corner push",
+        (false, 2, _, _) => "1.1(2) Rook waiting move",
         (false, _, _, true) => "1.1(3) Rank mate",
         (false, _, _, false) => "1.1(3) File mate",
-        (true, 1, true, _) => "2.1(1) Prepare corner push",
+        (true, 1, true, _) => "2.1(1) Prepare rook waiting move",
         (true, 1, false, true) => "2.1(1) Rank mate",
         (true, 1, false, false) => "2.1(1) File mate",
-        (true, 2, _, _) => "2.1(2) Corner push",
+        (true, 2, _, _) => "2.1(2) Rook waiting move",
         (true, _, _, true) => "2.1(3) Rank mate",
         (true, _, _, false) => "2.1(3) File mate",
     }

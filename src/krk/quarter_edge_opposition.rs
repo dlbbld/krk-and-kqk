@@ -116,7 +116,7 @@ impl Play {
                 .into_iter()
                 .map(|movement| Action {
                     movement,
-                    label: "3.2(2) Restore the quarter cage",
+                    label: "3.2(2) Shrink with rook",
                     next: Self::default_state(),
                 })
                 .collect();

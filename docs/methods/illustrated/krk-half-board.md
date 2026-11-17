@@ -339,7 +339,7 @@ Black replies **1... Ka4**.
 
 ### Game 4, move 2: Rg5
 
-**Phase 2 - 2.R5(1): Refusal wait.**
+**Phase 2 - 2.R5(1): Rook waiting move.**
 
 ![KRK half-board, game 4, move 2; White to move](images/krk-half-board/krk-half-illustrated-rank-refusal-02.svg)
 
@@ -349,7 +349,7 @@ Black replies **2... Ka3**.
 
 ### Game 4, move 3: Ra5#
 
-**Phase 2 - 2.R5(2): Refusal mate.**
+**Phase 2 - 2.R5(2): File mate.**
 
 ![KRK half-board, game 4, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-rank-refusal-03.svg)
 
@@ -415,7 +415,7 @@ Black replies **1... Kd1**.
 
 ### Game 6, move 2: Re7
 
-**Phase 2 - 2.F5(1): Refusal wait.**
+**Phase 2 - 2.F5(1): Rook waiting move.**
 
 ![KRK half-board, game 6, move 2; White to move](images/krk-half-board/krk-half-illustrated-file-refusal-02.svg)
 
@@ -425,7 +425,7 @@ Black replies **2... Kc1**.
 
 ### Game 6, move 3: Re1#
 
-**Phase 2 - 2.F5(2): Refusal mate.**
+**Phase 2 - 2.F5(2): Rank mate.**
 
 ![KRK half-board, game 6, move 3; after checkmate](images/krk-half-board/krk-half-illustrated-file-refusal-03.svg)
 
@@ -491,8 +491,8 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 0.1(1) - Prepare corner push | 0.1: stalemate prevention with the kings sharing a file |
-| 0.2(1) - Prepare corner push | 0.2: stalemate prevention first, although a file cage exists |
+| 0.1(1) - Prepare rook waiting move | 0.1: stalemate prevention with the kings sharing a file |
+| 0.2(1) - Prepare rook waiting move | 0.2: stalemate prevention first, although a file cage exists |
 | 1.1 - Half cage now | Game 1, move 3 |
 | 1.2 - Reach a king-free edge line | Game 1, move 1 |
 | 1.3 - Go to a corner | Game 1, move 2 |
@@ -502,8 +502,8 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 | 2.R3 - Evade rook | Game 1, move 10 |
 | 2.R4 - Check in king opposition | Game 1, move 12 |
 | 2.R5 - Check with mate trap | Game 3, move 1 |
-| 2.R5(1) - Refusal wait | Game 4, move 2 |
-| 2.R5(2) - Refusal mate | Game 4, move 3 |
+| 2.R5(1) - Rook waiting move | Game 4, move 2 |
+| 2.R5(2) - File mate | Game 4, move 3 |
 | 2.R6 - King approach | Game 1, move 4 |
 | 2.R7 - Rook waiting move | Game 1, move 7 |
 | 2.F1 - Tighten the file cage | Game 2, move 8 |
@@ -511,8 +511,8 @@ The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, th
 | 2.F3 - Evade rook | Game 2, move 10 |
 | 2.F4 - Check in king opposition | Game 2, move 12 |
 | 2.F5 - Check with mate trap | Game 5, move 1 |
-| 2.F5(1) - Refusal wait | Game 6, move 2 |
-| 2.F5(2) - Refusal mate | Game 6, move 3 |
+| 2.F5(1) - Rook waiting move | Game 6, move 2 |
+| 2.F5(2) - Rank mate | Game 6, move 3 |
 | 2.F6 - King approach | Game 2, move 4 |
 | 2.F7 - Rook waiting move | Game 2, move 7 |
 

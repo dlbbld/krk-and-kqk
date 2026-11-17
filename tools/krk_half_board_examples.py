@@ -198,7 +198,7 @@ def generate():
         if s['id'].startswith('z1-'):
             move=chess.Move.from_uci(s['first'])
             printed=subprocess.check_output([str(BIN),'--half','moves',s['fen']],text=True)
-            label = '0.2(1) Prepare corner push' if s['id']=='z1-rank' else '0.1(1) Prepare corner push'
+            label = '0.2(1) Prepare rook waiting move' if s['id']=='z1-rank' else '0.1(1) Prepare rook waiting move'
             assert printed.strip()==s['fen']+' | '+move.uci()+' | '+label
             initial_options[s['id']]=[dict(uci=move.uci(),san=board.san(move),hold=0)]
             check_first(g,move,0)

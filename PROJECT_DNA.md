@@ -2,6 +2,20 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Manoeuvre step naming alignment, 2026-11-17
+
+Daniel approved consistent names across the two KRK methods. Three-move
+corner manoeuvres use **Prepare rook waiting move**, **Rook waiting move**,
+then **Rank mate** or **File mate**. Half-board 2.R5's refusal continuation
+uses **Rook waiting move**, **File mate**; 2.F5 uses **Rook waiting move**,
+**Rank mate**. Quarter-board 3.2 uses **King to shrink target**, **Shrink with
+rook**. Quarter-board 5.R2 uses **Rook waiting move**, **Rank mate**; 5.F2 uses
+**Rook waiting move**, **File mate**. Rank/file names identify the line on
+which the rook gives mate, not its direction of travel or the selected play.
+This supersedes the earlier step names without changing the moves, rule
+headings or numbering. The [alignment record](decisions/manoeuvre-step-name-alignment-2026-11-17.md)
+records implementation and verification.
+
 ## Gemini high-level review follow-up, 2026-11-17
 
 Daniel approved three KRK half-board editorial improvements: explicitly describe

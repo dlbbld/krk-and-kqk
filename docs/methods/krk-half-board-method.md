@@ -144,9 +144,9 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 - **0.1 Stalemate prevention - sharing a file.** If the kings share a file,
   perform this three-move manoeuvre:
 
-  1. **Prepare corner push.** Move the rook along its rank one square further
+  1. **Prepare rook waiting move.** Move the rook along its rank one square further
      from the kings' file. *
-  2. **Corner push.** After Black's reply, move the rook one square along its
+  2. **Rook waiting move.** After Black's reply, move the rook one square along its
      file farther from Black's king's rank. If that would leave the board,
      move it one square the other way instead. *
   3. **Rank mate.** After Black's reply, move the rook along its file onto
@@ -154,9 +154,9 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 - **0.2 Stalemate prevention - sharing a rank.** Perform
   this three-move manoeuvre:
 
-  1. **Prepare corner push.** Move the rook along its file one square further
+  1. **Prepare rook waiting move.** Move the rook along its file one square further
      from the kings' rank. *
-  2. **Corner push.** After Black's reply, move the rook one square along its
+  2. **Rook waiting move.** After Black's reply, move the rook one square along its
      rank farther from Black's king's file. If that would leave the board,
      move it one square the other way instead. *
   3. **File mate.** After Black's reply, move the rook along its rank onto
@@ -223,10 +223,10 @@ make a move.
   onto Black's king's rank to check - Then after Black's reply, if we still have a rank
   cage, continue with 2.R1. Otherwise continue with this two-move manoeuvre:
 
-  1. **Refusal wait.** Move the rook along its rank to the edge file farthest
+  1. **Rook waiting move.** Move the rook along its rank to the edge file farthest
      from Black's king's file. If it is already on that file, move it one
      square inward instead. *
-  2. **Refusal mate.** After Black's reply, move the rook along its rank onto
+  2. **File mate.** After Black's reply, move the rook along its rank onto
      Black's king's file: mate. *
 - **2.R6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
@@ -258,10 +258,10 @@ make a move.
   onto Black's king's file to check - Then after Black's reply, if we still have a file
   cage, continue with 2.F1. Otherwise continue with this two-move manoeuvre:
 
-  1. **Refusal wait.** Move the rook along its file to the edge rank farthest
+  1. **Rook waiting move.** Move the rook along its file to the edge rank farthest
      from Black's king's rank. If it is already on that rank, move it one
      square inward instead. *
-  2. **Refusal mate.** After Black's reply, move the rook along its file onto
+  2. **Rank mate.** After Black's reply, move the rook along its file onto
      Black's king's rank: mate. *
 - **2.F6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that

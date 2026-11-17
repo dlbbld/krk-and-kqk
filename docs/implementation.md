@@ -191,7 +191,7 @@ For quarter-board play, initialise `Play::new` once and call
 Quick task when required. 1.1 and 2.1, both named Stalemate prevention, start
 the task when corner opposition applies. `play.labelled_moves` returns the
 same moves with their public label: a task move is labelled by the rule that
-started the task and its step, for example `1.1(2) Corner push`. Once Quick starts, the method continues it through mate, including
+started the task and its step, for example `1.1(2) Rook waiting move`. Once Quick starts, the method continues it through mate, including
 positions outside its entry geometry. It supplies the prescribed rook move:
 mate immediately from a sufficiently distant file/rank, or place the rook two
 files/ranks inward, make its one-square waiting move, and mate. Our king stays
