@@ -1,7 +1,8 @@
 # Gemini high-level review of KRK quarter-board
 
-Status: initial independent reading and implementation running. No findings
-or completed independent measurements are claimed at this checkpoint.
+Status: initial independent implementation frozen; verification-machinery
+follow-up running. Exhaustive measurement has not started. Initial text and
+companion findings are provisional, not adopted corrections.
 
 Daniel requested this review on 2026-11-17 after the quick integration check
 of the accepted Grok follow-ups. Candidate: `d27452c` on
@@ -69,3 +70,37 @@ freeze its outputs and compare per-start.tsv and reached.tsv with the
 author's graph. Obtain Gemini's final assessment from its own frozen results
 without supplying the author comparison. Findings remain proposals pending
 Daniel's decision.
+
+## Initial checkpoint and verifier audit, 2026-11-17
+
+Gemini finished the first execution at 13:52 UTC (14:52 Zurich), after about
+58 minutes. The seven saved artifacts were frozen in commit `b5e8127` before
+any exhaustive execution. The
+[initial manifest](evidence/gemini-high-level-krk-quarter-2026-11-17/initial-implementation/manifest.json)
+records their SHA-256 hashes; every original packet input is unchanged.
+The initial access-event record contains tool metadata, not private reasoning.
+
+The coordinator independently reran Gemini's seven self-tests, its companion
+checker and its 25-start smoke check in a network-disabled namespace. They
+pass: all ten companion games replay, the SVG checker processes all 47
+diagrams, and the smoke check caches 8,675 states. These bounded checks do
+not establish exhaustive correctness or validate every prose finding.
+
+Inspection found a verification defect and related accounting gaps before
+the full run. The retained
+[cache control](evidence/gemini-high-level-krk-quarter-2026-11-17/cache-control.json)
+uses the six-move position from Gemini's own self-test. Evaluating it with
+48 White moves already spent correctly fails the fifty-move bound; then
+evaluating it as a fresh start with the same cache incorrectly fails with
+no failure category, while a fresh verifier succeeds with length six. This
+is a verifier-cache defect, not a finding against the chess method.
+
+The coordinator also identified that global repetition findings were not
+fed back into per-start success/exports, empty-choice reached boards could
+be omitted, and witness FENs could name a reached position while their move
+prefix began at another root. The
+[follow-up prompt](evidence/gemini-high-level-krk-quarter-2026-11-17/verification-followup-prompt.txt)
+requests a separate v2 verifier and controls addressing these issues.
+Gemini must preserve its original artifacts and method selector, and stop
+before exhaustive execution for another source freeze. No author results,
+Grok findings or intended method resolutions were supplied in this follow-up.
