@@ -68,6 +68,23 @@ the final written assessment without giving the reviewer author code or
 results. Findings remain proposals for Daniel; no method change is authorized
 by this review.
 
+## Verifier completion checkpoints
+
+Version two is retained at `48b72f1`, including its 100-start smoke outputs.
+It corrects the direct 51st-move defect and tests the actual measured engine.
+The coordinator did not clear it for exhaustive execution: its longest-line
+witness was still a one-move placeholder, some controls advertised failure
+or nonzero-audit coverage without exercising those conditions, audit counts
+counted events rather than affected starts, and full-run progress and exact-sum
+outputs were incomplete. These are verifier defects, not method findings.
+
+A further same-context request asks Gemini to finish the witnesses, all-category
+failure/audit accounting, substantive controls and incremental outputs in a
+separate version three. The selector and earlier checkpoints remain frozen.
+The [request](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/verification-v3-prompt.txt)
+contains only coordinator inspection of its independent verifier, not author
+implementation or results. No exhaustive result is claimed yet.
+
 ## Initial checkpoint and measurement-engine audit
 
 The initial eight artifacts were frozen as `f1b43b1`; the

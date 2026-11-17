@@ -13,7 +13,9 @@ program, whose full-run/export entry point is incomplete. A direct control
 also exposes an incorrect fifty-move-boundary result. A same-context
 follow-up requests a complete corrected engine and controls of that engine,
 preserving the initial chess selector. These are verifier issues, not a
-method correction. No completed findings or exhaustive measurements are
+method correction. Version two is frozen in `48b72f1`; a further verifier
+follow-up addresses placeholder witnesses, non-exercising controls and
+incomplete audit accounting/output. No completed findings or exhaustive measurements are
 claimed yet. The [permanent record](../../decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
 retains the boundary, model, inputs and launch records. This is a high-level
 development review, not an instruction-first publication verdict.
