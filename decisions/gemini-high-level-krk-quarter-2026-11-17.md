@@ -1,9 +1,10 @@
 # Gemini high-level review of KRK quarter-board
 
-Status: corrected v3 verifier frozen and coordinator controls passed;
-exhaustive measurement running. Initial text and companion findings are
-provisional, not adopted corrections. This is an Argon High review continued
-with the approved Flash High fallback after quota exhaustion.
+Status: complete. Exhaustive execution and author comparison pass; Gemini's
+final written assessment is retained with coordinator qualifications below.
+No method change is proposed or adopted. Editorial suggestions remain for
+Daniel's decision. This is an Argon High review continued with the approved
+Flash High fallback after quota exhaustion.
 
 Daniel requested this review on 2026-11-17 after the quick integration check
 of the accepted Grok follow-ups. Candidate: `d27452c` on
@@ -166,3 +167,97 @@ only those outputs read-only to the same Gemini Flash High conversation
 for final assessment. It stops on a failed/incomplete run and does not
 publish a verdict or start another method. Its live status is
 `coordinator/assessment-pipeline-status.json` under the run directory.
+
+## Completed measurement and comparison
+
+The exhaustive run ended at 17:57 UTC (18:57 Zurich) and the final written
+assessment at 18:03 UTC (19:03 Zurich), on 2026-11-17. The
+[frozen results](evidence/gemini-high-level-krk-quarter-2026-11-17/full-v3/manifest.json)
+retain source identities, original logs, worker summary and lossless gzip
+copies of both result tables with raw-file hashes. The coordinator again
+reconstructed the Python source from `9719634` and checked byte equality at
+recording time. All original packet inputs remained unchanged.
+
+- Legal starts and universally mating starts: 175,168 each.
+- Maximum permitted length: 36 White moves. Exact sum of per-start longest
+  lines: 4,363,236; mean: 24.908864633 White moves.
+- Reached states: 176,672 resolved White method states, 289,888 incoming
+  White method states and 175,168 distinct White-to-move boards. These are
+  different counting conventions, not interchangeable totals.
+- Failed starts, instruction gaps, one-move violations, continuation
+  violations and threefold repetition: zero. Twofold repetition is possible.
+- Actual exhaustive worker time: 2,761.48 seconds (about 46 minutes);
+  peak worker RSS: 2,073.77 MiB. The outer runner's small RSS field is not
+  the worker's peak. The prior estimates were substantially too low.
+
+The [comparison](evidence/gemini-high-level-krk-quarter-2026-11-17/full-v3/comparison.json)
+against the author graph of candidate `d27452c`, runtime
+`f22ca3c8c77ccf8d`, agrees for every starting position's move set and longest
+length, all 508,056 board/move pairs and all rule numbers. This compares
+board projections, not equivalence of the two memory-state representations.
+The maximum was disclosed in the companion under Daniel's allowance, so
+agreement on that figure is not blind.
+
+## Final written findings and coordinator disposition
+
+The [final reports](evidence/gemini-high-level-krk-quarter-2026-11-17/final-assessment/manifest.json)
+are preserved unchanged. Gemini received only its own frozen outputs and
+the original packet for this assessment, not the author graph or comparison.
+It reports no unresolved instruction gap and retracts its initial claims
+that the guarded-rook overview caption and invalid-cage shading contradict
+the instructions. The coordinator supports the following modest proposals:
+
+- **GQH-1: check signs in alternative-move prose.** Use `Rd3+` in Game 2,
+  move 1, and `Ra2+` in the longest game's move-2 annotation. These are
+  notation corrections; actual PGN moves and permitted choices are correct.
+- **GQH-2: make Phase 4 memory visible in the companion.** At Game 1,
+  move 12, state that the rook/king cage lock squares are fixed as f2/g3;
+  at Game 2, move 10, use b6/c7. They stay fixed throughout the phase.
+  The instructions already state this; the proposal only explains their use.
+- **GQH-3: optional focused coverage.** The most useful additional example
+  would show the two possible continuations after rule 2.3, especially a
+  Black reply that itself leaves a valid quarter cage. The initial report
+  supplies concrete games. Adding every suggested example is unnecessary.
+
+Discussion points, not established errors:
+
+- Keep the invalid 2x2 quarter-cage shading; it illustrates the block that
+  the accompanying text explicitly calls invalid.
+- The overview caption describes a position with a guarded rook. It is
+  not the formal cage definition and need not be expanded into one.
+- The green-ring legend may be shortened for clarity, but "only when"
+  does not mean "whenever". The final reviewer suggestion that rings never
+  coincide with an arrow destination is false: 4.R1/4.F1 also use rings,
+  including a move reaching the rook cage lock square. Do not adopt that
+  proposed replacement as written.
+- The two `1.1(1)` labels identify the first move of different corner-task
+  branches and include different step names. The shorthand `3.2`, `5.R2`,
+  `5.F2` for first steps is an explicitly adopted convention documented in
+  the rule-numbering guide. Gemini's "verified editorial error" label is
+  too strong; explain or revise the convention only if Daniel wants it.
+- "Shared line", "kings' edge file/rank" and ordinary king attacks are
+  settled by the rule bodies and chess context. No extra playing definition
+  was necessary for the independent implementation.
+- Additional diagrams for all king-waiting/approach cases, another longest
+  start, or systematic branching examples are optional coverage choices.
+  Showing one longest game does not assert that its start is unique.
+
+Qualifications on the retained prose: the final report mislocates the 3.3
+caption (the main examples are Game 1 move 7 and Game 2 move 5, not move 2).
+The assertion of complete text self-sufficiency is the reviewer's reported
+experience, not an instruction-only test: explanations and examples were
+available from the outset. The automated SVG check parses all diagrams but
+does not independently prove every visual/legend claim; retain the distinction
+between the reviewer's manual claims and executable checks. The final report's
+speculation about runtime causes, repetition mechanisms and comparative
+tablebase efficiency is not adopted as measured evidence. No claim of human
+usability or publication readiness follows from this review.
+
+The coordinator also replayed the 36-move witness with the unchanged
+independent selector and checked its rule labels and board history. The
+[bounded report check](evidence/gemini-high-level-krk-quarter-2026-11-17/full-v3/coordinator-witness-and-caption-check.json)
+corrects a new factual error in final companion Example 2: from White king
+a1, rook c2, Black king d3, `Ra2` permits a longest line of 33 moves but
+`Rb2` permits 32, not 33 under both choices. The per-start maximum of 33 is
+correct. Distinguish ties between permitted moves from equal remaining
+mate lengths. This reporting error does not change the exhaustive tables.

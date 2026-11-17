@@ -42,14 +42,12 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
 ## Existing publication and method work
 
-- [ ] Complete the Gemini high-level review of KRK quarter-board launched
-  on 2026-11-17 for candidate `d27452c`: freeze the independent implementation
-  and verification source before exhaustive execution, check its controls,
-  retain exact-source results, compare both result tables and receive the
-  final written assessment. Keep the author graph and Grok findings outside
-  the reviewer workspace. The [run record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
-  identifies the isolated session and frozen inputs. No method change is
-  authorized by a review finding.
+- [ ] Obtain Daniel's decision on Gemini quarter-board review proposals:
+  GQH-1 adds missing check signs to two alternative-move annotations; GQH-2
+  states fixed cage lock squares at Phase 4 entry in both main companion
+  games; optional GQH-3 illustrates rule 2.3's differing continuations after
+  Black's reply. The completed [review record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
+  gives the evidence and discussion points. No change is adopted yet.
 - [ ] After the KRK quarter-board Gemini high-level review is complete, run
   the authorized high-level independent Gemini review of KQK Knight Follow
   in a new isolated workspace and fresh conversation. Daniel requested this

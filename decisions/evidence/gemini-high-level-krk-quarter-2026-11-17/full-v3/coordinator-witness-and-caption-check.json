@@ -1,0 +1,7 @@
+{
+  "source_commit": "9719634ec0a2929fadb5a66f1d7e8e01f0583a41",
+  "code": "import json,chess\nimport krk_method as m\np=json.load(open('/work/progress.json')); b=chess.Board(p['max_L_start_fen']); st=m.MemoryState()\nfor ws,rule,bs in p['longest_line']:\n move=b.parse_san(ws);d=m.choose_white_moves(b,st);c=[c for c in d.choices if c.move==move and c.rule_number==rule];assert c,(ws,rule,b.fen());st=c[0].next_state;b.push(move);assert not b.is_repetition(3)\n if bs:b.push_san(bs);assert not b.is_repetition(3)\nassert b.is_checkmate() and len(p['longest_line'])==p['max_L']\nprint('Longest witness replay: PASS',len(p['longest_line']))\nimport verify_krk_v3 as v\nbt=v.board_to_tuple(chess.Board('8/8/8/8/8/3k4/2R5/K7 w - - 0 1')); eng=v.VerificationEngine();ev=eng.evaluate_state(bt,m.MemoryState());board=v.tuple_to_board(bt)\nfor c in m.choose_white_moves(board).choices:\n after=board.copy();after.push(c.move);lens=[]\n for reply in list(after.legal_moves):\n  child=after.copy();child.push(reply);lens.append(eng.evaluate_state(v.board_to_tuple(child),c.next_state).max_white_moves+1)\n print('Final example 2 branch:',board.san(c.move),max(lens))\n",
+  "exit_code": 0,
+  "stdout": "Longest witness replay: PASS 36\nFinal example 2 branch: Rb2 32\nFinal example 2 branch: Ra2 33\n",
+  "stderr": ""
+}

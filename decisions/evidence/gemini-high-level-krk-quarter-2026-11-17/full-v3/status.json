@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "runner_pid": 455,
+  "started_utc": "2026-11-17T17:11:09.724676+00:00",
+  "source_commit": "9719634ec0a2929fadb5a66f1d7e8e01f0583a41",
+  "source_sha256": {
+    "krk_method.py": "66fefe495f6d328a42518d0dd875ea0f202a3f7cd3875edd0308370504b743f6",
+    "verify_krk_v3.py": "fc5baa0c402d5018db08c2a1c58f95a92dcdbe21dabb990b7926ec72c047a2fe",
+    "test_controls_v3.py": "658cafbf1d6156d59ce4529c13408d3d48d1921c9243d670e0a5fe94d9c74894"
+  },
+  "command": [
+    "python3",
+    "/work/verify_krk_v3.py",
+    "--full-run"
+  ],
+  "coordinator_execution": true,
+  "memory_limit_bytes": 5905580032,
+  "process_pid": 456,
+  "exit_code": 0,
+  "ended_utc": "2026-11-17T17:57:14.868180+00:00",
+  "peak_rss_kib": 12660,
+  "source_unchanged": true,
+  "outputs_sha256": {
+    "progress.json": "4dee22bf15ffcb443830aa8d9958b036d77adf00a91cbce367379db36dc834a3",
+    "prompt.md": "878f61921918a4ebae12f80170142c7104615719c2bedb7e76beba96ac8afc44",
+    "reading.md": "57acdbd617bddb861de93b88e484ea9946378f7192e756c53a85bdf5e720373b",
+    "companion-review.md": "9ed61654f0ce9eb302985a19afbec07286eb35dd32df1d6c260f85224e7bc900",
+    "text-gaps.md": "7fc040fece5933ce67a535b5463e7ea91734f1f55c9ac1e7229d6a3a453a4e36",
+    "run-plan.md": "cde9be113535608acb35ad1565f5f15bdaf24845605723c3e3e6a2be392d85a6",
+    "access.md": "13a3d06a61d0ef0fe6055b6617ce2142cdba2c79eff65c6b13748a972c05c965",
+    "method.md": "3af69af23803a16061a42e24fedf1d8dcd1461bad6bf34faae0e7a24d515ca03",
+    "access-followup.md": "e8472a2bd75b6ccfe724e32c8d8b1a5848074b371d3c29f4094883d2da9f056a",
+    "verification-followup.md": "f6e9d54019b9db259e5a7f9385b985cc7fd5cec0897658596902009512ede723",
+    "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+    "reached.tsv": "c2cb2ae2e4a9d7b172820dedae30f85304663c6959584b3da61e4cee943389f1"
+  }
+}
