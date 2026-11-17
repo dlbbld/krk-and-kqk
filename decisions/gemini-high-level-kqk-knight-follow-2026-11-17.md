@@ -1,7 +1,8 @@
 # Gemini high-level review of KQK Knight Follow
 
-Status: initial independent reading and implementation running. No completed
-measurement or final assessment is claimed at this checkpoint.
+Status: initial independent implementation frozen; same-context verifier
+completion/correction running. No exhaustive measurement or final assessment
+is claimed at this checkpoint.
 
 Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
@@ -66,3 +67,29 @@ exhaustive verification, retain results, compare both result tables and obtain
 the final written assessment without giving the reviewer author code or
 results. Findings remain proposals for Daniel; no method change is authorized
 by this review.
+
+## Initial checkpoint and measurement-engine audit
+
+The initial eight artifacts were frozen as `f1b43b1`; the
+[manifest](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/initial-implementation/manifest.json)
+records byte hashes and confirms all supplied packet inputs are unchanged.
+Gemini reports replaying all ten companion games and inspecting 34 SVGs.
+Its initial reports and access events remain immutable. Their wording
+observations are provisional until the final assessment and coordinator
+disposition.
+
+The coordinator found that `verify_controls.py` tests a different search
+engine from `measure.py`, and that the latter's non-smoke entry point only
+prints that measurement is scheduled; it cannot yet produce the required
+full-run outputs. A [direct control](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/measurement-boundary-control.json)
+of the actual measurement engine incorrectly accepts a mating White move
+after 50 White moves have already been spent. Inspection also found
+cache/history, Black-turn repetition counting, cached audit propagation,
+branch completeness and export/witness concerns.
+
+The [follow-up](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/verification-followup-prompt.txt)
+asks the same isolated Flash High session to preserve its selector and
+initial artifacts, implement a complete `measure_v2.py`, and supply controls
+that import the actual measured engine. It stops before full execution for
+another source freeze. These are measurement-program defects, not evidence
+of a faulty chess method. No author program, graph or prior review was supplied.

@@ -7,8 +7,13 @@ standing-approved fallback because Argon's quota is exhausted. The packet
 contains 47 frozen files and no previous review, author code or author graph.
 The longest-defence disclosure follows Daniel's high-level allowance.
 
-Initial reading and implementation are in progress. Exact source will be
-frozen before exhaustive execution. No completed findings or measurements
-are claimed yet. The [permanent record](../../decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
+Initial reading and implementation are frozen in `f1b43b1`. The coordinator
+found that the controls test a different engine from the proposed exhaustive
+program, whose full-run/export entry point is incomplete. A direct control
+also exposes an incorrect fifty-move-boundary result. A same-context
+follow-up requests a complete corrected engine and controls of that engine,
+preserving the initial chess selector. These are verifier issues, not a
+method correction. No completed findings or exhaustive measurements are
+claimed yet. The [permanent record](../../decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
 retains the boundary, model, inputs and launch records. This is a high-level
 development review, not an instruction-first publication verdict.
