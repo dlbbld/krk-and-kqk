@@ -41,7 +41,15 @@ Its coordinator status file is live; repository snapshots are historical.
 Credentials and private model reasoning are excluded from repository evidence.
 The coordinator scripts and exact prompts are retained in the evidence tree.
 
-Pending: frozen initial interpretation and implementation; games and player
+The [initial prose account](evidence/gemini-krk-half-review-2026-11-18/reading-account/manifest.json)
+is frozen before enabling terminal execution. It includes unverified alleged
+stalemates and hypothetical boundary concerns, not established method failures.
+The next prompt asks the same reviewer to implement literally and check its own
+claims using ordinary chess mechanics, preserving corrections as a separate
+erratum. No intended resolution or author evidence is supplied. The reviewer's
+UTC date is November 17; the coordinator's Zurich review date is November 18.
+
+Pending: frozen independent implementation; games and player
 burden account; independently derived measurement with committed harness and
 controls; frozen results; later full paired-state comparison and final Gemini
 assessment. Practical usability remains untested. This review does not itself

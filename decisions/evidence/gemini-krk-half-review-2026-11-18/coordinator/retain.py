@@ -8,7 +8,11 @@ if not (e/'packet').exists():shutil.copytree(local/'packet',e/'packet')
 (e/'coordinator').mkdir(exist_ok=True)
 for p in local.glob('*.py'):shutil.copyfile(p,e/'coordinator'/p.name)
 for name in ('environment.json','isolation-probe.json','model-inventory.txt','launch-prompt.txt','argon-status.json','argon-launch-command.json','launch-command.json'):
- shutil.copyfile(c/name,e/name)
+ if not (e/name).exists():shutil.copyfile(c/name,e/name)
+for p in c.glob('*-prompt.txt'):
+ if not (e/p.name).exists():shutil.copyfile(p,e/p.name)
+if not (e/'argon-provider-error.log').exists():
+ shutil.copyfile(r/'private/argon-stderr.log',e/'argon-provider-error.log')
 if len(sys.argv)==1:sys.exit()
 label=sys.argv[1];stage=c/'status.json'
 status=json.loads(stage.read_text());assert status.get('exit_code')==0,status
