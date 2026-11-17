@@ -23,7 +23,7 @@ These games use the core method and keep the chosen direction.
 
 The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero, rule 1.4 and an interior opposition check.
 
-Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
+Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown after the short entry cases.
 
 ## Game 1: Rank play: the horizontal fence
 
@@ -484,6 +484,18 @@ Only a rank cage exists, so select rank play. The kings are in opposition. Ra7+ 
 **Complete line:** 1. Ra7+ Kc8 2. Kd6 Kd8 3. Ra8# 1-0
 
 [Annotated PGN](../examples/krk-half-illustrated-interior-check.pgn)
+
+## The longest defence: 37 White moves
+
+White king a1, rook c1; Black king b3. White to move.
+
+![The longest defence: 37 White moves; White to move](images/krk-half-board/krk-half-illustrated-longest-01.svg)
+
+Rc2 would build a rank cage, but Black's king could capture the rook there. Rh1 reaches a king-free edge file. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered.
+
+**Complete line, with the rule of each White move:** 1. Rh1 (1.2) Kc2 2. Rb1 (1.1) Kd2 3. Rb8 (2.F2) Kc3 4. Ka2 (2.F6) Kc4 5. Ka3 (2.F6) Kc5 6. Ka4 (2.F6) Kc6 7. Ka5 (2.F6) Kc7 8. Rb1 (2.F3) Kc6 9. Rb2 (2.F7) Kc5 10. Rc2+ (2.F4) Kd4 11. Kb5 (2.F6) Kd3 12. Rc8 (2.F3) Kd2 13. Kb4 (2.F6) Kd3 14. Rc7 (2.F7) Kd2 15. Kb3 (2.F6) Kd3 16. Rd7+ (2.F4) Ke4 17. Kc4 (2.F6) Ke5 18. Rd1 (2.F7) Ke6 19. Kc5 (2.F6) Ke5 20. Re1+ (2.F4) Kf4 21. Kd5 (2.F6) Kf3 22. Kd4 (2.F6) Kf2 23. Re8 (2.F3) Kf3 24. Re7 (2.F7) Kf2 25. Kd3 (2.F6) Kf3 26. Rf7+ (2.F4) Kg4 27. Ke4 (2.F6) Kg5 28. Rf1 (2.F7) Kg6 29. Ke5 (2.F6) Kg5 30. Rg1+ (2.F4) Kh4 31. Kf5 (2.F6) Kh3 32. Kf4 (2.F6) Kh2 33. Rg8 (2.F3) Kh1 34. Kf3 (2.F6) Kh2 35. Rg7 (2.F7) Kh1 36. Kf2 (2.F6) Kh2 37. Rh7# (2.F4)
+
+[Annotated PGN](../examples/krk-half-illustrated-longest.pgn)
 
 ## Rule map
 

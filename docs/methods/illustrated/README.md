@@ -14,8 +14,11 @@ exact playing instructions remain authoritative; the companions add no rule.
 | KQK half-board | [Illustrated guide](kqk-half-board.md) | [PDF](../../../output/pdf/kqk-half-board-illustrated.pdf) |
 
 These are development companions. Practical usability has not been tested.
-Black's replies are selected to illustrate rules, not to claim longest defence
-or optimal play. Every main line and supplementary entry case has a complete
+In the walkthroughs and short entry cases, Black's replies are selected to
+illustrate rules, not to claim longest defence or optimal play. The three
+article methods also have separately labelled longest-defence sections.
+These show a longest permitted line across all allowed White choices and
+legal Black replies, not optimal White play. Every example has a complete
 annotated PGN in [the examples folder](../examples/). The main walkthroughs
 and short entry diagrams together show all rules of the selected methods.
 
@@ -50,7 +53,13 @@ stalemate prevention with the kings sharing a file (0.1) and a rank (0.2),
 rule 1.4, and an interior opposition check (2.R4). The 0.2 case starts with
 a file cage on the board, to show that phase zero comes first. The interior
 check forces Black's king back to the edge; the three-move line then shows
-a king approach and an opposition check that mates.
+a king approach and an opposition check that mates. A longest-defence section
+then shows a 37-move game as one opening diagram and the complete line with
+the rule of each White move. Its [annotated PGN](../examples/krk-half-illustrated-longest.pgn)
+reuses the retained [37-move witness](../../../decisions/evidence/krk-half-mate-trap-integration-2026-11-01/longest-1.pgn),
+with current rule headings and source identity checked by controller replay.
+The [completed high-level review](../../../decisions/gemini-high-level-krk-half-2026-11-16.md)
+independently confirms the 37-move maximum.
 The quarter-board guide has two main games and seven entry cases, including
 1.1 with its three-move manoeuvre and with its single mating move, 2.1 and the
 one-move mates 5.R1 and 5.F1. It ends with the longest defence of 36 White

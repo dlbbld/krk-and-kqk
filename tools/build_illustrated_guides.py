@@ -56,6 +56,7 @@ SPECS = [
                  ('krk-half-illustrated-trap', '0.1: stalemate prevention with the kings sharing a file'),
                  ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner'),
                  ('krk-half-illustrated-interior-check', '2.R4: an interior opposition check')],
+         longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'The rank cage is down to depth two: the rook\'s rank and rank 1.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
