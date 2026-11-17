@@ -1,9 +1,9 @@
 # Gemini high-level review of KRK quarter-board
 
-Status: initial independent implementation frozen; verification-machinery
-follow-up continuing on the approved Flash High fallback after Argon quota
-exhaustion. Exhaustive measurement has not started. Initial text and
-companion findings are provisional, not adopted corrections.
+Status: corrected v3 verifier frozen and coordinator controls passed;
+exhaustive measurement running. Initial text and companion findings are
+provisional, not adopted corrections. This is an Argon High review continued
+with the approved Flash High fallback after quota exhaustion.
 
 Daniel requested this review on 2026-11-17 after the quick integration check
 of the accepted Grok follow-ups. Candidate: `d27452c` on
@@ -131,3 +131,30 @@ reviews or a restarted reading.
 Daniel also authorized a fresh Gemini high-level review of KQK Knight Follow
 after this quarter-board review is complete. That third-method review has
 not started.
+
+## Corrected verifier and exhaustive launch
+
+Flash finished the follow-up at 16:16 UTC (17:16 Zurich). The CLI process
+exited successfully and saved a complete checkpoint response. Its cumulative
+result object still contains the prior Argon quota error and `ERROR` status;
+preserve that metadata rather than treating it as a clean provider status.
+The actual v3 files and their controls were independently checked.
+
+The [v3 snapshot](evidence/gemini-high-level-krk-quarter-2026-11-17/verification-v3/manifest.json)
+was committed as `9719634` before exhaustive execution. All original packet
+files, the initial selector and reports, and Argon's partial v2 remain
+byte-identical. The coordinator reconstructed the measured Python sources
+from that Git commit and required exact byte equality with the live files.
+
+The [coordinator control replay](evidence/gemini-high-level-krk-quarter-2026-11-17/verification-v3/coordinator-controls.json)
+passes all 13 standalone controls, the companion replay and 25-start smoke
+check in a network-disabled namespace. Controls exercise both cache orders,
+exact fifty-move boundaries, cached/uncached equivalence, cached audit flags,
+both-turn cross-memory repetition affecting per-start exports/statistics,
+empty-choice exports, incomplete-run statistics and replayable witnesses.
+
+The exhaustive coordinator execution started at 17:11 UTC (18:11 Zurich),
+using the unchanged v3 verifier and initial selector, networking disabled,
+reduced CPU priority and a 5.5 GiB address-space limit. Its live status is
+`full-v3/status.json` under the local run directory. No complete measurement
+or final assessment is claimed at this launch checkpoint.
