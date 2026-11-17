@@ -1,6 +1,7 @@
 """High-level review: the packet hides the measured figures, and the comparison
 finds every kind of difference. Neither needs a build or an AI run.
 """
+import dataclasses
 import io
 from pathlib import Path
 import sys
@@ -185,7 +186,9 @@ class KrkHalfPacket(unittest.TestCase):
 
 class LongestDefenceAllowance(unittest.TestCase):
     """The companion's longest defence stays in the packet (Daniel, 2026-11-17)."""
-    MEASURED = {'kqk-knight-follow': {'starts': 144508, 'mating_starts': 144508, 'maximum': 32,
+    MEASURED = {'krk-half': {'starts': 175168, 'mating_starts': 175168, 'maximum': 37,
+                             'mean': '18.143610705'},
+                'kqk-knight-follow': {'starts': 144508, 'mating_starts': 144508, 'maximum': 32,
                                       'mean': '14.725080964'},
                 'krk-quarter': {'starts': 175168, 'mating_starts': 175168, 'maximum': 36,
                                 'mean': '24.908864633'}}
@@ -202,7 +205,7 @@ class LongestDefenceAllowance(unittest.TestCase):
                    for path in (ROOT / 'docs/methods/examples').glob(packet.games + '*')},
             prompt=(ROOT / 'docs/litmus/high-level.md').read_text(encoding='utf-8'), measured=self.MEASURED[key])
 
-    def test_both_packets_build_with_the_longest_defence(self):
+    def test_the_packets_build_with_the_longest_defence(self):
         for key in self.MEASURED:
             source = self.sources(key)
             files = prepare.packet_files(**source)
@@ -236,8 +239,8 @@ class LongestDefenceAllowance(unittest.TestCase):
                     prepare.packet_files(**source)
 
     def test_a_method_without_the_section_has_no_allowance(self):
-        half = prepare.PACKETS[0]
-        self.assertEqual(half.longest, '')
+        # All three companions show the longest defence since 2026-11-18.
+        half = dataclasses.replace(prepare.PACKETS[0], longest='')
         self.assertEqual(prepare.split_longest(half, 'companion/companion.md',
                                                prepare.LONGEST_HEADING + '\n37\n'),
                          (prepare.LONGEST_HEADING + '\n37\n', ''))

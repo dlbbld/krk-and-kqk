@@ -50,7 +50,9 @@
   longest-defence section of a companion and its game stay in the packet, so
   the reviewer of KRK quarter-board or KQK Knight Follow sees the maximum.
   The number of starts and the mean stay hidden; the request tells the
-  reviewer to check the stated maximum itself.
+  reviewer to check the stated maximum itself. Extended by Daniel on
+  2026-11-18 to KRK half-board, whose companion shows its longest defence
+  since that day.
 - KQK Knight Follow companion, 2026-11-17, approved by Daniel after Grok's
   high-level review: four captions are corrected (the reason why game 1
   starts without a quarter cage, two cage sizes now given as "after this
