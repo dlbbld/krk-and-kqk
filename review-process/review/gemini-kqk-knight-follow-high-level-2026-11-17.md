@@ -20,7 +20,9 @@ its controls passed coordinator replay with networking disabled, and exhaustive
 execution reached the 5.5 GiB memory limit after 54,945 completed starts,
 all successful. A same-context v4 correction bounds memoization while retaining
 all branches and observations. The partial run is preserved and is not a
-completed measurement. No completed findings or exhaustive measurements are
+completed measurement. Version four is frozen in `454af6d`; its controls
+passed coordinator replay and full execution has restarted with bounded
+memoization. No completed findings or exhaustive measurements are
 claimed yet. The [permanent record](../../decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
 retains the boundary, model, inputs and launch records. This is a high-level
 development review, not an instruction-first publication verdict.

@@ -1,8 +1,8 @@
 # Gemini high-level review of KQK Knight Follow
 
-Status: version-three exhaustive run stopped at the memory limit; a
-same-context version-four verifier correction is running. No completed
-exhaustive measurement or final assessment is claimed at this checkpoint.
+Status: version-four bounded-cache exhaustive execution running after source
+freeze and successful coordinator control replay. No completed exhaustive
+measurement or final assessment is claimed at this checkpoint.
 
 Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
@@ -113,6 +113,17 @@ permitted branches, test eviction equivalence, and correct audit-prefix
 rerooting and the diagnostic replay's Black-transition timing. The original
 selector and previous verifier versions remain frozen. Final assessment was
 not launched after the incomplete v3 run.
+
+Version four was frozen in `454af6d891ff50ae1a447800525a5f38febe3117`.
+The [coordinator replay](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/verification-v4/v4-control-replay.json)
+passed all eight control groups, including forced eviction equivalence,
+nonzero cached-audit rerooting, post-Black transition replay and interruption
+handling. Full execution uses that committed source, unchanged, with cache
+eviction at completed-root boundaries after 20,000 entries and the same
+5.5 GiB process limit. This is a boundary eviction threshold, not a strict
+instantaneous cache-size or memory bound. The earlier reports' resource
+forecasts remain estimates. The final-assessment pipeline was updated to use
+only the complete v4 outputs.
 
 ## Initial checkpoint and measurement-engine audit
 
