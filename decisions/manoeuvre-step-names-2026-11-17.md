@@ -33,7 +33,8 @@ no manoeuvre and keeps its sentence.
 
 Daniel named the three steps of the corner manoeuvre. A **rank mate** is the
 rook's move onto Black's king's rank, as in rank play (5.R1); a **file mate**
-is its move onto Black's king's file. Examples:
+is its move onto Black's king's file. Daniel confirmed this reading on
+2026-11-17. Examples:
 
 | Position | Line |
 | --- | --- |
