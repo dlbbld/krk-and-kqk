@@ -158,3 +158,11 @@ using the unchanged v3 verifier and initial selector, networking disabled,
 reduced CPU priority and a 5.5 GiB address-space limit. Its live status is
 `full-v3/status.json` under the local run directory. No complete measurement
 or final assessment is claimed at this launch checkpoint.
+
+The one-shot [continuation coordinator](evidence/gemini-high-level-krk-quarter-2026-11-17/verification-v3/finish-and-request-assessment.py),
+committed as `284cfcb`, waits for successful exhaustive execution, verifies
+the source hashes, freezes the independent outputs locally, and supplies
+only those outputs read-only to the same Gemini Flash High conversation
+for final assessment. It stops on a failed/incomplete run and does not
+publish a verdict or start another method. Its live status is
+`coordinator/assessment-pipeline-status.json` under the run directory.

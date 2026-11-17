@@ -21,7 +21,11 @@ retains the inputs, boundary, model and execution checkpoints. This is a
 high-level development review, not an instruction-first publication verdict.
 
 Argon exhausted its quota during the verifier correction. The partial v2
-source and error are frozen in `54292ec`. The same isolated review is now
-continuing on the standing-approved `gemini-3.8-flash-high` fallback at high
-effort, with the model switch recorded. No exhaustive run or final assessment
-is complete yet. KQK Knight Follow is authorized next, after this review ends.
+source and error are frozen in `54292ec`. The standing-approved
+`gemini-3.8-flash-high` fallback completed v3, frozen in `9719634`. All 13
+standalone controls, companion replay and the smoke check pass under
+coordinator execution. The unchanged v3 verifier is now running exhaustive
+enumeration; its one-shot continuation will freeze the outputs and request
+Gemini's final assessment without exposing author results. No complete
+exhaustive result or final assessment is claimed yet. KQK Knight Follow is
+authorized next, after this review ends.
