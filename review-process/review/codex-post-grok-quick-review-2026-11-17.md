@@ -1,6 +1,8 @@
 # Quick review after the Grok high-level follow-ups
 
 Reviewed commit: `2b7d1347ccfe1e28f27ea25a1f9d42d5e731d91f`.
+Follow-up candidate: `44d08e8e45e3996d85b9567baee7a1133af02e29`, incorporating
+the concurrent approved wording change `ef799e1` (see addendum below).
 Runtime source identity: `f22ca3c8c77ccf8d`.
 Reviewer: Codex, 2026-11-17. This is a coordinator's integration check,
 not an independent derivation or a qualifying publication review.
@@ -63,3 +65,18 @@ line confirms its permitted moves and length, not by itself the global
 maximum. The playing source is unchanged; existing exhaustive evidence is
 not replaced by this report. Fresh packet creation must still bind the
 chosen commit to its matching author graph before the next review starts.
+
+## Concurrent wording change and printing-copy correction
+
+While publishing this report, `ef799e1` arrived on the branch. It removes
+the explanation of parenthesized step numbers from the KRK quarter-board
+instruction document, as approved by Daniel, and updates the paper appendix
+and paper PDF. Merged without rewriting either history. Runtime source
+identity remains unchanged. The 21 packet tests and all six method surface
+checks pass again at the follow-up candidate above.
+
+One integration issue was found: the separate three-method printing PDF
+still contained the removed sentence on page 6. Rebuilt that PDF from the
+current documents, verified the old sentence is absent and inspected the
+rendered quarter-board pages 5-8. This corrects the generated copy without
+changing any source instruction. No unresolved finding remains.
