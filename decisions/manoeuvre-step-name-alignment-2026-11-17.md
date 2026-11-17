@@ -32,5 +32,31 @@ labels and checks explicitly numbered step names against their headings.
 
 ## Verification
 
-Validation is pending the committed source snapshot. This is an editorial
-development change, not a new exhaustive measurement or independent review.
+The implemented source was committed as `ef81c0c` before the final surface and
+companion checks. Runtime source identity: `f22ca3c8c77ccf8d`.
+
+- Compared with `44f4c06`, the four changed Rust files differ only in quoted
+  label strings (8 in half.rs, 14 in quarter.rs and one in each quarter-board
+  experimental wrapper). All other source text is identical. In both method
+  documents only the numbered-step headings changed.
+- Rust formatting and all 141 Rust tests pass under Ubuntu/WSL. The release
+  binaries build successfully in the separate target/wsl-tests directory.
+- All 132 Python tests pass across the suite run and focused rerun. The first
+  Windows run used the older native binaries and failed two expected-label
+  checks; all three half-board example tests pass against the rebuilt WSL
+  binaries. This is Linux/WSL validation, not a fresh native Windows run.
+- The method surface check passes for all six methods, including names,
+  continuation text, instruction exports, generated appendices and its negative
+  controls. Additional checks reject a swapped half-board File mate/Rank mate
+  label and the obsolete quarter-board King step label.
+- The existing illustrated-game checker passes all 44 games and 326 White
+  choices against the current controller, including legality, mate endings,
+  draw history, original source pins and the false-rule negative control.
+  The first attempt detected an older linked debug library; explicitly building
+  the library and relinking the checker resolved that identity mismatch.
+- Article document checks and the document/link dependency gate pass. Both KRK
+  companion PDFs, the three-method printing copy and the paper PDF were rebuilt;
+  the affected pages were rendered and inspected.
+
+This is an editorial development change, not a new exhaustive measurement or
+independent review. Original review artifacts and source pins remain intact.
