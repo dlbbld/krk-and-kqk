@@ -48,13 +48,14 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   games; optional GQH-3 illustrates rule 2.3's differing continuations after
   Black's reply. The completed [review record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
   gives the evidence and discussion points. No change is adopted yet.
-- [ ] Complete the high-level independent Gemini review of KQK Knight Follow
-  launched on 2026-11-17 for `4f07431`: freeze the independent source, check
-  verifier controls, execute exhaustive tests, retain exact-source results,
-  compare both result tables and obtain the final written assessment. The
-  [run record](decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
-  identifies the fresh isolated Flash High session. Keep author results and
-  other reviews outside it. Daniel requested continuation without pausing.
+- [ ] Obtain Daniel's decision on Knight Follow review proposal GKF-1:
+  replace the generic green-ring legend with "A green ring marks the support
+  mating square during our king's phase-four approach." Optional further
+  illustrations and explanations remain discussion points; no method change
+  is needed or adopted. The completed
+  [review record](decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
+  records complete exhaustive agreement and the coordinator's disposition
+  of Gemini's findings. No change has been adopted yet.
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since

@@ -1,0 +1,13 @@
+{
+  "stage": "assessment execution ended; inspect reports",
+  "updated_utc": "2026-11-17T19:28:19.658105+00:00",
+  "exit_code": 0,
+  "reports_present": {
+    "final-measurement.md": true,
+    "final-measurement-assessment.md": true,
+    "final-text-gaps.md": true,
+    "final-companion-review.md": false,
+    "final-access.md": true
+  },
+  "frozen_results_unchanged": true
+}

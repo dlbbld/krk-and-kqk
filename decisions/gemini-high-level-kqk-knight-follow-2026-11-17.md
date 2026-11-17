@@ -1,7 +1,9 @@
 # Gemini high-level review of KQK Knight Follow
 
-Status: exhaustive verification and author-table comparison complete; Gemini's
-final written assessment is running from its frozen independent results.
+Status: complete. Exhaustive verification and both author-table comparisons
+pass; Gemini's final written assessment is retained with coordinator
+disposition and corrections below. No playing-rule change is proposed or
+adopted. One editorial improvement is recommended for Daniel's decision.
 
 Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
@@ -61,11 +63,11 @@ requirements address failed choices, both-turn repetition, depth-independent
 caching, affected-start statistics, complete exports, witnesses and progress.
 They supply no chess-method resolution or earlier review finding.
 
-After freezing and checking the independent source, the coordinator will run
-exhaustive verification, retain results, compare both result tables and obtain
-the final written assessment without giving the reviewer author code or
-results. Findings remain proposals for Daniel; no method change is authorized
-by this review.
+The completed procedure froze and checked the independent source, ran
+exhaustive verification, retained results, compared both result tables and
+obtained the final written assessment without giving the reviewer author
+code or results. Findings remain proposals for Daniel; no method change is
+authorized by this review.
 
 ## Verifier completion checkpoints
 
@@ -164,7 +166,105 @@ arrow/shading audit. The [geometric check](evidence/gemini-high-level-kqk-knight
 examines 880 legal phase-four geometries: all 16 diagonal-detour cases have
 exactly one straight step outside the cage. It also corrects the preliminary
 invalid-cage example's active rule: Ke4/Qf3 against Ka1 starts with 2.1 Qc3+,
-not 3.4. Final wording disposition remains pending Gemini's final reports.
+not 3.4.
+
+## Final assessment and disposition
+
+Gemini's [final text assessment](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/final-assessment/final-text-gaps.md)
+reports no verified method error and withdraws its initial objections about
+1.2's deferred timing and phase-two priority. Its
+[final companion assessment](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/final-assessment/final-companion-review.md)
+reports complete rule coverage and proposes editorial and coverage additions.
+Those reports are preserved verbatim; they are not adopted specifications.
+
+The first final-assessment execution saved four reports but stopped after
+attempting the incorrect outside path `/companion/companion.md`. Its headless
+permission denial and partial files are retained in
+[partial-final evidence](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/final-assessment-partial/manifest.json).
+A narrow same-context follow-up completed the missing companion report using
+existing context and the original allowed `/work` packet. Permissions were
+not broadened. The [final manifest](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/final-assessment/manifest.json)
+verifies all required reports, unchanged prior final reports, packet, results
+and exact Git-reconstructed measured source.
+
+### Supported improvement — pending Daniel's approval
+
+**GKF-1 — Make the green-ring legend specific to Knight Follow.** Replace
+the generic phrase "approach or waiting target" with:
+
+> A green ring marks the support mating square during our king's phase-four approach.
+
+Knight Follow 3.6 has no waiting target; its seven ring-bearing diagrams mark
+the support mating square. This improves precision without changing any rule.
+The current "only when" phrasing is not a demonstrated playing-rule error.
+No wording has been changed by this review.
+
+### Discussion and optional coverage
+
+- **GKF-D1 — Invalid-cage illustration:** an optional small comparison could
+  show Kf5/Qd3 against Ka2: 2.1 selects Qc3, whereas the smaller block after
+  Qb3 is invalid. This illustrates an existing geometric condition; it must
+  not introduce a general stalemate check. Gemini's proposed full continuation
+  contains an early mate outside the active rule and must not be copied.
+- **GKF-D2 — Additional 1.2 branch and king-retreat pictures:** optional,
+  not missing rules. The companion already describes the alternative Black
+  reply after 1.2; the method explicitly illustrates a permitted king move
+  farther from Black in its king-step explanation. All twelve rules already
+  have companion coverage. No additional games are recommended as required.
+- **GKF-D3 — Explain cage preservation after 1.1:** optional explanatory
+  material, not a missing condition or additional check for the player.
+- **GKF-D4 — One-rank/one-file wording:** retain the approved inclusive
+  definitions and names. An extra explanation that Black's king has one
+  rank/file available is optional; no terminology change is needed.
+- **Closed — Tied minima:** the common guidance already says that if a rule
+  supplies several candidates, any may be chosen. Gemini's final description
+  of a missing tie-break as an unresolved question is rejected.
+- **Closed — 4.1 detour:** the outside-cage condition selects exactly one
+  straight step in every relevant geometry, and the asterisk already states
+  the one-move guarantee. The existing example illustrates it. No added
+  tie-break or parenthetical playing instruction is needed.
+- **Closed — Timing and priority:** 1.2 explicitly checks after Black's move;
+  phase order and the companion already put phase two before an existing
+  target cage. No correction is needed.
+
+### Corrections and limits of Gemini's prose
+
+The independent tables and original example games pass. Some statements in
+the review prose do not; the coordinator does not adopt them as evidence:
+
+- The [example check](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/final-report-example-check.json)
+  confirms that both tied shrinks have 42 squares and longest line 21, but
+  Qb3's file indices are 1–7, not 0–7. After Qh3+ Kb4 in the edge-line
+  example, the corner is a8, not a1, with 17 White moves remaining (18
+  including Qh3), not 32 for that particular continuation. The starting
+  position's overall maximum remains 32 under other permitted choices.
+- The [companion-claim check](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/full-v4/final-companion-claims-check.json)
+  corrects the report's Game 1 initial move list to Qh3/Qg3/Qf3, the detour
+  game's mate to Qb7#, and the corner after Qh3+ Kd2 Qc8 to h1. The tied-shrink
+  game starts with queen b1, not a1. The shrink-first example is 2.1, not 4.2.
+  In its proposed invalid-cage game, White move six must be Kb3 under 4.1;
+  the suggested Qb2# skips that instruction. Kc4 does not increase the defined
+  king distance from e2 (both d4 and c4 have distance two); Kc5 does.
+- There are 462,880 board/move/rule associations but 439,976 distinct
+  board/move pairs. These must not be conflated when describing averages.
+  The final move of the 63-ply witness is White's 32nd move, not move 63.
+  The 5.5 GiB address-space limit is 5,632 MiB, not 5,500 MiB.
+- The finite exhaustive result supports no cycles or threefold repetition.
+  Gemini's proposed explanation by universally decreasing cage dimensions
+  or king distance is not established and conflicts with the method's
+  explicit example in which following enlarges the cage. The verifier does
+  not separately measure whether twofold repetition occurs somewhere, so
+  the report's assertion of an attained maximum of two occurrences is not
+  adopted. No third occurrence was found; the retained longest witness has
+  no repeated board on the same turn.
+- The coordinator verified SVG piece placements and timing, not raster
+  rendering, typography or every arrow/shading attribute. Gemini's broader
+  diagram claims remain reviewer observations with that limitation.
+
+These are corrections to reviewer prose, not defects found in the adopted
+method. Human usability remains untested. This completed high-level review
+does not establish that the instructions stand alone and does not satisfy
+the instruction-first publication gate.
 
 ## Initial checkpoint and measurement-engine audit
 

@@ -1,0 +1,17 @@
+{
+  "frozen_utc": "2026-11-17T19:29:43.004375+00:00",
+  "complete": false,
+  "missing": "final-companion-review.md",
+  "reason": "headless read_file denied incorrect outside path /companion/companion.md; permissions unchanged",
+  "files_sha256": {
+    "access-events.json": "61f8a1277b4a059175d44254cbe85072256bb480813929ed8ecda31f7f4e5b66",
+    "assessment-pipeline-status.json": "12b492d255e9128f72ab9bf9c8894b8be4789507b9552cfa84191a26759a125d",
+    "execution-summary.json": "757640ae151142afd2f5e7dbb6c18375a951b030f2c2b4e00365eebd9e317071",
+    "final-access.md": "29d1ec0dbc1c6352178336f3b5c924a8db5ed5e04aad48d4c0cbe0d295504510",
+    "final-assessment-prompt.txt": "ee009f7848e4ca441408776f79fbe604da5de6e1cf847f82dadc6718f7aacc83",
+    "final-measurement-assessment.md": "d24085c07793cc4950eb83565b144e6b42354285c489428f9947ca82b852888e",
+    "final-measurement.md": "c31a782f018421c437f81b8d001971578005f1973020956e6f4505fd4a58809c",
+    "final-text-gaps.md": "26549460a05577637011dbeaba2a27a5248912e49edfbe86171f604e8c444598",
+    "stderr.log": "2f70f945243833d446f0501960769e51d4aabe7f6b4f4f502a24883d197ccc06"
+  }
+}
