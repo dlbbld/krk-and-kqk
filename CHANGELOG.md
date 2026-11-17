@@ -41,6 +41,11 @@
   opposition check (White king c5, rook a6, Black king c7). No permitted
   move changed. See the
   [review record](decisions/gemini-high-level-krk-half-2026-11-16.md).
+- KRK quarter-board, 2026-11-17, approved by Daniel: "How to follow the
+  instructions" no longer explains **3.2(2)** and **1.1(2)**. No instruction
+  refers to a single manoeuvre step; the companion and the rule-numbering
+  guide explain the notation where it is used. KRK half-board never had the
+  sentence. No permitted move changed.
 - High-level review packets, 2026-11-17: by Daniel's allowance the
   longest-defence section of a companion and its game stay in the packet, so
   the reviewer of KRK quarter-board or KQK Knight Follow sees the maximum.
