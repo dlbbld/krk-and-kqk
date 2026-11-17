@@ -1,0 +1,21 @@
+{
+  "status": "running",
+  "runner_pid": 488,
+  "started_utc": "2026-11-17T18:58:50.010732+00:00",
+  "source_commit": "0db315b14d23c1aae24cc049e50b93202b32ffb4",
+  "source_sha256": {
+    "kqk_knight_follow.py": "01af2f67f30016589aebe63c5548a739757ff92f7b02ad567e02aca852f791ad",
+    "measure_v3.py": "168b4c3abb131fdd71fb750e7058c3a2853c1eadd897f5bc633f832fad01a1a4",
+    "controls_v3.py": "3780e6b4a390353ce0342f66c1a8fefb7af16e687000eb499446da3d229f148d"
+  },
+  "command": [
+    "python3",
+    "/work/measure_v3.py",
+    "--full-run",
+    "--output-dir",
+    "/work/output/full-v3"
+  ],
+  "coordinator_execution": true,
+  "memory_limit_bytes": 5905580032,
+  "process_pid": 489
+}

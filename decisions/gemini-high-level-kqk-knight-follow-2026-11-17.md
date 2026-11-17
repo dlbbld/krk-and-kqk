@@ -1,8 +1,8 @@
 # Gemini high-level review of KQK Knight Follow
 
-Status: initial independent implementation frozen; same-context verifier
-completion/correction running. No exhaustive measurement or final assessment
-is claimed at this checkpoint.
+Status: verifier version three frozen and controls replayed successfully;
+exhaustive computation running. No completed exhaustive measurement or final
+assessment is claimed at this checkpoint.
 
 Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
@@ -84,6 +84,20 @@ separate version three. The selector and earlier checkpoints remain frozen.
 The [request](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/verification-v3-prompt.txt)
 contains only coordinator inspection of its independent verifier, not author
 implementation or results. No exhaustive result is claimed yet.
+
+Version three was frozen in `0db315b14d23c1aae24cc049e50b93202b32ffb4`.
+The coordinator reran its controls with networking disabled and obtained exit
+zero; the [log](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/verification-v3/v3-control-replay.json)
+retains the actual results. The source was reconstructed from that Git commit
+and compared byte-for-byte before launching full execution with a 5.5 GiB
+address-space limit and reduced priority. No method change was made.
+
+The [one-shot coordinator](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/verification-v3/finish-and-request-assessment.py)
+waits for successful complete execution, freezes the independent outputs and
+requests final prose in the same isolated conversation. Only the reviewer's
+own outputs are supplied; the author comparison stays outside. Gemini's
+resource forecasts are estimates, not established bounds: its claimed total
+state-space upper bound below the number of starting states is unjustified.
 
 ## Initial checkpoint and measurement-engine audit
 
