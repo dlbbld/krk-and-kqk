@@ -1,0 +1,78 @@
+[Event "Knight Follow: the longest defence"]
+[Site "Illustrated companion; longest permitted line"]
+[Date "2026.11.17"]
+[White "KQK Knight Follow method"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
+[SetUp "1"]
+[Source "4d241a147da76bb8"]
+[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[WhiteMoveCount "32"]
+[RulesCovered "1.3 1.1 3.6 3.5 3.4 4.1 4.2"]
+
+1. Qh1
+{ [%rule 1.3] [%phase 1] Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 32, the longest game the method permits. }
+1... Kd3 2. Qg2
+{ [%rule 1.1] [%phase 1] From the corner the queen can build. Qg2 makes a valid quarter cage with corner a8: files a to g and ranks 2 to 8, with Black inside and our king outside on the first rank. g2 is not attacked by Black's king. Qb1+, Qb7, Qc1, Qc6 and Qh2 are also permitted. }
+2... Ke3 3. Kb1
+{ [%rule 3.6] [%phase 3] Phase two is skipped: no permitted move makes a smaller valid quarter cage with the same corner. The queen g2 is at knight distance from Black's king e3, but no other knight-distance square it can reach keeps a valid quarter cage with corner a8. No queen rule supplies a move. Waiting move: b1 is the only square outside the quarter cage that our king can step to. }
+3... Kf4 4. Qh3
+{ [%rule 3.5] [%phase 3] Knight distance: g2 and f4. Follow to h3, the one other knight-distance square the queen can reach that keeps a valid quarter cage with corner a8. }
+4... Ke5 5. Qf3
+{ [%rule 3.4] [%phase 3] Black has stepped out of knight distance: h3 and e5 are three files apart. Restore it with Qf3, keeping a valid quarter cage with corner a8. Qg4 is also permitted. }
+5... Kd4 6. Qe2
+{ [%rule 3.5] [%phase 3] Knight distance: f3 and d4. Follow to e2. }
+6... Kc3 7. Ka1
+{ [%rule 3.6] [%phase 3] The queen e2 is at knight distance from Black's king c3, but no other knight-distance square it can reach keeps a valid quarter cage with corner a8. Waiting move: our king steps to a square outside the quarter cage. Kc1 is also permitted. }
+7... Kd4 8. Qf3
+{ [%rule 3.5] [%phase 3] Knight distance: e2 and d4. Follow to f3. }
+8... Ke5 9. Qg4
+{ [%rule 3.5] [%phase 3] Knight distance: f3 and e5. Follow to g4. }
+9... Kf6 10. Qh5
+{ [%rule 3.5] [%phase 3] Knight distance: g4 and f6. Follow to h5. }
+10... Ke7 11. Qf5
+{ [%rule 3.4] [%phase 3] Black has stepped out of knight distance: h5 and e7 are three files apart. Restore it with Qf5. Qg6 is also permitted. }
+11... Kd6 12. Qe4
+{ [%rule 3.5] [%phase 3] Knight distance: f5 and d6. Follow to e4. }
+12... Kc5 13. Qd3
+{ [%rule 3.5] [%phase 3] Knight distance: e4 and c5. Follow to d3. }
+13... Kb4 14. Qc2
+{ [%rule 3.5] [%phase 3] Knight distance: d3 and b4. Follow to c2. }
+14... Ka3 15. Kb1
+{ [%rule 3.6] [%phase 3] The queen c2 is at knight distance from Black's king a3, but no other knight-distance square it can reach keeps a valid quarter cage with corner a8. Waiting move: b1 is the only square outside the quarter cage that our king can step to. Black's only reply is Kb4. }
+15... Kb4 16. Qd3
+{ [%rule 3.5] [%phase 3] Knight distance: c2 and b4. Follow to d3. }
+16... Kc5 17. Qe4
+{ [%rule 3.5] [%phase 3] Knight distance: d3 and c5. Follow to e4. }
+17... Kd6 18. Qf5
+{ [%rule 3.5] [%phase 3] Knight distance: e4 and d6. Follow to f5. }
+18... Ke7 19. Qg6
+{ [%rule 3.5] [%phase 3] Knight distance: f5 and e7. Follow to g6. }
+19... Kd8 20. Qe6
+{ [%rule 3.4] [%phase 3] Black has stepped out of knight distance: g6 and d8 are three files apart. Restore it with Qe6. Qf7 is also permitted. Black's only reply is Kc7. }
+20... Kc7 21. Qd5
+{ [%rule 3.5] [%phase 3] Knight distance: e6 and c7. Follow to d5. }
+21... Kb6 22. Qc4
+{ [%rule 3.5] [%phase 3] Knight distance: d5 and b6. Follow to c4. }
+22... Ka5 23. Qb3
+{ [%rule 3.5] [%phase 3] Knight distance: c4 and a5. Follow to b3. Black's only reply is Ka6. }
+23... Ka6 24. Qb4
+{ [%rule 3.4] [%phase 3] Black has stepped out of knight distance: b3 and a6 are three ranks apart. Restore it with Qb4. Black's only reply is Ka7. }
+24... Ka7 25. Qb5
+{ [%rule 3.4] [%phase 3] Restore knight distance once more. b5 is a queen cage lock square of a8, so this move also creates the target cage: Black's king has only a7 and a8. After Black's reply, continue with 4.1. }
+25... Ka8 26. Kc2
+{ [%rule 4.1] [%phase 4] The table row of b5 gives the support mating square c7 and the mating square b7. Our king shares neither rank nor file with c7, so it steps diagonally towards it, outside the quarter cage. }
+26... Ka7 27. Kc3
+{ [%rule 4.1] [%phase 4] Our king shares the c-file with c7: step along that file. }
+27... Ka8 28. Kc4
+{ [%rule 4.1] [%phase 4] Continue along the c-file. }
+28... Ka7 29. Kc5
+{ [%rule 4.1] [%phase 4] Continue along the c-file. }
+29... Ka8 30. Kc6
+{ [%rule 4.1] [%phase 4] Continue along the c-file. }
+30... Ka7 31. Kc7
+{ [%rule 4.1] [%phase 4] Our king reaches the support mating square c7. }
+31... Ka8 32. Qb7#
+{ [%rule 4.2] [%phase 4] Move the queen to the mating square b7: checkmate. }
+1-0

@@ -1,0 +1,37 @@
+[Event "Knight Follow: an interior queen, a waiting move and the corner finish"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.14"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/1Q6/8/3K4/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Source "4d241a147da76bb8"]
+[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[WhiteMoveCount "11"]
+[RulesCovered "1.2 1.3 1.1 2.1 3.6 3.4 3.5 3.1 4.1 4.2"]
+
+{ Complete practice game. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
+1. Qd8
+{ [%rule 1.2] [%phase 1] A wall that keeps our king outside must run along the third rank. Qb3+ would be captured: b3 is attacked by Black's king and not guarded by ours. Qe3 is blocked by our own king on d4. No move builds a valid quarter cage, so the queen goes to a king-free edge line; this game chooses rank 8. }
+1... Kc1 2. Qa8
+{ [%rule 1.3] [%phase 1] Still no building move: the queen would need the second or third rank, and our king blocks the d-file. The queen already stands on a king-free edge line, so it moves to a free corner not attacked by Black's king, a8. Qh8 is also permitted. }
+2... Kc2 3. Qa3
+{ [%rule 1.1] [%phase 1] From the corner the a-file is open. Qa3 puts the queen's rank between the kings and builds a valid quarter cage with corner h1: ranks 1 to 3, with our king outside on the fourth rank. a3 is not attacked by Black's king. Qf3 is also permitted. }
+3... Kd2 4. Qc3+
+{ [%rule 2.1] [%phase 2] Shrink once, as far as possible: c3 gives the smallest valid quarter cage available with the same corner h1, 18 squares instead of 24. Black's king attacks c3, but our king guards it. }
+4... Ke2 5. Ke4
+{ [%rule 3.6] [%phase 3] The queen is at knight distance, but no other knight-distance square it can reach keeps a valid quarter cage with corner h1. No queen rule supplies a move. Waiting move: our king steps to a square outside the quarter cage. Kc4, Kc5, Kd5, Ke4 and Ke5 are permitted; this game chooses Ke4. }
+5... Kf1 6. Qe3
+{ [%rule 3.4] [%phase 3] Black's reply left knight distance. Restore it with Qe3, keeping a valid quarter cage with corner h1. Qd2 is also permitted. Black's only reply is Kg2. }
+6... Kg2 7. Qf4
+{ [%rule 3.5] [%phase 3] Knight distance again: e3 and g2. Follow to f4. After this move the valid quarter cage keeps its corner h1 and its 12 squares: three files and four ranks instead of four files and three ranks. }
+7... Kh1 8. Qg4
+{ [%rule 3.1] [%phase 3] Black's king is in the corner. The knight-distance squares f2 and g3 would leave it without a legal move: stalemate. Corner finish instead: move the queen to a queen cage lock square of h1, g4. This is the target cage; Black's king has only h1 and h2. After Black's reply, continue with 4.1. }
+8... Kh2 9. Kf3
+{ [%rule 4.1] [%phase 4] The table row of g4 gives the support mating square f2 and the mating square g2. Our king shares neither rank nor file with f2, so it steps diagonally towards it: Kf3, outside the quarter cage. }
+9... Kh1 10. Kf2
+{ [%rule 4.1] [%phase 4] Our king now shares the f-file with the support mating square: step along that file to f2. }
+10... Kh2 11. Qg2#
+{ [%rule 4.2] [%phase 4] Our king is on the support mating square f2. Move the queen to the mating square g2: checkmate. }
+1-0
