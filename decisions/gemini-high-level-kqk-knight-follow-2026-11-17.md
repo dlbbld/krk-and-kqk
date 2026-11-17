@@ -1,8 +1,8 @@
 # Gemini high-level review of KQK Knight Follow
 
-Status: verifier version three frozen and controls replayed successfully;
-exhaustive computation running. No completed exhaustive measurement or final
-assessment is claimed at this checkpoint.
+Status: version-three exhaustive run stopped at the memory limit; a
+same-context version-four verifier correction is running. No completed
+exhaustive measurement or final assessment is claimed at this checkpoint.
 
 Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
@@ -98,6 +98,21 @@ requests final prose in the same isolated conversation. Only the reviewer's
 own outputs are supplied; the author comparison stays outside. Gemini's
 resource forecasts are estimates, not established bounds: its claimed total
 state-space upper bound below the number of starting states is unjustified.
+
+The v3 full run ended with `MemoryError` at the configured 5.5 GiB limit.
+It retained 54,945 completed per-start rows, all successful; the last periodic
+checkpoint reported 54,000 starts and 5,491.6 MiB worker peak RSS. The
+[failed-run evidence](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/failed-full-v3/manifest.json)
+retains logs, source identity and compressed partial rows. This is an
+incomplete measurement, not a method failure. No overall maximum or mean
+is inferred from it.
+
+The [v4 request](evidence/gemini-high-level-kqk-knight-follow-2026-11-17/verification-v4-prompt.txt)
+asks Gemini to bound memoization without dropping global observations or
+permitted branches, test eviction equivalence, and correct audit-prefix
+rerooting and the diagnostic replay's Black-transition timing. The original
+selector and previous verifier versions remain frozen. Final assessment was
+not launched after the incomplete v3 run.
 
 ## Initial checkpoint and measurement-engine audit
 

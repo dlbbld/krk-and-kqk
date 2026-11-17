@@ -1,0 +1,9 @@
+{
+  "frozen_utc": "2026-11-17T19:02:48.841818+00:00",
+  "complete": false,
+  "reason": "MemoryError at 5.5 GiB process limit",
+  "partial_rows": 54945,
+  "partial_raw_sha256": "f26a4e75f2640a8b6e9b081f1459c1be5d0aa9b735b3da1df3b6137599e6a9a8",
+  "source_commit": "0db315b14d23c1aae24cc049e50b93202b32ffb4",
+  "source_unchanged": true
+}

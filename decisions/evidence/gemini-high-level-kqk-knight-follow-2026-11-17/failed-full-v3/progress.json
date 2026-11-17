@@ -1,0 +1,13 @@
+{
+  "timestamp": 1794942115.3599575,
+  "status": "IN_PROGRESS",
+  "starts_examined": 54000,
+  "total_starts": 144508,
+  "starts_succeeded": 54000,
+  "states_reached_count": 105786,
+  "state_cache_size": 105786,
+  "global_reached_boards_count": 56652,
+  "peak_rss_mb": 5491.59375,
+  "elapsed_seconds": 183.5094654560089,
+  "rate_starts_per_sec": 294.26275023914195
+}
