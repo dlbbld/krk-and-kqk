@@ -27,6 +27,17 @@
   the high-level review no longer counts a move twice. No permitted move
   changed. See the
   [adoption record](decisions/manoeuvre-step-names-2026-11-17.md).
+- KQK Knight Follow companion, 2026-11-17, approved by Daniel after Grok's
+  high-level review: four captions are corrected (the reason why game 1
+  starts without a quarter cage, two cage sizes now given as "after this
+  move", and the scope no longer mentions rank play or file play); the
+  waiting move of game 2 names its five squares; game 1, move 5 names
+  Black's other reply and White's answer; the introduction explains the
+  colour of the mated king's square. Three short entry cases are added: a
+  valid quarter cage after Black's reply to 1.2, two moves that make the
+  smallest quarter cage in 2.1, and a 3.4 move after which phase three
+  continues. The longest defence of 32 White moves is shown with the rule of
+  each White move. The playing instructions are unchanged.
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

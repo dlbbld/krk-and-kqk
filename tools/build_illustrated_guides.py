@@ -124,12 +124,18 @@ SPECS = [
          extras=[('kqk-knight-follow-illustrated-edge-rank', '3.2: invert from an edge rank'),
                  ('kqk-knight-follow-illustrated-edge-file', '3.3: invert from an edge file'),
                  ('kqk-knight-follow-illustrated-king-detour', '4.1: go around the target cage'),
-                 ('kqk-knight-follow-illustrated-shrink-first', '2.1: shrink first, although the target cage is on the board')],
+                 ('kqk-knight-follow-illustrated-shrink-first', '2.1: shrink first, although the target cage is on the board'),
+                 ('kqk-knight-follow-illustrated-edge-line-cage', '1.2: a valid quarter cage after Black\'s reply'),
+                 ('kqk-knight-follow-illustrated-tied-shrink', '2.1: two moves make the smallest quarter cage'),
+                 # The third entry is the White move whose decision the diagram shows.
+                 ('kqk-knight-follow-illustrated-edge-file-follow', '3.4: restore knight distance and continue phase three', 2)],
+         longest=('kqk-knight-follow-illustrated-longest', 'The longest defence: 32 White moves'),
+         mate_note='In a mating diagram the mated king\'s square is light orange instead.',
          overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
                    (3, 'Follow at knight distance', 'The queen is a knight\'s move away from Black\'s king, and the quarter cage holds.'),
                    (7, 'Reach the target cage', 'The queen is on a queen cage lock square. King support and mate follow.')],
-         scope='These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages.',
-         rule_note='The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage.',
+         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages.',
+         rule_note='The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage. Three more show a valid quarter cage that exists after Black\'s reply to 1.2, two moves that make the smallest quarter cage, and a 3.4 move after which phase three continues.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black\'s king at knight distance until the target cage; phase 4 brings king support and mates.'),
     dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
@@ -448,7 +454,7 @@ def draw_card(c,card,x,top,width,image_dir,rule_titles,special=False):
     heading=card.get('heading',f"{card['number']}. {card['san']}")
     c.setFillColor(colors.HexColor(INK));c.setFont('Helvetica-Bold',11)
     c.drawString(x,top,heading)
-    label=card.get('rule_label',card['rule']+' - '+card['title'])
+    label=card.get('rule_label') or card['rule']+' - '+card['title']  # the checkpoint card has no title
     used=paragraph(c,escape(label),x,top-9,width,9.0,11.5,color=ACCENT)
     image_top=top-14-used
     if card['mate']:reply='After White\'s move: checkmate.'
@@ -478,7 +484,7 @@ def build(spec):
     spec = dict(spec)
     for field in ('idea', 'scope', 'rule_note', 'opening_reason'):
         if field in spec: spec[field] = translate(spec[field], spec['method'])
-    spec['extras'] = [(stem, translate(label, spec['method'])) for stem, label in spec['extras']]
+    spec['extras'] = [(stem, translate(label, spec['method']), *shown) for stem, label, *shown in spec['extras']]
     spec['overview'] = [(turn, label, translate(caption, spec['method'])) for turn, label, caption in spec['overview']]
     GUIDES.mkdir(parents=True,exist_ok=True);PDFS.mkdir(parents=True,exist_ok=True)
     image_dir=GUIDES/'images'/spec['key'];image_dir.mkdir(parents=True,exist_ok=True)
@@ -490,14 +496,19 @@ def build(spec):
             (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],card['mate'],card['black_move']),encoding='utf-8')
             coverage.setdefault((card['rule'],card['title']),f'Game {i}, move {card["number"]}')
         metadata.append({'file':stem+'.pgn','white_moves':len(cards),'role':'main walkthrough'})
-    for stem,label in spec['extras']:
-        g=load_game(stem);card=cards_for(g,stem,spec['method'],rule_titles)[0]
-        card.update(heading=label,line=pgn_moves(g))
+    for stem,label,*shown in spec['extras']:
+        # The diagram shows the first decision, or the one the spec names.
+        g=load_game(stem);cards=cards_for(g,stem,spec['method'],rule_titles)
+        shown=shown[0] if shown else 1;card=cards[shown-1]
+        before=' '.join(f"{c['number']}. {c['san']} {c['black']}" for c in cards[:shown-1])
+        card.update(heading=label,line=pgn_moves(g),before=before)
+        if before:
+            card.update(position_note=f"After {before}; White to move. Black replies {card['number']}... {card['black']}.")
         if card['mate']:
             # A one-move entry case: show the start with the mating move's arrow.
             card.update(position_note='White to move. '+card['san']+' is checkmate.')
         extras.append(card)
-        (image_dir/card['image']).write_text(svg_image(g.board(),spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
+        (image_dir/card['image']).write_text(svg_image(after_turn(g,shown-1) if before else g.board(),spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
         coverage.setdefault((card['rule'],card['title']),label)
         metadata.append({'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),'role':'entry case; complete PGN'})
     # The longest permitted game: its first decision as a diagram, and the
@@ -517,6 +528,7 @@ def build(spec):
                ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method']=='queen-half' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
+    mate_note=spec['mate_note']+' ' if spec.get('mate_note') else ''
     opening=None
     if spec.get('opening'):
         stem,label=spec['opening'];g=load_game(stem)
@@ -549,7 +561,7 @@ def build(spec):
            '| '+ ' | '.join(x[1] for x in overview)+' |','| --- | --- | --- |',
            '| '+' | '.join(f'![{x[1]}]({rel+x[0]})' for x in overview)+' |',
            '| '+' | '.join(x[2] for x in overview)+' |','',
-           'The overview pictures are checkpoints after Black\'s reply (or at mate). Each walkthrough diagram is before White\'s decision: the orange arrow shows White\'s move, and the smaller blue arrow shows Black\'s following reply. These are successive moves. A mating diagram shows the result after White\'s move, with no reply arrow.'+one_move_note+' Pale shading marks the current cage. '+ring_note[0],'',
+           'The overview pictures are checkpoints after Black\'s reply (or at mate). Each walkthrough diagram is before White\'s decision: the orange arrow shows White\'s move, and the smaller blue arrow shows Black\'s following reply. These are successive moves. A mating diagram shows the result after White\'s move, with no reply arrow.'+one_move_note+' Pale shading marks the current cage. '+mate_note+ring_note[0],'',
            spec['scope'],'',spec['rule_note'],'',
            'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.'+(' The longest defence is shown after the short entry cases.' if longest else ''),'']
     if opening:
@@ -574,9 +586,12 @@ def build(spec):
                 card['why'],'',('**After White\'s move: checkmate.**' if card['mate'] else f'Black replies **{card["number"]}... {card["black"]}**.'),'']
     if extras:
         lines += ['## Short entry cases','',
-                  'These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.','']
-        for (stem,label),card in zip(spec['extras'],extras):
-            lines += ['### '+label,'',start_text(load_game(stem).board()),'',
+                  'These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision'
+                  +(', or a later one where the case says so' if any(card['before'] for card in extras) else '')
+                  +'; the linked PGN contains the complete continuation to mate.','']
+        for (stem,label,*_),card in zip(spec['extras'],extras):
+            shown=f' The diagram shows the position after {card["before"]}.' if card['before'] else ''
+            lines += ['### '+label,'',start_text(load_game(stem).board())+shown,'',
                 f'![{label}; White to move]({rel+card["image"]})','',card['why'],'',
                 '**Complete line:** '+card['line'],'',f'[Annotated PGN](../examples/{stem}.pgn)','']
     if longest:
@@ -619,7 +634,7 @@ def build(spec):
     y-=paragraph(c,'<b>Follow the pictures</b>',36,y,w-72,13,17)+9
     y-=paragraph(c,escape(spec['phases']),36,y,w-72,10.3,14)+11
     y-=paragraph(c,'Each walkthrough diagram is <b>before White\'s decision</b>. <b>Orange:</b> White\'s move. <b>Thin blue:</b> Black\'s following reply. These are successive moves. The final diagram shows the position <b>after checkmate</b>, with no reply arrow.'+one_move_note,36,y,w-72,10.3,14)+10
-    y-=paragraph(c,'Pale shading marks the current cage. '+ring_note[1]+' All boards keep White at the bottom.',36,y,w-72,10.3,14)+10
+    y-=paragraph(c,'Pale shading marks the current cage. '+escape(mate_note)+ring_note[1]+' All boards keep White at the bottom.',36,y,w-72,10.3,14)+10
     y-=paragraph(c,escape(spec['scope']),36,y,w-72,10.3,14)+10
     paragraph(c,'The exact instruction document remains authoritative. These examples introduce its plan and illustrate choices; they add no rule. Practical usability has not been tested.',36,y,w-72,9.5,13,color=MUTED)
     c.showPage()
@@ -648,7 +663,8 @@ def build(spec):
         for offset in range(0,len(extras),4):
             page_no+=1;page(c,spec,'Short entry cases',page_no)
             paragraph(c,'Short entry cases',36,h-55,w-72,18,22,bold=True)
-            paragraph(c,'The diagram shows the first decision. Each complete line below ends in mate; its full PGN is linked in the repository guide.',36,h-84,w-72,9.5,13,color=MUTED)
+            paragraph(c,'The diagram shows the first decision'+(', or a later one where the card says so' if any(card['before'] for card in extras) else '')
+                      +'. Each complete line below ends in mate; its full PGN is linked in the repository guide.',36,h-84,w-72,9.5,13,color=MUTED)
             # The second row starts 330 points below the first, or lower when a
             # tall first-row card needs the room.
             row_top=h-127;tallest=0
@@ -656,7 +672,7 @@ def build(spec):
                 if j==2:row_top-=max(330,tallest+18)
                 x=36+(j%2)*(card_width+22)
                 # Use a short heading; the rule title and caption carry the detail.
-                display=dict(card,heading=f"{card['rule']}: {card['san']}")
+                display=dict(card,heading=f"{card['rule']}: "+(f"{card['number']}. " if card['before'] else '')+card['san'])
                 tallest=max(tallest,draw_card(c,display,x,row_top,card_width,image_dir,rule_titles,True))
             c.showPage()
     if longest:

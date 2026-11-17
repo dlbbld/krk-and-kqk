@@ -13,7 +13,7 @@
 
 { Complete practice game. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qh3
-{ [%rule 1.1] [%phase 1] Our king stands on the queen's rank, so there is no quarter cage yet. Qh3 builds a valid quarter cage with corner a8: ranks 3 to 8, with Black inside and our king outside on the second rank. h3 is not attacked by Black's king. Qf3 and Qg3 are also permitted. }
+{ [%rule 1.1] [%phase 1] Our king f2 stands inside the block between the queen g2 and the corner a8, so there is no quarter cage yet. Qh3 builds a valid quarter cage with corner a8: ranks 3 to 8, with Black inside and our king outside on the second rank. h3 is not attacked by Black's king. Qf3 and Qg3 are also permitted. }
 1... Kd4 2. Qe3+
 { [%rule 2.1] [%phase 2] Shrink once, as far as possible: e3 gives the smallest valid quarter cage available with the same corner a8, 30 squares instead of 48. Black's king attacks e3, but our king guards it. After Black's reply, continue with phase three; there is no second shrink. }
 2... Kd5 3. Qf4
@@ -21,9 +21,9 @@
 3... Ke6 4. Qg5
 { [%rule 3.5] [%phase 3] Knight distance again: f4 and e6. Follow to g5, the one other knight-distance square the queen can reach that keeps a valid quarter cage with corner a8. Black's king is now held to ranks 6 to 8. }
 4... Kd7 5. Qf6
-{ [%rule 3.4] [%phase 3] Black has stepped out of knight distance: g5 and d7 are three files apart. Restore it with Qf6, keeping a valid quarter cage with corner a8. Qe5 is also permitted. }
+{ [%rule 3.4] [%phase 3] Black has stepped out of knight distance: g5 and d7 are three files apart. Restore it with Qf6, keeping a valid quarter cage with corner a8. Qe5 is also permitted. After 4... Kf7 instead, the queen would still be at knight distance, and 3.5 would follow with Qh6; the complete game in the instruction document shows that line. }
 5... Kc7 6. Qe6
-{ [%rule 3.4] [%phase 3] Black steps away along the seventh rank. Restore knight distance: Qe6. The valid quarter cage now has 15 squares. }
+{ [%rule 3.4] [%phase 3] Black steps away along the seventh rank. Restore knight distance: Qe6. After this move the valid quarter cage has 15 squares instead of 18. }
 6... Kb8 7. Qd7
 { [%rule 3.4] [%phase 3] Restore knight distance once more. d7 is a queen cage lock square of a8, so this move also creates the target cage: Black's king has only a8 and b8. Qc6 is also permitted and would continue phase three. After Black's reply, continue with 4.1. }
 7... Ka8 8. Ke3

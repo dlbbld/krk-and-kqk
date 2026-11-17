@@ -173,11 +173,39 @@ rule of each White move, and all agree:
 **Explanation.** Beside the captions above, Grok found no place where
 companion and instructions explain a rule differently.
 
-## For Daniel's decision
+## Decisions after this review
 
 The review itself changed nothing. No finding concerns the playing
-instructions. Open for the companion: the four captions, the colour of the
-mated king's square, and the coverage additions.
+instructions. Daniel approved the companion corrections on 2026-11-17, and
+they are made:
+
+- Game 1, move 1 gives the real reason: our king f2 stands inside the block
+  between the queen g2 and the corner a8.
+- Game 1, move 6 and game 2, move 7 say "after this move" and give the size
+  before and after.
+- The scope sentence no longer mentions rank play or file play.
+- The introduction says that the mated king's square is light orange in a
+  mating diagram.
+- Game 1, move 5 names Black's other reply 4... Kf7 and White's answer Qh6
+  under 3.5.
+- Game 2, move 5 names the five waiting squares.
+- Three short entry cases are added: Black's reply to 1.2 leaves a valid
+  quarter cage (White king b1, queen d7, Black king c3); two moves make the
+  smallest quarter cage (White king a1, queen b1, Black king d4); and the
+  other 3.4 move of the edge-file case, 2. Qc6, with its diagram.
+- The longest defence of 32 White moves from White king a1, queen h3, Black
+  king c2 is shown as one diagram and the complete line with the rule of each
+  White move.
+
+The four new games are replayed against the current controller by the
+illustrated games check, move by move with the rule of each White move.
+
+Open: the companion now shows the maximum of 32, so
+`tools/prepare_high_level_review.py` refuses to build a Knight Follow packet
+as the companion stands. The same holds for KRK quarter-board since its
+longest defence was added. Before another high-level review of either
+method, the builder must leave that section and its game out of the packet.
+That change is not made.
 
 ## Frozen outputs
 

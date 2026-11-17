@@ -17,13 +17,13 @@ Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smal
 | ![Build and shrink](images/kqk-knight-follow/overview-1.svg) | ![Follow at knight distance](images/kqk-knight-follow/overview-2.svg) | ![Reach the target cage](images/kqk-knight-follow/overview-3.svg) |
 | Black is in the quarter cage; our king is outside it. | The queen is a knight's move away from Black's king, and the quarter cage holds. | The queen is on a queen cage lock square. King support and mate follow. |
 
-The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
+The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. In a mating diagram the mated king's square is light orange instead. A green ring marks the approach or waiting target only when that rule uses it.
 
-These games use the adopted Knight Follow method, which has no rank play or file play to choose. A quarter cage with the queen a knight's move from its corner is invalid; building, shrinking and following use valid quarter cages.
+These games use the adopted Knight Follow method. A quarter cage with the queen a knight's move from its corner is invalid; building, shrinking and following use valid quarter cages.
 
-The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage.
+The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage. Three more show a valid quarter cage that exists after Black's reply to 1.2, two moves that make the smallest quarter cage, and a 3.4 move after which phase three continues.
 
-Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
+Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown after the short entry cases.
 
 ## Game 1: Build, shrink once and follow to the target cage
 
@@ -39,7 +39,7 @@ This complete game takes 12 White moves.
 
 ![KQK Knight Follow, game 1, move 1; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-follow-01.svg)
 
-Our king stands on the queen's rank, so there is no quarter cage yet. Qh3 builds a valid quarter cage with corner a8: ranks 3 to 8, with Black inside and our king outside on the second rank. h3 is not attacked by Black's king. Qf3 and Qg3 are also permitted.
+Our king f2 stands inside the block between the queen g2 and the corner a8, so there is no quarter cage yet. Qh3 builds a valid quarter cage with corner a8: ranks 3 to 8, with Black inside and our king outside on the second rank. h3 is not attacked by Black's king. Qf3 and Qg3 are also permitted.
 
 Black replies **1... Kd4**.
 
@@ -79,7 +79,7 @@ Black replies **4... Kd7**.
 
 ![KQK Knight Follow, game 1, move 5; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-follow-05.svg)
 
-Black has stepped out of knight distance: g5 and d7 are three files apart. Restore it with Qf6, keeping a valid quarter cage with corner a8. Qe5 is also permitted.
+Black has stepped out of knight distance: g5 and d7 are three files apart. Restore it with Qf6, keeping a valid quarter cage with corner a8. Qe5 is also permitted. After 4... Kf7 instead, the queen would still be at knight distance, and 3.5 would follow with Qh6; the complete game in the instruction document shows that line.
 
 Black replies **5... Kc7**.
 
@@ -89,7 +89,7 @@ Black replies **5... Kc7**.
 
 ![KQK Knight Follow, game 1, move 6; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-follow-06.svg)
 
-Black steps away along the seventh rank. Restore knight distance: Qe6. The valid quarter cage now has 15 squares.
+Black steps away along the seventh rank. Restore knight distance: Qe6. After this move the valid quarter cage has 15 squares instead of 18.
 
 Black replies **6... Kb8**.
 
@@ -207,7 +207,7 @@ Black replies **4... Ke2**.
 
 ![KQK Knight Follow, game 2, move 5; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-interior-05.svg)
 
-The queen is at knight distance, but no other knight-distance square it can reach keeps a valid quarter cage with corner h1. No queen rule supplies a move. Waiting move: our king steps to any square outside the quarter cage; this game chooses Ke4.
+The queen is at knight distance, but no other knight-distance square it can reach keeps a valid quarter cage with corner h1. No queen rule supplies a move. Waiting move: our king steps to a square outside the quarter cage. Kc4, Kc5, Kd5, Ke4 and Ke5 are permitted; this game chooses Ke4.
 
 Black replies **5... Kf1**.
 
@@ -227,7 +227,7 @@ Black replies **6... Kg2**.
 
 ![KQK Knight Follow, game 2, move 7; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-interior-07.svg)
 
-Knight distance again: e3 and g2. Follow to f4. The valid quarter cage keeps its corner h1 and its 12 squares; it is now three files wide.
+Knight distance again: e3 and g2. Follow to f4. After this move the valid quarter cage keeps its corner h1 and its 12 squares: three files and four ranks instead of four files and three ranks.
 
 Black replies **7... Kh1**.
 
@@ -273,7 +273,7 @@ Our king is on the support mating square f2. Move the queen to the mating square
 
 ## Short entry cases
 
-These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate.
+These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision, or a later one where the case says so; the linked PGN contains the complete continuation to mate.
 
 ### 3.2: invert from an edge rank
 
@@ -322,6 +322,54 @@ The target cage is already on the board: the queen stands on d7, a queen cage lo
 **Complete line:** 1. Qb7# 1-0
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-shrink-first.pgn)
+
+### 1.2: a valid quarter cage after Black's reply
+
+White king b1, queen d7; Black king c3. White to move.
+
+![1.2: a valid quarter cage after Black's reply; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-edge-line-cage-01.svg)
+
+There is no quarter cage: our king b1 is inside the block between the queen and the corner a1. No queen move builds a valid one. The queen is on no edge line, so it moves to a king-free one: Qh3+; Qa4, Qa7, Qc8+, Qd8, Qe8 and Qh7 are also permitted. After 1... Kb4 there is a valid quarter cage with corner a8: proceed to phase two. After 1... Kd2 there would be none, and 1.1 would follow.
+
+**Complete line:** 1. Qh3+ Kb4 2. Qd3 Ka5 3. Qb3 Ka6 4. Qb4 Ka7 5. Qb5 Ka8 6. Kc2 Ka7 7. Kc3 Ka8 8. Kc4 Ka7 9. Kc5 Ka8 10. Kc6 Ka7 11. Kc7 Ka8 12. Qb7# 1-0
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-edge-line-cage.pgn)
+
+### 2.1: two moves make the smallest quarter cage
+
+White king a1, queen b1; Black king d4. White to move.
+
+![2.1: two moves make the smallest quarter cage; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-tied-shrink-01.svg)
+
+There is a valid quarter cage with corner h8, 56 squares: phase one is skipped. Shrink once, as far as possible. Two moves make the smallest valid quarter cage available with the same corner, 42 squares each: Qb3 leaves ranks 3 to 8, and Qc2 leaves files c to h and ranks 2 to 8. Either may be played; this game chooses Qb3. Black's king attacks neither square.
+
+**Complete line:** 1. Qb3 Ke5 2. Qc4 Kf6 3. Qd5 Kg7 4. Qe6 Kh8 5. Qe7 Kg8 6. Kb2 Kh8 7. Kc3 Kg8 8. Kd4 Kh8 9. Ke5 Kg8 10. Kf6 Kh8 11. Kg6 Kg8 12. Qg7# 1-0
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-tied-shrink.pgn)
+
+### 3.4: restore knight distance and continue phase three
+
+White king d3, queen a4; Black king b6. White to move. The diagram shows the position after 1. Qc4 Ka7.
+
+![3.4: restore knight distance and continue phase three; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-edge-file-follow-02.svg)
+
+The queen c4 is not at knight distance from Black's king a7. Two moves restore it and keep a valid quarter cage with corner a8. Qb5 goes to a queen cage lock square and creates the target cage at once. This game chooses Qc6: c6 is not a queen cage lock square, so there is no target cage yet and phase three continues with 3.1. Black's only reply is Kb8.
+
+**Complete line:** 1. Qc4 Ka7 2. Qc6 Kb8 3. Qd7 Ka8 4. Kc4 Kb8 5. Kb5 Ka8 6. Kb6 Kb8 7. Qb7# 1-0
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-edge-file-follow.pgn)
+
+## The longest defence: 32 White moves
+
+White king a1, queen h3; Black king c2. White to move.
+
+![The longest defence: 32 White moves; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-longest-01.svg)
+
+Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 32, the longest game the method permits.
+
+**Complete line, with the rule of each White move:** 1. Qh1 (1.3) Kd3 2. Qg2 (1.1) Ke3 3. Kb1 (3.6) Kf4 4. Qh3 (3.5) Ke5 5. Qf3 (3.4) Kd4 6. Qe2 (3.5) Kc3 7. Ka1 (3.6) Kd4 8. Qf3 (3.5) Ke5 9. Qg4 (3.5) Kf6 10. Qh5 (3.5) Ke7 11. Qf5 (3.4) Kd6 12. Qe4 (3.5) Kc5 13. Qd3 (3.5) Kb4 14. Qc2 (3.5) Ka3 15. Kb1 (3.6) Kb4 16. Qd3 (3.5) Kc5 17. Qe4 (3.5) Kd6 18. Qf5 (3.5) Ke7 19. Qg6 (3.5) Kd8 20. Qe6 (3.4) Kc7 21. Qd5 (3.5) Kb6 22. Qc4 (3.5) Ka5 23. Qb3 (3.5) Ka6 24. Qb4 (3.4) Ka7 25. Qb5 (3.4) Ka8 26. Kc2 (4.1) Ka7 27. Kc3 (4.1) Ka8 28. Kc4 (4.1) Ka7 29. Kc5 (4.1) Ka8 30. Kc6 (4.1) Ka7 31. Kc7 (4.1) Ka8 32. Qb7# (4.2)
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-longest.pgn)
 
 ## Rule map
 

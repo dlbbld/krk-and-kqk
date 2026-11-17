@@ -56,9 +56,13 @@ The quarter-board guide has two main games and seven entry cases, including
 one-move mates 5.R1 and 5.F1. It ends with the longest defence of 36 White
 moves, shown as one diagram and the complete line with the rule of each move. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
-4.4. Knight Follow has two main games and four entry cases: the inversions
-3.2 and 3.3, the king detour in 4.1, and 2.1 mating from a final cage that is
-already on the board. The KQK quarter-board guide has two main games and
+4.4. Knight Follow has two main games and seven entry cases: the inversions
+3.2 and 3.3, the king detour in 4.1, 2.1 mating from a target cage that is
+already on the board, a valid quarter cage that exists after Black's reply to
+1.2, two moves that make the smallest quarter cage in 2.1, and a 3.4 move
+after which phase three continues; that last diagram shows the second
+decision of its game. It ends with the longest defence of 32 White moves,
+shown like the quarter-board one. The KQK quarter-board guide has two main games and
 three entry cases: 1.4, the edge-opposition case of 3.5, and 4.4. The KQK
 half-board guide has one rank-play and one file-play game and five entry
 cases: 1.4, 2.R2, both diagonal checks 2.R3 and 2.F3, and the check push
