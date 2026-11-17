@@ -75,6 +75,15 @@ def approved_runtime_match(name, original, current):
     # label/comment strings before the existing pinned-source comparison.
     replacements = {}
     if name == 'src/krk/half.rs':
+        # Approved 2026-11-17 step names: only these six label strings changed.
+        for enum, number, old_title, new_title in (
+                ('TrapStep', '0.2(1)', 'Stalemate prevention - sharing a rank', 'Prepare corner push'),
+                ('TrapWait', '0.2(2)', 'Stalemate prevention wait', 'Corner push'),
+                ('TrapMate', '0.2(3)', 'Stalemate prevention mate', 'File mate'),
+                ('TrapStepF', '0.1(1)', 'Stalemate prevention - sharing a file', 'Prepare corner push'),
+                ('TrapWaitF', '0.1(2)', 'Stalemate prevention wait', 'Corner push'),
+                ('TrapMateF', '0.1(3)', 'Stalemate prevention mate', 'Rank mate')):
+            replacements[f'Self::{enum} => "{number} {new_title}"'] = f'Self::{enum} => "{number} {old_title}"'
         for enum, old_number, new_number in (
                 ('TrapStep', '0.1(1)', '0.2(1)'), ('TrapWait', '0.1(2)', '0.2(2)'),
                 ('TrapMate', '0.1(3)', '0.2(3)'), ('TrapStepF', '0.2(1)', '0.1(1)'),
@@ -156,6 +165,22 @@ APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
      '20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307'),
 })
 
+# 2026-11-17: named steps of the quarter-board corner mating task (f3d1549).
+# The moves are unchanged; the controller remembers which rule started the
+# task and prints the step's number and name. Frozen games keep their pins.
+APPROVED_FILES.setdefault('src/krk/quarter.rs', set()).update({
+    ('1f9a4ecb356e63021ef0c8e072d5f6088ca3240ded463a29c147bf0f55e4f0c9',
+     'e70b8826b2c91f9c3c1a71cb764badff6edcccdc8e682232d328f480445b34ae'),
+})
+APPROVED_FILES.setdefault('src/bin/support/measurement.rs', set()).update({
+    ('bdf2488c53ee6cd7e8617eb35cebb3bf017beba302ffccf359876e0c1822f236',
+     '963bdfecb0a03502cfa1b5cb043988ac3f380ca0d9c1e64a36ae79e07b7f4034'),
+})
+APPROVED_FILES.setdefault('src/bin/support/cli.rs', set()).update({
+    ('a7db441727a23a4f040d573989a27b25c7fe64d790a8e1636427d0f5d060283e',
+     '110fc2962012732a2cb357c1283a7421d6d5300ca6a7b382b3b9c1ccd22f4625'),
+})
+
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
 APPROVED_BODIES = {
     'src/kqk/quarter.rs': ('fn reduction_moves(', '\n/// Finishing row',
@@ -233,6 +258,10 @@ def inspect(half_only=False):
                         # Reordering the listing does not permit replacing a rule.
                         altered=current.replace('TrapStepF, TrapWaitF, TrapMateF',
                                                 'TrapMateF, TrapWaitF, TrapMateF', 1)
+                    elif name == 'src/bin/support/measurement.rs':
+                        # The accepted label call does not permit swapping its pieces.
+                        altered=current.replace('labelled_moves(state.king, state.piece, state.black)',
+                                                'labelled_moves(state.king, state.black, state.piece)', 1)
                     else:
                         # Exact whole-file allowances must still reject a
                         # playing guard change inside the otherwise accepted file.
