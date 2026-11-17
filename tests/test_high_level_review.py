@@ -183,5 +183,65 @@ class KrkHalfPacket(unittest.TestCase):
             self.build(companion=self.companion + '\n![Elsewhere](../other/board.svg)\n')
 
 
+class LongestDefenceAllowance(unittest.TestCase):
+    """The companion's longest defence stays in the packet (Daniel, 2026-11-17)."""
+    MEASURED = {'kqk-knight-follow': {'starts': 144508, 'mating_starts': 144508, 'maximum': 32,
+                                      'mean': '14.725080964'},
+                'krk-quarter': {'starts': 175168, 'mating_starts': 175168, 'maximum': 36,
+                                'mean': '24.908864633'}}
+
+    def sources(self, key):
+        packet = next(p for p in prepare.PACKETS if p.key == key)
+        method = next(m for m in prepare.METHODS if m.key == key)
+        return dict(
+            packet=packet, method_source=(ROOT / 'docs/methods' / method.source).read_text(encoding='utf-8'),
+            companion_source=(ROOT / f'docs/methods/illustrated/{packet.companion}.md').read_text(encoding='utf-8'),
+            images={path.name: path.read_bytes()
+                    for path in (ROOT / 'docs/methods/illustrated/images' / packet.companion).iterdir()},
+            games={path.name: path.read_bytes()
+                   for path in (ROOT / 'docs/methods/examples').glob(packet.games + '*')},
+            prompt=(ROOT / 'docs/litmus/high-level.md').read_text(encoding='utf-8'), measured=self.MEASURED[key])
+
+    def test_both_packets_build_with_the_longest_defence(self):
+        for key in self.MEASURED:
+            source = self.sources(key)
+            files = prepare.packet_files(**source)
+            self.assertIn('companion/games/' + source['packet'].longest, files, key)
+            self.assertIn(prepare.LONGEST_HEADING, files['companion/companion.md'].decode(), key)
+
+    def test_the_maximum_elsewhere_is_still_refused(self):
+        for key, measured in self.MEASURED.items():
+            source = self.sources(key)
+            # The companion ends with its sources section, outside the longest defence.
+            source['companion_source'] += f"\nThe method needs {measured['maximum']} moves.\n"
+            with self.assertRaises(ValueError, msg=key):
+                prepare.packet_files(**source)
+            source = self.sources(key)
+            other = sorted(name for name in source['games'] if name != source['packet'].longest)[0]
+            source['games'][other] += f"\n{{ Mate follows after {measured['maximum']} moves. }}\n".encode()
+            with self.assertRaises(ValueError, msg=key):
+                prepare.packet_files(**source)
+
+    def test_starts_and_mean_stay_hidden_in_the_longest_defence(self):
+        for key, measured in self.MEASURED.items():
+            for figure in (f"{measured['starts']:,}", str(measured['starts']), measured['mean'][:5]):
+                source = self.sources(key)
+                source['companion_source'] = source['companion_source'].replace(
+                    prepare.LONGEST_HEADING, prepare.LONGEST_HEADING + ' ' + figure, 1)
+                with self.assertRaises(ValueError, msg=(key, figure)):
+                    prepare.packet_files(**source)
+                source = self.sources(key)
+                source['games'][source['packet'].longest] += f'\n{{ {figure} }}\n'.encode()
+                with self.assertRaises(ValueError, msg=(key, figure)):
+                    prepare.packet_files(**source)
+
+    def test_a_method_without_the_section_has_no_allowance(self):
+        half = prepare.PACKETS[0]
+        self.assertEqual(half.longest, '')
+        self.assertEqual(prepare.split_longest(half, 'companion/companion.md',
+                                               prepare.LONGEST_HEADING + '\n37\n'),
+                         (prepare.LONGEST_HEADING + '\n37\n', ''))
+
+
 if __name__ == '__main__':
     unittest.main()

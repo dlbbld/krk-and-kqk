@@ -8,6 +8,9 @@ which tools/high_level_review_compare.py compares with the author's graph.
 
 The author's measured figures are removed from the packet, so the reviewer
 cannot fit its reading to them. The builder fails if one of them remains.
+One allowance, by Daniel on 2026-11-17: a companion's longest-defence section
+and its game stay in the packet, so the reviewer of such a method sees the
+maximum. The number of starts and the mean stay hidden there too.
 No AI review is run here.
 """
 import argparse
@@ -33,6 +36,7 @@ class Packet:
     removed_spans: tuple      # (first words, last words) of a passage to remove
     hide_numbers: tuple       # measured whole numbers of earlier or other variants
     hide_decimals: tuple      # first digits of their measured means
+    longest: str = ''         # the companion's longest-defence game, if it shows one
 
 
 PACKETS = (
@@ -42,10 +46,11 @@ PACKETS = (
            ('47', '31'), ('18.146', '16.77')),
     Packet('krk-quarter', 'krk-quarter-board', 'krk-quarter-illustrated-',
            ('### Verification and scope',), (),
-           ('33',), ('24.95', '25.03', '25.04', '24.26', '24.07')),
+           ('33',), ('24.95', '25.03', '25.04', '24.26', '24.07'),
+           'krk-quarter-illustrated-longest.pgn'),
     # The Knight Follow document has no section that reports measurements.
     Packet('kqk-knight-follow', 'kqk-knight-follow', 'kqk-knight-follow-illustrated-',
-           (), (), ('33',), ('15.15',)),
+           (), (), ('33',), ('15.15',), 'kqk-knight-follow-illustrated-longest.pgn'),
 )
 
 
@@ -83,10 +88,40 @@ def rewrite_links(text, targets):
     return LINK.sub(replace, text)
 
 
-def hidden_patterns(measured, packet):
-    """Text forms of the author's measured figures that must not reach the reviewer."""
+LONGEST_HEADING = '## The longest defence'
+
+
+def split_longest(packet, name, content):
+    """(ordinary text, longest-defence text) of one packet file.
+
+    The longest-defence text is the companion's section under LONGEST_HEADING
+    and the game it links. It shows the maximum and numbers every move up to
+    it, so whole numbers are not audited there.
+    """
+    if not packet.longest:
+        return content, ''
+    if name == 'companion/games/' + packet.longest:
+        return '', content
+    if name != 'companion/companion.md':
+        return content, ''
+    ordinary, longest, inside = [], [], False
+    for line in content.splitlines(keepends=True):
+        if line.startswith('## '):
+            inside = line.startswith(LONGEST_HEADING)
+        (longest if inside else ordinary).append(line)
+    return ''.join(ordinary), ''.join(longest)
+
+
+def hidden_patterns(measured, packet, longest=False):
+    """Text forms of the author's measured figures that must not reach the reviewer.
+
+    With `longest`, those that must not appear in the longest-defence text:
+    the number of starts and the means, not the whole numbers.
+    """
     starts, mean = measured['starts'], measured['mean']
-    numbers = [f'{starts:,}', str(starts), str(measured['maximum']), *packet.hide_numbers]
+    numbers = [f'{starts:,}', str(starts)]
+    if not longest:
+        numbers += [str(measured['maximum']), *packet.hide_numbers]
     decimals = [mean[:mean.index('.') + 3], *packet.hide_decimals]
     return ([re.compile(r'(?<![\d.,])' + re.escape(item) + r'(?![\d,])') for item in numbers]
             + [re.compile(r'(?<![\d.])' + re.escape(item)) for item in decimals])
@@ -120,11 +155,16 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
         # the packet, but do not mistake a hex substring (e.g. df37af) for 37.
         audit_content = re.sub(r'(?m)^\[(?:Source|SourceCommit) "[0-9a-f]+"\]\r?$',
                                '', content) if name.endswith('.pgn') else content
-        for pattern in hidden_patterns(measured, packet):
-            found = pattern.search(audit_content)
-            if found:
-                line = audit_content.count('\n', 0, found.start()) + 1
-                raise ValueError(f'measured figure {found.group()!r} remains in {name}, line {line}')
+        ordinary, longest = split_longest(packet, name, audit_content)
+        for part, in_longest in ((ordinary, False), (longest, True)):
+            for pattern in hidden_patterns(measured, packet, in_longest):
+                found = pattern.search(part)
+                if found:
+                    start = part.rfind('\n', 0, found.start()) + 1
+                    end = part.find('\n', found.end())
+                    text = part[start:end if end >= 0 else None].strip()[:120]
+                    where = ' (longest defence)' if in_longest else ''
+                    raise ValueError(f'measured figure {found.group()!r} remains in {name}{where}: {text!r}')
         for match in LINK.finditer(content):
             target = (Path(name).parent / match.group(3)).as_posix()
             parts = []
@@ -187,6 +227,9 @@ def build(key, ref, date, graph):
         'removed_passages': [list(span) for span in packet.removed_spans],
         'graph_headers': headers,
         'hidden_figures_checked': [pattern.pattern for pattern in hidden_patterns(measured, packet)],
+        'longest_defence_in_packet': packet.longest or None,
+        'hidden_figures_checked_in_longest_defence':
+            [pattern.pattern for pattern in hidden_patterns(measured, packet, True)] if packet.longest else [],
         'packet_sha256': {name: sha256(data) for name, data in sorted(files.items())},
         'packet_zip_sha256': sha256(archive_bytes(files)),
         'builder_sha256_lf': {name: sha256(blob(name).replace(b'\r\n', b'\n')) for name in

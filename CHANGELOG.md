@@ -41,6 +41,11 @@
   opposition check (White king c5, rook a6, Black king c7). No permitted
   move changed. See the
   [review record](decisions/gemini-high-level-krk-half-2026-11-16.md).
+- High-level review packets, 2026-11-17: by Daniel's allowance the
+  longest-defence section of a companion and its game stay in the packet, so
+  the reviewer of KRK quarter-board or KQK Knight Follow sees the maximum.
+  The number of starts and the mean stay hidden; the request tells the
+  reviewer to check the stated maximum itself.
 - KQK Knight Follow companion, 2026-11-17, approved by Daniel after Grok's
   high-level review: four captions are corrected (the reason why game 1
   starts without a quarter cage, two cage sizes now given as "after this

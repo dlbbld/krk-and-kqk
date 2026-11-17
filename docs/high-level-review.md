@@ -45,6 +45,16 @@ plain words, and fails if a measured figure remains anywhere in the packet:
 the number of starts, the maximum, the mean, and the figures of earlier
 variants.
 
+**Allowance for the longest defence (Daniel, 2026-11-17).** The companions of
+KRK quarter-board and KQK Knight Follow show the longest defence. That
+section and its game stay in the packet. The reviewer of these methods
+therefore sees the author's maximum and one longest line before it measures,
+and its agreement on the maximum is not blind. The number of starts and the
+mean stay hidden, in that section too, and the maximum stays forbidden
+everywhere else in the packet. The comparison by board does not use the
+maximum. The request tells the reviewer to check the stated maximum with its
+own measurement and not to fit its implementation to it.
+
 ## Comparison
 
 Maximum and mean count only the longest line from each start. A reviewer that

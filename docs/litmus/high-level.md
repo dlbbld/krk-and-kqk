@@ -14,7 +14,9 @@ You do not receive the author's program, tests or measured results, and you
 must not look for them. The sections of the method document that report the
 author's measurements and implementation were removed. References to them,
 and to other project records, therefore lead nowhere; that is expected and
-is not a finding.
+is not a finding. One exception: if the companion shows the longest defence,
+it states the author's maximum. Check that figure with your own measurement,
+and do not fit your implementation to it.
 
 Start from zero knowledge of this project. Do not use earlier chats, saved
 memories, previous implementations, earlier versions of the method or earlier

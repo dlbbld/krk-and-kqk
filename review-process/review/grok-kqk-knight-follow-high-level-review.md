@@ -200,12 +200,12 @@ they are made:
 The four new games are replayed against the current controller by the
 illustrated games check, move by move with the rule of each White move.
 
-Open: the companion now shows the maximum of 32, so
-`tools/prepare_high_level_review.py` refuses to build a Knight Follow packet
-as the companion stands. The same holds for KRK quarter-board since its
-longest defence was added. Before another high-level review of either
-method, the builder must leave that section and its game out of the packet.
-That change is not made.
+The companion now shows the maximum of 32, and the KRK quarter-board
+companion its maximum of 36. Daniel decided on 2026-11-17 that the longest
+defence stays in the review packet, as an allowance. The packet builder
+permits it in that section and its game only; the number of starts and the
+mean stay hidden. A later reviewer of either method sees the maximum before
+it measures.
 
 ## Frozen outputs
 
