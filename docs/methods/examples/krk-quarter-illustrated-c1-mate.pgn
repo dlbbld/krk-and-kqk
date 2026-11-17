@@ -1,0 +1,16 @@
+[Event "Quarter-board: the single mating move of the 1.1 corner mating task"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.17"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/3R4/8/K7/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Source "37070183f472de43"]
+[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
+[WhiteMoveCount "1"]
+[RulesCovered "1.1(1)"]
+
+1. Rd1#
+{ [%rule 1.1(1)] [%phase 1] Black's king is in the corner and the kings are in opposition on the a-file. The rook is not on the a-file or the b-file, so the three-move manoeuvre is not needed: move the rook along its file onto Black's rank. That is checkmate. }
+1-0

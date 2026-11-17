@@ -13,6 +13,17 @@ a file or a rank (order revised on 2026-11-16; split on 2026-11-14; named Stalem
 KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
 continuation. It is not a new independently selected rule.
 
+Since 2026-11-17 each manoeuvre step of KRK quarter-board and KRK half-board
+begins with a bold name in the instructions, and the program prints that name
+after the step number. The moves of the quarter-board corner mating task are
+**1.1(1)**-**1.1(3)** and **2.1(1)**-**2.1(3)**, after the rule that started
+the task: **Prepare corner push**, **Corner push**, then **Rank mate** or
+**File mate**. The task's single mating move is step 1 of its own list,
+**1.1(1) Rank mate** or **1.1(1) File mate**. Rules 1.1 and 2.1 label no move
+themselves. Until then the program labelled the first move **1.1** or **2.1
+Stalemate prevention** and the later moves **Quick mating task**; checkers
+written before keep **C1**, **B1** and **Quick** as internal identifiers.
+
 Descriptive rule titles, phase numbers, move choices, order, continuations and
 method memory are unchanged. Shared numbers in different methods do not imply
 identical instructions. Always give the method when a cross-method reference
@@ -90,6 +101,8 @@ numbering. Before the split, one rule 0.1 covered both cases.
 | R3 | 3.3 |
 | R4 | 3.4 |
 | R2.2 | 3.2(2) |
+| C1.1, C1.2, C1.3 | 1.1(1), 1.1(2), 1.1(3) |
+| B1.1, B1.2, B1.3 | 2.1(1), 2.1(2), 2.1(3) |
 | FR1, FR2 | 4.R1 |
 | FR3 | 4.R2 |
 | FR4 | 4.R3 |
@@ -215,8 +228,10 @@ This checks current numbers and parent-rule titles. A step label such as
 the steps there and do not print the label, and the check requires the
 numbered steps of each rule to match its step labels. KRK half-board 0.1 and
 0.2 consist of steps only, so the program lists 0.1(1)-0.1(3) and no 0.1.
-KRK quarter-board lists 4.R1 and 4.F1 twice, once for each of the two
-internal rules that share the label. It also checks static continuation text, example rule tags,
+So do KRK quarter-board 1.1 and 2.1, whose steps are written in the section
+on the corner mating task; a step number with several names is listed once
+for each name. KRK quarter-board lists 4.R1 and 4.F1 twice, once for each of
+the two internal rules that share the label. It also checks static continuation text, example rule tags,
 instruction-packet metadata and generated instruction appendices. It does not
 verify playing equivalence or replace the full technical checks. Use the
 binary directory appropriate to the build being checked.

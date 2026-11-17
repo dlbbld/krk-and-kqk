@@ -27,7 +27,10 @@ EXPECTED = {
         | {f'B{i}' for i in range(1, 5)}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 8)}
         | {f'F{axis}7.{step}' for axis in 'RF' for step in (2, 3)},
-    'quarter': {f'C{i}' for i in range(1, 5)} | {'B1', 'B2', 'B4'}
+    # Every move under 1.1 or 2.1 is a step of the corner mating task
+    # (C1.1-C1.3, B1.1-B1.3); 1.1 and 2.1 themselves label no move.
+    'quarter': {f'C{i}' for i in range(2, 5)} | {'B2', 'B4'}
+        | {f'{rule}.{step}' for rule in ('C1', 'B1') for step in (1, 2, 3)}
         | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
         | {f'F{axis}{i}' for axis in 'RF' for i in (1, 3, 4, 5)}
         | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)}
@@ -191,9 +194,9 @@ def inspect(half_only=False):
                 match = re.search(r'\[%rule ([\w.()]+)\]', node.comment)
                 assert match, (path.name, 'missing rule annotation')
                 rule = match[1]
-                assert rule in EXPECTED[method] or method == 'quarter' and rule == 'Quick', (path.name, rule)
+                assert rule in EXPECTED[method], (path.name, rule)
                 rules.append(rule)
-                if rule != 'Quick': coverage[method].add(rule)
+                coverage[method].add(rule)
             else:
                 assert not board.is_capture(move), (path.name, 'Black captures the mating piece')
             board.push(move)

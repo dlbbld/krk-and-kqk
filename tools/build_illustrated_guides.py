@@ -71,11 +71,14 @@ SPECS = [
          main=[('krk-quarter-illustrated-rank', 'Rank finish: from connection to the target cage'),
                ('krk-quarter-illustrated-file', 'File finish: connect first, then build the cage')],
          extras=[('krk-quarter-illustrated-c1', 'C1: the corner mating task before connection'),
+                 ('krk-quarter-illustrated-c1-mate', 'C1: the corner mating task\'s single mating move'),
                  ('krk-quarter-illustrated-b1', 'B1: the corner mating task after connection'),
                  ('krk-quarter-illustrated-b3', 'B4: step off the shared line, in either direction'),
                  ('krk-quarter-illustrated-b4', 'B4: step off the shared line'),
                  ('krk-quarter-illustrated-mr1', 'MR1: mate at once, one-rank quarter cage'),
                  ('krk-quarter-illustrated-mf1', 'MF1: mate at once, one-file quarter cage')],
+         longest=('krk-quarter-illustrated-longest', 'The longest defence: 36 White moves'),
+         rule_map_note='Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. For the corner mating task, the diagram shows the first move and the complete line shows all three.',
          overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
                    (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
                    (17, 'Build the target cage', 'The cage lock squares position the pieces to confine Black to two edge squares.')],
@@ -190,7 +193,8 @@ def pieces(board):
             board.king(chess.BLACK))
 
 
-def quarter_block(board, queen=False):
+def quarter_block(board, queen=False, invalid=False):
+    """The quarter cage's squares and corner; with `invalid`, also an invalid one."""
     king, piece, black = pieces(board)
     px, py = coordinate(piece); bx, by = coordinate(black)
     if px == bx or py == by:
@@ -198,7 +202,8 @@ def quarter_block(board, queen=False):
     cx, cy = (0 if bx < px else 7), (0 if by < py else 7)
     squares = {chess.square(x,y) for x in range(min(px,cx),max(px,cx)+1)
                for y in range(min(py,cy),max(py,cy)+1)}
-    if king in squares or queen and sorted((abs(px-cx),abs(py-cy))) == [1,2] or not queen and len(squares)==4:
+    if king in squares or not invalid and (
+            queen and sorted((abs(px-cx),abs(py-cy))) == [1,2] or not queen and len(squares)==4):
         return None
     return squares, chess.square(cx,cy)
 
@@ -207,7 +212,9 @@ def shading(board, method, rule):
     rule = legacy(method, rule)
     king, piece, black = pieces(board)
     if method not in HALF_METHODS:
-        block = quarter_block(board, method in QUEEN_METHODS)
+        # The rook quarter-board companion shades the invalid quarter cage of
+        # two times two squares as well: its caption speaks of that cage.
+        block = quarter_block(board, method in QUEEN_METHODS, invalid=method == 'quarter')
         return block[0] if block else set()
     if rule in ('FR7.2', 'FR7.3', 'FF7.2', 'FF7.3'):
         return set()  # Black refused to cross the checking line, so the half cage is gone.
@@ -353,24 +360,35 @@ def start_text(board):
 def titles(spec):
     text=(ROOT/'docs/methods'/spec['instruction']).read_text(encoding='utf-8')
     result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
-    result.update({'3.2(2)':'Restore the quarter cage','Quick':'Continue the mating task'})
+    result.update({'3.2(2)':'Restore the quarter cage'})
     if spec['method'] == 'queen-quarter':
         # Step 2 of the king-and-queen manoeuvre; the controller's title for it.
         result['3.3(2)'] = 'Restore the quarter cage'
-    # The second step of 5.R2/5.F2 shares the rule's title.
-    result.update({f'5.{axis}2(2)':result[f'5.{axis}2'] for axis in 'RF' if f'5.{axis}2' in result})
+    if spec['method'] == 'quarter':
+        # The instructions name each manoeuvre step (2026-11-17).
+        result.update({'5.R2(2)':'Mate','5.F2(2)':'Mate'})
     if spec['method'] == 'half':
-        # The three moves of a phase-zero manoeuvre share its rule's title.
-        for rule in ('0.1', '0.2'):
-            result.update({f'{rule}({step})':result[rule] for step in (1,2,3)})
-        # So do the two manoeuvre moves after the 2.R5/2.F5 check.
+        # The instructions name each manoeuvre step (2026-11-17).
+        result.update({'0.1(1)':'Prepare corner push','0.1(2)':'Corner push','0.1(3)':'Rank mate',
+                       '0.2(1)':'Prepare corner push','0.2(2)':'Corner push','0.2(3)':'File mate'})
         for axis in 'RF':
-            rule = f'2.{axis}5'
-            result.update({f'{rule}({step})': result[rule] for step in (1, 2)})
+            result.update({f'2.{axis}5(1)':'Refusal wait',f'2.{axis}5(2)':'Refusal mate'})
     return result
 
 
-def cards_for(game, stem, method):
+def card_title(card, method, rule_titles):
+    """The rule's or step's name. A step of the quarter-board corner mating
+    task is named from the position: the step number alone does not tell a
+    rank mate from a file mate, or the single mating move from the manoeuvre."""
+    step = re.fullmatch(r'[12]\.1\((\d)\)', card['rule']) if method == 'quarter' else None
+    if not step:
+        return rule_titles[card['rule']]
+    # Kings sharing an edge file: the rook mates on Black's king's rank.
+    mate = 'Rank mate' if chess.square_file(card['board'].king(chess.WHITE)) in (0, 7) else 'File mate'
+    return 'Corner push' if step[1] == '2' else mate if step[1] == '3' or card['mate'] else 'Prepare corner push'
+
+
+def cards_for(game, stem, method, rule_titles):
     result=[];board=game.board();nodes=list(game.mainline())
     for i,node in enumerate(nodes):
         move=node.move
@@ -385,6 +403,7 @@ def cards_for(game, stem, method):
             result.append(dict(rule=rule,phase=phase,why=why,san=san,number=n,
                 board=after if mate else board.copy(),move=move,mate=mate,black=black,black_move=black_move,
                 image=f'{stem}-{n:02d}.svg'))
+            result[-1]['title']=card_title(result[-1],method,rule_titles)
         board.push(move)
     if not board.is_checkmate():raise ValueError('incomplete game '+stem)
     return result
@@ -425,7 +444,7 @@ def draw_card(c,card,x,top,width,image_dir,rule_titles,special=False):
     heading=card.get('heading',f"{card['number']}. {card['san']}")
     c.setFillColor(colors.HexColor(INK));c.setFont('Helvetica-Bold',11)
     c.drawString(x,top,heading)
-    label=card.get('rule_label',card['rule']+' - '+rule_titles[card['rule']])
+    label=card.get('rule_label',card['rule']+' - '+card['title'])
     used=paragraph(c,escape(label),x,top-9,width,9.0,11.5,color=ACCENT)
     image_top=top-14-used
     if card['mate']:reply='After White\'s move: checkmate.'
@@ -462,21 +481,31 @@ def build(spec):
     rule_titles=titles(spec)
     main=[];extras=[];coverage=OrderedDict();metadata=[]
     for i,(stem,label) in enumerate(spec['main'],1):
-        g=load_game(stem);cards=cards_for(g,stem,spec['method']);main.append((g,stem,label,cards))
+        g=load_game(stem);cards=cards_for(g,stem,spec['method'],rule_titles);main.append((g,stem,label,cards))
         for card in cards:
             (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],card['mate'],card['black_move']),encoding='utf-8')
-            coverage.setdefault(card['rule'],f'Game {i}, move {card["number"]}')
+            coverage.setdefault((card['rule'],card['title']),f'Game {i}, move {card["number"]}')
         metadata.append({'file':stem+'.pgn','white_moves':len(cards),'role':'main walkthrough'})
     for stem,label in spec['extras']:
-        g=load_game(stem);card=cards_for(g,stem,spec['method'])[0]
+        g=load_game(stem);card=cards_for(g,stem,spec['method'],rule_titles)[0]
         card.update(heading=label,line=pgn_moves(g))
         if card['mate']:
             # A one-move entry case: show the start with the mating move's arrow.
             card.update(position_note='White to move. '+card['san']+' is checkmate.')
         extras.append(card)
         (image_dir/card['image']).write_text(svg_image(g.board(),spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
-        coverage.setdefault(card['rule'],label)
+        coverage.setdefault((card['rule'],card['title']),label)
         metadata.append({'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),'role':'entry case; complete PGN'})
+    # The longest permitted game: its first decision as a diagram, and the
+    # complete line with the rule of each White move.
+    longest=None
+    if spec.get('longest'):
+        stem,label=spec['longest'];g=load_game(stem);cards=cards_for(g,stem,spec['method'],rule_titles)
+        first=cards[0]
+        (image_dir/first['image']).write_text(svg_image(g.board(),spec['method'],first['rule'],first['move'],black_reply=first['black_move']),encoding='utf-8')
+        line=' '.join(f"{card['number']}. {card['san']} ({card['rule']})"+(f" {card['black']}" if card['black'] else '') for card in cards)
+        longest=(g,stem,label,first,line)
+        metadata.append({'file':stem+'.pgn','white_moves':len(cards),'role':'longest defence; complete PGN'})
     # A one-move entry case is drawn before its mating move (see above).
     one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
     # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
@@ -487,7 +516,7 @@ def build(spec):
     opening=None
     if spec.get('opening'):
         stem,label=spec['opening'];g=load_game(stem)
-        cards=cards_for(g,stem,spec['method'])[:3]
+        cards=cards_for(g,stem,spec['method'],rule_titles)[:3]
         for card in cards:
             (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
         checkpoint=dict(rule='1.1',phase='1',why='The first valid quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.',
@@ -496,7 +525,7 @@ def build(spec):
             rule_label='Checkpoint - phase one is complete',position_note='After 3... Kc2; White to move.')
         (image_dir/checkpoint['image']).write_text(svg_image(checkpoint['board'],spec['method']),encoding='utf-8')
         opening=(g,stem,label,cards,checkpoint)
-        first=OrderedDict((card['rule'],f'Opening problem, move {card["number"]}') for card in cards)
+        first=OrderedDict(((card['rule'],card['title']),f'Opening problem, move {card["number"]}') for card in cards)
         first.update((r,where) for r,where in coverage.items() if r not in first);coverage=first
         metadata.insert(0,{'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),
             'role':'opening problem; first three moves and resulting cage illustrated'})
@@ -518,7 +547,7 @@ def build(spec):
            '| '+' | '.join(x[2] for x in overview)+' |','',
            'The overview pictures are checkpoints after Black\'s reply (or at mate). Each walkthrough diagram is before White\'s decision: the orange arrow shows White\'s move, and the smaller blue arrow shows Black\'s following reply. These are successive moves. A mating diagram shows the result after White\'s move, with no reply arrow.'+one_move_note+' Pale shading marks the current cage. '+ring_note[0],'',
            spec['scope'],'',spec['rule_note'],'',
-           'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.','']
+           'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.'+(' The longest defence is shown after the short entry cases.' if longest else ''),'']
     if opening:
         g,stem,label,cards,checkpoint=opening
         lines += ['## The opening problem: an interior queen','',spec['opening_reason'],'',
@@ -536,7 +565,7 @@ def build(spec):
                   f'This complete game takes {len(cards)} White moves.','']
         for card in cards:
             lines += [f'### Game {i}, move {card["number"]}: {card["san"]}','',
-                f'**Phase {card["phase"]} - {card["rule"]}: {rule_titles[card["rule"]]}.**','',
+                f'**Phase {card["phase"]} - {card["rule"]}: {card["title"]}.**','',
                 f'![{spec["title"]}, game {i}, move {card["number"]}; '+('after checkmate' if card['mate'] else 'White to move')+f']({rel+card["image"]})','',
                 card['why'],'',('**After White\'s move: checkmate.**' if card['mate'] else f'Black replies **{card["number"]}... {card["black"]}**.'),'']
     if extras:
@@ -546,11 +575,16 @@ def build(spec):
             lines += ['### '+label,'',start_text(load_game(stem).board()),'',
                 f'![{label}; White to move]({rel+card["image"]})','',card['why'],'',
                 '**Complete line:** '+card['line'],'',f'[Annotated PGN](../examples/{stem}.pgn)','']
+    if longest:
+        g,stem,label,first,line=longest
+        lines += ['## '+label,'',start_text(g.board()),'',
+                  f'![{label}; White to move]({rel+first["image"]})','',first['why'],'',
+                  '**Complete line, with the rule of each White move:** '+line,'',f'[Annotated PGN](../examples/{stem}.pgn)','']
     lines += ['## Rule map','',
               spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.'),'',
               '| Rule | First illustrated occurrence |','| --- | --- |']
-    for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
-        lines.append(f'| {rule} - {rule_titles[rule]} | {location} |')
+    for (rule,title),location in sorted(coverage.items(),key=lambda a:rule_order(a[0][0])):
+        lines.append(f'| {rule} - {title} | {location} |')
     source=main[0][0].headers['Source'];commit=main[0][0].headers['SourceCommit']
     if spec['method'] == 'half':
         provenance = 'Each annotated PGN records its original source commit and runtime identity.'
@@ -620,11 +654,21 @@ def build(spec):
                 display=dict(card,heading=f"{card['rule']}: {card['san']}")
                 tallest=max(tallest,draw_card(c,display,x,row_top,card_width,image_dir,rule_titles,True))
             c.showPage()
+    if longest:
+        g,stem,label,first,line=longest
+        page_no+=1;page(c,spec,'The longest defence',page_no)
+        y=h-55;y-=paragraph(c,escape(label),36,y,w-72,18,22,bold=True)+6
+        y-=paragraph(c,escape(start_text(g.board())),36,y,w-72,9.5,13,color=MUTED)+10
+        diagram(c,image_dir/first['image'],36+(w-72-220)/2,y-220,220);y-=232
+        y-=paragraph(c,escape(first['why']),36,y,w-72,10.3,14)+12
+        y-=paragraph(c,'<b>Complete line, with the rule of each White move:</b> '+escape(line),36,y,w-72,10,14.5)
+        if y<50:raise ValueError(('longest defence page too tall',spec['key'],y))
+        c.showPage()
     page_no+=1;page(c,spec,'Rule map and sources',page_no)
     y=h-58;y-=paragraph(c,'Rule map',36,y,w-72,22,26,bold=True)+12
     y-=paragraph(c,escape(spec['rule_note']),36,y,w-72,10.5,14)+12
-    for rule,location in sorted(coverage.items(),key=lambda a:rule_order(a[0])):
-        label=f'<b>{escape(rule)}</b> - {escape(rule_titles[rule])}'
+    for (rule,title),location in sorted(coverage.items(),key=lambda a:rule_order(a[0][0])):
+        label=f'<b>{escape(rule)}</b> - {escape(title)}'
         lh=paragraph(c,label,36,y,265,9,12)
         rh=paragraph(c,escape(location),312,y,w-348,9,12,color=MUTED)
         y-=max(lh,rh)+5
@@ -641,7 +685,7 @@ def build(spec):
     if y<70:raise ValueError(('rule map too tall',spec['key'],y))
     c.save()
     return {'method':spec['key'],'pdf_pages':page_no,'illustrated_decisions':sum(len(x[3]) for x in main)+len(extras)+(3 if opening else 0),
-            'illustrated_rules':list(coverage),'games':metadata,'pdf':pdf_path.relative_to(ROOT).as_posix()}
+            'illustrated_rules':[f'{rule} {title}' for rule,title in coverage],'games':metadata,'pdf':pdf_path.relative_to(ROOT).as_posix()}
 
 
 def rule_order(rule):

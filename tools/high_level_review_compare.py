@@ -127,7 +127,8 @@ def compare(author_starts, author_reached, review_starts, review_reached):
             differences.append(_difference(name, len(items), sorted(items)))
 
     def moves_of(table, board):
-        return sorted(move for move, _ in table[board])
+        # A set: one move under two rule labels is still one permitted move.
+        return sorted({move for move, _ in table[board]})
 
     shared_starts = author_starts.keys() & review_starts.keys()
     add('start missing from the review', [[b] for b in author_starts.keys() - review_starts.keys()])

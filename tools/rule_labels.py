@@ -25,7 +25,12 @@ MAPS = {
                  'FF7': '2.F5', 'FF7.2': '2.F5(1)', 'FF7.3': '2.F5(2)'},
     # Phase four (2026-11-14): one shrink rule 4.R1/4.F1 covers the controller's
     # FR1 and FR2 (FF1 and FF2); FR2/FF2 no longer appear as labels.
+    # Corner mating task (2026-11-17): every move selected under 1.1 or 2.1 is a
+    # named step of the task, C1.1-C1.3 and B1.1-B1.3; 1.1 and 2.1 themselves
+    # label no move.
     'krk-quarter': {**series('C', 1, 4), 'B1': '2.1', 'B2': '2.2', 'B4': '2.3', **series('R', 3, 4),
+                    'C1.1': '1.1(1)', 'C1.2': '1.1(2)', 'C1.3': '1.1(3)',
+                    'B1.1': '2.1(1)', 'B1.2': '2.1(2)', 'B1.3': '2.1(3)',
                     'R2.2': '3.2(2)',
                     'FR1': '4.R1', 'FR3': '4.R2', 'FR4': '4.R3', 'FR5': '4.R4',
                     'FF1': '4.F1', 'FF3': '4.F2', 'FF4': '4.F3', 'FF5': '4.F4',
@@ -68,9 +73,16 @@ def number(method, label):
     return MAPS[key(method)].get(label, label)
 
 
+# Checkers written before the corner mating task's steps had public numbers
+# know its first move by the calling rule and its later moves as 'Quick'.
+TASK_STEPS = {'krk-quarter': {'C1.1': 'C1', 'B1.1': 'B1', 'C1.2': 'Quick', 'C1.3': 'Quick',
+                              'B1.2': 'Quick', 'B1.3': 'Quick'}}
+
+
 def legacy(method, label):
     inverse = {new: old for old, new in MAPS[key(method)].items()}
-    return inverse.get(label, label)
+    old = inverse.get(label, label)
+    return TASK_STEPS.get(key(method), {}).get(old, old)
 
 
 def translate(text, method, *, to_legacy=False, protect_squares=False):
@@ -81,7 +93,8 @@ def translate(text, method, *, to_legacy=False, protect_squares=False):
     """
     mapping = MAPS[key(method)]
     if to_legacy:
-        mapping = {new: old for old, new in mapping.items()}
+        steps = TASK_STEPS.get(key(method), {})
+        mapping = {new: steps.get(old, old) for old, new in mapping.items()}
     pattern = r'(?<![\w.])(?:' + '|'.join(re.escape(t) for t in sorted(mapping, key=len, reverse=True)) + r')(?![\w])'
     def replace(match):
         if protect_squares and not to_legacy:

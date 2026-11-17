@@ -23,7 +23,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Six short entry cases cover the remaining rules. 5.R2(2) and 5.F2(2) identify the second move of 5.R2 and 5.F2.
 
-Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.
+Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown after the short entry cases.
 
 ## Game 1: Rank finish: from connection to the target cage
 
@@ -39,7 +39,7 @@ This complete game takes 19 White moves.
 
 ![KRK quarter-board, game 1, move 1; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-01.svg)
 
-No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file. After the illustrated ...Kc2, Rb4 can connect the pieces with a valid quarter cage.
+No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file; Ra5, Rc4 and Rc3 are also permitted. After the illustrated ...Kc2, Rb4 can connect the pieces with a valid quarter cage.
 
 Black replies **1... Kc2**.
 
@@ -49,7 +49,7 @@ Black replies **1... Kc2**.
 
 ![KRK quarter-board, game 1, move 2; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-02.svg)
 
-Move the rook to a square guarded by our king so that there is a valid quarter cage. After Black replies, proceed directly to reduction in phase three.
+Move the rook to a square guarded by our king so that there is a valid quarter cage; Rb3 is also permitted. After Black replies, proceed directly to reduction in phase three.
 
 Black replies **2... Kd3**.
 
@@ -215,7 +215,7 @@ Black replies **18... Kh1**.
 
 ### Game 1, move 19: Rf1#
 
-**Phase 5 - 5.R2(2): Wait and mate.**
+**Phase 5 - 5.R2(2): Mate.**
 
 ![KRK quarter-board, game 1, move 19; after checkmate](images/krk-quarter-board/krk-quarter-illustrated-rank-19.svg)
 
@@ -237,7 +237,7 @@ This complete game takes 17 White moves.
 
 ![KRK quarter-board, game 2, move 1; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-01.svg)
 
-Guarded rook moves are available, but none creates a valid quarter cage. Rd1 connects the pieces; phase two is still needed to build the rectangle.
+Guarded rook moves are available, but none creates a valid quarter cage. Rd1 connects the pieces; Rd2 and Rd3 are also permitted. Phase two is still needed to build the rectangle.
 
 Black replies **1... Kb4**.
 
@@ -393,7 +393,7 @@ Black replies **16... Ka8**.
 
 ### Game 2, move 17: Ra6#
 
-**Phase 5 - 5.F2(2): Wait and mate.**
+**Phase 5 - 5.F2(2): Mate.**
 
 ![KRK quarter-board, game 2, move 17; after checkmate](images/krk-quarter-board/krk-quarter-illustrated-file-17.svg)
 
@@ -416,6 +416,18 @@ The kings share a rank. The rook is on the adjacent rank: move it along its file
 **Complete line:** 1. Rh3 Ka2 2. Rg3 Ka1 3. Ra3# 1-0
 
 [Annotated PGN](../examples/krk-quarter-illustrated-c1.pgn)
+
+### 1.1: the corner mating task's single mating move
+
+White king a3, rook d5; Black king a1. White to move.
+
+![1.1: the corner mating task's single mating move; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-mate-01.svg)
+
+Black's king is in the corner and the kings are in opposition on the a-file. The rook is not on the a-file or the b-file, so the three-move manoeuvre is not needed: move the rook along its file onto Black's rank. That is checkmate.
+
+**Complete line:** 1. Rd1# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-c1-mate.pgn)
 
 ### 2.1: the corner mating task after connection
 
@@ -477,17 +489,30 @@ The start is already the target cage: our rook is on the rook cage lock square, 
 
 [Annotated PGN](../examples/krk-quarter-illustrated-mf1.pgn)
 
+## The longest defence: 36 White moves
+
+White king b1, rook h8; Black king e3. White to move.
+
+![The longest defence: 36 White moves; White to move](images/krk-quarter-board/krk-quarter-illustrated-longest-01.svg)
+
+No rook move from h8 can reach a square next to our king b1. Ra8 reaches the adjacent a-file; Rb8, Rc8, Rh1 and Rh2 are also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 36, the longest game the method permits.
+
+**Complete line, with the rule of each White move:** 1. Ra8 (1.4) Kd2 2. Ra1 (1.3) Kc3 3. Ra2 (2.2) Kb3 4. Ka1 (3.3) Kc4 5. Rb2 (3.1) Kd4 6. Ka2 (3.4) Kc3 7. Ka3 (3.3) Kd3 8. Kb3 (3.2) Ke4 9. Rc2 (3.2(2)) Kd3 10. Kb2 (3.3) Ke4 11. Rc3 (3.1) Ke5 12. Kb3 (3.4) Kd4 13. Kb4 (3.3) Ke4 14. Kc4 (3.2) Kf5 15. Rd3 (3.2(2)) Ke4 16. Kc3 (3.3) Kf5 17. Rd4 (3.1) Kf6 18. Kc4 (3.4) Ke5 19. Kc5 (3.3) Kf5 20. Kd5 (3.2) Kg6 21. Re4 (3.2(2)) Kf5 22. Kd4 (3.3) Kg6 23. Re5 (3.1) Kg7 24. Kd5 (3.4) Kf6 25. Kd6 (3.3) Kg6 26. Ke6 (3.2) Kh7 27. Rf5 (3.2(2)) Kg6 28. Ke5 (3.3) Kh7 29. Rf6 (3.1) Kh8 30. Ke6 (3.4) Kg7 31. Ke7 (3.3) Kh8 32. Rf7 (3.1) Kg8 33. Kf6 (4.R4) Kh8 34. Kg6 (4.R2) Kg8 35. Rf6 (5.R2) Kh8 36. Rf8# (5.R2(2))
+
+[Annotated PGN](../examples/krk-quarter-illustrated-longest.pgn)
+
 ## Rule map
 
-Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.
+Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. For the corner mating task, the diagram shows the first move and the complete line shows all three.
 
 | Rule | First illustrated occurrence |
 | --- | --- |
-| 1.1 - Stalemate prevention | 1.1: the corner mating task before connection |
+| 1.1(1) - Prepare corner push | 1.1: the corner mating task before connection |
+| 1.1(1) - Rank mate | 1.1: the corner mating task's single mating move |
 | 1.2 - Build the quarter cage | Game 1, move 2 |
 | 1.3 - Connect | Game 2, move 1 |
 | 1.4 - Prepare the connection | Game 1, move 1 |
-| 2.1 - Stalemate prevention | 2.1: the corner mating task after connection |
+| 2.1(1) - Prepare corner push | 2.1: the corner mating task after connection |
 | 2.2 - Build with the rook | Game 2, move 2 |
 | 2.3 - Step the rook off the shared line | 2.3: step off the shared line, in either direction |
 | 3.1 - Shrink | Game 1, move 8 |
@@ -505,10 +530,10 @@ Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 in
 | 4.F4 - Approach the king cage lock square | Game 2, move 12 |
 | 5.R1 - Mate | 5.R1: mate at once, one-rank quarter cage |
 | 5.R2 - Wait and mate | Game 1, move 18 |
-| 5.R2(2) - Wait and mate | Game 1, move 19 |
+| 5.R2(2) - Mate | Game 1, move 19 |
 | 5.F1 - Mate | 5.F1: mate at once, one-file quarter cage |
 | 5.F2 - Wait and mate | Game 2, move 16 |
-| 5.F2(2) - Wait and mate | Game 2, move 17 |
+| 5.F2(2) - Mate | Game 2, move 17 |
 
 ## Scope and sources
 
