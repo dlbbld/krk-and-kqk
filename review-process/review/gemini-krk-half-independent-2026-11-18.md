@@ -11,9 +11,10 @@ The initial reading and independent implementation are frozen. Gemini retracted
 its initial stalemate allegations using ordinary chess mechanics.
 
 The coordinator identified an implementation omission: the independent selector
-defaults to rank play when both directions are allowed. Gemini has been asked
-to preserve the original and produce a separately identified correction, plus
-an executable replay of its four reported games. Exhaustive measurement and
+defaults to rank play when both directions are allowed. Gemini's separately
+frozen revision exposes both directions in its control. Its executable replay
+reports correct game moves and two FEN transcription errors, preserved in an
+erratum. Measurement-harness preparation is running. Exhaustive measurement and
 paired-state comparison remain pending. No author source or results have been
 supplied, and no adopted instruction has changed.
 

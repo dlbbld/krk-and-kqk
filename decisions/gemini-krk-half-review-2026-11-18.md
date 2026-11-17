@@ -58,8 +58,15 @@ directions are permitted. A separate reviewer correction and executable game
 replay have been requested before measurement. This concerns the independent
 implementation, not a correction to the adopted playing instructions.
 
-Pending: reviewer selector follow-up and game replay; independently derived
-measurement with committed harness and
+The [selector revision and replay](evidence/gemini-krk-half-review-2026-11-18/selector-v2/manifest.json)
+are frozen separately. The reviewer's direction control exposes both choices
+with distinct successor memories. Its four-game replay reports correct moves
+and two FEN transcription errors in Game 2, preserved in a separate erratum.
+These are bounded reviewer checks, not exhaustive verification or a coordinator
+rerun. The same isolated context is now preparing its measurement harness and
+controls, with an explicit stop before full enumeration for a Git source freeze.
+
+Pending: independently derived measurement with committed harness and
 controls; frozen results; later full paired-state comparison and final Gemini
 assessment. Practical usability remains untested. This review does not itself
 clear the publication gate or adopt a playing-rule correction.
