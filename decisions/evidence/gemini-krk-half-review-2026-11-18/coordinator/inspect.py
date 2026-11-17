@@ -7,7 +7,7 @@ events=[]
 for line in (r/'private/stream.jsonl').read_text().splitlines():
  try: e=json.loads(line)
  except ValueError: continue
- if e.get('event')=='init': print('Init:',e)
+ if e.get('event')=='init': print('Model:',e['init']['model'],'conversation:',e['conversation_id'])
  if e.get('event')=='step_update':
   s=e['step_update'];events.append({k:v for k,v in s.items() if k in ('step_index','state','step_type','tool_name')})
  if e.get('event')=='error':print('Provider error:',e)

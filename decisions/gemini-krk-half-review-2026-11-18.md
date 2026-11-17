@@ -49,8 +49,17 @@ claims using ordinary chess mechanics, preserving corrections as a separate
 erratum. No intended resolution or author evidence is supplied. The reviewer's
 UTC date is November 17; the coordinator's Zurich review date is November 18.
 
-Pending: frozen independent implementation; games and player
-burden account; independently derived measurement with committed harness and
+The [complete first stage](evidence/gemini-krk-half-review-2026-11-18/first-stage/manifest.json)
+retains the selector, four annotated games, player-burden predictions and
+access addendum. Gemini independently retracted the alleged stalemates after
+checking ordinary king attack geometry. Initial artifacts remain unchanged.
+The coordinator found that `select_moves` defaults to rank play when both
+directions are permitted. A separate reviewer correction and executable game
+replay have been requested before measurement. This concerns the independent
+implementation, not a correction to the adopted playing instructions.
+
+Pending: reviewer selector follow-up and game replay; independently derived
+measurement with committed harness and
 controls; frozen results; later full paired-state comparison and final Gemini
 assessment. Practical usability remains untested. This review does not itself
 clear the publication gate or adopt a playing-rule correction.
