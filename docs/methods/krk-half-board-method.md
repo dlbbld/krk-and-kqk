@@ -93,8 +93,8 @@ A **manoeuvre** is a sequence of numbered White moves, with a Black reply
 between successive moves. Perform its steps in order before resuming the
 rule checks as instructed.
 
-Each rule begins with a bold heading that describes its purpose. The heading
-adds no instruction.
+Each rule and each manoeuvre step begins with a bold heading that describes
+its purpose. The headings add no instruction.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
@@ -144,21 +144,23 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 - **0.1 Stalemate prevention - sharing a file.** If the kings share a file,
   perform this three-move manoeuvre:
 
-  1. Move the rook along its rank one square further from the kings' file. *
-  2. After Black's reply, move the rook one square along its file farther
-     from Black's king's rank. If that would leave the board, move it one
-     square the other way instead. *
-  3. After Black's reply, move the rook along its file onto Black's king's rank:
-     mate. *
+  1. **Prepare corner push.** Move the rook along its rank one square further
+     from the kings' file. *
+  2. **Corner push.** After Black's reply, move the rook one square along its
+     file farther from Black's king's rank. If that would leave the board,
+     move it one square the other way instead. *
+  3. **Rank mate.** After Black's reply, move the rook along its file onto
+     Black's king's rank: mate. *
 - **0.2 Stalemate prevention - sharing a rank.** Perform
   this three-move manoeuvre:
 
-  1. Move the rook along its file one square further from the kings' rank. *
-  2. After Black's reply, move the rook one square along its rank farther
-     from Black's king's file. If that would leave the board, move it one
-     square the other way instead. *
-  3. After Black's reply, move the rook along its rank onto Black's king's file:
-     mate. *
+  1. **Prepare corner push.** Move the rook along its file one square further
+     from the kings' rank. *
+  2. **Corner push.** After Black's reply, move the rook one square along its
+     rank farther from Black's king's file. If that would leave the board,
+     move it one square the other way instead. *
+  3. **File mate.** After Black's reply, move the rook along its rank onto
+     Black's king's file: mate. *
 
 ### Phase one: build a half cage
 
@@ -221,10 +223,11 @@ make a move.
   onto Black's king's rank to check - Then after Black's reply, if we still have a rank
   cage, continue with 2.R1. Otherwise continue with this two-move manoeuvre:
 
-  1. Move the rook along its rank to the edge file farthest from Black's king's
-     file. If it is already on that file, move it one square inward instead. *
-  2. After Black's reply, move the rook along its rank onto Black's king's file:
-     mate. *
+  1. **Refusal wait.** Move the rook along its rank to the edge file farthest
+     from Black's king's file. If it is already on that file, move it one
+     square inward instead. *
+  2. **Refusal mate.** After Black's reply, move the rook along its rank onto
+     Black's king's file: mate. *
 - **2.R6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.R1.
@@ -255,10 +258,11 @@ make a move.
   onto Black's king's file to check - Then after Black's reply, if we still have a file
   cage, continue with 2.F1. Otherwise continue with this two-move manoeuvre:
 
-  1. Move the rook along its file to the edge rank farthest from Black's king's
-     rank. If it is already on that rank, move it one square inward instead. *
-  2. After Black's reply, move the rook along its file onto Black's king's rank:
-     mate. *
+  1. **Refusal wait.** Move the rook along its file to the edge rank farthest
+     from Black's king's rank. If it is already on that rank, move it one
+     square inward instead. *
+  2. **Refusal mate.** After Black's reply, move the rook along its file onto
+     Black's king's rank: mate. *
 - **2.F6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.F1.
@@ -498,7 +502,7 @@ White plays **Rc6**.
 Find the smallest available rank cage and the smallest available file cage,
 using squares on which the rook cannot be captured. If both are available,
 either may be chosen: 1.1 does not require
-choosing the smaller of the two cages. After Black replies, choose your playing
+choosing the smaller of the two half cages. After Black replies, choose your playing
 direction from the half cages that then exist.
 
 1.1 describes what the eligible rook moves can make. It does not classify half
@@ -522,7 +526,7 @@ White may play **Rb1** or **Rd5**.
 **Example — 1.1: choose the smallest file cage**
 
 In the same position, Rb1 makes the file cage and Rd5 makes the rank cage. 1.1
-does not require comparing the two depths to choose the playing direction with the smaller cage.
+does not require comparing the two depths to choose the playing direction with the smaller half cage.
 
 White king C4, White rook D1, Black king A6.
 

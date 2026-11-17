@@ -97,14 +97,15 @@ A **manoeuvre** is a sequence of numbered White moves, with a Black reply
 between successive moves. Perform its steps in order before resuming the
 rule checks as instructed.
 
-Each rule begins with a bold heading that describes its purpose. The heading
-adds no instruction.
+Each rule and each manoeuvre step begins with a bold heading that describes
+its purpose. The headings add no instruction.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
 The numbered steps in 3.2, 5.R2, 5.F2 and the corner mating task are the
 moves of a manoeuvre within their rule or task. **3.2(2)** identifies step 2
-of rule **3.2**, not a separate rule.
+of rule **3.2**, not a separate rule. **1.1(2)** identifies step 2 of the corner
+mating task performed under rule **1.1**.
 
 Start with the first phase. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
@@ -190,8 +191,8 @@ rook's current square.
 - **3.2 Shrink with king and rook.** If our king can move to a king shrink
   target, perform this two-move manoeuvre:
 
-  1. Move our king to the king shrink target. *
-  2. After Black's reply, if our king is on the rook's rank, move the rook
+  1. **King step.** Move our king to the king shrink target. *
+  2. **Restore the quarter cage.** After Black's reply, if our king is on the rook's rank, move the rook
      one square along its file towards Black's king's rank. Otherwise move
      the rook one square along its rank towards Black's king's file. *
 
@@ -239,11 +240,11 @@ squares throughout the phase without recalculating them.
   guarding the rook - Then after any Black move, continue with 4.R1.
 - **4.R4 Approach the king cage lock square.** *
 
-  - If our king is on the king cage lock square's rank, move along that rank
-    towards the king cage lock square.
-  - Otherwise, if our king is on the rook's rank, move diagonally to the
-    square that guards the rook and is outside the valid quarter cage.
-  - Otherwise, move along our king's file onto the rook's rank.
+  - If our king is on the king cage lock square's rank, move our king one
+    square along that rank towards the king cage lock square.
+  - Otherwise, if our king is on the rook's rank, move our king diagonally to
+    the square that guards the rook and is outside the valid quarter cage.
+  - Otherwise, move our king one square along its file onto the rook's rank.
 
   Then after any Black move, continue with 4.R1.
 
@@ -259,11 +260,11 @@ squares throughout the phase without recalculating them.
   guarding the rook - Then after any Black move, continue with 4.F1.
 - **4.F4 Approach the king cage lock square.** *
 
-  - If our king is on the king cage lock square's file, move along that file
-    towards the king cage lock square.
-  - Otherwise, if our king is on the rook's file, move diagonally to the
-    square that guards the rook and is outside the valid quarter cage.
-  - Otherwise, move along our king's rank onto the rook's file.
+  - If our king is on the king cage lock square's file, move our king one
+    square along that file towards the king cage lock square.
+  - Otherwise, if our king is on the rook's file, move our king diagonally to
+    the square that guards the rook and is outside the valid quarter cage.
+  - Otherwise, move our king one square along its rank onto the rook's file.
 
   Then after any Black move, continue with 4.F1.
 
@@ -278,20 +279,20 @@ squares throughout the phase without recalculating them.
   rook along its file onto Black's king's rank. That is mate.
 - **5.R2 Wait and mate.** Perform this two-move manoeuvre:
 
-  1. Move the rook one square along its file to the square guarded by our
-     king. *
-  2. After Black's reply, move the rook along its file onto Black's king's
-     rank. That is mate. *
+  1. **Wait.** Move the rook one square along its file to the square guarded
+     by our king. *
+  2. **Mate.** After Black's reply, move the rook along its file onto Black's
+     king's rank. That is mate. *
 
 **Otherwise, for a one-file quarter cage, follow 5.F1–5.F2.**
 - **5.F1 Mate.** * If Black's king is in the quarter cage's corner, move the
   rook along its rank onto Black's king's file. That is mate.
 - **5.F2 Wait and mate.** Perform this two-move manoeuvre:
 
-  1. Move the rook one square along its rank to the square guarded by our
-     king. *
-  2. After Black's reply, move the rook along its rank onto Black's king's
-     file. That is mate. *
+  1. **Wait.** Move the rook one square along its rank to the square guarded
+     by our king. *
+  2. **Mate.** After Black's reply, move the rook along its rank onto Black's
+     king's file. That is mate. *
 
 ### Corner mating task
 
@@ -302,34 +303,36 @@ Follow A if the kings share a file; follow B if the kings share a rank.
 If the rook is on the kings' file or an adjacent file, perform this
 three-move manoeuvre:
 
-1. Move the rook along its rank to the file two files away from the
-   kings' edge file. *
-2. After Black's reply, move the rook one square along its file farther
-   from Black's king's rank. If that would leave the board, move it one
-   square the other way instead. *
-3. After Black's reply, move the rook along its file onto Black's king's
-   rank. This is mate. *
+1. **Prepare corner push.** Move the rook along its rank to the file two
+   files away from the kings' edge file. *
+2. **Corner push.** After Black's reply, move the rook one square along its
+   file farther from Black's king's rank. If that would leave the board, move
+   it one square the other way instead. *
+3. **Rank mate.** After Black's reply, move the rook along its file onto
+   Black's king's rank. This is mate. *
 
 Otherwise:
 
-1. Move the rook along its file onto Black's king's rank. This is mate. *
+1. **Rank mate.** Move the rook along its file onto Black's king's rank.
+   This is mate. *
 
 #### B: kings sharing a rank
 
 If the rook is on the kings' rank or an adjacent rank, perform this
 three-move manoeuvre:
 
-1. Move the rook along its file to the rank two ranks away from the
-   kings' edge rank. *
-2. After Black's reply, move the rook one square along its rank farther
-   from Black's king's file. If that would leave the board, move it one
-   square the other way instead. *
-3. After Black's reply, move the rook along its rank onto Black's king's
-   file. This is mate. *
+1. **Prepare corner push.** Move the rook along its file to the rank two
+   ranks away from the kings' edge rank. *
+2. **Corner push.** After Black's reply, move the rook one square along its
+   rank farther from Black's king's file. If that would leave the board, move
+   it one square the other way instead. *
+3. **File mate.** After Black's reply, move the rook along its rank onto
+   Black's king's file. This is mate. *
 
 Otherwise:
 
-1. Move the rook along its rank onto Black's king's file. This is mate. *
+1. **File mate.** Move the rook along its rank onto Black's king's file.
+   This is mate. *
 
 **Note:** In either three-move manoeuvre, Black has exactly one legal reply after
 the first move and exactly one after the second. No mating search is required.

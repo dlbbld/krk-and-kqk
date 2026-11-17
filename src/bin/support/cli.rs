@@ -184,10 +184,19 @@ fn labels(method: Method) {
             }
         }
         Method::Quarter => {
+            // 1.1 and 2.1 have no label of their own: every move they select
+            // is a named step of the corner mating task.
             for rule in quarter::RULES {
-                println!("{}", rule.label());
+                match rule {
+                    quarter::Rule::C1 => {
+                        quarter::TASK_LABELS_C1.iter().for_each(|l| println!("{l}"))
+                    }
+                    quarter::Rule::B1 => {
+                        quarter::TASK_LABELS_B1.iter().for_each(|l| println!("{l}"))
+                    }
+                    _ => println!("{}", rule.label()),
+                }
             }
-            println!("Quick mating task");
         }
         Method::QuarterFinalRank => {
             for rule in quarter::RULES {

@@ -15,6 +15,18 @@
   changed. See the
   [adoption record](decisions/article-presentation-cage-lock-2026-11-16.md),
   which also holds the review results and the corrected leftovers.
+- Manoeuvre step names, 2026-11-17: in KRK quarter-board and KRK half-board
+  each manoeuvre step begins with a bold name, and "How to follow the
+  instructions" says so. The corner manoeuvre's steps are **Prepare corner
+  push**, **Corner push** and **Rank mate** or **File mate**; the program
+  prints them as 1.1(1)-1.1(3), 2.1(1)-2.1(3), 0.1(1)-0.1(3) and
+  0.2(1)-0.2(3), and no longer prints "Quick mating task". KRK quarter-board
+  4.R4/4.F4 name our king and say one square. The quarter-board companion
+  names tied moves in three captions, shades the invalid quarter cage and adds
+  the single mating move and the longest defence. The comparison program of
+  the high-level review no longer counts a move twice. No permitted move
+  changed. See the
+  [adoption record](decisions/manoeuvre-step-names-2026-11-17.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

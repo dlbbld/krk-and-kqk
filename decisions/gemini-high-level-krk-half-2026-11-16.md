@@ -262,3 +262,13 @@ three-method instruction printing PDF were rebuilt; their changed pages were
 rendered and inspected. Document links and the exchange dependency gate pass.
 Production controller sources are unchanged;
 no new exhaustive measurement or instruction-first review is claimed.
+
+Before publication of this editorial follow-up, the branch received the
+separately approved manoeuvre-step naming changes at f3d1549. Those changes
+are preserved in the merge. The new interior-check game was replayed against
+that committed source, identity 4d241a147da76bb8, and its PGN now pins that
+source, matching the other active companions. Its earlier version and source
+pin remain in a846ee2; no frozen review artifact or checker allowance is changed.
+The companion, instruction printing copy and paper appendix were rebuilt from
+the combined text. The Gemini review above still describes candidate 8d74408,
+not a new review of this merged candidate.

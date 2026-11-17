@@ -117,6 +117,54 @@ pub struct Play {
     quick_remaining: u8,
     r2_rook_pending: bool,
     finish_pending: bool,
+    /// The running corner mating task was started by 2.1, not by 1.1. Only its
+    /// step labels use this; the prescribed moves do not depend on it.
+    quick_from_b1: bool,
+}
+
+/// Public labels of the corner mating task's moves, in document order. The
+/// number names the rule that started the task and the step in its list.
+/// A connected rook is always on the kings' line or next to it, so 2.1 never
+/// reaches the task's single mating move.
+pub const TASK_LABELS_C1: [&str; 6] = [
+    "1.1(1) Prepare corner push",
+    "1.1(2) Corner push",
+    "1.1(3) Rank mate",
+    "1.1(3) File mate",
+    "1.1(1) Rank mate",
+    "1.1(1) File mate",
+];
+pub const TASK_LABELS_B1: [&str; 4] = [
+    "2.1(1) Prepare corner push",
+    "2.1(2) Corner push",
+    "2.1(3) Rank mate",
+    "2.1(3) File mate",
+];
+
+/// Label of one task move. `step` is 1 to 3; a first move with the rook away
+/// from the kings' line and its neighbour is the single mating move.
+fn task_label(from_b1: bool, step: u8, king: u8, rook: u8) -> &'static str {
+    // Kings sharing a file: the rook mates on Black's king's rank.
+    let rank_mate = matches!(file_of(king), 0 | 7);
+    let near = if rank_mate {
+        (file_of(rook) - file_of(king)).abs() <= 1
+    } else {
+        (rank_of(rook) - rank_of(king)).abs() <= 1
+    };
+    match (from_b1, step, near, rank_mate) {
+        (false, 1, true, _) => "1.1(1) Prepare corner push",
+        (false, 1, false, true) => "1.1(1) Rank mate",
+        (false, 1, false, false) => "1.1(1) File mate",
+        (false, 2, _, _) => "1.1(2) Corner push",
+        (false, _, _, true) => "1.1(3) Rank mate",
+        (false, _, _, false) => "1.1(3) File mate",
+        (true, 1, true, _) => "2.1(1) Prepare corner push",
+        (true, 1, false, true) => "2.1(1) Rank mate",
+        (true, 1, false, false) => "2.1(1) File mate",
+        (true, 2, _, _) => "2.1(2) Corner push",
+        (true, _, _, true) => "2.1(3) Rank mate",
+        (true, _, _, false) => "2.1(3) File mate",
+    }
 }
 
 impl Play {
@@ -130,7 +178,31 @@ impl Play {
             quick_remaining: 0,
             r2_rook_pending: false,
             finish_pending: false,
+            quick_from_b1: false,
         }
+    }
+    /// `rule_moves` together with the public label of the selected moves.
+    /// Call once per White turn instead of `rule_moves`.
+    pub fn labelled_moves(
+        &mut self,
+        king: u8,
+        rook: u8,
+        black: u8,
+    ) -> (Option<Rule>, &'static str, Vec<Move>) {
+        let before = *self;
+        let (rule, moves) = self.rule_moves(king, rook, black);
+        let label = match rule {
+            Some(Rule::C1 | Rule::B1) => task_label(self.quick_from_b1, 1, king, rook),
+            Some(rule) => rule.label(),
+            None if before.quick_task => task_label(
+                before.quick_from_b1,
+                4 - before.quick_remaining.clamp(1, 2),
+                king,
+                rook,
+            ),
+            None => "no rule",
+        };
+        (rule, label, moves)
     }
     pub fn quick_active(&self) -> bool {
         self.quick_task
@@ -179,6 +251,7 @@ impl Play {
         if matches!(result.0, Some(Rule::C1 | Rule::B1)) {
             self.quick_task = true;
             self.quick_remaining = 2;
+            self.quick_from_b1 = result.0 == Some(Rule::B1);
         } else if result.0 == Some(Rule::R2) {
             self.r2_rook_pending = true;
         } else if matches!(result.0, Some(Rule::MR2 | Rule::MF2)) {

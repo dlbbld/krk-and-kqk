@@ -63,7 +63,16 @@ def check_documents():
         for match in re.finditer(r'(?ms)^- \*\*\d+\.[RF]?\d+ .*?(?=^- \*\*\d+\.|^#{2,4} |\Z)', play):
             body = re.sub(r'^- \*\*[^*]+\*\*', '', match[0])
             body = re.sub(r'(?m)^\*\*(?:Enter if:|Exit state:|Note:|For a .*?|Otherwise.*?)\*\*', '', body)
+            # A manoeuvre step begins with its bold heading (2026-11-17).
+            body = re.sub(r'(?m)^( +\d+\. )\*\*[^*]+\.\*\* ', r'\1', body)
             assert '**' not in body, (method.key, match[0])
+        # Each rule and each manoeuvre step begins with a bold heading: every
+        # numbered step of the playing instructions, the corner mating task's
+        # included, opens with a name.
+        steps = re.findall(r'(?m)^ *\d+\. .*$', play)
+        assert all(re.match(r' *\d+\. \*\*[^*]+\.\*\* \S', step) for step in steps), (method.key, steps)
+        assert 'Each rule and each manoeuvre step begins with a bold heading' in excerpt.replace('\n', ' ') \
+            or not steps, method.key
     half = (ROOT / 'docs/methods/krk-half-board-method.md').read_text(encoding='utf-8')
     assert len(re.findall(r'depth greater\s+than two', half)) == 5
     assert 'depth greater than one' not in half

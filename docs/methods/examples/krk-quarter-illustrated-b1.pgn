@@ -6,15 +6,15 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/K7/1R6/k7 w - - 0 1"]
 [SetUp "1"]
-[Source "37070183f472de43"]
-[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
+[Source "4d241a147da76bb8"]
+[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
 [WhiteMoveCount "3"]
-[RulesCovered "2.1 Quick"]
+[RulesCovered "2.1(1) 2.1(2) 2.1(3)"]
 
 1. Rc2
-{ [%rule 2.1] [%phase 2] The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it along its rank to the file two files away from the kings' edge file. }
+{ [%rule 2.1(1)] [%phase 2] The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it along its rank to the file two files away from the kings' edge file. }
 1... Kb1 2. Rc3
-{ [%rule Quick] [%phase task] Move the rook one square farther from Black's rank. Black must return to the corner. }
+{ [%rule 2.1(2)] [%phase 2] Move the rook one square farther from Black's rank. Black must return to the corner. }
 2... Ka1 3. Rc1#
-{ [%rule Quick] [%phase task] Move the rook along its file onto Black's rank: checkmate. Our king has stayed on a3 throughout. }
+{ [%rule 2.1(3)] [%phase 2] Move the rook along its file onto Black's rank: checkmate. Our king has stayed on a3 throughout. }
 1-0

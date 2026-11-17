@@ -51,8 +51,10 @@ rule 1.4, and an interior opposition check (2.R4). The 0.2 case starts with
 a file cage on the board, to show that phase zero comes first. The interior
 check forces Black's king back to the edge; the three-move line then shows
 a king approach and an opposition check that mates.
-The quarter-board guide has two main games and six entry cases, including 1.1,
-2.1 and the one-move mates 5.R1 and 5.F1. Knight Push has four main games,
+The quarter-board guide has two main games and seven entry cases, including
+1.1 with its three-move manoeuvre and with its single mating move, 2.1 and the
+one-move mates 5.R1 and 5.F1. It ends with the longest defence of 36 White
+moves, shown as one diagram and the complete line with the rule of each move. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
 4.4. Knight Follow has two main games and four entry cases: the inversions
 3.2 and 3.3, the king detour in 4.1, and 2.1 mating from a final cage that is
@@ -123,8 +125,11 @@ To check only the KRK half-board games, add `--method krk-half-board`
 to the checker command. Either way the checker verifies each game's recorded
 source identity against its pinned commit, requires the pinned sources to
 equal the current ones, and checks the moves and labels against the current
-library. All games are pinned to one commit since 2026-11-14; the games
-added on 2026-11-15 use the same commit, whose sources equal the current ones. The checker's local result goes under ignored `target/`.
+library. Since 2026-11-17 the games of the three article methods are pinned
+to the commit that names the manoeuvre steps, whose sources equal the current
+ones. The games of the frozen methods keep their earlier pin; the checker
+accepts the exact approved changes since then. The checker's local result
+goes under ignored `target/`.
 
 ## Artwork credits
 

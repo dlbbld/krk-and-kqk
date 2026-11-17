@@ -232,22 +232,33 @@ corner" is true where it is printed; Grok proposes "In this position …".
 Grok found no place where companion and instructions describe the ordinary
 course of play differently.
 
-## For Daniel's decision
+## Decisions after this review
 
-The review itself changed nothing. Open after it:
+The review itself changed nothing. On 2026-11-17 Daniel decided, and commit
+`f3d1549` with its follow-up carries it out
+([adoption record](../../decisions/manoeuvre-step-names-2026-11-17.md)):
 
-- 4.R4 and 4.F4: name our king and say one square, or leave the wording.
-- The label `Quick` in the program's output and in the companion's games,
-  against "corner mating task" with rules 1.1 and 2.1 in the method document.
-- The three captions, the unshaded diagram of game b1 and the coverage
-  additions for the companion.
-- The comparison program counts a move twice when the author's graph has it
-  under two labels.
+- 4.R4 and 4.F4 name our king and say one square.
+- Every manoeuvre step has a name, in KRK quarter-board and in KRK
+  half-board. The steps of the corner manoeuvre are Prepare corner push,
+  Corner push and Rank mate or File mate. The program prints them as
+  1.1(1)-1.1(3) and 2.1(1)-2.1(3); the label `Quick` is gone.
+- The three captions name the other permitted moves, the diagram of the entry
+  case for 2.1 shades the invalid quarter cage, and the companion adds the
+  single mating move and the longest defence.
+- The comparison program compares moves as sets.
+- The games of the three article methods are pinned to the commit that holds
+  the changed program.
 
-The companion and its games in the packet name source commit `93b68a6` and
-runtime source identity `37070183f472de43`; the program's identity at the
-packet's commit is `e5b9fdf83240b99e`. Grok saw that line and did not follow
-it.
+No permitted move changed. This review covers the text of commit `2c26258`.
+Compared with the program after these changes, Grok's result files,
+restricted to the 175,168 legal starts, agree in moves and lengths, and every
+rule number agrees (`comparison-after-changes.json`).
+
+At the time of the review the companion and its games named source commit
+`93b68a6` and runtime source identity `37070183f472de43`, while the program's
+identity at the packet's commit was `e5b9fdf83240b99e`. Grok saw that line
+and did not follow it.
 
 ## Frozen outputs
 
@@ -255,4 +266,5 @@ Outside the repository, in `/Users/claudecode/review-high-level/`:
 `packets/krk-quarter/` (packet and manifest), `krk-quarter/pre-run-check.txt`,
 `krk-quarter/grok/frozen/` (workspace with Grok's program `krk_method.py`,
 the two result files and four reports, Grok's session, the run stream and
-`SHA256SUMS`) and `krk-quarter/grok/comparison.json` (`7e795920…d1ac`).
+`SHA256SUMS`), `krk-quarter/grok/comparison.json` (`7e795920…d1ac`) and
+`krk-quarter/grok/comparison-after-changes.json`.

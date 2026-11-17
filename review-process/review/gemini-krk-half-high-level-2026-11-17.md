@@ -35,3 +35,18 @@ incorrect PGN move totals, an incorrect aggregate move:rule count, a proposed
 example whose FEN and move list disagree, and an overbroad geometric argument.
 The permanent record specifies these precisely; use the retained computational
 outputs for measured results. No suggested change has been implemented.
+
+## Approved follow-up
+
+Daniel subsequently approved and requested publication of GHL-1 through GHL-3,
+the replacement of explanatory "axis" with "playing direction" (GHL-6), and
+one short interior opposition-check example (GHL-7). These are implemented.
+Keep the existing corner captions and opposition overview (GHL-4/GHL-5), and
+keep rook fence and cage distinct. No other coverage expansion is adopted.
+
+The integration preserves the separately approved named manoeuvre steps from
+f3d1549. Ten half-board companion games and 51 White choices pass the current
+controller replay, runtime source identity 4d241a147da76bb8. The rebuilt
+companion, instruction printing copy and paper PDF include the combined text.
+The original independent review remains pinned to the candidate stated above;
+this follow-up does not claim another independent review of the changed text.

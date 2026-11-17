@@ -54,10 +54,8 @@ impl State {
             Self::Follow(play) => actions!(play, Follow),
             Self::Push(play) => actions!(play, Push),
             Self::RQuarter(mut play) => {
-                let (rule, moves) = play.rule_moves(k, p, b);
-                let label = rule
-                    .map(|r| r.label().split_whitespace().next().unwrap())
-                    .unwrap_or("Quick");
+                let (_, label, moves) = play.labelled_moves(k, p, b);
+                let label = label.split_whitespace().next().unwrap();
                 moves
                     .into_iter()
                     .map(|m| (m, label.into(), Self::RQuarter(play)))

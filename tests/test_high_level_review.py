@@ -81,6 +81,18 @@ class Comparison(unittest.TestCase):
         self.assertEqual(outcome['rule_number_differences']['examples'],
                          [[FIRST, [['c1d1', '1.2']], [['c1d1', '1.3']]]])
 
+    def test_one_move_under_two_labels_is_one_permitted_move(self):
+        # The author's graph has d1d2 under 1.1 and, in another remembered
+        # state, under 1.3; the review lists it once. Only the label differs.
+        graph = GRAPH + 'edge\t2\t0\td1d2\t-\t-\t1.3 Other\n'
+        outcome = compare.compare(*compare.author_tables(io.StringIO(graph)),
+                                  compare.read_per_start(io.StringIO(PER_START)),
+                                  compare.read_reached(io.StringIO(REACHED)))
+        self.assertTrue(outcome['passed'])
+        self.assertFalse(outcome['rule_numbers_agree'])
+        self.assertEqual(outcome['rule_number_differences']['examples'],
+                         [[SECOND, [['d1d2', '1.3']], []]])
+
     def test_a_step_number_after_the_rule_number_is_ignored(self):
         self.assertTrue(result(reached=REACHED.replace('d1e1:1.2', 'd1e1:1.2(2)'))['rule_numbers_agree'])
 

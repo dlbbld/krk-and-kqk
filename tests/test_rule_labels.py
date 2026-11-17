@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/checks')]
-from rule_labels import MAPS, legacy, legacy_document, number, translate
+from rule_labels import MAPS, legacy, legacy_document, number, translate, TASK_STEPS
 from explicit_continuations_check import read_graph, run, rule_bullets
 
 
@@ -17,7 +17,9 @@ class RuleNumbers(unittest.TestCase):
             self.assertEqual(len(mapping), len(set(mapping.values())))
             for old, new in mapping.items():
                 self.assertEqual(number(method, old), new)
-                self.assertEqual(legacy(method, new), old)
+                # A step of the quarter-board corner mating task reads back as
+                # the identifier older checkers know: C1, B1 or Quick.
+                self.assertEqual(legacy(method, new), TASK_STEPS.get(method, {}).get(old, old))
                 self.assertEqual(translate(new, method), new)
 
     def test_the_same_old_identifier_is_decoded_by_method(self):

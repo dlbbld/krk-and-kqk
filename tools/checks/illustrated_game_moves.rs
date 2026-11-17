@@ -61,10 +61,8 @@ fn main() {
                         half.advance(found);
                     }
                     "quarter" => {
-                        let (rule, allowed) = quarter.rule_moves(king, piece, black);
-                        let actual = rule
-                            .map(|r| r.label().split_whitespace().next().unwrap())
-                            .unwrap_or("Quick");
+                        let (_, label, allowed) = quarter.labelled_moves(king, piece, black);
+                        let actual = label.split_whitespace().next().unwrap();
                         assert_eq!(actual, expected, "quarter: {text}");
                         assert!(
                             allowed.contains(&movement),
