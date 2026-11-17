@@ -1,0 +1,15 @@
+{
+  "frozen_utc": "2026-11-17T15:21:51.743442+00:00",
+  "candidate": "d27452ce60ede156a099e38fdbaf140e6be97bc9",
+  "packet_unchanged": true,
+  "files_sha256": {
+    "krk_method.py": "66fefe495f6d328a42518d0dd875ea0f202a3f7cd3875edd0308370504b743f6",
+    "verify_krk.py": "7eed5dff0de43dc242f8e80359451aec0a27b7b388a2db8a28bda507cec78850",
+    "reading.md": "57acdbd617bddb861de93b88e484ea9946378f7192e756c53a85bdf5e720373b",
+    "text-gaps.md": "7fc040fece5933ce67a535b5463e7ea91734f1f55c9ac1e7229d6a3a453a4e36",
+    "companion-review.md": "9ed61654f0ce9eb302985a19afbec07286eb35dd32df1d6c260f85224e7bc900",
+    "run-plan.md": "cde9be113535608acb35ad1565f5f15bdaf24845605723c3e3e6a2be392d85a6",
+    "access.md": "13a3d06a61d0ef0fe6055b6617ce2142cdba2c79eff65c6b13748a972c05c965"
+  },
+  "exhaustive_run_started": false
+}
