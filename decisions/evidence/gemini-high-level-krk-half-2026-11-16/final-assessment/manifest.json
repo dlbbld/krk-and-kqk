@@ -1,0 +1,17 @@
+{
+  "frozen_utc": "2026-11-17T00:34:35.714308+00:00",
+  "sha256_raw_lf": {
+    "access-events.json": "0e41cfde2f0768ec48262ccce21199bc32954b7ef9c4e2e51388ec396a8e7ead",
+    "execution-summary.json": "a789543676621ac0af94b6dd8afedddd6624bc6d9a58acb2a5ae7a7d7410bac3",
+    "execution.log": "55e12f348ba754eda918c6a94af29dff2ed4f6809752cc6ababf452a898b7278",
+    "final-access.md": "6ad65ec689fb73c32a8361c55c69c55a6d2c6d572f0be739e1657f8751b761ba",
+    "final-assessment-prompt.txt": "3c5b14bc6d4559b62eedd911c54ed5dbb3d47404343897a515fbda546c40789e",
+    "final-companion-review.md": "b7abf9719bb20e1c7efc3c7f65fc3135b9d72defb3e6f34326bdd1fa2ed5eac1",
+    "final-measurement-assessment.md": "f8c4ceb4753a2907f45e4e6df308cd547ad948578f8720a93c3df84fbbc70ce3",
+    "final-status.json": "49b465cc746ca87b5b39ec05c86f57b5aeade487105ccd396828ddd8e9925150",
+    "final-text-gaps.md": "df34c7ad351f743478c758b27f86946c5b3c21ca6e3b8359b3900c5585c8a9fa",
+    "supplied-inputs.json": "67544395ddfd83a9688197e38fb15302bbb00c7561c6b787686795e8e52703c8"
+  },
+  "original_packet_and_frozen_sources_unchanged": true,
+  "private_model_response_text_omitted": true
+}

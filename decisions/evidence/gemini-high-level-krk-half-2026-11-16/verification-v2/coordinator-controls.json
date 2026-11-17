@@ -1,0 +1,12 @@
+{
+  "kind": "Coordinator execution of frozen reviewer controls",
+  "exit_code": 0,
+  "stdout": "=== Running Standalone Verification Controls ===\nRunning Control 1: Legality check, sibling failure non-masking, cached Black boards, and move-2 gaps...\n  Control 1 PASSED.\nRunning Control 2: One-move (*) violations and continuation-rule checkmate vs. stalemate separation...\n  Control 2 PASSED.\nRunning Control 3: Both-turn repetitions (2-fold vs. 3-fold in DAG and cycles) and pruned vs. unpruned validation...\n  Control 3 PASSED.\nRunning Control 4: Fifty-move / zero-clock boundary...\n  Control 4 PASSED.\nRunning Control 5: Undefined all-start stats on partial failure, incomplete-run handling, and dynamic start counts...\n  Control 5 PASSED.\n=== ALL 5 CONTROL SUITES (12 POSITIVE & NEGATIVE CONTROLS) PASSED ===\n",
+  "stderr": "",
+  "source_sha256": {
+    "krk_method.py": "824ee414179837fae038da240f95d36aa28761f3ce08cae2f69539182cb77255",
+    "run_enumeration_v2.py": "35fb299a605fa6fd4704f291c8a8aa2c83920949c76bf5d8b5db3cb2cbec90e9",
+    "test_verification_controls.py": "b19516b7eab09fb7b8ef0ecffaacf9de8fa437ee93967fe74d4e8deb7f865682"
+  },
+  "network_isolated": true
+}
