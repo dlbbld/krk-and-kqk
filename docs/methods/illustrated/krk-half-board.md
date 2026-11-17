@@ -15,9 +15,9 @@ Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 b
 | Build the fence | Tighten the fence | Check at the edge |
 | --- | --- | --- |
 | ![Build the fence](images/krk-half-board/overview-1.svg) | ![Tighten the fence](images/krk-half-board/overview-2.svg) | ![Check at the edge](images/krk-half-board/overview-3.svg) |
-| The rook separates the kings. Black has replied; choose rank play now. | Black is down to one rank behind the rook. | Opposition plus the rook check ends the game. |
+| The rook separates the kings. Black has replied; choose rank play now. | The rank cage is down to depth two: the rook's rank and rank 1. | Opposition plus the rook check ends the game. |
 
-The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. A green ring marks the approach or waiting target only when that rule uses it.
+The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. In a mating diagram Black's king stands on the rook's rank or file, so there is no half cage; any pale squares are that rank or file. A green ring marks the king approach square when the illustrated rule uses it.
 
 These games use the core method and keep the chosen direction.
 
