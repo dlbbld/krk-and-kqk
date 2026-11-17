@@ -1,7 +1,8 @@
 # Gemini high-level review of KRK quarter-board
 
 Status: initial independent implementation frozen; verification-machinery
-follow-up running. Exhaustive measurement has not started. Initial text and
+follow-up continuing on the approved Flash High fallback after Argon quota
+exhaustion. Exhaustive measurement has not started. Initial text and
 companion findings are provisional, not adopted corrections.
 
 Daniel requested this review on 2026-11-17 after the quick integration check
@@ -104,3 +105,29 @@ requests a separate v2 verifier and controls addressing these issues.
 Gemini must preserve its original artifacts and method selector, and stop
 before exhaustive execution for another source freeze. No author results,
 Grok findings or intended method resolutions were supplied in this follow-up.
+
+## Quota interruption and approved fallback
+
+The Argon follow-up stopped with provider `RESOURCE_EXHAUSTED` / HTTP 429 at
+15:33 UTC (16:33 Zurich), before controls or a readiness report. It left a
+partial `verify_krk_v2.py`. That source, the quota error, access events and
+hashes are retained in the
+[partial snapshot](evidence/gemini-high-level-krk-quarter-2026-11-17/argon-partial-v2/manifest.json),
+committed as `54292ec`. All seven original artifacts remained unchanged.
+The partial verifier has not produced accepted exhaustive results.
+
+Daniel's standing instruction in the instruction-review procedure approves
+Flash High when Argon's quota is exhausted. The installed inventory was
+rechecked and still lists `gemini-3.8-flash-high`. At 16:01 UTC (17:01 Zurich)
+the same isolated conversation resumed with that model and explicit high
+effort; the [provider initialization](evidence/gemini-high-level-krk-quarter-2026-11-17/flash-handoff/flash-provider-init.json)
+confirms the switch. The
+[handoff prompt](evidence/gemini-high-level-krk-quarter-2026-11-17/flash-handoff/flash-followup-prompt.txt)
+preserves the original selector and partial verifier and requests a separate
+v3 verifier, controls and source-freeze checkpoint. The author-code boundary
+is unchanged. This is one review with a model change, not two independent
+reviews or a restarted reading.
+
+Daniel also authorized a fresh Gemini high-level review of KQK Knight Follow
+after this quarter-board review is complete. That third-method review has
+not started.

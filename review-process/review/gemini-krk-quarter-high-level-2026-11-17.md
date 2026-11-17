@@ -19,3 +19,9 @@ Final findings and exhaustive results are still pending. The
 [permanent run record](../../decisions/gemini-high-level-krk-quarter-2026-11-17.md)
 retains the inputs, boundary, model and execution checkpoints. This is a
 high-level development review, not an instruction-first publication verdict.
+
+Argon exhausted its quota during the verifier correction. The partial v2
+source and error are frozen in `54292ec`. The same isolated review is now
+continuing on the standing-approved `gemini-3.8-flash-high` fallback at high
+effort, with the model switch recorded. No exhaustive run or final assessment
+is complete yet. KQK Knight Follow is authorized next, after this review ends.

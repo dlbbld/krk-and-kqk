@@ -50,6 +50,11 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   the reviewer workspace. The [run record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
   identifies the isolated session and frozen inputs. No method change is
   authorized by a review finding.
+- [ ] After the KRK quarter-board Gemini high-level review is complete, run
+  the authorized high-level independent Gemini review of KQK Knight Follow
+  in a new isolated workspace and fresh conversation. Daniel requested this
+  third-method review on 2026-11-17. Freeze its own inputs and independent
+  source; do not transfer the quarter-board review or Grok findings into it.
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since
