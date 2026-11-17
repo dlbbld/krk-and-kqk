@@ -1,0 +1,13 @@
+{
+  "frozen_utc": "2026-11-17T17:10:39.995459+00:00",
+  "initial_artifacts_packet_and_partial_v2_unchanged": true,
+  "files_sha256": {
+    "access-events.json": "480495b42a67e4163d03e32458967908225b624555b851f2bc519baa4a12b312",
+    "access-followup.md": "e8472a2bd75b6ccfe724e32c8d8b1a5848074b371d3c29f4094883d2da9f056a",
+    "execution-summary.json": "1db87b0339cbb18a330bec33d17705ac2e2dd27d80edcd811d1b913bb92d3fd9",
+    "status.json": "ecdc6e7c77c18b76a6a96595172b9567faf23038895ba17ac065eec73fa00f51",
+    "test_controls_v3.py": "658cafbf1d6156d59ce4529c13408d3d48d1921c9243d670e0a5fe94d9c74894",
+    "verification-followup.md": "f6e9d54019b9db259e5a7f9385b985cc7fd5cec0897658596902009512ede723",
+    "verify_krk_v3.py": "fc5baa0c402d5018db08c2a1c58f95a92dcdbe21dabb990b7926ec72c047a2fe"
+  }
+}
