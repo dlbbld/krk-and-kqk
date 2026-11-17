@@ -60,7 +60,7 @@ stop before exhaustive enumeration so the coordinator can freeze and retain
 the exact reviewer source in Git, as required by the existing reproducibility
 procedure. Resume the same isolated context afterward for the exhaustive run.
 
-Pending: freeze the independent source; execute all-start verification;
+Pending: execute all-start verification;
 freeze reports and result tables; compare `per-start.tsv` and `reached.tsv`
 with the author's graph; assess every finding without changing the adopted
 method. No independent correctness or readiness verdict is claimed yet.
@@ -87,3 +87,31 @@ failure witnesses, independently derived count reporting, empty move-set
 exports, progress/resource handling and missing negative controls. The original
 program and findings remain frozen; no author implementation, graph, measured
 figures or intended method resolutions are supplied in that follow-up.
+
+## Verification follow-up frozen, 2026-11-17
+
+The original snapshot was committed as `03f9e48`. The same Argon High session
+produced a separate v2 measurement program and standalone controls; all eight
+initial artifacts and every packet input remain byte-identical. The
+[v2 manifest](evidence/gemini-high-level-krk-half-2026-11-16/verification-v2/manifest.json)
+retains that revision, its prompt, access events and coordinator runner.
+
+Gemini's five control suites passed. A separate coordinator rerun in a
+network-disabled namespace also passed all five suites (12 positive/negative
+controls), including failure propagation, continuation audits, both-turn
+repetition and cycles, pruned/unpruned agreement, move-bound boundaries,
+incomplete exports and undefined overall statistics. See the
+[control replay](evidence/gemini-high-level-krk-half-2026-11-16/verification-v2/coordinator-controls.json).
+The earlier examples and 200-start smoke check were also independently
+[replayed by the coordinator](evidence/gemini-high-level-krk-half-2026-11-16/initial-bounded-replay.json).
+
+During its own controls Gemini found that its initial phase-one mate witnesses
+were not mates: Black can play Kg8 after both cited checks. The v2 controls
+record that correction. Preserve the initial finding as superseded for these
+witnesses, pending the complete continuation audit; do not change the method.
+
+The resource figures in Gemini's follow-up are estimates, not measured full-run
+results. Their cited smoke-state counts do not match the retained execution
+output. Use the coordinator's actual execution logs and peak RSS for reporting.
+Full execution uses the frozen v2 program with its original move selector,
+networking disabled, reduced CPU priority and a 5.5 GiB address-space limit.
