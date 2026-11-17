@@ -4,7 +4,6 @@ The coordinator directory contains later inputs. Only 01-initial.zip is for
 the initial reviewer workspace. No AI review or measurement is run here.
 """
 import argparse
-from dataclasses import replace
 import json
 from pathlib import Path
 import subprocess
@@ -28,7 +27,7 @@ def git(*args):
 
 def build(method_key, ref, date):
     commit = git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
-    method = replace(next(m for m in METHODS if m.key == method_key), start='## Plan of play')
+    method = next(m for m in METHODS if m.key == method_key)
     path = 'docs/methods/' + method.source
     blob = lambda name: git('show', commit + ':' + name)
     for name in ('tools/prepare_independent_review.py', 'tools/make_instruction_litmus.py', 'tools/method_tools.py'):
@@ -128,7 +127,8 @@ instructions during a round.
    clarification is available; record the uncertainty as a finding."
    Keep the CLI's own transcript or tool log where it provides one.
 2. Initially supply only the two files inside 01-initial.zip. They contain the
-   Plan of play, The words (including definition tables) and How to play.
+   Starting domain, definitions (including definition tables), reading guidance
+   and playing instructions, with the Note convention where present.
    Explanations, example games, author code/tests, history and prior measurements
    are excluded. Both reviewers receive identical initial bytes. Keep their
    outputs, questions and any author replies separate; never give one reviewer's
