@@ -527,6 +527,7 @@ def build(spec):
     # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
     ring_note=(('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] in ('quarter','queen-quarter') else
                ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] in ('half','queen-half') else
+               ("A green ring marks the support mating square during our king's phase-four approach.",)*2 if spec['method'] == 'knight-follow' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
     mate_note=spec['mate_note']+' ' if spec.get('mate_note') else ''

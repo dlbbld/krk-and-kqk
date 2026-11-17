@@ -2,6 +2,17 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Gemini quarter-board and Knight Follow follow-up, 2026-11-17
+
+Daniel approved the supported editorial improvements from both high-level
+reviews: correct the two quarter-board alternative-move check signs, name
+the fixed cage lock squares at phase-four entry in both main games, and make
+the Knight Follow green-ring legend specific to the support mating square.
+Keep all discussion points as they are and add no examples. No playing-rule
+change is adopted. The [quarter-board record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
+and [Knight Follow record](decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
+record implementation and verification.
+
 ## Manoeuvre step naming alignment, 2026-11-17
 
 Daniel approved consistent names across the two KRK methods. Three-move

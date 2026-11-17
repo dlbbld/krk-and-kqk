@@ -35,7 +35,7 @@
 10... Kf1 11. Rd2
 { [%rule 3.2(2)] [%phase 3] Complete 3.2: our king is on the rook's rank, so the rook moves one square along its file towards Black's king's rank. This restores a smaller valid quarter cage. Do not restart 3.1 before this step. }
 11... Ke1 12. Kd3
-{ [%rule 4.R3] [%phase 4] The kings are in the specified opposition. Step our king onto the rook's file while guarding it, then restart the target-building rules. }
+{ [%rule 4.R3] [%phase 4] Phase four begins: the rook cage lock square is f2 and the king cage lock square is g3. Both stay fixed throughout the phase. The kings are in the specified opposition. Step our king onto the rook's file while guarding it, then restart the target-building rules. }
 12... Kf1 13. Re2
 { [%rule 4.R1] [%phase 4] The rook cage lock square is f2. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
 13... Kg1 14. Ke3

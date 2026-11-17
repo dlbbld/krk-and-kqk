@@ -3,7 +3,7 @@
 Status: complete. Exhaustive verification and both author-table comparisons
 pass; Gemini's final written assessment is retained with coordinator
 disposition and corrections below. No playing-rule change is proposed or
-adopted. One editorial improvement is recommended for Daniel's decision.
+adopted. Daniel approved GKF-1; the editorial follow-up below is implemented.
 
 Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
@@ -187,7 +187,7 @@ not broadened. The [final manifest](evidence/gemini-high-level-kqk-knight-follow
 verifies all required reports, unchanged prior final reports, packet, results
 and exact Git-reconstructed measured source.
 
-### Supported improvement — pending Daniel's approval
+### Supported improvement — approved and implemented
 
 **GKF-1 — Make the green-ring legend specific to Knight Follow.** Replace
 the generic phrase "approach or waiting target" with:
@@ -196,8 +196,17 @@ the generic phrase "approach or waiting target" with:
 
 Knight Follow 3.6 has no waiting target; its seven ring-bearing diagrams mark
 the support mating square. This improves precision without changing any rule.
-The current "only when" phrasing is not a demonstrated playing-rule error.
-No wording has been changed by this review.
+The previous "only when" phrasing was not a demonstrated playing-rule error.
+Daniel subsequently approved this wording on 2026-11-17. The companion
+generator now uses it in both Markdown and PDF. All discussion points remain
+unchanged and no examples were added, as he requested.
+
+Validation: all 48 existing illustrated games and 389 White choices with
+their rule labels pass the current-controller replay under Ubuntu/WSL;
+the false-rule negative control is rejected. The rebuilt legend page was
+rendered and visually checked. Playing instructions, controllers, game
+moves and diagrams are unchanged. Frozen reviewer inputs and measured
+source/result identities are preserved for their stated candidate.
 
 ### Discussion and optional coverage
 

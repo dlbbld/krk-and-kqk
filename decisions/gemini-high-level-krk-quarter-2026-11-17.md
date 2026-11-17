@@ -2,9 +2,9 @@
 
 Status: complete. Exhaustive execution and author comparison pass; Gemini's
 final written assessment is retained with coordinator qualifications below.
-No method change is proposed or adopted. Editorial suggestions remain for
-Daniel's decision. This is an Argon High review continued with the approved
-Flash High fallback after quota exhaustion.
+No method change is proposed or adopted. Daniel approved GQH-1 and GQH-2;
+the editorial follow-up below is implemented. This is an Argon High review
+continued with the approved Flash High fallback after quota exhaustion.
 
 Daniel requested this review on 2026-11-17 after the quick integration check
 of the accepted Grok follow-ups. Candidate: `d27452c` on
@@ -12,6 +12,22 @@ of the accepted Grok follow-ups. Candidate: `d27452c` on
 This follows the [high-level procedure](../docs/high-level-review.md), not
 the instruction-first publication gate. The source instructions are frozen
 for this run; later edits, if any, require a separately identified candidate.
+
+## Approved editorial follow-up, 2026-11-17
+
+Daniel approved the supported improvements and requested that all discussion
+points remain unchanged, without adding examples. GQH-1 now uses `Rd3+` in
+Game 2's first annotation and `Ra2+` in the longest game's move-2 annotation.
+GQH-2 names the fixed rook/king cage lock squares at phase-four entry:
+f2/g3 in Game 1 move 12 and b6/c7 in Game 2 move 10. The Markdown and PDF
+companions were rebuilt from the annotated PGNs. No GQH-3 example was added.
+
+Validation: all 48 existing illustrated games and 389 White choices with
+their rule labels pass the current-controller replay under Ubuntu/WSL;
+the false-rule negative control is rejected. The changed PDF pages were
+rendered and visually checked. Playing instructions, controllers, game
+moves and diagrams are unchanged. The frozen review inputs and measurement
+identities above remain historical evidence for their stated candidate.
 
 ## Inputs
 

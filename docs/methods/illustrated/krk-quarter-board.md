@@ -149,7 +149,7 @@ Black replies **11... Ke1**.
 
 ![KRK quarter-board, game 1, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-12.svg)
 
-The kings are in the specified opposition. Step our king onto the rook's file while guarding it, then restart the target-building rules.
+Phase four begins: the rook cage lock square is f2 and the king cage lock square is g3. Both stay fixed throughout the phase. The kings are in the specified opposition. Step our king onto the rook's file while guarding it, then restart the target-building rules.
 
 Black replies **12... Kf1**.
 
@@ -237,7 +237,7 @@ This complete game takes 17 White moves.
 
 ![KRK quarter-board, game 2, move 1; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-01.svg)
 
-Guarded rook moves are available, but none creates a valid quarter cage. Rd1 connects the pieces; Rd2 and Rd3 are also permitted. Phase two is still needed to build the rectangle.
+Guarded rook moves are available, but none creates a valid quarter cage. Rd1 connects the pieces; Rd2 and Rd3+ are also permitted. Phase two is still needed to build the rectangle.
 
 Black replies **1... Kb4**.
 
@@ -327,7 +327,7 @@ Black replies **9... Ka5**.
 
 ![KRK quarter-board, game 2, move 10; White to move](images/krk-quarter-board/krk-quarter-illustrated-file-10.svg)
 
-The kings are in the specified opposition. Step our king onto the rook's rank while guarding it, then restart the target-building rules.
+Phase four begins: the rook cage lock square is b6 and the king cage lock square is c7. Both stay fixed throughout the phase. The kings are in the specified opposition. Step our king onto the rook's rank while guarding it, then restart the target-building rules.
 
 Black replies **10... Ka6**.
 

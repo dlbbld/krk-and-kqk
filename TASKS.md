@@ -42,21 +42,6 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
 ## Existing publication and method work
 
-- [ ] Obtain Daniel's decision on Gemini quarter-board review proposals:
-  GQH-1 adds missing check signs to two alternative-move annotations; GQH-2
-  states fixed cage lock squares at Phase 4 entry in both main companion
-  games; optional GQH-3 illustrates rule 2.3's differing continuations after
-  Black's reply. The completed [review record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
-  gives the evidence and discussion points. No change is adopted yet.
-- [ ] Obtain Daniel's decision on Knight Follow review proposal GKF-1:
-  replace the generic green-ring legend with "A green ring marks the support
-  mating square during our king's phase-four approach." Optional further
-  illustrations and explanations remain discussion points; no method change
-  is needed or adopted. The completed
-  [review record](decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
-  records complete exhaustive agreement and the coordinator's disposition
-  of Gemini's findings. No change has been adopted yet.
-
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since
   2026-11-16 the draft includes the approved instruction refinements and
