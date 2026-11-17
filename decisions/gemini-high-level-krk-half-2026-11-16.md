@@ -1,6 +1,6 @@
 # Gemini high-level review of KRK half-board
 
-**Status: initial independent implementation frozen; full measurement pending.**
+**Status: exhaustive execution and comparison passed; Gemini's final assessment pending.**
 
 Daniel requested pulling the active branch, preparing the packet and starting
 this review on the Windows notebook on 2026-11-16. The fast-forward pull reached
@@ -60,10 +60,8 @@ stop before exhaustive enumeration so the coordinator can freeze and retain
 the exact reviewer source in Git, as required by the existing reproducibility
 procedure. Resume the same isolated context afterward for the exhaustive run.
 
-Pending: execute all-start verification;
-freeze reports and result tables; compare `per-start.tsv` and `reached.tsv`
-with the author's graph; assess every finding without changing the adopted
-method. No independent correctness or readiness verdict is claimed yet.
+Remaining work is tracked in the latest checkpoint below. No publication
+readiness verdict is claimed by this development review.
 
 ## Initial checkpoint, 2026-11-17
 
@@ -115,3 +113,47 @@ results. Their cited smoke-state counts do not match the retained execution
 output. Use the coordinator's actual execution logs and peak RSS for reporting.
 Full execution uses the frozen v2 program with its original move selector,
 networking disabled, reduced CPU priority and a 5.5 GiB address-space limit.
+
+## Exhaustive execution and comparison, 2026-11-17
+
+The v2 verifier was committed as `26af487` before execution. The coordinator
+ran that exact source and the unchanged initial selector in a separate
+network-disabled namespace. The source bytes were reconstructed from the
+commit and checked again when recording the results. All source/input hashes
+were unchanged after execution. See the
+[frozen output manifest](evidence/gemini-high-level-krk-half-2026-11-16/full-v2/manifest.json)
+and [measurement](evidence/gemini-high-level-krk-half-2026-11-16/full-v2/measurement.md).
+The TSV files are retained losslessly as gzip files with raw-file hashes.
+
+- Legal starts and universally mating starts: 175,168 each.
+- Maximum permitted line: 37 White moves; mean per-start longest line:
+  18.143610705 White moves.
+- Reached method states: 313,336 White states and 70,616 Black states.
+- Instruction gaps, one-move-rule violations, terminal/continuation mismatches,
+  threefold repetition and cycles: none.
+- Twofold board repetition is reachable from 240 starts; it is not a draw.
+
+After freezing those outputs, the coordinator compared them with the author's
+graph for candidate `8d74408`, runtime identity `e5b9fdf83240b99e`. The
+[comparison](evidence/gemini-high-level-krk-half-2026-11-16/full-v2/comparison.json)
+agrees on every starting position's longest line and permitted initial moves,
+all 216,224 board/move pairs across 175,168 White-to-move boards, and all rule
+numbers. This is the high-level board-projection comparison, not an equivalence
+proof between the two implementations' remembered-state representations.
+
+The longest-line and twofold-repetition witnesses were replayed with chess
+mechanics and the frozen independent selector by the
+[retained coordinator checker](../tools/checks/krk_half_high_level_witness_check.py),
+committed as `76a92ae` before its recorded run; both
+[passed](evidence/gemini-high-level-krk-half-2026-11-16/full-v2/witness-replay-checked.json).
+
+The full computation took approximately 56 seconds. The worker was observed
+using 630,288 KiB RSS during output writing; its peak was not captured. The
+small `peak_rss_kib` value in the outer runner's raw status is a launcher
+accounting limitation and must not be reported as the nested Python worker's
+peak memory. The fixed address-space limit remained 5.5 GiB.
+
+Only the reviewer's own frozen output files and execution log were supplied
+back to the same Gemini session for final assessment. The author's graph,
+figures and comparison were not supplied. Final assessment and disposition of
+remaining wording/companion suggestions are pending. No method change is adopted.
