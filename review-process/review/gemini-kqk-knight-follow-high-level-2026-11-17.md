@@ -22,14 +22,19 @@ at 1,281.96 MiB. Earlier incomplete runs and source checkpoints are retained.
 Coordinator checks also confirm all ten games, 106 White moves and rule labels,
 all twelve rules, and piece placement/timing in all 34 SVGs.
 
-## Supported improvement — not implemented
+## Supported improvement — approved and implemented
 
 **GKF-1:** replace the generic green-ring legend with:
 
 > A green ring marks the support mating square during our king's phase-four approach.
 
-Knight Follow has no waiting target. This is an editorial proposal for Daniel,
-not a method correction.
+Knight Follow has no waiting target. Daniel approved this editorial change
+on 2026-11-17; the generator and rebuilt Markdown/PDF companion now use it
+in `509f416` (runtime source identity remains `f22ca3c8c77ccf8d`).
+All discussion points remain unchanged and no examples were added.
+All 48 existing illustrated games and 389 White choices with their rule
+labels pass controller replay under Ubuntu/WSL; the false-rule control is
+rejected. The rebuilt legend page was rendered and visually checked.
 
 ## Discussion
 
@@ -51,6 +56,6 @@ the cage. Rule 1.2's timing and phase-two priority are already explicit.
 The [permanent record](../../decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
 retains all evidence, final reports and corrections to inaccurate example
 details and explanatory claims in Gemini's prose. Those inaccuracies belong
-to the review, not the adopted method. No method or companion changes were
-implemented. Practical usability remains untested; this high-level review
+to the review, not the adopted method. Only the approved companion legend
+changed. Practical usability remains untested; this high-level review
 does not pass the instruction-first publication gate.

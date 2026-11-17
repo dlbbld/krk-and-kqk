@@ -32,7 +32,14 @@ are in the [permanent record](../../decisions/gemini-high-level-krk-quarter-2026
 - **GQH-3:** Optionally add a focused example of rule 2.3's different
   continuations after Black's reply. The initial report supplies candidates.
 
-No proposed change has been implemented and no method correction is needed.
+Daniel approved GQH-1 and GQH-2 on 2026-11-17; both are implemented in the
+annotated games and rebuilt Markdown/PDF companions in `509f416` (runtime
+source identity remains `f22ca3c8c77ccf8d`). He requested keeping
+all discussion points unchanged and adding no examples, so GQH-3 is not
+implemented. No method correction is needed. All 48 existing illustrated
+games and 389 White choices with their rule labels pass controller replay
+under Ubuntu/WSL; the false-rule control is rejected. Changed PDF pages
+were rendered and visually checked. No playing instructions or moves changed.
 
 ## Discussion and qualifications
 
