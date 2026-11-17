@@ -654,7 +654,9 @@ def mirrored(text):
              ("files e--h", "ranks 5--8"), ("file h", "rank 8"), ("file a", "rank 1"),
              ("file c", "rank 3"), ("file f", "rank 6"),
              ("file a or b", "rank 1 or 2"), ("file g or h", "rank 7 or 8"),
-             ("rank", "file"), ("ranks", "files")]
+             ("rank", "file"), ("ranks", "files"),
+             # Step names: the rank rule's manoeuvre ends with a file mate.
+             ("Rank mate", "File mate")]
     swaps = {}
     for one, other in pairs:
         swaps[one], swaps[other] = other, one
@@ -960,7 +962,7 @@ def maneuver_text_problems(name, markdown):
                 "square the other way instead. 3. **File mate.** After Black's reply, move the rook "
                 "along its rank onto Black's king's file: mate.")
         # 0.1, kings sharing a file: the rook mates on Black's king's rank.
-        file = mirrored(rank).replace("**File mate.**", "**Rank mate.**")
+        file = mirrored(rank)
         rank = rank.replace("If the kings share a rank, perform", "Perform")
         bodies = rule_bullets(markdown)
         return [f"{rule}: three-move manoeuvre steps differ"

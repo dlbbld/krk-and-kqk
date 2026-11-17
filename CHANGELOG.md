@@ -17,16 +17,30 @@
   which also holds the review results and the corrected leftovers.
 - Manoeuvre step names, 2026-11-17: in KRK quarter-board and KRK half-board
   each manoeuvre step begins with a bold name, and "How to follow the
-  instructions" says so. The corner manoeuvre's steps are **Prepare corner
-  push**, **Corner push** and **Rank mate** or **File mate**; the program
-  prints them as 1.1(1)-1.1(3), 2.1(1)-2.1(3), 0.1(1)-0.1(3) and
-  0.2(1)-0.2(3), and no longer prints "Quick mating task". KRK quarter-board
+  instructions" says so. The corner manoeuvre's steps are **Prepare rook
+  waiting move**, **Rook waiting move** and **Rank mate** or **File mate**;
+  the program prints them as 1.1(1)-1.1(3), 2.1(1)-2.1(3), 0.1(1)-0.1(3) and
+  0.2(1)-0.2(3), and no longer prints "Quick mating task". The other steps
+  are **Rook waiting move** and **File mate** or **Rank mate** in half-board
+  2.R5 and 2.F5, **King to shrink target** and **Shrink with rook** in
+  quarter-board 3.2, and **Rook waiting move** and **Rank mate** or **File
+  mate** in quarter-board 5.R2 and 5.F2. These names follow the
+  [alignment record](decisions/manoeuvre-step-name-alignment-2026-11-17.md),
+  which replaced the first names of the same day. KRK quarter-board
   4.R4/4.F4 name our king and say one square. The quarter-board companion
   names tied moves in three captions, shades the invalid quarter cage and adds
   the single mating move and the longest defence. The comparison program of
   the high-level review no longer counts a move twice. No permitted move
   changed. See the
   [adoption record](decisions/manoeuvre-step-names-2026-11-17.md).
+- KRK half-board after Gemini's high-level review, 2026-11-17, approved by
+  Daniel: 2.R2 and 2.F2 say "Black's king attacks that square"; the
+  explanations say "playing direction" instead of "axis"; the companion
+  explains the step numbers in parentheses, the corner game's third caption
+  names the selection of file play, and a short entry case shows an interior
+  opposition check (White king c5, rook a6, Black king c7). No permitted
+  move changed. See the
+  [review record](decisions/gemini-high-level-krk-half-2026-11-16.md).
 - KQK Knight Follow companion, 2026-11-17, approved by Daniel after Grok's
   high-level review: four captions are corrected (the reason why game 1
   starts without a quarter cage, two cage sizes now given as "after this

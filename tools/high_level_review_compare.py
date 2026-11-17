@@ -31,7 +31,7 @@ EXAMPLES = 10
 
 
 def rule_number(label):
-    """'2.F5(1) Refusal wait' and '2.F5' both give '2.F5'."""
+    """'2.F5(1) Rook waiting move' and '2.F5' both give '2.F5'."""
     words = label.split()
     return re.sub(r'\(\d+\)$', '', words[0]) if words else ''
 

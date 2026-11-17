@@ -99,8 +99,9 @@ continue to identify rules for continuations; no playing rule changes.
 On 2026-11-17 Daniel extended this to manoeuvre steps in KRK quarter-board
 and KRK half-board: "Each rule and each manoeuvre step begins with a bold
 heading that describes its purpose. The headings add no instruction." Every
-manoeuvre step has a name; the corner manoeuvre's steps are **Prepare corner
-push**, **Corner push** and **Rank mate** or **File mate**. Quarter-board
+manoeuvre step has a name. The names in force are those of the section
+"Manoeuvre step naming alignment, 2026-11-17" above, which replaced the first
+names of the same day. Quarter-board
 4.R4/4.F4 name our king and say one square. See the
 [adoption record](decisions/manoeuvre-step-names-2026-11-17.md).
 
