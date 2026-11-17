@@ -1,6 +1,6 @@
 # Gemini high-level review of KRK half-board
 
-**Status: exhaustive execution and comparison passed; Gemini's final assessment pending.**
+**Status: final high-level assessment received; exhaustive execution and comparison passed. Editorial suggestions await Daniel's discussion.**
 
 Daniel requested pulling the active branch, preparing the packet and starting
 this review on the Windows notebook on 2026-11-16. The fast-forward pull reached
@@ -155,5 +155,80 @@ peak memory. The fixed address-space limit remained 5.5 GiB.
 
 Only the reviewer's own frozen output files and execution log were supplied
 back to the same Gemini session for final assessment. The author's graph,
-figures and comparison were not supplied. Final assessment and disposition of
-remaining wording/companion suggestions are pending. No method change is adopted.
+figures and comparison were not supplied. No method change is adopted.
+
+## Final assessment and coordinator disposition, 2026-11-17
+
+Gemini completed its final assessment at 00:21:56 UTC (01:21 Zurich), exit 0.
+The [final manifest](evidence/gemini-high-level-krk-half-2026-11-16/final-assessment/manifest.json)
+retains four original reports, the final prompt, execution status, sanitized
+access events and hashes of the exact later inputs. Packet and frozen source
+hashes were checked again and remain unchanged. No author comparison was
+supplied. Observed final-stage tools were read_file, run_command and write_file.
+
+Gemini reports no unresolved instruction gap or playing-rule correction.
+It retracts both initial Phase 1 mate claims: Kg8 is legal in each case.
+The exhaustive results and coordinator comparison above stand. Its claim
+that the instructions are self-sufficient is a reviewer assessment, not an
+instruction-only test: this review also supplied explanations and examples.
+Practical usability remains untested.
+
+### Proposed editorial improvements (not adopted)
+
+- **GHL-1, first direction selection:** Game 9, move 3, Rb8, is the first
+  Phase 2 move. The PGN's generic "held playing direction stays the same"
+  caption should explicitly describe entering Phase 2 and selecting file
+  play, then tightening. The preceding caption already says to select after
+  Black replies, so this is a clarity improvement, not a wrong move.
+- **GHL-2, manoeuvre notation:** Explain in the companion's rule-map legend
+  that 0.1(1), for example, means step 1 of rule 0.1. This belongs with the
+  companion's notation rather than adding a playing instruction.
+- **GHL-3, optional explicit attacker:** In 2.R2/2.F2, Gemini suggests
+  "Black's king attacks that square" instead of "that square is attacked".
+  This is an optional clarification of the already intended meaning.
+
+### Discussion points (not required corrections)
+
+- **GHL-4, corner captions:** Gemini worries that Games 1 and 2, move 2,
+  suggest looking ahead or choosing a specially unobstructed corner.
+  Both captions accurately explain the illustrated choice; neither expressly
+  requires lookahead. Discuss whether to mention the other permitted corner.
+  Do not add an extra selection condition.
+- **GHL-5, opposition overview:** Gemini proposes mentioning interior driving
+  checks alongside edge mates. The existing paragraph already says opposition
+  makes Black retreat, and its final diagram really is mate. This is optional
+  emphasis, not an established contradiction.
+- **GHL-6, terminology:** Consider whether fence/cage, target/king approach
+  square and axis/playing direction need further alignment. The companion
+  already defines the rook fence as the cage boundary; these are distinct
+  geometric objects and should not be mechanically renamed to one term.
+- **GHL-7, example coverage:** Gemini proposes a 37-move longest-defence game,
+  an interior non-mating opposition check, the primary waiting move to the
+  farthest edge, permitted ties, Phase 0 boundary fallback and later manoeuvre
+  diagrams, guarded-rook cases and multi-square tightening. These are coverage
+  suggestions, not evidence of failure. A short interior-check example is a
+  stronger candidate than expanding the companion to illustrate every branch.
+  Daniel has not requested adding examples from this report.
+
+### Corrections and limitations in Gemini's own prose
+
+The original reports are preserved verbatim. These coordinator observations
+must accompany them rather than silently editing reviewer evidence:
+
+- The nine PGNs contain 48 White moves and 39 Black replies, as their move
+  lists and WhiteMoveCount headers show, not 39 and 30. There are 39 game
+  SVGs plus three overview SVGs; those diagram counts are correct.
+- The final measurement report says 211,768 move:rule entries, but its listed
+  rule counts sum to 216,456, also the count in the frozen reached.tsv.
+  There are 216,224 distinct board/move pairs, consistent with the retained
+  coordinator comparison. These quantities must not be conflated.
+- The Phase 0 boundary example in the final companion report has an invalid
+  FEN/move pairing: its FEN puts the rook on b7, but its moves start from b8.
+  Do not adopt that supplied example without correcting and replaying it.
+- The text-gap report's broad assertion that a rook anywhere on an outer
+  edge line cannot separate kings is false. For example, Kc4, Rd1, Ke6
+  has a file cage. The rule-specific invariant would need a narrower argument;
+  this prose assertion is not part of the verified selector or an adopted proof.
+
+No method, companion or production implementation was changed for these
+findings. The final reports are development evidence, not publication clearance.
