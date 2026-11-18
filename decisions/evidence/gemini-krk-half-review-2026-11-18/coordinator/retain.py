@@ -17,7 +17,7 @@ if not (e/'argon-provider-error.log').exists():
  shutil.copyfile(r/'private/argon-stderr.log',e/'argon-provider-error.log')
 if len(sys.argv)==1:sys.exit()
 label=sys.argv[1];stage=c/'status.json'
-status=json.loads(stage.read_text());assert status.get('exit_code')==0,status
+status=json.loads(stage.read_text());assert status.get('exit_code')==0 or ('--partial' in sys.argv[2:] and 'exit_code' in status),status
 out=e/label;out.mkdir(exist_ok=False)
 manifest=json.loads((local/'packet/manifest.json').read_text())
 for name,h in manifest['initial_inputs_sha256_lf'].items():

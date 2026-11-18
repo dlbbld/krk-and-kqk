@@ -1,0 +1,7 @@
+{
+  "candidate": "8cd7d8c8a512ec7efbe200151825634d2599ccd5",
+  "runtime": "f22ca3c8c77ccf8d",
+  "binary_sha256": "8e31820aa0394a2aeb46c8970db3fae7ed2645a77f55f076862d218feda3b96c",
+  "graph_sha256": "8f99d046f3e11f1c6448965d75f362bfcfbae64ecd3c480005cca8a01587b78d",
+  "environment": "Ubuntu WSL; author material outside reviewer mounts"
+}
