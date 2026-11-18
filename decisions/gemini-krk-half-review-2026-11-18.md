@@ -321,3 +321,7 @@ publication decision remain separate requirements.
 - Production `src/`, Cargo files, `build.rs` and the KRK half-board method
   document still match the candidate commit; this review does not silently
   substitute a later method or patched production build.
+- The [final retained-evidence audit](evidence/gemini-krk-half-review-2026-11-18/final-hash-verification.json)
+  checked commit `2ee9b0fa126e06daa6d9b9837489e937e8b80d45`: all 726
+  retained files across 22 snapshots matched Git, and all 658 cited execution
+  source files reconstructed with their recorded hashes.
