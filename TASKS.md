@@ -29,7 +29,10 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   Freeze initial derivations, games and player-burden findings before code
   comparison. Gemini's KRK half-board review of commit `8cd7d8c8` is now
   [complete](decisions/gemini-krk-half-review-2026-11-18.md), with reviewer
-  errors and Daniel's editorial decisions recorded. Other required
+  errors and Daniel's editorial decisions recorded. Gemini's fresh
+  KRK quarter-board review of commit `c9922e39` is also
+  [complete](decisions/gemini-krk-quarter-review-2026-11-18.md), including
+  exhaustive checks and the complete code-aware comparison. Other required
   independent reviews remain outstanding. Previous reviews do not cover this
   change. Daniel authorized
   development integration before that review; publication readiness remains
@@ -75,6 +78,9 @@ usability trials.
   solving while keeping the calls in rules 1.1 and 2.1 and forward-only phases.
   Technical verification and illustrated examples accompany the implementation;
   this does not establish practical usability or clear the publication gate.
+  The [2026-11-18 Gemini review](decisions/gemini-krk-quarter-review-2026-11-18.md)
+  covers this task in candidate `c9922e39`; reconcile the required independent
+  evidence against the final publication candidate before closing this gate.
 
 ## Manuscript work preserved from the previous review exchange
 
