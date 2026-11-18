@@ -225,3 +225,21 @@ Optional table presentation, geometric explanations, diagrams or redundant
 guidance remain discussion points. They are not required by the findings and
 were not implemented. Practical usability remains untested, and publication
 readiness is not certified by this review alone.
+
+## Final retention checks
+
+Document/link/dependency gates, 24 document-gate tests, and six instruction
+export tests pass. The method document, production sources and build files
+still match the pinned candidate. Frozen reviewer code includes a trailing
+space on a blank line in comparison.py; it is preserved verbatim rather than
+edited after measurement. Whitespace checks of editable project documents pass.
+
+The final raw-byte audit caught Git line-ending normalization of the smoke
+CSV in earlier snapshot commits. The live retained copies still matched every
+manifest. A review-specific `-text` attribute now preserves their exact bytes,
+and those original CSV bytes are restored in a new commit. Earlier commits
+remain reachable and are not rewritten. Executed source files and compressed
+full-domain outputs are unaffected; the cited execution sources are checked
+separately against their original commits. The original smoke CSV's raw
+snapshot identity is retained correctly by the final retention commit, not
+by the earlier normalized CSV blobs.
