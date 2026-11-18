@@ -1,0 +1,142 @@
+{
+  "frozen_utc": "2026-11-18T13:47:24.222875+00:00",
+  "candidate": "c9922e39205d9abded8891f7731d46b849c5af11",
+  "files": {
+    "02-measure.md": {
+      "sha256_raw": "c4fd389bb17b552310e4b011b7a906568bccb49c4fedc9c62394c0fb0e225ba5",
+      "bytes": 5847
+    },
+    "access-assessment.md": {
+      "sha256_raw": "8e049078b490296432d4e9daff377004a3db40364fb46e54c88086ebd20e9d43",
+      "bytes": 4461
+    },
+    "access-implementation.md": {
+      "sha256_raw": "db8785834f4f803699705f34c05a33e6a15db6784436f48e392b8270bb5e5af5",
+      "bytes": 4262
+    },
+    "access-measurement.md": {
+      "sha256_raw": "422dd79e8b689c2d3be52bb1c30c2888899f3c6def7dcd3c04562a6f79d76998",
+      "bytes": 4614
+    },
+    "access.md": {
+      "sha256_raw": "96aa26a73bf81147d7118410cca9881dae6667eda8cfffb24d486d4e52e9dd4d",
+      "bytes": 4279
+    },
+    "controls-output.log": {
+      "sha256_raw": "39c7ea50b39d4c0ce4a4dea014f47c8156d0a6b778668fcaa83f0da96d6f1b01",
+      "bytes": 17438
+    },
+    "games.md": {
+      "sha256_raw": "1f0c94a83761d299c1bac2e017300f23d42e776fef70c26dc5d96c358d633f86",
+      "bytes": 20406
+    },
+    "generate_games.py": {
+      "sha256_raw": "cdb56d1987b0320a139beba4a0686201895f3ff3b857df597a5f4421b2fd15b8",
+      "bytes": 7562
+    },
+    "independent-measurement-assessment.md": {
+      "sha256_raw": "a19f1d4f8ff05f5cb5b47009a56df20d14634691b3118ce9589858cf748a8df1",
+      "bytes": 16236
+    },
+    "independent-results/frozen-controls/manifest.json": {
+      "sha256_raw": "a223bf0e8e465a634e82f76395f279a947abbed371721c9e5ed76912db93c086",
+      "bytes": 941
+    },
+    "independent-results/frozen-controls/status.json": {
+      "sha256_raw": "b37581f119cd3fc5ce700472f98aa951b37e5642f8b0900ae18a549a2285240f",
+      "bytes": 5261
+    },
+    "independent-results/frozen-controls/stderr.log": {
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "independent-results/frozen-controls/stdout.log": {
+      "sha256_raw": "91bd8ffd6caccf62a13411f8f610d2fbb0c95a993652bc781ab7048bbc15c94e",
+      "bytes": 17438
+    },
+    "independent-results/full-independent/manifest.json": {
+      "sha256_raw": "fcd92654b0da7660245bab96ac4f4f6d696935f00db0a988c779a0a10ffa6be2",
+      "bytes": 1696
+    },
+    "independent-results/full-independent/status.json": {
+      "sha256_raw": "ac1ca2aa7e6cdb170a9d7271747cbbde19fc20a39802ac98d06a793b246370d0",
+      "bytes": 5576
+    },
+    "independent-results/full-independent/stderr.log": {
+      "sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "independent-results/full-independent/stdout.log": {
+      "sha256_raw": "d933df8f9c2a0564e7a98636aa29139f388b8d555929b8bb7b79c309e8365b7b",
+      "bytes": 14282
+    },
+    "independent-results/full-independent/work/measurement-progress.log": {
+      "sha256_raw": "d933df8f9c2a0564e7a98636aa29139f388b8d555929b8bb7b79c309e8365b7b",
+      "bytes": 14282
+    },
+    "independent-results/full-independent/work/measurement-summary.json": {
+      "sha256_raw": "46c69046c78089571a14c752f90574fc60304385482256f831e6a2e5ac071d18",
+      "bytes": 21372
+    },
+    "independent-results/full-independent/work/per-start-records.jsonl.gz": {
+      "sha256_raw": "68529e27ae2ab835ebaa41bbd31a41310ff2a802575edc388cddb8f07299ab0d",
+      "bytes": 810183
+    },
+    "independent-results/input-hashes.json": {
+      "sha256_raw": "5d026c01f66490243295131c9e7d30c80c6ff35bb9ded68dc248e365b436b888",
+      "bytes": 1176
+    },
+    "instructions.md": {
+      "sha256_raw": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff",
+      "bytes": 14473
+    },
+    "krk_quarter_board.py": {
+      "sha256_raw": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d",
+      "bytes": 71230
+    },
+    "measure_krk.py": {
+      "sha256_raw": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759",
+      "bytes": 79316
+    },
+    "measurement-plan.md": {
+      "sha256_raw": "ad485590c84515b7b9c08b01087d7e6d3c75e576362f19adf67b55b6dbd9ae1b",
+      "bytes": 14056
+    },
+    "measurement.md": {
+      "sha256_raw": "b32fa0b7e2ed9cbd459e3679fe407d80cf3e2a7e02670f424baa6ba43aeec171",
+      "bytes": 12502
+    },
+    "prompt.md": {
+      "sha256_raw": "6922b10c40bffc8dcaa8bfdae47ef19c3595f88b384ace4ea13166f19551661e",
+      "bytes": 7091
+    },
+    "reading-addendum.md": {
+      "sha256_raw": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840",
+      "bytes": 7549
+    },
+    "reading.md": {
+      "sha256_raw": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075",
+      "bytes": 25140
+    },
+    "replay-independent.json": {
+      "sha256_raw": "f8c86a2f70ae032c8b1a4a2d60924dd4281b09f8c098917a8dcb7255022ee9e7",
+      "bytes": 31657
+    },
+    "replay-independent.py": {
+      "sha256_raw": "aa95d68e5ddf33cca7d8e5e9c9c64c23451f6eb7ee117899feafbf091faef536",
+      "bytes": 13824
+    },
+    "test_measure_controls.py": {
+      "sha256_raw": "fb5caa6bc01ba205be9285ccb64ddf35dbe547eb2c3cd2634cc4d630382d4ec7",
+      "bytes": 35465
+    },
+    "usability.md": {
+      "sha256_raw": "3bb9866848ae5aad4d27e96ed300c711ee77a4762ea6245134286fa9e199241f",
+      "bytes": 15944
+    }
+  },
+  "inputs_verified": true,
+  "author_source_exposed": false,
+  "trace_policy": "Access/tool metadata only; model response and private reasoning omitted. Original retained privately outside repository.",
+  "private_stream_sha256": "6efa5b0c60c82909070fc74da2262c47d66db618bcee81453c1d392c01b1edb2"
+}
