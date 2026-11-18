@@ -15,7 +15,7 @@ runner=runner.replace("'stage':'initial independent reading and implementation'"
 for name in ('stream.jsonl','stderr.log','runner.log'):
  shutil.copyfile(r/'private'/name,r/'private'/(label+'-previous-'+name))
 settings=r/'profile/.gemini/antigravity-cli/settings.json'
-s=json.loads(settings.read_text());s['permissions']['deny']=['read_url(*)','mcp(*)']+(['run_command(*)'] if '--reading' in sys.argv[3:] else []);settings.write_text(json.dumps(s,indent=2))
+s=json.loads(settings.read_text());s['permissions']['deny']=['read_url(*)','mcp(*)','search_web(*)','invoke_subagent(*)','swarm(*)','run_workflow(*)']+(['run_command(*)'] if '--reading' in sys.argv[3:] else []);settings.write_text(json.dumps(s,indent=2))
 base=json.loads((c/'base-command.json').read_text())
 idx=base.index('--clearenv')
 frozen=[]
