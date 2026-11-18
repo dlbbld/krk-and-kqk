@@ -89,6 +89,15 @@
   ran; Grok reviewed the earlier wording. No instruction changed by the
   review; publication status is unchanged. See the
   [record](decisions/grok-kqk-knight-follow-review-2026-11-18.md).
+- Independent review, 2026-11-18: Grok 4.7 reviewed KRK half-board
+  instruction-first at commit `737b6eb`, as an independent review of the
+  publication gate, with the current Exit state wording. Its own program
+  mates from all 175,168 starts (maximum 37, mean 18.143610705) and equals
+  the author's program on every paired state. Six wording points, none
+  reached in play, and two wrong comments in `src/krk/half.rs` are open for
+  Daniel's decision. No instruction changed by the review; publication
+  status is unchanged. See the
+  [record](decisions/grok-krk-half-review-2026-11-18.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

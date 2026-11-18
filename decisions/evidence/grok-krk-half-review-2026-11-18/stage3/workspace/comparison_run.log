@@ -1,0 +1,100 @@
+start 2026-11-18T21:26:17.684340+00:00
+command PYTHONPATH=/Users/reviewer/gate-2026-11-18/grok/krk-half python3 -u /Users/reviewer/gate-2026-11-18/grok/krk-half/compare_krk.py full
+sha256 compare_krk.py 408b86faa669784ebd944794f8af56bc466505abc9083ccd1ddd831817ffc0be
+sha256 krk-half-compare 07ea33212a54a956dfaf5b78b6b317a1f17304a59c828f787a9462336781004a
+sha256 krk_half.py 72fd5b6adf9cb41338223d5da71b90c89b47d40d3bcaad80e281684d15c450d4
+enumeration {"adjacent_times_rook_squares": 26040, "identity": "white king, white rook, black king, white to move, halfmove clock 0, no castling, no en passant, python-chess is_valid", "legal_starts": 175168, "library_rejected_nonadjacent": 0, "ordered_adjacent_king_pairs": 420, "piece_placements": 249984, "predicate_black_in_check": 48776, "same_square_king_pairs": 64}
+examining 175168 starts
+progress 1/175168 mismatch_starts 0 Ldiff 0 white 2869 black 1465 sec 1.4
+progress 2001/175168 mismatch_starts 0 Ldiff 0 white 18862 black 8297 sec 4.3
+progress 4001/175168 mismatch_starts 0 Ldiff 0 white 22555 black 9122 sec 5.0
+progress 6001/175168 mismatch_starts 0 Ldiff 0 white 25987 black 9914 sec 5.7
+progress 8001/175168 mismatch_starts 0 Ldiff 0 white 29340 black 10596 sec 6.3
+progress 10001/175168 mismatch_starts 0 Ldiff 0 white 33148 black 11589 sec 7.0
+progress 12001/175168 mismatch_starts 0 Ldiff 0 white 37304 black 12757 sec 7.7
+progress 14001/175168 mismatch_starts 0 Ldiff 0 white 40660 black 13484 sec 8.3
+progress 16001/175168 mismatch_starts 0 Ldiff 0 white 45817 black 15046 sec 9.3
+progress 18001/175168 mismatch_starts 0 Ldiff 0 white 51485 black 16813 sec 10.3
+progress 20001/175168 mismatch_starts 0 Ldiff 0 white 56505 black 18275 sec 11.3
+progress 22001/175168 mismatch_starts 0 Ldiff 0 white 62170 black 19989 sec 12.3
+progress 24001/175168 mismatch_starts 0 Ldiff 0 white 65752 black 20752 sec 12.9
+progress 26001/175168 mismatch_starts 0 Ldiff 0 white 69010 black 21374 sec 13.6
+progress 28001/175168 mismatch_starts 0 Ldiff 0 white 71758 black 21785 sec 14.1
+progress 30001/175168 mismatch_starts 0 Ldiff 0 white 74800 black 22304 sec 14.7
+progress 32001/175168 mismatch_starts 0 Ldiff 0 white 77761 black 22813 sec 15.2
+progress 34001/175168 mismatch_starts 0 Ldiff 0 white 80554 black 23282 sec 15.8
+progress 36001/175168 mismatch_starts 0 Ldiff 0 white 83418 black 23728 sec 16.3
+progress 38001/175168 mismatch_starts 0 Ldiff 0 white 86477 black 24261 sec 17.0
+progress 40001/175168 mismatch_starts 0 Ldiff 0 white 89339 black 24691 sec 17.5
+progress 42001/175168 mismatch_starts 0 Ldiff 0 white 92051 black 25065 sec 18.0
+progress 44001/175168 mismatch_starts 0 Ldiff 0 white 95770 black 25912 sec 18.7
+progress 46001/175168 mismatch_starts 0 Ldiff 0 white 99276 black 26727 sec 19.3
+progress 48001/175168 mismatch_starts 0 Ldiff 0 white 102427 black 27328 sec 19.9
+progress 50001/175168 mismatch_starts 0 Ldiff 0 white 105234 black 27803 sec 20.5
+progress 52001/175168 mismatch_starts 0 Ldiff 0 white 108306 black 28351 sec 21.1
+progress 54001/175168 mismatch_starts 0 Ldiff 0 white 111437 black 28955 sec 21.7
+progress 56001/175168 mismatch_starts 0 Ldiff 0 white 114291 black 29481 sec 22.4
+progress 58001/175168 mismatch_starts 0 Ldiff 0 white 117251 black 30014 sec 23.0
+progress 60001/175168 mismatch_starts 0 Ldiff 0 white 120336 black 30573 sec 23.6
+progress 62001/175168 mismatch_starts 0 Ldiff 0 white 123316 black 31083 sec 24.2
+progress 64001/175168 mismatch_starts 0 Ldiff 0 white 126131 black 31556 sec 24.7
+progress 66001/175168 mismatch_starts 0 Ldiff 0 white 129817 black 32458 sec 25.4
+progress 68001/175168 mismatch_starts 0 Ldiff 0 white 133502 black 33324 sec 26.3
+progress 70001/175168 mismatch_starts 0 Ldiff 0 white 136573 black 33900 sec 26.9
+progress 72001/175168 mismatch_starts 0 Ldiff 0 white 139439 black 34419 sec 27.4
+progress 74001/175168 mismatch_starts 0 Ldiff 0 white 142421 black 34952 sec 28.0
+progress 76001/175168 mismatch_starts 0 Ldiff 0 white 145720 black 35614 sec 28.7
+progress 78001/175168 mismatch_starts 0 Ldiff 0 white 148724 black 36215 sec 29.3
+progress 80001/175168 mismatch_starts 0 Ldiff 0 white 151779 black 36799 sec 29.9
+progress 82001/175168 mismatch_starts 0 Ldiff 0 white 154767 black 37356 sec 30.5
+progress 84001/175168 mismatch_starts 0 Ldiff 0 white 157992 black 37973 sec 31.1
+progress 86001/175168 mismatch_starts 0 Ldiff 0 white 161010 black 38531 sec 31.7
+progress 88001/175168 mismatch_starts 0 Ldiff 0 white 164793 black 39496 sec 32.4
+progress 90001/175168 mismatch_starts 0 Ldiff 0 white 168629 black 40412 sec 33.3
+progress 92001/175168 mismatch_starts 0 Ldiff 0 white 171625 black 40964 sec 33.9
+progress 94001/175168 mismatch_starts 0 Ldiff 0 white 174589 black 41530 sec 34.5
+progress 96001/175168 mismatch_starts 0 Ldiff 0 white 177710 black 42146 sec 35.2
+progress 98001/175168 mismatch_starts 0 Ldiff 0 white 180893 black 42762 sec 35.8
+progress 100001/175168 mismatch_starts 0 Ldiff 0 white 184036 black 43414 sec 36.5
+progress 102001/175168 mismatch_starts 0 Ldiff 0 white 187170 black 44063 sec 37.1
+progress 104001/175168 mismatch_starts 0 Ldiff 0 white 190219 black 44655 sec 37.8
+progress 106001/175168 mismatch_starts 0 Ldiff 0 white 193533 black 45296 sec 38.5
+progress 108001/175168 mismatch_starts 0 Ldiff 0 white 196809 black 45965 sec 39.1
+progress 110001/175168 mismatch_starts 0 Ldiff 0 white 200725 black 46947 sec 39.9
+progress 112001/175168 mismatch_starts 0 Ldiff 0 white 204654 black 47934 sec 40.6
+progress 114001/175168 mismatch_starts 0 Ldiff 0 white 207880 black 48535 sec 41.5
+progress 116001/175168 mismatch_starts 0 Ldiff 0 white 210913 black 49114 sec 42.2
+progress 118001/175168 mismatch_starts 0 Ldiff 0 white 214092 black 49757 sec 42.8
+progress 120001/175168 mismatch_starts 0 Ldiff 0 white 217158 black 50362 sec 43.5
+progress 122001/175168 mismatch_starts 0 Ldiff 0 white 220576 black 51095 sec 44.2
+progress 124001/175168 mismatch_starts 0 Ldiff 0 white 223767 black 51762 sec 44.8
+progress 126001/175168 mismatch_starts 0 Ldiff 0 white 227110 black 52475 sec 45.5
+progress 128001/175168 mismatch_starts 0 Ldiff 0 white 230205 black 53054 sec 46.2
+progress 130001/175168 mismatch_starts 0 Ldiff 0 white 233796 black 53802 sec 46.9
+progress 132001/175168 mismatch_starts 0 Ldiff 0 white 237354 black 54574 sec 47.6
+progress 134001/175168 mismatch_starts 0 Ldiff 0 white 242506 black 56108 sec 48.6
+progress 136001/175168 mismatch_starts 0 Ldiff 0 white 245620 black 56620 sec 49.3
+progress 138001/175168 mismatch_starts 0 Ldiff 0 white 248692 black 57199 sec 49.9
+progress 140001/175168 mismatch_starts 0 Ldiff 0 white 251845 black 57812 sec 50.6
+progress 142001/175168 mismatch_starts 0 Ldiff 0 white 254950 black 58439 sec 51.2
+progress 144001/175168 mismatch_starts 0 Ldiff 0 white 258363 black 59143 sec 52.2
+progress 146001/175168 mismatch_starts 0 Ldiff 0 white 261588 black 59803 sec 52.9
+progress 148001/175168 mismatch_starts 0 Ldiff 0 white 264975 black 60514 sec 53.6
+progress 150001/175168 mismatch_starts 0 Ldiff 0 white 268336 black 61212 sec 54.3
+progress 152001/175168 mismatch_starts 0 Ldiff 0 white 272107 black 62010 sec 55.0
+progress 154001/175168 mismatch_starts 0 Ldiff 0 white 275792 black 62799 sec 55.7
+progress 156001/175168 mismatch_starts 0 Ldiff 0 white 281291 black 64488 sec 56.8
+progress 158001/175168 mismatch_starts 0 Ldiff 0 white 284591 black 65069 sec 57.4
+progress 160001/175168 mismatch_starts 0 Ldiff 0 white 287695 black 65625 sec 58.0
+progress 162001/175168 mismatch_starts 0 Ldiff 0 white 290829 black 66226 sec 58.6
+progress 164001/175168 mismatch_starts 0 Ldiff 0 white 294057 black 66879 sec 59.3
+progress 166001/175168 mismatch_starts 0 Ldiff 0 white 297449 black 67552 sec 60.0
+progress 168001/175168 mismatch_starts 0 Ldiff 0 white 300718 black 68202 sec 60.6
+progress 170001/175168 mismatch_starts 0 Ldiff 0 white 304050 black 68896 sec 61.2
+progress 172001/175168 mismatch_starts 0 Ldiff 0 white 307744 black 69669 sec 62.0
+progress 174001/175168 mismatch_starts 0 Ldiff 0 white 311526 black 70491 sec 62.7
+progress 175168/175168 mismatch_starts 0 Ldiff 0 white 313336 black 70832 sec 63.0
+end 2026-11-18T21:27:20.720000+00:00
+white 313336 black 70832 mismatch_starts 0 Ldiff 0 kinds {}
+L ind max 37 sum 3178180 fail 0; auth max 37 sum 3178180 fail 0
+EXIT 0

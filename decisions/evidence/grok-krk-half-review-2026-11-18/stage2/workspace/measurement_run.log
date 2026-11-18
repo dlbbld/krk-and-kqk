@@ -1,0 +1,53 @@
+start 2026-11-18T20:54:07.230921+00:00
+command PYTHONPATH=/Users/reviewer/gate-2026-11-18/grok/krk-half python3 -u /Users/reviewer/gate-2026-11-18/grok/krk-half/measure_krk.py full
+argv /Users/reviewer/gate-2026-11-18/grok/krk-half/measure_krk.py full
+python 3.12.8 (v3.12.8:2dc476bcb91, Dec  3 2024, 14:43:19) [Clang 13.0.0 (clang-1300.0.29.30)]
+chess 1.11.1 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/chess/__init__.py
+sha256 instructions.md ad2435234a86941dcfcc58b4160db9dd2f47e8d3c9bdc2cf35f29d58f66385b3
+sha256 reading.md 8a0acbe29446d5f2205d3b7afd44c3715d3d56087fe9f83ee6dad87e0da714eb
+sha256 krk_half.py 72fd5b6adf9cb41338223d5da71b90c89b47d40d3bcaad80e281684d15c450d4
+sha256 measure_krk.py 4f1240014955c4aba56c7943870b6235412d975e6644c888c62b896e7d5b311b
+enumerating legal starts
+{"adjacent_times_rook_squares": 26040, "identity": "white king, white rook, black king, white to move, halfmove clock 0, no castling, no en passant, python-chess is_valid", "legal_starts": 175168, "library_rejected_nonadjacent": 0, "ordered_adjacent_king_pairs": 420, "piece_placements": 249984, "predicate_black_in_check": 48776, "same_square_king_pairs": 64}
+progress 1/175168 ok 1 fail {} deep 0 star 0 memo 19506 sel 2869 sec 1.5
+progress 5001/175168 ok 5001 fail {} deep 0 star 0 memo 146618 sel 24245 sec 6.1
+progress 10001/175168 ok 10001 fail {} deep 0 star 0 memo 171614 sel 33148 sec 7.7
+progress 15001/175168 ok 15001 fail {} deep 0 star 0 memo 202492 sel 43697 sec 9.7
+progress 20001/175168 ok 20001 fail {} deep 0 star 0 memo 252836 sel 56505 sec 12.1
+progress 25001/175168 ok 25001 fail {} deep 0 star 0 memo 301011 sel 67561 sec 14.2
+progress 30001/175168 ok 30001 fail {} deep 0 star 0 memo 312297 sel 74800 sec 15.2
+progress 35001/175168 ok 35001 fail {} deep 0 star 0 memo 322773 sel 82130 sec 16.3
+progress 40001/175168 ok 40001 fail {} deep 0 star 0 memo 334628 sel 89339 sec 17.4
+progress 45001/175168 ok 45001 fail {} deep 0 star 0 memo 354932 sel 97399 sec 18.6
+progress 50001/175168 ok 50001 fail {} deep 0 star 0 memo 372114 sel 105234 sec 20.1
+progress 55001/175168 ok 55001 fail {} deep 0 star 0 memo 382825 sel 112685 sec 21.2
+progress 60001/175168 ok 60001 fail {} deep 0 star 0 memo 394098 sel 120336 sec 22.3
+progress 65001/175168 ok 65001 fail {} deep 0 star 0 memo 410459 sel 128269 sec 23.5
+progress 70001/175168 ok 70001 fail {} deep 0 star 0 memo 429050 sel 136573 sec 24.7
+progress 75001/175168 ok 75001 fail {} deep 0 star 0 memo 440062 sel 144140 sec 25.8
+progress 80001/175168 ok 80001 fail {} deep 0 star 0 memo 450442 sel 151779 sec 27.4
+progress 85001/175168 ok 85001 fail {} deep 0 star 0 memo 462531 sel 159405 sec 28.5
+progress 90001/175168 ok 90001 fail {} deep 0 star 0 memo 485395 sel 168629 sec 29.8
+progress 95001/175168 ok 95001 fail {} deep 0 star 0 memo 497335 sel 176249 sec 31.0
+progress 100001/175168 ok 100001 fail {} deep 0 star 0 memo 508678 sel 184036 sec 32.2
+progress 105001/175168 ok 105001 fail {} deep 0 star 0 memo 520232 sel 191958 sec 33.4
+progress 110001/175168 ok 110001 fail {} deep 0 star 0 memo 539893 sel 200725 sec 34.7
+progress 115001/175168 ok 115001 fail {} deep 0 star 0 memo 560702 sel 209354 sec 36.5
+progress 120001/175168 ok 120001 fail {} deep 0 star 0 memo 573769 sel 217158 sec 37.7
+progress 125001/175168 ok 125001 fail {} deep 0 star 0 memo 586994 sel 225336 sec 38.9
+progress 130001/175168 ok 130001 fail {} deep 0 star 0 memo 603720 sel 233796 sec 40.2
+progress 135001/175168 ok 135001 fail {} deep 0 star 0 memo 636641 sel 244060 sec 41.8
+progress 140001/175168 ok 140001 fail {} deep 0 star 0 memo 651669 sel 251845 sec 43.0
+progress 145001/175168 ok 145001 fail {} deep 0 star 0 memo 665323 sel 259886 sec 44.3
+progress 150001/175168 ok 150001 fail {} deep 0 star 0 memo 680717 sel 268336 sec 46.3
+progress 155001/175168 ok 155001 fail {} deep 0 star 0 memo 729701 sel 279883 sec 48.2
+progress 160001/175168 ok 160001 fail {} deep 0 star 0 memo 746096 sel 287695 sec 49.5
+progress 165001/175168 ok 165001 fail {} deep 0 star 0 memo 761532 sel 295675 sec 50.7
+progress 170001/175168 ok 170001 fail {} deep 0 star 0 memo 777222 sel 304050 sec 52.1
+progress 175001/175168 ok 175001 fail {} deep 0 star 0 memo 802401 sel 313156 sec 53.6
+progress 175168/175168 ok 175168 fail {} deep 0 star 0 memo 802601 sel 313336 sec 53.6
+end 2026-11-18T20:55:00.880972+00:00 elapsed 53.650
+successful 175168/175168 max_cohort 37 mean_cohort 18.143610705151627
+failure_starts {}
+deep 0 star 0 gaps {}
+EXIT 0
