@@ -195,3 +195,48 @@ be reported. Its `is_complete_run` flag by itself checks root iteration only;
 full coverage must also establish all author nodes covered and no unmatched
 candidate variants, replies, destinations, memories or terminal edges. The
 final assessment is asked to use those actual counts, not that flag alone.
+
+## Complete code-aware comparison
+
+The [full execution](evidence/gemini-krk-half-review-2026-11-18/full-comparison/manifest.json)
+finished with exit code zero and unchanged source hashes. Its
+[summary](evidence/gemini-krk-half-review-2026-11-18/full-comparison/work/comparison-summary.json)
+and [per-state mismatch records](evidence/gemini-krk-half-review-2026-11-18/full-comparison/work/comparison-states.jsonl.gz)
+support the following scope:
+
+| Compared item | Coverage | Discrepancies |
+| --- | ---: | ---: |
+| Legal roots and per-root longest lines | 175,168 | 0 |
+| Paired White-to-move states | 313,336 | See rule attribution below |
+| Distinct author states reached | 242,840 of 242,840 | 0 omitted |
+| White candidate variants | 359,096 | 0 missing or extra |
+| Individual Black replies and successor memories | 1,401,040 | 0 |
+| Successor boards / destination bounds | Every compared reply | 0 |
+| Terminal mating outcomes | 584 | 0 |
+| Normalized selecting-rule labels | 359,096 | 23,056 |
+
+Thus the corrected independent selector and the author agree on the full
+reachable move/continuation behavior, including permitted choices and their
+successor states. They do **not** agree completely on selecting-rule attribution.
+The run took 296.31 seconds and reported 540.12 MiB peak RSS in Ubuntu/WSL.
+The exact LF comparator SHA-256 is
+`225f9050d24aec39075823f1040f57a358a568692d0765b50f2388e7254f9478`.
+Source reconstruction and the exact execution command are retained in the
+execution status. The mismatch-only JSONL contains 21,292 paired-state records;
+adding `--all-states` to the recorded command regenerates complete records with
+every candidate's Black replies and both successor memories. The author graph
+compresses White moves and Black replies into edges; Black reply coverage is
+counted explicitly rather than represented as separate top-level graph nodes.
+
+The normalized discrepancies are the reviewer's R2/R3 and F2/F3 attribution
+defect. For example, from `8/8/8/8/8/8/2k5/KR6 w - - 0 1`, both selectors
+choose `b1b8`. Gemini labels it 2.F2 while the author labels it 2.F3. Moving
+one square towards Black's king would place the rook on Black's file and
+would not tighten a file cage. The written 2.F2 requires that tightening
+condition, which Gemini's predicate omitted; 2.F3 then supplies the same move
+and continuation. The independent selector is retained unchanged, so this is
+reported as a reviewer coding error discovered at comparison, not silently
+corrected or described as cosmetic formatting. The 359,096 raw string
+differences additionally reflect the author's descriptive rule names versus
+Gemini's numeric labels and must not be confused with those 23,056 actual
+attribution differences. No production controller or playing rule changed.
