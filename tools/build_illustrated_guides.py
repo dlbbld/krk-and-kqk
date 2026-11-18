@@ -44,9 +44,11 @@ SPECS = [
          subtitle='Build a fence. Keep it. Drive Black to the edge.',
          instruction='krk-half-board-method.md',
          idea='A rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
-              'The first game begins with our king blocking the direct fence-building move. Edge and corner moves route the rook around that obstruction. '
+              'The first game starts with a cage already built: the king approaches diagonally and then straight, an opposition check forces a retreat, and a later mate-trap check leads to mate. '
+              'The next games show how edge and corner moves build the fence when our king blocks the direct route. '
               'Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or is followed by a two-move manoeuvre that mates.',
-         main=[('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
+         main=[('krk-half-illustrated-both-checks', 'Both checking techniques in one game'),
+               ('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
                ('krk-half-illustrated-file', 'File play: the same plan turned sideways'),
                ('krk-half-illustrated-rank-retreat', 'Rank mate trap: Black retreats'),
                ('krk-half-illustrated-rank-refusal', 'Rank mate trap: Black refuses to retreat'),
@@ -57,12 +59,13 @@ SPECS = [
                  ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner'),
                  ('krk-half-illustrated-interior-check', '2.R4: an interior opposition check')],
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
+         overview_game=2,
          overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
                    (8, 'Tighten the fence', 'The rank cage is down to depth two: the rook\'s rank and rank 1.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
-         scope='These games use the core method and keep the chosen direction.',
+         scope='These games use the core method and keep the chosen direction. The overview checkpoints come from Game 2.',
          mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage; any pale squares are that rank or file.',
-         rule_note='The walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero, rule 1.4 and an interior opposition check.',
+         rule_note='Game 1 combines the diagonal-then-straight king approach, an opposition-check shrink and the mate-trap refusal finish. Its move-5 caption and PGN also show the retreat alternative. The following walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero, rule 1.4 and another interior opposition check.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.',
          phases='Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
@@ -121,7 +124,8 @@ SPECS = [
               'Our king makes a waiting move only when no queen rule supplies a move. '
               'Phase two comes before the target cage: a target cage that can still be shrunk is shrunk first. '
               'From the target cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.',
-         main=[('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the target cage'),
+         main=[('kqk-knight-follow-illustrated-diagonal-straight', 'The king approaches diagonally, then straight'),
+               ('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the target cage'),
                ('kqk-knight-follow-illustrated-interior', 'An interior queen, a waiting move and the corner finish')],
          extras=[('kqk-knight-follow-illustrated-edge-rank', '3.2: invert from an edge rank'),
                  ('kqk-knight-follow-illustrated-edge-file', '3.3: invert from an edge file'),
@@ -133,11 +137,12 @@ SPECS = [
                  ('kqk-knight-follow-illustrated-edge-file-follow', '3.4: restore knight distance and continue phase three', 2)],
          longest=('kqk-knight-follow-illustrated-longest', 'The longest defence: 32 White moves'),
          mate_note='In a mating diagram the mated king\'s square is light orange instead.',
+         overview_game=2,
          overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
                    (3, 'Follow at knight distance', 'The queen is a knight\'s move away from Black\'s king, and the quarter cage holds.'),
                    (7, 'Reach the target cage', 'The queen is on a queen cage lock square. King support and mate follow.')],
-         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages.',
-         rule_note='The two main games show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage. Three more show a valid quarter cage that exists after Black\'s reply to 1.2, two moves that make the smallest quarter cage, and a 3.4 move after which phase three continues.',
+         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages. The overview checkpoints come from Game 2.',
+         rule_note='Game 1 shows the finishing king route c3-b4-b5-b6: one diagonal step, then two straight steps to the fixed support mating square. The three main games together show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage. Three more show a valid quarter cage that exists after Black\'s reply to 1.2, two moves that make the smallest quarter cage, and a 3.4 move after which phase three continues.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black\'s king at knight distance until the target cage; phase 4 brings king support and mates.'),
     dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
@@ -549,9 +554,10 @@ def build(spec):
         metadata.insert(0,{'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),
             'role':'opening problem; first three moves and resulting cage illustrated'})
     overview=[]
+    overview_source=main[spec.get('overview_game',1)-1]
     for i,(turn,label,caption) in enumerate(spec['overview'],1):
-        board=after_turn(main[0][0],turn);filename=f'overview-{i}.svg'
-        r=next((card['rule'] for card in main[0][3] if card['number']==turn),'')
+        board=after_turn(overview_source[0],turn);filename=f'overview-{i}.svg'
+        r=next((card['rule'] for card in overview_source[3] if card['number']==turn),'')
         (image_dir/filename).write_text(svg_image(board,spec['method'],r,after_mate=board.is_checkmate()),encoding='utf-8')
         overview.append((filename,label,caption,board))
 
@@ -609,7 +615,7 @@ def build(spec):
     for (rule,title),location in sorted(coverage.items(),key=lambda a:rule_order(a[0][0])):
         lines.append(f'| {rule} - {title} | {location} |')
     source=main[0][0].headers['Source'];commit=main[0][0].headers['SourceCommit']
-    if spec['method'] == 'half':
+    if spec['method'] in ('half','knight-follow'):
         provenance = 'Each annotated PGN records its original source commit and runtime identity.'
     else:
         provenance = f'Production source commit: `{commit}`. Runtime source identity: `{source}`.'
@@ -702,7 +708,7 @@ def build(spec):
     y-=paragraph(c,'<b>About these examples</b>',36,y,w-72,11,14)+6
     y-=paragraph(c,'Selected permitted choices and legal Black replies end in mate. Coverage of rules is separate from full-domain correctness. These examples are not a practical usability study. White moves first with a zero half-move clock.',36,y,w-72,9,12)+10
     y-=paragraph(c,'Exact instructions: '+escape(spec['instruction'])+'. Annotated games, vector diagrams and reproduction instructions accompany this PDF in the repository.',36,y,w-72,8.8,12)+8
-    if spec['method'] == 'half':
+    if spec['method'] in ('half','knight-follow'):
         source_note = provenance
     else:
         source_note = 'Original game source commit: '+commit+'<br/>Original runtime identity: '+source

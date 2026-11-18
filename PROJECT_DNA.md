@@ -2,6 +2,17 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Combined companion walkthroughs, 2026-11-18
+
+Daniel requested one KRK half-board companion game showing an opposition-check
+shrink and the mate-trap checking technique with its refusal-and-mate finish,
+plus a king approach that moves diagonally before moving straight. He also
+requested a Knight Follow game whose final king approach goes diagonally,
+then one or two straight steps to the support mating square. The new first
+games demonstrate these features using the existing rules. The
+[walkthrough record](decisions/companion-combined-walkthroughs-2026-11-18.md)
+retains their verification; no playing instruction changed.
+
 ## Author play-testing and review status, 2026-11-18
 
 Daniel clarified that he has personally played through the three article

@@ -1,0 +1,19 @@
+{
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "games": {
+    "krk-half-illustrated-both-checks.pgn": {
+      "complete_lines": 2,
+      "sha256_lf": "d5360e28b0057426fde01aafca41670d9de9c6b2ac75e46e1838b876ef92aca1"
+    },
+    "kqk-knight-follow-illustrated-diagonal-straight.pgn": {
+      "complete_lines": 1,
+      "sha256_lf": "87294460bca3772cf83c557e8d3fc49ce62a894e7e52a2bac51271df76769a32"
+    }
+  },
+  "half_diagonal_then_straight": true,
+  "opposition_check_forces_one_rank_retreat": true,
+  "mate_trap_refusal_and_retreat_lines_complete": true,
+  "knight_follow_diagonal_then_two_straight_steps": true,
+  "passed": true,
+  "controller_output": "source\tf22ca3c8c77ccf8d\n3 illustrated games; 21 White choices and their rule labels match the current controllers"
+}

@@ -50,7 +50,11 @@ from the ordinary phase rules.
 The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
-The half-board guide has two main games and four short mate-trap walkthroughs,
+The half-board guide begins with a seven-move game combining both checking
+techniques: a diagonal-then-straight king approach, an opposition check that
+forces a retreat, and a mate-trap check followed by the refusal manoeuvre and
+mate. Its PGN also contains the complete retreat variation at the mate trap.
+It then has two further main games and four short mate-trap walkthroughs,
 showing retreat and refusal in both directions, plus four short entry cases:
 stalemate prevention with the kings sharing a file (0.1) and a rank (0.2),
 rule 1.4, and an interior opposition check (2.R4). The 0.2 case starts with
@@ -68,7 +72,9 @@ The quarter-board guide has two main games and seven entry cases, including
 one-move mates 5.R1 and 5.F1. It ends with the longest defence of 36 White
 moves, shown as one diagram and the complete line with the rule of each move. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
-4.4. Knight Follow has two main games and seven entry cases: the inversions
+4.4. Knight Follow has three main games. The first shows the king's route
+c3-b4-b5-b6: a diagonal step, then two straight steps to the fixed support
+mating square. Its seven entry cases show the inversions
 3.2 and 3.3, the king detour in 4.1, 2.1 mating from a target cage that is
 already on the board, a valid quarter cage that exists after Black's reply to
 1.2, two moves that make the smallest quarter cage in 2.1, and a 3.4 move
@@ -91,7 +97,7 @@ construction route and Black attacks another. Its first three decisions show
 the edge-to-corner-to-cage sequence, followed by a diagram of the resulting
 cage; the accompanying PGN continues through mate. The rook games likewise
 explain why their first direct construction or connection is unavailable.
-Knight Follow's second game starts from the same kind of problem and is
+Knight Follow's third game starts from the same kind of problem and is
 illustrated move by move: an unsafe square and our own king prevent the first
 construction, and the queen goes to an edge line and a corner before it builds
 the quarter cage.
@@ -134,6 +140,7 @@ On Linux, or in Ubuntu through WSL on Windows:
 cargo build --lib --target-dir target/wsl-tests
 rustc --edition=2024 tools/checks/illustrated_game_moves.rs --extern krk_and_kqk=target/wsl-tests/debug/libkrk_and_kqk.rlib -L dependency=target/wsl-tests/debug/deps -o target/wsl-tests/illustrated-game-moves
 python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/illustrated-game-moves
+python3 tools/checks/companion_walkthrough_features.py --controller target/wsl-tests/illustrated-game-moves --output target/companion-walkthrough-features.json
 python3 tools/doc_gates.py
 ```
 
@@ -146,6 +153,11 @@ to the commit that names the manoeuvre steps, whose sources equal the current
 ones. The games of the frozen methods keep their earlier pin; the checker
 accepts the exact approved changes since then. The checker's local result
 goes under ignored `target/`.
+
+The walkthrough-feature checker verifies the specific king routes and checking
+techniques in the two new first games. It also replays both complete branches
+of the half-board game's PGN, including the retreat variation, against the
+current stateful controller. The general checker covers PGN main lines.
 
 ## Artwork credits
 
