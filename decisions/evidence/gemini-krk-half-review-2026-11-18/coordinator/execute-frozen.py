@@ -13,7 +13,7 @@ manifest=json.loads((e/'manifest.json').read_text())
 commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 hashes={}
 for name,entry in manifest['files'].items():
- if Path(name).suffix not in ('.py','.md'):continue
+ if Path(name).suffix not in ('.py','.md') and Path(name).parts[0] not in ('independent-results','author-comparison'):continue
  src=e/'work'/name
  data=subprocess.check_output(['git','show',commit+':'+src.relative_to(repo).as_posix()])
  assert sha(data)==entry['sha256_raw'],name

@@ -66,7 +66,72 @@ These are bounded reviewer checks, not exhaustive verification or a coordinator
 rerun. The same isolated context is now preparing its measurement harness and
 controls, with an explicit stop before full enumeration for a Git source freeze.
 
-Pending: independently derived measurement with committed harness and
-controls; frozen results; later full paired-state comparison and final Gemini
-assessment. Practical usability remains untested. This review does not itself
-clear the publication gate or adopt a playing-rule correction.
+## Continued supervision and measurement preparation
+
+Daniel required active supervision through exhaustive checks, comparison and
+delivery on 2026-11-18. The first background preparation had completed without
+further coordination overnight; it was not an overnight exhaustive run.
+The standing supervision policy is now recorded in PROJECT_DNA.md and the
+instruction-review procedure.
+
+The first checker had incorrect repetition counting, history-insensitive
+caching and incomplete failure/audit traversal. Its retained outputs are
+diagnostic, not full-domain evidence. The [v2 revision](evidence/gemini-krk-half-review-2026-11-18/measurement-v2/manifest.json)
+uses graph analysis; its [coordinator control replay](evidence/gemini-krk-half-review-2026-11-18/controls-v2/manifest.json)
+completed in a network-disabled environment. Some controls are narrower than
+their prose labels; passing them alone does not establish the complete check.
+The coordinator interrupted an unproductive sequence of additional probes,
+preserved its logs and resumed the same isolated context with a focused request
+to save the checker. No author information was supplied.
+
+The [v3 checker](evidence/gemini-krk-half-review-2026-11-18/measurement-v3/manifest.json)
+shares a graph across roots but retains excessive per-root path tables. The
+[v4 snapshot](evidence/gemini-krk-half-review-2026-11-18/measurement-v4/manifest.json),
+committed as `8a394868a6896f5a788098e3807c2fbcc8817ef4`, replaces those tables
+with compact backward audit flags and on-demand witness reconstruction.
+
+The same snapshot includes `krk_v3.py`, a separate selector correction. Both
+earlier selectors incorrectly implement "our king guards" in 1.1 as an attack
+by any White piece, thereby counting the moving rook. Gemini documented and
+corrected this coding error, retracting its v2 control's "actual method failure"
+label. The original and v2 selectors remain frozen. The corrected selector
+differs from v2 only in that king-guard predicate and explanatory comments.
+No playing instruction or production controller changed.
+
+The coordinator reran v4 controls successfully from reconstructed committed
+source, then launched separate exhaustive runs for original, revised-v2 and
+corrected-v3 selectors. Each execution has its own network/PID/filesystem
+namespace, no profile or credentials, a six-GiB address-space limit and retained
+logs. All source bytes are checked against the cited commit before and after
+execution.
+
+## Complete independent exhaustive executions
+
+The three runs finished successfully and were frozen in commit `5ef52e5`
+before author exposure. These are coordinator executions of Gemini's exact
+committed programs, not coordinator replacement selectors.
+
+| Frozen selector | Legal starts | Universally mating starts | All-start maximum / mean |
+| --- | ---: | ---: | --- |
+| [Original](evidence/gemini-krk-half-review-2026-11-18/full-original-v4/manifest.json) | 175,168 | 154,716 | Undefined: 20,452 rook-loss failures |
+| [Direction-corrected v2](evidence/gemini-krk-half-review-2026-11-18/full-revised-v2-v4/manifest.json) | 175,168 | 154,716 | Undefined: 20,452 rook-loss failures |
+| [King-guard-corrected v3](evidence/gemini-krk-half-review-2026-11-18/full-corrected-v4/manifest.json) | 175,168 | 175,168 | 37 / 18.143610705151627 White moves |
+
+The corrected selector's exact sum of per-start longest lines is 3,178,180,
+with denominator 175,168. Its graph contains 383,280 states. Reported instruction
+gaps, one-move violations, unexpected terminal continuations and prescribed-mate
+failures are all zero. Twofold board repetition occurs from 240 starts; no
+threefold draw or cycle fails a start. Every longest line is at most 37 White
+moves, below the zero-clock fifty-move boundary. Longest and failure witnesses
+are retained alongside the complete per-start outputs, compressed losslessly.
+
+The corrected full computation took 217.92 seconds and reported peak resident
+memory of 882.57 MiB (Linux `ru_maxrss / 1024`). Original and v2 took 213.28 and
+221.58 seconds respectively. These runs overlapped; no eight-hour exhaustive
+computation is implied. The graph-metadata export contains all root identifiers
+but only 500 sampled nodes, and is not a complete graph or equivalence evidence.
+
+Gemini is assessing these frozen independent outputs before the first author
+disclosure. The full paired-state comparison and final assessment remain pending
+at this checkpoint. Practical usability is untested; this review does not itself
+clear the publication gate.
