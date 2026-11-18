@@ -8,6 +8,10 @@ assert not (c/(label+'-prompt.txt')).exists()
 prompt=Path(promptfile).read_text()
 for name in ('status.json','launch-command.json','run.py'):
  shutil.copyfile(c/name,c/(label+'-previous-'+name))
+(c/'stage.txt').write_text(label)
+runner=(c/'run.py').read_text()
+runner=runner.replace("'stage':'initial independent reading and implementation'", "'stage':(c/'stage.txt').read_text().strip()")
+(c/'run.py').write_text(runner)
 for name in ('stream.jsonl','stderr.log','runner.log'):
  shutil.copyfile(r/'private'/name,r/'private'/(label+'-previous-'+name))
 settings=r/'profile/.gemini/antigravity-cli/settings.json'

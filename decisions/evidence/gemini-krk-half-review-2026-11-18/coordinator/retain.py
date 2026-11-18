@@ -36,7 +36,10 @@ for line in (r/'private/stream.jsonl').read_text().splitlines():
  if row.get('event')=='init':
   audit.append(row);(c/'conversation-id.txt').write_text(row['conversation_id'])
  if row.get('event')=='step_update':
-  st=row['step_update'];audit.append({'event':'step_update','step_update':{k:v for k,v in st.items() if k in ('conversation_id','step_index','state','step_type','tool_info','tool_name','duration_seconds')}})
+  st=row['step_update'];safe={k:v for k,v in st.items() if k in ('conversation_id','step_index','state','step_type','tool_name','duration_seconds')}
+  if isinstance(st.get('tool_info'),dict):
+   info=st['tool_info'];safe['tool_info']={k:v for k,v in info.items() if k in ('name','parameters')}
+  audit.append({'event':'step_update','step_update':safe})
 (out/'access-events.json').write_text(json.dumps(audit,indent=2)+'\n')
 shutil.copyfile(stage,out/'execution-status.json')
 (out/'manifest.json').write_text(json.dumps({'frozen_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'candidate':manifest['source_commit'],'files':files,'inputs_verified':True,'author_source_exposed':(r/'work/author-comparison').exists(),'trace_policy':'Access/tool metadata only; model response and private reasoning omitted. Original retained privately outside repository.','private_stream_sha256':hashlib.sha256((r/'private/stream.jsonl').read_bytes()).hexdigest()},indent=2)+'\n')

@@ -157,3 +157,13 @@ After that freeze, the coordinator supplied the exact candidate's source and
 complete production graph, built separately in Ubuntu/WSL with runtime identity
 `f22ca3c8c77ccf8d`. This is the first code-aware stage. No native Windows
 execution is implied. The independent selectors remain immutable.
+
+The coordinator interrupted the first comparison preparation after inspecting
+its saved checker. The [draft](evidence/gemini-krk-half-review-2026-11-18/comparison-draft/manifest.json)
+is retained with its nonzero interrupted execution status, not presented as a
+completed comparison. It could collapse same-move memory variants, failed to
+check destination boards, omitted detailed reply/successor records, and used
+an incomplete memory parser and coverage test. The same context was immediately
+resumed with a focused request for separate corrected checker files and real
+fault-injection controls. The interruption record and exact follow-up prompt
+are retained; neither selector nor the playing instructions were changed.

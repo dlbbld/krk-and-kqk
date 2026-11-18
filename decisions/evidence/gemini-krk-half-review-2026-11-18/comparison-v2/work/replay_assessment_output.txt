@@ -1,0 +1,160 @@
+================================================================================
+REPLAY: Longest Mating Line in Full Domain (corrected_krk_v3)
+Start FEN: 8/8/8/8/8/R7/2k5/K7 w - - 0 1
+Expected Terminal: checkmate
+================================================================================
+
+Move 1w: Ra8 (1.2) | FEN: 8/8/8/8/8/R7/2k5/K7 w - - 0 1
+Move 1b: Kc3
+Move 2w: Ra2 (1.1) | FEN: R7/8/8/8/8/2k5/8/K7 w - - 2 2
+Move 2b: Kb4
+Move 3w: Rh2 (2.R2) | FEN: 8/8/8/8/1k6/8/R7/K7 w - - 4 3
+Move 3b: Kc3
+Move 4w: Kb1 (2.R6) | FEN: 8/8/8/8/8/2k5/7R/K7 w - - 6 4
+Move 4b: Kd3
+Move 5w: Kc1 (2.R6) | FEN: 8/8/8/8/8/3k4/7R/1K6 w - - 8 5
+Move 5b: Ke3
+Move 6w: Kd1 (2.R6) | FEN: 8/8/8/8/8/4k3/7R/2K5 w - - 10 6
+Move 6b: Kf3
+Move 7w: Ke1 (2.R6) | FEN: 8/8/8/8/8/5k2/7R/3K4 w - - 12 7
+Move 7b: Kg4
+Move 8w: Ra2 (2.R2) | FEN: 8/8/8/8/6k1/8/7R/4K3 w - - 14 8
+Move 8b: Kf3
+Move 9w: Rb2 (2.R7) | FEN: 8/8/8/8/8/5k2/R7/4K3 w - - 16 9
+Move 9b: Ke4
+Move 10w: Rb3 (2.R1) | FEN: 8/8/8/8/4k3/8/1R6/4K3 w - - 18 10
+Move 10b: Kd4
+Move 11w: Ke2 (2.R6) | FEN: 8/8/8/8/3k4/1R6/8/4K3 w - - 20 11
+Move 11b: Kc5
+Move 12w: Rh3 (2.R2) | FEN: 8/8/8/2k5/8/1R6/4K3/8 w - - 22 12
+Move 12b: Kd4
+Move 13w: Rg3 (2.R7) | FEN: 8/8/8/8/3k4/7R/4K3/8 w - - 24 13
+Move 13b: Kc4
+Move 14w: Kd2 (2.R6) | FEN: 8/8/8/8/2k5/6R1/4K3/8 w - - 26 14
+Move 14b: Kd5
+Move 15w: Rg4 (2.R1) | FEN: 8/8/8/3k4/8/6R1/3K4/8 w - - 28 15
+Move 15b: Ke5
+Move 16w: Kd3 (2.R6) | FEN: 8/8/8/4k3/6R1/8/3K4/8 w - - 30 16
+Move 16b: Kf6
+Move 17w: Ra4 (2.R2) | FEN: 8/8/5k2/8/6R1/3K4/8/8 w - - 32 17
+Move 17b: Kg5
+Move 18w: Ke3 (2.R6) | FEN: 8/8/8/6k1/R7/3K4/8/8 w - - 34 18
+Move 18b: Kf5
+Move 19w: Rb4 (2.R7) | FEN: 8/8/8/5k2/R7/4K3/8/8 w - - 36 19
+Move 19b: Ke6
+Move 20w: Rb5 (2.R1) | FEN: 8/8/4k3/8/1R6/4K3/8/8 w - - 38 20
+Move 20b: Kd6
+Move 21w: Ke4 (2.R6) | FEN: 8/8/3k4/1R6/8/4K3/8/8 w - - 40 21
+Move 21b: Kc7
+Move 22w: Rh5 (2.R2) | FEN: 8/2k5/8/1R6/4K3/8/8/8 w - - 42 22
+Move 22b: Kd6
+Move 23w: Rg5 (2.R7) | FEN: 8/8/3k4/7R/4K3/8/8/8 w - - 44 23
+Move 23b: Kc6
+Move 24w: Kd4 (2.R6) | FEN: 8/8/2k5/6R1/4K3/8/8/8 w - - 46 24
+Move 24b: Kd7
+Move 25w: Rg6 (2.R1) | FEN: 8/3k4/8/6R1/3K4/8/8/8 w - - 48 25
+Move 25b: Ke7
+Move 26w: Kd5 (2.R6) | FEN: 8/4k3/6R1/8/3K4/8/8/8 w - - 50 26
+Move 26b: Kf8
+Move 27w: Ra6 (2.R2) | FEN: 5k2/8/6R1/3K4/8/8/8/8 w - - 52 27
+Move 27b: Kg7
+Move 28w: Ke5 (2.R6) | FEN: 8/6k1/R7/3K4/8/8/8/8 w - - 54 28
+Move 28b: Kf7
+Move 29w: Rb6 (2.R7) | FEN: 8/5k2/R7/4K3/8/8/8/8 w - - 56 29
+Move 29b: Ke8
+Move 30w: Rb7 (2.R1) | FEN: 4k3/8/1R6/4K3/8/8/8/8 w - - 58 30
+Move 30b: Kd8
+Move 31w: Ke6 (2.R6) | FEN: 3k4/1R6/8/4K3/8/8/8/8 w - - 60 31
+Move 31b: Kc8
+Move 32w: Rh7 (2.R2) | FEN: 2k5/1R6/4K3/8/8/8/8/8 w - - 62 32
+Move 32b: Kd8
+Move 33w: Rg7 (2.R7) | FEN: 3k4/7R/4K3/8/8/8/8/8 w - - 64 33
+Move 33b: Kc8
+Move 34w: Kd6 (2.R6) | FEN: 2k5/6R1/4K3/8/8/8/8/8 w - - 66 34
+Move 34b: Kb8
+Move 35w: Kc6 (2.R6) | FEN: 1k6/6R1/3K4/8/8/8/8/8 w - - 68 35
+Move 35b: Ka8
+Move 36w: Kb6 (2.R6) | FEN: k7/6R1/2K5/8/8/8/8/8 w - - 70 36
+Move 36b: Kb8
+Move 37w: Rg8 (2.R4) | FEN: 1k6/6R1/1K6/8/8/8/8/8 w - - 72 37
+-> CHECKMATE delivered on White move 37 (ply 73)!
+
+Final FEN: 1k4R1/8/1K6/8/8/8/8/8 b - - 73 37
+Final Board Status: checkmate=True, stalemate=False, rook_alive=True
+REPLAY VERIFICATION: PASS (Clean universal checkmate)
+
+================================================================================
+REPLAY: Representative Failure 1 (original_krk_v1)
+Start FEN: 8/8/8/8/8/8/R7/K2k4 w - - 0 1
+Expected Terminal: loss_of_rook
+================================================================================
+
+Move 1w: Rc2 (1.1) | FEN: 8/8/8/8/8/8/R7/K2k4 w - - 0 1
+Move 1b: Kxc2
+-> LOSS OF ROOK: Black captured White's rook with Kxc2 on ply 2!
+
+Final FEN: 8/8/8/8/8/8/2k5/K7 w - - 0 2
+Final Board Status: checkmate=False, stalemate=False, rook_alive=False
+REPLAY VERIFICATION: PASS (Loss of rook correctly reproduced)
+
+================================================================================
+REPLAY: Representative Failure 2 - Game 2 Loss of Rook (revised_krk_v2)
+Start FEN: 8/8/1k6/8/2K5/8/8/R7 w - - 0 1
+Expected Terminal: loss_of_rook
+================================================================================
+
+Move 1w: Ra5 (1.1) | FEN: 8/8/1k6/8/2K5/8/8/R7 w - - 0 1
+Move 1b: Kxa5
+-> LOSS OF ROOK: Black captured White's rook with Kxa5 on ply 2!
+
+Final FEN: 8/8/8/k7/2K5/8/8/8 w - - 0 2
+Final Board Status: checkmate=False, stalemate=False, rook_alive=False
+REPLAY VERIFICATION: PASS (Loss of rook correctly reproduced)
+
+================================================================================
+REPLAY: Game 2 Contrast under corrected_krk_v3 (Universal Success L=18)
+Start FEN: 8/8/1k6/8/2K5/8/8/R7 w - - 0 1
+Expected Terminal: checkmate
+================================================================================
+
+Move 1w: Ra8 (1.4) | FEN: 8/8/1k6/8/2K5/8/8/R7 w - - 0 1
+Move 1b: Kc6
+Move 2w: Ra5 (1.1) | FEN: R7/8/2k5/8/2K5/8/8/8 w - - 2 2
+Move 2b: Kd6
+Move 3w: Kd4 (2.R6) | FEN: 8/8/3k4/R7/2K5/8/8/8 w - - 4 3
+Move 3b: Ke6
+Move 4w: Rb5 (2.R7) | FEN: 8/8/4k3/R7/3K4/8/8/8 w - - 6 4
+Move 4b: Kf6
+Move 5w: Ke4 (2.R6) | FEN: 8/8/5k2/1R6/3K4/8/8/8 w - - 8 5
+Move 5b: Ke7
+Move 6w: Rb6 (2.R1) | FEN: 8/4k3/8/1R6/4K3/8/8/8 w - - 10 6
+Move 6b: Kd7
+Move 7w: Ke5 (2.R6) | FEN: 8/3k4/1R6/8/4K3/8/8/8 w - - 12 7
+Move 7b: Kc8
+Move 8w: Rh6 (2.R2) | FEN: 2k5/8/1R6/4K3/8/8/8/8 w - - 14 8
+Move 8b: Kd7
+Move 9w: Rg6 (2.R7) | FEN: 8/3k4/7R/4K3/8/8/8/8 w - - 16 9
+Move 9b: Kc7
+Move 10w: Kd5 (2.R6) | FEN: 8/2k5/6R1/4K3/8/8/8/8 w - - 18 10
+Move 10b: Kd8
+Move 11w: Rg7 (2.R1) | FEN: 3k4/8/6R1/3K4/8/8/8/8 w - - 20 11
+Move 11b: Ke8
+Move 12w: Kd6 (2.R6) | FEN: 4k3/6R1/8/3K4/8/8/8/8 w - - 22 12
+Move 12b: Kf8
+Move 13w: Ra7 (2.R2) | FEN: 5k2/6R1/3K4/8/8/8/8/8 w - - 24 13
+Move 13b: Kg8
+Move 14w: Ke6 (2.R6) | FEN: 6k1/R7/3K4/8/8/8/8/8 w - - 26 14
+Move 14b: Kh8
+Move 15w: Kf6 (2.R6) | FEN: 7k/R7/4K3/8/8/8/8/8 w - - 28 15
+Move 15b: Kg8
+Move 16w: Rb7 (2.R7) | FEN: 6k1/R7/5K2/8/8/8/8/8 w - - 30 16
+Move 16b: Kh8
+Move 17w: Kg6 (2.R6) | FEN: 7k/1R6/5K2/8/8/8/8/8 w - - 32 17
+Move 17b: Kg8
+Move 18w: Rb8 (2.R4) | FEN: 6k1/1R6/6K1/8/8/8/8/8 w - - 34 18
+-> CHECKMATE delivered on White move 18 (ply 35)!
+
+Final FEN: 1R4k1/8/6K1/8/8/8/8/8 b - - 35 18
+Final Board Status: checkmate=True, stalemate=False, rook_alive=True
+REPLAY VERIFICATION: PASS (Clean universal checkmate)
+

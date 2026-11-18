@@ -9,5 +9,8 @@ for line in p.read_text().splitlines():
  except ValueError:continue
  st=row.get('step_update',{})
  if st.get('step_type')=='tool' and st.get('state')=='DONE':
-  events.append({k:v for k,v in st.items() if k in ('step_index','tool_name','tool_info','duration_seconds')})
+  safe={k:v for k,v in st.items() if k in ('step_index','tool_name','duration_seconds')}
+  if isinstance(st.get('tool_info'),dict):
+   safe['tool_info']={k:v for k,v in st['tool_info'].items() if k in ('name','parameters')}
+  events.append(safe)
 print(json.dumps(events[-6:],indent=2))
