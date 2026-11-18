@@ -89,9 +89,10 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 - Per-method verification coverage and figures regenerated at the final
   candidate, with its commit, runtime source identity and archive DOI.
 - Complete the per-method citations and reviewed-version reconciliation.
-  The new Grok half-board review is still in progress; the overall two-AI
-  milestone remains pending. Daniel accepts the descriptive exit-state
-  clarification as preserving the completed reviews.
+  The new Grok half-board review is complete (2026-11-18), so Gemini and
+  Grok have each reviewed all three methods instruction-first. Daniel
+  accepts the descriptive exit-state clarification as preserving the
+  completed reviews.
 - AI-assistance disclosure completed per the publication plan and the
   venue's policy; citation for the optimal KRK/KQK mate lengths (the
   UCI King-Rook vs. King dataset documents 16 for KRK; no citable source

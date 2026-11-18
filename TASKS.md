@@ -38,10 +38,12 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   all 144,508 starts successful and zero full-comparison discrepancies.
   Grok's [quarter-board](decisions/grok-krk-quarter-review-2026-11-18.md)
   and [Knight Follow](decisions/grok-kqk-knight-follow-review-2026-11-18.md)
-  reviews are also complete. Daniel confirmed that the new Grok half-board
-  review is still in progress; leave the overall two-AI milestone pending.
-  He accepts the descriptive exit-state clarification as preserving completed
-  reviews. The [status record](decisions/author-play-testing-and-review-status-2026-11-18.md)
+  reviews are also complete. Grok's new
+  [half-board review](decisions/grok-krk-half-review-2026-11-18.md) of
+  commit `737b6eb8` is complete as well, so both reviewers have reviewed all
+  three methods instruction-first. Daniel accepts the descriptive
+  exit-state clarification as preserving completed reviews. The
+  [status record](decisions/author-play-testing-and-review-status-2026-11-18.md)
   distinguishes this from final publication readiness. Daniel authorized
   development integration before that review; publication readiness remains
   gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
@@ -63,8 +65,8 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   fresh measured figures for these three methods, and the verification framework is in
   the same article. Its open items are listed there:
   author details, verified references and the novelty comparison, final
-  candidate figures and archive DOI, completion of the Grok half-board review
-  and per-method review citations, and the AI-assistance disclosure. The draft is not a submission
+  candidate figures and archive DOI, the per-method review citations with
+  reviewed-version reconciliation, and the AI-assistance disclosure. The draft is not a submission
   candidate.
 
 ## Remaining review wording

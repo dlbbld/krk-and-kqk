@@ -34,6 +34,9 @@ The scientific claim concerns the mating procedures and their computationally
 verified guarantees. No playing rule, controller or verification result changes.
 The new Grok KRK half-board instruction-first review remains in progress; the
 overall two-AI milestone and final-candidate publication decision remain pending.
+(Later on 2026-11-18 that review was completed; see its
+[record](grok-krk-half-review-2026-11-18.md). The final-candidate publication
+decision remains pending.)
 This decision does not request a release, tag, submission or archival deposit.
 
 ## Implementation and validation

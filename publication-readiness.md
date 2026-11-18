@@ -23,9 +23,12 @@ The other publication requirements remain in force.
 
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
-the basis for carrying their evidence forward. He subsequently confirmed that
-the new Grok KRK half-board review is still in progress; the overall two-AI
-review milestone remains pending. See the
+the basis for carrying their evidence forward. Grok's new KRK half-board
+review was completed later on 2026-11-18
+([record](decisions/grok-krk-half-review-2026-11-18.md)). Gemini and Grok
+have now each completed an instruction-first review of all three article
+methods. Reconciling the reviewed versions with the final publication
+candidate and Daniel's readiness decision remain open. See the
 [current status record](decisions/author-play-testing-and-review-status-2026-11-18.md).
 
 Since 2026-10-14, clearly labelled development releases are permitted without

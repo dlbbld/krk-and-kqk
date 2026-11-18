@@ -86,6 +86,8 @@ with the appropriate evidence.
 The other publication gates and the pending Grok KRK half-board review remain
 unchanged. Preserve historical reviews and evidence, and the three frozen
 methods. See the [adoption record](decisions/publication-framing-2026-11-18.md).
+That Grok review was completed later on 2026-11-18; see its
+[record](decisions/grok-krk-half-review-2026-11-18.md).
 
 ## Combined companion walkthroughs, 2026-11-18
 
@@ -129,6 +131,13 @@ Leave the overall two-independent-AI-review milestone pending until it is
 completed. This discussion does not request a release, submission or
 publication-readiness certification. See the
 [status and presentation record](decisions/author-play-testing-and-review-status-2026-11-18.md).
+
+Grok's review was completed later on 2026-11-18
+([record](decisions/grok-krk-half-review-2026-11-18.md)). Gemini and Grok
+have now each completed an instruction-first review of all three article
+methods. This does not certify publication readiness: reconciling the
+reviewed versions with the final candidate, the other gate items and
+Daniel's readiness decision remain open.
 
 ## Exit-state clarification for the three article methods, 2026-11-18
 
