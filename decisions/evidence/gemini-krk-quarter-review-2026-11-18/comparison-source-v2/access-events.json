@@ -1,0 +1,1872 @@
+[
+  {
+    "event": "init",
+    "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+    "init": {
+      "model": "gemini-4-argon-high",
+      "cwd": "/work",
+      "tools": [
+        "ask_custom_permission",
+        "ask_permission",
+        "ask_question",
+        "browser_click_element",
+        "browser_drag_pixel_to_pixel",
+        "browser_get_dom",
+        "browser_get_network_request",
+        "browser_input",
+        "browser_list_network_requests",
+        "browser_mouse_down",
+        "browser_mouse_up",
+        "browser_move_mouse",
+        "browser_press_key",
+        "browser_refresh_page",
+        "browser_resize_window",
+        "browser_scroll",
+        "browser_scroll_dom",
+        "browser_select_option",
+        "browser_subagent",
+        "call_mcp_tool",
+        "capture_browser_console_logs",
+        "capture_browser_screenshot",
+        "click_browser_pixel",
+        "command_status",
+        "define_subagent",
+        "delete_knowledge",
+        "execute_browser_javascript",
+        "find_by_name",
+        "finish",
+        "generate_image",
+        "grep_search",
+        "invoke_subagent",
+        "list_browser_pages",
+        "list_dir",
+        "list_permissions",
+        "list_plugin_accounts",
+        "list_resources",
+        "manage_inbox",
+        "manage_subagents",
+        "manage_task",
+        "multi_replace_file_content",
+        "notebook_edit",
+        "notebook_execution",
+        "open_browser_url",
+        "read_browser_page",
+        "read_resource",
+        "read_url_content",
+        "replace_file_content",
+        "run_command",
+        "run_workflow",
+        "schedule",
+        "search_marketplace",
+        "search_web",
+        "sed_file",
+        "send_command_input",
+        "send_message",
+        "view_file",
+        "wait",
+        "wait_5_seconds",
+        "write_to_file"
+      ],
+      "permission_mode": "proceed-in-sandbox"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 257,
+      "state": "DONE",
+      "step_type": "user_input"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 258,
+      "state": "DONE",
+      "step_type": "system_message",
+      "duration_seconds": 0.000749585
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 259,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 91.706523478
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 260,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison_v2.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 260,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 2.234355755,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison_v2.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 261,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 36.999133522
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 262,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/test_comparison_v2_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 262,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 1.719853878,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/test_comparison_v2_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 263,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 5.970870483
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 264,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_v2_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 264,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 2.070875208,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_v2_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 265,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 6.231262416
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 266,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_v2_controls.py | tee /work/comparison-v2-controls-output.log | grep -E '^(===|\\[PASS\\])' && sha256sum /work/krk_quarter_board.py /work/comparison.py /work/test_comparison_controls.py /work/comparison_v2.py /work/test_comparison_v2_controls.py\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 266,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 2.842406566,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_v2_controls.py | tee /work/comparison-v2-controls-output.log | grep -E '^(===|\\[PASS\\])' && sha256sum /work/krk_quarter_board.py /work/comparison.py /work/test_comparison_controls.py /work/comparison_v2.py /work/test_comparison_v2_controls.py\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 267,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 7.075263307
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 268,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "python3 -c 'import tempfile, chess, comparison_v2 as cmp2, test_comparison_controls as bc\nstarts = list(bc.CORE_STARTS) + [(chess.E4, chess.D5, chess.A8)]\nwith tempfile.TemporaryDirectory() as td:\n    gp, bi, ps = bc.build_mini_fixture(starts, td)\n    s = cmp2.run_comparison_v2(author_graph_path=gp, build_identity_path=bi, independent_per_start_path=ps, expected_starts=starts, is_full_domain=True, progress_every=0)\n    print(s[\"mismatches\"])'"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 268,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 2.018847258,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "python3 -c 'import tempfile, chess, comparison_v2 as cmp2, test_comparison_controls as bc\nstarts = list(bc.CORE_STARTS) + [(chess.E4, chess.D5, chess.A8)]\nwith tempfile.TemporaryDirectory() as td:\n    gp, bi, ps = bc.build_mini_fixture(starts, td)\n    s = cmp2.run_comparison_v2(author_graph_path=gp, build_identity_path=bi, independent_per_start_path=ps, expected_starts=starts, is_full_domain=True, progress_every=0)\n    print(s[\"mismatches\"])'"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 269,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 9.508891012
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 270,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_v2_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 270,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 2.646547754,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_v2_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 271,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 6.341123031
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 272,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_v2_controls.py | tee /work/comparison-v2-controls-output.log | grep -E '^(===|\\[PASS\\])' && sha256sum /work/krk_quarter_board.py /work/comparison.py /work/test_comparison_controls.py /work/comparison_v2.py /work/test_comparison_v2_controls.py\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 272,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 2.648985457,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_v2_controls.py | tee /work/comparison-v2-controls-output.log | grep -E '^(===|\\[PASS\\])' && sha256sum /work/krk_quarter_board.py /work/comparison.py /work/test_comparison_controls.py /work/comparison_v2.py /work/test_comparison_v2_controls.py\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 273,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 31.971373718
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 274,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison-plan-v2.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 274,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 8.112219943,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison-plan-v2.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 275,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/access-comparison-v2.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 275,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 3.353548698,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/access-comparison-v2.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 276,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 6.746482366
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 277,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "sha256sum /work/krk_quarter_board.py /work/independent-measurement-assessment.md /work/comparison.py /work/test_comparison_controls.py /work/comparison_v2.py /work/test_comparison_v2_controls.py /work/comparison-plan-v2.md /work/access-comparison-v2.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 277,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 1.169452761,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "sha256sum /work/krk_quarter_board.py /work/independent-measurement-assessment.md /work/comparison.py /work/test_comparison_controls.py /work/comparison_v2.py /work/test_comparison_v2_controls.py /work/comparison-plan-v2.md /work/access-comparison-v2.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 278,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 11.564454297
+    }
+  }
+]
