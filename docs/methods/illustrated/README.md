@@ -43,7 +43,9 @@ move; a smaller, thinner blue arrow shows the selected Black reply that follows
 it. The arrows represent successive moves, not simultaneous choices. The mating
 diagram shows the result after White's move and has no reply arrow. Pale shading shows
 the current cage. A green ring marks the current approach or waiting target
-only when the selected rule uses that target. All boards keep White at the
+only when the selected rule uses that target. In KRK quarter-board one-line
+cage preparation, deep-red rings mark both fixed cage lock squares; target
+rings disappear for the final mating manoeuvre. All boards keep White at the
 bottom. The captions always state Black's reply and distinguish a mating task
 from the ordinary phase rules.
 
@@ -51,12 +53,13 @@ The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
 The half-board guide has two complete main games: rank play and its rank/file
-transpose. Each starts without a cage, builds a depth-five cage and shows all
-seven rules of the chosen direction. At move 10, the refusal variation is
+transpose. Each starts without a cage: the rook goes to a king-free edge line,
+then a corner, then builds a depth-five cage on move 3. Each shows all
+seven rules of the chosen direction. At move 12, the refusal variation is
 illustrated first; the main line then continues with Black retreating and ends
 in an opposition mate. The first two king approach moves are diagonal, then
-straight. Four short entry cases cover phase-zero stalemate prevention, rule
-1.4 and the edge-and-corner preparation route under 1.2 and 1.3. The 0.2 case
+straight. Three short entry cases cover phase-zero stalemate prevention and
+rule 1.4. The 0.2 case
 starts with a file cage, showing that phase zero comes first. A longest-defence section
 then shows a 37-move game as one opening diagram and the complete line with
 the rule of each White move. Its [annotated PGN](../examples/krk-half-illustrated-longest.pgn)
@@ -64,9 +67,15 @@ reuses the retained [37-move witness](../../../decisions/evidence/krk-half-mate-
 with current rule headings and source identity checked by controller replay.
 The [completed high-level review](../../../decisions/gemini-high-level-krk-half-2026-11-16.md)
 independently confirms the 37-move maximum.
-The quarter-board guide has two main games and seven entry cases, including
-1.1 with its three-move manoeuvre and with its single mating move, 2.1 and the
-one-move mates 5.R1 and 5.F1. It ends with the longest defence of 36 White
+The quarter-board guide has two 18-move main games, with the file game an exact
+transpose of the rank game. They start unconnected and without a quarter cage.
+Move 1 connects; move 2 steps the rook off the shared line; move 3 builds a
+24-square cage. After Black moves away, move 5 shrinks directly with the rook
+while the king stays put. Later moves show the two-move shrinking manoeuvre and
+the other reduction and preparation rules. Seven entry diagrams cover 1.1
+with its three-move manoeuvre and with its single mating move, 2.1, alternative
+connection rules 1.4 and 1.2, and the one-move mates 5.R1 and 5.F1.
+It ends with the longest defence of 36 White
 moves, shown as one diagram and the complete line with the rule of each move. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
 4.4. Knight Follow has three main games. The first shows the king's route
@@ -84,10 +93,11 @@ cases: 1.4, 2.R2, both diagonal checks 2.R3 and 2.F3, and the check push
 2.F5. Each short entry diagram shows
 only its first decision; the caption gives the complete line and links its
 full PGN. This distinguishes an illustrated occurrence from a whole-game
-walkthrough. The final rule map gives the first illustrated occurrence of
-every core rule, including KRK quarter-board rule 3.2's second step labelled
-3.2(2), the second moves of its 5.R2 and 5.F2 labelled 5.R2(2) and 5.F2(2),
-and KQK quarter-board rule 3.3's second step labelled 3.3(2).
+walkthrough. Parenthesized numbers identify steps within a manoeuvre, for
+example KRK quarter-board 3.2(2), 5.R2(2) and 5.F2(2). The three current
+companions omit the rule map: coverage remains a verification concern,
+checked by the tools rather than presented as a player-facing table. The
+frozen companions retain their existing presentation.
 
 Knight Push also begins with an interior-queen problem: our king blocks one
 construction route and Black attacks another. Its first three decisions show
@@ -138,6 +148,8 @@ cargo build --lib --target-dir target/wsl-tests
 rustc --edition=2024 tools/checks/illustrated_game_moves.rs --extern krk_and_kqk=target/wsl-tests/debug/libkrk_and_kqk.rlib -L dependency=target/wsl-tests/debug/deps -o target/wsl-tests/illustrated-game-moves
 python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/illustrated-game-moves
 python3 tools/checks/companion_walkthrough_features.py --controller target/wsl-tests/illustrated-game-moves --output target/companion-walkthrough-features.json
+python3 tools/checks/half_companion_complete_games.py --controller target/wsl-tests/illustrated-game-moves --output target/half-complete-games.json
+python3 tools/checks/quarter_companion_construction.py --controller target/wsl-tests/illustrated-game-moves --output target/quarter-construction.json
 python3 tools/doc_gates.py
 ```
 
@@ -154,7 +166,9 @@ goes under ignored `target/`.
 The walkthrough-feature checker verifies the specific king routes and checking
 techniques in the two new first games. It also replays both complete branches
 of the half-board game's PGN, including the retreat variation, against the
-current stateful controller. The general checker covers PGN main lines.
+current stateful controller. The two construction checkers additionally verify
+the current complete KRK games, their exact rank/file transposition, preparatory
+routes and requested shrinking features. The general checker covers PGN main lines.
 
 ## Artwork credits
 

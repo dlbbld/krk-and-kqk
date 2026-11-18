@@ -31,7 +31,7 @@ White king c3, queen f3; Black king b8. White to move.
 
 [Download the complete annotated PGN](../examples/kqk-knight-follow-illustrated-diagonal-straight.pgn)
 
-This complete game takes 7 White moves.
+This complete game takes 7 White moves in the main line.
 
 ### Game 1, move 1: Qe4
 
@@ -109,7 +109,7 @@ White king f2, queen g2; Black king c4. White to move.
 
 [Download the complete annotated PGN](../examples/kqk-knight-follow-illustrated-follow.pgn)
 
-This complete game takes 12 White moves.
+This complete game takes 12 White moves in the main line.
 
 ### Game 2, move 1: Qh3
 
@@ -237,7 +237,7 @@ White king d4, queen b6; Black king c2. White to move.
 
 [Download the complete annotated PGN](../examples/kqk-knight-follow-illustrated-interior.pgn)
 
-This complete game takes 11 White moves.
+This complete game takes 11 White moves in the main line.
 
 ### Game 3, move 1: Qd8
 
@@ -449,24 +449,6 @@ Our king a1 stands inside the block between the queen h3 and the corner a1, so t
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-longest.pgn)
 
-## Rule map
-
-Every rule has an illustrated occurrence below.
-
-| Rule | First illustrated occurrence |
-| --- | --- |
-| 1.1 - Build a quarter cage | Game 1, move 1 |
-| 1.2 - Reach a king-free edge line | Game 3, move 1 |
-| 1.3 - Reach a corner | Game 3, move 2 |
-| 2.1 - Shrink as much as possible | Game 1, move 2 |
-| 3.1 - Corner finish | Game 3, move 8 |
-| 3.2 - Invert from edge rank | 3.2: invert from an edge rank |
-| 3.3 - Invert from edge file | 3.3: invert from an edge file |
-| 3.4 - Restore knight distance | Game 2, move 5 |
-| 3.5 - Follow | Game 1, move 3 |
-| 3.6 - King waiting move | Game 3, move 5 |
-| 4.1 - Reach the support mating square | Game 1, move 4 |
-| 4.2 - Mate | Game 1, move 7 |
 
 ## Scope and sources
 

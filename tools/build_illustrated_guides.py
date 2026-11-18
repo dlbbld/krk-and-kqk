@@ -53,16 +53,15 @@ SPECS = [
          show_variations=True,
          extras=[('krk-half-illustrated-trap-rank', '0.2: stalemate prevention first, although a file cage exists'),
                  ('krk-half-illustrated-trap', '0.1: stalemate prevention with the kings sharing a file'),
-                 ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner'),
-                 ('krk-half-illustrated-rank', '1.2 and 1.3: prepare an edge and a corner')],
+                 ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner')],
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
          overview_game=1,
-         overview=[(1, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now. The cage has depth five.'),
-                   (10, 'Shrink with the mate trap', 'Black retreats after the mate-trap check. The rank cage is now down to depth two.'),
-                   (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
+         overview=[(3, 'Build the fence', 'First reach a king-free edge line, then a corner. Move 3 builds the depth-five cage.'),
+                   (12, 'Shrink with the mate trap', 'Black retreats after the mate-trap check. The rank cage is now down to depth two.'),
+                   (14, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.',
          mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage; any pale squares are that rank or file.',
-         rule_note='Each of the two games builds a cage and shows all seven rules in its chosen direction. At move 10, first follow the refusal variation to mate; then return to the main line, where Black retreats and play continues to an opposition mate. The first two king approach moves are diagonal, then straight. Short entry cases cover phase zero and alternative cage-building routes.',
+         rule_note='Each game begins with 1.2, 1.3 and 1.1: reach a king-free edge line, reach a corner, then build the first cage on move 3. All seven rules of the chosen direction follow. At move 12, first follow the refusal variation to mate; then return to the main line with Black retreating. The first two king approach moves are diagonal, then straight. Three short entry cases cover phase zero and rule 1.4.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.',
          phases='Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
@@ -74,22 +73,22 @@ SPECS = [
               'The rook and two board edges confine Black to a rectangle. '
               'The rectangle is reduced to one line. The pieces then reach their cage lock squares, '
               'leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.',
-         main=[('krk-quarter-illustrated-rank', 'Rank finish: from connection to the target cage'),
-               ('krk-quarter-illustrated-file', 'File finish: connect first, then build the cage')],
+         main=[('krk-quarter-illustrated-complete-rank', 'Rank finish: connect, build and shrink'),
+               ('krk-quarter-illustrated-complete-file', 'File finish: the same game transposed')],
          extras=[('krk-quarter-illustrated-c1', 'C1: the corner mating task before connection'),
                  ('krk-quarter-illustrated-c1-mate', 'C1: the corner mating task\'s single mating move'),
                  ('krk-quarter-illustrated-b1', 'B1: the corner mating task after connection'),
-                 ('krk-quarter-illustrated-b3', 'B4: step off the shared line, in either direction'),
-                 ('krk-quarter-illustrated-b4', 'B4: step off the shared line'),
+                 ('krk-quarter-illustrated-rank', 'C4: prepare the connection'),
+                 ('krk-quarter-illustrated-rank', 'C2: build a guarded cage directly', 2),
                  ('krk-quarter-illustrated-mr1', 'MR1: mate at once, one-rank quarter cage'),
                  ('krk-quarter-illustrated-mf1', 'MF1: mate at once, one-file quarter cage')],
          longest=('krk-quarter-illustrated-longest', 'The longest defence: 36 White moves'),
          rule_map_note='Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. For the corner mating task, the diagram shows the first move and the complete line shows all three.',
-         overview=[(2, 'Connect and confine', 'The guarded rook and the board edges define a rectangular cage.'),
-                   (11, 'Reduce to one line', 'Only one rank remains for Black inside the rook boundary.'),
-                   (17, 'Build the target cage', 'The cage lock squares position the pieces to confine Black to two edge squares.')],
+         overview=[(1, 'Connect first', 'The king now guards the rook, but there is still no quarter cage.'),
+                   (3, 'Build the first cage', 'After stepping the rook off the shared line, build a valid cage of 24 squares.'),
+                   (5, 'Shrink with the rook', 'Black moves away. The rook shrinks the valid cage from 24 to 20 squares while our king stays put.')],
          scope='C1 and B1 start the mating task: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.',
-         rule_note='The two main games show ordinary connection, rook building, every reduction rule and both finishing directions. Six short entry cases cover the remaining rules. 5.R2(2) and 5.F2(2) identify the second move of 5.R2 and 5.F2.',
+         rule_note='Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Seven short entry diagrams cover alternative entries and finishes.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
     dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',
          subtitle='Build and shrink the cage. Give the queen room. Finish.',
@@ -320,6 +319,18 @@ def svg_image(board, method, rule='', move=None, after_mate=False, black_reply=N
     filled={s:('#c0d7d2' if (s%8+s//8)%2==0 else '#e3eeeb') for s in shading(board,method,rule)}
     arrows=[] if after_mate or move is None else [chess.svg.Arrow(move.from_square,move.to_square,color='#bc6525')]
     target=None if after_mate else marked_target(board,method,rule,move)
+    if method == 'quarter' and rule.startswith(('4.', '5.')):
+        target = None
+        # Keep both fixed lock squares visible throughout preparation. Once
+        # the finishing manoeuvre starts, its moves are the only emphasis.
+        block = quarter_block(board)
+        if not after_mate and rule.startswith('4.') and block:
+            _, corner = block
+            cx, cy = coordinate(corner)
+            dx, dy = (1 if cx == 0 else -1), (1 if cy == 0 else -1)
+            for x, y in ((1, 2), (2, 1)):
+                lock = chess.square(cx + dx*x, cy + dy*y)
+                arrows.append(chess.svg.Arrow(lock, lock, color='#9b1c31'))
     if target is not None:arrows.append(chess.svg.Arrow(target,target,color='#256d68'))
     if after_mate:filled[board.king(chess.BLACK)]='#efc6ae'
     rendered=chess.svg.board(board,orientation=chess.WHITE,arrows=arrows,fill=filled,
@@ -482,7 +493,12 @@ def page(c,spec,label,number):
     c.drawString(36,h-28,spec['title'].upper())
     c.setFont('Helvetica',8);c.setFillColor(colors.HexColor(MUTED));c.drawRightString(w-36,h-28,label)
     c.setStrokeColor(colors.HexColor('#d7dfdc'));c.line(36,33,w-36,33)
-    c.setFont('Helvetica',7.5);c.drawString(36,21,'Development companion')
+    if spec['method'] in ('half', 'quarter', 'knight-follow'):
+        c.setFont('Helvetica',6.5)
+        c.drawString(36,21,'Development companion | Artwork: Colin M. L. Burnett / python-chess; credits and PGNs in the repository.')
+    else:
+        c.setFont('Helvetica',7.5);c.drawString(36,21,'Development companion')
+    c.setFont('Helvetica',7.5)
     c.drawRightString(w-36,21,str(number))
 
 
@@ -519,6 +535,7 @@ def draw_card(c,card,x,top,width,image_dir,rule_titles,special=False):
 
 def build(spec):
     spec = dict(spec)
+    show_rule_map = spec['method'] not in ('half', 'quarter', 'knight-follow')
     for field in ('idea', 'scope', 'rule_note', 'opening_reason'):
         if field in spec: spec[field] = translate(spec[field], spec['method'])
     spec['extras'] = [(stem, translate(label, spec['method']), *shown) for stem, label, *shown in spec['extras']]
@@ -563,7 +580,8 @@ def build(spec):
     # A one-move entry case is drawn before its mating move (see above).
     one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
     # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
-    ring_note=(('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] in ('quarter','queen-quarter') else
+    ring_note=(('A green ring marks the king shrink target when the rule uses it. In one-line cage preparation, deep-red rings mark both fixed cage lock squares. The final mating manoeuvre has no target rings.',)*2 if spec['method'] == 'quarter' else
+               ('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] == 'queen-quarter' else
                ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] in ('half','queen-half') else
                ("A green ring marks the support mating square during our king's phase-four approach.",)*2 if spec['method'] == 'knight-follow' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
@@ -630,7 +648,8 @@ def build(spec):
         lines += ['## Short entry cases','',
                   'These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision'
                   +(', or a later one where the case says so' if any(card['before'] for card in extras) else '')
-                  +'; the linked PGN contains the complete continuation to mate.','']
+                  +'; the linked PGN contains the complete continuation to mate.'
+                  +(' '+spec['step_notation_note'] if spec.get('step_notation_note') else ''),'']
         for (stem,label,*_),card in zip(spec['extras'],extras):
             shown=f' The diagram shows the position after {card["before"]}.' if card['before'] else ''
             lines += ['### '+label,'',start_text(load_game(stem).board())+shown,'',
@@ -641,12 +660,13 @@ def build(spec):
         lines += ['## '+label,'',start_text(g.board()),'',
                   f'![{label}; White to move]({rel+first["image"]})','',first['why'],'',
                   '**Complete line, with the rule of each White move:** '+line,'',f'[Annotated PGN](../examples/{stem}.pgn)','']
-    lines += ['## Rule map','',
-              spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.')
-              + (' ' + spec['step_notation_note'] if spec.get('step_notation_note') else ''),'',
-              '| Rule | First illustrated occurrence |','| --- | --- |']
-    for (rule,title),location in sorted(coverage.items(),key=lambda a:rule_order(a[0][0])):
-        lines.append(f'| {rule} - {title} | {location} |')
+    if show_rule_map:
+        lines += ['## Rule map','',
+                  spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.')
+                  + (' ' + spec['step_notation_note'] if spec.get('step_notation_note') else ''),'',
+                  '| Rule | First illustrated occurrence |','| --- | --- |']
+        for (rule,title),location in sorted(coverage.items(),key=lambda a:rule_order(a[0][0])):
+            lines.append(f'| {rule} - {title} | {location} |')
     source=main[0][0].headers['Source'];commit=main[0][0].headers['SourceCommit']
     if spec['method'] in ('half','knight-follow'):
         provenance = 'Each annotated PGN records its original source commit and runtime identity.'
@@ -708,7 +728,8 @@ def build(spec):
             page_no+=1;page(c,spec,'Short entry cases',page_no)
             paragraph(c,'Short entry cases',36,h-55,w-72,18,22,bold=True)
             paragraph(c,'The diagram shows the first decision'+(', or a later one where the card says so' if any(card['before'] for card in extras) else '')
-                      +'. Each complete line below ends in mate; its full PGN is linked in the repository guide.',36,h-84,w-72,9.5,13,color=MUTED)
+                      +'. Each complete line below ends in mate; its full PGN is linked in the repository guide.'
+                      +(' '+spec['step_notation_note'] if spec.get('step_notation_note') else ''),36,h-84,w-72,9.5,13,color=MUTED)
             # The second row starts 330 points below the first, or lower when a
             # tall first-row card needs the room.
             row_top=h-127;tallest=0
@@ -729,27 +750,28 @@ def build(spec):
         y-=paragraph(c,'<b>Complete line, with the rule of each White move:</b> '+escape(line),36,y,w-72,10,14.5)
         if y<50:raise ValueError(('longest defence page too tall',spec['key'],y))
         c.showPage()
-    page_no+=1;page(c,spec,'Rule map and sources',page_no)
-    y=h-58;y-=paragraph(c,'Rule map',36,y,w-72,22,26,bold=True)+12
-    y-=paragraph(c,escape(spec['rule_note']),36,y,w-72,10.5,14)+12
-    if spec.get('step_notation_note'):
-        y-=paragraph(c,escape(spec['step_notation_note']),36,y,w-72,9,12)+8
-    for (rule,title),location in sorted(coverage.items(),key=lambda a:rule_order(a[0][0])):
-        label=f'<b>{escape(rule)}</b> - {escape(title)}'
-        lh=paragraph(c,label,36,y,265,9,12)
-        rh=paragraph(c,escape(location),312,y,w-348,9,12,color=MUTED)
-        y-=max(lh,rh)+5
-    y-=10
-    y-=paragraph(c,'<b>About these examples</b>',36,y,w-72,11,14)+6
-    y-=paragraph(c,'Selected permitted choices and legal Black replies end in mate. Coverage of rules is separate from full-domain correctness. White moves first with a zero half-move clock.',36,y,w-72,9,12)+10
-    y-=paragraph(c,'Exact instructions: '+escape(spec['instruction'])+'. Annotated games, vector diagrams and reproduction instructions accompany this PDF in the repository.',36,y,w-72,8.8,12)+8
-    if spec['method'] in ('half','knight-follow'):
-        source_note = provenance
-    else:
-        source_note = 'Original game source commit: '+commit+'<br/>Original runtime identity: '+source
-    y-=paragraph(c,source_note,36,y,w-72,8,11,color=MUTED)+8
-    paragraph(c,'Diagrams: python-chess. Piece artwork: Colin M. L. Burnett; see the artwork credits in docs/methods/illustrated/README.md.',36,y,w-72,8,11,color=MUTED)
-    if y<70:raise ValueError(('rule map too tall',spec['key'],y))
+    if show_rule_map:
+        page_no+=1;page(c,spec,'Rule map and sources',page_no)
+        y=h-58;y-=paragraph(c,'Rule map',36,y,w-72,22,26,bold=True)+12
+        y-=paragraph(c,escape(spec['rule_note']),36,y,w-72,10.5,14)+12
+        if spec.get('step_notation_note'):
+            y-=paragraph(c,escape(spec['step_notation_note']),36,y,w-72,9,12)+8
+        for (rule,title),location in sorted(coverage.items(),key=lambda a:rule_order(a[0][0])):
+            label=f'<b>{escape(rule)}</b> - {escape(title)}'
+            lh=paragraph(c,label,36,y,265,9,12)
+            rh=paragraph(c,escape(location),312,y,w-348,9,12,color=MUTED)
+            y-=max(lh,rh)+5
+        y-=10
+        y-=paragraph(c,'<b>About these examples</b>',36,y,w-72,11,14)+6
+        y-=paragraph(c,'Selected permitted choices and legal Black replies end in mate. Coverage of rules is separate from full-domain correctness. White moves first with a zero half-move clock.',36,y,w-72,9,12)+10
+        y-=paragraph(c,'Exact instructions: '+escape(spec['instruction'])+'. Annotated games, vector diagrams and reproduction instructions accompany this PDF in the repository.',36,y,w-72,8.8,12)+8
+        if spec['method'] in ('half','knight-follow'):
+            source_note = provenance
+        else:
+            source_note = 'Original game source commit: '+commit+'<br/>Original runtime identity: '+source
+        y-=paragraph(c,source_note,36,y,w-72,8,11,color=MUTED)+8
+        paragraph(c,'Diagrams: python-chess. Piece artwork: Colin M. L. Burnett; see the artwork credits in docs/methods/illustrated/README.md.',36,y,w-72,8,11,color=MUTED)
+        if y<70:raise ValueError(('rule map too tall',spec['key'],y))
     c.save()
     return {'method':spec['key'],'pdf_pages':page_no,'illustrated_decisions':sum(len(x[3]) for x in main)+len(extras)+(3 if opening else 0),
             'illustrated_rules':[f'{rule} {title}' for rule,title in coverage],'games':metadata,'pdf':pdf_path.relative_to(ROOT).as_posix()}

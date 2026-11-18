@@ -26,18 +26,26 @@ def main():
     parser.add_argument('--controller', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    lines, details = [], {}
+    lines, details, games = [], {}, []
     for axis, name in [('R', 'rank'), ('F', 'file')]:
         path = ROOT / f'docs/methods/examples/krk-half-illustrated-complete-{name}.pgn'
         with path.open(encoding='utf-8') as stream:
             game = chess.pgn.read_game(stream)
         assert game and not game.errors
+        games.append(game)
         assert game.headers['Source'] == source_digest()
         assert cage(game.board(), 'R') is None and cage(game.board(), 'F') is None
         mainline = list(game.mainline())
         white = mainline[::2]
-        assert len(white) == 12 and rule(white[0]) == '1.1'
-        assert cage(mainline[1].board(), axis) == 5
+        assert len(white) == 14 and [rule(n) for n in white[:3]] == ['1.2', '1.3', '1.1']
+        for node in mainline[:4]:
+            assert cage(node.board(), 'R') is None and cage(node.board(), 'F') is None
+        edge = white[0].board()
+        rook = next(iter(edge.pieces(chess.ROOK, chess.WHITE)))
+        assert any(coord(rook) in (0, 7) and all(coord(edge.king(c)) != coord(rook) for c in chess.COLORS)
+                   for coord in (chess.square_file, chess.square_rank))
+        assert white[1].move.to_square in (chess.A1, chess.A8, chess.H1, chess.H8)
+        assert cage(mainline[5].board(), axis) == 5
         assert {f'2.{axis}{n}' for n in range(1, 8)} <= {rule(n) for n in white}
         approach = [n for n in white if rule(n) == f'2.{axis}6']
         assert diagonal(approach[0].move) and not diagonal(approach[1].move)
@@ -54,9 +62,9 @@ def main():
             target = chess.square(c, a) if axis == 'R' else chess.square(a, c)
             stated = re.search(r'approach square(?: is|:)? ([a-h][1-8])', node.comment)
             assert stated and chess.parse_square(stated[1]) == target, node.comment
-        assert rule(white[5]) == f'2.{axis}4' and not white[5].board().is_checkmate()
-        assert cage(mainline[11].board(), axis) == 3
-        trap = white[9]
+        assert rule(white[4]) == f'2.{axis}4' and not white[4].board().is_checkmate()
+        assert cage(mainline[9].board(), axis) == 4
+        trap = white[11]
         assert rule(trap) == f'2.{axis}5' and len(trap.variations) == 2
         assert cage(trap.variations[0].board(), axis) == 2
         assert cage(trap.variations[1].board(), axis) is None
@@ -77,9 +85,16 @@ def main():
                 assert not board.is_repetition(3) and not board.is_fifty_moves()
             assert board.is_checkmate()
             lines.append('\t'.join(('half', game.headers['FEN'], ','.join(moves), ','.join(labels))))
-        details[name] = dict(main_line_white_moves=12, complete_branches=2, initial_cage_depth=5,
+        details[name] = dict(main_line_white_moves=14, complete_branches=2, initial_cage_depth=5,
+                             cage_build_move=3, opening_rules=['1.2', '1.3', '1.1'],
                              all_seven_rules=True, first_two_king_approaches='diagonal, straight',
-                             opposition_shrink_move=6, mate_trap_move=10, opposition_mate_move=12)
+                             opposition_shrink_move=5, mate_trap_move=12, opposition_mate_move=14)
+    for rank_branch, file_branch in zip(leaves(games[0]), leaves(games[1]), strict=True):
+        for rank_node, file_node in zip(rank_branch, file_branch, strict=True):
+            assert rank_node.board().transform(chess.flip_diagonal).fen() == file_node.board().fen()
+            if rank_node.parent.board().turn:
+                assert rule(rank_node).replace('.R', '.F') == rule(file_node)
+    assert games[0].board().transform(chess.flip_diagonal).fen() == games[1].board().fen()
     replay = subprocess.run([str(args.controller.resolve())], input='\n'.join(lines)+'\n', text=True, capture_output=True)
     assert replay.returncode == 0, replay.stderr
     assert replay.stdout.startswith('source\t'+source_digest()+'\n')
