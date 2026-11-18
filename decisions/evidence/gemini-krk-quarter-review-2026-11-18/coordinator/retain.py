@@ -15,6 +15,7 @@ for p in c.glob('*-interruption.json'):
  if not (e/p.name).exists():shutil.copyfile(p,e/p.name)
 if (r/'private/argon-stderr.log').exists() and not (e/'argon-provider-error.log').exists():
  shutil.copyfile(r/'private/argon-stderr.log',e/'argon-provider-error.log')
+if (c/'supervision.jsonl').exists():shutil.copyfile(c/'supervision.jsonl',e/'supervision.jsonl')
 if len(sys.argv)==1:sys.exit()
 label=sys.argv[1];stage=c/'status.json'
 status=json.loads(stage.read_text());assert status.get('exit_code')==0 or ('--partial' in sys.argv[2:] and 'exit_code' in status),status
