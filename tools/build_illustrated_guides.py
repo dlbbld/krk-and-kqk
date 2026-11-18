@@ -620,7 +620,7 @@ def build(spec):
     else:
         provenance = f'Production source commit: `{commit}`. Runtime source identity: `{source}`.'
     lines += ['', '## Scope and sources','',
-              'These are selected legal examples. Rule coverage is not a proof of correctness over all starts and is not a human usability trial. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.','',
+              'These are selected legal examples. Rule coverage is not a proof of correctness over all starts. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.','',
               provenance + ' The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).','']
     (GUIDES/(spec['key']+'.md')).write_text('\n'.join(lines),encoding='utf-8')
 
@@ -706,7 +706,7 @@ def build(spec):
         y-=max(lh,rh)+5
     y-=10
     y-=paragraph(c,'<b>About these examples</b>',36,y,w-72,11,14)+6
-    y-=paragraph(c,'Selected permitted choices and legal Black replies end in mate. Coverage of rules is separate from full-domain correctness. These examples are not a practical usability study. White moves first with a zero half-move clock.',36,y,w-72,9,12)+10
+    y-=paragraph(c,'Selected permitted choices and legal Black replies end in mate. Coverage of rules is separate from full-domain correctness. White moves first with a zero half-move clock.',36,y,w-72,9,12)+10
     y-=paragraph(c,'Exact instructions: '+escape(spec['instruction'])+'. Annotated games, vector diagrams and reproduction instructions accompany this PDF in the repository.',36,y,w-72,8.8,12)+8
     if spec['method'] in ('half','knight-follow'):
         source_note = provenance

@@ -2,6 +2,28 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Publication framing for human-play procedures, 2026-11-18
+
+Daniel approved the following framing after reconsidering the earlier same-day
+author-play-testing wording. This supersedes presentation requirements in that
+section and all earlier requirements to disclose untested practical usability
+or the absence of broader player testing in current publication material.
+
+Present the three article methods as explicit, step-by-step mating procedures
+intended for human play, with computational verification of their mating
+guarantees over the stated domain. Player-usability studies are outside the
+publication scope, not an unfinished requirement. Do not require routine
+"practical usability untested" disclaimers or substitute compulsory statements
+about author testing or the absence of broader testing. Mention practical
+experience only where relevant, describing what was actually done. Reader
+feedback is welcome and may inform future revisions. Review concrete readability,
+ambiguity, calculations, memory and other player obligations; support claims
+with the appropriate evidence.
+
+The other publication gates and the pending Grok KRK half-board review remain
+unchanged. Preserve historical reviews and evidence, and the three frozen
+methods. See the [adoption record](decisions/publication-framing-2026-11-18.md).
+
 ## Combined companion walkthroughs, 2026-11-18
 
 Daniel requested one KRK half-board companion game showing an opposition-check
@@ -14,6 +36,9 @@ games demonstrate these features using the existing rules. The
 retains their verification; no playing instruction changed.
 
 ## Author play-testing and review status, 2026-11-18
+
+The presentation requirements in the next two paragraphs are superseded by
+the later publication-framing decision above. The review-status facts remain.
 
 Daniel clarified that he has personally played through the three article
 methods and tested their usability. Describe this as author play-testing,

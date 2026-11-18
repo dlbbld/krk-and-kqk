@@ -6,18 +6,20 @@ Policy established by Daniel on 2026-10-07. No candidate has yet been certified
 under this policy. Release 0.2.0 verification remains historical technical
 evidence; it is not a completed publication-readiness review.
 
-**Scope revised by Daniel on 2026-10-29.** Practical testing by chess players
+**Scope revised on 2026-10-29; framing approved on 2026-11-18.** Practical testing by chess players
 and a mandatory human-practice record are no longer publication requirements.
-Present complete human-readable, human-understandable mating instructions with
-computational verification for the stated starting-position domain. Do not claim
-demonstrated easy learning or memorisation for a wider audience. On 2026-11-18
-Daniel clarified that he has personally play-tested the three article methods;
-broader testing with other players has not yet been conducted. This replaces
-the blanket "practical usability has not been tested" wording. Present them
-as proposals for human play with computational verification and author practice,
-and invite feedback for future revisions. State the scope where it is useful,
-without repeating a disclaimer on every companion page. Readability and
-instruction clarity still require review. The other requirements remain in force.
+Present the three article methods as explicit, step-by-step mating procedures
+intended for human play, with computational verification of their mating
+guarantees over the stated domain. Player-usability studies are outside the
+publication scope, not an unfinished requirement. Do not require routine
+"practical usability untested" disclaimers or substitute compulsory statements
+about author testing or the absence of broader testing. Mention practical
+experience only where relevant, describing what was actually done. Reader
+feedback is welcome and may inform future revisions. Review concrete readability,
+ambiguity, calculations, memory and other player obligations; support claims
+with the appropriate evidence.
+
+The other publication requirements remain in force.
 
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
@@ -158,13 +160,11 @@ Each reviewer must address all three questions:
    Subsequently compare with the intended instructions and implementation.
 3. **Readability and player obligations:** assess the checks, memory burden,
    ambiguity and required calculations. Suggest clearer equivalent wording and
-   distinguish predictions about human use from observations. This is an
-   instruction review, not a practical usability test or certification.
+   distinguish predictions about human use from observations.
 
-Full-domain success and agreement between implementations do not establish
-practical usability. Review the player's obligations explicitly even when every
-permitted line mates. Author play-testing and broader player studies are
-different evidence and must be described with their actual scope.
+Review the player's obligations explicitly even when every permitted line mates.
+Check that readers can identify each condition and perform each required action
+from the instructions. Player studies are outside this review's required scope.
 
 For both reviewers record the verdict on each question, the evidence, all findings,
 their resolution and any re-review. A general statement that the method looks
@@ -173,15 +173,12 @@ also be reflected in the instructions if readers would need that explanation.
 
 ## Claim scope, optional human observations and simplification
 
-Human practice or trials with chess players are optional; their absence does
-not block publication under the narrower scientific claim adopted on 2026-10-29.
-If observations are included, state who practised, what they read, positions
-tried, assistance and limitations. Do not describe AI play, AI opinions or an
-informal expert conversation as a practical usability study. Acknowledge Daniel's
-reported author play-testing; do not invent a protocol or measured outcomes.
-Broader testing with other players has not yet been conducted. Feedback may
-inform later versions. Do not advertise demonstrated easy learning, remembering
-or playing, or suitability for beginners across a wider audience.
+Player-usability studies are outside the publication scope. Do not treat their
+absence as an incomplete task or require a disclaimer, an author-testing
+statement or a statement that broader testing has not occurred. Practical
+experience may be mentioned when relevant; describe the actual activity without
+inventing a protocol or measured outcomes. Readers can assess the presentation
+and share feedback for future revisions.
 
 Maintain a short list of simplification questions and their disposition. Include
 unique queen moves, redundant conditions, phase-specific corner handling, cage
@@ -206,9 +203,8 @@ scientific publication and its stated claims; learner certification is not sough
 
 Record separate outcomes for AI reviewer 1, AI reviewer 2, claim-scope review,
 simplification, technical verification and manuscript/attribution preparation.
-Record the scope of author play-testing and any broader player feedback,
-not a missing mandatory human test. Author observations do not replace the
-other evidence.
+No player study or author-testing statement is required. Assess the stated
+claims against their supporting evidence.
 Unresolved correctness or instruction-clarity findings block publication.
 Missing evidence stays pending. Record Daniel's readiness decision for the
 identified candidate; do not infer it from an earlier release or a generic request

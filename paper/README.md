@@ -10,9 +10,10 @@ The draft covers the three methods of the article scope confirmed on
 replaced the earlier Knight Push selection on 2026-11-14. Each has an
 illustrated companion. It follows the claim scope Daniel set on 2026-10-29: complete,
 human-readable and human-understandable instructions, computationally
-verified for every legal White-to-move start. Daniel clarified on 2026-11-18
-that he has play-tested the methods himself; broader testing with other
-players has not yet been conducted. Feedback may inform future revisions.
+verified for every legal White-to-move start in the stated domain. The methods
+are explicit, step-by-step procedures intended for human play. Reader feedback
+is welcome and may inform future revisions.
+
 The verification section follows
 [the verification methodology](../docs/verification-methodology.md).
 
@@ -62,7 +63,7 @@ Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`), rebuilt on 2026-11-18 with the author play-testing clarification
+and `figures/`), rebuilt on 2026-11-18 with the agreed publication framing
 and updated review-status wording. It includes Daniel's instruction
 refinements and removal of the quarter-board king-building rule. The measured
 runtime source is commit `93b68a6`, identity `37070183f472de43`; quarter-board's

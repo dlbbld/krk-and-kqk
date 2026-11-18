@@ -49,15 +49,21 @@ or publication-readiness announcement, read:
 - [Authorship and publication plan](docs/authorship-and-publication.md).
 
 On 2026-10-29 Daniel removed practical tests by chess players and mandatory
-human practice as publication requirements. Present complete human-readable,
-human-understandable instructions with computational verification for their
-stated domain. Daniel clarified on 2026-11-18 that he has play-tested the
-three article methods himself; broader testing by other players has not yet
-been conducted. State that scope where relevant, without repeating a negative
-disclaimer on every page. Do not advertise demonstrated easy learning,
-remembering or playing for a wider audience. Readability and player obligations
-still require review. Keep the other gate requirements and the exact-candidate
-decision; this change does not itself certify publication readiness.
+human practice as publication requirements. His final 2026-11-18 framing is:
+
+Present the three article methods as explicit, step-by-step mating procedures
+intended for human play, with computational verification of their mating
+guarantees over the stated domain. Player-usability studies are outside the
+publication scope, not an unfinished requirement. Do not require routine
+"practical usability untested" disclaimers or substitute compulsory statements
+about author testing or the absence of broader testing. Mention practical
+experience only where relevant, describing what was actually done. Reader
+feedback is welcome and may inform future revisions. Review concrete readability,
+ambiguity, calculations, memory and other player obligations; support claims
+with the appropriate evidence.
+
+Keep the other gate requirements and the exact-candidate decision; this framing
+does not itself certify publication readiness.
 
 Check the gate against the exact methods and documents being published. Existing
 code audits, an old release, a passing test suite or a generic request to publish
@@ -86,12 +92,11 @@ not require deleting or rewriting existing public releases.
 
 Since 2026-10-14 Daniel permits clearly labelled **development releases**: a
 version tag and GitHub release, not yet cleared for scientific publication.
-Describe author play-testing and the absence of broader player testing. Prepare one only
-when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
+Describe the methods and the scope of their computational verification. Prepare
+one only when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
 technical verification, not the readiness evidence. They must not create an
-archival deposit or imply established usability across players, and they do not pass
-the gate. [PROJECT_DNA.md](PROJECT_DNA.md) records the decision and what follows
-from it.
+archival deposit, and they do not pass the gate. [PROJECT_DNA.md](PROJECT_DNA.md)
+records the decision and what follows from it.
 
 Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.

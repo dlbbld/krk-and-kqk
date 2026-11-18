@@ -79,8 +79,7 @@ The [illustrated companions](docs/methods/illustrated/README.md) now provide
 visual overviews, phase/rule-labelled walkthroughs and exceptional entry cases
 for all six methods.
 The half-board walkthrough shows the changing king approach square and the
-waiting rook's inward step. These are explanatory materials, not practical
-usability trials.
+waiting rook's inward step. These materials explain the playing instructions.
 The renewed instruction-first reviews of KRK quarter-board's explicit
 corner-mating task are complete through
 [Gemini](decisions/gemini-krk-quarter-review-2026-11-18.md) and

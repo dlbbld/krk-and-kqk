@@ -12,8 +12,7 @@ and however Black replies.
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
-average club player. I have played through and tested the method myself;
-broader testing with other players has not yet been conducted.
+average club player.
 
 Text introduced by **Note** provides explanation outside the playing
 instructions.
@@ -447,7 +446,7 @@ instructions until 2026-11-12, when it was dropped from them. It skips
 [switching comparison](../../decisions/krk-half-switching-comparison.md)
 gives the figures side by side. Release 0.6.0 retains the former
 47-move core. These are longest-line bounds under every permitted White choice
-and legal Black reply, not average game lengths or human-usability results.
+and legal Black reply, not average game lengths.
 
 ### The rules in detail, with examples
 

@@ -26,15 +26,12 @@ instruction refinement continue. Releases remain development releases and do
 not establish publication readiness. [Project DNA](PROJECT_DNA.md) records the standing
 direction; the [publication gate](publication-readiness.md) requires two
 independent AI reviews, clarity and simplification review, technical verification
-and an authorship-ready paper. Since 2026-10-29, practical tests by chess players
-are not a publication requirement.
+and an authorship-ready paper.
 
-The publication scope is complete mating procedures expressed as human-readable,
-human-understandable instructions, computationally verified for their stated
-starting-position domain. The three article methods are proposals for human
-play and have been play-tested by the author. Broader testing with other
-players has not yet been conducted. Feedback is welcome and may inform later
-versions; ease of learning or playing across a wider audience is not established.
+The three article methods are explicit, step-by-step mating procedures intended
+for human play, with human-readable instructions and computational verification
+of their mating guarantees over the stated starting-position domain. Reader
+feedback is welcome and may inform future versions.
 
 Knight Push is a development method that started as a copy of Knight Follow
 from release 0.5.0. Its controller, geometry, legality helpers, tests,
@@ -191,14 +188,13 @@ not certify scientific publication readiness.
 versioned candidate and source `584796f78a4b951f`. All
 138 Rust tests, 83 Python tests, seven complete graph checks,
 2,800 complete sample games and 33 live checks pass under Linux/WSL.
-Practical usability has not been tested.
 
 **Historical release 0.5.0 verification:** the
 [release verification record](decisions/release-0.5.0-verification.md) records
 checks against the committed candidate, covering all five methods and the
 optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
-games per variant. These are implementation checks, not human usability trials.
+games per variant. These checks validate the implementation.
 
 The table below records the verified 0.7.0 candidate, runtime source identity
 `37070183f472de43`. Maximum is the longest permitted continuation

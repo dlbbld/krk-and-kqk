@@ -57,8 +57,8 @@ mating result alone. Instruction-first reviews by independent AI systems
 test whether the written text alone determines the same moves. The reviews
 are retained with their actual input versions; final publication requires
 reconciling those versions with the submitted text. The
-procedures are proposals for human play, supported by computational
-verification and the author's own play-testing.
+procedures are explicit, step-by-step proposals for human play, with
+computational verification of their mating guarantees over the stated domain.
 \end{abstract}
 
 \section{Introduction}
@@ -125,10 +125,9 @@ are compared over the stated domain.
 
 \paragraph{Claim scope.}
 The procedures are written to be human-readable and human-understandable.
-The author has played through and tested the procedures himself. Broader
-testing with other players has not yet been conducted. Reader feedback is
-welcome and may inform future versions. This experience does not establish
-ease of learning, remembering or playing across a wider audience.
+They provide explicit steps for human play. Reader feedback is welcome and
+may inform future versions.
+
 The verification is computational over a finite, stated domain; it is not a
 proof checked by a proof assistant. Its justification includes the reading
 of natural-language instructions, the supplied models and the checking
@@ -662,12 +661,6 @@ every rule label must match the rule the controller applies.
 \label{sec:limits}
 
 \begin{itemize}
-\item \textbf{Usability.} The author's play-testing is experience from one
-  player, rather than evidence of usability across a wider audience.
-  Following the procedures requires recognising defined
-  geometric configurations, comparing cage sizes and keeping a small amount
-  of memory. The difficulty of these tasks for other players remains open
-  to feedback and further testing.
 \item \textbf{Optimality.} The procedures are not optimal. With best play
   KRK never needs more than 16 moves to mate and KQK never more than 10;
   the procedures' longest permitted lines are 37, 36 and 32 moves.

@@ -1,5 +1,9 @@
 # Author play-testing and independent-review status — 2026-11-18
 
+The presentation wording below was superseded later the same day by the
+[publication-framing decision](publication-framing-2026-11-18.md). This record
+preserves the earlier decision and the still-applicable review-status facts.
+
 Daniel clarified the presentation of the three article methods: KRK
 half-board, KRK quarter-board and KQK Knight Follow. This records a claim-scope
 and presentation decision, not a new playing rule or a release request.
