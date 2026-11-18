@@ -1,0 +1,106 @@
+=== Running Exhaustive Measurement Harness Control Suite ===
+[PASS] Control 0: Independent legal start count & python-chess legality -> {'exact_legal_starts': 175168, 'python_chess_triples_verified': 2000}
+[2026-11-18T13:28:09.797284+00:00] Starting measurement: selector=frozen_krk_quarter_board, starts=5, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+[progress 5/5] elapsed=1.1s rate=4.5/s ok=5 fail=0 maxL=28 deep_red=0 star_v=0 gaps=0 trans=2078(ev=0) memo=2066(ev=0) rss=43.9MiB
+Extracting longest-line witness (L=28)...
+Wrote summary JSON to /tmp/tmpxeguq9hx/s1.json
+[2026-11-18T13:28:10.912056+00:00] Finished in 1.11s | ok=5/5 | sum_L=72 | max_L=28 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:10.915921+00:00] Starting measurement: selector=frozen_krk_quarter_board, starts=5, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+[progress 5/5] elapsed=1.3s rate=3.8/s ok=5 fail=0 maxL=28 deep_red=0 star_v=0 gaps=0 trans=800(ev=1896) memo=800(ev=2007) rss=43.9MiB
+Extracting longest-line witness (L=28)...
+Wrote summary JSON to /tmp/tmpxeguq9hx/s2.json
+[2026-11-18T13:28:12.423469+00:00] Finished in 1.51s | ok=5/5 | sum_L=72 | max_L=28 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.427268+00:00] Starting measurement: selector=frozen_krk_quarter_board, starts=3, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting longest-line witness (L=14)...
+[2026-11-18T13:28:12.449254+00:00] Finished in 0.02s | ok=3/3 | sum_L=22 | max_L=14 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.449408+00:00] Starting measurement: selector=frozen_krk_quarter_board, starts=3, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting longest-line witness (L=14)...
+[2026-11-18T13:28:12.524513+00:00] Finished in 0.08s | ok=3/3 | sum_L=22 | max_L=14 | deep_red=0 | star_viol=0 | gaps=0
+[PASS] Control 1: Frozen selector 5-start sweep & aggressive eviction invariance -> {'cohort_ok': 5, 'cohort_sum_L': 72, 'cohort_max_L': 28, 's2_trans_evictions': 2329, 's2_memo_evictions': 2432, 's3b_evictions': (99, 86)}
+[2026-11-18T13:28:12.525401+00:00] Starting measurement: selector=control_2_fail_branch, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for stalemate...
+Extracting audit witness for deep_red_continuation_stalemate|C2.choice...
+[2026-11-18T13:28:12.527715+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=1 | star_viol=0 | gaps=0
+[PASS] Control 2: Successful choice + failing alternative (no hiding) -> {'failures': {'instruction_gap': 0, 'illegal_move': 0, 'stalemate': 1, 'rook_captured': 0, 'fifty_move_draw': 0, 'threefold_repetition_white': 0, 'threefold_repetition_black': 0, 'state_cycle': 0, 'mate_claim_failed': 0}, 'has_witness': True}
+[2026-11-18T13:28:12.527844+00:00] Starting measurement: selector=control_3_identical_uci, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for instruction_gap...
+Extracting audit witness for instruction_gap|C3.gap...
+[2026-11-18T13:28:12.531253+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=0 | gaps=1
+[PASS] Control 3: Identical White UCI move with distinct next memories -> {'detected_gap_on_duplicate_uci': True, 'witness_rule': 'C3.gap'}
+[2026-11-18T13:28:12.531377+00:00] Starting measurement: selector=control_4_cycle, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for state_cycle...
+[2026-11-18T13:28:12.534305+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=0 | gaps=0
+[PASS] Control 4: Direct (board, method_state) cycle -> {'cycle_plies': (0, 4)}
+[2026-11-18T13:28:12.534460+00:00] Starting measurement: selector=control_5a_twofold, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting longest-line witness (L=4)...
+[2026-11-18T13:28:12.537885+00:00] Finished in 0.00s | ok=1/1 | sum_L=4 | max_L=4 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.537978+00:00] Starting measurement: selector=control_5b_threefold_white, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for threefold_repetition_white...
+[2026-11-18T13:28:12.541392+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=0 | gaps=0
+[PASS] Control 5: Twofold (OK) vs Threefold on WHITE turn across distinct memories -> {'twofold_L': 4, 'threefold_white_plies': [0, 4, 8]}
+[2026-11-18T13:28:12.541588+00:00] Starting measurement: selector=control_6a_twofold_black, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting longest-line witness (L=5)...
+[2026-11-18T13:28:12.545865+00:00] Finished in 0.00s | ok=1/1 | sum_L=5 | max_L=5 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.546009+00:00] Starting measurement: selector=control_6b_threefold_black, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for threefold_repetition_black...
+[2026-11-18T13:28:12.550255+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=0 | gaps=0
+[PASS] Control 6: Twofold (OK) vs Threefold on BLACK turn across distinct memories -> {'twofold_black_L': 5, 'threefold_black_plies': [1, 5, 9]}
+[2026-11-18T13:28:12.550372+00:00] Starting measurement: selector=c7_ok_99, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting longest-line witness (L=3)...
+[2026-11-18T13:28:12.552768+00:00] Finished in 0.00s | ok=1/1 | sum_L=3 | max_L=3 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.552864+00:00] Starting measurement: selector=c7_fail_100, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for fifty_move_draw...
+[2026-11-18T13:28:12.554421+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.554515+00:00] Starting measurement: selector=c7_ok_0, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting longest-line witness (L=3)...
+[2026-11-18T13:28:12.556161+00:00] Finished in 0.00s | ok=1/1 | sum_L=3 | max_L=3 | deep_red=0 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.556220+00:00] Starting measurement: selector=c7_fail_0, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for fifty_move_draw...
+[2026-11-18T13:28:12.558009+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=0 | gaps=0
+[PASS] Control 7: Exact 50-move boundary (mate at 99 OK vs 100 FAIL) -> {'hmc99_ok': True, 'hmc100_fail': True, 'ply5_ok': True, 'ply6_fail': True}
+[2026-11-18T13:28:12.558081+00:00] Starting measurement: selector=control_8_shared_audit, starts=2, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting longest-line witness (L=3)...
+Extracting audit witness for deep_red_continuation_checkmate|C8.final...
+Extracting audit witness for exit_state_mismatch|Phase2:C8.shared...
+Extracting audit witness for star_violation_multi|C8.final...
+[2026-11-18T13:28:12.561280+00:00] Finished in 0.00s | ok=2/2 | sum_L=6 | max_L=3 | deep_red=2 | star_viol=2 | gaps=0
+[PASS] Control 8: Audit event propagation through shared cached ancestors -> {'memo_hits': 8, 'chess_ok': 2, 'authorized_mates': 0, 'deep_red_starts': 2, 'star_viol_starts': 2}
+[PASS] Control 9: Cross-prefix threefold repetition through cached clean node -> {'x0_cached_clean': True, 'prefix_overlap_fallbacks': 1, 's2_threefold_plies': [0, 8, 12]}
+[2026-11-18T13:28:12.564455+00:00] Starting measurement: selector=c10_rook_cap, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for rook_captured...
+Extracting audit witness for deep_red_rook_captured|C10.hang...
+[2026-11-18T13:28:12.566338+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=1 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.566408+00:00] Starting measurement: selector=c10_false_mate, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for mate_claim_failed...
+Extracting audit witness for deep_red_mate_claim_failed|C10.false_mate...
+[2026-11-18T13:28:12.567758+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=1 | star_viol=0 | gaps=0
+[2026-11-18T13:28:12.567814+00:00] Starting measurement: selector=c10_star_zero, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for instruction_gap...
+Extracting audit witness for instruction_gap|C10.star0...
+Extracting audit witness for star_violation_zero|C10.star0...
+[2026-11-18T13:28:12.568940+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=1 | gaps=1
+[2026-11-18T13:28:12.568989+00:00] Starting measurement: selector=c10_illegal, starts=1, full_domain=False
+Hashes: {"instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff", "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d", "measure_krk.py": "70b166f2f7995c99f3d20ae428b14b12b9dc247ecb4d60cda12300c33185f759", "reading-addendum.md": "bee9155d8863bce60f87b9f3381ad5295efee8377a2d6b6b981b6c3ad48fa840", "reading.md": "3493d07600a346365c81c72d1e109b1789b06c7f20bf2481ff645ce18c0ac075"}
+Extracting failure witness for illegal_move...
+[2026-11-18T13:28:12.569721+00:00] Finished in 0.00s | ok=0/1 | sum_L=0 | max_L=-1 | deep_red=0 | star_viol=0 | gaps=0
+[PASS] Control 10: Rook capture, false mate claim, (*)-zero, and illegal move -> {'rook_captured': True, 'mate_claim_failed': True, 'star_violation_zero': True, 'illegal_move': True}
+=== ALL 11 CONTROLS PASSED ===
