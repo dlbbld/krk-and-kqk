@@ -1,0 +1,507 @@
+{
+  "started": "2026-11-18T20:54:07.230921+00:00",
+  "ended": "2026-11-18T20:55:00.880972+00:00",
+  "elapsed_sec": 53.65,
+  "exit_status": 0,
+  "command": "PYTHONPATH=/Users/reviewer/gate-2026-11-18/grok/krk-half python3 -u /Users/reviewer/gate-2026-11-18/grok/krk-half/measure_krk.py full",
+  "hashes": {
+    "instructions.md": "ad2435234a86941dcfcc58b4160db9dd2f47e8d3c9bdc2cf35f29d58f66385b3",
+    "reading.md": "8a0acbe29446d5f2205d3b7afd44c3715d3d56087fe9f83ee6dad87e0da714eb",
+    "krk_half.py": "72fd5b6adf9cb41338223d5da71b90c89b47d40d3bcaad80e281684d15c450d4",
+    "measure_krk.py": "4f1240014955c4aba56c7943870b6235412d975e6644c888c62b896e7d5b311b"
+  },
+  "enumeration": {
+    "piece_placements": 249984,
+    "ordered_adjacent_king_pairs": 420,
+    "adjacent_times_rook_squares": 26040,
+    "same_square_king_pairs": 64,
+    "predicate_black_in_check": 48776,
+    "library_rejected_nonadjacent": 0,
+    "legal_starts": 175168,
+    "identity": "white king, white rook, black king, white to move, halfmove clock 0, no castling, no en passant, python-chess is_valid"
+  },
+  "starts": 175168,
+  "universally_successful_starts": 175168,
+  "any_failure": false,
+  "max_L_all_starts": 37,
+  "mean_L_all_starts": 18.143610705151627,
+  "successful_cohort": {
+    "denominator": 175168,
+    "universe": 175168,
+    "max_L": 37,
+    "sum_L": 3178180,
+    "mean_L": 18.143610705151627
+  },
+  "failure_starts": {},
+  "deep_red_starts": 0,
+  "deep_red_positions": 0,
+  "star_starts": 0,
+  "star_positions": 0,
+  "star_rules": {},
+  "false_mate_starts": 0,
+  "false_mate_positions": 0,
+  "false_check_starts": 0,
+  "false_check_positions": 0,
+  "gap_starts_by_rule": {},
+  "gap_positions": 0,
+  "runtime": {
+    "memo": 802601,
+    "select_cache": 313336,
+    "selects": 313336,
+    "nodes": 3338766,
+    "memo_hits": 2534814,
+    "second_visits": 307,
+    "third_visits": 0,
+    "next_steps": 802804
+  },
+  "repetition_check": "actual board occupancy and side to move, both turns; second occurrence continues; third occurrence is a draw",
+  "fifty_move_check": "halfmove clock starts at 0 and increases on every non-capture; a White node reached after 50 White moves is a fifty-move claim; mate on White move 50 is still a mate",
+  "longest": {
+    "fen": "8/8/8/8/8/R7/2k5/K7 w - - 0 1",
+    "L": 37,
+    "line": [
+      [
+        "w",
+        "a3a8",
+        "1.2",
+        "mode=start",
+        "Then after any Black move, continue with 1.1."
+      ],
+      [
+        "b",
+        "c2b3",
+        false
+      ],
+      [
+        "w",
+        "a8a2",
+        "1.1",
+        "mode=resume:1.1, phase=1",
+        "Then after any Black move, proceed to phase two."
+      ],
+      [
+        "b",
+        "b3b4",
+        false
+      ],
+      [
+        "w",
+        "a2h2",
+        "2.R2",
+        "mode=enter:2, phase=1",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "b4c3",
+        false
+      ],
+      [
+        "w",
+        "a1b1",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c3d3",
+        false
+      ],
+      [
+        "w",
+        "b1c1",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "d3e3",
+        false
+      ],
+      [
+        "w",
+        "c1d1",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "e3f3",
+        false
+      ],
+      [
+        "w",
+        "d1e1",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "f3g3",
+        false
+      ],
+      [
+        "w",
+        "h2a2",
+        "2.R3",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "g3f3",
+        false
+      ],
+      [
+        "w",
+        "a2b2",
+        "2.R7",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "f3e3",
+        false
+      ],
+      [
+        "w",
+        "b2b3",
+        "2.R4",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "If the check is on another rank, then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "e3d4",
+        false
+      ],
+      [
+        "w",
+        "e1e2",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "d4c4",
+        false
+      ],
+      [
+        "w",
+        "b3h3",
+        "2.R3",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c4b4",
+        false
+      ],
+      [
+        "w",
+        "e2d2",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "b4c4",
+        false
+      ],
+      [
+        "w",
+        "h3g3",
+        "2.R7",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c4b4",
+        false
+      ],
+      [
+        "w",
+        "d2c2",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "b4c4",
+        false
+      ],
+      [
+        "w",
+        "g3g4",
+        "2.R4",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "If the check is on another rank, then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c4d5",
+        false
+      ],
+      [
+        "w",
+        "c2d3",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "d5e5",
+        false
+      ],
+      [
+        "w",
+        "g4a4",
+        "2.R7",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "e5f5",
+        false
+      ],
+      [
+        "w",
+        "d3e3",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "f5e5",
+        false
+      ],
+      [
+        "w",
+        "a4a5",
+        "2.R4",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "If the check is on another rank, then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "e5d6",
+        false
+      ],
+      [
+        "w",
+        "e3e4",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "d6c6",
+        false
+      ],
+      [
+        "w",
+        "e4d4",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c6b6",
+        false
+      ],
+      [
+        "w",
+        "a5h5",
+        "2.R3",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "b6c6",
+        false
+      ],
+      [
+        "w",
+        "h5g5",
+        "2.R7",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c6b6",
+        false
+      ],
+      [
+        "w",
+        "d4c4",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "b6c6",
+        false
+      ],
+      [
+        "w",
+        "g5g6",
+        "2.R4",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "If the check is on another rank, then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c6d7",
+        false
+      ],
+      [
+        "w",
+        "c4d5",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "d7e7",
+        false
+      ],
+      [
+        "w",
+        "g6a6",
+        "2.R7",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "e7f7",
+        false
+      ],
+      [
+        "w",
+        "d5e5",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "f7e7",
+        false
+      ],
+      [
+        "w",
+        "a6a7",
+        "2.R4",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "If the check is on another rank, then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "e7d8",
+        false
+      ],
+      [
+        "w",
+        "e5e6",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "d8c8",
+        false
+      ],
+      [
+        "w",
+        "e6d6",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "c8b8",
+        false
+      ],
+      [
+        "w",
+        "a7h7",
+        "2.R3",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "b8a8",
+        false
+      ],
+      [
+        "w",
+        "d6c6",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "a8b8",
+        false
+      ],
+      [
+        "w",
+        "h7g7",
+        "2.R7",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "b8a8",
+        false
+      ],
+      [
+        "w",
+        "c6b6",
+        "2.R6",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "Then after any Black move, continue with 2.R1."
+      ],
+      [
+        "b",
+        "a8b8",
+        false
+      ],
+      [
+        "w",
+        "g7g8",
+        "2.R4",
+        "mode=from:2.R1, phase=2, direction=rank",
+        "A check on rank 1 or rank 8 is mate."
+      ]
+    ],
+    "pgn": "[Event \"KRK half-board measurement\"]\n[Site \"local\"]\n[FEN \"8/8/8/8/8/R7/2k5/K7 w - - 0 1\"]\n[SetUp \"1\"]\n\n1. Ra8 {1.2} Kb3 2. Ra2 {1.1} Kb4 3. Rh2 {2.R2} Kc3 4. Kb1 {2.R6} Kd3 5. Kc1 {2.R6} Ke3 6. Kd1 {2.R6} Kf3 7. Ke1 {2.R6} Kg3 8. Ra2 {2.R3} Kf3 9. Rb2 {2.R7} Ke3 10. Rb3+ {2.R4} Kd4 11. Ke2 {2.R6} Kc4 12. Rh3 {2.R3} Kb4 13. Kd2 {2.R6} Kc4 14. Rg3 {2.R7} Kb4 15. Kc2 {2.R6} Kc4 16. Rg4+ {2.R4} Kd5 17. Kd3 {2.R6} Ke5 18. Ra4 {2.R7} Kf5 19. Ke3 {2.R6} Ke5 20. Ra5+ {2.R4} Kd6 21. Ke4 {2.R6} Kc6 22. Kd4 {2.R6} Kb6 23. Rh5 {2.R3} Kc6 24. Rg5 {2.R7} Kb6 25. Kc4 {2.R6} Kc6 26. Rg6+ {2.R4} Kd7 27. Kd5 {2.R6} Ke7 28. Ra6 {2.R7} Kf7 29. Ke5 {2.R6} Ke7 30. Ra7+ {2.R4} Kd8 31. Ke6 {2.R6} Kc8 32. Kd6 {2.R6} Kb8 33. Rh7 {2.R3} Ka8 34. Kc6 {2.R6} Kb8 35. Rg7 {2.R7} Ka8 36. Kb6 {2.R6} Kb8 37. Rg8# {2.R4}"
+  },
+  "primary_failure": null,
+  "primary_failure_pgn": null
+}

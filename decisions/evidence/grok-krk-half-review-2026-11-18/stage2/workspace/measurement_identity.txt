@@ -1,0 +1,9 @@
+pre-run identity
+2026-11-18T20:53:56.089660+00:00
+command PYTHONPATH=/Users/reviewer/gate-2026-11-18/grok/krk-half python3 -u /Users/reviewer/gate-2026-11-18/grok/krk-half/measure_krk.py full
+sha256 instructions.md ad2435234a86941dcfcc58b4160db9dd2f47e8d3c9bdc2cf35f29d58f66385b3
+sha256 reading.md 8a0acbe29446d5f2205d3b7afd44c3715d3d56087fe9f83ee6dad87e0da714eb
+sha256 krk_half.py 72fd5b6adf9cb41338223d5da71b90c89b47d40d3bcaad80e281684d15c450d4
+sha256 measure_krk.py 4f1240014955c4aba56c7943870b6235412d975e6644c888c62b896e7d5b311b
+sha256 02-measure.md 58c8c97fb696ebdc00577b4ab8bc744f2dd6c9eaf51994b1150164a59764f1df
+sha256 access.md 7c1b9979064281841df69a5070d24a8c450740f84b92db5fc05a372a512bead3
