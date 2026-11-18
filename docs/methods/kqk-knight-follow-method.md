@@ -143,9 +143,10 @@ An instruction marked (*) allows exactly one move when it applies. This
 applies to positions reached by following the method and adds no check
 for the player.
 
-**Exit state** describes the position in which a phase is left: the position
-after Black's reply to the phase's last White move. A phase that can end the
-game says so in its exit state. It adds no check for the player.
+**Exit state** describes the position in which a phase is left: after Black's
+reply to the phase's last White move, or immediately after that White move if
+it delivers the phase's prescribed checkmate. A phase that can end the game
+says so in its exit state. It adds no check for the player.
 
 ## Playing instructions
 

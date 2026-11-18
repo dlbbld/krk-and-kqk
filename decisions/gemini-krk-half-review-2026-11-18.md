@@ -318,10 +318,46 @@ publication decision remain separate requirements.
 - The coordinator-regenerated corrected PGN is byte-identical to Gemini's
   frozen corrected PGN, SHA-256
   `9dc194827dcaab73ad486bb396ab48b6dd7e45752f46894fb1f5649835f480dd`.
-- Production `src/`, Cargo files, `build.rs` and the KRK half-board method
-  document still match the candidate commit; this review does not silently
+- At review completion, production `src/`, Cargo files, `build.rs` and the
+  KRK half-board method document matched the candidate commit; the review did not
   substitute a later method or patched production build.
 - The [final retained-evidence audit](evidence/gemini-krk-half-review-2026-11-18/final-hash-verification.json)
   checked commit `2ee9b0fa126e06daa6d9b9837489e937e8b80d45`: all 726
   retained files across 22 snapshots matched Git, and all 658 cited execution
   source files reconstructed with their recorded hashes.
+
+## Daniel's editorial decision, 2026-11-18
+
+After the review, Daniel approved the proposed exit-state clarification for
+all three article methods: KRK half-board, KRK quarter-board and KQK Knight
+Follow. Their common definition now reads:
+
+> **Exit state** describes the position in which a phase is left: after Black's
+> reply to the phase's last White move, or immediately after that White move if
+> it delivers the phase's prescribed checkmate. A phase that can end the game
+> says so in its exit state. It adds no check for the player.
+
+This resolves GKRK-W1. It describes explicitly prescribed mating exits without
+adding a terminal override, move, player check, rule condition or continuation.
+The generated paper instruction excerpts are refreshed from the three method
+documents. The other three methods remain frozen.
+
+Daniel chose to leave half-board rule 0.2 unchanged, resolving GKRK-W2 without
+an edit. The phase-zero entry condition permits kings sharing a file or a rank;
+if 0.1 does not apply, the rank-sharing case follows. This depends on entry and
+rule order, not on the heading, which adds no instruction.
+
+Both editorial decisions are closed in TASKS.md and recorded in PROJECT_DNA.md.
+The original review inputs, reports, hashes and measured source commits remain
+frozen. The source code and playing-rule sections are unchanged, so the existing
+computational measurements still describe the same moves and continuations.
+The updated explanatory definition is not represented as having received a new
+independent review. Publication status and untested practical usability remain
+unchanged.
+
+Verification of this editorial follow-up: an exact text comparison confirmed
+that only the approved definition changed in each of the three method
+documents, including no change to rule 0.2 or any playing-rule section.
+Production sources and frozen methods are unchanged. Appendix generation,
+`python tools/doc_gates.py`, all six instruction-export tests and
+`git diff --check` passed. No new computational measurement was needed or claimed.

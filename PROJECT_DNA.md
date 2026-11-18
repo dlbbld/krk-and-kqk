@@ -2,6 +2,22 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Exit-state clarification for the three article methods, 2026-11-18
+
+Daniel approved clarifying the shared exit-state definition in KRK half-board,
+KRK quarter-board and KQK Knight Follow: it describes the position after
+Black's reply to the phase's last White move, or immediately after that White
+move if it delivers the phase's prescribed checkmate. Retain the statement
+that the exit state adds no check for the player. This is a descriptive
+clarification; it adds no move, condition, priority or continuation.
+
+Leave KRK half-board rule 0.2 unchanged. The phase-zero entry condition and
+the preceding rule 0.1 already establish that the kings share a rank when
+0.2 is reached; no instruction is supplied by its heading. This resolves
+both editorial points from the [Gemini review](decisions/gemini-krk-half-review-2026-11-18.md).
+The new definition supersedes the 2026-11-12 wording for these three methods
+only. The other three methods remain frozen.
+
 ## Continuously supervise Gemini reviews, 2026-11-18
 
 Daniel requires the coordinating assistant to keep Gemini moving through an

@@ -63,7 +63,7 @@ allegations were retracted as ordinary king-geometry errors.
 | --- | --- |
 | Understanding | Qualified by the documented reading and coding corrections; the initial interpretation is preserved, not represented as flawless. |
 | Independent play and derivation | Complete independent exhaustive measurement and complete subsequent move/state comparison, with the selecting-rule defect above retained. |
-| Readability and player obligations | Explicitly reviewed; two optional editorial decisions remain below. Predictions about player difficulty are not usability observations. |
+| Readability and player obligations | Explicitly reviewed; Daniel resolved the two editorial points below on 2026-11-18. Predictions about player difficulty are not usability observations. |
 
 **GKRK-W1 — exit-state wording:** the general definition refers to a position
 after Black's reply, while explicitly prescribed mating moves have no Black
@@ -74,8 +74,10 @@ from the zero unexpected-terminal-continuation count in the measured selector.
 condition in its body, rather than relying on the heading and phase-zero
 priority. The reviewed procedure has no demonstrated move gap there.
 
-Both points are recorded in `TASKS.md` in full for Daniel's later decision.
-No additional rule or editorial change has been adopted. The player must track
+Daniel subsequently approved GKRK-W1's descriptive clarification for all three
+article methods and chose to leave rule 0.2 unchanged (GKRK-W2). Both points are
+closed; the permanent record retains the decision. No playing rule changed.
+The player must track
 the active phase, chosen playing direction and manoeuvre step, apply the stated
 priority and geometric definitions, and reassess the position after Black's
 reply. Ease of learning, remembering or playing was not established.
@@ -107,5 +109,6 @@ coordinator's account.
 
 Final checks passed: document/link/dependency gates, 24 gate tests, six
 instruction-export tests, committed-source witness replay and byte-identical
-PGN regeneration. The production source and method document still match the
-reviewed candidate.
+PGN regeneration. Production source is unchanged; the later approved edit to
+the exit-state definition is recorded above. The original review evidence
+remains pinned to its original candidate.
