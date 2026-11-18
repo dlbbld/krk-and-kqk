@@ -1,0 +1,17 @@
+{
+  "example_and_checker_commit": "1e61f7d9128187498fda08fc276fd2f5ffba45de",
+  "production_source_commit": "e4ac72ab49ccfd1b098e4d55c4f52ca4e8ad6f29",
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "checker_hash_form": "Git blob bytes, LF",
+  "checker_sha256": {
+    "tools/checks/knight_follow_complete_game.py": "d2e3c4ba19090b626ab41b0a1aa5f8215bdeeea7216dad2703c880b939599c7f",
+    "tools/checks/knight_follow_inversion_paths.py": "f5a263207074138ea5fdd60a4b54d6945fe6582701bacac32cbd83fc49441d73",
+    "tools/checks/illustrated_guides_check.py": "a7ff4b018e971c0d081ed01100577f1f8a4fcdaaf16318c977fa1c76c00d1be9"
+  },
+  "evidence_sha256": {
+    "features.json": "7817ae2f4aa7c971e48de3722eb279abe351742ec9dbcf9b84bf1402398e355f",
+    "inversion-paths.json": "030633e29cfc0c62f409c2e61861c6161abcc2ddd4b99176d655db87224c5671",
+    "all-games.json": "2da4b3509a0dae6384f549cbe9be0a5084096bf848f86e75fb18a2feb07eb13d"
+  },
+  "execution": "Ubuntu/WSL controllers and graph export; Python path analysis on Windows"
+}

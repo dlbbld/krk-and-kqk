@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "white_moves": 16,
+  "initial_construction_unavailable": true,
+  "first_move_to_king_free_edge_file": true,
+  "corner_move_needed": false,
+  "first_cage_move": 2,
+  "shrink_move": 3,
+  "edge_file_inversions": 2,
+  "inversion_files": [
+    "a",
+    "h"
+  ],
+  "following_moves": 4,
+  "final_king_route": [
+    "b1",
+    "c2",
+    "d3",
+    "e4",
+    "f5",
+    "f6",
+    "f7"
+  ],
+  "controller_output": "source\tf22ca3c8c77ccf8d\n1 illustrated games; 16 White choices and their rule labels match the current controllers"
+}

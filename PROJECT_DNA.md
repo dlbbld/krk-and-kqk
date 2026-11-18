@@ -2,6 +2,21 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Complete Knight Follow demonstration and lock markers, 2026-11-18
+
+Daniel requested one main demonstration game that teaches the method's cases,
+starting where no queen move builds a cage and an edge-file preparation move
+is needed. Include repeated following and two inversions, with the final king
+approach diagonal before straight. The selected game shows inversions from
+the a-file and h-file. A complete-path check finds that edge-rank and edge-file
+inversions cannot coexist in one permitted game; the rank counterpart remains
+a separate example. Keep waiting and restoration examples available as well.
+
+Once the queen occupies its cage lock square, mark that square and the king
+support mating square with deep-red rings. Omit both rings in mating diagrams.
+No playing instruction changes. The [demonstration record](decisions/knight-follow-complete-demonstration-2026-11-18.md)
+retains the selected game, inversion-path check and verification.
+
 ## Readable phase-zero examples, 2026-11-18
 
 Daniel requested a dedicated Phase zero examples section in the KRK half-board
