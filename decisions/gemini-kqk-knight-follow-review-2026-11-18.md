@@ -243,3 +243,8 @@ full-domain outputs are unaffected; the cited execution sources are checked
 separately against their original commits. The original smoke CSV's raw
 snapshot identity is retained correctly by the final retention commit, not
 by the earlier normalized CSV blobs.
+
+The [final hash verification](evidence/gemini-kqk-knight-follow-review-2026-11-18/final-hash-verification.json)
+passes: 18 snapshots, 615 retained files and 293 cited execution-source files
+match their recorded hashes and Git snapshots. No instruction or controller
+change is required by the completed review.
