@@ -1,5 +1,8 @@
 # Grok independent review of KRK quarter-board — 2026-11-12
 
+A later review of the revised text exists:
+[grok-krk-quarter-independent-2026-11-18.md](grok-krk-quarter-independent-2026-11-18.md).
+
 Candidate instruction/author-source commit:
 `bed7fb26f9edfd3ac9c4d9cfdd4bf9893a359b14`.
 Author runtime source identity: `f6a62cf03f7761a9`.

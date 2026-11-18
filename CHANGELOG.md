@@ -72,6 +72,14 @@
   rank behind the rook". The paper draft's caption of the same picture
   (Figure 1) is corrected likewise. Pictures, games and instructions are
   unchanged.
+- Independent review, 2026-11-18: Grok 4.7 reviewed KRK quarter-board
+  instruction-first at commit `f3520fc`, as one of the two independent
+  reviews of the publication gate. Its own program mates from all 175,168
+  starts (maximum 36, mean 24.908864633) and equals the author's program on
+  every paired state. Three wording points, none reached in play, are open
+  for Daniel's decision. No instruction changed; publication status is
+  unchanged. See the
+  [record](decisions/grok-krk-quarter-review-2026-11-18.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

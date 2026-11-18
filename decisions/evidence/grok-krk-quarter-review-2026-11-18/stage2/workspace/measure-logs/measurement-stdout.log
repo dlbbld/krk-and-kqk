@@ -1,0 +1,53 @@
+2026-11-18T02:31:10 harness v1 start
+2026-11-18T02:31:10 command: measure_krk.py --log measure-logs/measurement-run.log --summary measure-logs/measurement-summary.json
+2026-11-18T02:31:10 controls
+analyze dfs done, threefold on 1 acyclic nodes
+analyze dfs done, threefold on 1 acyclic nodes
+analyze dfs done, threefold on 2 acyclic nodes
+analyze dfs done, threefold on 0 acyclic nodes
+analyze dfs done, threefold on 3 acyclic nodes
+analyze dfs done, threefold on 5 acyclic nodes
+analyze dfs done, threefold on 7 acyclic nodes
+analyze dfs done, threefold on 7 acyclic nodes
+analyze dfs done, threefold on 1 acyclic nodes
+analyze dfs done, threefold on 101 acyclic nodes
+analyze dfs done, threefold on 99 acyclic nodes
+2026-11-18T02:31:10 controls passed
+2026-11-18T02:31:10 expand done nodes 1 graph 1 selector 1 memories 1 in 0.0s
+analyze dfs done, threefold on 1 acyclic nodes
+2026-11-18T02:31:10 adapter check mate-in-1 ok d5d1
+2026-11-18T02:31:10 counting legal starts
+counting starts, white king index 0
+counting starts, white king index 8
+counting starts, white king index 16
+counting starts, white king index 24
+counting starts, white king index 32
+counting starts, white king index 40
+counting starts, white king index 48
+counting starts, white king index 56
+2026-11-18T02:31:12 starts geometric 175168 python-chess 175168 mismatch geo_not_chess 0 chess_not_geo 0
+2026-11-18T02:31:17 expanded 20000 nodes, queue 166633, selector 20000, 4124 nodes/s
+2026-11-18T02:31:22 expanded 40000 nodes, queue 160019, selector 40000, 3912 nodes/s
+2026-11-18T02:31:27 expanded 60000 nodes, queue 153221, selector 60000, 3820 nodes/s
+2026-11-18T02:31:33 expanded 80000 nodes, queue 147290, selector 80000, 3741 nodes/s
+2026-11-18T02:31:39 expanded 100000 nodes, queue 140307, selector 100000, 3709 nodes/s
+2026-11-18T02:31:44 expanded 120000 nodes, queue 133435, selector 120000, 3678 nodes/s
+2026-11-18T02:31:50 expanded 140000 nodes, queue 127231, selector 140000, 3651 nodes/s
+2026-11-18T02:31:56 expanded 160000 nodes, queue 119220, selector 160000, 3648 nodes/s
+2026-11-18T02:32:00 expanded 180000 nodes, queue 107578, selector 180000, 3704 nodes/s
+2026-11-18T02:32:04 expanded 200000 nodes, queue 87991, selector 200000, 3845 nodes/s
+2026-11-18T02:32:07 expanded 220000 nodes, queue 68385, selector 220000, 3966 nodes/s
+2026-11-18T02:32:11 expanded 240000 nodes, queue 48717, selector 240000, 4063 nodes/s
+2026-11-18T02:32:14 expanded 260000 nodes, queue 29075, selector 260000, 4151 nodes/s
+2026-11-18T02:32:18 expanded 280000 nodes, queue 9406, selector 280000, 4230 nodes/s
+2026-11-18T02:32:20 expand done nodes 293456 graph 408308 selector 293456 memories 44 in 68.4s
+2026-11-18T02:32:20 analyze
+analyze finished 50000 nodes
+analyze finished 100000 nodes
+analyze finished 150000 nodes
+analyze finished 200000 nodes
+analyze finished 250000 nodes
+analyze finished 300000 nodes
+analyze finished 350000 nodes
+analyze finished 400000 nodes
+analyze dfs done, threefold on 408308 acyclic nodes

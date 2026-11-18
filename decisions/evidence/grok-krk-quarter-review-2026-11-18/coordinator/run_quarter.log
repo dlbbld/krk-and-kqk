@@ -1,0 +1,12 @@
+manifest ok: KRK quarter-board f3520fc f22ca3c8c77ccf8d
+6922b10c40bffc8dcaa8bfdae47ef19c3595f88b384ace4ea13166f19551661e  /Users/reviewer/gate-2026-11-18/grok/krk-quarter/prompt.md
+ed640189a0682ddbdabb0221e85f4185ef89e6502c014c2f76710376f297455a  /Users/reviewer/gate-2026-11-18/grok/krk-quarter/instructions.md
+frozen grok krk-quarter stage1:       68 files
+krk-quarter stage1 frozen
+frozen grok krk-quarter stage2:      114 files
+krk-quarter stage2 frozen
+frozen grok krk-quarter stage3:      211 files
+krk-quarter stage3 frozen
+grok krk quarter stages complete; workspace kept until reviewed
+cleaned 2026-11-18T06:27:20Z
+cleaned 2026-11-18T06:27:23Z

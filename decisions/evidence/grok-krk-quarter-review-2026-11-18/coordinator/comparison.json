@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "rule_numbers_agree": true,
+  "author": {
+    "starts": 175168,
+    "mating_starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633"
+  },
+  "review": {
+    "starts": 175168,
+    "mating_starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633"
+  },
+  "boards": {
+    "author": 175168,
+    "review": 175168
+  },
+  "board_move_pairs": {
+    "author": 508056,
+    "review": 508056
+  },
+  "move_rule_pairs_by_rule": {
+    "1.1": {
+      "author": 432,
+      "review": 432
+    },
+    "1.2": {
+      "author": 93144,
+      "review": 93144
+    },
+    "1.3": {
+      "author": 33600,
+      "review": 33600
+    },
+    "1.4": {
+      "author": 357600,
+      "review": 357600
+    },
+    "2.1": {
+      "author": 80,
+      "review": 80
+    },
+    "2.2": {
+      "author": 8072,
+      "review": 8072
+    },
+    "2.3": {
+      "author": 2392,
+      "review": 2392
+    },
+    "3.1": {
+      "author": 6720,
+      "review": 6720
+    },
+    "3.2": {
+      "author": 2832,
+      "review": 2832
+    },
+    "3.3": {
+      "author": 480,
+      "review": 480
+    },
+    "3.4": {
+      "author": 3200,
+      "review": 3200
+    },
+    "4.F1": {
+      "author": 160,
+      "review": 160
+    },
+    "4.F2": {
+      "author": 8,
+      "review": 8
+    },
+    "4.F3": {
+      "author": 20,
+      "review": 20
+    },
+    "4.F4": {
+      "author": 260,
+      "review": 260
+    },
+    "4.R1": {
+      "author": 160,
+      "review": 160
+    },
+    "4.R2": {
+      "author": 8,
+      "review": 8
+    },
+    "4.R3": {
+      "author": 20,
+      "review": 20
+    },
+    "4.R4": {
+      "author": 260,
+      "review": 260
+    },
+    "5.F1": {
+      "author": 4,
+      "review": 4
+    },
+    "5.F2": {
+      "author": 8,
+      "review": 8
+    },
+    "5.R1": {
+      "author": 4,
+      "review": 4
+    },
+    "5.R2": {
+      "author": 8,
+      "review": 8
+    }
+  },
+  "differences": [],
+  "rule_number_differences": {
+    "kind": "same moves, another rule number",
+    "count": 0,
+    "examples": []
+  }
+}
