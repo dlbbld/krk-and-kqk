@@ -8,9 +8,9 @@ Development companion. These examples explain the existing instructions and add 
 
 ## See the plan
 
-First the queen and two board edges confine Black to a valid quarter cage. One queen move then makes that cage as small as possible, if it can be made smaller. Phase three reaches the target cage, where Black is confined to two neighbouring edge squares: with Black in a corner, the queen moves to a queen cage lock square; with the queen on an edge and Black's king at knight distance, the queen inverts along its file or rank; otherwise the queen restores knight distance or follows to another square at knight distance. Our king makes a waiting move only when no queen rule supplies a move. Phase two comes before the target cage: a target cage that can still be shrunk is shrunk first. From the target cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.
+First the queen and two board edges confine Black to a valid quarter cage. One queen move then makes that cage as small as possible, if it can be made smaller. In phase three, our queen follows Black's king at knight distance. If Black moves out of knight distance, the queen restores it; when no queen rule supplies a move, our king makes a waiting move. Following, together with the edge and corner moves, reaches the target cage, where Black is confined to two neighbouring edge squares. Our king then walks towards the support mating square, and the queen mates.
 
-Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black's king at knight distance until the target cage; phase 4 brings king support and mates.
+Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; in phase 3, our queen follows Black's king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.
 
 | Build and shrink | Follow at knight distance | Reach the target cage |
 | --- | --- | --- |
@@ -19,11 +19,11 @@ Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smal
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. In a mating diagram the mated king's square is light orange instead. A green ring marks the support mating square during our king's phase-four approach.
 
-These games use the adopted Knight Follow method. A quarter cage with the queen a knight's move from its corner is invalid; building, shrinking and following use valid quarter cages. The overview checkpoints come from Game 2.
+These games use the adopted Knight Follow method. A quarter cage with the queen a knight's move from its corner is invalid; building, shrinking and following use valid quarter cages. An existing target cage does not bypass phase two: shrink it first if it can be made smaller. The overview checkpoints come from Game 2.
 
 Game 1 shows the finishing king route c3-b4-b5-b6: one diagonal step, then two straight steps to the fixed support mating square. The three main games together show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage. Three more show a valid quarter cage that exists after Black's reply to 1.2, two moves that make the smallest quarter cage, and a 3.4 move after which phase three continues.
 
-Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown after the short entry cases.
+Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
 
 ## Game 1: The king approaches diagonally, then straight
 

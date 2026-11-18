@@ -116,12 +116,10 @@ SPECS = [
          subtitle='Build a cage. Follow at knight distance. Finish.',
          instruction='kqk-knight-follow-method.md',
          idea='First the queen and two board edges confine Black to a valid quarter cage. One queen move then makes that cage as small as possible, if it can be made smaller. '
-              'Phase three reaches the target cage, where Black is confined to two neighbouring edge squares: with Black in a corner, the queen moves to a queen cage lock square; '
-              'with the queen on an edge and Black\'s king at knight distance, the queen inverts along its file or rank; '
-              'otherwise the queen restores knight distance or follows to another square at knight distance. '
-              'Our king makes a waiting move only when no queen rule supplies a move. '
-              'Phase two comes before the target cage: a target cage that can still be shrunk is shrunk first. '
-              'From the target cage, once phase two has been played or skipped, our king walks to the support mating square and the queen mates.',
+              'In phase three, our queen follows Black\'s king at knight distance. If Black moves out of knight distance, the queen restores it; '
+              'when no queen rule supplies a move, our king makes a waiting move. '
+              'Following, together with the edge and corner moves, reaches the target cage, where Black is confined to two neighbouring edge squares. '
+              'Our king then walks towards the support mating square, and the queen mates.',
          main=[('kqk-knight-follow-illustrated-diagonal-straight', 'The king approaches diagonally, then straight'),
                ('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the target cage'),
                ('kqk-knight-follow-illustrated-interior', 'An interior queen, a waiting move and the corner finish')],
@@ -139,10 +137,10 @@ SPECS = [
          overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
                    (3, 'Follow at knight distance', 'The queen is a knight\'s move away from Black\'s king, and the quarter cage holds.'),
                    (7, 'Reach the target cage', 'The queen is on a queen cage lock square. King support and mate follow.')],
-         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages. The overview checkpoints come from Game 2.',
+         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages. An existing target cage does not bypass phase two: shrink it first if it can be made smaller. The overview checkpoints come from Game 2.',
          rule_note='Game 1 shows the finishing king route c3-b4-b5-b6: one diagonal step, then two straight steps to the fixed support mating square. The three main games together show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage. Three more show a valid quarter cage that exists after Black\'s reply to 1.2, two moves that make the smallest quarter cage, and a 3.4 move after which phase three continues.',
          rule_map_note='Every rule has an illustrated occurrence below.',
-         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; phase 3 follows Black\'s king at knight distance until the target cage; phase 4 brings king support and mates.'),
+         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; in phase 3, our queen follows Black\'s king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.'),
     dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
          subtitle='Build a cage. Shrink it to one line. Lock it and mate.',
          instruction='kqk-quarter-board-method.md',
