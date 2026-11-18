@@ -12,116 +12,116 @@ First the queen and two board edges confine Black to a valid quarter cage. One q
 
 Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; in phase 3, our queen follows Black's king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.
 
-| Build and shrink | Prepare to follow | Reach the target cage |
+| Build and shrink | Follow to the other edge | Reach the target cage |
 | --- | --- | --- |
-| ![Build and shrink](images/kqk-knight-follow/overview-1.svg) | ![Prepare to follow](images/kqk-knight-follow/overview-2.svg) | ![Reach the target cage](images/kqk-knight-follow/overview-3.svg) |
-| After reaching the a-file, the queen builds the cage, then shrinks it. | Our king has made a waiting move. After Black's reply, the queen is at knight distance and follows with Qb6. | The queen is on a queen cage lock square. King support and mate follow. |
+| ![Build and shrink](images/kqk-knight-follow/overview-1.svg) | ![Follow to the other edge](images/kqk-knight-follow/overview-2.svg) | ![Reach the target cage](images/kqk-knight-follow/overview-3.svg) |
+| After reaching the a-file, the queen builds the cage, then shrinks it. | After the a-file inversion, the queen follows to h6. The h-file inversion comes next. | After the second inversion and another follow, the queen reaches its cage lock square. King support and mate follow. |
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. In a mating diagram the mated king's square is light orange instead. Once the queen reaches its cage lock square, deep-red rings mark that square and the king support mating square. Mating diagrams have no target rings.
 
 These games use the adopted Knight Follow method. A quarter cage with the queen a knight's move from its corner is invalid; building, shrinking and following use valid quarter cages. An existing target cage does not bypass phase two: shrink it first if it can be made smaller. The overview checkpoints come from the complete game below.
 
-One complete game shows the whole plan. No queen move can build a cage at the start: first reach the king-free a-file, then build on move 2 and shrink on move 3. A king waiting move, following and restoring knight distance lead to the target cage. The finishing king route d5-c4-c3-c2 has one diagonal step and two straight steps. The short entry cases show additional situations.
+One complete game shows edge-file preparation, construction, shrinking, repeated following and two inversions: from the a-file on move 4 and from the h-file on move 8. The king then approaches the support mating square diagonally before taking two straight steps. No permitted game combines an edge-rank and an edge-file inversion; the short examples show the rank counterpart, restoring knight distance, king waiting and other situations.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
 
-## Game 1: Prepare, build, follow and mate
+## Game 1: Prepare, follow, invert twice and mate
 
-White king d4, queen b6; Black king c2. White to move.
+White king b1, queen d7; Black king c3. White to move.
 
 [Download the complete annotated PGN](../examples/kqk-knight-follow-illustrated-complete.pgn)
 
-This complete game takes 11 White moves in the main line.
+This complete game takes 16 White moves in the main line.
 
-### Game 1, move 1: Qa6
+### Game 1, move 1: Qa7
 
 **Phase 1 - 1.2: Reach a king-free edge line.**
 
 ![KQK Knight Follow, game 1, move 1; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-01.svg)
 
-No queen move builds a valid quarter cage. Qb3 would allow ...Kxb3, while our king d4 blocks the diagonal to e3. Go to the king-free a-file with Qa6. After ...Kb3 there is still no valid cage; resume construction.
+No queen move builds a valid quarter cage. A fence on rank 2 would separate the kings, but Qd2 is attacked by Black's king c3 and is not guarded by ours. Go to the king-free a-file with Qa7. After ...Kb4 there is still no valid cage.
 
-Black replies **1... Kb3**.
+Black replies **1... Kb4**.
 
-### Game 1, move 2: Qc6
+### Game 1, move 2: Qa2
 
 **Phase 1 - 1.1: Build a quarter cage.**
 
 ![KQK Knight Follow, game 1, move 2; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-02.svg)
 
-Now Qc6 builds a valid quarter cage with corner a1: files a-c and ranks 1-6, including the queen boundaries. Our king d4 is outside it. The queen does not need a corner move. After Black's reply, proceed to phase two.
+Now build with Qa2. The valid quarter cage has corner h8: files a-h and ranks 2-8, including the queen boundaries, contain 56 squares. Our king b1 stays outside below it. No corner move is needed.
 
-Black replies **2... Kb4**.
+Black replies **2... Kb5**.
 
-### Game 1, move 3: Qc5+
+### Game 1, move 3: Qa3
 
 **Phase 2 - 2.1: Shrink as much as possible.**
 
 ![KQK Knight Follow, game 1, move 3; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-03.svg)
 
-Shrink once as far as possible with Qc5, reducing the same-corner cage from 18 to 15 squares. Our king d4 guards c5. After Black replies, begin following.
+Shrink once as far as possible with Qa3. The valid cage keeps corner h8 and shrinks from 56 to 48 squares. Black replies ...Kc4, putting the queen at knight distance on the a-file.
 
-Black replies **3... Kb3**.
+Black replies **3... Kc4**.
 
-### Game 1, move 4: Kd5
+### Game 1, move 4: Qe3
 
-**Phase 3 - 3.6: King waiting move.**
+**Phase 3 - 3.3: Invert from edge file.**
 
 ![KQK Knight Follow, game 1, move 4; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-04.svg)
 
-The queen c5 is a knight's move from Black's king b3, but no queen rule supplies a move. Make a king waiting move to d5, outside the cage. Black replies ...Ka4.
+First edge-file inversion. Our queen a3 is at knight distance from Black's king c4. Move along the rank to e3, again at knight distance but on the other side of Black. The valid cage changes corner from h8 to a8.
 
-Black replies **4... Ka4**.
+Black replies **4... Kd5**.
 
-### Game 1, move 5: Qb6
+### Game 1, move 5: Qf4
 
 **Phase 3 - 3.5: Follow.**
 
 ![KQK Knight Follow, game 1, move 5; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-05.svg)
 
-Our queen c5 is at knight distance from Black's king a4. Follow with Qb6, again a knight's move from a4, keeping the valid cage with corner a1. Black then moves to a3.
+Our queen e3 is at knight distance from Black's king d5. Follow with Qf4, keeping knight distance and a valid cage with corner a8. Black then moves to e6.
 
-Black replies **5... Ka3**.
+Black replies **5... Ke6**.
 
-### Game 1, move 6: Qb5
+### Game 1, move 6: Qg5
 
-**Phase 3 - 3.4: Restore knight distance.**
+**Phase 3 - 3.5: Follow.**
 
 ![KQK Knight Follow, game 1, move 6; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-06.svg)
 
-After ...Ka3, the queen b6 is no longer at knight distance. Restore it with Qb5, keeping a valid quarter cage with corner a1. Black replies ...Ka2.
+Follow again: from f4, move to g5 at knight distance from Black's king e6. The valid cage keeps corner a8. Black then moves to f7.
 
-Black replies **6... Ka2**.
+Black replies **6... Kf7**.
 
-### Game 1, move 7: Qb4
+### Game 1, move 7: Qh6
 
-**Phase 3 - 3.4: Restore knight distance.**
+**Phase 3 - 3.5: Follow.**
 
 ![KQK Knight Follow, game 1, move 7; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-07.svg)
 
-Restore knight distance again with Qb4. This is a queen cage lock square for a1, so the target cage is reached: Black has only a1 and a2. The support mating square is c2 and the mating square is b2.
+Follow to h6, at knight distance from Black's king f7. The queen has reached the opposite edge file. Black replies ...Kg8, leaving the queen at knight distance and setting up another inversion.
 
-Black replies **7... Ka1**.
+Black replies **7... Kg8**.
 
-### Game 1, move 8: Kc4
+### Game 1, move 8: Qf6
 
-**Phase 4 - 4.1: Reach the support mating square.**
+**Phase 3 - 3.3: Invert from edge file.**
 
 ![KQK Knight Follow, game 1, move 8; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-08.svg)
 
-The queen stays on b4. Our king d5 shares neither the rank nor the file of the support mating square c2. Step diagonally towards it to c4, staying outside the cage.
+Second edge-file inversion. From h6, move along the rank to f6, on the other side of Black's king g8 and still at knight distance. The valid cage changes corner from a8 to h8. Black replies ...Kh7.
 
-Black replies **8... Ka2**.
+Black replies **8... Kh7**.
 
-### Game 1, move 9: Kc3
+### Game 1, move 9: Qg5
 
-**Phase 4 - 4.1: Reach the support mating square.**
+**Phase 3 - 3.5: Follow.**
 
 ![KQK Knight Follow, game 1, move 9; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-09.svg)
 
-Our king now shares the c-file with the support mating square c2. Step straight along that file to c3. The target stays c2.
+Follow from f6 to g5 at knight distance from Black's king h7. The queen reaches the cage lock square g5, creating the target cage. Black is confined to h7 and h8. The support mating square is f7 and the mating square is g7.
 
-Black replies **9... Ka1**.
+Black replies **9... Kh8**.
 
 ### Game 1, move 10: Kc2
 
@@ -129,17 +129,67 @@ Black replies **9... Ka1**.
 
 ![KQK Knight Follow, game 1, move 10; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-10.svg)
 
-Take the second straight step to c2, the support mating square. The full approach is d5-c4-c3-c2: one diagonal step, then two straight steps. Our king now guards b2.
+The queen stays on g5. Our king b1 shares neither rank nor file with the support mating square f7. Step diagonally towards it to c2, outside the cage. The red circles mark g5 and f7.
 
-Black replies **10... Ka2**.
+Black replies **10... Kh7**.
 
-### Game 1, move 11: Qb2#
+### Game 1, move 11: Kd3
+
+**Phase 4 - 4.1: Reach the support mating square.**
+
+![KQK Knight Follow, game 1, move 11; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-11.svg)
+
+Continue diagonally towards the fixed support mating square f7: Kd3. Our king stays outside the target cage.
+
+Black replies **11... Kh8**.
+
+### Game 1, move 12: Ke4
+
+**Phase 4 - 4.1: Reach the support mating square.**
+
+![KQK Knight Follow, game 1, move 12; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-12.svg)
+
+Continue diagonally to e4. The queen holds the target cage and the support mating square stays f7.
+
+Black replies **12... Kh7**.
+
+### Game 1, move 13: Kf5
+
+**Phase 4 - 4.1: Reach the support mating square.**
+
+![KQK Knight Follow, game 1, move 13; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-13.svg)
+
+Take the last diagonal step to f5. Our king now shares the f-file with the support mating square f7, so the remaining approach is straight.
+
+Black replies **13... Kh8**.
+
+### Game 1, move 14: Kf6
+
+**Phase 4 - 4.1: Reach the support mating square.**
+
+![KQK Knight Follow, game 1, move 14; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-14.svg)
+
+Step straight along the shared f-file to f6, towards the support mating square f7.
+
+Black replies **14... Kh7**.
+
+### Game 1, move 15: Kf7
+
+**Phase 4 - 4.1: Reach the support mating square.**
+
+![KQK Knight Follow, game 1, move 15; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-15.svg)
+
+Take the second straight step to f7. Our king has reached the support mating square and guards g7. The complete approach was b1-c2-d3-e4-f5-f6-f7: diagonal first, then straight.
+
+Black replies **15... Kh8**.
+
+### Game 1, move 16: Qg7#
 
 **Phase 4 - 4.2: Mate.**
 
-![KQK Knight Follow, game 1, move 11; after checkmate](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-11.svg)
+![KQK Knight Follow, game 1, move 16; after checkmate](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-16.svg)
 
-Our king is on the support mating square c2. Move the queen to the mating square b2: Qb2 is checkmate.
+Move the queen from g5 to the mating square g7: Qg7 is checkmate. The final diagram omits both red circles so the mate is the focus.
 
 **After White's move: checkmate.**
 
@@ -230,6 +280,18 @@ The queen c4 is not at knight distance from Black's king a7. Two moves restore i
 **Complete line:** 1. Qc4 Ka7 2. Qc6 Kb8 3. Qd7 Ka8 4. Kc4 Kb8 5. Kb5 Ka8 6. Kb6 Kb8 7. Qb7# 1-0
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-edge-file-follow.pgn)
+
+### 3.6: wait when no queen rule supplies a move
+
+White king d4, queen b6; Black king c2. White to move. The diagram shows the position after 1. Qd8 Kc1 2. Qa8 Kc2 3. Qa3 Kd2 4. Qc3+ Ke2.
+
+![3.6: wait when no queen rule supplies a move; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-interior-05.svg)
+
+The queen is at knight distance, but no other knight-distance square it can reach keeps a valid quarter cage with corner h1. No queen rule supplies a move. Waiting move: our king steps to a square outside the quarter cage. Kc4, Kc5, Kd5, Ke4 and Ke5 are permitted; this game chooses Ke4.
+
+**Complete line:** 1. Qd8 Kc1 2. Qa8 Kc2 3. Qa3 Kd2 4. Qc3+ Ke2 5. Ke4 Kf1 6. Qe3 Kg2 7. Qf4 Kh1 8. Qg4 Kh2 9. Kf3 Kh1 10. Kf2 Kh2 11. Qg2# 1-0
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-interior.pgn)
 
 ## The longest defence: 32 White moves
 

@@ -86,17 +86,19 @@ connection rules 1.4 and 1.2, and the one-move mates 5.R1 and 5.F1.
 It ends with the longest defence of 36 White
 moves, shown as one diagram and the complete line with the rule of each move. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
-4.4. Knight Follow has one complete eleven-move main game: no one-move cage
+4.4. Knight Follow has one complete sixteen-move main game: no one-move cage
 construction is available, so the queen first reaches the king-free a-file.
-It builds on move 2 and shrinks on move 3. A king waiting move, following and
-restoring knight distance lead to the target cage. The king's final route
-d5-c4-c3-c2 has one diagonal step followed by two straight steps to the fixed
-support mating square. Its seven entry cases show the inversions
+It builds on move 2 and shrinks on move 3. It inverts from the a-file on move 4,
+follows to the h-file and inverts again on move 8, then follows to the target
+cage. The king's final route b1-c2-d3-e4-f5-f6-f7 has four diagonal steps
+followed by two straight steps to the fixed support mating square.
+Its eight entry cases show the inversions
 3.2 and 3.3, the king detour in 4.1, 2.1 mating from a target cage that is
 already on the board, a valid quarter cage that exists after Black's reply to
 1.2, two moves that make the smallest quarter cage in 2.1, and a 3.4 move
-after which phase three continues; that last diagram shows the second
-decision of its game. It ends with the longest defence of 32 White moves,
+after which phase three continues, and the king waiting move when no queen
+rule supplies a move. These last two diagrams show the second and fifth
+decisions of their games respectively. It ends with the longest defence of 32 White moves,
 shown like the quarter-board one. The KQK quarter-board guide has two main games and
 three entry cases: 1.4, the edge-opposition case of 3.5, and 4.4. The KQK
 half-board guide has one rank-play and one file-play game and five entry

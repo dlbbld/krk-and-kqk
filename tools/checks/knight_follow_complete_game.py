@@ -45,17 +45,23 @@ def main():
     before = cage(*pieces(white[2].parent.board()))
     after = cage(*pieces(white[2].board()))
     assert before and after and before.corner == after.corner
-    assert (len(before.files)*len(before.ranks), len(after.files)*len(after.ranks)) == (18, 15)
-    assert {'3.6', '3.5', '3.4'} <= set(labels)
+    assert (len(before.files)*len(before.ranks), len(after.files)*len(after.ranks)) == (56, 48)
+    assert labels.count('3.3') == 2 and labels.count('3.5') == 4
+    inversions = [n for n in white if rule(n) == '3.3']
+    assert [chess.square_file(n.move.from_square) for n in inversions] == [0, 7]
+    for node in inversions:
+        old = cage(*pieces(node.parent.board()))
+        new = cage(*pieces(node.board()))
+        assert old and new and old.corner != new.corner
     approach = [n for n in white if rule(n) == '4.1']
-    assert len(approach) == 3 and [diagonal(n.move) for n in approach] == [True, False, False]
+    assert [diagonal(n.move) for n in approach] == [True]*4 + [False]*2
     k, q, b = pieces(approach[0].parent.board())
     final = final_cage(k, q, b)
     assert final
     support = next(s for lock, s in TABLE[final.corner] if lock == q)
     assert approach[-1].move.to_square == support
     route = [approach[0].move.from_square] + [n.move.to_square for n in approach]
-    assert route == [chess.D5, chess.C4, chess.C3, chess.C2]
+    assert route == [chess.B1, chess.C2, chess.D3, chess.E4, chess.F5, chess.F6, chess.F7]
     for node in nodes:
         assert node.move in board.legal_moves
         board.push(node.move)
@@ -69,7 +75,7 @@ def main():
     result = dict(passed=True, runtime_source_identity=source_digest(), white_moves=len(white),
                   initial_construction_unavailable=True, first_move_to_king_free_edge_file=True,
                   corner_move_needed=False, first_cage_move=2, shrink_move=3,
-                  king_waiting_following_and_restoring=True,
+                  edge_file_inversions=2, inversion_files=['a', 'h'], following_moves=4,
                   final_king_route=[chess.square_name(s) for s in route],
                   controller_output=replay.stdout.strip())
     args.output.parent.mkdir(parents=True, exist_ok=True)
