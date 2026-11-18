@@ -1,0 +1,623 @@
+{
+  "command": "/work/measurement.py --limit 100 --stride 1500 --progress-every 2000 --output-json /work/smoke-summary.json --per-start-csv /work/smoke-per-start.csv",
+  "started_utc": "2026-11-18T17:14:42Z",
+  "finished_utc": "2026-11-18T17:14:48Z",
+  "sha256_hashes": {
+    "/work/instructions.md": "2ea62c89c2d09ba20f6d9a97261889f044f5a9f5a0dd2e3fe361b2f9a6e978d9",
+    "/work/reading.md": "f9300a1d60868250daa4e6deaf44da0ea92d4d517b113f62c03141ac497f9009",
+    "/work/knight_follow.py": "eb56339d54f60cba8792f724d44cbbdf5fb64ec864bf34b31ea7a4660897c483",
+    "/work/measurement.py": "dda73b1d7ea5176948275e50218c036ba990e7ca4a77755428f2bb2b1ed1e0f1"
+  },
+  "domain_derivation": {
+    "total_distinct_triples": 249984,
+    "adjacent_king_pairs": 420,
+    "adjacent_king_triples": 26040,
+    "non_adjacent_king_pairs": 3612,
+    "black_in_check_triples": 79436,
+    "legal_white_to_move_starts": 144508
+  },
+  "exhaustive_domain": false,
+  "starts_examined": 97,
+  "starts_succeeding": 97,
+  "all_start_max_L": null,
+  "all_start_sum_L": null,
+  "all_start_mean_L": null,
+  "all_start_mean_L_exact": null,
+  "success_cohort_max_L": 30,
+  "success_cohort_sum_L": 1420,
+  "success_cohort_mean_L": 14.639175257731958,
+  "success_cohort_mean_L_exact": "1420/97",
+  "failure_start_counts": {
+    "instruction_gap": 0,
+    "stalemate": 0,
+    "queen_loss": 0,
+    "non_mate_on_4_2": 0,
+    "error_terminal_other": 0,
+    "cycle_non_terminating": 0,
+    "threefold_repetition": 0,
+    "fifty_move_draw": 0
+  },
+  "audit_start_counts": {
+    "deep_red_terminal_mismatch": 0,
+    "deep_red_non_mate_on_4_2": 0,
+    "deep_red_exit_state_mismatch": 0,
+    "uniqueness_claim_violation": 0,
+    "note_claim_violation": 0,
+    "instruction_gap_audit": 0,
+    "invariant_anomaly": 0
+  },
+  "audit_position_counts": {
+    "deep_red_terminal_mismatch": 0,
+    "deep_red_non_mate_on_4_2": 0,
+    "deep_red_exit_state_mismatch": 0,
+    "uniqueness_claim_violation": 0,
+    "note_claim_violation": 0,
+    "instruction_gap_audit": 0,
+    "invariant_anomaly": 0
+  },
+  "uniqueness_violations_by_rule": {},
+  "instruction_gaps_by_rule": {},
+  "deep_red_by_rule": {},
+  "graph_stats": {
+    "nodes_total": 18065,
+    "nodes_white": 12113,
+    "nodes_black": 5952,
+    "edges_total": 27161,
+    "sccs_total": 18065,
+    "directly_cyclic_nodes": 0,
+    "can_reach_cycle_nodes": 0,
+    "dag_board_groups_ge3": 67,
+    "dag_board_groups_dfs_checked": 0,
+    "acyclic_3fold_trigger_nodes": 0
+  },
+  "witnesses": {
+    "longest_mating_line": {
+      "start_fen": "5K2/8/8/8/8/8/3k4/7Q w - - 0 1",
+      "start_memory": "proceed to phase 1",
+      "end_fen": "8/8/8/8/8/8/5KQ1/7k b - - 59 30",
+      "end_halfmove_clock": 59,
+      "end_is_checkmate": true,
+      "end_is_stalemate": false,
+      "end_is_repetition_2": false,
+      "end_is_repetition_3": false,
+      "end_can_claim_threefold": false,
+      "end_can_claim_fifty_moves": false,
+      "plies": 59,
+      "pgn_with_rules": "1. Qb7 {1.1} Kc3 2. Qb5 {2.1} Kd4 3. Qc6 {3.5} Ke5 4. Qd7 {3.5} Kf6 5. Kg8 {3.6} Ke5 6. Qc6 {3.5} Kd4 7. Qb5 {3.5} Kc3 8. Qa4 {3.5} Kd2 9. Qc4 {3.4} Ke3 10. Qd5 {3.5} Kf4 11. Qe6 {3.5} Kg5 12. Qf7 {3.5} Kh6 13. Kf8 {3.6} Kg5 14. Qe6 {3.5} Kf4 15. Qd5 {3.5} Ke3 16. Qc4 {3.5} Kd2 17. Qb3 {3.5} Ke1 18. Qd3 {3.4} Kf2 19. Qe4 {3.5} Kf1 20. Qe3 {3.4} Kg2 21. Qf4 {3.5} Kg1 22. Qf3 {3.4} Kh2 23. Qg4 {3.5} Kh1 24. Kf7 {4.1} Kh2 25. Kf6 {4.1} Kh1 26. Kf5 {4.1} Kh2 27. Kf4 {4.1} Kh1 28. Kf3 {4.1} Kh2 29. Kf2 {4.1} Kh1 30. Qg2# {4.2}",
+      "steps": [
+        {
+          "fen_before": "5K2/8/8/8/8/8/3k4/7Q w - - 0 1",
+          "turn": "W",
+          "memory": "proceed to phase 1",
+          "rule": "1.1",
+          "move_san": "Qb7",
+          "move_uci": "h1b7",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/1Q6/8/8/8/8/3k4/8 b - - 1 1",
+          "turn": "B",
+          "memory": "proceed to phase 2",
+          "rule": null,
+          "move_san": "Kc3",
+          "move_uci": "d2c3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/1Q6/8/8/8/2k5/8/8 w - - 2 2",
+          "turn": "W",
+          "memory": "proceed to phase 2",
+          "rule": "2.1",
+          "move_san": "Qb5",
+          "move_uci": "b7b5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/1Q6/8/2k5/8/8 b - - 3 2",
+          "turn": "B",
+          "memory": "proceed to phase 3",
+          "rule": null,
+          "move_san": "Kd4",
+          "move_uci": "c3d4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/1Q6/3k4/8/8/8 w - - 4 3",
+          "turn": "W",
+          "memory": "proceed to phase 3",
+          "rule": "3.5",
+          "move_san": "Qc6",
+          "move_uci": "b5c6",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/2Q5/8/3k4/8/8/8 b - - 5 3",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Ke5",
+          "move_uci": "d4e5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/2Q5/4k3/8/8/8/8 w - - 6 4",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qd7",
+          "move_uci": "c6d7",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/3Q4/8/4k3/8/8/8/8 b - - 7 4",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kf6",
+          "move_uci": "e5f6",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/3Q4/5k2/8/8/8/8/8 w - - 8 5",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.6",
+          "move_san": "Kg8",
+          "move_uci": "f8g8",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/3Q4/5k2/8/8/8/8/8 b - - 9 5",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Ke5",
+          "move_uci": "f6e5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/3Q4/8/4k3/8/8/8/8 w - - 10 6",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qc6",
+          "move_uci": "d7c6",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/2Q5/4k3/8/8/8/8 b - - 11 6",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kd4",
+          "move_uci": "e5d4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/2Q5/8/3k4/8/8/8 w - - 12 7",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qb5",
+          "move_uci": "c6b5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/1Q6/3k4/8/8/8 b - - 13 7",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kc3",
+          "move_uci": "d4c3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/1Q6/8/2k5/8/8 w - - 14 8",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qa4",
+          "move_uci": "b5a4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/8/Q7/2k5/8/8 b - - 15 8",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kd2",
+          "move_uci": "c3d2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/8/Q7/8/3k4/8 w - - 16 9",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.4",
+          "move_san": "Qc4",
+          "move_uci": "a4c4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/8/2Q5/8/3k4/8 b - - 17 9",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Ke3",
+          "move_uci": "d2e3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/8/2Q5/4k3/8/8 w - - 18 10",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qd5",
+          "move_uci": "c4d5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/3Q4/8/4k3/8/8 b - - 19 10",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kf4",
+          "move_uci": "e3f4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/8/3Q4/5k2/8/8/8 w - - 20 11",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qe6",
+          "move_uci": "d5e6",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/4Q3/8/5k2/8/8/8 b - - 21 11",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kg5",
+          "move_uci": "f4g5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/8/4Q3/6k1/8/8/8/8 w - - 22 12",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qf7",
+          "move_uci": "e6f7",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/5Q2/8/6k1/8/8/8/8 b - - 23 12",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kh6",
+          "move_uci": "g5h6",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "6K1/5Q2/7k/8/8/8/8/8 w - - 24 13",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.6",
+          "move_san": "Kf8",
+          "move_uci": "g8f8",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/5Q2/7k/8/8/8/8/8 b - - 25 13",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kg5",
+          "move_uci": "h6g5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/5Q2/8/6k1/8/8/8/8 w - - 26 14",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qe6",
+          "move_uci": "f7e6",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/4Q3/6k1/8/8/8/8 b - - 27 14",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kf4",
+          "move_uci": "g5f4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/4Q3/8/5k2/8/8/8 w - - 28 15",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qd5",
+          "move_uci": "e6d5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/3Q4/5k2/8/8/8 b - - 29 15",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Ke3",
+          "move_uci": "f4e3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/3Q4/8/4k3/8/8 w - - 30 16",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qc4",
+          "move_uci": "d5c4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/2Q5/4k3/8/8 b - - 31 16",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kd2",
+          "move_uci": "e3d2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/2Q5/8/3k4/8 w - - 32 17",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qb3",
+          "move_uci": "c4b3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/1Q6/3k4/8 b - - 33 17",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Ke1",
+          "move_uci": "d2e1",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/1Q6/8/4k3 w - - 34 18",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.4",
+          "move_san": "Qd3",
+          "move_uci": "b3d3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/3Q4/8/4k3 b - - 35 18",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kf2",
+          "move_uci": "e1f2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/3Q4/5k2/8 w - - 36 19",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qe4",
+          "move_uci": "d3e4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/4Q3/8/5k2/8 b - - 37 19",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kf1",
+          "move_uci": "f2f1",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/4Q3/8/8/5k2 w - - 38 20",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.4",
+          "move_san": "Qe3",
+          "move_uci": "e4e3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/4Q3/8/5k2 b - - 39 20",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kg2",
+          "move_uci": "f1g2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/4Q3/6k1/8 w - - 40 21",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qf4",
+          "move_uci": "e3f4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/5Q2/8/6k1/8 b - - 41 21",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kg1",
+          "move_uci": "g2g1",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/5Q2/8/8/6k1 w - - 42 22",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.4",
+          "move_san": "Qf3",
+          "move_uci": "f4f3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/5Q2/8/6k1 b - - 43 22",
+          "turn": "B",
+          "memory": "continue with 3.1",
+          "rule": null,
+          "move_san": "Kh2",
+          "move_uci": "g1h2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/8/5Q2/7k/8 w - - 44 23",
+          "turn": "W",
+          "memory": "continue with 3.1",
+          "rule": "3.5",
+          "move_san": "Qg4",
+          "move_uci": "f3g4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/6Q1/8/7k/8 b - - 45 23",
+          "turn": "B",
+          "memory": "continue with 4.1",
+          "rule": null,
+          "move_san": "Kh1",
+          "move_uci": "h2h1",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "5K2/8/8/8/6Q1/8/8/7k w - - 46 24",
+          "turn": "W",
+          "memory": "continue with 4.1",
+          "rule": "4.1",
+          "move_san": "Kf7",
+          "move_uci": "f8f7",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/5K2/8/8/6Q1/8/8/7k b - - 47 24",
+          "turn": "B",
+          "memory": "continue with 4.1",
+          "rule": null,
+          "move_san": "Kh2",
+          "move_uci": "h1h2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/5K2/8/8/6Q1/8/7k/8 w - - 48 25",
+          "turn": "W",
+          "memory": "continue with 4.1",
+          "rule": "4.1",
+          "move_san": "Kf6",
+          "move_uci": "f7f6",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/5K2/8/6Q1/8/7k/8 b - - 49 25",
+          "turn": "B",
+          "memory": "continue with 4.1",
+          "rule": null,
+          "move_san": "Kh1",
+          "move_uci": "h2h1",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/5K2/8/6Q1/8/8/7k w - - 50 26",
+          "turn": "W",
+          "memory": "continue with 4.1",
+          "rule": "4.1",
+          "move_san": "Kf5",
+          "move_uci": "f6f5",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/5K2/6Q1/8/8/7k b - - 51 26",
+          "turn": "B",
+          "memory": "continue with 4.1",
+          "rule": null,
+          "move_san": "Kh2",
+          "move_uci": "h1h2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/5K2/6Q1/8/7k/8 w - - 52 27",
+          "turn": "W",
+          "memory": "continue with 4.1",
+          "rule": "4.1",
+          "move_san": "Kf4",
+          "move_uci": "f5f4",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/8/5KQ1/8/7k/8 b - - 53 27",
+          "turn": "B",
+          "memory": "continue with 4.1",
+          "rule": null,
+          "move_san": "Kh1",
+          "move_uci": "h2h1",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/8/5KQ1/8/8/7k w - - 54 28",
+          "turn": "W",
+          "memory": "continue with 4.1",
+          "rule": "4.1",
+          "move_san": "Kf3",
+          "move_uci": "f4f3",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/8/6Q1/5K2/8/7k b - - 55 28",
+          "turn": "B",
+          "memory": "continue with 4.1",
+          "rule": null,
+          "move_san": "Kh2",
+          "move_uci": "h1h2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/8/6Q1/5K2/7k/8 w - - 56 29",
+          "turn": "W",
+          "memory": "continue with 4.1",
+          "rule": "4.1",
+          "move_san": "Kf2",
+          "move_uci": "f3f2",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/8/6Q1/8/5K1k/8 b - - 57 29",
+          "turn": "B",
+          "memory": "continue with 4.1",
+          "rule": null,
+          "move_san": "Kh1",
+          "move_uci": "h2h1",
+          "terminal_kind": null
+        },
+        {
+          "fen_before": "8/8/8/8/6Q1/8/5K2/7k w - - 58 30",
+          "turn": "W",
+          "memory": "continue with 4.1",
+          "rule": "4.2",
+          "move_san": "Qg2#",
+          "move_uci": "g4g2",
+          "terminal_kind": "mate"
+        }
+      ],
+      "L_white_moves": 30
+    }
+  }
+}
