@@ -2,6 +2,21 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Early mate trap and importable longest-defence games, 2026-11-18
+
+Daniel requested an earlier mate-trap check in the complete KRK half-board
+game, before the opposition check, so refusal leads to a visibly quicker
+mate than retreat. The revised example checks with the trap on move 5:
+refusal mates on move 7; retreat leaves a depth-four cage and the main line
+continues to move 15. Keep the exact transposed file game and the other
+requested teaching features.
+
+For every method's longest-defence section, present the complete line as
+copyable PGN with the starting position in SetUp/FEN headers and each White
+move's rule in a curly-brace comment. This applies to the repository guide
+and PDF. These are example and presentation changes, not playing-rule changes.
+See the [early-trap and PGN record](decisions/half-early-trap-and-copyable-pgn-2026-11-18.md).
+
 ## Complete Knight Follow demonstration and lock markers, 2026-11-18
 
 Daniel requested one main demonstration game that teaches the method's cases,
