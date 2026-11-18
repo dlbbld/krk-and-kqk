@@ -55,3 +55,37 @@ games and 50 White moves pass, covering all twelve rules; see the
 [replay](evidence/gemini-kqk-knight-follow-review-2026-11-18/first-stage-replay/manifest.json).
 This is bounded evidence. The independent measurement harness and its controls
 are now being prepared with a required stop before exhaustive execution.
+
+## Independent exhaustive execution
+
+Gemini's measurement source is frozen in `c2e6f0aa76197d9b554bf9e1c599fe0842702373`.
+The coordinator reconstructed it from Git and reran all ten controls without
+network/profile access. The controls include a failing permitted choice,
+queen loss, a true instruction gap, cycles, twofold versus threefold board
+repetition on both turns across distinct memories, branching paths that must
+not be combined into a false repetition, shared-ancestor audit propagation,
+halfmove boundaries and undefined all-start statistics on failure.
+
+The complete [execution](evidence/gemini-kqk-knight-follow-review-2026-11-18/full-independent/manifest.json)
+ran from 17:17:40 to 17:23:49 UTC on 2026-11-18 under Ubuntu/WSL, without
+network/profile/credentials and with a six-GiB address-space limit. This is
+coordinator execution of Gemini's unchanged committed source. Source hashes
+matched before and after. Original logs, results and per-start CSV are retained;
+the CSV is losslessly compressed. Progress was logged during graph expansion;
+per-start outcomes were exported at completion, not incrementally checkpointed.
+
+- Legal starts and universally successful starts: 144,508 each.
+- Maximum: 32 White moves; exact sum of per-start longest lines: 2,127,892.
+- Mean: `2127892 / 144508 = 14.725080964375675` White moves.
+- Failures, instruction gaps, starred-rule violations, terminal/continuation
+  mismatches and phase-exit mismatches: zero.
+- Complete bipartite graph: 375,060 nodes (270,392 White, 104,668 Black),
+  957,656 edges. No cycle or threefold board repetition; the zero-clock
+  fifty-move checks pass.
+
+The measurement was retained in `8573bea8` before any author exposure.
+The [coordinator accounting audit](evidence/gemini-kqk-knight-follow-review-2026-11-18/independent-accounting-audit.json)
+independently enumerates legal boards using python-chess, confirms exact
+domain equality with the 144,508 CSV rows and recomputes the sum and maximum.
+The same isolated reviewer is assessing only its own committed results and
+replaying its longest witness. Author comparison remains a later stage.

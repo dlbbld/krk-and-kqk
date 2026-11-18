@@ -1,0 +1,11 @@
+{
+  "coordinator_audit": true,
+  "rows": 144508,
+  "domain_exactly_matches_python_chess": true,
+  "maximum": 32,
+  "exact_sum": 2127892,
+  "denominator": 144508,
+  "mean": 14.725080964375675,
+  "csv_raw_sha256": "ce152dcd4547e7f52c20dfb01f7006bebdfddbbac194ff6fdff663ad7c671bd9",
+  "checker_sha256_lf": "2c06f59a654c64e5f257859799050fca837612bcf5d6c9ac71b59ef89158f8b3"
+}
