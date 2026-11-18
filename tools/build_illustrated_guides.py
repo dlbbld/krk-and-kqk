@@ -43,10 +43,11 @@ SPECS = [
     dict(key='krk-half-board', method='half', title='KRK half-board',
          subtitle='Build a fence. Keep it. Drive Black to the edge.',
          instruction='krk-half-board-method.md',
-         idea='A rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. '
-              'The first game starts with a cage already built: the king approaches diagonally and then straight, an opposition check forces a retreat, and a later mate-trap check leads to mate. '
-              'The next games show how edge and corner moves build the fence when our king blocks the direct route. '
-              'Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or is followed by a two-move manoeuvre that mates.',
+         idea='A rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it. '
+              'Both checking techniques can shrink the cage. A check in king opposition forces Black to retreat into a smaller cage; at the edge, it is mate. '
+              'A check with mate trap either makes Black retreat into a smaller cage or, if Black refuses, allows the prescribed two-move finish: a rook waiting move, then mate. '
+              'The mate-trap check itself is not the mating move. '
+              'The games show how to build the fence, approach with the king, shrink the cage and complete the mate. Tightening, evading and waiting prepare the checks.',
          main=[('krk-half-illustrated-both-checks', 'Both checking techniques in one game'),
                ('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
                ('krk-half-illustrated-file', 'File play: the same plan turned sideways'),

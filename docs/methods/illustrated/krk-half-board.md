@@ -8,7 +8,7 @@ Development companion. These examples explain the existing instructions and add 
 
 ## See the plan
 
-A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it; opposition lets the rook check and make Black retreat. The first game starts with a cage already built: the king approaches diagonally and then straight, an opposition check forces a retreat, and a later mate-trap check leads to mate. The next games show how edge and corner moves build the fence when our king blocks the direct route. Once the fence exists, tightening, evading and waiting prepare the next check. A check in king opposition mates at the edge. A check with mate trap either shrinks the cage or is followed by a two-move manoeuvre that mates.
+A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it. Both checking techniques can shrink the cage. A check in king opposition forces Black to retreat into a smaller cage; at the edge, it is mate. A check with mate trap either makes Black retreat into a smaller cage or, if Black refuses, allows the prescribed two-move finish: a rook waiting move, then mate. The mate-trap check itself is not the mating move. The games show how to build the fence, approach with the king, shrink the cage and complete the mate. Tightening, evading and waiting prepare the checks.
 
 Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
