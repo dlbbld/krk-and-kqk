@@ -240,3 +240,12 @@ corrected or described as cosmetic formatting. The 359,096 raw string
 differences additionally reflect the author's descriptive rule names versus
 Gemini's numeric labels and must not be confused with those 23,056 actual
 attribution differences. No production controller or playing rule changed.
+
+The [coordinator record audit](evidence/gemini-krk-half-review-2026-11-18/comparison-record-audit.json)
+reconciles every retained mismatch record with the summary: 11,528 rank-rule
+and 11,528 file-rule differences, with no other normalized rule-difference
+type. All replies in those records have matching destination boards and
+memories. Its source commit and exact input/script hashes are recorded in the
+JSON. Reproduce with `python -P` followed by the retained
+`coordinator/audit-comparison-records.py` path; `-P` avoids importing the old
+historical `inspect.py` helper instead of Python's standard-library module.

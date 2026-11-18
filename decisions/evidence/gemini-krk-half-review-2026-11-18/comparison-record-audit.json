@@ -1,0 +1,14 @@
+{
+  "coordinator_analysis": true,
+  "source_commit": "27fe52ab9a1603eb48f561b7f515ec3fdb64662b",
+  "script_sha256_raw": "67046913036e49a67fa042018af9bd84c73bc3c3cab9a34b89f604c3a323ab0e",
+  "summary_sha256_raw": "b44d93a0d5824b77e936623830689c6f36e6759456fc03178242b4101f9c25ac",
+  "records_gzip_sha256": "b682306c3ae0258ad8668bcbe680a5236e6fb6eff046148582d8d7f41a948e0b",
+  "paired_state_records": 21292,
+  "normalized_rule_discrepancies": 23056,
+  "author_label_from_independent_label": {
+    "2.F3 <- 2.F2": 11528,
+    "2.R3 <- 2.R2": 11528
+  },
+  "every_recorded_reply_board_and_memory_matches": true
+}
