@@ -11,6 +11,8 @@ for name in ('environment.json','isolation-probe.json','model-inventory.txt','la
  if not (e/name).exists():shutil.copyfile(c/name,e/name)
 for p in c.glob('*-prompt.txt'):
  if not (e/p.name).exists():shutil.copyfile(p,e/p.name)
+for p in c.glob('*-interruption.json'):
+ if not (e/p.name).exists():shutil.copyfile(p,e/p.name)
 if not (e/'argon-provider-error.log').exists():
  shutil.copyfile(r/'private/argon-stderr.log',e/'argon-provider-error.log')
 if len(sys.argv)==1:sys.exit()
@@ -37,5 +39,5 @@ for line in (r/'private/stream.jsonl').read_text().splitlines():
   st=row['step_update'];audit.append({'event':'step_update','step_update':{k:v for k,v in st.items() if k in ('conversation_id','step_index','state','step_type','tool_info','tool_name','duration_seconds')}})
 (out/'access-events.json').write_text(json.dumps(audit,indent=2)+'\n')
 shutil.copyfile(stage,out/'execution-status.json')
-(out/'manifest.json').write_text(json.dumps({'frozen_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'candidate':manifest['source_commit'],'files':files,'inputs_verified':True,'author_source_exposed':False,'trace_policy':'Access/tool metadata only; model response and private reasoning omitted. Original retained privately outside repository.','private_stream_sha256':hashlib.sha256((r/'private/stream.jsonl').read_bytes()).hexdigest()},indent=2)+'\n')
+(out/'manifest.json').write_text(json.dumps({'frozen_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'candidate':manifest['source_commit'],'files':files,'inputs_verified':True,'author_source_exposed':(r/'work/author-comparison').exists(),'trace_policy':'Access/tool metadata only; model response and private reasoning omitted. Original retained privately outside repository.','private_stream_sha256':hashlib.sha256((r/'private/stream.jsonl').read_bytes()).hexdigest()},indent=2)+'\n')
 print('Frozen',label,len(files),'files')

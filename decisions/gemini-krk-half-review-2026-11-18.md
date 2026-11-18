@@ -131,7 +131,29 @@ memory of 882.57 MiB (Linux `ru_maxrss / 1024`). Original and v2 took 213.28 and
 computation is implied. The graph-metadata export contains all root identifiers
 but only 500 sampled nodes, and is not a complete graph or equivalence evidence.
 
-Gemini is assessing these frozen independent outputs before the first author
-disclosure. The full paired-state comparison and final assessment remain pending
-at this checkpoint. Practical usability is untested; this review does not itself
-clear the publication gate.
+## Independent assessment and first author disclosure
+
+Gemini's [independent assessment](evidence/gemini-krk-half-review-2026-11-18/independent-assessment/work/independent-measurement-assessment.md)
+and access addendum were frozen in commit
+`aeea4f7c801e53779c419360588163499b6c7ad9` before the first author disclosure.
+The [coordinator replay](evidence/gemini-krk-half-review-2026-11-18/assessment-replay/manifest.json)
+reconstructed that committed source and passed all four witness checks in a
+network-disabled namespace, with source hashes unchanged.
+
+The frozen assessment contains overstatements that must not be treated as
+additional evidence. A witness replay establishes that line, not universality;
+the complete graph provides the exhaustive result. The method permits choices.
+The 240 twofold flags concern reachability anywhere in a permitted tree, not
+necessarily its longest line. Phase-zero starts need not enter phase two.
+No human experiment supports the assertion that nobody could be misled by an
+editorial defect. The live reviewer's access addendum incorrectly calls its
+workspace network-disabled: provider networking remained available, as the
+coordinator's environment record states. Only separate frozen-program executions
+were network-disabled. Original reports remain unchanged; a final clarification
+has been requested. Reported measurements take precedence over preliminary
+resource estimates and inconsistent prose timings.
+
+After that freeze, the coordinator supplied the exact candidate's source and
+complete production graph, built separately in Ubuntu/WSL with runtime identity
+`f22ca3c8c77ccf8d`. This is the first code-aware stage. No native Windows
+execution is implied. The independent selectors remain immutable.
