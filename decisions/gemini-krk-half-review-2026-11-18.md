@@ -1,6 +1,8 @@
 # Gemini independent KRK half-board review — 2026-11-18
 
-**Status: in progress; no completed independent-review verdict.**
+**Status: complete — independent derivation, exhaustive measurements,
+code-aware comparison and final corrected assessment retained.**
+Development evidence only; no publication-readiness certification.
 
 Candidate commit: `8cd7d8c8a512ec7efbe200151825634d2599ccd5`.
 Associated runtime source identity: `f22ca3c8c77ccf8d`.
@@ -16,8 +18,8 @@ builder's obsolete inclusion of the informal plan was corrected before export;
 six instruction-export tests passed. The initial packet contains only the
 starting domain, definitions, reading guidance and playing instructions,
 including the Note convention. Explanations, companion, examples and results
-are excluded. Later measurement and author-comparison inputs remain outside
-the reviewer workspace.
+are excluded. At launch, later measurement and author-comparison inputs remained
+outside the reviewer workspace.
 
 The rechecked inventory lists Argon High and Flash High. Argon High returned
 HTTP 429 (individual quota exhausted) before reading any files or producing
@@ -62,8 +64,8 @@ The [selector revision and replay](evidence/gemini-krk-half-review-2026-11-18/se
 are frozen separately. The reviewer's direction control exposes both choices
 with distinct successor memories. Its four-game replay reports correct moves
 and two FEN transcription errors in Game 2, preserved in a separate erratum.
-These are bounded reviewer checks, not exhaustive verification or a coordinator
-rerun. The same isolated context is now preparing its measurement harness and
+These were bounded reviewer checks, not exhaustive verification or a coordinator
+rerun. The same isolated context then prepared its measurement harness and
 controls, with an explicit stop before full enumeration for a Git source freeze.
 
 ## Continued supervision and measurement preparation
@@ -249,3 +251,73 @@ memories. Its source commit and exact input/script hashes are recorded in the
 JSON. Reproduce with `python -P` followed by the retained
 `coordinator/audit-comparison-records.py` path; `-P` avoids importing the old
 historical `inspect.py` helper instead of Python's standard-library module.
+
+## Completed assessment and delivery artifacts
+
+The reviewer's [final assessment](evidence/gemini-krk-half-review-2026-11-18/final-assessment/work/final-review.md)
+and [comparison report](evidence/gemini-krk-half-review-2026-11-18/final-assessment/work/comparison.md)
+must be read together with its [final factual erratum](evidence/gemini-krk-half-review-2026-11-18/final-correction/work/final-erratum.md)
+and the coordinator qualifications in this record. The coordinator requested
+that erratum after finding a false concrete FEN example, confusion between
+cage depth and coordinate separation, the incorrect claim that the explicit
+"would tighten" condition was unwritten, contradictory phase-flow claims, and
+unsupported author-rule annotations in the first PGN. Gemini retracted those
+claims in the same code-aware context. This correction is not represented as
+another independent first reading. The exact follow-up input is retained.
+
+One residual descriptive slip in the erratum is explicitly excluded here:
+its section 4 parenthesis calls phase-zero step 2 a king approach. The frozen
+instructions prescribe **Prepare rook waiting move, Rook waiting move, then
+Rank mate or File mate**. These are rook moves. The correct phase-flow statement
+is that phase-zero starts finish within their mating manoeuvre; they do not
+enter phases one or two. Neither that prose slip nor the earlier misdescriptions
+changes the frozen executable source or the measured result. Raw reviewer prose
+is evidence of its interpretation, not an authority overriding the instructions.
+
+The [corrected longest-game PGN](evidence/gemini-krk-half-review-2026-11-18/final-correction/work/longest-game-corrected.pgn)
+preserves the 37-White-move/73-ply witness and its independent-selector labels,
+with a clear qualification about the attribution defect. It removes speculative
+per-move author labels. The [coordinator PGN replay](evidence/gemini-krk-half-review-2026-11-18/corrected-pgn-check/manifest.json)
+reconstructed the generator from commit
+`582046df12583a2311fd402516174821a7696491`, regenerated the PGN and verified
+all 73 plies legal and the final position checkmate. That verifies the witness's
+mechanics, not every prose annotation or universal play by itself.
+
+### Three review outcomes
+
+- **Understanding:** qualified by the preserved initial chess mistakes and
+  implementation omissions, with corrections documented rather than hidden.
+- **Independent play/derivation:** complete independent full-domain measurement
+  and full subsequent behavioral comparison. Rule attribution remains different
+  in the frozen reviewer selector, as quantified above.
+- **Readability/player obligations:** explicitly reviewed, with predictions kept
+  separate from observations. The player must maintain phase, chosen direction
+  and manoeuvre-step memory, follow rule priority and evaluate the stated
+  geometry. Practical usability remains untested.
+
+Two optional editorial decisions are retained in TASKS.md: distinguish a
+terminal mating exit from an exit after Black's reply in the general exit-state
+definition, and consider repeating rule 0.2's rank-sharing condition in its body.
+No additional move, safeguard, priority or method change is adopted. The
+reviewer's omitted king-guard, allowed-direction and tightening predicates were
+already explicit in the instructions and are not recorded as missing rules.
+
+The initial reading's ten findings and three main wording points are reconciled
+in the retained assessment and erratum. No correctness defect in the production
+method was established by this review. This completes the requested Gemini
+review; other independent reviews, clarity decisions and Daniel's exact-candidate
+publication decision remain separate requirements.
+
+## Final verification
+
+- `python tools/doc_gates.py`: passed; local links resolve and no enduring
+  artifact depends on the review exchange.
+- `python -m unittest discover -s tests -p test_doc_gates.py`: 24 passed.
+- `python -m unittest discover -s tests -p test_instruction_litmus.py`: 6 passed.
+- `git diff --check`: passed.
+- The coordinator-regenerated corrected PGN is byte-identical to Gemini's
+  frozen corrected PGN, SHA-256
+  `9dc194827dcaab73ad486bb396ab48b6dd7e45752f46894fb1f5649835f480dd`.
+- Production `src/`, Cargo files, `build.rs` and the KRK half-board method
+  document still match the candidate commit; this review does not silently
+  substitute a later method or patched production build.

@@ -27,7 +27,11 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   isolated workspaces after the approved 2026-11-16 refinements and removal
   of the quarter-board king-building rule.
   Freeze initial derivations, games and player-burden findings before code
-  comparison. Previous reviews do not cover this change. Daniel authorized
+  comparison. Gemini's KRK half-board review of commit `8cd7d8c8` is now
+  [complete](decisions/gemini-krk-half-review-2026-11-18.md), with reviewer
+  errors and the remaining editorial decisions recorded. Other required
+  independent reviews remain outstanding. Previous reviews do not cover this
+  change. Daniel authorized
   development integration before that review; publication readiness remains
   gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
 - [ ] At the final publication candidate, repeat whole-method verification on
@@ -54,6 +58,16 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
 ## Remaining review wording
 
+- [ ] Decide two optional KRK half-board editorial points from Gemini's
+  2026-11-18 instruction-first review: whether the definition of an exit state
+  should explicitly distinguish a position after Black's reply from an
+  explicitly prescribed terminal mating position, and whether rule 0.2 should
+  repeat its rank-sharing condition in the body instead of relying on its
+  heading and phase-zero priority. No new move, safeguard or priority is
+  adopted. The reviewer's omitted king-guard, direction-choice and tightening
+  predicates are coding errors, not missing playing instructions. The
+  [permanent review record](decisions/gemini-krk-half-review-2026-11-18.md)
+  preserves the evidence; practical usability remains untested.
 - [ ] O3's introductory target wording, O7's 2x2 explanation and O9's
   optional guarantee sentence remain unadopted. Their scope is recorded in
   [the wording follow-up](decisions/round-two-wording-followup.md).
