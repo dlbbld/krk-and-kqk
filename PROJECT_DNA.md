@@ -2,6 +2,21 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Readable phase-zero examples, 2026-11-18
+
+Daniel requested a dedicated Phase zero examples section in the KRK half-board
+companion, with 0.1 (sharing a file) first, followed by its exact rank/file
+transpose for 0.2 (sharing a rank). Show all three moves of each manoeuvre,
+including the final mating position. Use natural numbered step headings:
+Prepare rook waiting move, Rook waiting move, and Rank mate or File mate;
+do not repeat compressed rule-and-step codes in these diagrams.
+
+Remove the separate 1.4 corner illustration from the companion. Retain its
+checked PGN and clarify the final position: White Kc2, Black Ka2, so Ra8#
+is the opposition check of 2.F4. Coverage across the retained PGNs does not
+require a companion diagram for every rule. No playing instruction changes.
+See the [phase-zero presentation record](decisions/half-companion-phase-zero-2026-11-18.md).
+
 ## Companion construction and lock-square emphasis, 2026-11-18
 
 Daniel requested that the half-board main game first send the rook to a

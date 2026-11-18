@@ -23,7 +23,9 @@ article methods also have separately labelled longest-defence sections.
 These show a longest permitted line across all allowed White choices and
 legal Black replies, not optimal White play. Every example has a complete
 annotated PGN in [the examples folder](../examples/). The main walkthroughs
-and short entry diagrams together show all rules of the selected methods.
+and supplementary diagrams illustrate the selected methods. Rule coverage is
+checked across the retained PGNs; it is not a requirement to illustrate every
+rule in the reader's companion.
 
 All six methods have a companion since 2026-11-15. KQK Knight Push, KQK
 quarter-board and KQK half-board are [frozen methods](../../../FROZEN.md):
@@ -58,9 +60,13 @@ then a corner, then builds a depth-five cage on move 3. Each shows all
 seven rules of the chosen direction. At move 12, the refusal variation is
 illustrated first; the main line then continues with Black retreating and ends
 in an opposition mate. The first two king approach moves are diagonal, then
-straight. Three short entry cases cover phase-zero stalemate prevention and
-rule 1.4. The 0.2 case
-starts with a file cage, showing that phase zero comes first. A longest-defence section
+straight. Before these games, a dedicated **Phase zero examples** section shows
+0.1 (kings sharing a file) and then its exact transpose, 0.2 (sharing a rank).
+Each has three diagrams, including the final mate, with plain step headings:
+Prepare rook waiting move, Rook waiting move, and Rank mate or File mate.
+The earlier 0.2 example starting with a file cage and the 1.4 corner example
+remain in the checked PGN collection, but are not illustrated in the companion.
+A longest-defence section
 then shows a 37-move game as one opening diagram and the complete line with
 the rule of each White move. Its [annotated PGN](../examples/krk-half-illustrated-longest.pgn)
 reuses the retained [37-move witness](../../../decisions/evidence/krk-half-mate-trap-integration-2026-11-01/longest-1.pgn),

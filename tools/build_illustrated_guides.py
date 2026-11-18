@@ -51,9 +51,9 @@ SPECS = [
          main=[('krk-half-illustrated-complete-rank', 'Rank play: build, shrink and mate'),
                ('krk-half-illustrated-complete-file', 'File play: build, shrink and mate')],
          show_variations=True,
-         extras=[('krk-half-illustrated-trap-rank', '0.2: stalemate prevention first, although a file cage exists'),
-                 ('krk-half-illustrated-trap', '0.1: stalemate prevention with the kings sharing a file'),
-                 ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner')],
+         phase_zero=[('krk-half-illustrated-trap', '0.1 Stalemate prevention - sharing a file'),
+                     ('krk-half-illustrated-phase-zero-file', '0.2 Stalemate prevention - sharing a rank')],
+         extras=[],
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
          overview_game=1,
          overview=[(3, 'Build the fence', 'First reach a king-free edge line, then a corner. Move 3 builds the depth-five cage.'),
@@ -61,7 +61,7 @@ SPECS = [
                    (14, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
          scope='Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.',
          mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage; any pale squares are that rank or file.',
-         rule_note='Each game begins with 1.2, 1.3 and 1.1: reach a king-free edge line, reach a corner, then build the first cage on move 3. All seven rules of the chosen direction follow. At move 12, first follow the refusal variation to mate; then return to the main line with Black retreating. The first two king approach moves are diagonal, then straight. Three short entry cases cover phase zero and rule 1.4.',
+         rule_note='First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The two ordinary games then begin with 1.2, 1.3 and 1.1: reach a king-free edge line, reach a corner, then build the first cage on move 3. All seven rules of the chosen direction follow. At move 12, first follow the refusal variation to mate; then return to the main line with Black retreating. The first two king approach moves are diagonal, then straight.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.',
          phases='Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
@@ -544,6 +544,15 @@ def build(spec):
     image_dir=GUIDES/'images'/spec['key'];image_dir.mkdir(parents=True,exist_ok=True)
     rule_titles=titles(spec)
     main=[];extras=[];coverage=OrderedDict();metadata=[]
+    phase_zero=[]
+    for stem,label in spec.get('phase_zero', []):
+        g=load_game(stem);cards=cards_for(g,stem,spec['method'],rule_titles)
+        for card in cards:
+            card.update(heading=f"{card['number']}. {card['title']}",rule_label=card['san'])
+            (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],card['mate'],card['black_move']),encoding='utf-8')
+            coverage.setdefault((card['rule'],card['title']),f"{label}, step {card['number']}")
+        phase_zero.append((g,stem,label,cards))
+        metadata.append({'file':stem+'.pgn','white_moves':len(cards),'role':'phase-zero example; every move illustrated'})
     for i,(stem,label) in enumerate(spec['main'],1):
         g=load_game(stem)
         cards=(cards_with_variations if spec.get('show_variations') else cards_for)(g,stem,spec['method'],rule_titles)
@@ -622,7 +631,16 @@ def build(spec):
            '| '+' | '.join(x[2] for x in overview)+' |','',
            'The overview pictures are checkpoints after Black\'s reply (or at mate). Each walkthrough diagram is before White\'s decision: the orange arrow shows White\'s move, and the smaller blue arrow shows Black\'s following reply. These are successive moves. A mating diagram shows the result after White\'s move, with no reply arrow.'+one_move_note+' Pale shading marks the current cage. '+mate_note+ring_note[0],'',
            spec['scope'],'',spec['rule_note'],'',
-           'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.'+(' The longest defence is shown after the short entry cases.' if longest else ''),'']
+           'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.'+(' The longest defence is shown last.' if longest else ''),'']
+    if phase_zero:
+        lines += ['## Phase zero examples','',
+                  'Check phase zero before building or shrinking a cage. When its entry condition holds, follow the three rook moves to mate. The second example is the exact rank/file transpose of the first.','']
+        for g,stem,label,cards in phase_zero:
+            lines += ['### '+label,'',start_text(g.board()),'',f'[Complete annotated PGN](../examples/{stem}.pgn)','']
+            for card in cards:
+                lines += ['#### '+card['heading'],'',f"White plays **{card['san']}**.",'',
+                          f"![{label}, step {card['number']}; "+('after checkmate' if card['mate'] else 'White to move')+f"]({rel+card['image']})",'',
+                          card['why'],'',('**Checkmate.**' if card['mate'] else f"Black replies **{card['number']}... {card['black']}**."),'']
     if opening:
         g,stem,label,cards,checkpoint=opening
         lines += ['## The opening problem: an interior queen','',spec['opening_reason'],'',
@@ -702,6 +720,14 @@ def build(spec):
     c.showPage()
 
     card_width=(w-72-22)/2
+    for g,stem,label,cards in phase_zero:
+        page_no+=1;page(c,spec,'Phase zero examples',page_no)
+        paragraph(c,escape(label),36,h-55,w-72,18,22,bold=True)
+        paragraph(c,escape(start_text(g.board())),36,h-87,w-72,10,13,color=MUTED)
+        for j,card in enumerate(cards):
+            x=36+(j%2)*(card_width+22);top=h-125-(j//2)*337
+            draw_card(c,card,x,top,card_width,image_dir,rule_titles)
+        c.showPage()
     if opening:
         g,stem,label,cards,checkpoint=opening
         page_no+=1;page(c,spec,'The opening problem',page_no)
@@ -773,7 +799,7 @@ def build(spec):
         paragraph(c,'Diagrams: python-chess. Piece artwork: Colin M. L. Burnett; see the artwork credits in docs/methods/illustrated/README.md.',36,y,w-72,8,11,color=MUTED)
         if y<70:raise ValueError(('rule map too tall',spec['key'],y))
     c.save()
-    return {'method':spec['key'],'pdf_pages':page_no,'illustrated_decisions':sum(len(x[3]) for x in main)+len(extras)+(3 if opening else 0),
+    return {'method':spec['key'],'pdf_pages':page_no,'illustrated_decisions':sum(len(x[3]) for x in main+phase_zero)+len(extras)+(3 if opening else 0),
             'illustrated_rules':[f'{rule} {title}' for rule,title in coverage],'games':metadata,'pdf':pdf_path.relative_to(ROOT).as_posix()}
 
 

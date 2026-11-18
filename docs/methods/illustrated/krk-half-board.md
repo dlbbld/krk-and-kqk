@@ -21,9 +21,85 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.
 
-Each game begins with 1.2, 1.3 and 1.1: reach a king-free edge line, reach a corner, then build the first cage on move 3. All seven rules of the chosen direction follow. At move 12, first follow the refusal variation to mate; then return to the main line with Black retreating. The first two king approach moves are diagonal, then straight. Three short entry cases cover phase zero and rule 1.4.
+First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The two ordinary games then begin with 1.2, 1.3 and 1.1: reach a king-free edge line, reach a corner, then build the first cage on move 3. All seven rules of the chosen direction follow. At move 12, first follow the refusal variation to mate; then return to the main line with Black retreating. The first two king approach moves are diagonal, then straight.
 
-Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown after the short entry cases.
+Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
+
+## Phase zero examples
+
+Check phase zero before building or shrinking a cage. When its entry condition holds, follow the three rook moves to mate. The second example is the exact rank/file transpose of the first.
+
+### 0.1 Stalemate prevention - sharing a file
+
+White king a3, rook b6; Black king a1. White to move.
+
+[Complete annotated PGN](../examples/krk-half-illustrated-trap.pgn)
+
+#### 1. Prepare rook waiting move
+
+White plays **Rc6**.
+
+![0.1 Stalemate prevention - sharing a file, step 1; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
+
+The kings share the a-file. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its rank one square further from the kings' file. Black has one reply.
+
+Black replies **1... Kb1**.
+
+#### 2. Rook waiting move
+
+White plays **Rc7**.
+
+![0.1 Stalemate prevention - sharing a file, step 2; White to move](images/krk-half-board/krk-half-illustrated-trap-02.svg)
+
+The second move takes the rook one square along its file farther from Black's king's rank: Rc7. Black has one reply, back into the corner.
+
+Black replies **2... Ka1**.
+
+#### 3. Rank mate
+
+White plays **Rc1#**.
+
+![0.1 Stalemate prevention - sharing a file, step 3; after checkmate](images/krk-half-board/krk-half-illustrated-trap-03.svg)
+
+The third move takes the rook along its file onto Black's rank: mate.
+
+**Checkmate.**
+
+### 0.2 Stalemate prevention - sharing a rank
+
+White king c1, rook f2; Black king a1. White to move.
+
+[Complete annotated PGN](../examples/krk-half-illustrated-phase-zero-file.pgn)
+
+#### 1. Prepare rook waiting move
+
+White plays **Rf3**.
+
+![0.2 Stalemate prevention - sharing a rank, step 1; White to move](images/krk-half-board/krk-half-illustrated-phase-zero-file-01.svg)
+
+The kings share the first rank. Rb2 would be stalemate. Move the rook one square along its file, farther from the kings' rank: Rf3. Black has only ...Ka2.
+
+Black replies **1... Ka2**.
+
+#### 2. Rook waiting move
+
+White plays **Rg3**.
+
+![0.2 Stalemate prevention - sharing a rank, step 2; White to move](images/krk-half-board/krk-half-illustrated-phase-zero-file-02.svg)
+
+Move the rook one square along its rank, farther from Black's file: Rg3. Black has only ...Ka1, returning to the corner.
+
+Black replies **2... Ka1**.
+
+#### 3. File mate
+
+White plays **Ra3#**.
+
+![0.2 Stalemate prevention - sharing a rank, step 3; after checkmate](images/krk-half-board/krk-half-illustrated-phase-zero-file-03.svg)
+
+Move the rook along its rank onto Black's file: Ra3 is mate. Our king c1 covers b1 and b2.
+
+**Checkmate.**
 
 ## Game 1: Rank play: build, shrink and mate
 
@@ -360,46 +436,6 @@ Black replies **13... Kh2**.
 The kings on f2 and h2 are in opposition. Check on the edge: Rh8 is mate.
 
 **After White's move: checkmate.**
-
-## Short entry cases
-
-These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate. Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.
-
-### 0.2: stalemate prevention first, although a file cage exists
-
-White king c1, rook b2; Black king a1. White to move.
-
-![0.2: stalemate prevention first, although a file cage exists; White to move](images/krk-half-board/krk-half-illustrated-trap-rank-01.svg)
-
-A file cage already exists: the rook's b-file separates the kings. Phase zero is checked first, and its entry condition holds: Black's king is in a corner, the kings are in opposition on the first rank, and the rook is on the second. Phase zero ends in mate, so phases one and two are not entered. The first move takes the rook along its file one square further from the kings' rank. Black has one reply.
-
-**Complete line:** 1. Rb3 Ka2 2. Rc3 Ka1 3. Ra3# 1-0
-
-[Annotated PGN](../examples/krk-half-illustrated-trap-rank.pgn)
-
-### 0.1: stalemate prevention with the kings sharing a file
-
-White king a3, rook b6; Black king a1. White to move.
-
-![0.1: stalemate prevention with the kings sharing a file; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
-
-The kings share the a-file. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its rank one square further from the kings' file. Black has one reply.
-
-**Complete line:** 1. Rc6 Kb1 2. Rc7 Ka1 3. Rc1# 1-0
-
-[Annotated PGN](../examples/krk-half-illustrated-trap.pgn)
-
-### 1.4: the rook already occupies a corner
-
-White king e1, rook h1; Black king c1. White to move.
-
-![1.4: the rook already occupies a corner; White to move](images/krk-half-board/krk-half-illustrated-corner-01.svg)
-
-The rook is already in a corner. Move to another safe corner, then resume at 1.1.
-
-**Complete line:** 1. Rh8 Kb1 2. Rc8 Ka1 3. Rb8 Ka2 4. Kd2 Ka1 5. Kc2 Ka2 6. Ra8# 1-0
-
-[Annotated PGN](../examples/krk-half-illustrated-corner.pgn)
 
 ## The longest defence: 37 White moves
 
