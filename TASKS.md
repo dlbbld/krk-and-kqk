@@ -32,7 +32,11 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   errors and Daniel's editorial decisions recorded. Gemini's fresh
   KRK quarter-board review of commit `c9922e39` is also
   [complete](decisions/gemini-krk-quarter-review-2026-11-18.md), including
-  exhaustive checks and the complete code-aware comparison. Other required
+  exhaustive checks and the complete code-aware comparison. Gemini's fresh
+  KQK Knight Follow review of commit `db07505a` is
+  [complete](decisions/gemini-kqk-knight-follow-review-2026-11-18.md), with
+  all 144,508 starts successful and zero full-comparison discrepancies.
+  Other required
   independent reviews remain outstanding. Previous reviews do not cover this
   change. Daniel authorized
   development integration before that review; publication readiness remains

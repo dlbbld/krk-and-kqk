@@ -4,7 +4,11 @@ Candidate commit: `db07505aeccc5e7821bf128bf7ced447141f827d`.
 Associated runtime source identity: `f22ca3c8c77ccf8d`.
 Branch: `codex/post-0.7.0`.
 
-Status: in progress. Daniel requested this fresh instruction-first review
+Status: complete. Independent derivation, exhaustive verification, full
+code-aware comparison and corrected final assessment are retained.
+No confirmed method defect or necessary text correction remains.
+
+Daniel requested this fresh instruction-first review
 after the two KRK reviews. Preparation was interrupted when he changed the
 coordinator model; no reviewer had been launched. The resumed coordinator
 launched Gemini 4 Argon High with explicit high effort through Linux AGY
@@ -140,3 +144,84 @@ The complete comparison is running from the exact committed comparator,
 with a flag requiring coverage of every author node. Matching aggregates
 alone will not establish equivalence; the recorded state, candidate, reply,
 board, memory, rule and root-value counts determine the final scope.
+
+## Complete code-aware comparison
+
+The [full run](evidence/gemini-kqk-knight-follow-review-2026-11-18/full-comparison/manifest.json)
+finished with exit code zero and unchanged source hashes. The
+[summary](evidence/gemini-kqk-knight-follow-review-2026-11-18/full-comparison/work/full-comparison-summary.json)
+records:
+
+| Compared item | Coverage | Discrepancies |
+| --- | ---: | ---: |
+| Legal roots and per-root longest lines | 144,508 | 0 |
+| Paired White states / candidate sets | 270,648 | 0 |
+| Distinct author states | 176,756 of 176,756 | 0 omitted |
+| White candidate moves in paired states | 584,392 | 0 |
+| Black replies and successor memories | 1,922,312 | 0 |
+| Successor boards, selecting rules and terminal outcomes | All compared transitions | 0 |
+
+These are memory-state comparison counts, not distinct board/move projections.
+The independent measurement's bipartite state counts are also a different
+representation. Matching full behavior and root lengths is supported by
+the traversal, rather than inferred from equal aggregate statistics.
+
+The complete comparator ran for 857.27 seconds (about 14 minutes), plus
+input setup, in Ubuntu/WSL. It did not emit intermediate state counts;
+supervision checked process CPU/memory activity and the mismatch file.
+The original mismatch-only JSONL is empty because there are no discrepancies.
+Full records can be regenerated from the committed comparator by using
+`--emit-states all` with a new writable output path. Source snapshot,
+execution command, input hashes and checker identity are retained in the
+execution status. The comparator's LF SHA-256 is
+`98bd047d1ee583d4b06eebedc9e1e0da4b943928a3600826812cf854d9f3661d`.
+
+The same isolated code-aware context received the frozen comparison
+outputs for its final written assessment. No method changes are adopted.
+
+## Final assessment, corrections and disposition
+
+Read the [final report](evidence/gemini-kqk-knight-follow-review-2026-11-18/final-assessment/work/final-review.md)
+with the [factual erratum](evidence/gemini-kqk-knight-follow-review-2026-11-18/final-correction/work/final-erratum.md)
+and these coordinator qualifications. The original final report incorrectly
+called the method deterministic, remapped F1–F16 to different subjects,
+introduced unsupported subsidiary counts, and proposed text already explicit
+in the supplied instructions. The coordinator preserved it unchanged and
+requested a separate factual correction. Gemini withdrew those claims.
+
+Two residual quotation errors in the erratum are excluded: its section 4
+quotes paraphrases as if verbatim and supplies wrong line numbers. The
+actual frozen text in both 1.1 and 2.1 says: "Then if this move produces mate,
+we are finished." Phase 2's actual entry condition is "there is a valid
+quarter cage and a queen move to a square guarded by our king or a square
+not attacked by Black's king can make a smaller valid quarter cage with the
+same quarter cage corner." These provisions already authorize mate and
+require an available shrink. Neither is a missing playing instruction.
+
+The complete longest game is 32 White moves / 63 plies. The maximum
+nonterminal halfmove clock is 62; the erratum's table must not be read as
+saying the complete game's clock stops at 62. No retained count establishes
+the withdrawn 32 mating transitions, 13,616 rule-3.6 applications or 30
+immediate-mate starting positions. The proposed geometric reflection formula
+and shorter search procedure were not separately proved equivalent by
+comparing implementations that both use the existing table. No such proposal
+is adopted. Reviewer mistakes are not observations of human player behavior.
+
+Three outcomes:
+
+- **Understanding:** the instruction-only account and its actual uncertainties
+  are retained with the initial chess/context errors and subsequent errata.
+  The reviewer derived a complete selector without author clarification.
+- **Independent play/derivation:** complete independent verification and full
+  subsequent agreement on moves, rules, replies, boards, memories and lengths.
+  The selector remained unchanged throughout these stages.
+- **Readability/player obligations:** explicitly assessed. The player follows
+  phase/rule continuation, identifies valid cages and their size, performs
+  the stated table lookup and geometric checks. Burden estimates are
+  predictions; a printed table may be consulted instead of memorized.
+
+**Supported necessary improvements: none. Confirmed method defects: none.**
+Optional table presentation, geometric explanations, diagrams or redundant
+guidance remain discussion points. They are not required by the findings and
+were not implemented. Practical usability remains untested, and publication
+readiness is not certified by this review alone.
