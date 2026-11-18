@@ -2,6 +2,17 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Softer lock-square rings and the locked cage, 2026-11-19
+
+Daniel requested the same softer red for lock-square rings across the current
+companions, so the markers do not dominate the pieces. In KRK quarter-board,
+retain both rings in the second-last diagram, before the rook waiting move:
+the king and rook both occupy their cage lock squares. Keep mating diagrams
+free of rings. This supersedes the earlier deep-red colour and the instruction
+to remove the rings throughout the final mating manoeuvre. Knight Follow uses
+the same softer red, retaining its existing marker placement. No playing rules
+or example moves change.
+
 ## Early mate trap and importable longest-defence games, 2026-11-18
 
 Daniel requested an earlier mate-trap check in the complete KRK half-board

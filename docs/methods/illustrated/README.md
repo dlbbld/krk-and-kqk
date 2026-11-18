@@ -46,9 +46,10 @@ it. The arrows represent successive moves, not simultaneous choices. The mating
 diagram shows the result after White's move and has no reply arrow. Pale shading shows
 the current cage. A green ring marks the current approach or waiting target
 only when the selected rule uses that target. In KRK quarter-board one-line
-cage preparation, deep-red rings mark both fixed cage lock squares; target
-rings disappear for the final mating manoeuvre. All boards keep White at the
-bottom. In Knight Follow, deep-red rings mark the occupied queen cage lock
+cage preparation, soft red rings mark both fixed cage lock squares. Retain
+them before the rook waiting move, showing both pieces on their lock squares;
+omit them in mating diagrams. All boards keep White at the
+bottom. In Knight Follow, the same soft red rings mark the occupied queen cage lock
 square and the king support mating square; mating diagrams omit both rings.
 The captions always state Black's reply and distinguish a mating task
 from the ordinary phase rules.

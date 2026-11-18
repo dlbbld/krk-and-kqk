@@ -35,6 +35,7 @@ INK = '#233d43'
 ACCENT = '#256d68'
 MUTED = '#53656a'
 PAPER = '#fffefb'
+LOCK_RING = '#be6b76'
 RULE = re.compile(r'\[%rule ([\w.()]+)\]')
 PHASE = re.compile(r'\[%phase ([\w]+)\]')
 META = re.compile(r'\[%[^]]+\]\s*')
@@ -331,19 +332,19 @@ def svg_image(board, method, rule='', move=None, after_mate=False, black_reply=N
                 if queen == chess.parse_square(lock):
                     for square in (lock, support):
                         s = chess.parse_square(square)
-                        arrows.append(chess.svg.Arrow(s, s, color='#9b1c31'))
+                        arrows.append(chess.svg.Arrow(s, s, color=LOCK_RING))
     if method == 'quarter' and rule.startswith(('4.', '5.')):
         target = None
-        # Keep both fixed lock squares visible throughout preparation. Once
-        # the finishing manoeuvre starts, its moves are the only emphasis.
+        # Include the position before the rook waiting move: both pieces
+        # occupy their lock squares here. Omit the rings from the mate.
         block = quarter_block(board)
-        if not after_mate and rule.startswith('4.') and block:
+        if not after_mate and (rule.startswith('4.') or rule in ('5.R2', '5.F2')) and block:
             _, corner = block
             cx, cy = coordinate(corner)
             dx, dy = (1 if cx == 0 else -1), (1 if cy == 0 else -1)
             for x, y in ((1, 2), (2, 1)):
                 lock = chess.square(cx + dx*x, cy + dy*y)
-                arrows.append(chess.svg.Arrow(lock, lock, color='#9b1c31'))
+                arrows.append(chess.svg.Arrow(lock, lock, color=LOCK_RING))
     if target is not None:arrows.append(chess.svg.Arrow(target,target,color='#256d68'))
     if after_mate:filled[board.king(chess.BLACK)]='#efc6ae'
     rendered=chess.svg.board(board,orientation=chess.WHITE,arrows=arrows,fill=filled,
@@ -618,10 +619,10 @@ def build(spec):
     # A one-move entry case is drawn before its mating move (see above).
     one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
     # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
-    ring_note=(('A green ring marks the king shrink target when the rule uses it. In one-line cage preparation, deep-red rings mark both fixed cage lock squares. The final mating manoeuvre has no target rings.',)*2 if spec['method'] == 'quarter' else
+    ring_note=(('A green ring marks the king shrink target when the rule uses it. Soft red rings mark both fixed cage lock squares during one-line cage preparation and before the rook waiting move, when both pieces occupy them. Mating diagrams have no target rings.',)*2 if spec['method'] == 'quarter' else
                ('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] == 'queen-quarter' else
                ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] in ('half','queen-half') else
-               ('Once the queen reaches its cage lock square, deep-red rings mark that square and the king support mating square. Mating diagrams have no target rings.',)*2 if spec['method'] == 'knight-follow' else
+               ('Once the queen reaches its cage lock square, soft red rings mark that square and the king support mating square. Mating diagrams have no target rings.',)*2 if spec['method'] == 'knight-follow' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
     mate_note=spec['mate_note']+' ' if spec.get('mate_note') else ''
