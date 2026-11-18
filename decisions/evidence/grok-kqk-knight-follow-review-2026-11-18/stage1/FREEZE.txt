@@ -1,0 +1,6 @@
+frozen: 2026-11-18T11:47:05Z
+reviewer: grok grok-4.7 effort high
+session: 28cc3521-a58c-4b23-9b9c-65494b5cdbc2
+prompt: Read prompt.md and instructions.md in this folder, then follow prompt.md.
+other inputs: none
+excluded: Rust target/ build directories

@@ -1,0 +1,42 @@
+{
+  "starts": 800,
+  "success_starts": 800,
+  "all_start_max": 31,
+  "all_start_mean": "6593/400",
+  "cohort_max": 31,
+  "cohort_mean": "6593/400",
+  "failures": {
+    "instruction-gap": 0,
+    "stalemate": 0,
+    "loss of the queen": 0,
+    "non-terminating cycle": 0,
+    "fifty-move draw": 0,
+    "threefold repetition": 0,
+    "other terminal": 0
+  },
+  "deep_red_starts": 0,
+  "deep_red_events": 0,
+  "star_positions": 0,
+  "star_starts": 0,
+  "gap_results": 0,
+  "gap_starts": 0,
+  "repeat_max": 2,
+  "exit_checks": 14405,
+  "exit_holds": 10242,
+  "exit_doubtful": 0,
+  "selector_calls": 3534,
+  "complete": true,
+  "started": "2026-11-18T12:21:11.122083+00:00",
+  "finished": "2026-11-18T12:21:14.248028+00:00",
+  "harness_sha256": "c3bf2c3d344b68ff208f51ee002ab4e01b4bb9502aab69e4a5442dbf1e1d45ab",
+  "hashes": {
+    "instructions": "6477cd7abe830a3485fe456ac93bbdfc8cccd51acfba321e988fe32c017d4d57",
+    "reading": "54c24078e7b6f056863c9d4275c05117aedcfd8d7ef27747e6f34ca38de65567",
+    "source": "0e41d7f99bab494e730ed56d7da27310821cca589006e1a26ef5d6c1551efcc0",
+    "harness_runtime": "c3bf2c3d344b68ff208f51ee002ab4e01b4bb9502aab69e4a5442dbf1e1d45ab",
+    "geom_count": 144508,
+    "valid_count": 144508
+  },
+  "structural_bad": 0,
+  "repeat_fails": 0
+}
