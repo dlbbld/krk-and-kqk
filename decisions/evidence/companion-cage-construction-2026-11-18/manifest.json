@@ -1,0 +1,17 @@
+{
+  "example_and_checker_commit": "2ee95d41527283698e93cbacbce84196ec79ee49",
+  "production_source_commit": "d4e7626abde8d8d2a0d09d5213c85c7a88d1bc6d",
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "checker_hash_form": "Git blob bytes, LF",
+  "checker_sha256": {
+    "tools/checks/half_companion_complete_games.py": "2791389e84e7508f6f366e802d641be9a1d49a4a2eb2266ff76ff8e926634893",
+    "tools/checks/quarter_companion_construction.py": "802b20f5f1c1574fbcacc1e56b927c83244684d5370ad4487f3619397664b464",
+    "tools/checks/illustrated_guides_check.py": "a7ff4b018e971c0d081ed01100577f1f8a4fcdaaf16318c977fa1c76c00d1be9"
+  },
+  "evidence_sha256": {
+    "half-features.json": "a91a947d48501abf4696c2b0e8e87facf8b67c088c5f769bd7af75e9fe92b744",
+    "quarter-features.json": "8f6ed610de32e8d63eb93e886d0743588203d6e757a9c51c5814f476081bff7b",
+    "all-games.json": "ac4daca23a923c08e6baa5870f915761e1dcacb0fddddd9979dbe140670ab2a3"
+  },
+  "execution": "Ubuntu/WSL"
+}

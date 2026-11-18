@@ -2,6 +2,26 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Companion construction and lock-square emphasis, 2026-11-18
+
+Daniel requested that the half-board main game first send the rook to a
+king-free edge line, then a corner, building the cage on move three. The
+quarter-board main game must start unconnected and without a cage, connect
+without already creating a cage, and build later. Use a larger first cage and
+show the direct rook shrink after Black moves away, with our king staying put,
+as well as the two-move shrinking manoeuvre. For each method, the file game
+must be the exact rank/file transpose of the rank game.
+
+In the KRK quarter-board companion, show both fixed cage lock squares in deep
+red throughout one-line cage preparation, distinct from earlier green target
+rings. Remove target rings in the final mating manoeuvre so its moves are the
+focus. These are example and presentation changes, with no playing-rule change.
+Daniel also requested removing the rule maps from the current companions:
+they are verification checklists, not teaching material for the player.
+Keep rule coverage in the checking tools. Preserve the frozen companions.
+The [construction record](decisions/companion-cage-construction-2026-11-18.md)
+records the revised games and verification.
+
 ## Complete companion games and guarded-rook plan, 2026-11-18
 
 Daniel requested simplifying the KRK half-board companion to one complete

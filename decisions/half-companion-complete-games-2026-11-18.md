@@ -1,5 +1,11 @@
 # Two complete half-board walkthroughs - 2026-11-18
 
+This records the twelve-move examples and checker at commit
+`a477c9c75fd62c998d4966b2ff5924adb17f333d`. The current files have since been
+revised to show three-move construction; see the
+[replacement construction record](companion-cage-construction-2026-11-18.md).
+The results below describe the retained earlier snapshot, not the revised games.
+
 Daniel requested a simpler companion: one rank-play game and one file-play
 game, beginning without a cage and covering the ordinary rules within each
 game. Show Black's mate-trap refusal as a variation, then continue the main

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "exact_transpose": true,
+  "games": {
+    "rank": {
+      "white_moves": 18,
+      "opening_rules": [
+        "1.3",
+        "2.3",
+        "2.2"
+      ],
+      "first_cage_move": 3,
+      "first_cage_area": 24,
+      "direct_rook_shrink_move": 5,
+      "area_after_direct_shrink": 20,
+      "king_stays_put_for_direct_shrink": true,
+      "all_reduction_and_preparation_rules": true,
+      "rook_guarded_after_connection_until_final_mate": true
+    },
+    "file": {
+      "white_moves": 18,
+      "opening_rules": [
+        "1.3",
+        "2.3",
+        "2.2"
+      ],
+      "first_cage_move": 3,
+      "first_cage_area": 24,
+      "direct_rook_shrink_move": 5,
+      "area_after_direct_shrink": 20,
+      "king_stays_put_for_direct_shrink": true,
+      "all_reduction_and_preparation_rules": true,
+      "rook_guarded_after_connection_until_final_mate": true
+    }
+  },
+  "controller_output": "source\tf22ca3c8c77ccf8d\n2 illustrated games; 36 White choices and their rule labels match the current controllers"
+}
