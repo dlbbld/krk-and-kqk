@@ -10,7 +10,7 @@ with gzip.open(records_path,'rt') as stream:
  for line in stream:
   row=json.loads(line);records+=1
   assert row['record_type']=='paired_state'
-  assert all(x.startswith(('Raw rule mismatch','Normalized rule mismatch')) for x in row['mismatches']),row['mismatches']
+  assert all(x.startswith('Rule number mismatch') for x in row['mismatches']),row['mismatches']
   for candidate in row['candidates']:
    if not candidate['norm_rule_matched']:
     key=candidate['author_normalized_rule']+' <- '+candidate['indep_rule']
