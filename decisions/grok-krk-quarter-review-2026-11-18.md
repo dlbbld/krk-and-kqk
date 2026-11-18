@@ -244,20 +244,21 @@ or that 2.2 then always has a move; keep "onto" for a square the king must
 reach and write "one square towards" otherwise; say what a player does if a
 move that requires a Black reply ends the game. The last case did not occur.
 
-## For Daniel's decision
+## Daniel's decision
 
-Nothing was changed. No finding changes a move, and none is reached in play.
+The review changed nothing. No finding changes a move, and none is reached in
+play.
 
-- **"Onto" in 3.3, 3.4, 4.R4 and 4.F4.** Leave as it is, or say that the
+Daniel decided on 2026-11-18 that the three sentences stay as they are:
+
+- **"Onto" in 3.3, 3.4, 4.R4 and 4.F4.** Unchanged. On the author's graph the
   named square is always one step away.
-- **2.3.** Leave as it is, or reword "Otherwise the rook is on our king's
-  file".
-- **The quarter cage's corner in 3.1, 4.R1, 4.F1, 5.R1 and 5.F1.** Leave as
-  it is, or say that a valid quarter cage always exists there.
+- **2.3.** "Otherwise the rook is on our king's file" is unchanged. When 2.3
+  selects a move, the rook is always on our king's rank or file.
+- **The quarter cage's corner in 3.1, 4.R1, 4.F1, 5.R1 and 5.F1.** Unchanged.
+  A valid quarter cage always exists where these rules are checked.
 
-A wording change to the playing instructions would change the reviewed text.
-The gate then asks either for a renewed review or for a recorded reason why
-this review still applies.
+The playing instructions are therefore still the reviewed text.
 
 ## Retained evidence
 

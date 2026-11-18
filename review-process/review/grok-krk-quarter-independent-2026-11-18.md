@@ -26,8 +26,8 @@ without a resume message or clarification.
 - **Findings:** no failure in play. Three main wording points, none reached
   in play: the king "onto" a line in 3.3, 3.4, 4.R4 and 4.F4; "Otherwise the
   rook is on our king's file" in 2.3; and the quarter cage's corner in 3.1,
-  4.R1, 4.F1, 5.R1 and 5.F1 when no cage exists. They are open for Daniel's
-  decision. Nothing was changed.
+  4.R1, 4.F1, 5.R1 and 5.F1 when no cage exists. Daniel decided on
+  2026-11-18 that the three sentences stay as they are. Nothing was changed.
 
 The [permanent record](../../decisions/grok-krk-quarter-review-2026-11-18.md)
 holds the inputs, the isolation account, the results, all findings with the

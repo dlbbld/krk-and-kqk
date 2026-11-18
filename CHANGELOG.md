@@ -76,9 +76,9 @@
   instruction-first at commit `f3520fc`, as one of the two independent
   reviews of the publication gate. Its own program mates from all 175,168
   starts (maximum 36, mean 24.908864633) and equals the author's program on
-  every paired state. Three wording points, none reached in play, are open
-  for Daniel's decision. No instruction changed; publication status is
-  unchanged. See the
+  every paired state. Three wording points, none reached in play, stay as
+  they are by Daniel's decision of 2026-11-18. No instruction changed;
+  publication status is unchanged. See the
   [record](decisions/grok-krk-quarter-review-2026-11-18.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
