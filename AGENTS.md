@@ -106,6 +106,14 @@ Do not claim that a rule is unique, simpler or safe without checking its scope.
 
 ## The review exchange
 
+For Gemini independent reviews, actively supervise and keep Gemini progressing
+through all requested stages until the review is completed, committed and
+pushed. Do not end at a launched background stage or wait for Daniel to ask
+for the next checkpoint. Investigate stalls, preserve partial artifacts/logs,
+and nudge or resume the isolated context when needed. Keep all isolation and
+verification gates. See [the review procedure](docs/instruction-litmus-test.md)
+and the 2026-11-18 standing decision in [PROJECT_DNA.md](PROJECT_DNA.md).
+
 `review-process/` is the correspondence between two assistants, and **nothing
 outside it may depend on a file inside it**. The reviewer writes this round's
 review into `review-process/review/`; the implementer replies in

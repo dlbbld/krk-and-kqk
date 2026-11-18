@@ -2,6 +2,21 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Continuously supervise Gemini reviews, 2026-11-18
+
+Daniel requires the coordinating assistant to keep Gemini moving through an
+independent review until the requested exhaustive checks, final comparison,
+assessment, commit and push are complete. Launching a detached process is not
+completion: do not end the turn at a checkpoint and leave the remaining stages
+waiting for Daniel to ask again. Actively monitor execution, advance completed
+stages promptly and follow up when Gemini stalls. Inspect tool/process progress
+and saved files to distinguish a long computation from a hang. If stalled,
+preserve partial artifacts and logs, then nudge or resume the same isolated
+review context with a focused next action. Record interruptions and retries.
+Maintain input isolation, source freezes and honest verification; urgency does
+not waive those requirements. Report an actual external blocker promptly.
+See the [review procedure](docs/instruction-litmus-test.md).
+
 ## Gemini quarter-board and Knight Follow follow-up, 2026-11-17
 
 Daniel approved the supported editorial improvements from both high-level
