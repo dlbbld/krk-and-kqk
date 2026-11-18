@@ -89,3 +89,24 @@ independently enumerates legal boards using python-chess, confirms exact
 domain equality with the 144,508 CSV rows and recomputes the sum and maximum.
 The same isolated reviewer is assessing only its own committed results and
 replaying its longest witness. Author comparison remains a later stage.
+
+## Independent assessment and author disclosure
+
+The [independent assessment](evidence/gemini-kqk-knight-follow-review-2026-11-18/independent-assessment/manifest.json)
+was frozen in `54826f047905df665418b6d865b547519f1ea8a5` before author
+exposure. It reconciles the initial findings and retains the chess/context
+errata. Its longest-witness replay checks each White choice, selecting rule,
+Black reply and successor memory. A coordinator rerun from committed source
+also passes: 32 White moves, 63 plies, checkmate. This witness check and the
+complete graph measurement have distinct scopes. The transition graph was
+not serialized; complete per-start outcomes, summary, logs and witness were.
+
+Only then were the exact candidate source and source-verified production
+graph supplied for code-aware comparison. Argon read part of this material
+before returning `RESOURCE_EXHAUSTED`/HTTP 429 on 2026-11-18 at 17:31 UTC.
+The [partial snapshot](evidence/gemini-kqk-knight-follow-review-2026-11-18/argon-comparison-partial/manifest.json)
+was committed before switching to the standing-approved `gemini-3.8-flash-high`
+fallback with explicit high effort. The same conversation, workspace and
+frozen independent selector/results are preserved. This is one review with
+a model change, not two independent reviews. Flash is preparing a separate
+comparator and controls; no complete comparison verdict is claimed yet.

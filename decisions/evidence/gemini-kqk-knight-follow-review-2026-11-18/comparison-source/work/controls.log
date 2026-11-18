@@ -1,0 +1,11 @@
+[PASS] control_01_success_real_selector
+[PASS] control_02_failing_choice_not_hidden_by_mate
+[PASS] control_03_queen_loss_and_instruction_gap
+[PASS] control_04_cycle_in_memory_state
+[PASS] control_05_twofold_vs_threefold_white_turn_distinct_memories
+[PASS] control_06_twofold_vs_threefold_black_turn_distinct_memories
+[PASS] control_07_branching_twofold_not_false_threefold
+[PASS] control_08_cached_ancestor_audit_propagation
+[PASS] control_09_boundary_halfmove_counts
+[PASS] control_10_all_start_undefined_when_failing_even_if_exhaustive
+ALL 10 MEASUREMENT HARNESS CONTROLS PASSED.
