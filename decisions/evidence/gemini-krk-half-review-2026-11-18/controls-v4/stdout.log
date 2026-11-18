@@ -1,0 +1,61 @@
+================================================================================
+RUNNING PRODUCTION CONTROLS ON MEASUREMENT HARNESS V4 (SCALABLE SHARED GRAPH)
+Initial Process RSS: 23.01 MB
+================================================================================
+
+--- Control 1: Focused King-Guard Controls on krk_v3.py ---
+Negative control (Kc4, Ra1, Kb6): candidates = ['Ra8', 'Rh1'], rules = ['1.4', '1.4']
+Positive control (Kb4, Ra1, Kb6): candidates = ['Ra5'], rules = ['1.1']
+Control 1: PASS (King-guard negative and positive controls verified)
+
+--- Control 2: Equivalent Output: v4 vs v3 on Small Roots ---
+Root: k7/1R6/K7/8/8/8/8/8 w - - 0 1
+  v3: success=True, L=3, reason=None
+  v4: success=True, L=3, reason=None
+Root: 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+  v3: success=True, L=24, reason=None
+  v4: success=True, L=24, reason=None
+Control 2: PASS (v4 bitmask propagation matches v3 output exactly)
+
+--- Control 3: Game 2 Start Outcome (corrected_v3 vs revised_v2) ---
+corrected_v3: success=True, L=18, witness=['Ra8 (1.4)', 'Kc6', 'Ra5 (1.1)', 'Kd6']
+revised_v2:   success=False, reason=loss_of_rook, witness=['Ra5 (1.1)', 'Kxa5', '[loss_of_rook]']
+Control 3: PASS (Game 2 cleanly succeeds under corrected_v3; v2 failure preserved independently)
+
+--- Control 4: Synthetic Shared-Subgraph Repetition (Chain of 2 vs 3) ---
+Chain of 2: success=True, has_second_rep=True
+Chain of 3: success=False, failure_reason=threefold_repetition
+Control 4: PASS (Chain of 2 is audit event; chain of 3 is threefold repetition failure)
+
+--- Control 5: Shared-Ancestor Audit Propagation & Prefix Reconstruction ---
+Root A on-demand prefix: ['Ra1-c1', 'Kh1-g1']
+Root B on-demand prefix: ['Rb1-c1', 'Kh1-g1']
+Control 5: PASS (Flags propagate backward; witness prefixes reconstructed on demand)
+
+--- Control 6: All Three Selector Scopes Executed Independently ---
+Scope 1 (original_krk_v1): success=True, L=27
+Scope 2 (revised_krk_v2):   success=True, L=27
+Scope 3 (corrected_krk_v3): success=True, L=27
+Control 6: PASS (All three selector scopes independently executed and labeled)
+
+--- Control 7: Replay Verification of Longest Line Witness ---
+Replay verified: 47 plies ending in checkmate (24 White moves)
+Control 7: PASS (Replay verified)
+
+--- Control 8: Bounded Benchmark on 500 Starts (Memory & Speed) ---
+500 Roots Evaluated:
+  Nodes Interned in Shared Graph: 16284
+  Build Time:    4.39s
+  Analysis Time: 0.11s
+  Total Time:    4.50s
+  RSS Before:    47.26 MB | RSS After: 75.26 MB
+Control 8: PASS (Benchmark demonstrates bounded memory and sub-minute runtime)
+
+--- Control 9: Incomplete Run Handling in measure_full_v4.py ---
+Control 9: PASS (Derived start counts and incomplete specifications verified)
+
+================================================================================
+ALL CONTROLS PASSED SUCCESSFULLY.
+Final Process RSS: 75.26 MB
+Results saved to /work/control_output_v4.json
+================================================================================
