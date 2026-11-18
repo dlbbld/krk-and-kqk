@@ -1,8 +1,9 @@
 from pathlib import Path
 import json,subprocess,sys,shutil
 r=Path('/home/danie/independent-reviews/gemini-2026-11-18-krk-half');c=r/'coordinator'
-label,promptfile=sys.argv[1:]
-assert json.loads((c/'status.json').read_text()).get('exit_code')==0
+label,promptfile=sys.argv[1:3]
+previous=json.loads((c/'status.json').read_text())
+assert previous.get('exit_code')==0 or ('--recover' in sys.argv[3:] and 'exit_code' in previous)
 assert not (c/(label+'-prompt.txt')).exists()
 prompt=Path(promptfile).read_text()
 for name in ('status.json','launch-command.json','run.py'):
