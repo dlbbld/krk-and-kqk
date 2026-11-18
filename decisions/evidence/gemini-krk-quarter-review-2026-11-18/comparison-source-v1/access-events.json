@@ -1,0 +1,2495 @@
+[
+  {
+    "event": "init",
+    "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+    "init": {
+      "model": "gemini-4-argon-high",
+      "cwd": "/work",
+      "tools": [
+        "ask_custom_permission",
+        "ask_permission",
+        "ask_question",
+        "browser_click_element",
+        "browser_drag_pixel_to_pixel",
+        "browser_get_dom",
+        "browser_get_network_request",
+        "browser_input",
+        "browser_list_network_requests",
+        "browser_mouse_down",
+        "browser_mouse_up",
+        "browser_move_mouse",
+        "browser_press_key",
+        "browser_refresh_page",
+        "browser_resize_window",
+        "browser_scroll",
+        "browser_scroll_dom",
+        "browser_select_option",
+        "browser_subagent",
+        "call_mcp_tool",
+        "capture_browser_console_logs",
+        "capture_browser_screenshot",
+        "click_browser_pixel",
+        "command_status",
+        "define_subagent",
+        "delete_knowledge",
+        "execute_browser_javascript",
+        "find_by_name",
+        "finish",
+        "generate_image",
+        "grep_search",
+        "invoke_subagent",
+        "list_browser_pages",
+        "list_dir",
+        "list_permissions",
+        "list_plugin_accounts",
+        "list_resources",
+        "manage_inbox",
+        "manage_subagents",
+        "manage_task",
+        "multi_replace_file_content",
+        "notebook_edit",
+        "notebook_execution",
+        "open_browser_url",
+        "read_browser_page",
+        "read_resource",
+        "read_url_content",
+        "replace_file_content",
+        "run_command",
+        "run_workflow",
+        "schedule",
+        "search_marketplace",
+        "search_web",
+        "sed_file",
+        "send_command_input",
+        "send_message",
+        "view_file",
+        "wait",
+        "wait_5_seconds",
+        "write_to_file"
+      ],
+      "permission_mode": "proceed-in-sandbox"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 210,
+      "state": "DONE",
+      "step_type": "user_input"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 211,
+      "state": "DONE",
+      "step_type": "system_message",
+      "duration_seconds": 0.000964948
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 212,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 5.028170231
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 213,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/03-compare.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 213,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 0.488653404,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/03-compare.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 214,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "ls -la /work/author-comparison"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 214,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 0.853068504,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "ls -la /work/author-comparison"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 215,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 5.67876106
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 216,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/build-identity.json"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 216,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 1.089883435,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/build-identity.json"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 217,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/build.log"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 217,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 1.057543456,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/build.log"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 218,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/input-hashes.json"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 218,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 0.93834893,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/input-hashes.json"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 219,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "find /work/author-comparison/source -maxdepth 4 -type f && zcat /work/author-comparison/author-graph.tsv.gz | head -n 40"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 219,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 2.232216543,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "find /work/author-comparison/source -maxdepth 4 -type f && zcat /work/author-comparison/author-graph.tsv.gz | head -n 40"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 220,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 4.992808392
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 221,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/krk/quarter.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 221,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 0.635948617,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/krk/quarter.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 222,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/bin/support/measurement.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 222,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 0.608698564,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/bin/support/measurement.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 223,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/bin/krk_daniel.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 223,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 0.643594147,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/bin/krk_daniel.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 224,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/core.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 224,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 0.585029117,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "Path": "/work/author-comparison/source/src/core.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 225,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 5.023957178
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 226,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "EndLine": 849,
+          "Path": "/work/author-comparison/source/src/krk/quarter.rs",
+          "StartLine": 795
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 226,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "read_file",
+      "duration_seconds": 0.39951956,
+      "tool_info": {
+        "name": "read_file",
+        "parameters": {
+          "EndLine": 849,
+          "Path": "/work/author-comparison/source/src/krk/quarter.rs",
+          "StartLine": 795
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 227,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 48.876122122
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 228,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "python3 -c 'import gzip, hashlib, json; h=hashlib.sha256(); \nwith gzip.open(\"/work/author-comparison/author-graph.tsv.gz\",\"rb\") as f:\n    while c:=f.read(65536): h.update(c)\nbi=json.load(open(\"/work/author-comparison/build-identity.json\"))\nprint(\"uncompressed sha256:\", h.hexdigest())\nprint(\"build-identity     :\", bi[\"graph_sha256\"])\nprint(\"match:\", h.hexdigest()==bi[\"graph_sha256\"])'"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 228,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 2.847400953,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "python3 -c 'import gzip, hashlib, json; h=hashlib.sha256(); \nwith gzip.open(\"/work/author-comparison/author-graph.tsv.gz\",\"rb\") as f:\n    while c:=f.read(65536): h.update(c)\nbi=json.load(open(\"/work/author-comparison/build-identity.json\"))\nprint(\"uncompressed sha256:\", h.hexdigest())\nprint(\"build-identity     :\", bi[\"graph_sha256\"])\nprint(\"match:\", h.hexdigest()==bi[\"graph_sha256\"])'"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 229,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 141.866916071
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 230,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 230,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 1.973951281,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 231,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 49.590439237
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 232,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 232,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 31.315749856,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 233,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 233,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 24.489379997,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 234,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 234,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 19.040004009,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 235,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 235,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 13.0432624,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 236,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 236,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 12.559803662,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 237,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 237,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 10.49752644,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 238,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 80.590990287
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 239,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/test_comparison_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 239,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 2.362078581,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/test_comparison_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 240,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 5.9064418100000005
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 241,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_controls.py | tee /work/comparison-controls-output.log | grep -E '^(===|\\[PASS\\])'\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 241,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 2.367202898,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_controls.py | tee /work/comparison-controls-output.log | grep -E '^(===|\\[PASS\\])'\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 242,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 6.323207205
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 243,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 243,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 2.317683946,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 244,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 9.141725366
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 245,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 245,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 2.027969769,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/test_comparison_controls.py"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 246,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 6.031960889
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 247,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_controls.py | tee /work/comparison-controls-output.log | grep -E '^(===|\\[PASS\\])' && sha256sum /work/comparison.py /work/test_comparison_controls.py /work/krk_quarter_board.py /work/author-comparison/author-graph.tsv.gz /work/author-comparison/build-identity.json\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 247,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 3.2267335839999998,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "bash -c \"ulimit -v 6291456 && python3 /work/test_comparison_controls.py | tee /work/comparison-controls-output.log | grep -E '^(===|\\[PASS\\])' && sha256sum /work/comparison.py /work/test_comparison_controls.py /work/krk_quarter_board.py /work/author-comparison/author-graph.tsv.gz /work/author-comparison/build-identity.json\""
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 248,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 35.491634356
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 249,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison-plan.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 249,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 1.4315518790000001,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/comparison-plan.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 250,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 8.036480509
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 251,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison-plan.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 251,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "edit_file",
+      "duration_seconds": 1.495526426,
+      "tool_info": {
+        "name": "edit_file",
+        "parameters": {
+          "Path": "/work/comparison-plan.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 252,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 13.73054652
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 253,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/access-comparison.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 253,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "write_file",
+      "duration_seconds": 2.243091443,
+      "tool_info": {
+        "name": "write_file",
+        "parameters": {
+          "Path": "/work/access-comparison.md"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 254,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 4.187644625
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 255,
+      "state": "ACTIVE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "sha256sum /work/krk_quarter_board.py /work/measure_krk.py /work/comparison.py /work/test_comparison_controls.py /work/comparison-plan.md /work/access-comparison.md /work/author-comparison/source/src/bin/support/measurement.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 255,
+      "state": "DONE",
+      "step_type": "tool",
+      "tool_name": "run_command",
+      "duration_seconds": 0.660949278,
+      "tool_info": {
+        "name": "run_command",
+        "parameters": {
+          "CommandLine": "sha256sum /work/krk_quarter_board.py /work/measure_krk.py /work/comparison.py /work/test_comparison_controls.py /work/comparison-plan.md /work/access-comparison.md /work/author-comparison/source/src/bin/support/measurement.rs"
+        }
+      }
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "ACTIVE",
+      "step_type": "agent_response"
+    }
+  },
+  {
+    "event": "step_update",
+    "step_update": {
+      "conversation_id": "fb0e8e54-1a7a-4e6d-b7e4-0b81fc3e277c",
+      "step_index": 256,
+      "state": "DONE",
+      "step_type": "agent_response",
+      "duration_seconds": 10.105080564
+    }
+  }
+]
