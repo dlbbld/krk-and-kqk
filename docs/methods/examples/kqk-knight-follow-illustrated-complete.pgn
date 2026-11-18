@@ -1,0 +1,38 @@
+[Event "Knight Follow: edge-file preparation, following and the complete king approach"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.18"]
+[Round "?"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/1Q6/8/3K4/8/2k5/8 w - - 0 1"]
+[SetUp "1"]
+[Source "f22ca3c8c77ccf8d"]
+[SourceCommit "e4ac72ab49ccfd1b098e4d55c4f52ca4e8ad6f29"]
+[WhiteMoveCount "11"]
+[RulesCovered "1.2 1.1 2.1 3.6 3.5 3.4 4.1 4.2"]
+
+{ One complete game: first reach a king-free edge file, then build and shrink the cage, wait with the king, follow and restore knight distance, and approach the support mating square diagonally then straight. }
+1. Qa6
+{ [%rule 1.2] [%phase 1] No queen move builds a valid quarter cage. Qb3 would allow ...Kxb3, while our king d4 blocks the diagonal to e3. Go to the king-free a-file with Qa6. After ...Kb3 there is still no valid cage; resume construction. }
+1... Kb3 2. Qc6
+{ [%rule 1.1] [%phase 1] Now Qc6 builds a valid quarter cage with corner a1: files a-c and ranks 1-6, including the queen boundaries. Our king d4 is outside it. The queen does not need a corner move. After Black's reply, proceed to phase two. }
+2... Kb4 3. Qc5+
+{ [%rule 2.1] [%phase 2] Shrink once as far as possible with Qc5, reducing the same-corner cage from 18 to 15 squares. Our king d4 guards c5. After Black replies, begin following. }
+3... Kb3 4. Kd5
+{ [%rule 3.6] [%phase 3] The queen c5 is a knight's move from Black's king b3, but no queen rule supplies a move. Make a king waiting move to d5, outside the cage. Black replies ...Ka4. }
+4... Ka4 5. Qb6
+{ [%rule 3.5] [%phase 3] Our queen c5 is at knight distance from Black's king a4. Follow with Qb6, again a knight's move from a4, keeping the valid cage with corner a1. Black then moves to a3. }
+5... Ka3 6. Qb5
+{ [%rule 3.4] [%phase 3] After ...Ka3, the queen b6 is no longer at knight distance. Restore it with Qb5, keeping a valid quarter cage with corner a1. Black replies ...Ka2. }
+6... Ka2 7. Qb4
+{ [%rule 3.4] [%phase 3] Restore knight distance again with Qb4. This is a queen cage lock square for a1, so the target cage is reached: Black has only a1 and a2. The support mating square is c2 and the mating square is b2. }
+7... Ka1 8. Kc4
+{ [%rule 4.1] [%phase 4] The queen stays on b4. Our king d5 shares neither the rank nor the file of the support mating square c2. Step diagonally towards it to c4, staying outside the cage. }
+8... Ka2 9. Kc3
+{ [%rule 4.1] [%phase 4] Our king now shares the c-file with the support mating square c2. Step straight along that file to c3. The target stays c2. }
+9... Ka1 10. Kc2
+{ [%rule 4.1] [%phase 4] Take the second straight step to c2, the support mating square. The full approach is d5-c4-c3-c2: one diagonal step, then two straight steps. Our king now guards b2. }
+10... Ka2 11. Qb2#
+{ [%rule 4.2] [%phase 4] Our king is on the support mating square c2. Move the queen to the mating square b2: Qb2 is checkmate. }
+1-0

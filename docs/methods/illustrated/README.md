@@ -48,7 +48,9 @@ the current cage. A green ring marks the current approach or waiting target
 only when the selected rule uses that target. In KRK quarter-board one-line
 cage preparation, deep-red rings mark both fixed cage lock squares; target
 rings disappear for the final mating manoeuvre. All boards keep White at the
-bottom. The captions always state Black's reply and distinguish a mating task
+bottom. In Knight Follow, deep-red rings mark the occupied queen cage lock
+square and the king support mating square; mating diagrams omit both rings.
+The captions always state Black's reply and distinguish a mating task
 from the ordinary phase rules.
 
 The full game title appears only on the game's first page. Continuation pages
@@ -84,9 +86,12 @@ connection rules 1.4 and 1.2, and the one-move mates 5.R1 and 5.F1.
 It ends with the longest defence of 36 White
 moves, shown as one diagram and the complete line with the rule of each move. Knight Push has four main games,
 two showing a one-line cage followed by phase four, and one entry case for
-4.4. Knight Follow has three main games. The first shows the king's route
-c3-b4-b5-b6: a diagonal step, then two straight steps to the fixed support
-mating square. Its seven entry cases show the inversions
+4.4. Knight Follow has one complete eleven-move main game: no one-move cage
+construction is available, so the queen first reaches the king-free a-file.
+It builds on move 2 and shrinks on move 3. A king waiting move, following and
+restoring knight distance lead to the target cage. The king's final route
+d5-c4-c3-c2 has one diagonal step followed by two straight steps to the fixed
+support mating square. Its seven entry cases show the inversions
 3.2 and 3.3, the king detour in 4.1, 2.1 mating from a target cage that is
 already on the board, a valid quarter cage that exists after Black's reply to
 1.2, two moves that make the smallest quarter cage in 2.1, and a 3.4 move
@@ -110,10 +115,10 @@ construction route and Black attacks another. Its first three decisions show
 the edge-to-corner-to-cage sequence, followed by a diagram of the resulting
 cage; the accompanying PGN continues through mate. The rook games likewise
 explain why their first direct construction or connection is unavailable.
-Knight Follow's third game starts from the same kind of problem and is
-illustrated move by move: an unsafe square and our own king prevent the first
-construction, and the queen goes to an edge line and a corner before it builds
-the quarter cage.
+Knight Follow's complete game starts from the same kind of problem: an unsafe
+square and our own king prevent the first construction. It shows the edge-file
+preparation without needing a corner move. The earlier three walkthroughs,
+including the edge-and-corner route, remain as checked PGNs in the collection.
 
 Example selection should expose the problem each preparatory or exceptional
 rule solves, as well as covering its label. Distinguish blocked routes, unsafe
@@ -156,6 +161,7 @@ python3 tools/checks/illustrated_guides_check.py --controller target/wsl-tests/i
 python3 tools/checks/companion_walkthrough_features.py --controller target/wsl-tests/illustrated-game-moves --output target/companion-walkthrough-features.json
 python3 tools/checks/half_companion_complete_games.py --controller target/wsl-tests/illustrated-game-moves --output target/half-complete-games.json
 python3 tools/checks/quarter_companion_construction.py --controller target/wsl-tests/illustrated-game-moves --output target/quarter-construction.json
+python3 tools/checks/knight_follow_complete_game.py --controller target/wsl-tests/illustrated-game-moves --output target/knight-follow-complete.json
 python3 tools/doc_gates.py
 ```
 

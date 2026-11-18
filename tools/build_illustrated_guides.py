@@ -120,9 +120,7 @@ SPECS = [
               'when no queen rule supplies a move, our king makes a waiting move. '
               'Following, together with the edge and corner moves, reaches the target cage, where Black is confined to two neighbouring edge squares. '
               'Our king then walks towards the support mating square, and the queen mates.',
-         main=[('kqk-knight-follow-illustrated-diagonal-straight', 'The king approaches diagonally, then straight'),
-               ('kqk-knight-follow-illustrated-follow', 'Build, shrink once and follow to the target cage'),
-               ('kqk-knight-follow-illustrated-interior', 'An interior queen, a waiting move and the corner finish')],
+         main=[('kqk-knight-follow-illustrated-complete', 'Prepare, build, follow and mate')],
          extras=[('kqk-knight-follow-illustrated-edge-rank', '3.2: invert from an edge rank'),
                  ('kqk-knight-follow-illustrated-edge-file', '3.3: invert from an edge file'),
                  ('kqk-knight-follow-illustrated-king-detour', '4.1: go around the target cage'),
@@ -133,12 +131,12 @@ SPECS = [
                  ('kqk-knight-follow-illustrated-edge-file-follow', '3.4: restore knight distance and continue phase three', 2)],
          longest=('kqk-knight-follow-illustrated-longest', 'The longest defence: 32 White moves'),
          mate_note='In a mating diagram the mated king\'s square is light orange instead.',
-         overview_game=2,
-         overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
-                   (3, 'Follow at knight distance', 'The queen is a knight\'s move away from Black\'s king, and the quarter cage holds.'),
+         overview_game=1,
+         overview=[(3, 'Build and shrink', 'After reaching the a-file, the queen builds the cage, then shrinks it.'),
+                   (4, 'Prepare to follow', 'Our king has made a waiting move. After Black\'s reply, the queen is at knight distance and follows with Qb6.'),
                    (7, 'Reach the target cage', 'The queen is on a queen cage lock square. King support and mate follow.')],
-         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages. An existing target cage does not bypass phase two: shrink it first if it can be made smaller. The overview checkpoints come from Game 2.',
-         rule_note='Game 1 shows the finishing king route c3-b4-b5-b6: one diagonal step, then two straight steps to the fixed support mating square. The three main games together show ten of the twelve rules. The short entry cases add both edge inversions, the king step around the target cage and phase two before an existing target cage. Three more show a valid quarter cage that exists after Black\'s reply to 1.2, two moves that make the smallest quarter cage, and a 3.4 move after which phase three continues.',
+         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages. An existing target cage does not bypass phase two: shrink it first if it can be made smaller. The overview checkpoints come from the complete game below.',
+         rule_note='One complete game shows the whole plan. No queen move can build a cage at the start: first reach the king-free a-file, then build on move 2 and shrink on move 3. A king waiting move, following and restoring knight distance lead to the target cage. The finishing king route d5-c4-c3-c2 has one diagonal step and two straight steps. The short entry cases show additional situations.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; in phase 3, our queen follows Black\'s king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.'),
     dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
@@ -317,6 +315,22 @@ def svg_image(board, method, rule='', move=None, after_mate=False, black_reply=N
     filled={s:('#c0d7d2' if (s%8+s//8)%2==0 else '#e3eeeb') for s in shading(board,method,rule)}
     arrows=[] if after_mate or move is None else [chess.svg.Arrow(move.from_square,move.to_square,color='#bc6525')]
     target=None if after_mate else marked_target(board,method,rule,move)
+    if method == 'knight-follow':
+        target = None
+        mating_move = after_mate
+        if not after_mate and move is not None:
+            after = board.copy(stack=False)
+            after.push(move)
+            mating_move = after.is_checkmate()
+        block = quarter_block(board, True)
+        if not mating_move and block:
+            _, corner = block
+            queen = pieces(board)[1]
+            for lock, support in KNIGHT_PUSH_TABLE[chess.square_name(corner)]:
+                if queen == chess.parse_square(lock):
+                    for square in (lock, support):
+                        s = chess.parse_square(square)
+                        arrows.append(chess.svg.Arrow(s, s, color='#9b1c31'))
     if method == 'quarter' and rule.startswith(('4.', '5.')):
         target = None
         # Keep both fixed lock squares visible throughout preparation. Once
@@ -590,7 +604,7 @@ def build(spec):
     ring_note=(('A green ring marks the king shrink target when the rule uses it. In one-line cage preparation, deep-red rings mark both fixed cage lock squares. The final mating manoeuvre has no target rings.',)*2 if spec['method'] == 'quarter' else
                ('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] == 'queen-quarter' else
                ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] in ('half','queen-half') else
-               ("A green ring marks the support mating square during our king's phase-four approach.",)*2 if spec['method'] == 'knight-follow' else
+               ('Once the queen reaches its cage lock square, deep-red rings mark that square and the king support mating square. Mating diagrams have no target rings.',)*2 if spec['method'] == 'knight-follow' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
     mate_note=spec['mate_note']+' ' if spec.get('mate_note') else ''
