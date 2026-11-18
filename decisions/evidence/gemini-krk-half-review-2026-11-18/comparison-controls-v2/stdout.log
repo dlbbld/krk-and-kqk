@@ -1,0 +1,60 @@
+================================================================================
+STARTING COMPARISON CONTROLS V2 SUITE (10 ENGINE INTEGRATION CONTROLS)
+================================================================================
+Loaded 242840 author nodes and their edges in 3.37s. RSS: 390.06 MB
+
+[Control 1] Real Baseline Positive Fixture (Engine Invocation)...
+  PASS: Baseline paired state matches completely (2 candidate variants, 9 replies, 0 FEN errors).
+
+[Control 2] Missing White Candidate Variant Detection (Engine Invocation)...
+  PASS: Engine detected missing candidate variant: Missing candidate variant: move=c1h1 rule=1.2 Reach a king-free edge line
+
+[Control 3] Extra White Candidate Variant Detection (Engine Invocation)...
+  PASS: Engine detected extra candidate variant: Extra candidate variant: move=c1c7 rule=1.2
+
+[Control 4] Same-Move / Different-Memory Variant Detection (Engine Invocation)...
+  PASS: Engine detected same-move with wrong successor memory as variant mismatch.
+
+[Control 5] Omitted Black Reply Detection (Engine Invocation)...
+  PASS: Engine detected omitted reply: Extra Black replies on c1c8: ['b3b4']
+
+[Control 6] Same-Memory Wrong Destination FEN Detection (Engine Invocation)...
+  PASS: Engine detected successor FEN mismatch despite compatible memory: Successor FEN mismatch after c1c8 b3a3 -> node 2632: author='2R5/8/8/8/k7/8/8/K7 w - - 0 1' vs expected='2R5/8/8/8/8/k7/8/K7 w - - 2 2'
+
+[Control 7] Wrong Continuation / Manoeuvre Memory Detection (Engine Invocation)...
+  PASS: Engine detected corrupted continuation rule: Missing candidate variant: move=c1c8 rule=1.2 Reach a king-free edge line
+
+[Control 8] Terminal Outcome Mismatch Detection (Engine Invocation)...
+  PASS: Clean terminal outcome verified (1 matches); extraneous reply on mate caught (1 mismatches).
+
+[Control 9] Missing / Incorrect Root & L(s) Correspondence (Engine Invocation)...
+Verifying full root-set correspondence across all starts...
+Verifying full root-set correspondence across all starts...
+  PASS: Successfully detected root L(s) mismatch (1) and missing author root (1).
+
+[Control 10] Real Manoeuvre Fixtures, Both-Direction Branching, & Bounded Traversal...
+Loaded 242840 author nodes and their edges in 3.30s. RSS: 1073.31 MB
+Strict build identity verified: runtime f22ca3c8c77ccf8d matches exactly.
+Loading independent per-start results from /work/independent-results/full-corrected-v4/per-start.jsonl.gz...
+Loaded 175168 results in 1.52s.
+Verifying full root-set correspondence across all starts...
+Root check: 175168 / 175168 L(s) matches.
+Beginning paired-state comparison across 50 roots...
+
+================================================================================
+COMPARISON V2 FINISHED: Paired States: 6573 in 19.13s | RSS: 1101.19 MB
+Starts: 50 | Unique author nodes covered: 6571 / 242840
+Candidate variant mismatches: missing=0, extra=0
+Rule label mismatches: raw=6573, normalized=371
+Terminal outcome matches: 71 / 71 (mismatches: 0, stalemates: 0)
+Black reply matches: 24177 / 24177
+Successor FEN mismatches: 0 | Memory mismatches: 0
+Root L(s) matches: 175168 / 175168
+Summary written to /tmp/tmp2kq83foe/smoke-summary-v2.json
+States written to /tmp/tmp2kq83foe/smoke-states-v2.jsonl
+================================================================================
+  PASS: Bounded 50-root traversal completed cleanly (6573 paired states, 6571 author nodes, 0 variant errors, 0 FEN errors, 0 memory errors, 6573 documented depth-2 rule differences) in 19.13s.
+
+================================================================================
+ALL 10 COMPARISON CONTROLS V2 PASSED CLEANLY (Results saved to /work/comparison_control_output_v2.json)
+================================================================================

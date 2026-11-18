@@ -167,3 +167,31 @@ an incomplete memory parser and coverage test. The same context was immediately
 resumed with a focused request for separate corrected checker files and real
 fault-injection controls. The interruption record and exact follow-up prompt
 are retained; neither selector nor the playing instructions were changed.
+
+The [revised comparator](evidence/gemini-krk-half-review-2026-11-18/comparison-v2/manifest.json)
+was committed as `8baca5866e8d5eb693388b964defc61716ce9707` before full
+execution. Gemini's controls caught and corrected its new root-enumeration
+error (checking the wrong king) and a faulty manoeuvre fixture. The
+[coordinator control replay](evidence/gemini-krk-half-review-2026-11-18/comparison-controls-v2/manifest.json)
+passed all ten controls from that exact source. These include actual engine
+invocations with missing/extra candidates, a same-move wrong-memory variant,
+an omitted Black reply, a same-memory wrong destination board, a wrong
+continuation, an invalid terminal edge, and root/length mutations. Some
+manoeuvre assertions exercise the mapping helper rather than a complete game;
+the exhaustive traversal remains necessary.
+
+A further [500-root coordinator check](evidence/gemini-krk-half-review-2026-11-18/comparison-smoke-v2/manifest.json)
+covered 12,594 paired states and 49,583 Black replies, with no missing/extra
+candidate variants, destination, memory, reply or terminal discrepancies.
+There were 982 normalized selecting-rule differences in that bounded scope.
+This was a bounded validation, not the final comparison. Every one of the
+175,168 independent per-start lengths matched the corresponding author root.
+
+The revised checker keeps raw rule-name strings separate from normalized
+numeric labels. Author strings contain descriptive names while reviewer
+strings often contain only numbers, so raw-string mismatches alone are not
+semantic disagreements. The normalized R2/R3 and F2/F3 differences must still
+be reported. Its `is_complete_run` flag by itself checks root iteration only;
+full coverage must also establish all author nodes covered and no unmatched
+candidate variants, replies, destinations, memories or terminal edges. The
+final assessment is asked to use those actual counts, not that flag alone.

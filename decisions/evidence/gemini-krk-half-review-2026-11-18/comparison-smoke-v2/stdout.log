@@ -1,0 +1,20 @@
+Loaded 242840 author nodes and their edges in 3.04s. RSS: 391.39 MB
+Strict build identity verified: runtime f22ca3c8c77ccf8d matches exactly.
+Loading independent per-start results from /work/independent-results/full-corrected-v4/per-start.jsonl.gz...
+Loaded 175168 results in 1.07s.
+Verifying full root-set correspondence across all starts...
+Root check: 175168 / 175168 L(s) matches.
+Beginning paired-state comparison across 500 roots...
+
+================================================================================
+COMPARISON V2 FINISHED: Paired States: 12594 in 21.19s | RSS: 446.44 MB
+Starts: 500 | Unique author nodes covered: 12497 / 242840
+Candidate variant mismatches: missing=0, extra=0
+Rule label mismatches: raw=12760, normalized=982
+Terminal outcome matches: 83 / 83 (mismatches: 0, stalemates: 0)
+Black reply matches: 49583 / 49583
+Successor FEN mismatches: 0 | Memory mismatches: 0
+Root L(s) matches: 175168 / 175168
+Summary written to /work/comparison-summary.json
+States written to /work/comparison-states.jsonl
+================================================================================
