@@ -36,7 +36,7 @@ retain their original wording.
 
 | Method | Gemini | Grok |
 | --- | --- | --- |
-| KRK half-board | [Complete, 2026-11-18](gemini-krk-half-review-2026-11-18.md), candidate `8cd7d8c8` | New instruction-first review still in progress, confirmed by Daniel in this discussion. |
+| KRK half-board | [Complete, 2026-11-18](gemini-krk-half-review-2026-11-18.md), candidate `8cd7d8c8` | [Complete, 2026-11-18](grok-krk-half-review-2026-11-18.md), candidate `737b6eb8`. In progress when this record was written. |
 | KRK quarter-board | [Complete, 2026-11-18](gemini-krk-quarter-review-2026-11-18.md), candidate `c9922e39` | [Complete, 2026-11-18](grok-krk-quarter-review-2026-11-18.md), candidate `f3520fc3`. |
 | KQK Knight Follow | [Complete, 2026-11-18](gemini-kqk-knight-follow-review-2026-11-18.md), candidate `db07505a` | [Complete, 2026-11-18](grok-kqk-knight-follow-review-2026-11-18.md), candidate `063a1e81`. |
 
@@ -48,6 +48,14 @@ Daniel then confirmed that a new instruction-first review exists but is
 not yet finished. **Leave the overall two-independent-review milestone
 pending until that review is completed.** The high-level report is not
 substituted for it.
+
+**Update, later on 2026-11-18.** Grok's instruction-first review of KRK
+half-board is complete; the table above links its record. Its candidate
+`737b6eb8` already has the exit-state clarification, so Grok read the current
+wording of that paragraph. Gemini and Grok have now each completed an
+instruction-first review of all three article methods. Reconciling the
+reviewed versions with the final publication candidate, the other gate items
+and Daniel's readiness decision remain open.
 
 Daniel accepts the 2026-11-18 exit-state clarification as preserving the
 completed reviews. It describes the position after Black's reply, or

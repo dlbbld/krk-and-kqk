@@ -17,9 +17,9 @@ mentioned when relevant. Reader feedback is welcome for future revisions.
 Readability and interpretation still require review.
 
 The independent-review evidence and other publication requirements remain
-in force. The overall two-AI review milestone awaits the new Grok half-board
-review; the descriptive exit-state clarification is accepted as preserving
-completed reviews.
+in force. Gemini and Grok have each completed an instruction-first review of
+the three article methods (2026-11-18); the descriptive exit-state
+clarification is accepted as preserving completed reviews.
 
 ## The eventual record
 
