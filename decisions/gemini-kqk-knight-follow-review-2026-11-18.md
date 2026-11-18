@@ -110,3 +110,33 @@ fallback with explicit high effort. The same conversation, workspace and
 frozen independent selector/results are preserved. This is one review with
 a model change, not two independent reviews. Flash is preparing a separate
 comparator and controls; no complete comparison verdict is claimed yet.
+
+## Comparison preparation and controls
+
+After several minutes of exploratory graph probes without a saved comparator,
+the coordinator preserved a separate snapshot and resumed the same context
+with a focused file-saving request. The comparator and original thirteen
+controls were frozen as `c28bd3b1978108300deedb4a03a43acf411e5c91` before
+full execution. Preparation corrected data-structure assumptions, phase
+normalization, fixtures and a compressed/uncompressed graph-hash mismatch.
+The independent selector was not changed. Its 200-root smoke comparison
+covered 681 paired states and 2,888 Black replies/successor memories with no
+behavioral discrepancy. The two domain warnings describe its limited scope.
+
+The coordinator reran all thirteen original tests successfully from Git.
+Some positive controls exercise helpers, and original test 13 checks grouping
+only. The separately frozen additional suite (`2b98f8634484eb8e6ac593b004853abd97160764`)
+closes the latter scope gap by injecting a second candidate with the same
+move and a semantically wrong successor memory through the real traversal:
+160 paired states, 284 successor comparisons and 22 detected memory mismatches.
+It also detects a changed root length and a corrupted runtime header with
+consistent graph-hash metadata. The latter is a wrong-header control, not
+a missing-header control. The coordinator's actual three-test rerun passed;
+see [the verified execution](evidence/gemini-kqk-knight-follow-review-2026-11-18/additional-controls-verified/manifest.json).
+An earlier invocation merely listed test names and is not used as control
+evidence.
+
+The complete comparison is running from the exact committed comparator,
+with a flag requiring coverage of every author node. Matching aggregates
+alone will not establish equivalence; the recorded state, candidate, reply,
+board, memory, rule and root-value counts determine the final scope.
