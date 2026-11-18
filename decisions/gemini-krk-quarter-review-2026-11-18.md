@@ -185,6 +185,14 @@ them away. Raw checker hashes below are for LF bytes, not runtime identities.
 | Comparator v1, imported by v2 | `dd439e85cf3147664b445a312596286e5f5c8c7aeeffa89420ab8df1e6d90fac` |
 | Comparator v2 | `0aa9a7a5b63f9738951ead231e9eb9369946d976056cbf4db9d43e9cfb8615eb` |
 
+Final retention verification at commit
+`8c4dc8259833ae0a9c3c166bf9a123266501ed3d` checked 348 files across 16
+snapshots against Git and reconstructed 306 cited execution inputs: all
+hashes matched. The documentation dependency/link gate passed, as did all
+24 documentation-gate tests. Diff whitespace checking reports a trailing
+blank line in the verbatim reviewer `games.md`; that frozen artifact is
+preserved rather than normalized after its hashes were recorded.
+
 The final publication candidate still requires its applicable review and
 verification gates. This completed development review does not certify later
 edits or replace the other required independent assessment.
