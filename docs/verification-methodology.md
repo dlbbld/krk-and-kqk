@@ -173,4 +173,5 @@ This is computational verification over a specified finite domain. Do not
 describe it as proof-assistant-certified formal verification. Natural-language
 interpretation, the supplied models and the checking programs remain explicit
 parts of the justification. The checks do not establish ease of learning or
-practical playability; practical usability has not been tested.
+usability across players. Daniel has separately play-tested the three article
+methods himself; broader testing with other players has not yet been conducted.

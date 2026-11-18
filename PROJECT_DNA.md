@@ -2,6 +2,35 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Author play-testing and review status, 2026-11-18
+
+Daniel clarified that he has personally played through the three article
+methods and tested their usability. Describe this as author play-testing,
+with broader testing by other players not yet conducted. The blanket statement
+"practical usability has not been tested" omits that experience and is no
+longer the prescribed wording. This supersedes the earlier wording requirements
+below and in the 2026-10-29 publication policy. No participant count beyond
+the author, test protocol, position coverage or measured human results is supplied.
+
+Present the methods as proposals for human play, supported by computational
+verification and the author's own practice. Broader feedback is welcome;
+Daniel may invite other players to try them and use their feedback in a
+later version. Do not turn that intention into a completed external trial,
+or claim demonstrated ease, learnability or suitability for a wider audience.
+State the scope once in an appropriate overview or limitations section;
+do not repeat a negative usability disclaimer on every companion page.
+Keep historical reviews, evidence and release records unchanged.
+
+Daniel accepts the later descriptive exit-state clarification as preserving
+the completed reviews: it adds no playing action or player check. Record
+review dates and actual input versions transparently; do not imply a reviewer
+saw later wording. After checking the inventory, Daniel confirmed that the
+new Grok KRK half-board instruction-first review is still in progress.
+Leave the overall two-independent-AI-review milestone pending until it is
+completed. This discussion does not request a release, submission or
+publication-readiness certification. See the
+[status and presentation record](decisions/author-play-testing-and-review-status-2026-11-18.md).
+
 ## Exit-state clarification for the three article methods, 2026-11-18
 
 Daniel approved clarifying the shared exit-state definition in KRK half-board,

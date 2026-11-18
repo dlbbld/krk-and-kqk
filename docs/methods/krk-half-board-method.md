@@ -12,7 +12,8 @@ and however Black replies.
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
-average club player, though practical usability has not been tested.
+average club player. I have played through and tested the method myself;
+broader testing with other players has not yet been conducted.
 
 Text introduced by **Note** provides explanation outside the playing
 instructions.
@@ -1048,7 +1049,7 @@ has a maximum of 37 White moves; 47 belongs to the 0.6.0 core. The unchanged
 31-move bound belongs to the rank/file switching variant, which is not part
 of these instructions.
 The means above average each legal start's longest permitted line; they are
-not measurements of human play. Practical usability has not been tested.
+not measurements of human play.
 
 When execution is authorised:
 

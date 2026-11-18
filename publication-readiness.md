@@ -10,9 +10,21 @@ evidence; it is not a completed publication-readiness review.
 and a mandatory human-practice record are no longer publication requirements.
 Present complete human-readable, human-understandable mating instructions with
 computational verification for the stated starting-position domain. Do not claim
-easy learning, memorisation or practical playability; state that practical
-usability has not been tested. Readability and instruction clarity still require
-review. All other requirements below remain in force.
+demonstrated easy learning or memorisation for a wider audience. On 2026-11-18
+Daniel clarified that he has personally play-tested the three article methods;
+broader testing with other players has not yet been conducted. This replaces
+the blanket "practical usability has not been tested" wording. Present them
+as proposals for human play with computational verification and author practice,
+and invite feedback for future revisions. State the scope where it is useful,
+without repeating a disclaimer on every companion page. Readability and
+instruction clarity still require review. The other requirements remain in force.
+
+Daniel accepts the later descriptive exit-state clarification as preserving
+the completed reviews (2026-11-18). Record the actual reviewed versions and
+the basis for carrying their evidence forward. He subsequently confirmed that
+the new Grok KRK half-board review is still in progress; the overall two-AI
+review milestone remains pending. See the
+[current status record](decisions/author-play-testing-and-review-status-2026-11-18.md).
 
 Since 2026-10-14, clearly labelled development releases are permitted without
 this evidence, as [PROJECT_DNA.md](PROJECT_DNA.md) records. Their technical
@@ -151,7 +163,8 @@ Each reviewer must address all three questions:
 
 Full-domain success and agreement between implementations do not establish
 practical usability. Review the player's obligations explicitly even when every
-permitted line mates; practical usability remains untested and unclaimed.
+permitted line mates. Author play-testing and broader player studies are
+different evidence and must be described with their actual scope.
 
 For both reviewers record the verdict on each question, the evidence, all findings,
 their resolution and any re-review. A general statement that the method looks
@@ -164,9 +177,11 @@ Human practice or trials with chess players are optional; their absence does
 not block publication under the narrower scientific claim adopted on 2026-10-29.
 If observations are included, state who practised, what they read, positions
 tried, assistance and limitations. Do not describe AI play, AI opinions or an
-informal expert conversation as a practical usability study. State that practical
-usability has not been tested; do not advertise easy learning, remembering or
-playing, or demonstrated suitability for beginners.
+informal expert conversation as a practical usability study. Acknowledge Daniel's
+reported author play-testing; do not invent a protocol or measured outcomes.
+Broader testing with other players has not yet been conducted. Feedback may
+inform later versions. Do not advertise demonstrated easy learning, remembering
+or playing, or suitability for beginners across a wider audience.
 
 Maintain a short list of simplification questions and their disposition. Include
 unique queen moves, redundant conditions, phase-specific corner handling, cage
@@ -191,8 +206,9 @@ scientific publication and its stated claims; learner certification is not sough
 
 Record separate outcomes for AI reviewer 1, AI reviewer 2, claim-scope review,
 simplification, technical verification and manuscript/attribution preparation.
-Record practical usability as untested and not claimed, not as a missing
-mandatory test. Optional human observations do not replace the other evidence.
+Record the scope of author play-testing and any broader player feedback,
+not a missing mandatory human test. Author observations do not replace the
+other evidence.
 Unresolved correctness or instruction-clarity findings block publication.
 Missing evidence stays pending. Record Daniel's readiness decision for the
 identified candidate; do not infer it from an earlier release or a generic request

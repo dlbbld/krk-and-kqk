@@ -51,8 +51,11 @@ or publication-readiness announcement, read:
 On 2026-10-29 Daniel removed practical tests by chess players and mandatory
 human practice as publication requirements. Present complete human-readable,
 human-understandable instructions with computational verification for their
-stated domain. Practical usability is untested: do not advertise easy learning,
-remembering or playing, or learner validation. Readability and player obligations
+stated domain. Daniel clarified on 2026-11-18 that he has play-tested the
+three article methods himself; broader testing by other players has not yet
+been conducted. State that scope where relevant, without repeating a negative
+disclaimer on every page. Do not advertise demonstrated easy learning,
+remembering or playing for a wider audience. Readability and player obligations
 still require review. Keep the other gate requirements and the exact-candidate
 decision; this change does not itself certify publication readiness.
 
@@ -83,10 +86,10 @@ not require deleting or rewriting existing public releases.
 
 Since 2026-10-14 Daniel permits clearly labelled **development releases**: a
 version tag and GitHub release, not yet cleared for scientific publication.
-State that practical usability has not been tested. Prepare one only
+Describe author play-testing and the absence of broader player testing. Prepare one only
 when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
 technical verification, not the readiness evidence. They must not create an
-archival deposit or imply tested practical usability, and they do not pass
+archival deposit or imply established usability across players, and they do not pass
 the gate. [PROJECT_DNA.md](PROJECT_DNA.md) records the decision and what follows
 from it.
 

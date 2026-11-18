@@ -35,8 +35,11 @@ Current status: **NOT READY FOR FURTHER PUBLICATION**.
 On 2026-10-29 Daniel removed practical tests by chess players and mandatory
 human practice as publication requirements. Present complete human-readable,
 human-understandable instructions, computationally verified for their stated
-domain. Practical usability remains untested; do not advertise easy learning,
-remembering or playing, or learner validation. Keep readability and player-burden
+domain. Daniel clarified on 2026-11-18 that he has play-tested the three
+article methods himself; broader testing by other players has not yet been
+conducted. State this scope once where relevant, without repeated negative
+page disclaimers. Do not advertise demonstrated ease or learnability for a
+wider audience. Keep readability and player-burden
 review, both qualifying independent AI reviews and the remaining evidence gate.
 This narrows the claims; it does not certify a publication candidate.
 

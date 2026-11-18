@@ -13,7 +13,10 @@ exact playing instructions remain authoritative; the companions add no rule.
 | KQK quarter-board | [Illustrated guide](kqk-quarter-board.md) | [PDF](../../../output/pdf/kqk-quarter-board-illustrated.pdf) |
 | KQK half-board | [Illustrated guide](kqk-half-board.md) | [PDF](../../../output/pdf/kqk-half-board-illustrated.pdf) |
 
-These are development companions. Practical usability has not been tested.
+These are development companions. The three article methods have been
+play-tested by the author; broader testing with other players has not yet
+been conducted. Readers are welcome to try them and share feedback for
+future versions.
 In the walkthroughs and short entry cases, Black's replies are selected to
 illustrate rules, not to claim longest defence or optimal play. The three
 article methods also have separately labelled longest-defence sections.

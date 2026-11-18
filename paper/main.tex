@@ -55,10 +55,10 @@ state, and it checks compliance with the written rules: their order,
 conditions, continuations, phase exits and permitted endings, beyond the
 mating result alone. Instruction-first reviews by independent AI systems
 test whether the written text alone determines the same moves. The reviews
-completed so far examined earlier versions of the texts; the reviews of the
-final texts are still to be done. The
-procedures are human-readable; their practical usability by chess players
-has not been tested and is not claimed.
+are retained with their actual input versions; final publication requires
+reconciling those versions with the submitted text. The
+procedures are proposals for human play, supported by computational
+verification and the author's own play-testing.
 \end{abstract}
 
 \section{Introduction}
@@ -119,15 +119,16 @@ are compared over the stated domain.
 \item An instruction-first review protocol. Independent AI reviewers
   implement each method from the written text alone, before their
   implementation is compared state by state with the author's. The
-  reviews completed so far examined earlier versions of the texts and
-  shaped the present ones; the qualifying reviews of the final texts are
-  pending and are not claimed here.
+  completed reviews are retained with their instruction versions and
+  findings. Their coverage of the final submitted text must be documented.
 \end{enumerate}
 
 \paragraph{Claim scope.}
 The procedures are written to be human-readable and human-understandable.
-Practical usability has not been tested: we do not claim that they are easy
-to learn, remember or play over the board, or that they suit beginners.
+The author has played through and tested the procedures himself. Broader
+testing with other players has not yet been conducted. Reader feedback is
+welcome and may inform future versions. This experience does not establish
+ease of learning, remembering or playing across a wider audience.
 The verification is computational over a finite, stated domain; it is not a
 proof checked by a proof assistant. Its justification includes the reading
 of natural-language instructions, the supplied models and the checking
@@ -551,8 +552,15 @@ version (33 and 15.15 White moves). Its comparison found the same candidate
 moves, rule priorities, Black replies and per-start lengths in all
 536{,}356 paired states. The procedure has since been revised, so this
 review illustrates the protocol and does not cover the present text.
-\todo{report the qualifying reviews of the final candidate for each
-method.}
+The November 2026 review records now include completed Gemini reviews of
+all three methods and Grok reviews of quarter-board and Knight Follow.
+The new Grok half-board review remains in progress. The author accepts the subsequent
+exit-state clarification as descriptive: it explains when an already
+prescribed checkmate ends a phase and adds no playing action or check.
+Review attribution must retain the actual input versions rather than
+implying that a reviewer read later wording.
+\todo{complete the per-method review citations and version reconciliation,
+including the new Grok half-board review when complete, before submission.}
 
 \subsection{Development through review}
 
@@ -654,10 +662,12 @@ every rule label must match the rule the controller applies.
 \label{sec:limits}
 
 \begin{itemize}
-\item \textbf{Usability.} Practical usability by chess players has not
-  been tested. Following the procedures requires recognising defined
+\item \textbf{Usability.} The author's play-testing is experience from one
+  player, rather than evidence of usability across a wider audience.
+  Following the procedures requires recognising defined
   geometric configurations, comparing cage sizes and keeping a small amount
-  of memory; we make no claim about how hard this is for a person.
+  of memory. The difficulty of these tasks for other players remains open
+  to feedback and further testing.
 \item \textbf{Optimality.} The procedures are not optimal. With best play
   KRK never needs more than 16 moves to mate and KQK never more than 10;
   the procedures' longest permitted lines are 37, 36 and 32 moves.

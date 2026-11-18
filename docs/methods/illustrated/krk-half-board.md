@@ -4,7 +4,7 @@ Build a fence. Keep it. Drive Black to the edge.
 
 [Printable PDF](../../../output/pdf/krk-half-board-illustrated.pdf) | [Exact playing instructions](../krk-half-board-method.md)
 
-Development companion. Practical usability has not been tested. These examples explain the existing instructions and add no playing rule.
+Development companion. These examples explain the existing instructions and add no playing rule.
 
 ## See the plan
 

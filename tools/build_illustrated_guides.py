@@ -447,7 +447,7 @@ def page(c,spec,label,number):
     c.drawString(36,h-28,spec['title'].upper())
     c.setFont('Helvetica',8);c.setFillColor(colors.HexColor(MUTED));c.drawRightString(w-36,h-28,label)
     c.setStrokeColor(colors.HexColor('#d7dfdc'));c.line(36,33,w-36,33)
-    c.setFont('Helvetica',7.5);c.drawString(36,21,'Development companion | Practical usability has not been tested')
+    c.setFont('Helvetica',7.5);c.drawString(36,21,'Development companion')
     c.drawRightString(w-36,21,str(number))
 
 
@@ -559,7 +559,7 @@ def build(spec):
     rel='images/'+spec['key']+'/'
     lines=[f'# {spec["title"]}: an illustrated companion','',spec['subtitle'],'',
            f'[Printable PDF](../../../output/pdf/{spec["key"]}-illustrated.pdf) | [Exact playing instructions](../{spec["instruction"]})','',
-           'Development companion. Practical usability has not been tested. These examples explain the existing instructions and add no playing rule.','',
+           'Development companion. These examples explain the existing instructions and add no playing rule.','',
            '## See the plan','',spec['idea'],'',spec['phases'],'',
            '| '+ ' | '.join(x[1] for x in overview)+' |','| --- | --- | --- |',
            '| '+' | '.join(f'![{x[1]}]({rel+x[0]})' for x in overview)+' |',
@@ -621,7 +621,7 @@ def build(spec):
     # Printable copy: fixed grids prevent detached captions or split diagrams.
     pdf_path=PDFS/(spec['key']+'-illustrated.pdf')
     c=canvas.Canvas(str(pdf_path),pagesize=A4,invariant=1)
-    c.setTitle(spec['title']+' - illustrated companion');c.setSubject('Development examples; practical usability untested')
+    c.setTitle(spec['title']+' - illustrated companion');c.setSubject('Development examples of the playing instructions')
     w,h=A4;page_no=1
     page(c,spec,'The plan',page_no)
     paragraph(c,escape(spec['title']),36,h-65,w-72,27,31,bold=True)
@@ -639,7 +639,7 @@ def build(spec):
     y-=paragraph(c,'Each walkthrough diagram is <b>before White\'s decision</b>. <b>Orange:</b> White\'s move. <b>Thin blue:</b> Black\'s following reply. These are successive moves. The final diagram shows the position <b>after checkmate</b>, with no reply arrow.'+one_move_note,36,y,w-72,10.3,14)+10
     y-=paragraph(c,'Pale shading marks the current cage. '+escape(mate_note)+ring_note[1]+' All boards keep White at the bottom.',36,y,w-72,10.3,14)+10
     y-=paragraph(c,escape(spec['scope']),36,y,w-72,10.3,14)+10
-    paragraph(c,'The exact instruction document remains authoritative. These examples introduce its plan and illustrate choices; they add no rule. Practical usability has not been tested.',36,y,w-72,9.5,13,color=MUTED)
+    paragraph(c,'The exact instruction document remains authoritative. These examples introduce its plan and illustrate choices; they add no rule.',36,y,w-72,9.5,13,color=MUTED)
     c.showPage()
 
     card_width=(w-72-22)/2

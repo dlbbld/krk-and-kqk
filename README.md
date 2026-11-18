@@ -19,7 +19,7 @@ Start with the [illustrated companions](docs/methods/illustrated/README.md);
 all six methods have one. Each
 has an overview, rule-labelled games with diagrams, short entry cases where
 needed, annotated PGNs and a printable PDF. The companions illustrate the
-existing instructions; practical usability has not been tested.
+existing instructions.
 
 **Publication readiness: NOT READY FOR FURTHER PUBLICATION.** Development and
 instruction refinement continue. Releases remain development releases and do
@@ -31,8 +31,10 @@ are not a publication requirement.
 
 The publication scope is complete mating procedures expressed as human-readable,
 human-understandable instructions, computationally verified for their stated
-starting-position domain. **Practical usability has not been tested.** We do
-not claim that the methods are easy to learn, remember or play.
+starting-position domain. The three article methods are proposals for human
+play and have been play-tested by the author. Broader testing with other
+players has not yet been conducted. Feedback is welcome and may inform later
+versions; ease of learning or playing across a wider audience is not established.
 
 Knight Push is a development method that started as a copy of Knight Follow
 from release 0.5.0. Its controller, geometry, legality helpers, tests,
@@ -54,7 +56,7 @@ whole written material without program or results and compares its result
 files with the author's graph; it is a development check, defined for KRK
 half-board so far.
 
-Current release: [0.7.0 — Three article methods, refined instructions](CHANGELOG.md#070--three-article-methods-refined-instructions--2026-11-16), a development release; practical usability has not been tested.
+Current release: [0.7.0 — Three article methods, refined instructions](CHANGELOG.md#070--three-article-methods-refined-instructions--2026-11-16), a development release.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |

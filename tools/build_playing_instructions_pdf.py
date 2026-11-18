@@ -88,7 +88,7 @@ def footer(canvas, doc):
     canvas.setStrokeColor(colors.HexColor('#b0b0b0'))
     canvas.line(45, 39, A4[0] - 45, 39)
     canvas.setFont('Aptos', 8)
-    canvas.drawString(45, 26, 'Development draft | Practical usability untested')
+    canvas.drawString(45, 26, 'Development draft')
     canvas.drawRightString(A4[0] - 45, 26, str(doc.page))
     canvas.restoreState()
 

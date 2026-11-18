@@ -12,7 +12,8 @@ and however Black replies.
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
-average club player, though practical usability has not been tested.
+average club player. I have played through and tested the method myself;
+broader testing with other players has not yet been conducted.
 
 Text introduced by **Note** provides explanation outside the playing
 instructions.
@@ -578,5 +579,4 @@ The [verification methodology](../verification-methodology.md) describes the
 quarter-board checks of complete candidate sets, the corner mating task's remembered
 sequence step, 3.2's pending rook step, phase exits and the direct mate after a waiting
 move. This explanation gives the plan and crucial cases, not a separate
-formal proof. The companion's examples are not a practical usability study;
-practical usability has not been tested.
+formal proof. The companion's examples illustrate the procedure.

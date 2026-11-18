@@ -9,12 +9,16 @@ Daniel revised the scope on 2026-10-29: practical testing by chess players is
 not a publication requirement. Present complete mating procedures expressed
 as human-readable, human-understandable instructions, with computational
 verification for every legal White-to-move starting position in the stated
-domain and under the stated assumptions. Practical usability has not been
-tested. Do not claim easy learning, remembering or playing, or demonstrated
-suitability for beginners. Readability and interpretation still require review;
-these do not establish practical usability. Optional practice observations
-must state their limits. The two qualifying independent AI reviews and the
-other publication requirements remain in force.
+domain and under the stated assumptions. Daniel clarified on 2026-11-18 that
+he has personally play-tested the three article methods; broader testing
+with other players has not yet been conducted. Present them as proposals
+for human play, with feedback welcome for later revisions. This author
+experience does not establish ease, learnability or suitability for beginners
+across a wider audience. Readability and interpretation still require review.
+The independent-review evidence and other publication requirements remain
+in force. The overall two-AI review milestone awaits the new Grok half-board
+review; the descriptive exit-state clarification is accepted as preserving
+completed reviews.
 
 ## The eventual record
 
@@ -55,8 +59,8 @@ contribution to assess against prior work. Do not assert first-ever novelty
 without that comparison, or give an exact review-round count without checking
 the history. Keep code-aware development review distinct from the qualifying
 independent instruction-first reviews. Report finite-domain computational
-verification accurately; do not imply proof-assistant certification or tested
-practical usability.
+verification accurately; do not imply proof-assistant certification or
+established usability across players. Acknowledge the author's play-testing.
 
 ## arXiv
 

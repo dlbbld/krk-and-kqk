@@ -36,9 +36,13 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   KQK Knight Follow review of commit `db07505a` is
   [complete](decisions/gemini-kqk-knight-follow-review-2026-11-18.md), with
   all 144,508 starts successful and zero full-comparison discrepancies.
-  Other required
-  independent reviews remain outstanding. Previous reviews do not cover this
-  change. Daniel authorized
+  Grok's [quarter-board](decisions/grok-krk-quarter-review-2026-11-18.md)
+  and [Knight Follow](decisions/grok-kqk-knight-follow-review-2026-11-18.md)
+  reviews are also complete. Daniel confirmed that the new Grok half-board
+  review is still in progress; leave the overall two-AI milestone pending.
+  He accepts the descriptive exit-state clarification as preserving completed
+  reviews. The [status record](decisions/author-play-testing-and-review-status-2026-11-18.md)
+  distinguishes this from final publication readiness. Daniel authorized
   development integration before that review; publication readiness remains
   gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
 - [ ] At the final publication candidate, repeat whole-method verification on
@@ -59,8 +63,8 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   fresh measured figures for these three methods, and the verification framework is in
   the same article. Its open items are listed there:
   author details, verified references and the novelty comparison, final
-  candidate figures and archive DOI, two qualifying independent reviews per
-  method, and the AI-assistance disclosure. The draft is not a submission
+  candidate figures and archive DOI, completion of the Grok half-board review
+  and per-method review citations, and the AI-assistance disclosure. The draft is not a submission
   candidate.
 
 ## Remaining review wording
@@ -77,14 +81,11 @@ for all six methods.
 The half-board walkthrough shows the changing king approach square and the
 waiting rook's inward step. These are explanatory materials, not practical
 usability trials.
-- [ ] Obtain renewed instruction-first review of KRK quarter-board's explicit
-  corner-mating task adopted on 2026-10-30. It replaces delegated tactical
-  solving while keeping the calls in rules 1.1 and 2.1 and forward-only phases.
-  Technical verification and illustrated examples accompany the implementation;
-  this does not establish practical usability or clear the publication gate.
-  The [2026-11-18 Gemini review](decisions/gemini-krk-quarter-review-2026-11-18.md)
-  covers this task in candidate `c9922e39`; reconcile the required independent
-  evidence against the final publication candidate before closing this gate.
+The renewed instruction-first reviews of KRK quarter-board's explicit
+corner-mating task are complete through
+[Gemini](decisions/gemini-krk-quarter-review-2026-11-18.md) and
+[Grok](decisions/grok-krk-quarter-review-2026-11-18.md). Final-candidate
+reconciliation remains part of the publication gate.
 
 ## Manuscript work preserved from the previous review exchange
 
