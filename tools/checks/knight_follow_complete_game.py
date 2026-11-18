@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import source_digest
 from companion_walkthrough_features import rule, diagonal
-from kqk_knight_document_model import cage, final_cage, queen_moves, guarded, unattacked, TABLE
+from kqk_knight_document_model import cage, final_cage, queen_moves, guarded, unattacked, TABLE, decide, after_white
+from rule_labels import number
 
 
 def pieces(board):
@@ -45,28 +46,47 @@ def main():
     before = cage(*pieces(white[2].parent.board()))
     after = cage(*pieces(white[2].board()))
     assert before and after and before.corner == after.corner
-    assert (len(before.files)*len(before.ranks), len(after.files)*len(after.ranks)) == (56, 48)
-    assert labels.count('3.3') == 2 and labels.count('3.5') == 4
+    assert (len(before.files)*len(before.ranks), len(after.files)*len(after.ranks)) == (48, 42)
+    assert labels.count('3.3') == 1 and labels.count('3.5') == 2
+    assert labels[3] == '3.6' and labels[6] == '3.4'
+    waiting = white[3]
+    assert waiting.move.uci() == 'c2d2'
+    waiting_cage = cage(*pieces(waiting.parent.board()))
+    assert waiting_cage and not waiting_cage.contains(waiting.move.to_square)
     inversions = [n for n in white if rule(n) == '3.3']
-    assert [chess.square_file(n.move.from_square) for n in inversions] == [0, 7]
+    assert [chess.square_file(n.move.from_square) for n in inversions] == [0]
     for node in inversions:
         old = cage(*pieces(node.parent.board()))
         new = cage(*pieces(node.board()))
         assert old and new and old.corner != new.corner
     approach = [n for n in white if rule(n) == '4.1']
-    assert [diagonal(n.move) for n in approach] == [True]*4 + [False]*2
+    assert [diagonal(n.move) for n in approach] == [True]*2 + [False]*2
     k, q, b = pieces(approach[0].parent.board())
     final = final_cage(k, q, b)
     assert final
     support = next(s for lock, s in TABLE[final.corner] if lock == q)
     assert approach[-1].move.to_square == support
     route = [approach[0].move.from_square] + [n.move.to_square for n in approach]
-    assert route == [chess.B1, chess.C2, chess.D3, chess.E4, chess.F5, chess.F6, chess.F7]
+    assert route == [chess.D2, chess.C3, chess.B4, chess.B5, chess.B6]
+    memory = 'start'
     for node in nodes:
         assert node.move in board.legal_moves
+        if board.turn:
+            selected, candidates, continuation = decide(memory, *pieces(board))
+            assert number('knight-follow', selected) == rule(node)
+            assert node.move.uci() in candidates
         board.push(node.move)
+        if not board.turn:
+            memory = after_white(continuation, *pieces(board))
         assert not board.is_repetition(3) and not board.is_fifty_moves()
     assert board.is_checkmate()
+    # Same placement, different history: a fresh start uses 2.1, while the
+    # demonstration arrives with the remembered phase-four continuation.
+    with (path.parent / 'kqk-knight-follow-illustrated-shrink-first.pgn').open(encoding='utf-8') as stream:
+        short = chess.pgn.read_game(stream)
+    assert short.board().board_fen() == white[-1].parent.board().board_fen()
+    assert decide('start', *pieces(short.board()))[:2] == ('A1', ['d7b7'])
+    assert rule(short.next()) == '2.1' and rule(white[-1]) == '4.2'
     line = '\t'.join(('knight-follow', game.headers['FEN'],
                       ','.join(n.move.uci() for n in nodes), ','.join(labels)))
     replay = subprocess.run([str(args.controller.resolve())], input=line+'\n', text=True, capture_output=True)
@@ -75,7 +95,9 @@ def main():
     result = dict(passed=True, runtime_source_identity=source_digest(), white_moves=len(white),
                   initial_construction_unavailable=True, first_move_to_king_free_edge_file=True,
                   corner_move_needed=False, first_cage_move=2, shrink_move=3,
-                  edge_file_inversions=2, inversion_files=['a', 'h'], following_moves=4,
+                  edge_file_inversions=1, inversion_files=['a'], following_moves=2,
+                  king_waiting_move=4, knight_distance_restored_move=7,
+                  written_model_replay_passed=True, target_cage_mate_labels_depend_on_continuation=True,
                   final_king_route=[chess.square_name(s) for s in route],
                   controller_output=replay.stdout.strip())
     args.output.parent.mkdir(parents=True, exist_ok=True)
