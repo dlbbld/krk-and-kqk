@@ -34,3 +34,24 @@ Live WSL directory:
 The coordinator actively supervises each stage through source freezes,
 verification, assessment and the later author comparison. No playing
 instruction or production controller is changed by this review.
+
+## Frozen first stage
+
+The first reading exceeded the provider output limit and triggered an
+automatic retry. After the retry saved only an access record and no reading
+file for several minutes, the coordinator preserved the partial artifacts
+and interrupted the transport. The same isolated conversation resumed with
+a focused request to save small sections incrementally. No method clarification
+was supplied. The complete prose account is frozen in `4d50c1ec` under
+[reading-account](evidence/gemini-kqk-knight-follow-review-2026-11-18/reading-account/manifest.json).
+Its speculative concerns are untested initial findings, not established failures.
+
+The [first stage](evidence/gemini-kqk-knight-follow-review-2026-11-18/first-stage/manifest.json),
+committed as `993a91d0`, retains the independent selector, five games, a saved
+game checker, player-obligation assessment and an erratum correcting initial
+chess/context mistakes. The coordinator reconstructed that committed source
+and replayed the checker without network, profile or credentials. All five
+games and 50 White moves pass, covering all twelve rules; see the
+[replay](evidence/gemini-kqk-knight-follow-review-2026-11-18/first-stage-replay/manifest.json).
+This is bounded evidence. The independent measurement harness and its controls
+are now being prepared with a required stop before exhaustive execution.
