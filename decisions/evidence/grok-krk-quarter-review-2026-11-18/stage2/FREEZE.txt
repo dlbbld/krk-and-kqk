@@ -1,0 +1,6 @@
+frozen: 2026-11-18T01:51:21Z
+reviewer: grok grok-4.7 effort high
+session: 9ba6cdc7-1ddc-4176-9ad7-a5f43a8b9b4a
+prompt: Your first-stage artifacts are saved. Read 02-measure.md in this folder and follow it.
+other inputs: none
+excluded: Rust target/ build directories

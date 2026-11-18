@@ -1,0 +1,35 @@
+pre-run check: 2026-11-17T23:29:01Z to 23:55:48Z (Grok stage one launched 23:56:07Z)
+repo commit: f3520fc3521fa67ebad6c66a6dd41797a031ea4d (origin/codex/post-0.7.0)
+reviewer cannot list /Users/claudecode: ls: /Users/claudecode: Permission denied
+grok sessions dir: ls: /Users/reviewer/.grok/sessions: No such file or directory
+grok memory clear (--all):
+Nothing to clear: no memory files found.
+reviewer files in /tmp and /var/tmp:        0
+earlier workspaces under /Users/reviewer (files):        0
+top-level folders of reviewer: Desktop Documents Downloads Library Movies Music Pictures Public knight-follow knight-push krk-half krk-quarter round2 round3 (the six review folders hold no file)
+method-content scan of reviewer home and temp, regular files only, without Library, .rustup, .cargo/registry, .grok/bundled, .grok/docs, .codex/cache, .codex/plugins; terms: krk_daniel|kqk_daniel|half\.rs|quarter\.rs|knight_approach\.rs|knight_push|cage lock square|waiting move target|King approach square|quarter cage|shrink target
+(no file matched)
+name scan (krk|kqk|half-board|quarter-board|knight follow, any case), all of the home except Library:
+/Users/reviewer/.gemini/config/projects/ae6d3c45-079b-4802-baba-aa7597a8649b.json
+/Users/reviewer/.gemini/config/projects/b507c492-8cfa-479e-be0a-2f4f40a335c6.json
+/Users/reviewer/.gemini/config/projects/d0c9fa8d-28f5-4e65-b431-9e92ebf02b17.json
+/Users/reviewer/.gemini/config/projects/89bd711d-47cd-42f5-95ff-e2215802a362.json
+/Users/reviewer/.gemini/config/projects/66f7c605-2935-4e45-a80e-e91cc9366688.json
+/Users/reviewer/.gemini/antigravity-cli/cache/last_conversations.json
+/Users/reviewer/.codex/cache/remote_plugin_catalog/3573637503744fb4.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/skills/sites/templates/vinext-starter/package-lock.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/assets/pnpm/vinext/pnpm-lock.yaml
+/Users/reviewer/.npm/_cacache/content-v2/sha512/f8/4c/6632cb96d434b82730e90b737181e139b4c83efdea2a1e283add64d6cfcf7e24e6d91397355a6e8a016c23c26b9df7ed9acac7502d09f444ffeb4fd2c828
+(end scan)
+grok: grok 1.0.67 (2fe064390d07)
+grok models: You are logged in with grok.com. Default model: grok-4.7. Available: grok-4.7 (default), grok-4.7-build-fast, grok-4.6
+grok sessions dir after sign-in check: session_search.sqlite
+live checks: 34 of 34 passed on f3520fc (target/live/runs/20261117T233407Z-18214)
+grok: model grok-4.7 effort high, web search disabled, sandbox review
+
+notes:
+- The name-scan matches hold no method text. The .gemini files contain only folder names of earlier, now empty Gemini workspaces of round two; the .codex matches and the npm cache file (dated 23 Oct) are runs of letters in identifiers, lock files and hashes. They were examined on 2026-11-17 and are unchanged.
+- Grok's own log (.grok/logs/unified.jsonl), which named the folders of three earlier workspaces, and its memory-sample folder were archived to pre-run-cleanup/grok-logs-before.tgz and emptied before this check. The empty folders /Users/reviewer/high-level/grok were removed.
+- A high-level run of this method was started by mistake at 23:25:10Z and stopped at 23:26:52Z, before any output. Its workspace and Grok session were archived to /Users/claudecode/review-high-level/krk-quarter-2026-11-18/grok-stopped-archive and removed before this check. That session had read the high-level packet (method document and companion). It shares nothing with this run: new session, no memory file, session folder removed.
+- session_search.sqlite is the empty search index that the sign-in check creates, as on 2026-11-12.
+- The content scan was first run as "grep -r" over everything; it blocked for 26 minutes on a special file, was stopped, and was repeated over regular files only. The two check runs overlapped in this file; the unedited text is pre-run-cleanup/pre-run-check-raw.txt.
