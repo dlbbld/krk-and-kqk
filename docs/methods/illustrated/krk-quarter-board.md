@@ -8,7 +8,7 @@ Development companion. These examples explain the existing instructions and add 
 
 ## See the plan
 
-The king guards the rook while the rook and two board edges confine Black to a rectangle. The rectangle is reduced to one line. The pieces then reach their cage lock squares, leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.
+First connect the king and rook: our king guards the rook. This guard is the central feature of the cage play. Keep the rook guarded while building and reducing the cage and preparing the final mate. The rook and two board edges confine Black to a rectangle. The rectangle is reduced to one line. The pieces then reach their cage lock squares, leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.
 
 Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.
 
@@ -31,7 +31,7 @@ White king a3, rook c5; Black king b1. White to move.
 
 [Download the complete annotated PGN](../examples/krk-quarter-illustrated-rank.pgn)
 
-This complete game takes 19 White moves.
+This complete game takes 19 White moves in the main line.
 
 ### Game 1, move 1: Rb5+
 
@@ -229,7 +229,7 @@ White king c2, rook d4; Black king a3. White to move.
 
 [Download the complete annotated PGN](../examples/krk-quarter-illustrated-file.pgn)
 
-This complete game takes 17 White moves.
+This complete game takes 17 White moves in the main line.
 
 ### Game 2, move 1: Rd1
 

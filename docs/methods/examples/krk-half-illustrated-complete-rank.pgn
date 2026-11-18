@@ -1,0 +1,44 @@
+[Event "Half-board: complete rank play with mate-trap variation"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.18"]
+[Round "?"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/4R3/8/2k5/8/2K5/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "f22ca3c8c77ccf8d"]
+[SourceCommit "a73d303a62998f82babf30f084705c027b58ff76"]
+[WhiteMoveCount "12"]
+[RulesCovered "1.1 2.R1 2.R2 2.R3 2.R4 2.R5 2.R6 2.R7"]
+
+{ Start without a half cage. Build a depth-five rank cage and demonstrate all seven rank-play rules. Black retreats at the mate-trap check in the main line; the refusal variation ends in mate. }
+1. Re4
+{ [%rule 1.1] [%phase 1] No half cage exists initially. Move the rook between the kings to e4. After Black replies, select rank play: the first rank cage has depth five. }
+1... Kd5 2. Rh4
+{ [%rule 2.R3] [%phase 2] Black attacks the rook on e4. Evade along the fence to h4, the edge farthest from Black. Keep rank play. }
+2... Kc6 3. Rh5
+{ [%rule 2.R1] [%phase 2] Tighten the fence from h4 to h5. The destination is safe; the square beyond it is attacked by Black. The rank cage now has depth four. }
+3... Kd6 4. Kd4
+{ [%rule 2.R6] [%phase 2] Determine the king approach square: e4. From c3, move diagonally towards it to d4. The rook keeps the fence. }
+4... Ke6 5. Ra5
+{ [%rule 2.R7] [%phase 2] After Black moves, our king is already on the newly determined approach square d4. Move the rook along the fence to the far edge a5; Black replies ...Kd6. }
+5... Kd6 6. Ra6+
+{ [%rule 2.R4] [%phase 2] The kings on d4 and d6 are in opposition. Check on Black's line. Every legal reply retreats, leaving a smaller rank cage of depth three. }
+6... Kc7 7. Kd5
+{ [%rule 2.R6] [%phase 2] The new approach square is d5. From d4, move straight along the file to d5. Our first two king approach moves have been diagonal, then straight. }
+7... Kb8 8. Rh6
+{ [%rule 2.R2] [%phase 2] The tightening square a7 is attacked by Black on b8. Move the rook along its current fence to h6, the edge farthest from Black. Do not tighten on this move. }
+8... Ka7 9. Kc5
+{ [%rule 2.R6] [%phase 2] Determine the new approach square b5. Move straight from d5 towards it to c5. Black replies ...Kb7, giving the mate-trap checking position. }
+9... Kb7 10. Rh7+
+{ [%rule 2.R5] [%phase 2] Check with the mate trap. If Black refuses the smaller cage with 10...Ka6, follow the variation below to mate. In the main line Black retreats with 10...Ka8, leaving a depth-two rank cage. }
+10... Ka8 ( 10... Ka6 11. Rg7
+{ [%rule 2.R5(1)] [%phase 2] After 10...Ka6, complete the prescribed refusal manoeuvre. The rook is already on the far edge h7, so move it one square inward to g7. Black has only ...Ka5. }
+11... Ka5 12. Ra7#
+{ [%rule 2.R5(2)] [%phase 2] Move the rook onto Black's file. Our king c5 covers b4, b5 and b6: Ra7 is mate. This ends the variation. Return to 10...Ka8 for the main line. }
+) 11. Kb6
+{ [%rule 2.R6] [%phase 2] Return to the main line after 10...Ka8. The cage remains. The approach square is b6; move diagonally from c5 to b6. Black replies ...Kb8. }
+11... Kb8 12. Rh8#
+{ [%rule 2.R4] [%phase 2] The kings on b6 and b8 are in opposition. Check on the edge: Rh8 is mate. }
+1-0

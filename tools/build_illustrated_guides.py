@@ -48,32 +48,30 @@ SPECS = [
               'A check with mate trap either makes Black retreat into a smaller cage or, if Black refuses, allows the prescribed two-move finish: a rook waiting move, then mate. '
               'The mate-trap check itself is not the mating move. '
               'The games show how to build the fence, approach with the king, shrink the cage and complete the mate. Tightening, evading and waiting prepare the checks.',
-         main=[('krk-half-illustrated-both-checks', 'Both checking techniques in one game'),
-               ('krk-half-illustrated-rank', 'Rank play: the horizontal fence'),
-               ('krk-half-illustrated-file', 'File play: the same plan turned sideways'),
-               ('krk-half-illustrated-rank-retreat', 'Rank mate trap: Black retreats'),
-               ('krk-half-illustrated-rank-refusal', 'Rank mate trap: Black refuses to retreat'),
-               ('krk-half-illustrated-file-retreat', 'File mate trap: Black retreats'),
-               ('krk-half-illustrated-file-refusal', 'File mate trap: Black refuses to retreat')],
+         main=[('krk-half-illustrated-complete-rank', 'Rank play: build, shrink and mate'),
+               ('krk-half-illustrated-complete-file', 'File play: build, shrink and mate')],
+         show_variations=True,
          extras=[('krk-half-illustrated-trap-rank', '0.2: stalemate prevention first, although a file cage exists'),
                  ('krk-half-illustrated-trap', '0.1: stalemate prevention with the kings sharing a file'),
                  ('krk-half-illustrated-corner', '1.4: the rook already occupies a corner'),
-                 ('krk-half-illustrated-interior-check', '2.R4: an interior opposition check')],
+                 ('krk-half-illustrated-rank', '1.2 and 1.3: prepare an edge and a corner')],
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
-         overview_game=2,
-         overview=[(3, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now.'),
-                   (8, 'Tighten the fence', 'The rank cage is down to depth two: the rook\'s rank and rank 1.'),
+         overview_game=1,
+         overview=[(1, 'Build the fence', 'The rook separates the kings. Black has replied; choose rank play now. The cage has depth five.'),
+                   (10, 'Shrink with the mate trap', 'Black retreats after the mate-trap check. The rank cage is now down to depth two.'),
                    (12, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
-         scope='These games use the core method and keep the chosen direction. The overview checkpoints come from Game 2.',
+         scope='Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.',
          mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage; any pale squares are that rank or file.',
-         rule_note='Game 1 combines the diagonal-then-straight king approach, an opposition-check shrink and the mate-trap refusal finish. Its move-5 caption and PGN also show the retreat alternative. The following walkthroughs show all seven rules in each direction, including both replies to the mate trap. The short cases add phase zero, rule 1.4 and another interior opposition check.',
+         rule_note='Each of the two games builds a cage and shows all seven rules in its chosen direction. At move 10, first follow the refusal variation to mate; then return to the main line, where Black retreats and play continues to an opposition mate. The first two king approach moves are diagonal, then straight. Short entry cases cover phase zero and alternative cage-building routes.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.',
          phases='Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
     dict(key='krk-quarter-board', method='quarter', title='KRK quarter-board',
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
          instruction='krk-quarter-board-method.md',
-         idea='The king guards the rook while the rook and two board edges confine Black to a rectangle. '
+         idea='First connect the king and rook: our king guards the rook. This guard is the central feature of the cage play. '
+              'Keep the rook guarded while building and reducing the cage and preparing the final mate. '
+              'The rook and two board edges confine Black to a rectangle. '
               'The rectangle is reduced to one line. The pieces then reach their cage lock squares, '
               'leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.',
          main=[('krk-quarter-illustrated-rank', 'Rank finish: from connection to the target cage'),
@@ -431,6 +429,37 @@ def pgn_moves(game):
     return game.accept(chess.pgn.StringExporter(headers=False,variations=False,comments=False,columns=None))
 
 
+def cards_with_variations(game, stem, method, rule_titles):
+    """Show complete Black-reply variations immediately after their checking move."""
+    cards = cards_for(game, stem, method, rule_titles)
+    result = []
+    for card, white in zip(cards, list(game.mainline())[::2]):
+        result.append(card)
+        for index, alternative in enumerate(white.variations[1:], 1):
+            # Preserve the shared prefix and original move numbers when rendering.
+            prefix = []
+            node = white
+            while node.parent is not None:
+                prefix.append(node)
+                node = node.parent
+            branch = chess.pgn.Game()
+            branch.setup(game.board())
+            node = branch
+            for original in list(reversed(prefix)) + [alternative] + list(alternative.mainline()):
+                node = node.add_variation(original.move)
+                node.comment = original.comment
+            reply = white.board().san(alternative.move)
+            shown = cards_for(branch, f'{stem}-variation-{card["number"]}-{index}', method, rule_titles)[card['number']:]
+            for extra in shown:
+                extra['variation'] = f'after {card["number"]}... {reply}'
+                extra['heading'] = f'Variation: {extra["number"]}. {extra["san"]}'
+            result.extend(shown)
+            if card['number'] < len(cards):
+                following = cards[card['number']]
+                following['heading'] = f'Main line: {following["number"]}. {following["san"]}'
+    return result
+
+
 def paragraph(c,text,x,y,width,size=10.2,leading=13.5,color=INK,bold=False,measure=False):
     style=ParagraphStyle('body',fontName='Helvetica-Bold' if bold else 'Helvetica',fontSize=size,
         leading=leading,textColor=colors.HexColor(color),alignment=TA_LEFT,spaceAfter=0)
@@ -499,11 +528,13 @@ def build(spec):
     rule_titles=titles(spec)
     main=[];extras=[];coverage=OrderedDict();metadata=[]
     for i,(stem,label) in enumerate(spec['main'],1):
-        g=load_game(stem);cards=cards_for(g,stem,spec['method'],rule_titles);main.append((g,stem,label,cards))
+        g=load_game(stem)
+        cards=(cards_with_variations if spec.get('show_variations') else cards_for)(g,stem,spec['method'],rule_titles)
+        main.append((g,stem,label,cards))
         for card in cards:
             (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],card['mate'],card['black_move']),encoding='utf-8')
-            coverage.setdefault((card['rule'],card['title']),f'Game {i}, move {card["number"]}')
-        metadata.append({'file':stem+'.pgn','white_moves':len(cards),'role':'main walkthrough'})
+            coverage.setdefault((card['rule'],card['title']),f'Game {i}, '+('variation, ' if card.get('variation') else '')+f'move {card["number"]}')
+        metadata.append({'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),'role':'main walkthrough'})
     for stem,label,*shown in spec['extras']:
         # The diagram shows the first decision, or the one the spec names.
         g=load_game(stem);cards=cards_for(g,stem,spec['method'],rule_titles)
@@ -588,9 +619,10 @@ def build(spec):
             'The important distinction is between a geometric rectangle, a safe construction and a route the queen can actually take. Our own king can obstruct that route. The main games below then illustrate the full rank and file rule lists.','']
     for i,(g,stem,label,cards) in enumerate(main,1):
         lines += [f'## Game {i}: {label}','',start_text(g.board()),'',f'[Download the complete annotated PGN](../examples/{stem}.pgn)','',
-                  f'This complete game takes {len(cards)} White moves.','']
+                  f'This complete game takes {g.headers["WhiteMoveCount"]} White moves in the main line.','']
         for card in cards:
-            lines += [f'### Game {i}, move {card["number"]}: {card["san"]}','',
+            heading=(f'### Game {i}, variation {card["variation"]}: {card["number"]}. {card["san"]}' if card.get('variation') else f'### Game {i}, move {card["number"]}: {card["san"]}')
+            lines += [heading,'',
                 f'**Phase {card["phase"]} - {card["rule"]}: {card["title"]}.**','',
                 f'![{spec["title"]}, game {i}, move {card["number"]}; '+('after checkmate' if card['mate'] else 'White to move')+f']({rel+card["image"]})','',
                 card['why'],'',('**After White\'s move: checkmate.**' if card['mate'] else f'Black replies **{card["number"]}... {card["black"]}**.'),'']
@@ -661,7 +693,9 @@ def build(spec):
         c.showPage()
     for game_no,(g,stem,label,cards) in enumerate(main,1):
         for offset in range(0,len(cards),4):
-            page_no+=1;page(c,spec,f'Game {game_no} | moves {offset+1}-{min(offset+4,len(cards))}',page_no)
+            group=cards[offset:offset+4]
+            suffix=' (with variation)' if any(card.get('variation') for card in group) else ''
+            page_no+=1;page(c,spec,f'Game {game_no} | moves {min(card["number"] for card in group)}-{max(card["number"] for card in group)}'+suffix,page_no)
             if offset==0:
                 paragraph(c,escape(f'Game {game_no}: '+label),36,h-54,w-72,14,17,bold=True)
                 paragraph(c,escape(start_text(g.board())),36,h-77,w-72,9,12,color=MUTED)

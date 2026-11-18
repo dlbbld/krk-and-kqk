@@ -50,17 +50,14 @@ from the ordinary phase rules.
 The full game title appears only on the game's first page. Continuation pages
 keep the small game-number/move-range header for orientation.
 
-The half-board guide begins with a seven-move game combining both checking
-techniques: a diagonal-then-straight king approach, an opposition check that
-forces a retreat, and a mate-trap check followed by the refusal manoeuvre and
-mate. Its PGN also contains the complete retreat variation at the mate trap.
-It then has two further main games and four short mate-trap walkthroughs,
-showing retreat and refusal in both directions, plus four short entry cases:
-stalemate prevention with the kings sharing a file (0.1) and a rank (0.2),
-rule 1.4, and an interior opposition check (2.R4). The 0.2 case starts with
-a file cage on the board, to show that phase zero comes first. The interior
-check forces Black's king back to the edge; the three-move line then shows
-a king approach and an opposition check that mates. A longest-defence section
+The half-board guide has two complete main games: rank play and its rank/file
+transpose. Each starts without a cage, builds a depth-five cage and shows all
+seven rules of the chosen direction. At move 10, the refusal variation is
+illustrated first; the main line then continues with Black retreating and ends
+in an opposition mate. The first two king approach moves are diagonal, then
+straight. Four short entry cases cover phase-zero stalemate prevention, rule
+1.4 and the edge-and-corner preparation route under 1.2 and 1.3. The 0.2 case
+starts with a file cage, showing that phase zero comes first. A longest-defence section
 then shows a 37-move game as one opening diagram and the complete line with
 the rule of each White move. Its [annotated PGN](../examples/krk-half-illustrated-longest.pgn)
 reuses the retained [37-move witness](../../../decisions/evidence/krk-half-mate-trap-integration-2026-11-01/longest-1.pgn),

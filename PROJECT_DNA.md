@@ -2,6 +2,19 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Complete companion games and guarded-rook plan, 2026-11-18
+
+Daniel requested simplifying the KRK half-board companion to one complete
+rank-play game and one file-play game. Each starts without a cage, builds a
+large cage and shows all seven ordinary rules. At the mate-trap check, show
+the refusal-and-mate variation first, then resume the main line with Black
+retreating. This supersedes the earlier seven-main-game arrangement described
+below. Keep the diagonal-then-straight king approach within the walkthrough.
+He also requested that the quarter-board opening first explain connection
+and emphasize the king's guard of the rook throughout cage play and preparation
+for mate. The [companion record](decisions/half-companion-complete-games-2026-11-18.md)
+describes the examples and checks. No playing instruction changes.
+
 ## Publication framing for human-play procedures, 2026-11-18
 
 Daniel approved the following framing after reconsidering the earlier same-day
