@@ -1,0 +1,17 @@
+[2026-11-18T14:01:15.242670+00:00] [comparison_v2] Loading author graph from /work/author-comparison/author-graph.tsv.gz...
+Loaded author graph: nodes=176672, roots=175168, source=f22ca3c8c77ccf8d, method=KRK quarter-board, uncompressed_sha256=0f44f67857fd14955a424c9031a88582d46f6ea7f3d3680ea8693b675639d523
+Loading independent per-start records from /work/independent-results/full-independent/work/per-start-records.jsonl.gz...
+Starting full paired BFS + supplemental audit from 175168 paired roots (175168 initial states)...
+[progress paired_w=25000 queue=164605] elapsed=55.8s auth_nodes=25000/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 263, '>2': 0} rss=1400.4MiB
+[progress paired_w=50000 queue=156091] elapsed=93.4s auth_nodes=50000/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 484, '>2': 0} rss=1512.5MiB
+[progress paired_w=75000 queue=148155] elapsed=134.8s auth_nodes=75000/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 685, '>2': 0} rss=1516.1MiB
+[progress paired_w=100000 queue=140103] elapsed=173.7s auth_nodes=100000/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 915, '>2': 0} rss=1529.5MiB
+[progress paired_w=125000 queue=132061] elapsed=211.8s auth_nodes=125000/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 1116, '>2': 0} rss=1530.0MiB
+[progress paired_w=150000 queue=123564] elapsed=249.1s auth_nodes=150000/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 1335, '>2': 0} rss=1530.8MiB
+[progress paired_w=175000 queue=112459] elapsed=284.8s auth_nodes=175000/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 1600, '>2': 0} rss=1548.1MiB
+[progress paired_w=200000 queue=87844] elapsed=309.3s auth_nodes=175546/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 2400, '>2': 0} rss=1548.1MiB
+[progress paired_w=225000 queue=63178] elapsed=333.2s auth_nodes=175873/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 3020, '>2': 0} rss=1548.1MiB
+[progress paired_w=250000 queue=38508] elapsed=359.0s auth_nodes=176198/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 3691, '>2': 0} rss=1548.1MiB
+[progress paired_w=275000 queue=13791] elapsed=385.2s auth_nodes=176493/176672 mismatches=0 diag_states=0 r34={'0': 0, '1': 0, '2': 4331, '>2': 0} rss=1548.1MiB
+Wrote comparison_v2 summary to /work/comparison-summary.json
+[2026-11-18T14:07:53.509450+00:00] [comparison_v2] Finished in 398.27s | paired_w=288928 auth_nodes=176672/176672 mismatches=0 behavioral_eq=True | audited_ind=288928 diag_states=0 r34={'0': 0, '1': 0, '2': 4800, '>2': 0} supp_audit_clean=True

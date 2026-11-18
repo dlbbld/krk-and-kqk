@@ -1,0 +1,16 @@
+{
+  "coordinator_audit": true,
+  "scope": "Actual author graph counts and retained comparison/independent result consistency; not another method implementation",
+  "author_nodes": 176672,
+  "author_roots": 175168,
+  "author_edges": 2611664,
+  "author_choices": 509496,
+  "author_terminal_edges": 400,
+  "all_author_nodes_covered": true,
+  "all_independent_nodes_audited": 288928,
+  "paired_successors": 3407248,
+  "rule_3_4_states_with_two_candidates": 4800,
+  "mismatch_events": 0,
+  "all_assertions_passed": true,
+  "checker_sha256_raw": "12c650c94d7f453ad5cfca51f93c8eeacb796a7bb553004bce59aab8b280a51d"
+}
