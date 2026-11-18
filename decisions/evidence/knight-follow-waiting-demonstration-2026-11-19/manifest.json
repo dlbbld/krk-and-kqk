@@ -1,0 +1,14 @@
+{
+  "candidate_commit": "a79eb9acefdcc48540c71647daaa0be05a1648e6",
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "checker_commit": "a79eb9acefdcc48540c71647daaa0be05a1648e6",
+  "checker_sha256_lf": {
+    "tools/checks/knight_follow_complete_game.py": "9f85c863cf901abf074af53da608a7b6b279647c27dd9f51b6187f9e27641787",
+    "tools/checks/illustrated_guides_check.py": "a7ff4b018e971c0d081ed01100577f1f8a4fcdaaf16318c977fa1c76c00d1be9",
+    "tools/checks/kqk_knight_document_model.py": "f83cc13467cea6fa2aa37d638cbdbe8a85c5b990677ff8af55d09e3fbe035724"
+  },
+  "result_sha256_lf": {
+    "features.json": "c16e5e4a8bd8ba58f0fe440b5539ae864626c6e92977f0b336a7883833b5e72e",
+    "all-games.json": "5445a6e122cff0a8c4a1ce3cdb6ca2eb95d0133680d138a10519da0f21ec9680"
+  }
+}

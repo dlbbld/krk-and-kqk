@@ -21,14 +21,27 @@ with the appropriate evidence.
 
 The other publication requirements remain in force.
 
+**Two-independent-review milestone completed and reconciled, 2026-11-19.**
+Daniel accepts Gemini and Grok's completed reviews of each article method.
+The [version reconciliation](decisions/two-independent-reviews-2026-11-19.md)
+checks all six actual instruction packets: three match the current excerpt
+exactly; three differ only in the approved descriptive exit-state definition.
+All runtime sources match. The record preserves reviewer errors and other
+qualifications, including Gemini half-board's selecting-rule attribution
+discrepancies; completion is not a claim of six discrepancy-free reviews.
+The accepted Knight Follow phase-two mate changes no instruction and does not
+restart this milestone. Final-candidate technical checks, the remaining gate
+items and Daniel's publication-readiness decision still apply.
+
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
 the basis for carrying their evidence forward. Grok's new KRK half-board
 review was completed later on 2026-11-18
 ([record](decisions/grok-krk-half-review-2026-11-18.md)). Gemini and Grok
 have now each completed an instruction-first review of all three article
-methods. Reconciling the reviewed versions with the final publication
-candidate and Daniel's readiness decision remain open. See the
+methods. The current instruction versions are now reconciled as recorded above;
+any later candidate changes must be assessed, and Daniel's readiness decision
+remains open. See the
 [current status record](decisions/author-play-testing-and-review-status-2026-11-18.md).
 
 Since 2026-10-14, clearly labelled development releases are permitted without

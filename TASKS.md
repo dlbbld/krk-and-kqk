@@ -23,30 +23,13 @@ The [integration record](decisions/krk-half-mate-trap-integration-2026-11-01.md)
 records source-equivalence and continuation checks against the retained
 experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
-- [ ] Obtain renewed instruction-first review of the exact candidate in
-  isolated workspaces after the approved 2026-11-16 refinements and removal
-  of the quarter-board king-building rule.
-  Freeze initial derivations, games and player-burden findings before code
-  comparison. Gemini's KRK half-board review of commit `8cd7d8c8` is now
-  [complete](decisions/gemini-krk-half-review-2026-11-18.md), with reviewer
-  errors and Daniel's editorial decisions recorded. Gemini's fresh
-  KRK quarter-board review of commit `c9922e39` is also
-  [complete](decisions/gemini-krk-quarter-review-2026-11-18.md), including
-  exhaustive checks and the complete code-aware comparison. Gemini's fresh
-  KQK Knight Follow review of commit `db07505a` is
-  [complete](decisions/gemini-kqk-knight-follow-review-2026-11-18.md), with
-  all 144,508 starts successful and zero full-comparison discrepancies.
-  Grok's [quarter-board](decisions/grok-krk-quarter-review-2026-11-18.md)
-  and [Knight Follow](decisions/grok-kqk-knight-follow-review-2026-11-18.md)
-  reviews are also complete. Grok's new
-  [half-board review](decisions/grok-krk-half-review-2026-11-18.md) of
-  commit `737b6eb8` is complete as well, so both reviewers have reviewed all
-  three methods instruction-first. Daniel accepts the descriptive
-  exit-state clarification as preserving completed reviews. The
-  [status record](decisions/author-play-testing-and-review-status-2026-11-18.md)
-  distinguishes this from final publication readiness. Daniel authorized
-  development integration before that review; publication readiness remains
-  gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
+Gemini and Grok have each completed an instruction-first review of all three
+article methods. Daniel accepted the milestone on 2026-11-19; the
+[six-review reconciliation](decisions/two-independent-reviews-2026-11-19.md)
+records the exact packets, descriptive exit-state caveat and reviewer-specific
+qualifications. The current instructions and runtime sources are reconciled.
+A later method change needs a scoped assessment of its effect on that evidence.
+
 - [ ] At the final publication candidate, repeat whole-method verification on
   its exact committed sources. The 2026-11-16 development candidate has fresh
   exhaustive replay, model pairing and both-turn history checks; see the

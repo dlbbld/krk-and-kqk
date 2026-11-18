@@ -20,6 +20,9 @@ The independent-review evidence and other publication requirements remain
 in force. Gemini and Grok have each completed an instruction-first review of
 the three article methods (2026-11-18); the descriptive exit-state
 clarification is accepted as preserving completed reviews.
+The [2026-11-19 reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
+records all six reviewed versions, their exact relationship to the current
+instructions, and the qualifications that accompany the completed milestone.
 
 ## The eventual record
 

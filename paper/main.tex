@@ -544,21 +544,49 @@ position by position, including candidate sets and continuations. Each
 stage is frozen with checksums before the next begins. Reviewer accounts,
 web access and memory are isolated from the project.
 
-As an example, a Grok 4.7 review of an earlier version of KQK Knight
-Follow derived an implementation from the text alone that mated from all
-144{,}508 starts with the same maximum and mean as the author's at that
-version (33 and 15.15 White moves). Its comparison found the same candidate
-moves, rule priorities, Black replies and per-start lengths in all
-536{,}356 paired states. The procedure has since been revised, so this
-review illustrates the protocol and does not cover the present text.
-The November 2026 review records now include completed Gemini and Grok
-reviews of all three methods. The author accepts the subsequent
-exit-state clarification as descriptive: it explains when an already
-prescribed checkmate ends a phase and adds no playing action or check.
-Review attribution must retain the actual input versions rather than
-implying that a reviewer read later wording.
-\todo{complete the per-method review citations and version reconciliation,
-including the new Grok half-board review, before submission.}
+Gemini (Google) and Grok (xAI) each completed an instruction-first review
+of all three methods in November 2026. The linked review records below retain
+the input commits, isolation accounts, independent derivations, exhaustive
+results, later code comparisons and corrections. Commits identify the
+instructions actually supplied, rather than a retrospective review of later
+wording.
+
+\Needspace{17\baselineskip}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Method & Gemini input commit & Grok input commit \\
+\midrule
+KRK half-board & \href{https://github.com/dlbbld/krk-and-kqk/blob/546742476aa26ed6f280560c90d470bd24c6d8db/decisions/gemini-krk-half-review-2026-11-18.md}{\texttt{8cd7d8c8}}$^{*}$ & \href{https://github.com/dlbbld/krk-and-kqk/blob/546742476aa26ed6f280560c90d470bd24c6d8db/decisions/grok-krk-half-review-2026-11-18.md}{\texttt{737b6eb8}} \\
+KRK quarter-board & \href{https://github.com/dlbbld/krk-and-kqk/blob/546742476aa26ed6f280560c90d470bd24c6d8db/decisions/gemini-krk-quarter-review-2026-11-18.md}{\texttt{c9922e39}} & \href{https://github.com/dlbbld/krk-and-kqk/blob/546742476aa26ed6f280560c90d470bd24c6d8db/decisions/grok-krk-quarter-review-2026-11-18.md}{\texttt{f3520fc3}}$^{*}$ \\
+KQK Knight Follow & \href{https://github.com/dlbbld/krk-and-kqk/blob/546742476aa26ed6f280560c90d470bd24c6d8db/decisions/gemini-kqk-knight-follow-review-2026-11-18.md}{\texttt{db07505a}} & \href{https://github.com/dlbbld/krk-and-kqk/blob/546742476aa26ed6f280560c90d470bd24c6d8db/decisions/grok-kqk-knight-follow-review-2026-11-18.md}{\texttt{063a1e81}}$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three starred inputs precede the descriptive exit-state clarification:
+a phase also ends immediately when White delivers its already prescribed
+mate. Their instruction excerpts otherwise match the current excerpts
+exactly; the three unstarred inputs match exactly. All six use identical
+runtime source files. The clarification changes no move, priority,
+continuation or player check. On 19 November 2026 the author accepted these
+reviews as completing the two-review milestone, with this version caveat.
+Later companion examples are explanatory material, not part of those
+instruction-first inputs.
+
+The completed independent computations give maxima of 37, 36 and 32 White
+moves for half-board, quarter-board and Knight Follow respectively, with
+all legal starts mating. This statement uses Gemini half-board's corrected
+selector, frozen before author-code disclosure; its earlier coding errors
+and failed runs remain in the record. Its final comparison agrees on moves,
+replies, successor states and game lengths but retains 23,056 selecting-rule
+attribution differences caused by the reviewer's omitted tightening condition.
+They do not change the selected moves or continuations and are not reported
+as exact rule-label agreement. Grok's half-board comparison and both reviews
+of the other methods report no such discrepancy. The records retain the
+remaining editorial observations and reviewer errata; completion does not
+mean that every first reading or report was error-free.
 
 \subsection{Development through review}
 
@@ -577,7 +605,7 @@ starting position mates under every permitted choice and reply. The mean
 is the equally weighted average over starting positions of each position's
 longest permitted line; it is not an average over random or human play.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \begin{tabular}{lrrrr}
 \toprule

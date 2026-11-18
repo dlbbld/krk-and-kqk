@@ -1,0 +1,103 @@
+{
+  "candidate_commit": "a79eb9acefdcc48540c71647daaa0be05a1648e6",
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "scope": "Version reconciliation and retained-artifact integrity; no new review or exhaustive run",
+  "reviews": [
+    {
+      "reviewer": "gemini",
+      "method": "krk-half",
+      "reviewed_commit": "8cd7d8c8a512ec7efbe200151825634d2599ccd5",
+      "instruction_sha256_lf": "1b3c664fcafa400bed0a2ef6a055d23080076e7feda11ca8c1c18d3177599f8a",
+      "current_instruction_sha256_lf": "ad2435234a86941dcfcc58b4160db9dd2f47e8d3c9bdc2cf35f29d58f66385b3",
+      "difference": "exit-state definition only",
+      "runtime_sources_identical": true,
+      "retained_artifact_hash_checks": 248,
+      "external_inventory_entries_not_rechecked": 0,
+      "manifests": {
+        "decisions/evidence/gemini-krk-half-review-2026-11-18/final-assessment/manifest.json": "7b33c49ec34f9f9f5de179e7a353f5b42d0d3555a3421495b393626479f1e31f",
+        "decisions/evidence/gemini-krk-half-review-2026-11-18/full-comparison/manifest.json": "ee48c6f3ab35c7aa0b0cc2faa89a8cd75e00dabfe0a57bc03604f02f7fe44e5d",
+        "decisions/evidence/gemini-krk-half-review-2026-11-18/final-correction/manifest.json": "468bda4d67c1de1c2bc06dcb42ae0c8d21e419e72b70a14a74897d219633077a"
+      }
+    },
+    {
+      "reviewer": "gemini",
+      "method": "krk-quarter",
+      "reviewed_commit": "c9922e39205d9abded8891f7731d46b849c5af11",
+      "instruction_sha256_lf": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff",
+      "current_instruction_sha256_lf": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff",
+      "difference": "identical",
+      "runtime_sources_identical": true,
+      "retained_artifact_hash_checks": 100,
+      "external_inventory_entries_not_rechecked": 0,
+      "manifests": {
+        "decisions/evidence/gemini-krk-quarter-review-2026-11-18/final-assessment/manifest.json": "63f3f38d710068b914a8508ede48b5c23ab54d6b1484b489056664fa32d0e75a",
+        "decisions/evidence/gemini-krk-quarter-review-2026-11-18/full-comparison/manifest.json": "d0d63b31dda5f0265debc01771b1605ad9ebb647695b06697a1e11982a655bcc"
+      }
+    },
+    {
+      "reviewer": "gemini",
+      "method": "kqk-knight-follow",
+      "reviewed_commit": "db07505aeccc5e7821bf128bf7ced447141f827d",
+      "instruction_sha256_lf": "2ea62c89c2d09ba20f6d9a97261889f044f5a9f5a0dd2e3fe361b2f9a6e978d9",
+      "current_instruction_sha256_lf": "2ea62c89c2d09ba20f6d9a97261889f044f5a9f5a0dd2e3fe361b2f9a6e978d9",
+      "difference": "identical",
+      "runtime_sources_identical": true,
+      "retained_artifact_hash_checks": 209,
+      "external_inventory_entries_not_rechecked": 0,
+      "manifests": {
+        "decisions/evidence/gemini-kqk-knight-follow-review-2026-11-18/final-assessment/manifest.json": "31ccf2b921b18c3eb8824706e7ef140d52c5d0ce1352f99e8c01323d9a4a595b",
+        "decisions/evidence/gemini-kqk-knight-follow-review-2026-11-18/full-comparison/manifest.json": "43a73faf5ac91c944b86ac43c99aeafa493feec298d1a82cd95673c8416c673e",
+        "decisions/evidence/gemini-kqk-knight-follow-review-2026-11-18/final-correction/manifest.json": "fdc88b1698f9c2cc9c6a829cefec7dd6c3030cb32e6ce22f9a00f3c3b9201220"
+      }
+    },
+    {
+      "reviewer": "grok",
+      "method": "krk-half",
+      "reviewed_commit": "737b6eb8e10c2f358a437cb3348fe48a6e82692c",
+      "instruction_sha256_lf": "ad2435234a86941dcfcc58b4160db9dd2f47e8d3c9bdc2cf35f29d58f66385b3",
+      "current_instruction_sha256_lf": "ad2435234a86941dcfcc58b4160db9dd2f47e8d3c9bdc2cf35f29d58f66385b3",
+      "difference": "identical",
+      "runtime_sources_identical": true,
+      "retained_artifact_hash_checks": 25,
+      "external_inventory_entries_not_rechecked": 308,
+      "manifests": {
+        "decisions/evidence/grok-krk-half-review-2026-11-18/stage1/SHA256SUMS": "a6d767d2da010f6e300ee192c1dcee3f03d89632720cce9667f725a4924c0cb5",
+        "decisions/evidence/grok-krk-half-review-2026-11-18/stage2/SHA256SUMS": "0c303edd7d1d746bf2bbd10b035cf8a1ffa6ce2f936b47f8ac46235fc3e597cc",
+        "decisions/evidence/grok-krk-half-review-2026-11-18/stage3/SHA256SUMS": "e4f4c801f1c6ff0f125346d358555b6cad0acfbabdf9b24169d39cf6e38486d0"
+      }
+    },
+    {
+      "reviewer": "grok",
+      "method": "krk-quarter",
+      "reviewed_commit": "f3520fc3521fa67ebad6c66a6dd41797a031ea4d",
+      "instruction_sha256_lf": "ed640189a0682ddbdabb0221e85f4185ef89e6502c014c2f76710376f297455a",
+      "current_instruction_sha256_lf": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff",
+      "difference": "exit-state definition only",
+      "runtime_sources_identical": true,
+      "retained_artifact_hash_checks": 46,
+      "external_inventory_entries_not_rechecked": 347,
+      "manifests": {
+        "decisions/evidence/grok-krk-quarter-review-2026-11-18/stage1/SHA256SUMS": "3def2ac8f868878b99c5651fbe3c003406192da37748012a9f74417b78ab27dc",
+        "decisions/evidence/grok-krk-quarter-review-2026-11-18/stage2/SHA256SUMS": "658b8f92a2ef9871a6f149162644cca4685238f8a697cc38325e3d94505c5780",
+        "decisions/evidence/grok-krk-quarter-review-2026-11-18/stage3/SHA256SUMS": "9d01d6358e35d932b0220691856229e1a26f84a8a71744b416d9a234b2ec3995"
+      }
+    },
+    {
+      "reviewer": "grok",
+      "method": "kqk-knight-follow",
+      "reviewed_commit": "063a1e814b2566e2e169bbedcb991b93774fa502",
+      "instruction_sha256_lf": "6477cd7abe830a3485fe456ac93bbdfc8cccd51acfba321e988fe32c017d4d57",
+      "current_instruction_sha256_lf": "2ea62c89c2d09ba20f6d9a97261889f044f5a9f5a0dd2e3fe361b2f9a6e978d9",
+      "difference": "exit-state definition only",
+      "runtime_sources_identical": true,
+      "retained_artifact_hash_checks": 27,
+      "external_inventory_entries_not_rechecked": 322,
+      "manifests": {
+        "decisions/evidence/grok-kqk-knight-follow-review-2026-11-18/stage1/SHA256SUMS": "6d68ac960b349dce82e9685ab16c8814a19932362f479911c58328faf2b5cadc",
+        "decisions/evidence/grok-kqk-knight-follow-review-2026-11-18/stage2/SHA256SUMS": "62a3e469bcad9a07cb95f072e88361cc6341489f41b1909a06add6611e6cc06c",
+        "decisions/evidence/grok-kqk-knight-follow-review-2026-11-18/stage3/SHA256SUMS": "0e1b0e0594e6645310fdc9d79b3e4f08f69d39da263510b72a7c33048c844fb8"
+      }
+    }
+  ],
+  "passed": true
+}

@@ -2,6 +2,31 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Completed review milestone and focused companion, 2026-11-19
+
+Daniel accepts the completed Gemini and Grok instruction-first reviews for
+each of the three article methods, with the descriptive exit-state change
+documented against the actual reviewed versions. Do not imply that every
+reviewer read the later wording or that every review was discrepancy-free.
+The [six-review reconciliation](decisions/two-independent-reviews-2026-11-19.md)
+retains the versions, results and review-specific qualifications. This closes
+the two-reviews-per-method milestone, not the remaining publication gate.
+
+For Knight Follow, Daniel accepts the existing phase-two Qb7# from an initial
+target cage as a minor presentation awkwardness, not a reason to change the
+method or restart the two independent reviews. No target-cage exclusion is
+adopted for phase two and no general tactical-mate override is added. Record
+the case honestly; this decision does not prejudge future substantive defects.
+
+Remove all short entry examples from the Knight Follow companion. Its complete
+game must include the king waiting move when no queen rule supplies a move,
+with edge-file preparation, following and inversion, and a final king approach
+that moves diagonally before straight. One illustrated inversion is enough;
+this supersedes the earlier two-inversion and separate-entry-example preference.
+Keep the source PGNs for verification. The
+[companion record](decisions/knight-follow-waiting-demonstration-2026-11-19.md)
+documents the revised game and the accepted phase-two case.
+
 ## Softer lock-square rings and the locked cage, 2026-11-19
 
 Daniel requested the same softer red for lock-square rings across the current

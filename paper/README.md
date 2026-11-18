@@ -63,8 +63,8 @@ Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`), rebuilt on 2026-11-18 with the agreed publication framing
-and updated review-status wording. It includes Daniel's instruction
+and `figures/`), rebuilt on 2026-11-19 with the agreed publication framing
+and the six-review version reconciliation. It includes Daniel's instruction
 refinements and removal of the quarter-board king-building rule. The measured
 runtime source is commit `93b68a6`, identity `37070183f472de43`; quarter-board's
 mean longest line is now 24.91 White moves. The appendix is regenerated from
@@ -73,6 +73,12 @@ any later source change; the reading copy is not updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.
+
+The [six-review reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
+closes the current review milestone. The paper links all six records and
+identifies which inputs preceded the descriptive exit-state clarification.
+It retains Gemini half-board's rule-attribution qualification. Later changes
+to the publication candidate still need a scoped evidence assessment.
 
 ## Open items before the gate
 
@@ -88,11 +94,6 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
   the novelty assessment; it needs the wider survey.
 - Per-method verification coverage and figures regenerated at the final
   candidate, with its commit, runtime source identity and archive DOI.
-- Complete the per-method citations and reviewed-version reconciliation.
-  The new Grok half-board review is complete (2026-11-18), so Gemini and
-  Grok have each reviewed all three methods instruction-first. Daniel
-  accepts the descriptive exit-state clarification as preserving the
-  completed reviews.
 - AI-assistance disclosure completed per the publication plan and the
   venue's policy; citation for the optimal KRK/KQK mate lengths (the
   UCI King-Rook vs. King dataset documents 16 for KRK; no citable source
