@@ -80,6 +80,15 @@
   they are by Daniel's decision of 2026-11-18. No instruction changed;
   publication status is unchanged. See the
   [record](decisions/grok-krk-quarter-review-2026-11-18.md).
+- Independent review, 2026-11-18: Grok 4.7 reviewed KQK Knight Follow
+  instruction-first at commit `063a1e8`, as an independent review of the
+  publication gate. Its own program mates from all 144,508 starts (maximum
+  32, mean 14.725080964) and equals the author's program on every paired
+  state. Four wording points, none reached in play, are open for Daniel's
+  decision. The Exit state definition changed in `c9922e39` while the review
+  ran; Grok reviewed the earlier wording. No instruction changed by the
+  review; publication status is unchanged. See the
+  [record](decisions/grok-kqk-knight-follow-review-2026-11-18.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

@@ -1,5 +1,8 @@
 # Grok independent review of KQK Knight Follow — 2026-11-01
 
+A later review of the revised text exists:
+[grok-kqk-knight-follow-independent-2026-11-18.md](grok-kqk-knight-follow-independent-2026-11-18.md).
+
 Candidate instruction/author-source commit:
 `abb98bab61f2f0719cc9711bca6a7e9a40153d52`.
 Author runtime source identity: `c3c95484962c1848`.

@@ -260,6 +260,17 @@ Daniel decided on 2026-11-18 that the three sentences stay as they are:
 
 The playing instructions are therefore still the reviewed text.
 
+**Later change to the method document.** Commit `c9922e39` (2026-11-18)
+changed one paragraph outside the playing rules, the definition of **Exit
+state** in "How to follow the instructions", in all three article methods.
+Daniel approved it after Gemini's review of KRK half-board; see
+[its record](gemini-krk-half-review-2026-11-18.md). It now adds "or
+immediately after that White move if it delivers the phase's prescribed
+checkmate". Grok reviewed the earlier wording. The rules, the definitions and
+the program are unchanged. Whether this review is taken to cover the current
+text is for the publication gate, which asks for a documented reason when a
+verdict is used for another instruction version.
+
 ## Retained evidence
 
 In the repository, under
