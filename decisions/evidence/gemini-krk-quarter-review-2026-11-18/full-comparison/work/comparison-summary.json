@@ -1,0 +1,304 @@
+{
+  "comparator_version": "comparison_v2",
+  "command": "comparison_v2.py --author-graph /work/author-comparison/author-graph.tsv.gz --build-identity /work/author-comparison/build-identity.json --independent-per-start /work/independent-results/full-independent/work/per-start-records.jsonl.gz --summary /work/comparison-summary.json --states-jsonl /work/comparison-states.jsonl --states-mode mismatches --log /work/comparison-progress.log --progress-every 25000",
+  "regenerate_full_states_command": "python3 /work/comparison_v2.py --author-graph /work/author-comparison/author-graph.tsv.gz --build-identity /work/author-comparison/build-identity.json --independent-per-start /work/independent-results/full-independent/work/per-start-records.jsonl.gz --summary /work/comparison-summary.json --states-jsonl /work/comparison-states.jsonl --states-mode all --log /work/comparison-progress.log --progress-every 25000",
+  "states_jsonl_mode": "mismatches",
+  "states_jsonl_records_written": 0,
+  "start_utc": "2026-11-18T14:01:15.242670+00:00",
+  "end_utc": "2026-11-18T14:07:53.509450+00:00",
+  "elapsed_seconds": 398.2668,
+  "peak_rss_mib": 1556.14,
+  "exit_status": 0,
+  "hashes_sha256": {
+    "comparison_v2.py": "0aa9a7a5b63f9738951ead231e9eb9369946d976056cbf4db9d43e9cfb8615eb",
+    "comparison.py": "dd439e85cf3147664b445a312596286e5f5c8c7aeeffa89420ab8df1e6d90fac",
+    "krk_quarter_board.py": "5d295d08b4e3a2120ea5b628781090ef58c31e0dddd8f8433b74f6131864626d",
+    "instructions.md": "f7ad8b6a63afa682c2b9ea5a4dd536a881d395e58f4de4cccc4f45de618c95ff",
+    "author_graph_file": "9b664e96855ea5687a1ee09d33639a444b458fa6dc547d4eb7ffb2d12ce88bc4",
+    "author_graph_uncompressed": "0f44f67857fd14955a424c9031a88582d46f6ea7f3d3680ea8693b675639d523",
+    "build_identity_json": "0cf148d163d66b57c57697282ee84240938ebcdd0e68c94019e19daff758ec37",
+    "independent_per_start": "68529e27ae2ab835ebaa41bbd31a41310ff2a802575edc388cddb8f07299ab0d"
+  },
+  "source_identity": {
+    "verified": true,
+    "graph_source_runtime": "f22ca3c8c77ccf8d",
+    "graph_method_name": "KRK quarter-board",
+    "build_identity": {
+      "candidate": "c9922e39205d9abded8891f7731d46b849c5af11",
+      "runtime": "f22ca3c8c77ccf8d",
+      "binary_sha256": "8e31820aa0394a2aeb46c8970db3fae7ed2645a77f55f076862d218feda3b96c",
+      "graph_sha256": "0f44f67857fd14955a424c9031a88582d46f6ea7f3d3680ea8693b675639d523",
+      "environment": "Ubuntu WSL; author material outside reviewer mounts"
+    },
+    "issues": []
+  },
+  "domain_and_roots": {
+    "is_full_domain": true,
+    "expected_legal_starts": 175168,
+    "roots_paired": 175168,
+    "legal_domain_complete": true,
+    "missing_author_roots": 0,
+    "extra_author_roots": 0,
+    "duplicate_author_roots": 0
+  },
+  "root_L_comparison": {
+    "checked": true,
+    "roots_compared": 175168,
+    "roots_matched": 175168,
+    "roots_mismatched": 0,
+    "ind_sum_L": 4363236,
+    "auth_sum_L": 4363236,
+    "ind_max_L": 36,
+    "auth_max_L": 36,
+    "ind_succeeding": 175168,
+    "auth_succeeding": 175168
+  },
+  "coverage": {
+    "paired_white_states_examined": 288928,
+    "paired_white_states_matched": 288928,
+    "paired_black_states_compared": 671208,
+    "paired_black_states_matched": 671208,
+    "white_candidate_sets_compared": 288928,
+    "ind_white_variants_total": 671760,
+    "auth_white_variants_total": 671760,
+    "paired_white_variants_compared": 671760,
+    "unpaired_ind_variants": 0,
+    "unpaired_auth_variants": 0,
+    "terminal_variants_compared": 552,
+    "paired_black_replies_compared": 3407248,
+    "unpaired_ind_replies": 0,
+    "unpaired_auth_replies": 0,
+    "paired_successors_compared": 3407248,
+    "paired_successors_memory_matched": 3407248,
+    "distinct_ind_states_interned": 28,
+    "visited_ind_nodes": 288928,
+    "author_total_nodes": 176672,
+    "author_visited_nodes": 176672,
+    "author_unvisited_nodes": 0,
+    "author_nodes_reachable_from_author_roots": 176672,
+    "author_nodes_unreachable_in_author_graph": 0,
+    "author_nodes_reachable_but_unvisited": 0
+  },
+  "mismatches": {
+    "total_mismatch_events": 0,
+    "counts_by_kind": {},
+    "samples_by_kind": {}
+  },
+  "supplemental_frozen_selector_audit": {
+    "note": "Code-aware supplemental audit of the UNCHANGED frozen independent selector collected during comparison_v2 traversal; not present in the original independent measurement-summary.json.",
+    "distinct_reached_ind_states_audited": 288928,
+    "covers_full_independent_reachable_graph": true,
+    "states_with_any_diagnostic": 0,
+    "diagnostic_counts_by_prefix": {},
+    "diagnostic_counts_by_message": {},
+    "diagnostic_witnesses": [],
+    "rule_3_4_audit": {
+      "total_reached_3_4_states": 4800,
+      "cardinality_buckets": {
+        "0": 0,
+        "1": 0,
+        "2": 4800,
+        ">2": 0
+      },
+      "cardinality_not_2_count": 0,
+      "non_2_witnesses": []
+    },
+    "supplemental_star_violations": 0,
+    "supplemental_instruction_gaps": 0,
+    "per_rule_invocation_counts": {
+      "1.1->Corner.A.1": 64,
+      "1.1->Corner.A.mate": 236,
+      "1.1->Corner.B.1": 64,
+      "1.1->Corner.B.mate": 236,
+      "1.2": 120536,
+      "1.3": 42800,
+      "1.4": 73248,
+      "2.1->Corner.A.1": 32,
+      "2.1->Corner.B.1": 32,
+      "2.2": 15072,
+      "2.3": 2624,
+      "3.1": 18888,
+      "3.2.1": 4048,
+      "3.2.2": 1392,
+      "3.3": 1592,
+      "3.4": 4800,
+      "4.F1": 580,
+      "4.F2": 32,
+      "4.F3": 60,
+      "4.F4": 876,
+      "4.R1": 580,
+      "4.R2": 32,
+      "4.R3": 60,
+      "4.R4": 876,
+      "5.F1": 12,
+      "5.F2.1": 16,
+      "5.F2.2": 4,
+      "5.R1": 12,
+      "5.R2.1": 16,
+      "5.R2.2": 4,
+      "Corner.A.2": 28,
+      "Corner.A.3": 24,
+      "Corner.B.2": 28,
+      "Corner.B.3": 24
+    },
+    "per_rule_cardinality_distributions": {
+      "1.1->Corner.A.1": {
+        "1": 64
+      },
+      "1.1->Corner.A.mate": {
+        "1": 236
+      },
+      "1.1->Corner.B.1": {
+        "1": 64
+      },
+      "1.1->Corner.B.mate": {
+        "1": 236
+      },
+      "1.2": {
+        "1": 75336,
+        "2": 25168,
+        "3": 20032
+      },
+      "1.3": {
+        "1": 29224,
+        "2": 2776,
+        "3": 10800
+      },
+      "1.4": {
+        "1": 8,
+        "2": 2228,
+        "3": 7264,
+        "4": 12420,
+        "5": 26304,
+        "6": 25024
+      },
+      "2.1->Corner.A.1": {
+        "1": 32
+      },
+      "2.1->Corner.B.1": {
+        "1": 32
+      },
+      "2.2": {
+        "1": 13168,
+        "2": 1900,
+        "4": 4
+      },
+      "2.3": {
+        "1": 464,
+        "2": 2160
+      },
+      "3.1": {
+        "1": 18888
+      },
+      "3.2.1": {
+        "1": 4048
+      },
+      "3.2.2": {
+        "1": 1392
+      },
+      "3.3": {
+        "1": 1592
+      },
+      "3.4": {
+        "2": 4800
+      },
+      "4.F1": {
+        "1": 580
+      },
+      "4.F2": {
+        "1": 32
+      },
+      "4.F3": {
+        "1": 60
+      },
+      "4.F4": {
+        "1": 876
+      },
+      "4.R1": {
+        "1": 580
+      },
+      "4.R2": {
+        "1": 32
+      },
+      "4.R3": {
+        "1": 60
+      },
+      "4.R4": {
+        "1": 876
+      },
+      "5.F1": {
+        "1": 12
+      },
+      "5.F2.1": {
+        "1": 16
+      },
+      "5.F2.2": {
+        "1": 4
+      },
+      "5.R1": {
+        "1": 12
+      },
+      "5.R2.1": {
+        "1": 16
+      },
+      "5.R2.2": {
+        "1": 4
+      },
+      "Corner.A.2": {
+        "1": 28
+      },
+      "Corner.A.3": {
+        "1": 24
+      },
+      "Corner.B.2": {
+        "1": 28
+      },
+      "Corner.B.3": {
+        "1": 24
+      }
+    },
+    "per_rule_star_claimed": {
+      "1.1->Corner.A.1": true,
+      "1.1->Corner.A.mate": true,
+      "1.1->Corner.B.1": true,
+      "1.1->Corner.B.mate": true,
+      "1.2": false,
+      "1.3": false,
+      "1.4": false,
+      "2.1->Corner.A.1": true,
+      "2.1->Corner.B.1": true,
+      "2.2": false,
+      "2.3": false,
+      "3.1": true,
+      "3.2.1": true,
+      "3.2.2": true,
+      "3.3": true,
+      "3.4": false,
+      "4.F1": true,
+      "4.F2": true,
+      "4.F3": true,
+      "4.F4": true,
+      "4.R1": true,
+      "4.R2": true,
+      "4.R3": true,
+      "4.R4": true,
+      "5.F1": true,
+      "5.F2.1": true,
+      "5.F2.2": true,
+      "5.R1": true,
+      "5.R2.1": true,
+      "5.R2.2": true,
+      "Corner.A.2": true,
+      "Corner.A.3": true,
+      "Corner.B.2": true,
+      "Corner.B.3": true
+    }
+  },
+  "verdict": {
+    "behavioral_equivalence": true,
+    "complete_equivalence": true,
+    "root_L_all_matched": true,
+    "supplemental_independent_instruction_audit_clean": true,
+    "note": "Behavioral equivalence (independent vs. author) and supplemental frozen-selector instruction audit (step.diagnostics, 3.4 cardinality == 2, reachability) are reported strictly separately; matching implementations do not by themselves settle a wording or instruction-obligation failure."
+  }
+}
