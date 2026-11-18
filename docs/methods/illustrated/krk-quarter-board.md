@@ -23,7 +23,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Seven short entry diagrams cover alternative entries and finishes.
 
-Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown after the short entry cases.
+Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
 
 ## Game 1: Rank finish: connect, build and shrink
 
@@ -497,9 +497,36 @@ White king b1, rook h8; Black king e3. White to move.
 
 No rook move from h8 can reach a square next to our king b1. Ra8 reaches the adjacent a-file; Rb8, Rc8, Rh1 and Rh2 are also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 36, the longest game the method permits.
 
-**Complete line, with the rule of each White move:** 1. Ra8 (1.4) Kd2 2. Ra1 (1.3) Kc3 3. Ra2 (2.2) Kb3 4. Ka1 (3.3) Kc4 5. Rb2 (3.1) Kd4 6. Ka2 (3.4) Kc3 7. Ka3 (3.3) Kd3 8. Kb3 (3.2) Ke4 9. Rc2 (3.2(2)) Kd3 10. Kb2 (3.3) Ke4 11. Rc3 (3.1) Ke5 12. Kb3 (3.4) Kd4 13. Kb4 (3.3) Ke4 14. Kc4 (3.2) Kf5 15. Rd3 (3.2(2)) Ke4 16. Kc3 (3.3) Kf5 17. Rd4 (3.1) Kf6 18. Kc4 (3.4) Ke5 19. Kc5 (3.3) Kf5 20. Kd5 (3.2) Kg6 21. Re4 (3.2(2)) Kf5 22. Kd4 (3.3) Kg6 23. Re5 (3.1) Kg7 24. Kd5 (3.4) Kf6 25. Kd6 (3.3) Kg6 26. Ke6 (3.2) Kh7 27. Rf5 (3.2(2)) Kg6 28. Ke5 (3.3) Kh7 29. Rf6 (3.1) Kh8 30. Ke6 (3.4) Kg7 31. Ke7 (3.3) Kh8 32. Rf7 (3.1) Kg8 33. Kf6 (4.R4) Kh8 34. Kg6 (4.R2) Kg8 35. Rf6 (5.R2) Kh8 36. Rf8# (5.R2(2))
+**Copyable PGN, including the starting position:**
 
-[Annotated PGN](../examples/krk-quarter-illustrated-longest.pgn)
+The rule for each White move is a comment in curly braces. Copy the complete block, including the headers, into your chess program.
+
+```pgn
+[Event "KRK quarter-board - longest defence"]
+[Site "?"]
+[Date "2026.11.17"]
+[Round "?"]
+[White "KRK quarter-board method"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "7R/8/8/8/8/4k3/8/1K6 w - - 0 1"]
+[SetUp "1"]
+
+1. Ra8 { 1.4 } 1... Kd2 2. Ra1 { 1.3 } 2... Kc3 3. Ra2 { 2.2 } 3... Kb3 4. Ka1 { 3.3 }
+4... Kc4 5. Rb2 { 3.1 } 5... Kd4 6. Ka2 { 3.4 } 6... Kc3 7. Ka3 { 3.3 } 7... Kd3 8. Kb3
+{ 3.2 } 8... Ke4 9. Rc2 { 3.2(2) } 9... Kd3 10. Kb2 { 3.3 } 10... Ke4 11. Rc3 { 3.1 }
+11... Ke5 12. Kb3 { 3.4 } 12... Kd4 13. Kb4 { 3.3 } 13... Ke4 14. Kc4 { 3.2 } 14... Kf5
+15. Rd3 { 3.2(2) } 15... Ke4 16. Kc3 { 3.3 } 16... Kf5 17. Rd4 { 3.1 } 17... Kf6 18.
+Kc4 { 3.4 } 18... Ke5 19. Kc5 { 3.3 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re4
+{ 3.2(2) } 21... Kf5 22. Kd4 { 3.3 } 22... Kg6 23. Re5 { 3.1 } 23... Kg7 24. Kd5
+{ 3.4 } 24... Kf6 25. Kd6 { 3.3 } 25... Kg6 26. Ke6 { 3.2 } 26... Kh7 27. Rf5
+{ 3.2(2) } 27... Kg6 28. Ke5 { 3.3 } 28... Kh7 29. Rf6 { 3.1 } 29... Kh8 30. Ke6
+{ 3.4 } 30... Kg7 31. Ke7 { 3.3 } 31... Kh8 32. Rf7 { 3.1 } 32... Kg8 33. Kf6 { 4.R4 }
+33... Kh8 34. Kg6 { 4.R2 } 34... Kg8 35. Rf6 { 5.R2 } 35... Kh8 36. Rf8# { 5.R2(2) }
+1-0
+```
+
+[Fully annotated PGN](../examples/krk-quarter-illustrated-longest.pgn)
 
 
 ## Scope and sources

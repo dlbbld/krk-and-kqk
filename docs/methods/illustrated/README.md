@@ -59,9 +59,11 @@ keep the small game-number/move-range header for orientation.
 The half-board guide has two complete main games: rank play and its rank/file
 transpose. Each starts without a cage: the rook goes to a king-free edge line,
 then a corner, then builds a depth-five cage on move 3. Each shows all
-seven rules of the chosen direction. At move 12, the refusal variation is
-illustrated first; the main line then continues with Black retreating and ends
-in an opposition mate. The first two king approach moves are diagonal, then
+seven rules of the chosen direction. The mate-trap check comes early, on move 5.
+The refusal variation is illustrated first and mates on move 7; retreat leaves
+a depth-four cage and the main line continues to opposition mate on move 15.
+The first non-mating opposition check is on move 7, after the trap. The first
+two king approach moves are diagonal, then
 straight. Before these games, a dedicated **Phase zero examples** section shows
 0.1 (kings sharing a file) and then its exact transpose, 0.2 (sharing a rank).
 Each has three diagrams, including the final mate, with plain step headings:
@@ -69,8 +71,9 @@ Prepare rook waiting move, Rook waiting move, and Rank mate or File mate.
 The earlier 0.2 example starting with a file cage and the 1.4 corner example
 remain in the checked PGN collection, but are not illustrated in the companion.
 A longest-defence section
-then shows a 37-move game as one opening diagram and the complete line with
-the rule of each White move. Its [annotated PGN](../examples/krk-half-illustrated-longest.pgn)
+then shows a 37-move game as one opening diagram and a copyable PGN with its
+starting position and the rule of each White move in curly-brace comments.
+Its [annotated PGN](../examples/krk-half-illustrated-longest.pgn)
 reuses the retained [37-move witness](../../../decisions/evidence/krk-half-mate-trap-integration-2026-11-01/longest-1.pgn),
 with current rule headings and source identity checked by controller replay.
 The [completed high-level review](../../../decisions/gemini-high-level-krk-half-2026-11-16.md)
@@ -128,6 +131,16 @@ destinations and geometry that is not yet the defined cage. A route required
 after a particular reply is not necessarily unavoidable under every choice
 from the original starting position.
 
+## Copy the longest-defence games
+
+Every longest-defence section contains a complete PGN block, including the
+`SetUp` and `FEN` headers for its starting position and the final result.
+The rule for each White move is a PGN comment, for example `{ 2.R4 }`.
+Copy the complete block, including its headers, into a chess program.
+The same text is printed in the PDF, and the fully annotated original PGN
+remains linked. The export checker parses both the Markdown block and the
+PDF's extracted copy text, comparing starting positions, moves and comments.
+
 ## Rebuild the reading copies
 
 Use Python 3.11 or later. One tested package combination is:
@@ -164,6 +177,7 @@ python3 tools/checks/companion_walkthrough_features.py --controller target/wsl-t
 python3 tools/checks/half_companion_complete_games.py --controller target/wsl-tests/illustrated-game-moves --output target/half-complete-games.json
 python3 tools/checks/quarter_companion_construction.py --controller target/wsl-tests/illustrated-game-moves --output target/quarter-construction.json
 python3 tools/checks/knight_follow_complete_game.py --controller target/wsl-tests/illustrated-game-moves --output target/knight-follow-complete.json
+python3 tools/checks/longest_pgn_exports.py
 python3 tools/doc_gates.py
 ```
 

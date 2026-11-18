@@ -24,7 +24,7 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen import canvas
-from reportlab.platypus import Paragraph
+from reportlab.platypus import Paragraph, Preformatted
 from svglib.svglib import svg2rlg
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,11 +57,11 @@ SPECS = [
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
          overview_game=1,
          overview=[(3, 'Build the fence', 'First reach a king-free edge line, then a corner. Move 3 builds the depth-five cage.'),
-                   (12, 'Shrink with the mate trap', 'Black retreats after the mate-trap check. The rank cage is now down to depth two.'),
-                   (14, 'Check at the edge', 'Opposition plus the rook check ends the game.')],
+                   (5, 'The early mate trap', 'Refusal leads to mate on move 7. Retreat leaves a depth-four cage and a longer game.'),
+                   (15, 'Check at the edge', 'After Black retreats from the trap, further shrinking and king play lead to mate on move 15.')],
          scope='Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.',
          mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage; any pale squares are that rank or file.',
-         rule_note='First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The two ordinary games then begin with 1.2, 1.3 and 1.1: reach a king-free edge line, reach a corner, then build the first cage on move 3. All seven rules of the chosen direction follow. At move 12, first follow the refusal variation to mate; then return to the main line with Black retreating. The first two king approach moves are diagonal, then straight.',
+         rule_note='First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The two ordinary games then reach an edge line and a corner before building the cage on move 3. The mate-trap check comes early, on move 5: refusal ends in mate on move 7, while retreat leaves a depth-four cage and the main line continues to move 15. Follow the refusal variation first, then resume the retreating main line. The opposition check comes later, and all seven rules occur. The first two king approach moves are diagonal, then straight.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='Parenthesized numbers such as 0.1(1) and 2.R5(1) denote the numbered steps of the manoeuvre within that rule.',
          phases='Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
@@ -453,6 +453,22 @@ def pgn_moves(game):
     return game.accept(chess.pgn.StringExporter(headers=False,variations=False,comments=False,columns=None))
 
 
+def importable_longest_pgn(game, title):
+    """A complete importable game, with rule identifiers as PGN comments."""
+    copy = chess.pgn.Game()
+    copy.setup(game.board())
+    copy.headers.update(Event=title+' - longest defence', Site='?',
+                        Date=game.headers.get('Date', '????.??.??'), Round='?',
+                        White=game.headers.get('White', 'White'),
+                        Black=game.headers.get('Black', 'Black'), Result=game.headers['Result'])
+    node = copy
+    for original in game.mainline():
+        node = node.add_variation(original.move)
+        if original.parent.board().turn == chess.WHITE:
+            node.comment = RULE.search(original.comment)[1]
+    return copy.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True, columns=88))
+
+
 def cards_with_variations(game, stem, method, rule_titles):
     """Show complete Black-reply variations immediately after their checking move."""
     cards = cards_for(game, stem, method, rule_titles)
@@ -596,7 +612,7 @@ def build(spec):
         stem,label=spec['longest'];g=load_game(stem);cards=cards_for(g,stem,spec['method'],rule_titles)
         first=cards[0]
         (image_dir/first['image']).write_text(svg_image(g.board(),spec['method'],first['rule'],first['move'],black_reply=first['black_move']),encoding='utf-8')
-        line=' '.join(f"{card['number']}. {card['san']} ({card['rule']})"+(f" {card['black']}" if card['black'] else '') for card in cards)
+        line=importable_longest_pgn(g, spec['title'])
         longest=(g,stem,label,first,line)
         metadata.append({'file':stem+'.pgn','white_moves':len(cards),'role':'longest defence; complete PGN'})
     # A one-move entry case is drawn before its mating move (see above).
@@ -690,7 +706,9 @@ def build(spec):
         g,stem,label,first,line=longest
         lines += ['## '+label,'',start_text(g.board()),'',
                   f'![{label}; White to move]({rel+first["image"]})','',first['why'],'',
-                  '**Complete line, with the rule of each White move:** '+line,'',f'[Annotated PGN](../examples/{stem}.pgn)','']
+                  '**Copyable PGN, including the starting position:**','',
+                  'The rule for each White move is a comment in curly braces. Copy the complete block, including the headers, into your chess program.','',
+                  '```pgn',line,'```','',f'[Fully annotated PGN](../examples/{stem}.pgn)','']
     if show_rule_map:
         lines += ['## Rule map','',
                   spec.get('rule_map_note','Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2.')
@@ -786,7 +804,10 @@ def build(spec):
         y-=paragraph(c,escape(start_text(g.board())),36,y,w-72,9.5,13,color=MUTED)+10
         diagram(c,image_dir/first['image'],36+(w-72-220)/2,y-220,220);y-=232
         y-=paragraph(c,escape(first['why']),36,y,w-72,10.3,14)+12
-        y-=paragraph(c,'<b>Complete line, with the rule of each White move:</b> '+escape(line),36,y,w-72,10,14.5)
+        y-=paragraph(c,'<b>Copyable PGN, including the starting position</b><br/>Rules are comments in curly braces. Copy the headers and moves together.',36,y,w-72,10,13)+8
+        block=Preformatted(line,ParagraphStyle('pgn',fontName='Courier',fontSize=9.5,leading=12.5))
+        _,height=block.wrap(w-72,800)
+        block.drawOn(c,36,y-height);y-=height
         if y<50:raise ValueError(('longest defence page too tall',spec['key'],y))
         c.showPage()
     if show_rule_map:

@@ -8,41 +8,43 @@
 [FEN "8/8/8/8/8/1RK1k3/8/8 w - - 0 1"]
 [SetUp "1"]
 [Source "f22ca3c8c77ccf8d"]
-[SourceCommit "d4e7626abde8d8d2a0d09d5213c85c7a88d1bc6d"]
-[WhiteMoveCount "14"]
+[SourceCommit "cb4acc70db926de1c42f19362f6a551535bcc013"]
+[WhiteMoveCount "15"]
 [RulesCovered "1.1 1.2 1.3 2.F1 2.F2 2.F3 2.F4 2.F5 2.F6 2.F7"]
 
 { Start without a half cage. Reach a king-free edge line, then a corner, then build a depth-five file cage on move three. Demonstrate all seven file-play rules. Black retreats at the mate-trap check in the main line; the refusal variation ends in mate. }
 1. Ra3
 { [%rule 1.2] [%phase 1] No half cage exists. Our king c3 blocks the rook from reaching d3 to separate the kings; they share a rank, so no rank cage can be built. Reach the king-free edge line with Ra3. }
-1... Ke2 2. Ra1
-{ [%rule 1.3] [%phase 1] After ...Ke2, our king still blocks the route to d3, and the kings occupy adjacent ranks. No cage can be built yet. Move along the king-free edge line to the corner a1. }
+1... Kf3 2. Ra1
+{ [%rule 1.3] [%phase 1] After ...Kf3, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the king-free edge line to the corner a1. }
 2... Ke3 3. Rd1
-{ [%rule 1.1] [%phase 1] From the corner, the rook can now reach d1 without crossing our king. Build the first file cage on move three. After Black replies, choose file play; the cage has depth five. }
-3... Ke2 4. Rd8
-{ [%rule 2.F3] [%phase 2] Black attacks the rook on d1. Evade along the fence to d8, the edge farthest from Black. Keep file play. }
-4... Ke3 5. Re8+
-{ [%rule 2.F4] [%phase 2] The kings on c3 and e3 are in opposition. Check on Black's line. Every legal reply retreats, leaving a smaller file cage of depth four. }
-5... Kf4 6. Kd4
-{ [%rule 2.F6] [%phase 2] Determine the king approach square: d5. From c3, move diagonally towards it to d4. The rook keeps the fence. }
-6... Kf5 7. Re1
-{ [%rule 2.F7] [%phase 2] After Black moves, our king is already on the newly determined approach square d4. Move the rook along the fence to the far edge e1; Black replies ...Kg4. }
-7... Kg4 8. Rf1
-{ [%rule 2.F1] [%phase 2] Tighten the fence from e1 to f1. This is the furthest safe file that still separates the kings. The file cage now has depth three. }
-8... Kg3 9. Ke4
-{ [%rule 2.F6] [%phase 2] The new approach square is e4. From d4, move straight along the rank to e4. Our first two king approach moves have been diagonal, then straight. }
-9... Kh2 10. Rf8
-{ [%rule 2.F2] [%phase 2] The tightening square g1 is attacked by Black on h2. Move the rook along its current fence to f8, the edge farthest from Black. Do not tighten on this move. }
-10... Kg2 11. Ke3
-{ [%rule 2.F6] [%phase 2] Determine the new approach square e3 and move straight from e4 to e3. Black replies ...Kg1, giving the mate-trap checking position. }
-11... Kg1 12. Rg8+
-{ [%rule 2.F5] [%phase 2] Check with the mate trap. If Black refuses the smaller cage with 12...Kf1, follow the variation below to mate. In the main line Black retreats with 12...Kh1, leaving a depth-two file cage. }
-12... Kh1 ( 12... Kf1 13. Rg7
-{ [%rule 2.F5(1)] [%phase 2] After 12...Kf1, complete the prescribed refusal manoeuvre. The rook is already on the far edge g8, so move it one square inward to g7. Black has only ...Ke1. }
-13... Ke1 14. Rg1#
-{ [%rule 2.F5(2)] [%phase 2] Move the rook onto Black's rank. Our king e3 covers d2, e2 and f2: Rg1 is mate. This ends the variation. Return to 12...Kh1 for the main line. }
-) 13. Kf2
-{ [%rule 2.F6] [%phase 2] Return to the main line after 12...Kh1. The cage remains. The approach square is f2; move diagonally from e3 to f2. Black replies ...Kh2. }
-13... Kh2 14. Rh8#
-{ [%rule 2.F4] [%phase 2] The kings on f2 and h2 are in opposition. Check on the edge: Rh8 is mate. }
+{ [%rule 1.1] [%phase 1] From the corner, the rook can reach d1 without crossing our king. Build the first file cage on move three. After Black replies, choose file play; the cage has depth five. }
+3... Kf2 4. Rd8
+{ [%rule 2.F2] [%phase 2] The tightening square e1 is attacked by Black's king f2. Move the rook along its fence to d8, the edge farthest from Black. Black replies ...Ke2, setting up the mate trap. }
+4... Ke2 5. Re8+
+{ [%rule 2.F5] [%phase 2] Check with the mate trap while the file cage still has depth five. If Black refuses to retreat with 5...Kd1, the variation ends in mate on move 7. In the main line, 5...Kf3 retreats into a depth-four cage; further shrinking and king play are needed, and mate comes on move 15. }
+5... Kf3 ( 5... Kd1 6. Re7
+{ [%rule 2.F5(1)] [%phase 2] After 5...Kd1, complete the refusal manoeuvre. The rook is already on the far edge e8, so move it one square inward to e7. Black has only ...Kc1. }
+6... Kc1 7. Re1#
+{ [%rule 2.F5(2)] [%phase 2] Move the rook onto Black's rank: Re1 is mate. Our king c3 covers b2, c2 and d2. Refusing the retreat ended the game on move 7. Return to 5...Kf3 for the much longer main line. }
+) 6. Kd4
+{ [%rule 2.F6] [%phase 2] Return to the main line after 5...Kf3. The approach square is d4: move diagonally from c3 to d4. Black replies ...Kf4, bringing the kings into opposition. }
+6... Kf4 7. Rf8+
+{ [%rule 2.F4] [%phase 2] The kings on d4 and f4 are in opposition. Check on Black's file with Rf8+. Black must retreat, shrinking the file cage from depth four to three. This opposition check comes after the earlier mate trap. }
+7... Kg5 8. Ke4
+{ [%rule 2.F6] [%phase 2] The new approach square is e4. Move straight from d4 to e4 along the shared rank. The first two king approach moves have been diagonal, then straight. }
+8... Kh6 9. Rg8
+{ [%rule 2.F1] [%phase 2] Tighten from f8 to g8, the furthest safe file that still separates the kings. The file cage now has depth two. Black replies ...Kh5. }
+9... Kh5 10. Kf4
+{ [%rule 2.F6] [%phase 2] The approach square is f4. Step straight from e4 to f4. Black replies ...Kh6. }
+10... Kh6 11. Kf5
+{ [%rule 2.F6] [%phase 2] After Black's reply, the approach square is f5. Step along the file from f4 to f5. Black replies ...Kh7, attacking the rook. }
+11... Kh7 12. Rg1
+{ [%rule 2.F3] [%phase 2] Black's king h7 attacks the rook g8. Evade along the fence to g1, the edge farthest from Black. The file cage stays at depth two. }
+12... Kh8 13. Kf6
+{ [%rule 2.F6] [%phase 2] With Black on h8, the approach square is f7. Step along the file from f5 to f6. Black replies ...Kh7. }
+13... Kh7 14. Rg2
+{ [%rule 2.F7] [%phase 2] The new approach square is f6, where our king already stands. The rook is already on the far edge g1, so make the waiting move one square inward to g2. Black replies ...Kh6. }
+14... Kh6 15. Rh2#
+{ [%rule 2.F4] [%phase 2] The kings on f6 and h6 are in opposition. Move the rook from g2 to h2 to check on the edge: mate. The retreating main line needed ten more White moves after the trap check; refusing it needed only two. }
 1-0

@@ -301,9 +301,34 @@ White king a1, queen h3; Black king c2. White to move.
 
 Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 32, the longest game the method permits.
 
-**Complete line, with the rule of each White move:** 1. Qh1 (1.3) Kd3 2. Qg2 (1.1) Ke3 3. Kb1 (3.6) Kf4 4. Qh3 (3.5) Ke5 5. Qf3 (3.4) Kd4 6. Qe2 (3.5) Kc3 7. Ka1 (3.6) Kd4 8. Qf3 (3.5) Ke5 9. Qg4 (3.5) Kf6 10. Qh5 (3.5) Ke7 11. Qf5 (3.4) Kd6 12. Qe4 (3.5) Kc5 13. Qd3 (3.5) Kb4 14. Qc2 (3.5) Ka3 15. Kb1 (3.6) Kb4 16. Qd3 (3.5) Kc5 17. Qe4 (3.5) Kd6 18. Qf5 (3.5) Ke7 19. Qg6 (3.5) Kd8 20. Qe6 (3.4) Kc7 21. Qd5 (3.5) Kb6 22. Qc4 (3.5) Ka5 23. Qb3 (3.5) Ka6 24. Qb4 (3.4) Ka7 25. Qb5 (3.4) Ka8 26. Kc2 (4.1) Ka7 27. Kc3 (4.1) Ka8 28. Kc4 (4.1) Ka7 29. Kc5 (4.1) Ka8 30. Kc6 (4.1) Ka7 31. Kc7 (4.1) Ka8 32. Qb7# (4.2)
+**Copyable PGN, including the starting position:**
 
-[Annotated PGN](../examples/kqk-knight-follow-illustrated-longest.pgn)
+The rule for each White move is a comment in curly braces. Copy the complete block, including the headers, into your chess program.
+
+```pgn
+[Event "KQK Knight Follow - longest defence"]
+[Site "?"]
+[Date "2026.11.17"]
+[Round "?"]
+[White "KQK Knight Follow method"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Qh1 { 1.3 } 1... Kd3 2. Qg2 { 1.1 } 2... Ke3 3. Kb1 { 3.6 } 3... Kf4 4. Qh3 { 3.5 }
+4... Ke5 5. Qf3 { 3.4 } 5... Kd4 6. Qe2 { 3.5 } 6... Kc3 7. Ka1 { 3.6 } 7... Kd4 8. Qf3
+{ 3.5 } 8... Ke5 9. Qg4 { 3.5 } 9... Kf6 10. Qh5 { 3.5 } 10... Ke7 11. Qf5 { 3.4 }
+11... Kd6 12. Qe4 { 3.5 } 12... Kc5 13. Qd3 { 3.5 } 13... Kb4 14. Qc2 { 3.5 } 14... Ka3
+15. Kb1 { 3.6 } 15... Kb4 16. Qd3 { 3.5 } 16... Kc5 17. Qe4 { 3.5 } 17... Kd6 18. Qf5
+{ 3.5 } 18... Ke7 19. Qg6 { 3.5 } 19... Kd8 20. Qe6 { 3.4 } 20... Kc7 21. Qd5 { 3.5 }
+21... Kb6 22. Qc4 { 3.5 } 22... Ka5 23. Qb3 { 3.5 } 23... Ka6 24. Qb4 { 3.4 } 24... Ka7
+25. Qb5 { 3.4 } 25... Ka8 26. Kc2 { 4.1 } 26... Ka7 27. Kc3 { 4.1 } 27... Ka8 28. Kc4
+{ 4.1 } 28... Ka7 29. Kc5 { 4.1 } 29... Ka8 30. Kc6 { 4.1 } 30... Ka7 31. Kc7 { 4.1 }
+31... Ka8 32. Qb7# { 4.2 } 1-0
+```
+
+[Fully annotated PGN](../examples/kqk-knight-follow-illustrated-longest.pgn)
 
 
 ## Scope and sources
