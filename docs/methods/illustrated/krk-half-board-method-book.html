@@ -50,7 +50,7 @@ small { font-size:12px; color:var(--muted) }
 <figure data-pos="c3 h5 c6" data-cage="rank" data-moves="c3d4"><figcaption><b>Bring the king behind the fence</b><span class="notation">(Kd4)</span>The rook on h5 cuts the board in two. Black stays above the fifth rank. Kd4 brings our king up behind the fence.</figcaption></figure>
 <figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in opposition</b><span class="notation">(Rh6+)</span>After …Kd6 the kings face each other with one square between them. Rh6+ moves the fence up. Black must retreat.</figcaption></figure>
 <figure data-pos="c3 h4 b5" data-cage="rank" data-moves="h4h5"><figcaption><b>Check with mate trap</b><span class="notation">(Rh5+)</span>Here the kings are offset. Rh5+ offers Black a choice: retreat into a smaller cage, or come forward and fall into a mate trap.</figcaption></figure>
-<figure data-pos="f6 b8 f8" data-turn="mate" data-control="rank"><figcaption><b>Mate on the edge</b><span class="notation">(Rb8#)</span>The light-yellow eighth rank is the rook’s fence. Thin black lines mark all five closed escape squares around f8. Our king guards the three on rank 7.</figcaption></figure>
+<figure data-pos="f6 b8 f8" data-turn="mate" data-control="rank"><figcaption><b>Mate on the edge</b><span class="notation">(Rb8#)</span>The light-yellow eighth rank is the rook’s fence. Thin dark gray lines outline f8, where the king is in check, and all five escape squares around it. Our king guards the three on rank 7.</figcaption></figure>
 </div>
 <p>Start with the second picture. We can account for every square around Black’s king. Once you see why that check works, you know what the rest of the method is trying to achieve.</p>
 </section>
@@ -60,7 +60,7 @@ small { font-size:12px; color:var(--muted) }
 
 <div class="grid large">
 <figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in opposition</b><span class="notation">(Rh6+)</span>Our rook cuts across the fifth rank. Our king stands on d4 and Black’s on d6. Move the rook up one square to h6. It now checks along the sixth rank. Where can Black go?</figcaption></figure>
-<figure data-pos="d4 h6 d6" data-turn="black" data-control="rank" data-exits="c7 d7 e7"><figcaption><b>Black must give up the rank</b><span class="notation">(…Kc7, …Kd7 or …Ke7)</span>Yellow shows the rook’s checking rank and the squares our king guards. Five squares have thin black outlines. The rook closes c6 and e6, and our king covers c5, d5 and e5. The three blue arrows show every legal reply. All go to rank 7.</figcaption></figure>
+<figure data-pos="d4 h6 d6" data-turn="black" data-control="rank" data-exits="c7 d7 e7"><figcaption><b>Black must give up the rank</b><span class="notation">(…Kc7, …Kd7 or …Ke7)</span>Yellow shows the rook’s checking rank and the squares our king guards. The dark gray outline marks d6, where the king is in check, and its five closed escapes. The rook closes c6 and e6, and our king covers c5, d5 and e5. The three blue arrows show every legal reply. All go to rank 7.</figcaption></figure>
 </div>
 <p>Whichever square Black chooses, the rook now holds the sixth rank and can stay there. At the edge, the same check has a different result.</p>
 <p>The rest of the book answers the questions that arise on the way there. Where should your king go? How can you put the rook between the kings if its path is blocked? What if Black starts in a corner with only one way out? The procedure gives you a move in each case. Its mating guarantee has been checked by computer from every legal king-and-rook-against-king start with White to move and a fresh fifty-move count.</p>
@@ -107,7 +107,7 @@ small { font-size:12px; color:var(--muted) }
 <p>The second check works near a side edge while the cage is <strong>deeper than two</strong>. The kings are two ranks apart with the rook on the rank between. Look for your king on the <strong>c-file</strong> with Black on <strong>a or b</strong>, or your king on the <strong>f-file</strong> with Black on <strong>g or h</strong>. Your king cuts off escape towards the centre. This is the mate trap.</p>
 <div class="grid">
 <figure data-pos="c3 h4 b5" data-cage="rank" data-moves="h4h5"><figcaption><b>Check with mate trap</b><span class="notation">(Rh5+)</span>White’s king on c3 cuts off the b-file squares beside it. Black is on b5, with the rook’s rank between the kings. The five-rank cage is deep enough for the trap. White plays Rh5+.</figcaption></figure>
-<figure data-pos="c3 h5 b5" data-turn="black" data-moves="b5a4 b5c6"><figcaption><b>Come forward or retreat</b><span class="notation">(…Ka4 or …Kc6)</span>Black can step forward to a4 or retreat to the sixth rank. The blue arrows show one reply of each kind. After …Ka4 the kings are on the same side of the rook. After …Kc6 the rook still separates them.</figcaption></figure>
+<figure data-pos="c3 h5 b5" data-turn="black" data-control="rank" data-moves="b5a4 b5c6"><figcaption><b>Come forward or retreat</b><span class="notation">(…Ka4 or …Kc6)</span>Black can step forward to a4 or retreat to the sixth rank. The blue arrows show one reply of each kind. After …Ka4 the kings are on the same side of the rook. After …Kc6 the rook still separates them.</figcaption></figure>
 </div>
 <h3>What does the check gain?</h3>
 <p>If Black retreats, the rook has gained a rank. If Black comes forward, White has mate in two. The first of those two moves is a quiet rook move. The next page follows it through to the mating position.</p>
@@ -117,8 +117,8 @@ small { font-size:12px; color:var(--muted) }
 <h2>Why the rook waits before giving mate</h2>
 <p>After <strong>Rh5+ Ka4</strong>, White’s king on c3 already guards b4 and b3. The rook on h5 covers a5 and b5. Black’s only way out is a3. White can keep all those squares covered while passing the move to Black.</p>
 <div class="grid">
-<figure data-pos="c3 h5 a4" data-moves="h5g5"><figcaption><b>Rook waiting move</b><span class="notation">(Rg5)</span>Keep the king on c3. The rook waits along rank 5 at the edge farthest from Black, or one square inward if it is already there. From h5 it steps inward to g5.</figcaption></figure>
-<figure data-pos="c3 g5 a4" data-turn="black" data-moves="a4a3"><figcaption><b>Forced into opposition</b><span class="notation">(…Ka3)</span>The rook still holds rank 5 and the king still holds b3 and b4. Black must step to a3, directly opposite the white king.</figcaption></figure>
+<figure data-pos="c3 h5 a4" data-control="rank" data-moves="h5g5"><figcaption><b>Rook waiting move</b><span class="notation">(Rg5)</span>Keep the king on c3. The rook waits along rank 5 at the edge farthest from Black, or one square inward if it is already there. From h5 it steps inward to g5, keeping the same four exits closed.</figcaption></figure>
+<figure data-pos="c3 g5 a4" data-control="rank" data-turn="black" data-exits="a3"><figcaption><b>Forced into opposition</b><span class="notation">(…Ka3)</span>The rook closes a5 and b5. Our king closes b4 and b3. Only a3 is open, so Black must step there. From g5 the rook can now give mate on the a-file.</figcaption></figure>
 <figure data-pos="c3 a5 a3" data-turn="mate" data-control="file"><figcaption><b>File mate</b><span class="notation">(Ra5#)</span>From g5 the rook reaches a5 and checks down the a-file. It closes a2 and a4. The white king covers b2, b3 and b4. All five exits are closed.</figcaption></figure>
 <figure data-pos="c3 h5 c6" data-cage="rank" data-approach="d4"><figcaption><b>Resume with a smaller cage</b><span class="notation">(After Rh5+ Kc6)</span>After <strong>Rh5+ Kc6</strong> the rank cage remains, now four ranks deep. White resumes the ordinary rules. Here they lead to the king approach, Kd4.</figcaption></figure>
 </div>
@@ -128,7 +128,7 @@ small { font-size:12px; color:var(--muted) }
 <p>White has <strong>Kf4 and Rd5</strong> against <strong>Kg6</strong>. The rook’s rank already separates the kings, so the game begins with rank play. At every turn Black chooses a reply that delays mate as long as the method allows.</p>
 <div class="grid three">
 <figure data-pos="f4 d5 g6" data-cage="rank" data-moves="d5d6"><figcaption><b>Check with mate trap</b><span class="notation">(1. Rd6+)</span>The kings are two ranks apart, and our king on f4 controls the squares towards the centre. The rook checks along rank 6. <small>2.R5</small></figcaption></figure>
-<figure data-pos="f4 d6 g6" data-turn="black" data-moves="g6f7 g6h5"><figcaption><b>Retreat or face mate in two</b><span class="notation">(1…Kf7 or 1…Kh5)</span>Black chooses <strong>1…Kf7</strong>, leaving a smaller cage. The other arrow shows the refusal. After <strong>1…Kh5</strong> the finish is <strong>2. Ra6 Kh4 3. Rh6#</strong>.</figcaption></figure>
+<figure data-pos="f4 d6 g6" data-turn="black" data-control="rank" data-moves="g6f7 g6h5"><figcaption><b>Retreat or face mate in two</b><span class="notation">(1…Kf7 or 1…Kh5)</span>Black chooses <strong>1…Kf7</strong>, leaving a smaller cage. The other arrow shows the refusal. After <strong>1…Kh5</strong> the finish is <strong>2. Ra6 Kh4 3. Rh6#</strong>.</figcaption></figure>
 <figure data-pos="f4 d6 f7" data-cage="rank" data-approach="e5" data-moves="f4e5"><figcaption><b>Approach diagonally</b><span class="notation">(2. Ke5)</span>Look across the fence to f5, then left to e5. Step diagonally. After …Ke8, Black guards d7. <small>2.R6</small></figcaption></figure>
 <figure data-pos="e5 d6 e8" data-cage="rank" data-mark="d7" data-moves="d6a6"><figcaption><b>Tightening square attacked</b><span class="notation">(3. Ra6)</span>Black guards d7. Shift the rook to the far edge, ready to advance from there. Black returns to the fence with …Kd7. <small>2.R2</small></figcaption></figure>
 <figure data-pos="e5 a6 d7" data-cage="rank" data-approach="e5" data-moves="a6h6"><figcaption><b>Rook waiting move</b><span class="notation">(4. Rh6)</span>Our king already occupies the target, e5. The rook waits on the edge farthest from d7. Watch what happens to the target after …Kc7. <small>2.R7</small></figcaption></figure>
@@ -222,7 +222,7 @@ small { font-size:12px; color:var(--muted) }
 <p>The four-move build on page 13 left a <strong>file</strong> between the kings. With this vertical fence, the cage depth is the number of files from the rook to Black’s edge, including the rook’s own file. Tighten by moving the rook along its rank towards Black, as far as it can tighten on an unattacked square. If a one-square tightening would land under attack, slide along the rook’s file to the edge <em>rank</em> farthest from Black. Do the same if you reach the escape rule and the rook itself is attacked.</p>
 <div class="grid three">
 <figure data-pos="c3 d8 e2" data-cage="file" data-moves="d8e8"><figcaption><b>Check with mate trap</b><span class="notation">(Re8+)</span>Depth exceeds two. The kings are two files apart, with the rook’s file between. Our king is on rank 3 and Black on rank 1 or 2. The other pattern has our king on rank 6 and Black on 7 or 8.</figcaption></figure>
-<figure data-pos="c3 e8 e2" data-turn="black" data-moves="e2d1 e2f3"><figcaption><b>Come forward or retreat</b><span class="notation">(…Kd1 or …Kf3)</span>After …Kd1 the cage is gone. Wait along the rook’s file at the rank farthest from Black, or one square inward if already there. Re7 forces …Kc1. Check on Black’s rank with Re1#. After …Kf3 the cage remains. Resume file play.</figcaption></figure>
+<figure data-pos="c3 e8 e2" data-turn="black" data-control="file" data-moves="e2d1 e2f3"><figcaption><b>Come forward or retreat</b><span class="notation">(…Kd1 or …Kf3)</span>After …Kd1 the cage is gone. Wait along the rook’s file at the rank farthest from Black, or one square inward if already there. Re7 forces …Kc1. Check on Black’s rank with Re1#. After …Kf3 the cage remains. Resume file play.</figcaption></figure>
 <figure data-pos="c3 e1 c1" data-turn="mate" data-control="rank"><figcaption><b>Rank mate</b><span class="notation">(Re1#)</span>Following …Kd1 Re7 …Kc1, the rook checks along rank 1. The king covers b2, c2 and d2. It is the same finish as Ra5# on page 7, turned sideways.</figcaption></figure>
 </div>
 <div class="grid">
@@ -323,7 +323,7 @@ Rc7 { 2.F7 } 14... Kd2 15. Kb3 { 2.F6 } 15... Kd3 16. Rd7+ { 2.F4 } 16... Ke4 17
 <section id="file-start"><header>Appendix · File game · Moves 1–5</header><h2>Drive Black towards the h-file</h2>
 <p>White has <strong>Kd6 and Re4</strong>, Black <strong>Kf7</strong>. The e-file separates the kings. Follow the rook’s file as the fence moves to the right.</p><div class="grid three">
 <figure data-pos="d6 e4 f7" data-cage="file" data-moves="e4f4"><figcaption><b>Check with mate trap</b><span class="notation">(1. Rf4+)</span>White’s king is on rank 6, Black’s on rank 7, and file e lies between the kings. A check on the f-file sets the trap. <small>2.F5</small></figcaption></figure>
-<figure data-pos="d6 f4 f7" data-turn="black" data-moves="f7g6 f7e8"><figcaption><b>Two responses to the check</b><span class="notation">(1…Kg6 or 1…Ke8)</span>Black retreats with …Kg6. If …Ke8 instead, the file cage disappears. <strong>2. Rf1 Kd8 3. Rf8#</strong> is the waiting move and rank mate.</figcaption></figure>
+<figure data-pos="d6 f4 f7" data-turn="black" data-control="file" data-moves="f7g6 f7e8"><figcaption><b>Two responses to the check</b><span class="notation">(1…Kg6 or 1…Ke8)</span>Black retreats with …Kg6. If …Ke8 instead, the file cage disappears. <strong>2. Rf1 Kd8 3. Rf8#</strong> is the waiting move and rank mate.</figcaption></figure>
 <figure data-pos="d6 f4 g6" data-cage="file" data-moves="d6e5" data-approach="e5"><figcaption><b>Approach diagonally</b><span class="notation">(2. Ke5)</span>From g6 the L crosses the fence to e6, then turns down to e5. White reaches e5 diagonally. Black retreats with …Kh5. <small>2.F6</small></figcaption></figure>
 <figure data-pos="e5 f4 h5" data-cage="file" data-moves="f4f1" data-mark="g4"><figcaption><b>Tightening square attacked</b><span class="notation">(3. Rf1)</span>The rook would like g4, but Black on h5 attacks it. Slide to rank 1, farthest from Black. Black returns with …Kg4. <small>2.F2</small></figcaption></figure>
 <figure data-pos="e5 f1 g4" data-cage="file" data-moves="f1f8" data-approach="e5"><figcaption><b>Rook waiting move</b><span class="notation">(4. Rf8)</span>From g4 the L ends at e5. Our king already holds it, so the rook waits on rank 8. Black answers …Kg3. <small>2.F7</small></figcaption></figure>
@@ -397,12 +397,12 @@ function makeBoard(figure) {
   svg.setAttribute("viewBox","0 -2 338 339");
   const desc = [`${side}. White king ${king}, rook ${rook}. Black king ${black}.`,
     moves && `Illustrated moves: ${moves}.`, alternatives && `Other permitted moves: ${alternatives}.`,
-    control && `Yellow shows the checking ${control} and squares guarded by White’s king. Thin black outlines mark the closed escape squares.`,
+    control && `Translucent yellow shows the rook’s ${control} and squares guarded by White’s king. Thin dark gray outlines mark the closed escape squares and the black king’s own square when in check.`,
     approach && `Shaded knight’s move: ${shape.join(", ")}. Target: ${approach}.`,
     exits && `Legal escapes: ${exits}.`].filter(Boolean).join(" ");
   svg.setAttribute("aria-label",desc);
   draw(svg,"title",{},desc);
-  const closedEscapes = [];
+  const outlinedSquares = [];
   for (let rank=1;rank<=8;rank++) {
     for (let file=0;file<8;file++) {
       const dark = (file+rank)%2===1;
@@ -414,19 +414,19 @@ function makeBoard(figure) {
       if (shape.includes(square)) fill = dark ? "#acbce0" : "#d1ddf5";
       const checkAxis = control === "rank" ? 1 : 0;
       const covered = control && (square[checkAxis] === rook[checkAxis] || kingDistance(square,king) === 1);
-      if (covered) fill = "#fff2c6";
       const x = 16 + 40*file, y = (8-rank)*40;
       draw(svg,"rect",{x,y,width:40,height:40,fill});
-      if (covered && kingDistance(square,black) === 1) {
-        closedEscapes.push({x,y});
+      if (covered) draw(svg,"rect",{x,y,width:40,height:40,fill:"#ffe066","fill-opacity":0.45});
+      if (covered && kingDistance(square,black) <= 1) {
+        outlinedSquares.push({x,y});
       }
     }
     draw(svg,"text",{x:7,y:(8-rank)*40+25,fill:"#36524f","font-size":13,"text-anchor":"middle"},rank);
     draw(svg,"text",{x:36+40*(rank-1),y:334,fill:"#36524f","font-size":13,"text-anchor":"middle"},files[rank-1]);
   }
   // Paint the outlines above every square fill so shared borders stay visible.
-  for (const {x,y} of closedEscapes) {
-    draw(svg,"rect",{x,y,width:40,height:40,fill:"none",stroke:"#111111","stroke-width":1.5});
+  for (const {x,y} of outlinedSquares) {
+    draw(svg,"rect",{x,y,width:40,height:40,fill:"none",stroke:"#555555","stroke-width":1.5});
   }
   const ring = approach || mark;
   if (ring) {

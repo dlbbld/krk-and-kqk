@@ -28,8 +28,12 @@ construction chapter by asking how to obtain its starting fence.
 
 Write for a reader following the diagrams on paper or on screen. Use plain
 chess language and let the diagram supply the position. For checks, shade
-the rook's checking line and the white king's coverage in light yellow,
-with thin black outlines on the closed escape squares. Lead each diagram
+the rook's checking line and the white king's coverage in translucent light
+yellow so the underlying light and dark squares remain visible. Use thin
+dark gray outlines on the closed escape squares. When Black is in check,
+shade and outline the black king's own square as well. Apply the same treatment
+before and after the mate-trap waiting move to show the forced reply.
+Lead each diagram
 caption with the playing idea and put the moves underneath in smaller type.
 When Black's reply matters, show its blue arrows on a separate board after
 White has moved. Give routine replies in the caption. Show the approach square as a shaded knight's-move L across the

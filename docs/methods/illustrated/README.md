@@ -11,6 +11,9 @@ instructions and the complete transposed game.
 replay the [rank game](../examples/krk-half-method-book-game.pgn) or
 [file game](../examples/krk-half-method-book-file-game.pgn) as annotated PGN.
 
+The [editorial notes for Claude Code](krk-half-board-method-book-notes.md)
+explain Daniel's teaching choices and identify positions to examine during review.
+
 Start with the overview pictures, then follow a complete game. Each White
 decision names its phase and rule and explains that particular move. The
 exact playing instructions remain authoritative; the companions add no rule.
