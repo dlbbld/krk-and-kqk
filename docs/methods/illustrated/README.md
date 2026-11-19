@@ -1,5 +1,16 @@
 # Illustrated companions
 
+For KRK half-board, start with **The KRK Half-Board Method Book**, the
+player-facing development draft. The opening pictures show the whole plan.
+Page 5 teaches the king's three approach routes. Page 7 follows the mate trap through the waiting move to mate. Pages 12–13 follow the
+two-, three- and four-move cage constructions from one position. Pages 17–18
+contain a short self-test and worked answers. Pages 20–23 give the file-play
+instructions and the complete transposed game.
+[Read the book (PDF)](../../../output/pdf/krk-half-board-method-book.pdf),
+[open the standalone HTML edition](krk-half-board-method-book.html) or
+replay the [rank game](../examples/krk-half-method-book-game.pgn) or
+[file game](../examples/krk-half-method-book-file-game.pgn) as annotated PGN.
+
 Start with the overview pictures, then follow a complete game. Each White
 decision names its phase and rule and explains that particular move. The
 exact playing instructions remain authoritative; the companions add no rule.

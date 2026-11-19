@@ -2,6 +2,43 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## A player-facing KRK half-board book, 2026-11-19
+
+Daniel wants players to be able to learn and play from a self-contained
+method book. Start with KRK half-board. Teach the concepts before the
+complete game. The formal instructions supply the precise procedure and
+its explanations. The method book is the home for worked games.
+
+For rank play, illustrate king approach along the rank, along the file and
+diagonally, and distinguish the rook wait when the king is already on target.
+Give cage construction its own lessons, including a king-free edge file
+followed by a direct build, preparation through a corner, and a line that
+attains the four-White-move maximum. Daniel wants the uncommon opening
+positions taught to a player who might otherwise get stuck there.
+The [draft book](docs/methods/illustrated/krk-half-board-method-book.html)
+uses *The KRK Half-Board Method Book* as its working title.
+
+Open with a visual overview from the first fence to mate. In the first
+checking lessons, show the checked position, which piece takes each escape
+square, and where Black can still go. Use a longest defence against the
+method in the main game. Show shorter replies as variations when they teach
+a different decision. In positions offering a choice, show the move played
+and the other moves the method permits. Connect the complete game to the
+construction chapter by asking how to obtain its starting fence.
+
+Write for a reader following the diagrams on paper or on screen. Use plain
+chess language and let the diagram supply the position. For checks, shade
+the rook's checking line and the white king's coverage in light yellow,
+with thin black outlines on the closed escape squares. Lead each diagram
+caption with the playing idea and put the moves underneath in smaller type.
+When Black's reply matters, show its blue arrows on a separate board after
+White has moved. Give routine replies in the caption. Show the approach square as a shaded knight's-move L across the
+rook's fence with a ring on its target. Follow the mate trap through the
+rook waiting move and forced reply to a diagram of the actual mate. Give
+the complete file-play counterpart and its playing instructions in an
+appendix. Include a short self-test with unmarked diagrams and separate
+worked answers so readers can check their own decisions.
+
 ## Completed review milestone and focused companion, 2026-11-19
 
 Daniel accepts the completed Gemini and Grok instruction-first reviews for
