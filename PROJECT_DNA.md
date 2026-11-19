@@ -2,6 +2,26 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## The book to take to an island: Daniel's manifest, 2026-11-19
+
+Daniel's goal for the method book, dictated on 2026-11-19 and lightly edited:
+
+> A player can take this book onto an island where he or she is all alone,
+> and can learn the method without any help from outside.
+>
+> This mirrors a deep experience of my own. I wrote instructions for my team
+> in Java programming on how to set up the development environment. Several
+> times I saw how happy they were when they could do it on their own and did
+> not need any help. They were proud that they had learned it and could stand
+> on their own. They could follow the documentation, it gave them everything,
+> and it gave them independence. I felt I had done a good thing. I want to
+> repeat that with this chess.
+
+The playing instructions are the basis on which the book is built. They are
+known to work; the book is written from them, not the other way round. Review
+the book against the island goal: can a reader who is alone learn the method
+from it?
+
 ## A player-facing KRK half-board book, 2026-11-19
 
 Daniel wants players to be able to learn and play from a self-contained
