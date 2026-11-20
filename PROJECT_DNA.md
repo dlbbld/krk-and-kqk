@@ -24,9 +24,15 @@ from it?
 
 ## Book editions, 2026-11-20
 
-Edit the method book in its standalone HTML master. Generate the PDF from
-that HTML on Windows, check diagrams, captions and page fit in print, and
-publish the matching editions together.
+Develop, review and publish branch updates from the standalone HTML master.
+Daniel froze the current PDF on 2026-11-20. Before the next release, generate
+the PDF from the release-candidate HTML on Windows and check the diagrams,
+captions, complete game scores and page fit.
+
+The book's own playing reference is *From any legal starting position*.
+Use plain-language actions in captions and annotated games. Omit the formal
+rule identifiers in the book. Link to the detailed method instructions from
+the playing guide for readers who want the exact wording.
 
 ## A player-facing KRK half-board book, 2026-11-19
 

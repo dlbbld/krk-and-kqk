@@ -2,22 +2,15 @@
 
 For KRK half-board, start with **The KRK Half-Board Method Book**, the
 player-facing development draft. The opening pictures show the whole plan.
-Light-bulb boxes headed *How it works* explain why an idea works: the
-opposition check, the cage, the mate trap and its quiet rook move. A reader
-who only wants to play can skip them.
-Page 5 teaches the king's three approach routes, and page 6 explains why the
-approach square lies a knight's move away. Page 8 follows the mate trap through the waiting move to mate. Pages 13–14 follow the
-two-, three- and four-move cage constructions from one position. Pages 18–19
-contain a short self-test and worked answers. Pages 21–24 give the file-play
-instructions and the complete transposed game. Pages 25–26 are a final test
-that asks for the reasons as well as the moves, with worked answers.
+The HTML master opens with the rook fence, explains the king approach and mate
+trap, and follows a complete game from the first check to mate. The construction
+lessons cover the uncommon starts. The file-play appendix has its own boards,
+instructions and copyable game. The historical comparison gives the 37- and
+47-move games from the same start, both in rank play.
 
-Page 7 compares two ways to win a rank from the same position. Page 20 gives
-the earlier 47-move game alongside a 37-move game under the current method.
-The HTML is the master. The matching PDF is printed and checked on Windows.
-[Read the book (PDF)](../../../output/pdf/krk-half-board-method-book.pdf),
-[open the standalone HTML edition](krk-half-board-method-book.html) or
-replay the [rank game](../examples/krk-half-method-book-game.pgn) or
+[Open the current HTML book](krk-half-board-method-book.html),
+[read the frozen print edition (PDF)](../../../output/pdf/krk-half-board-method-book.pdf)
+or replay the [rank game](../examples/krk-half-method-book-game.pgn) or
 [file game](../examples/krk-half-method-book-file-game.pgn) as annotated PGN.
 
 The [editorial notes for Claude Code](krk-half-board-method-book-notes.md)
