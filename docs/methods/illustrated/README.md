@@ -12,9 +12,9 @@ contain a short self-test and worked answers. Pages 21–24 give the file-play
 instructions and the complete transposed game. Pages 25–26 are a final test
 that asks for the reasons as well as the moves, with worked answers.
 
-These page numbers are those of the HTML edition. The PDF is still the
-23-page edition of 2026-11-19, without the explanations and the final test.
-It is rebuilt on Windows, where its Segoe UI fonts are installed.
+Page 7 compares two ways to win a rank from the same position. Page 20 gives
+the earlier 47-move game alongside a 37-move game under the current method.
+The HTML is the master. The matching PDF is printed and checked on Windows.
 [Read the book (PDF)](../../../output/pdf/krk-half-board-method-book.pdf),
 [open the standalone HTML edition](krk-half-board-method-book.html) or
 replay the [rank game](../examples/krk-half-method-book-game.pgn) or

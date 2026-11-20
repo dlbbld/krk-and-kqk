@@ -22,6 +22,12 @@ known to work; the book is written from them, not the other way round. Review
 the book against the island goal: can a reader who is alone learn the method
 from it?
 
+## Book editions, 2026-11-20
+
+Edit the method book in its standalone HTML master. Generate the PDF from
+that HTML on Windows, check diagrams, captions and page fit in print, and
+publish the matching editions together.
+
 ## A player-facing KRK half-board book, 2026-11-19
 
 Daniel wants players to be able to learn and play from a self-contained
