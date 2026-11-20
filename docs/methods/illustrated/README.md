@@ -2,10 +2,19 @@
 
 For KRK half-board, start with **The KRK Half-Board Method Book**, the
 player-facing development draft. The opening pictures show the whole plan.
-Page 5 teaches the king's three approach routes. Page 7 follows the mate trap through the waiting move to mate. Pages 12–13 follow the
-two-, three- and four-move cage constructions from one position. Pages 17–18
-contain a short self-test and worked answers. Pages 20–23 give the file-play
-instructions and the complete transposed game.
+Light-bulb boxes headed *How it works* explain why an idea works: the
+opposition check, the cage, the mate trap and its quiet rook move. A reader
+who only wants to play can skip them.
+Page 5 teaches the king's three approach routes, and page 6 explains why the
+approach square lies a knight's move away. Page 8 follows the mate trap through the waiting move to mate. Pages 13–14 follow the
+two-, three- and four-move cage constructions from one position. Pages 18–19
+contain a short self-test and worked answers. Pages 21–24 give the file-play
+instructions and the complete transposed game. Pages 25–26 are a final test
+that asks for the reasons as well as the moves, with worked answers.
+
+These page numbers are those of the HTML edition. The PDF is still the
+23-page edition of 2026-11-19, without the explanations and the final test.
+It is rebuilt on Windows, where its Segoe UI fonts are installed.
 [Read the book (PDF)](../../../output/pdf/krk-half-board-method-book.pdf),
 [open the standalone HTML edition](krk-half-board-method-book.html) or
 replay the [rank game](../examples/krk-half-method-book-game.pgn) or

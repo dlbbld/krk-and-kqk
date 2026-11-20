@@ -40,6 +40,18 @@ A later method change needs a scoped assessment of its effect on that evidence.
   errors, nonzero-clock limits and axis-switch experiments distinct; no new
   recovery playing instruction has been adopted.
 
+## KRK half-board method book
+
+- [ ] Rebuild `output/pdf/krk-half-board-method-book.pdf` from
+  `docs/methods/illustrated/krk-half-board-method-book.html` on Windows, where
+  Segoe UI and Consolas are installed. Since 2026-11-20 the HTML has 26 pages:
+  the *How it works* boxes, the explanation of the king approach on page 6 and
+  the final test on pages 25–26 are new. The PDF is still the 23-page edition
+  of 2026-11-19. On the iMac the fonts fall back to Arial, and pages 13–15
+  then run into the footer. After the rebuild, check that every page ends
+  above its footer and remove the note about the PDF from
+  `docs/methods/illustrated/README.md`.
+
 ## Existing publication and method work
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
