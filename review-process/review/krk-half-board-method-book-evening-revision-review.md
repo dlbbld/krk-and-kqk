@@ -257,3 +257,25 @@ would not print while collapsed.
 
 Nothing in the book was changed by this review. G1 to G7 are wording and
 drawing changes; none changes the method.
+
+## Follow-up, 2026-11-21
+
+Daniel agreed to the fixes. G1 to G8 are made in the HTML; the playing method
+is unchanged. G9 (phone width) and G10 (a file-play exercise) are not made.
+
+| Finding | Change in the book |
+| --- | --- |
+| G1 | Page 9: the rows are headed "Not the method" and "The method", the introduction says which is which, and the last paragraph gives 10 against 14 moves. |
+| G2 | The unsafe rook advance is marked by an orange cross on its target square (pages 4, 11 and 24). |
+| G3 | Page 13: a light-bulb box says why the mate-trap check is not used at depth two, with both lines. |
+| G4 | The notation key is on page 1 and includes "x = takes". The arrow colours stay on page 2. The "!" in answer E is removed. |
+| G5 | Page 14: both captions name the other arrow, and the rank-play board rings d1. |
+| G6 | Page 4, second box: Rh8+ would lose the rook to …Kxh8. |
+| G7 | Page 19, action 5 says which king stands where and which line the rook uses, for rank and file play. |
+| G8 | All ten small points, including a stronger mate hatching and "stalemate, a draw". |
+
+After the changes the repository test, both checkers and `tools/doc_gates.py`
+pass again. Action 5 was reworded, not changed: it describes the same moves.
+For release preparation: with the key line, page 1 is about 5 mm longer in
+print than before (Arial fallback). The other changed pages keep their length
+or have room.
