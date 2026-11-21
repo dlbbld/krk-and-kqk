@@ -1,0 +1,28 @@
+# The KQK Knight Follow Method Book — review notes for Claude Code
+
+Review the standalone HTML at commit `22b86bd748003ba59a6d2ee5954e5afc6ba230c6` on `codex/post-0.7.0`. Daniel’s question is whether a player who knows the rules of chess could take this book onto an island and learn to give mate from an unfamiliar position. [Book at the review commit](https://github.com/dlbbld/krk-and-kqk/blob/22b86bd748003ba59a6d2ee5954e5afc6ba230c6/docs/methods/illustrated/kqk-knight-follow-method-book.html) · [Open the local HTML](kqk-knight-follow-method-book.html)
+
+## First reading — play from the book alone
+
+Open the HTML locally in a browser. Use the main lessons and bookmarks first, leaving the light-bulb explanations and worked answers for later. Keep the formal instructions, code, engine and prior reviews closed during this pass. Write down the decision order you learned, what you need to remember after a Black reply, and any point where you had to guess. Keep that account before reading the cross-checks below.
+
+1. **Try the friendly test.** Choose a move for each unmarked board and answer both “Do you know why?” questions before opening the answers. When several moves seem possible, record which ones you believe the book allows and where you learned to choose between them. [Friendly test](kqk-knight-follow-method-book.html#test)
+2. **Play an unfamiliar start all the way to mate.** Try White Kc7 and Qb7 against Black Ke6, with White to move and a fresh fifty-move count. Choose Black’s replies yourself. Record the line and the passages that let you continue. At one decision, try a different legal Black reply and play on. Can you recover using the playing guide alone? [Playing guide](kqk-knight-follow-method-book.html#guide)
+3. **Try the finish in a different orientation.** White has Ke1 and Qd2 against Ka1, with White to move during the final king approach. Identify the queen’s lock, the king’s support square and the mating square. Choose the first king step, explain it from the diagram or table, and play to mate. [Finishing squares](kqk-knight-follow-method-book.html#locks)
+
+## Second reading — check the decisions a reader must make
+
+| Part of the game | What to look for |
+| --- | --- |
+| Building the cage | Can the reader identify which rectangle belongs to Black, include the queen’s walls in its size, and rule out the six-square stalemate shape? Can they distinguish a direct build, a move to a king-free edge and a corner preparation? Try a Black reply that itself completes the cage. |
+| The one shrink | Can the reader recognize a tie for the smallest safe cage and a position with no shrink? Compare the fresh start Kb6/Qd7 against Ka8 with the same placement reached on move 13 of the teaching game. Can they explain how they arrived at Qb7# in each case? |
+| Following | Can the reader distinguish knight distance to the black king from knight distance to the cage corner? Check the priority when Black enters a corner, the change of corner from either kind of edge, restoring distance after a reply, following when already at knight distance, and the king wait. Can the player tell when a larger cage is allowed and what to reconsider after waiting? |
+| Finishing | Can the reader recognize a lock reached during ordinary following, use the correct row of the table on either edge, detour around a wall, and give the guarded mate against either remaining black square? |
+
+Return to the light-bulb boxes. Record any indispensable instruction you found only there. On a phone as well as a desktop, check whether you can identify whose turn it is, distinguish the selected move from other choices and follow each caption beside its board. Check that the reader can tell which game teaches the decisions and which one attains the 32-move maximum. [Teaching game](kqk-knight-follow-method-book.html#game) · [Longest defence](kqk-knight-follow-method-book.html#longest)
+
+## Cross-check and report
+
+Once the book-only account is recorded, compare it with the [formal instructions used by this edition](https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/kqk-knight-follow-method.md#playing-instructions). Check the scope of the mating figures, including how each starting position contributes to the mean. The [record of the teaching game](../../../decisions/knight-follow-waiting-demonstration-2026-11-19.md) explains the two paths to Qb7# and identifies the checked runtime source as `f22ca3c8c77ccf8d`.
+
+Open the review with the book commit and your verdict on whether a reader could learn the whole method from this edition. Include the line you played. For each difficulty, name the section and board, give the position and stage, say what a reader could reasonably do there, and suggest the smallest change that would help. Identify any answer you could obtain only by consulting another source.
