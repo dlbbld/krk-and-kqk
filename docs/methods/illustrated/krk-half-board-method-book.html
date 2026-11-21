@@ -101,7 +101,7 @@ pre {overflow-wrap:anywhere}
 <p class="lead">Your goal is to checkmate a lone king with your king and rook.</p>
 <p>In the half-board method, the rook separates the kings along a single rank or file. That line is the fence. Together with the edges of the board, it forms a cage around Black’s king. Your king approaches, the rook makes the cage smaller, and at the edge they give mate.</p>
 <p>This book shows how to choose your move from any legal starting position with White to move. The diagrams also show why the moves work.</p>
-<p>The book assumes you know the rules of chess, including how the king and rook move. The four diagrams below show separate examples. After the lessons, a <a href="#reference">playing guide</a> brings the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate.</p>
+<p>This book assumes you know the rules of chess. The four diagrams below show separate examples. After the lessons, a <a href="#reference">playing guide</a> brings the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate.</p>
 <p class="legend-title">Reading the diagrams</p>
 <p>Orange arrows show White’s moves. Blue arrows show Black’s replies. An orange cross marks a square where the rook could be captured. The shaded area is the cage. Where a yellow line marks the fence, it shows the rank or file the rook controls.</p>
 <p>A light bulb marks an optional explanation. You can follow the playing lessons first and return to it whenever you want to see why a move works.</p>
@@ -250,6 +250,18 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="a1 b2 e3" data-cage="file" data-fence data-moves="b2c2" data-alternatives="a1b1"><figcaption><b>Choose file play</b><span class="notation">(Rc2)</span>File b also separates the kings. Tighten with Rc2. The closer d2 is attacked by Black’s king. The other arrow is the rank-play move. Both diagrams start before White chooses.</figcaption></figure>
 </div>
 
+<aside class="why" aria-labelledby="why-keep-direction">
+<svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>
+<p class="tip-title">How it works</p>
+<h4 id="why-keep-direction">Why keep the same direction?</h4>
+<p>White has a king on c2 and a rook on g3 against Black’s king on a4. It is White’s move. Only the rook’s rank separates the kings, so the method calls for rank play. Each diagram shows the position after a different first move. In both, Black is to move.</p>
+<div class="grid">
+<figure data-pos="c2 g4 a4" data-turn="black" data-control="rank" data-exits="a3 a5 b5"><figcaption><b>Keep the rank fence</b><span class="notation">1.Rg4+</span>This is the method’s check with mate trap. Stepping forward to a3 falls into the trap, but Black can retreat to a5 or b5. With White following the rank-play instructions, the longest game takes <strong>20 White moves</strong>, counting Rg4+.</figcaption></figure>
+<figure data-pos="c2 b3 a4" data-turn="black" data-cage="file" data-fence data-exits="a5"><figcaption><b>Switch to a file fence</b><span class="notation">1.Rb3</span>This move departs from the method. The rook closes the b-file, cuts off a3 and is guarded by the king on c2. Black has only …Ka5. From there White can follow the file-play instructions. The longest game takes <strong>10 White moves</strong>, counting Rb3.</figcaption></figure>
+</div>
+<p>Switching saves ten moves here. Keeping the direction means you can concentrate on shrinking the cage without comparing two fences on every turn. With White to move and a fresh fifty-move count, the method gives mate from every legal start in at most <strong>37 White moves</strong>.</p>
+</aside>
+
 </section>
 <section aria-labelledby="multi-step"><h3 id="multi-step">Multi-step cage build</h3>
 <section id="edge"><h4>Use a king-free edge line and, if necessary, a corner</h4>
@@ -310,7 +322,10 @@ pre {overflow-wrap:anywhere}
 </ol>
 <p><strong>Lost your place?</strong> With all three pieces still on the board and White to move in a legal position, start again at the top. In a game already under way, the fifty-move count continues.</p>
 <p><a href="#practice">Practice</a> · <a href="#file-reference">File play</a> · <a href="#test">Final test</a></p>
-<p><small>For the exact wording of a step, see the <a href="../krk-half-board-method.md">detailed method instructions</a>.</small></p>
+<div class="why"><svg class="bulb" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><p class="tip-title">How it works · How do we know the method gives mate?</p>
+<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/krk-half-board-method.md#playing-instructions">formal KRK half-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after Black comes forward into the mate trap, the rook still owes its waiting move.</p>
+<p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
+<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/384146f1a3c23de0479439bc4805d473042ce240">Explore this version of the project</a> or read the <a href="../krk-half-board-method.md">local copy of the instructions</a>.</p></div>
 </section>
 </article>
 <article class="chapter" aria-labelledby="chapter-rank-game">
@@ -616,14 +631,15 @@ function cross(svg, square, colour) {
   draw(group,"line",{x1:x-9,y1:y-9,x2:x+9,y2:y+9});
   draw(group,"line",{x1:x-9,y1:y+9,x2:x+9,y2:y-9});
 }
-function arrow(svg, move, colour) {
+function arrow(svg, move, side = "white") {
+  const colour = side === "black" ? "#003088" : "#a85520";
   const [x,y] = centre(move.slice(0,2));
   const [endX,endY] = centre(move.slice(2));
   const length = Math.hypot(endX-x,endY-y);
   const dx = (endX-x)/length, dy = (endY-y)/length;
   const tipX = endX-4*dx, tipY = endY-4*dy;
   const baseX = tipX-10*dx, baseY = tipY-10*dy;
-  const group = draw(svg,"g",{opacity:".76"});
+  const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : 0.76});
   draw(group,"line",{x1:x+15*dx,y1:y+15*dy,x2:baseX,y2:baseY,stroke:colour,"stroke-width":3.6,"stroke-linecap":"round"});
   draw(group,"polygon",{points:`${tipX},${tipY} ${baseX-4.8*dy},${baseY+4.8*dx} ${baseX+4.8*dy},${baseY-4.8*dx}`,fill:colour});
 }
@@ -670,7 +686,7 @@ function makeBoard(figure) {
       const covered = control && (square[checkAxis] === rook[checkAxis] || kingDistance(square,king) === 1);
       const x = 16 + 40*file, y = (8-rank)*40;
       draw(svg,"rect",{x,y,width:40,height:40,fill});
-      if (covered || (fence !== undefined && square.charCodeAt(axis) === boundary)) draw(svg,"rect",{x,y,width:40,height:40,fill:"#ffe066","fill-opacity":0.45});
+      if (covered || (fence !== undefined && square.charCodeAt(axis) === boundary)) draw(svg,"rect",{x,y,width:40,height:40,fill:"#e68f00","fill-opacity":0.45});
       if (turn === "mate" && square === black) {
         draw(svg,"rect",{x,y,width:40,height:40,fill:"url(#mate-hatching)"});
       }
@@ -687,16 +703,16 @@ function makeBoard(figure) {
   }
   if (approach) {
     const [cx,cy] = centre(approach);
-    draw(svg,"circle",{cx,cy,r:17,fill:"none",stroke:"#21635a","stroke-width":2.5});
+    draw(svg,"circle",{cx,cy,r:17,fill:"none",stroke:"#15781b","stroke-opacity":0.6,"stroke-width":2.5});
   }
   for (const [piece,square] of [["white-king",king],["white-rook",rook],["black-king",black]]) {
     const [x,y] = centre(square);
     draw(svg,"use",{href:"#"+piece,transform:`translate(${x-20} ${y-20}) scale(${40/45})`});
   }
   if (unsafe) cross(svg,unsafe.slice(2),"#a85520");
-  for (const square of (exits || "").split(" ").filter(Boolean)) arrow(svg,black+square,"#215eac");
-  for (const move of (alternatives || "").split(" ").filter(Boolean)) arrow(svg,move,"#a85520");
-  for (const move of (moves || "").split(" ").filter(Boolean)) arrow(svg,move,turn==="black" ? "#215eac" : "#a85520");
+  for (const square of (exits || "").split(" ").filter(Boolean)) arrow(svg,black+square,"black");
+  for (const move of (alternatives || "").split(" ").filter(Boolean)) arrow(svg,move);
+  for (const move of (moves || "").split(" ").filter(Boolean)) arrow(svg,move,turn);
   figure.prepend(svg);
 }
 document.querySelectorAll("figure[data-pos]").forEach(makeBoard);
