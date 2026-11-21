@@ -319,3 +319,22 @@ The reading was also written down as a procedure,
 `kqk_knight_follow_book_procedure.py`, before the comparison. It reproduces
 the White arrows of the book's lesson, game and test boards, and the lines
 above.
+
+## Follow-up, 2026-11-21
+
+Daniel agreed to K1 to K3. They are made in the HTML in the commit that adds
+this section; the playing method is unchanged. K4 (the colour word) waits for
+his decision together with D1 of the half-board book.
+
+| Finding | Change in the book |
+| --- | --- |
+| K1 | "Reading the diagrams" ends with: "White is to move unless blue arrows show Black's replies or the position is mate." |
+| K2 | "Find the next queen square", after "keep the same cage corner and a valid cage": "You can always read the cage corner from the board: it is the corner towards Black's king from the queen." |
+| K3 | Playing guide, step 1: "Otherwise, if the queen is neither in a corner nor on a king-free edge line, go to an unattacked square on such a line." Step 3 ends: "In every other case, repeat this step from its first instruction after Black's reply." |
+
+After the changes the board checker (0 differences) and `tools/doc_gates.py`
+pass. The repository tests show one error that is not from this change:
+`test_half_board_examples` reports the two game files of the half-board book
+(`krk-half-method-book-game.pgn`, `krk-half-method-book-file-game.pgn`) as
+extra files in `docs/methods/examples`. They were added on 2026-11-19 in
+`52d364c9`, and the test fails the same way without this commit.
