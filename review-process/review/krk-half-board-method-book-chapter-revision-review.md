@@ -233,3 +233,20 @@ scores and the collapsed exercise answer still would not print.
 
 Nothing in the book was changed by this review. C1 is a wording decision.
 C2 to C6 are small wording changes. None changes the method.
+
+## Follow-up, 2026-11-21
+
+Daniel agreed to the small fixes. C2 to C6 are made in the HTML in the commit
+that adds this section; the playing method is unchanged. C1 ("traditional")
+is still open and nothing was changed for it.
+
+| Finding | Change in the book |
+| --- | --- |
+| C2, C5 | Game, "Moves 1-5": "No file separates them, so this is rank play. This is the most common kind of start". |
+| C3 | "To remember" box of the approach lesson: "With the rook safe, Black has three kinds of reply. The next lesson shows them." |
+| C4 | The sentence about the light bulb moved from the end of the first light-bulb lesson to "Reading the diagrams" on the first page. |
+| C6 | Board for 3.Ra6: "Black returns to rank 7, next to the fence, with ...Kd7." |
+
+After the changes the repository test, the board checker and
+`tools/doc_gates.py` pass. The style rule `#opposition .key` is now unused
+and was left in place.
