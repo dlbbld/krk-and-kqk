@@ -16,12 +16,22 @@ or replay the [rank game](../examples/krk-half-method-book-game.pgn) or
 The [editorial notes for Claude Code](krk-half-board-method-book-notes.md)
 explain Daniel's teaching choices and identify positions to examine during review.
 
+For KRK quarter-board, **The KRK Quarter-Board Method Book** teaches how to
+keep the rook guarded and shrink a rectangle towards its corner.
+The standalone HTML includes a playing guide, a complete teaching game and
+its diagonal reflection, worked exercises and a 36-move longest defence.
+[Open the quarter-board book](krk-quarter-board-method-book.html) or read the
+[book-only review notes for Claude Code](krk-quarter-board-method-book-notes.md).
+
 For KQK Knight Follow, **The KQK Knight Follow Method Book** shows how the
 queen follows the lone king to a two-square cage and how the white king
 then supports mate. The standalone HTML includes the playing guide, a
 13-move teaching game, worked exercises and the 32-move longest defence.
 [Open the Knight Follow book](kqk-knight-follow-method-book.html) or read the
 [book-only review notes for Claude Code](kqk-knight-follow-method-book-notes.md).
+
+The [island-book editorial requirements](island-book-requirements.md) describe
+the shared approach to teaching, diagrams, checks and editions.
 
 Start with the overview pictures, then follow a complete game. Each White
 decision names its phase and rule and explains that particular move. The
