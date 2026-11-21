@@ -2,7 +2,8 @@
 """Check the boards, game scores, counts and move-count claims of the book's HTML.
 
 Written for the review of the book's HTML at d6ff4d13 and brought up to the
-chapter revision at 6b0e0ae0, which has sections and no page numbers. Every board with a
+chapter revision at 6b0e0ae0, which has sections and no page numbers, and to
+the edition at 6d10a0a7 (mean, and the 20-against-10 comparison). Every board with a
 White arrow is compared with the complete set of moves the program permits
 in that position and state; Black's replies are checked with python-chess.
 The four game scores are followed move by move: every White move must be
@@ -209,6 +210,19 @@ def main():
     report(49.5 < pct[0] < 50.5 and 45 < pct[1] < 50 and 2.5 < pct[2] < 3.5, 'entry: about half %.1f%%, nearly half %.1f%%, about 3%% %.1f%%' % tuple(pct))
     report(c['cage: rank only'] == c['cage: file only'] == 37628, 'file-reference: 37,628 starts call for file play alone, as many for rank play alone')
     report(max(cur['nodes'][n]['value'] for n in roots) == 37, 'longest: longest game of the current method is 37 White moves')
+    mean = sum(cur['nodes'][n]['value'] for n in roots) / len(roots)
+    report(round(mean, 2) == 18.14, 'start: mean of the longest games over all starts is %.4f (book: 18.14)' % mean)
+    # "Why keep the same direction?": Kc2 Rg3 against Ka4
+    b = board('c2', 'g3', 'a4'); n = find(cur, b, 'start')
+    after = {r: cur['nodes'][t]['value'] for r, t in cur['edges'][n].get('g3g4', {}).items()}
+    report(set(cur['edges'][n]) == {'g3g4'} and 'Some(Rank)' in cur['nodes'][n]['memory'] and cur['nodes'][n]['value'] == 20
+           and after == {'a4a3': 2, 'a4a5': 19, 'a4b5': 18},
+           'build box: the method plays only 1.Rg4+ (rank play), 20 moves at most; then %s' % after)
+    b = board('c2', 'b3', 'a4', white=False)
+    report([m.uci() for m in b.legal_moves] == ['a4a5'], 'build box: after 1.Rb3 Black has only ...Ka5')
+    b = board('c2', 'b3', 'a5'); f = find(cur, b, 'file'); s = find(cur, b, 'start')
+    report(cur['nodes'][f]['value'] == 9, 'build box: Kc2 Rb3 against Ka5 in file play needs at most 9 more moves, 10 with Rb3')
+    print('      the same position as a new start, where rank play may also be chosen: at most %d' % cur['nodes'][s]['value'])
     if old: report(max(old['nodes'][n]['value'] for n in old['nodes'] if old['nodes'][n]['root']) == 47, 'longest: longest game of the earlier method is 47 White moves')
 
     print('\n== practice and final test: the printed answers')
