@@ -236,9 +236,9 @@ C2 to C6 are small wording changes. None changes the method.
 
 ## Follow-up, 2026-11-21
 
-Daniel agreed to the small fixes. C2 to C6 are made in the HTML in the commit
-that adds this section; the playing method is unchanged. C1 ("traditional")
-is still open and nothing was changed for it.
+Daniel agreed to the small fixes. C2 to C6 are made in the HTML (`cecc2ed6`);
+the playing method is unchanged. For C1 he then decided to go back to
+"earlier"; that is made in the following commit.
 
 | Finding | Change in the book |
 | --- | --- |
@@ -246,6 +246,7 @@ is still open and nothing was changed for it.
 | C3 | "To remember" box of the approach lesson: "With the rook safe, Black has three kinds of reply. The next lesson shows them." |
 | C4 | The sentence about the light bulb moved from the end of the first light-bulb lesson to "Reading the diagrams" on the first page. |
 | C6 | Board for 3.Ra6: "Black returns to rank 7, next to the fence, with ...Kd7." |
+| C1 | "Traditional" is "earlier" again in all six places: the comparison lesson (introduction, row heading, last paragraph), the chapter title "The earlier and improved games", its first paragraph and the label of the 47-move score. The score's Event header already said "earlier method". |
 
 After the changes the repository test, the board checker and
 `tools/doc_gates.py` pass. The style rule `#opposition .key` is now unused

@@ -195,8 +195,8 @@ pre {overflow-wrap:anywhere}
 </section>
 <section id="early-check" class="why-page"><div class="why-label"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>How it works</div>
 <h3>Why the mate-trap check saves time</h3>
-<p>White has Kc4 and Rh5 against Ka6. The traditional way shown here waits for opposition before giving a check to gain a rank. Compare where Black can go after that check with where it can go if White checks immediately.</p>
-<h4>Wait for opposition (the traditional way)</h4>
+<p>White has Kc4 and Rh5 against Ka6. The earlier way shown here waits for opposition before giving a check to gain a rank. Compare where Black can go after that check with where it can go if White checks immediately.</p>
+<h4>Wait for opposition (the earlier way)</h4>
 <div class="grid three">
 <figure data-pos="c4 h5 a6" data-cage="rank" data-approach="b4" data-moves="c4b4"><figcaption><b>Take the approach square</b><span class="notation">(Kb4)</span>Black can stay on rank 6 only by turning back towards our king.</figcaption></figure>
 <figure data-pos="b4 h5 a6" data-turn="black" data-cage="rank" data-exits="b6 a7 b7"><figcaption><b>Black turns inward</b><span class="notation">(…Kb6)</span>On b6 Black steps into opposition. Retreating to a7 or b7 was also possible.</figcaption></figure>
@@ -206,7 +206,7 @@ pre {overflow-wrap:anywhere}
 <div class="grid three">
 <figure data-pos="c4 h6 a6" data-turn="black" data-control="rank" data-exits="a7 b7 a5"><figcaption><b>Gain the rank straight away</b><span class="notation">(Rh6+)</span>Checking from h6 saves the king step to b4. Black can retreat only to a7 or b7. Coming forward to a5 allows mate in two.</figcaption></figure>
 <figure data-pos="c4 h6 a7" data-cage="rank" data-approach="b5" data-moves="c4b5"><figcaption><b>After …Ka7, approach b5</b><span class="notation">(Kb5)</span>Our king is one step from b5. If Black now turns inward to b7, Rh7+ wins the next rank. A retreat to rank 8 lets the rook take rank 7 directly.</figcaption></figure>
-<figure data-pos="c4 h6 b7" data-cage="rank" data-approach="c5" data-moves="c4c5"><figcaption><b>After …Kb7, approach c5</b><span class="notation">(Kc5)</span>One step again. If Black plays …Kc7, Rh7+ is the opposition check. If …Ka7, Rh7+ is another mate trap. A retreat to rank 8 lets White tighten directly.</figcaption></figure></div><p>After either retreat Black begins the next chase close to our king on the a-side. The mate-trap check saves the king step to b4. Keeping c7 out of reach on that retreat also shortens the next chase. The <a href="#longest">complete 47-move game</a> shows how long these chases could take with the traditional opposition-only checking advance. From the same start, the longest game with the mate-trap check takes 37 White moves.</p></section>
+<figure data-pos="c4 h6 b7" data-cage="rank" data-approach="c5" data-moves="c4c5"><figcaption><b>After …Kb7, approach c5</b><span class="notation">(Kc5)</span>One step again. If Black plays …Kc7, Rh7+ is the opposition check. If …Ka7, Rh7+ is another mate trap. A retreat to rank 8 lets White tighten directly.</figcaption></figure></div><p>After either retreat Black begins the next chase close to our king on the a-side. The mate-trap check saves the king step to b4. Keeping c7 out of reach on that retreat also shortens the next chase. The <a href="#longest">complete 47-move game</a> shows how long these chases could take with the earlier opposition-only checking advance. From the same start, the longest game with the mate-trap check takes 37 White moves.</p></section>
 </article>
 <article class="chapter" aria-labelledby="chapter-begin">
 <h2 id="chapter-begin">Before the first move</h2>
@@ -397,9 +397,9 @@ Kh8 10. Kf6 { Approach with the king } 10... Kg8 11. Rb7 { Wait with the rook } 
 </section>
 </article>
 <article class="chapter" aria-labelledby="chapter-comparison">
-<h2 id="chapter-comparison">The traditional and improved games</h2>
+<h2 id="chapter-comparison">The earlier and improved games</h2>
 <section id="longest"><h3>The same start in 37 and 47 moves</h3>
-<p>Both games start with White Ka1 and Rc1 against Kb3. Both begin <strong>1.Rc8 Kb4 2.Rc2 Kb3</strong> and use a rank cage throughout cage play. The traditional method shown here waits for opposition before a checking advance. The current method also permits the mate-trap check under its stated conditions. Black can choose different defences against the two procedures.</p>
+<p>Both games start with White Ka1 and Rc1 against Kb3. Both begin <strong>1.Rc8 Kb4 2.Rc2 Kb3</strong> and use a rank cage throughout cage play. The earlier method shown here waits for opposition before a checking advance. The current method also permits the mate-trap check under its stated conditions. Black can choose different defences against the two procedures.</p>
 <p>Each game below attains its method’s maximum over all 175,168 legal White-to-move starts with a fresh fifty-move count. Expand either score and copy from the Event header through the result to replay it. The comments describe what White is doing.</p>
 <details class="score"><summary>Current method · 37 White moves · rank-play PGN</summary><pre id="pgn">[Event "KRK half-board, current method, 37 moves in rank play"]
 [Site "?"]
@@ -432,7 +432,7 @@ Ke7 26. Kd5 { Approach with the king } 26... Kf8 27. Ra6
 { Move the rook out of attack } 32... Kd8 33. Rg7 { Wait with the rook } 33... Kc8 34. Kd6
 { Approach with the king } 34... Kb8 35. Kc6 { Approach with the king } 35... Ka8 36. Kb6
 { Approach with the king } 36... Kb8 37. Rg8# { Mate in opposition } 1-0</pre></details>
-<details class="score"><summary>Traditional method · 47 White moves · rank-play PGN</summary><pre id="old-pgn">[Event "KRK half-board, earlier method, 47 moves in rank play"]
+<details class="score"><summary>Earlier method · 47 White moves · rank-play PGN</summary><pre id="old-pgn">[Event "KRK half-board, earlier method, 47 moves in rank play"]
 [Site "?"]
 [Date "????.??.??"]
 [Round "?"]
