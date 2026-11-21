@@ -1,4 +1,10 @@
-# Claude Code review request · The KRK Half-Board Method Book
+# Claude Code review requests · The KRK Half-Board Method Book
+
+## Current review of the chapter revision
+
+Review the HTML at `6b0e0ae0ae0bc1d6a66ade61689f8be3c13cf6f7` on `codex/post-0.7.0`. The adopted runtime source identity is `f22ca3c8c77ccf8d`. Daniel approved the heading hierarchy. The updated editorial notes give the positions to check and the questions for a general reader’s review. [Current review notes](../../docs/methods/illustrated/krk-half-board-method-book-notes.md) · [Standalone HTML](../../docs/methods/illustrated/krk-half-board-method-book.html)
+
+## Previous review request, 2026-11-20
 
 Please review Daniel’s evening revision on `codex/post-0.7.0`, book commit `d6ff4d13cdbef5d990ef6847cd631e539e59254e`. The previous published book is at `f754b180`. Review the **standalone HTML** in a browser. The PDF is frozen until release preparation. Daniel wants two results: an assessment of his specific requests, followed by a general review of the book as a player would read it. [HTML master](../../docs/methods/illustrated/krk-half-board-method-book.html) · [Earlier editorial context](../../docs/methods/illustrated/krk-half-board-method-book-notes.md)
 
@@ -18,9 +24,9 @@ Please review Daniel’s evening revision on `codex/post-0.7.0`, book commit `d6
 
 7. **Teach the early check as a pattern over two ranks.** Start from a position on the page and drop the historical move numbers from the diagrams. With Kc4 and Rh5 against Ka6, following with Kb4 allows Black to turn back into opposition. The later check can let Black reach c7 and run towards the h-file. Checking immediately confines a retreating king to a7 or b7. Inspect the separate diagrams after each retreat: White can reach b5 or c5 in one step. Can the reader see both the immediate saving and the shorter next chase? Check that the text limits the two-retreat-square claim to the edge-file example.
 
-8. **Illustrate the two-move saving independently.** Repeat Kc3 and Rh4 against Kb5 in the lesson itself. In the earlier line the rook waits, Black goes to the edge, White follows and Black turns inward: Rg4 Ka5 Kb3 Kb5 Rg5+. With the trap White can give Rh5+ at once. The reader should be able to compare the lines without recalling a diagram from another page. Introduce the 47-move score after the pattern as an example of the accumulated cost.
+8. **Compare the two checking patterns.** Updated after Daniel’s reading of the draft. Use one historical comparison to show the immediate gain and the shorter chase along the next rank. Link the 47-move score there.
 
-9. **Name the two-move corner finish.** In the last two ranks use “Force opposition in the corner.” With Kf6 and Rb7 against Kh8, Kg6 forces …Kg8 and Rb8#. Daniel also considered Rb8+ Kh7 Rc8 Kh6 Rh8#, a legal three-move alternative. The current playing decision retains the two-move finish and restricts the mate-trap check to cages deeper than two. Review whether both the reason and the teaching name are clear. Put any recommendation to change the playing method in a separate finding for Daniel. [Controlled comparison](../../decisions/krk-half-edge-push-2026-11-01.md)
+9. **Follow the ordinary approach and opposition rules at depth two.** Updated after Daniel’s reading of the draft. With Kf6 and Rb7 against Kh8, Kg6 reaches the approach square, …Kg8 is forced and Rb8# is the usual opposition check. The explanation beside the game compares it with checking first, which costs one more White move. This example needs no separate manoeuvre or proposed method change.
 
 10. **Make the complete game unmistakable.** Announce that the reader will follow a game from the starting board to mate. Lead each caption with the playing idea and put the moves underneath. Bold the main-line Black reply and introduce alternatives explicitly. Check the waiting move followed by …Kc7 in particular. Daniel’s final preference is to omit formal identifiers such as `2.R6` throughout the book, including in game comments. Let “From any legal starting position” serve as the playing reference, with one optional route to the exact technical wording.
 
