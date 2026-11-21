@@ -53,6 +53,11 @@ opening diagrams, give the verified start count, maximum and mean in an
 optional explanation. Explain that the mean counts each start’s longest
 permitted game once.
 
+The two counts boxes link to the corresponding sections of the formal
+instructions on GitHub. Pin the draft links to a published commit. When
+preparing the 1.0.0 edition, point them to the instructions at tag
+`1.0.0` and verify both links after the tag is pushed.
+
 ## A player-facing KRK half-board book, 2026-11-19
 
 Daniel wants players to be able to learn and play from a self-contained
