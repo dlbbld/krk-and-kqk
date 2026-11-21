@@ -1,6 +1,16 @@
 # The KRK Half-Board Method Book — notes for Claude Code
 
-Review the standalone HTML at commit `6b0e0ae0ae0bc1d6a66ade61689f8be3c13cf6f7` on `codex/post-0.7.0`. The previous HTML edition is `2f1e2247`. The PDF is frozen at its earlier print edition. [HTML for this review](https://github.com/dlbbld/krk-and-kqk/blob/6b0e0ae0ae0bc1d6a66ade61689f8be3c13cf6f7/docs/methods/illustrated/krk-half-board-method-book.html) · [Open the local book](krk-half-board-method-book.html)
+Review the standalone HTML at commit `6d10a0a7d5b4484980e1b23b910d92b5a63a8659` on `codex/post-0.7.0`. The PDF is frozen. [HTML for this review](https://github.com/dlbbld/krk-and-kqk/blob/6d10a0a7d5b4484980e1b23b910d92b5a63a8659/docs/methods/illustrated/krk-half-board-method-book.html) · [Open the local comparison](krk-half-board-method-book.html#why-keep-direction)
+
+## Review the 20-versus-10 comparison
+
+Start from `8/8/8/8/k7/6R1/2K5/8 w - - 0 1`. Can a reader tell why the method chooses rank play, why the two boards have Black to move, and which line to play when following the book?
+
+- Replay **1.Rg4+**. Verify the three legal replies. In the rank-play graph the continuations after **…Ka3**, **…Ka5** and **…Kb5** take at most 2, 19 and 18 further White moves respectively. Including the check gives a maximum of **20**.
+- Replay **1.Rb3 Ka5**. Verify that Black has only that reply and that the file-play instructions apply to the resulting b-file cage. Its maximum is 9 further White moves. Including the switch gives **10**.
+- Check that both captions count White’s first move and use the longest continuation allowed by the stated instructions. The switch is a teaching comparison outside the adopted direction choice. Does the explanation make the practical trade-off clear without suggesting that players must compare directions on every turn?
+
+The graph used for this example carries runtime source identity `f22ca3c8c77ccf8d`. The later historical comparison of the 37- and 47-move maxima asks a different question.
 
 ## Review the revised chapters
 
