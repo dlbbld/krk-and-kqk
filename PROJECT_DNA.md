@@ -34,6 +34,17 @@ Use plain-language actions in captions and annotated games. Omit the formal
 rule identifiers in the book. Link to the detailed method instructions from
 the playing guide for readers who want the exact wording.
 
+On 2026-11-21 Daniel moved the illustrated starting decisions before the
+complete half-board game. Show the corner start and cage construction there,
+then identify the existing fence when the game begins. At depth two, teach
+the ordinary king approach followed by the opposition check. The corner
+example illustrates those existing rules. Keep the historical comparison
+of checking advances in one optional lesson.
+
+Daniel approved a single chapter heading for the complete game, with smaller
+subheadings that give the move range and playing idea. Use the same hierarchy
+in the file-play appendix so the reader can follow one game across its stages.
+
 ## A player-facing KRK half-board book, 2026-11-19
 
 Daniel wants players to be able to learn and play from a self-contained
