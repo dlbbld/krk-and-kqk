@@ -47,7 +47,11 @@ in the file-play appendix so the reader can follow one game across its stages.
 
 Use the same name for a procedure in the book’s headings and in the text
 that points readers to it. In *Before the first move*, the names are
-*Rare corner start*, *Direct fence build* and *Multi-step fence build*.
+*Rare corner start*, *Direct cage build* and *Multi-step cage build*.
+Open with the goal of mating a lone king with king and rook. After the four
+opening diagrams, give the verified start count, maximum and mean in an
+optional explanation. Explain that the mean counts each start’s longest
+permitted game once.
 
 ## A player-facing KRK half-board book, 2026-11-19
 
