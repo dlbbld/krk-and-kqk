@@ -38,7 +38,6 @@ figcaption b { color:#195950; display:block; margin-bottom:1mm; font-size:15px }
 .why { margin:4mm 0; border:1px solid #dcb948; border-radius:2.5mm; padding:2.5mm 4mm 1mm 14.5mm; background:#fff5c9; position:relative; break-inside:avoid }
 .why .tip-title { margin:0 0 1.2mm; font:700 12px/1.2 "Segoe UI",Arial,sans-serif; letter-spacing:.07em; text-transform:uppercase; color:#7a5600 }
 .why p { margin:0 0 1.5mm; font-size:14px; line-height:1.4 }
-#opposition .key {font-size:14px;color:#5c4a12}
 section.why-page { background:#fffbe6 }
 #approach-why figure svg {max-width:47mm}
 #early-check figure svg {max-width:42mm}
@@ -308,7 +307,7 @@ pre {overflow-wrap:anywhere}
 <article class="chapter" aria-labelledby="chapter-rank-game">
 <h2 id="chapter-rank-game">A complete game from fence to mate</h2>
 <section id="game"><h3>Moves 1–5 · Win the sixth rank</h3>
-<p>White has <strong>Kf4 and Rd5</strong> against <strong>Kg6</strong>. Black is away from the corner and the rook’s rank already separates the kings. No file separates them, so this is rank play. This is the most common kind of start: White can begin cage play immediately. Follow the game from this fence to mate, or use the <a href="#reference">playing guide</a> to choose each White move yourself. Black chooses a reply that delays mate as long as possible against the method. These game replies are in bold.</p>
+<p>White has <strong>Kf4 and Rd5</strong> against <strong>Kg6</strong>. Black is away from the corner. A fence is already in place, the most common kind of start. The rook’s fifth rank separates the kings. Both kings stand to the right of its d-file, so White begins with rank play. Follow the game from this fence to mate, or use the <a href="#reference">playing guide</a> to choose each White move yourself. Black chooses a reply that delays mate as long as possible against the method. These game replies are in bold.</p>
 <div class="grid three">
 <figure data-pos="f4 d5 g6" data-cage="rank" data-fence data-moves="d5d6"><figcaption><b>Check with mate trap</b><span class="notation">1.Rd6+ <strong>1…Kf7</strong></span>The kings are two ranks apart, and our king on f4 controls the squares towards the centre. The rook checks along rank 6.</figcaption></figure>
 <figure data-pos="f4 d6 g6" data-turn="black" data-control="rank" data-moves="g6f7 g6h5"><figcaption><b>Retreat or face mate in two</b><span class="notation"><strong>1…Kf7</strong> in the game</span>Black retreats to f7, leaving a smaller cage. <em>Variation.</em> The other arrow shows Black coming forward. After 1…Kh5 White finishes with 2.Ra6 Kh4 3.Rh6#.</figcaption></figure>
@@ -692,4 +691,16 @@ function makeBoard(figure) {
   figure.prepend(svg);
 }
 document.querySelectorAll("figure[data-pos]").forEach(makeBoard);
+
+const openedForPrint = new Set();
+window.addEventListener("beforeprint", () => {
+  for (const section of document.querySelectorAll("details:not([open])")) {
+    openedForPrint.add(section);
+    section.open = true;
+  }
+});
+window.addEventListener("afterprint", () => {
+  for (const section of openedForPrint) section.open = false;
+  openedForPrint.clear();
+});
 </script></body></html>
