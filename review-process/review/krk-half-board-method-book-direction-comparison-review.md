@@ -159,9 +159,9 @@ Knight Follow book, in the commit that adds this section.
 | Opposition lesson, Black's three replies | "Amber shows the rook's checking rank" |
 | Two diagram descriptions for screen readers | "Translucent amber shows", "The amber rook fence runs" |
 
-Not changed: `PROJECT_DNA.md` still describes the shading as "translucent
-light yellow", and the editorial notes say "translucent yellow" twice. Both
-are for Daniel or Codex to bring into line. D2 is not made.
+On Daniel's word the same change was then made in `PROJECT_DNA.md`
+("translucent amber") and in the two places of the editorial notes, in the
+following commit. D2 is not made.
 
 After the change both board checkers (0 differences), the three book tests
 and `tools/doc_gates.py` pass. The unrelated error in

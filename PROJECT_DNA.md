@@ -84,8 +84,8 @@ construction chapter by asking how to obtain its starting fence.
 
 Write for a reader following the diagrams on paper or on screen. Use plain
 chess language and let the diagram supply the position. For checks, shade
-the rook's checking line and the white king's coverage in translucent light
-yellow so the underlying light and dark squares remain visible. Use thin
+the rook's checking line and the white king's coverage in translucent amber
+so the underlying light and dark squares remain visible. Use thin
 dark gray outlines on the closed escape squares. When Black is in check,
 shade and outline the black king's own square as well. Apply the same treatment
 before and after the mate-trap waiting move to show the forced reply.
