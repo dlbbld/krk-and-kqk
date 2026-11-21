@@ -1,0 +1,40 @@
+# Editorial requirements for the island books
+
+A chess player should be able to learn the method from the book alone, choose a move in an unfamiliar position and understand how play continues after the opponent replies. The formal instructions determine the moves, their order, and anything the player must remember between turns.
+
+## Opening the book
+
+- Name the goal and the pieces in the opening sentence. State whose turn it is. Use the sentence "This book assumes you know the rules of chess."
+- Give the whole plan in ordinary chess language. Explain the diagram symbols before using them. Use four overview diagrams to show the idea, the progress and the mate. Say whether the diagrams show separate positions or a continuous line.
+- Follow the diagrams with an optional **How it works** box. Give the legal start count, the fifty-move clock assumption, the maximum in White moves and the mean of the longest permitted games. Explain how every allowed White choice and legal Black reply is considered and each start is counted once. Round the mean for the reader and link to the precise measurement in the versioned formal instructions.
+
+## Teaching the procedure
+
+- Teach the starting decisions, ordinary play and exceptional cases before the complete example game. Give a plain-language playing guide titled **From any legal starting position**. Link to the formal instructions for the exact wording. The book itself supplies the decisions the player needs.
+- Use one name for a procedure in its heading, links and guide. Follow the structure of the particular method. Half-board chooses a cage direction. Quarter-board shrinks one rectangle towards its corner. The final edge determines the orientation of its finish.
+- Give rare starts their proper weight and illustrate them. Show the order of checks, what happens after Black replies, and when a second White move is already prescribed.
+- Use a light bulb for **How it works** and a bookmark for **To remember**. Explanations are optional. Keep required steps and reminders in the main reading order so a reader can skip every optional explanation and still play.
+
+## Boards, games and exercises
+
+- Give the book one title, each chapter one heading and the lessons subordinate headings. Give a complete game one chapter heading. Label its stages with their move range and playing idea. Internal links should name their destination and work as the screen size changes.
+- Begin each caption with the playing idea. Put the notation beneath it in smaller type. Keep a position-specific explanation or variation with its board and caption, including on a phone.
+- Use orange arrows for White and blue for Black. Show the choices the method allows. When Black’s reply needs a diagram, give it a separate board. Explain shading and markers where the reader first encounters them. Keep colours translucent enough to see the underlying squares and use each marker consistently within the book.
+- Use the Lichess drawing colours for Black’s arrows (blue `#003088`, 60% opacity), king target rings (green `#15781b`, 60%) and highlighted squares (translucent amber `#e68f00`, 45%). In quarter-board diagrams, dash the farther shrink target and use solid rings for equally near targets. Use solid muted plum (`#79577e`) for the fixed finishing squares in the quarter-board and Knight Follow island books.
+- In check and mate examples, show which squares are closed and which replies remain. Show the resulting mate on the board. In drills, leave the marks off when they would reveal the answer.
+- Identify the starting position, follow a clearly marked main line, and distinguish Black’s game move from a variation. Support longest-defence claims with the verified game data. Provide a copyable PGN. Use a reflected example when seeing the other orientation helps the reader.
+- Give the reader a friendly test with separate worked answers. Explain why each move works. Keep the test, answers, diagrams and game scores usable in the standalone HTML. Check local links, pinned source links, moves, counts, heading order and narrow-screen layout before sharing a revision.
+
+## Editions and links
+
+Maintain the standalone HTML as the master. Pin repository links to the matching commit during development and use the release tag for a released edition. Preserve frozen PDFs until release preparation. When preparing the print edition, include the scores and answers even if the reader left them collapsed on screen.
+
+## The verification box for all three methods
+
+Place **How it works · How do we know the method gives mate?** with the playing guide. Link to the matching formal instructions. Show one concrete decision the written instructions settle. Explain that the program represents the board and any step still due, and that the exhaustive check covers every allowed White choice and every legal Black reply from every legal White-to-move start with the fifty-move count at zero. Describe checks of agreement with the instructions separately from the mating result. Link to the matching project snapshot. For the 1.0 edition, use the repository’s `1.0.0` tag in both links and verify the destinations.
+
+Suggested text for the Knight Follow island book:
+
+> **How it works · How do we know the method gives mate?** The written instructions tell you when the queen follows and when the king waits. During the following phase, if no queen rule supplies a move, the king makes the prescribed waiting move. [Formal Knight Follow instructions](https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/kqk-knight-follow-method.md#playing-instructions)
+>
+> A program implements those instructions. From every legal starting position with White to move and the fifty-move count at zero, the computer followed every permitted White move and every legal Black reply. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure. [Explore this version of the project](https://github.com/dlbbld/krk-and-kqk/tree/384146f1a3c23de0479439bc4805d473042ce240)
