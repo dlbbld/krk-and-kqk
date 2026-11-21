@@ -103,14 +103,14 @@ pre {overflow-wrap:anywhere}
 <p>This book shows how to choose your move from any legal starting position with White to move. The diagrams also show why the moves work.</p>
 <p>This book assumes you know the rules of chess. The four diagrams below show separate examples. After the lessons, a <a href="#reference">playing guide</a> brings the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate.</p>
 <p class="legend-title">Reading the diagrams</p>
-<p>Orange arrows show White’s moves. Blue arrows show Black’s replies. An orange cross marks a square where the rook could be captured. The shaded area is the cage. Where a yellow line marks the fence, it shows the rank or file the rook controls.</p>
+<p>Orange arrows show White’s moves. Blue arrows show Black’s replies. An orange cross marks a square where the rook could be captured. The shaded area is the cage. Where an amber line marks the fence, it shows the rank or file the rook controls.</p>
 <p>A light bulb marks an optional explanation. You can follow the playing lessons first and return to it whenever you want to see why a move works.</p>
 <p class="key-line">In the moves, K means king, R means rook, + means check, # means mate and x means capture. An ellipsis, as in …Kd6, marks Black’s move.</p>
 <div class="grid">
-<figure data-pos="c3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kc3 and Rh5 against Kc6</span>The rook controls the yellow fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
+<figure data-pos="c3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kc3 and Rh5 against Kc6</span>The rook controls the amber fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
 <figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in opposition</b><span class="notation">(Rh6+)</span>White’s king on d4 and Black’s on d6 face each other with one square between them. Rh6+ moves the fence up. Black must retreat.</figcaption></figure>
 <figure data-pos="c3 h4 b5" data-cage="rank" data-moves="h4h5"><figcaption><b>Check with mate trap</b><span class="notation">(Rh5+)</span>Here the kings are offset. Rh5+ offers Black a choice: retreat into a smaller cage, or come forward and fall into a mate trap.</figcaption></figure>
-<figure data-pos="g6 b8 g8" data-turn="mate" data-control="rank"><figcaption><b>Mate on the edge</b><span class="notation">(Rb8#)</span>Yellow marks the rook’s rank and the squares our king guards. Thin dark gray lines outline the checked king’s square and its five closed escapes. Our king guards the three on rank 7.</figcaption></figure>
+<figure data-pos="g6 b8 g8" data-turn="mate" data-control="rank"><figcaption><b>Mate on the edge</b><span class="notation">(Rb8#)</span>Amber marks the rook’s rank and the squares our king guards. Thin dark gray lines outline the checked king’s square and its five closed escapes. Our king guards the three on rank 7.</figcaption></figure>
 </div>
 <div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>
 <p class="tip-title">How it works · How long does mate take?</p>
@@ -127,7 +127,7 @@ pre {overflow-wrap:anywhere}
 
 <div class="grid large">
 <figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in opposition</b><span class="notation">(Rh6+)</span>Our rook cuts across the fifth rank. Our king stands on d4 and Black’s on d6. Move the rook up one square to h6. It now checks along the sixth rank. Where can Black go?</figcaption></figure>
-<figure data-pos="d4 h6 d6" data-turn="black" data-control="rank" data-exits="c7 d7 e7"><figcaption><b>Black must give up the rank</b><span class="notation">(…Kc7, …Kd7 or …Ke7)</span>Yellow shows the rook’s checking rank and the squares our king guards. The dark gray outline marks d6, where the king is in check, and its five closed escapes. The rook closes c6 and e6, and our king covers c5, d5 and e5. The three blue arrows show every legal reply. All go to rank 7.</figcaption></figure>
+<figure data-pos="d4 h6 d6" data-turn="black" data-control="rank" data-exits="c7 d7 e7"><figcaption><b>Black must give up the rank</b><span class="notation">(…Kc7, …Kd7 or …Ke7)</span>Amber shows the rook’s checking rank and the squares our king guards. The dark gray outline marks d6, where the king is in check, and its five closed escapes. The rook closes c6 and e6, and our king covers c5, d5 and e5. The three blue arrows show every legal reply. All go to rank 7.</figcaption></figure>
 </div>
 <p>Whichever square Black chooses, the rook now holds the sixth rank and can stay there. At the edge, the same check has a different result.</p>
 </section>
@@ -664,8 +664,8 @@ function makeBoard(figure) {
   svg.setAttribute("viewBox","0 -2 338 339");
   const desc = [`${side}. White king ${king}, rook ${rook}. Black king ${black}.`,
     moves && `Illustrated moves: ${moves}.`, alternatives && `Other permitted moves: ${alternatives}.`,
-    control && `Translucent yellow shows the rook’s ${control} and squares guarded by White’s king. Thin dark gray outlines mark the closed escape squares and the black king’s own square when in check.`,
-    fence !== undefined && `The yellow rook fence runs along its ${cage}.`,
+    control && `Translucent amber shows the rook’s ${control} and squares guarded by White’s king. Thin dark gray outlines mark the closed escape squares and the black king’s own square when in check.`,
+    fence !== undefined && `The amber rook fence runs along its ${cage}.`,
     unsafe && `Orange cross: unsafe rook move ${unsafe}.`,
     turn === "mate" && "Gray hatching marks the mated king.",
     approach && `Shaded knight’s move: ${shape.join(", ")}. Target: ${approach}.`,

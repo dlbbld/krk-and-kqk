@@ -338,3 +338,6 @@ pass. The repository tests show one error that is not from this change:
 (`krk-half-method-book-game.pgn`, `krk-half-method-book-file-game.pgn`) as
 extra files in `docs/methods/examples`. They were added on 2026-11-19 in
 `52d364c9`, and the test fails the same way without this commit.
+
+K4, same day: Daniel decided to say "amber". The legend now reads
+"Translucent amber marks its queen walls." The colour itself is unchanged.

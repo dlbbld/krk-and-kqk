@@ -144,3 +144,26 @@ boards get their normal width.
 Nothing in the book was changed by this review. D1 is a choice between the
 colour and the word. D2 is an optional layout change for phones. Neither changes the
 method.
+
+## Follow-up, 2026-11-21
+
+D1: Daniel decided to say "amber". The colour is unchanged; the word is
+changed in all six places of the half-board book and in the legend of the
+Knight Follow book, in the commit that adds this section.
+
+| Place | Now reads |
+| --- | --- |
+| "Reading the diagrams" | "Where an amber line marks the fence" |
+| First opening diagram | "The rook controls the amber fifth rank." |
+| "Mate on the edge" | "Amber marks the rook's rank and the squares our king guards." |
+| Opposition lesson, Black's three replies | "Amber shows the rook's checking rank" |
+| Two diagram descriptions for screen readers | "Translucent amber shows", "The amber rook fence runs" |
+
+Not changed: `PROJECT_DNA.md` still describes the shading as "translucent
+light yellow", and the editorial notes say "translucent yellow" twice. Both
+are for Daniel or Codex to bring into line. D2 is not made.
+
+After the change both board checkers (0 differences), the three book tests
+and `tools/doc_gates.py` pass. The unrelated error in
+`test_half_board_examples` is described in the
+[Knight Follow review](kqk-knight-follow-method-book-review.md).
