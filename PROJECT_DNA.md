@@ -45,6 +45,10 @@ Daniel approved a single chapter heading for the complete game, with smaller
 subheadings that give the move range and playing idea. Use the same hierarchy
 in the file-play appendix so the reader can follow one game across its stages.
 
+Use the same name for a procedure in the book’s headings and in the text
+that points readers to it. In *Before the first move*, the names are
+*Rare corner start*, *Direct fence build* and *Multi-step fence build*.
+
 ## A player-facing KRK half-board book, 2026-11-19
 
 Daniel wants players to be able to learn and play from a self-contained
