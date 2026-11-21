@@ -241,6 +241,21 @@ def main():
     print('\n== single claims')
     def val(wk, rook, bk, kind, g=cur): return g['nodes'][find(g, board(wk, rook, bk), kind)]['value']
     report(val('c3', 'b3', 'e2', 'start') == 25, 'p27 I: Kc3 Rb3 vs Ke2 is mate by move 25 at the latest')
+    # p26 exercise: the last board of page 16, Kc3 Rd1 vs Kf2 with Black to move, played out in file play
+    b = board('c3', 'd1', 'f2', white=False); after = {}
+    for m in b.legal_moves:
+        b2 = b.copy(); b2.push(m); after[m.uci()[2:]] = find(cur, b2, 'choose')
+    vals = {sq: cur['nodes'][n]['value'] for sq, n in after.items()}
+    report(max(vals.values()) == 18 and [sq for sq in vals if vals[sq] == 18] == ['e2'], 'p26 exercise: after 4.Rd1 at most 18 more moves, only after ...Ke2 %s' % sorted(vals.items()))
+    report(sorted(cur['edges'][after['e2']]) == ['d1d8'], 'p26 exercise: after ...Ke2 the program permits only Rd8 (the rook is attacked)')
+    seen, stack, axes = set(), list(after.values()), set()
+    while stack:
+        n = stack.pop()
+        if n in seen or n == '-': continue
+        seen.add(n)
+        if n not in after.values(): axes.add(cur['nodes'][n]['memory'].split('axis: ')[1].split(',')[0])
+        for bs in cur['edges'][n].values(): stack.extend(bs.values())
+    report(axes == {'Some(File)'}, 'p26 exercise: every position after the direction is chosen is file play (%d positions)' % len(seen))
     # p16: every legal reply to 3.Rh1 permits a direct build
     b = board('c3', 'h1', 'e2', white=False); ok = True; seen = []
     for m in b.legal_moves:

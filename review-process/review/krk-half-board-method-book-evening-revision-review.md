@@ -260,8 +260,9 @@ drawing changes; none changes the method.
 
 ## Follow-up, 2026-11-21
 
-Daniel agreed to the fixes. G1 to G8 are made in the HTML; the playing method
-is unchanged. G9 (phone width) and G10 (a file-play exercise) are not made.
+Daniel agreed to the fixes. G1 to G8 are made in the HTML (`90f532d9`); the
+playing method is unchanged. He then asked for G9 and G10 as well; both are
+made in the following commit.
 
 | Finding | Change in the book |
 | --- | --- |
@@ -273,9 +274,18 @@ is unchanged. G9 (phone width) and G10 (a file-play exercise) are not made.
 | G6 | Page 4, second box: Rh8+ would lose the rook to …Kxh8. |
 | G7 | Page 19, action 5 says which king stands where and which line the rook uses, for rank and file play. |
 | G8 | All ten small points, including a stronger mate hatching and "stalemate, a draw". |
+| G9 | At narrow width a box inside a caption drops its icon column: the light bulb is small and stands beside the heading. At 390 px the text column on page 4 is 152 px, up from about 100 px. Wider screens and print are unchanged. |
+| G10 | Page 26 ends with "Play a file game yourself": the last board of page 16, Kc3 and Rd1 against Kf2 with Black to move, played out with the file-play actions on page 23. Mate within 18 more White moves; Black's most stubborn first move is ...Ke2. |
 
 After the changes the repository test, both checkers and `tools/doc_gates.py`
 pass again. Action 5 was reworded, not changed: it describes the same moves.
 For release preparation: with the key line, page 1 is about 5 mm longer in
 print than before (Arial fallback). The other changed pages keep their length
 or have room.
+
+The exercise is on page 26 and not in the final test because pages 27 and 28
+are full in print: a tenth test item ran both about 18 mm past the footer.
+Page 26 still has about 85 mm free. The HTML checker now also checks the
+exercise against the program: at most 18 more moves, 18 only after ...Ke2,
+Rd8 the only permitted answer to it, and file play in all 585 positions that
+can follow.
