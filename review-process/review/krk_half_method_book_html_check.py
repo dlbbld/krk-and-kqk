@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check the boards, game scores, counts and move-count claims of the book's HTML.
 
-Written for the review of the book's HTML at d6ff4d13. Every board with a
+Written for the review of the book's HTML at d6ff4d13 and brought up to the
+chapter revision at 6b0e0ae0, which has sections and no page numbers. Every board with a
 White arrow is compared with the complete set of moves the program permits
 in that position and state; Black's replies are checked with python-chess.
 The four game scores are followed move by move: every White move must be
@@ -70,10 +71,10 @@ def report(ok, text):
 # ---- 1. every board -----------------------------------------------------
 MODE = {  # section -> state of each White-to-move board that carries arrows (by board number)
  'start': {2: 'rank', 3: 'rank'}, 'opposition': {1: 'rank'}, 'mate': {1: 'rank'},
- 'rook': {1: 'rank', 3: 'rank', 4: 'rank'}, 'approach': {1: 'rank', 2: 'rank', 3: 'rank', 4: 'rank'},
- 'trap': {1: 'rank'}, 'trap-finish': {1: 'rank-reply'},
+ 'rook': {1: 'rank', 3: 'rank', 4: 'rank'}, 'approach': {1: 'rank', 2: 'rank', 3: 'rank', 4: 'rank', 5: 'rank'},
+ 'approach-why': {2: 'rank', 3: 'rank', 4: 'rank'}, 'approach-edge': {1: 'rank'},
+ 'trap': {1: 'rank', 3: 'rank', 4: 'rank-reply'},
  'early-check': {5: 'rank', 6: 'rank'},      # board 1 shows the earlier method's move
- 'two-tempi': {4: 'rank'},                    # boards 1-3 show the earlier method's line
  'game': {1: 'start', 3: 'rank', 4: 'rank', 5: 'rank', 6: 'rank'}, 'last': {i: 'rank' for i in range(1, 7)},
  'finish': {2: 'rank'}, 'build': {1: 'start', 2: 'start', 3: 'start', 4: 'start'},
  'edge': {1: 'start', 3: 'none', 4: 'none', 5: 'none'}, 'four': {1: 'none', 3: 'none'},
@@ -82,7 +83,7 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'file-start': {1: 'start', 3: 'file', 4: 'file', 5: 'file', 6: 'file'}, 'file-edge': {i: 'file' for i in range(1, 7)},
  'file-finish': {2: 'file'},
 }
-OLD = {('early-check', 1): 'rank', ('two-tempi', 1): 'rank', ('two-tempi', 2): 'rank', ('two-tempi', 3): 'rank', ('longest', 1): 'rank'}
+OLD = {('early-check', 1): 'rank', ('longest', 1): 'rank'}
 
 def boards(html):
     for page, (sid, body) in enumerate(re.findall(r'<section id="([\w-]+)"(.*?)</section>', html, re.S), 1):
@@ -93,7 +94,7 @@ def check_boards(html, cur, old):
     n_white = n_black = 0
     for page, sid, i, d in boards(html):
         wk, rook, bk = d['pos'].split()
-        tag = 'p%d %s board %d (%s)' % (page, sid, i, d['pos'])
+        tag = '%s board %d (%s)' % (sid, i, d['pos'])
         if 'turn' in d:
             b = board(wk, rook, bk, white=False)
             legal = {m.uci() for m in b.legal_moves}
@@ -203,12 +204,14 @@ def main():
             fl = (chess.square_file(K) - chess.square_file(R)) * (chess.square_file(k) - chess.square_file(R)) < 0
             c['cage play'] += 1; c['cage: rank only' if rk and not fl else 'cage: file only' if fl and not rk else 'cage: both'] += 1
     print('     ', dict(c), 'total', len(roots))
-    report((len(roots), c['cage play'], c['direct build'], c['preparation'], c['corner']) == (175168, 87800, 82404, 4908, 56), 'p13: 175,168 = 87,800 cage play + 82,404 direct builds + 4,908 preparations + 56 corner finishes')
-    report(c['cage: rank only'] == c['cage: file only'] == 37628, 'p23: 37,628 starts call for file play alone, as many for rank play alone')
-    report(max(cur['nodes'][n]['value'] for n in roots) == 37, 'p10/p22: longest game of the current method is 37 White moves')
-    if old: report(max(old['nodes'][n]['value'] for n in old['nodes'] if old['nodes'][n]['root']) == 47, 'p10/p22: longest game of the earlier method is 47 White moves')
+    report((len(roots), c['cage play'], c['direct build'], c['preparation'], c['corner']) == (175168, 87800, 82404, 4908, 56), 'entry: 175,168 = 87,800 cage play + 82,404 direct builds + 4,908 preparations + 56 corner finishes')
+    pct = [100 * c[k] / len(roots) for k in ('cage play', 'direct build', 'preparation')]
+    report(49.5 < pct[0] < 50.5 and 45 < pct[1] < 50 and 2.5 < pct[2] < 3.5, 'entry: about half %.1f%%, nearly half %.1f%%, about 3%% %.1f%%' % tuple(pct))
+    report(c['cage: rank only'] == c['cage: file only'] == 37628, 'file-reference: 37,628 starts call for file play alone, as many for rank play alone')
+    report(max(cur['nodes'][n]['value'] for n in roots) == 37, 'longest: longest game of the current method is 37 White moves')
+    if old: report(max(old['nodes'][n]['value'] for n in old['nodes'] if old['nodes'][n]['root']) == 47, 'longest: longest game of the earlier method is 47 White moves')
 
-    print('\n== practice (p20-21) and final test (p27-28): the printed answers')
+    print('\n== practice and final test: the printed answers')
     ANSWERS = [  # name, state, White king, rook, Black king, the complete permitted set
      ('practice A Ra5', 'rank', 'h1', 'a2', 'e6', ['a2a5']),
      ('practice B Ke4', 'file', 'f3', 'd8', 'c3', ['f3e4']),
@@ -240,14 +243,14 @@ def main():
     report(sorted(m.uci()[2:] for m in b.legal_moves) == ['c8', 'd8', 'e8'], 'test A: after Ra7+ only ...Kc8, ...Kd8, ...Ke8')
     print('\n== single claims')
     def val(wk, rook, bk, kind, g=cur): return g['nodes'][find(g, board(wk, rook, bk), kind)]['value']
-    report(val('c3', 'b3', 'e2', 'start') == 25, 'p27 I: Kc3 Rb3 vs Ke2 is mate by move 25 at the latest')
-    # p26 exercise: the last board of page 16, Kc3 Rd1 vs Kf2 with Black to move, played out in file play
+    report(val('c3', 'b3', 'e2', 'start') == 25, 'test I: Kc3 Rb3 vs Ke2 is mate by move 25 at the latest')
+    # file-finish exercise: the last board of section 'four', Kc3 Rd1 vs Kf2 with Black to move, played out in file play
     b = board('c3', 'd1', 'f2', white=False); after = {}
     for m in b.legal_moves:
         b2 = b.copy(); b2.push(m); after[m.uci()[2:]] = find(cur, b2, 'choose')
     vals = {sq: cur['nodes'][n]['value'] for sq, n in after.items()}
-    report(max(vals.values()) == 18 and [sq for sq in vals if vals[sq] == 18] == ['e2'], 'p26 exercise: after 4.Rd1 at most 18 more moves, only after ...Ke2 %s' % sorted(vals.items()))
-    report(sorted(cur['edges'][after['e2']]) == ['d1d8'], 'p26 exercise: after ...Ke2 the program permits only Rd8 (the rook is attacked)')
+    report(max(vals.values()) == 18 and [sq for sq in vals if vals[sq] == 18] == ['e2'], 'file-finish exercise: after 4.Rd1 at most 18 more moves, only after ...Ke2 %s' % sorted(vals.items()))
+    report(sorted(cur['edges'][after['e2']]) == ['d1d8'], 'file-finish exercise: after ...Ke2 the program permits only Rd8 (the rook is attacked)')
     seen, stack, axes = set(), list(after.values()), set()
     while stack:
         n = stack.pop()
@@ -255,18 +258,42 @@ def main():
         seen.add(n)
         if n not in after.values(): axes.add(cur['nodes'][n]['memory'].split('axis: ')[1].split(',')[0])
         for bs in cur['edges'][n].values(): stack.extend(bs.values())
-    report(axes == {'Some(File)'}, 'p26 exercise: every position after the direction is chosen is file play (%d positions)' % len(seen))
-    # p16: every legal reply to 3.Rh1 permits a direct build
+    report(axes == {'Some(File)'}, 'file-finish exercise: every position after the direction is chosen is file play (%d positions)' % len(seen))
+    # four: every legal reply to 3.Rh1 permits a direct build
     b = board('c3', 'h1', 'e2', white=False); ok = True; seen = []
     for m in b.legal_moves:
         b2 = b.copy(); b2.push(m); n = find(cur, b2, 'none')
         labs = {cur['labels'][(n, x)][:3] for x in cur['edges'][n]}; seen.append((m.uci(), sorted(cur['edges'][n])))
         ok &= labs == {'1.1'}
-    report(ok, 'p16: each legal reply to 3.Rh1 permits a direct build %s' % seen)
-    # p9/p10 comparisons, see the review text
+    report(ok, 'four: each legal reply to 3.Rh1 permits a direct build %s' % seen)
+    # ---- claims added in the chapter revision (6b0e0ae0) ----
+    def permits(wk, rook, bk, kind): return sorted(cur['edges'][find(cur, board(wk, rook, bk), kind)])
+    def after_black(wk, rook, bk, kind):
+        """White moves still needed after each legal Black reply, in the given state."""
+        b = board(wk, rook, bk, white=False); out = {}
+        for m in b.legal_moves:
+            b2 = b.copy(); b2.push(m); out[m.uci()[2:]] = cur['nodes'][find(cur, b2, kind)]['value']
+        return out
+    v = after_black('d4', 'h5', 'c6', 'rank')
+    report(v['b6'] == max(v.values()), 'approach-why: ...Kb6 delays mate as long as any reply %s' % sorted(v.items()))
+    report(permits('c6', 'h7', 'a8', 'rank') == ['c6b6'] and permits('b6', 'h7', 'b8', 'rank') == ['h7h8'], 'approach-edge: Kb6, then Rh8 after the forced ...Kb8')
+    v = after_black('d5', 'h6', 'c7', 'rank'); top = sorted(k for k in v if v[k] == max(v.values()))
+    report(top == ['b7', 'd7', 'd8'], 'game box: after 5.Kd5 the longest defences are ...Kb7, ...Kd7, ...Kd8 %s' % sorted(v.items()))
+    report(permits('d5', 'h6', 'b7', 'rank') == ['d5c5'] and permits('d5', 'h6', 'd7', 'rank') == ['h6h7'] and permits('d5', 'h6', 'd8', 'rank') == ['h6h7'], 'game box: 5...Kb7 6.Kc5; 5...Kd7 6.Rh7+; 5...Kd8 6.Rh7')
+    b = board('f6', 'b7', 'h8'); ok = True
+    for w, forced in (('b7b8', 'h8h7'), ('b8a8', 'h7h6'), ('a8h8', None)):
+        b.push_uci(w); ok &= [m.uci() for m in b.legal_moves] == ([forced] if forced else [])
+        if forced: b.push_uci(forced)
+    report(ok and b.is_checkmate(), 'finish box: 12.Rb8+ Kh7 13.Ra8 Kh6 14.Rh8# is forced and mate, one move more than 12.Kg6 Kg8 13.Rb8#')
+    report(permits('c4', 'h6', 'a5', 'rank-reply') == ['h6g6'] and permits('c4', 'g6', 'a4', 'rank-finish') == ['g6a6'], 'early-check board 4: after Rh6+ Ka5 mate in two by Rg6 Ka4 Ra6#')
+    got = {bk: (permits('b5', 'h6', bk, 'rank'), cur['labels'][(find(cur, board('b5', 'h6', bk), 'rank'), 'h6h7')]) for bk in ('b7', 'a8', 'b8')}
+    report(all(x[0] == ['h6h7'] for x in got.values()), 'early-check board 5: after Kb5 every reply is answered by Rh7 %s' % got)
+    got = {bk: (permits('c5', 'h6', bk, 'rank'), cur['labels'][(find(cur, board('c5', 'h6', bk), 'rank'), 'h6h7')]) for bk in ('c7', 'a7', 'a8', 'b8', 'c8')}
+    report(all(x[0] == ['h6h7'] for x in got.values()) and 'opposition' in got['c7'][1] and 'trap' in got['a7'][1], 'early-check board 6: after Kc5 every reply is answered by Rh7 %s' % got)
+    # early-check comparison, see the review text
     for g, nm in ((cur, 'current'), (old, 'earlier')):
         if not g: continue
-        print('      %s method: Kc4 Rh5 vs Ka6 (p9) %d; Kc3 Rh4 vs Kb5 (p10) %d' % (nm, val('c4', 'h5', 'a6', 'rank', g), val('c3', 'h4', 'b5', 'rank', g)))
+        print('      %s method: Kc4 Rh5 vs Ka6 (early-check) %d' % (nm, val('c4', 'h5', 'a6', 'rank', g)))
         for bk in ('b6', 'a7', 'b7'):
             print('         after Kb4 and ...K%s: %d more' % (bk, val('b4', 'h5', bk, 'rank', g)))
     print('\ndifferences:', bad)
