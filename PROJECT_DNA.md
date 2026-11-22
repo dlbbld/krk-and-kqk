@@ -2,6 +2,14 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Understanding Knight Follow before publication, 2026-11-23
+
+Daniel requires a constructive explanation he can follow from the chessboard
+of why every permitted game under the exact KQK Knight Follow candidate reaches
+mate. This is an open condition for scientific publication alongside exhaustive
+verification. Record Daniel's acceptance in the candidate's
+[publication-readiness report](publication-readiness.md#kqk-knight-follow-why-every-permitted-game-reaches-mate).
+
 ## The book to take to an island: Daniel's manifest, 2026-11-19
 
 Daniel's goal for the method book, dictated on 2026-11-19 and lightly edited:
