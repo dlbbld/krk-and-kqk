@@ -83,6 +83,9 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'file': {1: 'file', 4: 'file', 5: 'file'},
  'file-start': {1: 'start', 3: 'file', 4: 'file', 5: 'file', 6: 'file'}, 'file-edge': {i: 'file' for i in range(1, 7)},
  'file-finish': {2: 'file'},
+ # the worked answers carry boards since d4305108
+ 'practice-answers': {1: 'rank', 2: 'file', 3: 'start', 5: 'rank-reply', 6: 'start'},
+ 'test-answers': {2: 'rank', 3: 'rank', 4: 'rank', 6: 'rank', 8: 'rank-reply'},
 }
 OLD = {('early-check', 1): 'rank', ('longest', 1): 'rank'}
 

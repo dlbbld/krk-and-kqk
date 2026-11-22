@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the boards, the two game scores and the figures of the Knight Follow method book.
 
-Written for the review of the book's HTML at 22b86bd7. Every board with White
+Written for the review of the book's HTML at 22b86bd7; rerun on d4305108. Every board with White
 arrows is compared with the complete set of moves the program permits in that
 position; boards with blue arrows are compared with Black's legal replies;
 both scores are followed move by move through the program's graph.
@@ -74,8 +74,9 @@ for sec in re.split(r'(?=<(?:section|article)[^>]*(?:id|aria-labelledby)=")', te
             report(b.is_checkmate(), '%s: the position is mate' % tag)
         if a.get('locks'):
             b = board(a['pos'])
-            lock, support = a['locks'].split()
-            report(lock == a['pos'].split()[1], '%s: the first ring is the queen square' % tag)
+            lock = a['locks'].split()[0]
+            moved = {m[2:] for m in a.get('moves', '').split()}
+            report(lock == a['pos'].split()[1] or lock in moved, '%s: the first ring is the queen square or the square she moves to' % tag)
 print('boards with White arrows: %d; boards with Black replies: %d' % (white_boards, reply_boards))
 
 print('== game scores')

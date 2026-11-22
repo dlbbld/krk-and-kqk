@@ -11,10 +11,292 @@ Reviewer: Claude, 2026-11-22. This is a player-facing editorial review. It is
 not an independent instruction-first review and does not count towards the
 two independent AI reviews of the publication gate.
 
-This file is written in two steps. The section "First reading" below was
-recorded and pushed before I opened the quarter-board formal instructions,
-the program or its graph. The comparison and the findings follow in a later
-commit.
+Runtime source identity: `f22ca3c8c77ccf8d` for all three graphs
+(`krk_daniel --half`, `krk_daniel --quarter`, `kqk_daniel --knight-follow`,
+macOS).
+
+This file was written in two steps. The section "First reading" at the end
+was recorded and pushed (`c90ee383`) before I opened the quarter-board formal
+instructions, the program or its graph. It is unchanged. Everything above it
+was added afterwards.
+
+## Verdict
+
+1. **The quarter-board book teaches the whole method.** My book-only reading
+   permits exactly the program's moves from all 175,168 legal starts
+   (176,672 combinations of position and remembered step, 0 differences).
+   None of the cases I was unsure about ever arises. A player has to
+   remember three short things between moves, and the book names all three.
+2. **The lock chapter of the Knight Follow book is correct.** Every general
+   statement about distance holds in all 31,280 positions of the chase. One
+   step the argument relies on is not stated on the page (L3), and two
+   sentences made me stop (L1, L2).
+3. **The half-board and Knight Follow books still agree with the program**
+   after the revision: every board, every score, every figure.
+4. **Eight small findings**, none about a playing rule: Q1 to Q4 in the
+   quarter-board book, L1 to L3 in the lock chapter, X1 across the books. I
+   changed nothing in the books.
+
+## What I checked
+
+| Check | Result |
+| --- | --- |
+| Quarter-board: book-only reading beside the program, all 175,168 starts | 0 differences; no open case met |
+| Quarter-board: 117 boards; 79 with White arrows against the program's complete permitted set | all agree |
+| Quarter-board: blue arrows (5 boards), mate boards, green and plum rings | all agree |
+| Quarter-board: three scores, move by move, with the two variations | all permitted; both teaching games 20 moves; longest defence 36 with Black's longest reply every time |
+| Quarter-board: 175,168 starts, 36 at most, mean 24.91; 155,112 / 8,472 / 11,152 / 432 by first job; "within five moves" twice | all agree (mean 24.9089) |
+| Knight Follow: distance statements over the whole chase | hold everywhere; see below |
+| Knight Follow: the six continuations, the waiting example, the repeating line | agree with the program |
+| Knight Follow: 61 boards (39 with White arrows, 7 with replies), both scores, figures | 137 checks, 0 differences |
+| Knight Follow: book-only reading of 2026-11-21 beside the program | 183,204 combinations, 0 differences |
+| Half-board: 120 boards, scores, figures; guide walk from all 175,168 starts | 190 checks and 313,336 positions, 0 differences |
+| Local links, pinned GitHub links and their anchors, one title per book | all resolve; all pinned commits are on the remote |
+| Phone width (390 px): lock chapter, inversion box, two-move shrink, waits, answers | read in order; nothing clipped |
+| `tools/doc_gates.py`, repository tests | pass, except the known unrelated error in `test_half_board_examples` |
+
+Scripts, all written from the books and runnable as their headers say:
+[krk_quarter_book_procedure.py](krk_quarter_book_procedure.py),
+[krk_quarter_book_walk.py](krk_quarter_book_walk.py),
+[krk_quarter_book_html_check.py](krk_quarter_book_html_check.py),
+[kqk_knight_follow_lock_chapter_check.py](kqk_knight_follow_lock_chapter_check.py).
+The two older board checkers needed small updates for the new answer boards
+and for a board with a single plum ring.
+
+## The quarter-board book
+
+### Comparison with the program and the formal instructions
+
+Each start falls under exactly the job the book names.
+
+| Book's job | Program's rules | Starts |
+| --- | --- | --- |
+| Rare corner start | 1.1(1), 2.1(1) | 432 |
+| Connect the rook | 1.2, 1.3, 1.4 | 155,112 |
+| Build the cage | 2.2, 2.3 | 8,472 |
+| Guarded, valid cage ready | 3.1 to 3.4, 4.R1 to 4.F4, 5.R1 to 5.F2 | 11,152 |
+
+What the reader remembers and what the program stores are the same three
+things.
+
+| Reader remembers | Positions | Program's memory |
+| --- | --- | --- |
+| The rook step owed after the king entered a target | 1,392 | `r2_rook_pending` |
+| The second and third move of the rare corner start | 56 and 48 | `quick_task`, `quick_remaining` |
+| Mate due after the rook's waiting move | 8 | `finish_pending` |
+
+The five hesitations of my first reading:
+
+| First reading | After the comparison |
+| --- | --- |
+| 1. Guarded rook diagonal to its king, no build | My example was wrong. With Kd5, Rc6 against Kc2 Black is in check, so it is not a legal start. Wherever the guard is diagonal, some guarded build exists. Not a gap. |
+| 2. Game move 10 names d2 | Stands; finding Q1. |
+| 3. "until it lines up with the rook" | Always one step; finding Q2. |
+| 4. Waiting, "onto Black's file" | Black's file is always the neighbouring one. Not a gap. |
+| 5. Target-cage approach and the guard | Followed in order, the four steps never leave the rook unguarded. Not a gap. |
+
+I then read the formal playing instructions (unchanged since `384146f1`).
+Their rules 1.1 to 5.F2 state the same decisions in the same order as the
+book; I found none that the book lacks. No optional explanation carries an
+instruction that the main text lacks.
+
+The method's longest line from the teaching game's start has 21 moves; the
+game takes 20, because at one of its choices White plays a permitted move
+that is not the longest. The book says Black "chooses a longest defence
+against each White move shown", which is exact.
+
+### Findings
+
+**Q1. Game move 10 names the wrong target.** Chapter "A complete game",
+board "Wait beside the rook": White Kd4, Rd3, Black Ke2, White to move. The
+same move in the reflected game: White Kd4, Rc4, Black Kb5. The caption says
+"Black on e2 attacks d2." Our king is one step from e3, not from d2, and the
+waiting rule asks about the target one step away. The solid ring on the
+board is on e3. Black attacks both squares, so the sentence is true, but it
+points at the wrong one.
+
+| Game | Now | Smallest change |
+| --- | --- | --- |
+| Rank game, 10.Ke4 | "Black on e2 attacks d2." | "Black on e2 attacks e3." |
+| Reflected game, 10.Kd5 | "Black on b5 attacks b4." | "Black on b5 attacks c5." |
+
+**Q2. "until it lines up with the rook" reads like several steps.** "Build
+the target cage", step 3. The step back is always exactly one king step.
+Smallest change: "step our king one square sideways, parallel to the edge,
+onto the rook's line, where it still guards the rook".
+
+**Q3. One move, four words.** The book says shrink (36 times), cut (21),
+shorten (6) and reduce (5). Three of them name steps: "Shrink directly" in
+the guide, "Shorten the cage" in the target-cage list, "Reduce a valid cage"
+as a guide heading. "Shorten the cage" is the same rook move as "Shrink
+directly". The shared requirements ask for one name per procedure. Smallest
+change: call step 1 of the target-cage list "Shrink the cage".
+
+**Q4. "Roughly 90%" is 88.5%.** "What does the starting position need?" The
+shares are 88.5%, 4.8% and 6.4%. As printed (90, 5 and 6) they add up to
+101. Smallest change: "roughly 89%". Optional.
+
+One observation, no change asked: four boards shade a two-by-two rectangle,
+while the legend says green shows the cage and the text says two by two is
+not a valid cage. On "Two by two is too small" that is the point. On the
+three rare-corner boards with the rook on b2 the shading is not needed.
+
+## Knight Follow: "Why does the queen always reach a lock?"
+
+### The statements, tested over the whole chase
+
+The program reaches 31,280 positions of the following phase from the legal
+starts. I took every White move it permits there and every legal Black
+reply.
+
+| Statement in the chapter | Result |
+| --- | --- |
+| After the queen has restored or kept knight distance, no reply takes Black farther from the corner | true after all 32,184 such moves |
+| At most one reply holds the distance | true; one in 24,640 cases, none in 7,544 |
+| An inversion brings Black nearer the new corner | true in all 2,176 inversions |
+| After an inversion, again no reply goes farther | true |
+| The king waits only when it is in the strip the queen's follow would add | true in all 3,416 waits: in 2,416 our king would be inside the new cage, in 1,000 it stands on the queen's square |
+| After a wait, no reply goes farther | true in all 3,416 |
+| No second king wait on the return run | true: no run of distance-holding replies contains more than one wait or more than one change of direction |
+| With Black in the corner, the queen can go straight to a lock | true in all 1,400 such positions; in 448 more she already stands on one |
+| The six continuations from Kd2, Qc4 against Kb6 | exactly these six; there is no seventh |
+
+So the distance to the active corner never grows during the chase, and
+Black can come closer only a limited number of times. The longest run in
+which Black holds the distance has 10 Black moves. One of them, with its
+single wait: White Kb1, Qg5, Black Kf8, cage corner a8, distance 5
+throughout.
+
+| Move | White | Black |
+| --- | --- | --- |
+| 1 | Qg6 (restore) | Ke7 |
+| 2 | Qf5 | Kd6 |
+| 3 | Qe4 | Kc5 |
+| 4 | Qd3 | Kb4 |
+| 5 | Qc2 | Ka3 |
+| 6 | Ka1 (wait; our king stood on b1, the queen's next square) | Kb4 |
+| 7 | Qd3 | Kc5 |
+| 8 | Qe4 | Kd6 |
+| 9 | Qf5 | Ke7 |
+| 10 | Qg6 | Kf8 |
+
+On f8 the run is over: the next square in that direction is off the board.
+
+### What the page shows and what the computer shows
+
+| Step of the argument | Shown on the page by geometry | Rests on the exhaustive check |
+| --- | --- | --- |
+| With the L in place, two replies come closer and one holds | yes, for one L; the other cases follow by turning the board | confirmed in every position |
+| Holding the distance means running in one direction, and the board ends | yes | confirmed |
+| An inversion brings Black nearer the new corner | yes | confirmed |
+| The queen can always restore knight distance when Black has left it | **not stated** | true: the king never waits unless the queen is already at knight distance |
+| A wait happens only with our king in the new strip | stated, not derived | true |
+| No second wait on the way back | argued in words | true |
+| From the corner the queen reaches a lock | stated | true |
+| Every start ends in mate | the page says this comes from the check | yes |
+
+The page separates the two honestly in its last sentences. Only the fourth
+row is missing.
+
+### Findings
+
+**L1. "Even this reply brings Black closer on the next turn."** Second
+diagram, White Kd2, Qb3, Black Ka5, Black to move. The reply ...Ka6 itself
+brings Black closer, from 3 to 2. "On the next turn" sent me looking for a
+further move. Smallest change: "Even this reply brings Black closer, from 3
+to 2."
+
+**L2. The wait example starts after the run it reverses.** Section "What if
+our king has to wait?", first diagram, White Ka8, Qb6, Black Kc8, White to
+move. The text below speaks of a run that reverses, but the run before the
+wait is not shown. Smallest change, one sentence before the diagram: "Black
+has just come from d7 to c8, and the queen from c5 to b6. Her next follow
+would be a7."
+
+**L3. The argument needs "the queen can always restore", and the page does
+not say it.** "When White restores knight distance, the L is in place again
+before Black moves." A reader asks: and if she cannot restore? Then the king
+would wait with the L broken, and Black could move away. In the method this
+never happens. The king waits only when the queen is already at knight
+distance (3,416 of 3,416 waits), so the L is in place before every Black
+move of the chase. Smallest change: add to the closing paragraph that the
+computer check also confirms this.
+
+Answers to the request's questions: I could follow the argument without
+counting king moves and without assuming that the cage shrinks. A reader can
+explain why a wait reverses the direction (with L2), where the run ends (the
+board edge), and how a lock is reached before the corner (five of the six
+lines).
+
+## The formal Knight Follow instructions
+
+`d4305108` adds the example "Choosing a following square that keeps the
+quarter cage corner". It adds no rule. Checked: with White Kd2, Qb3 against
+Kc5 in the following phase the program permits only Qa4 (rule 3.5). In the
+repeating line every queen move is legal and ends at knight distance, and
+after 8...Kc5 the starting position is back with White to move.
+
+The book's links to the formal instructions are pinned to `384146f1`, which
+does not yet contain this example. That is harmless now. It is one more
+reason to repoint the links at the release tag, as `PROJECT_DNA.md` already
+plans.
+
+## The half-board book
+
+Changed since my last review: the worked answers now have boards, the last
+test is called "A friendly test", and "The longest defence" is the final
+chapter. The guide text is unchanged apart from that link label. All 14 new answer boards agree with
+the program, and the question letters match the answers (A to F, A to I). No
+finding.
+
+## Across the three books
+
+| Point | Half-board | Quarter-board | Knight Follow |
+| --- | --- | --- | --- |
+| Opening sentence, "assumes you know the rules" | yes | yes | yes |
+| Guide titled "From any legal starting position" | yes | yes | yes |
+| Question letters match answer letters | A–F, A–I | A–H, I–K | A–F, G–H |
+| Last chapter "The longest defence" | yes | yes | yes |
+| Blue `#003088`, amber `#e68f00` | yes | yes | yes |
+| Green rings `#15781b` for moving targets | yes | yes | not used |
+| Plum `#79577e` for fixed squares | not used | yes | yes |
+| No "yellow" left for the amber shading | yes | yes | yes |
+| Worked answers | open section | open section | folded away |
+| Counts box | "How long does mate take?" | "How long does mate take?" | "How long can it take?" |
+
+Vocabulary: "restore knight distance", "invert from an edge" and "support
+mating square" are used consistently in the Knight Follow book (15, 17 and
+10 times; no "regain" and no "support square"). "Shrink" is the word
+in both the quarter-board and the Knight Follow book. The half-board book
+says "tighten" for its rook move, which fits its different method. The
+"two-square" cage is called the target cage in both books that have one.
+
+On a phone the optional explanations stay recognizable: each has the light
+bulb and "How it works ·" in its heading, and the lock chapter keeps its
+pale background. The board inside "Why invert from an edge?" is small there
+(about 130 px), but it can be read.
+
+**X1. Two books show the answers, one folds them away.** In the half-board
+and quarter-board books the worked answers stand open directly under the
+questions; on a phone answer A begins one screen below question H. The
+Knight Follow book puts them behind "Worked answers". The request asks me to
+try the exercises "before opening the worked answers", which only works in
+the third book. Smallest change, if one behaviour is wanted: fold the answer
+sections of the other two books the same way. The print handler already
+opens folded sections.
+
+## Codex's reply on K1 to K4
+
+The [reply](../feedback/kqk-knight-follow-island-book-reply.md) matches what
+I see in the HTML. The new lesson "Did Black's reply complete the cage?"
+shows exactly the decision I met after 1.Qc8+, and both of its boards agree
+with the program. Nothing is open there.
+
+## For Daniel's decision
+
+Nothing in the books was changed by this review. Q1 is a wrong square in two
+captions. Q2 to Q4, L1 to L3 and X1 are wording and presentation. None
+changes a method.
 
 ## First reading, from the books alone
 
