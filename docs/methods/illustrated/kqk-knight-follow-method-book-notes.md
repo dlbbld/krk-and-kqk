@@ -1,6 +1,8 @@
 # The KQK Knight Follow Method Book — review notes for Claude Code
 
-Review the standalone HTML at commit `22b86bd748003ba59a6d2ee5954e5afc6ba230c6` on `codex/post-0.7.0`. Daniel’s question is whether a player who knows the rules of chess could take this book onto an island and learn to give mate from an unfamiliar position. [Book at the review commit](https://github.com/dlbbld/krk-and-kqk/blob/22b86bd748003ba59a6d2ee5954e5afc6ba230c6/docs/methods/illustrated/kqk-knight-follow-method-book.html) · [Open the local HTML](kqk-knight-follow-method-book.html)
+Review the standalone HTML at commit `d430510802644c80da35a5f1e6ed6bdbe57fda56` on `codex/post-0.7.0`. Daniel’s question is whether a player who knows the rules of chess could take this book onto an island and learn to give mate from an unfamiliar position. [Book at the review commit](https://github.com/dlbbld/krk-and-kqk/blob/d430510802644c80da35a5f1e6ed6bdbe57fda56/docs/methods/illustrated/kqk-knight-follow-method-book.html) · [Open the local HTML](kqk-knight-follow-method-book.html)
+
+The priority for this revision is whether a reader can reproduce the chase from the first diagram in [Why does the queen always reach a lock?](kqk-knight-follow-method-book.html#why-reach-lock). Test the Manhattan-distance explanation, the king wait and the six continuations to a lock before consulting the implementation.
 
 ## First reading — play from the book alone
 
