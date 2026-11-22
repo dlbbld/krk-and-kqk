@@ -58,6 +58,12 @@ instructions on GitHub. Pin the draft links to a published commit. When
 preparing the 1.0.0 edition, point them to the instructions at tag
 `1.0.0` and verify both links after the tag is pushed.
 
+For the island books, Daniel chose the familiar Lichess blue for Black’s
+arrows, green for the moving targets and translucent amber for highlighted
+squares. Use muted plum for the fixed finishing squares in KRK quarter-board
+and KQK Knight Follow. The [island-book editorial requirements](docs/methods/illustrated/island-book-requirements.md)
+give the colours, opacity and ring conventions.
+
 ## A player-facing KRK half-board book, 2026-11-19
 
 Daniel wants players to be able to learn and play from a self-contained

@@ -9,6 +9,7 @@
 * {box-sizing:border-box}
 body {margin:0;background:#dfdfd7;color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
 #start,.chapter {width:min(100%,210mm);margin:20px auto;padding:13mm 16mm 8mm;background:var(--paper)}
+.chapter.why-page {background:#fffbe6}
 header,small,.notation {font-family:"Segoe UI",Arial,sans-serif;color:#4a6560}
 header {text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-size:12px;font-weight:700;margin-bottom:1em}
 h1,h2,h3 {font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:.25em 0 .45em}
@@ -34,10 +35,14 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .branches {grid-template-columns:repeat(3,minmax(0,1fr))}
 .board-note {min-width:0;break-inside:avoid}
 .board-note .note {margin:.5em 0 0}
+.note figure {margin:.6em 0}
+.note figure > svg {width:100%}
+@media(min-width:481px){.edge-turns > aside{grid-column:2;grid-row:1 / span 2;align-self:start;margin:0}.edge-turns > figure{grid-column:1}}
 .remember {background:#eef4f1;border-color:#b6cdc7}
 @media screen and (max-width:620px){#start,.chapter{padding:22px 17px 18px;margin:0 auto 8px}.grid{gap:1rem}h1{font-size:35px}h2{font-size:29px}.chapter h3{font-size:24px}}
 @media screen and (max-width:620px){.branches{grid-template-columns:1fr}}
 @media screen and (max-width:480px){.grid{grid-template-columns:1fr}figure{display:grid;grid-template-columns:minmax(108px,.9fr) minmax(0,1fr);align-items:start;gap:10px}figcaption{margin:0}}
+@media screen and (max-width:480px){figure:has(figcaption table){display:block}}
 @media print{@page{size:A4;margin:12mm}body{background:white}#start,.chapter{width:auto;margin:0;padding:0}.chapter{break-before:page}*{print-color-adjust:exact}details{break-inside:auto}}
 table {width:100%;border-collapse:collapse;margin:1em 0;font-variant-numeric:tabular-nums}
 th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {color:var(--teal)}
@@ -48,18 +53,19 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <body>
 <section id="start"><header>Daniel Bächli · Development draft</header><h1>The KQK Knight Follow Method Book</h1>
 <p class="lead">Your goal is to checkmate a lone king with your king and queen. White moves first.</p>
-<p>The queen cuts off part of the board. Then she follows the black king, keeping the distance of a knight’s move whenever she can. Once Black can move between just two edge squares, the queen stands still. Your king comes up to support her, and she gives mate.</p>
-<p>This book assumes you know the rules of chess. The four diagrams show separate moments from one game.</p>
+<p>Once a quarter cage is in place, the queen keeps the black king inside it. Her rank and file form two walls, and the board edges close the other two sides. If the cage can be shrunk, White makes it as small as possible in one queen move. Then the queen follows the black king at knight distance. The surprising part is where that chase ends. Finally Black has just two squares left, a corner and the edge square beside it. Now the queen stands still. Your king comes up to support her, and she gives mate.</p>
+<p>This book assumes you know the rules of chess. The following four diagrams show separate moments from one game.</p>
 <p class="legend-title">Reading the diagrams</p>
-<p>Pale green shows the cage. Translucent amber marks its queen walls. Orange arrows show White’s choices. When the caption picks one, its arrow is darker. Blue arrows on a separate board show Black’s replies. Plum rings mark the queen’s fixed lock square and the king’s support square. At mate, gray hatching marks the black king and outlines mark its closed escapes. White is to move unless blue arrows show Black’s replies or the position is mate.</p>
+<p>Pale green shows the cage. Translucent amber marks the queen’s walls or highlights squares White controls. Orange arrows show White’s choices. When the caption picks one, its arrow is darker. Blue arrows on a separate board show Black’s replies. White is to move unless blue arrows show Black’s replies or the position is mate.</p>
+<p>Light blue squares trace an L from Black’s king to a queen square at knight distance. A blue outline around the queen shows when she already stands at knight distance. An orange cross marks a tempting move that would change the cage corner during an ordinary follow. Plum rings mark the queen’s fixed lock square and the king’s support mating square. At mate, gray hatching marks the black king and outlines mark its closed escapes.</p>
 <p><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg> A light bulb marks an optional explanation. <svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg> A bookmark marks something to remember during play.</p>
 <div class="grid">
 <figure data-pos="c2 a3 c4" data-turn="white" data-corner="h8"><figcaption><b>Build the cage</b>The black king is above and to the right of a3. The queen’s lines and the board edges enclose that rectangle. The white king is outside.</figcaption></figure>
-<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4"><figcaption><b>Follow at knight distance</b><span class="notation">Qa4</span>From b3 to c5 counts one file across and two ranks up. From a4 to c5 counts two across and one up. The queen can slide to a4 and keep that relationship.</figcaption></figure>
-<figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6"><figcaption><b>Leave Black two squares</b>The queen on d7 holds a8 and b8 as Black’s only territory. Our king can walk to b6 while she holds the cage.</figcaption></figure>
+<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-knight="a4" data-at-knight><figcaption><b>Follow at knight distance</b><span class="notation">Qa4</span>Both b3 and a4 are at knight distance from Black’s king on c5. By moving from b3 to a4, the queen stays at knight distance and keeps the h8 cage.</figcaption></figure>
+<figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8"><figcaption><b>Leave Black two squares</b>The queen’s diagonal from d7 closes c8, the amber square beside b8. Only a8 and b8 remain for Black. Our king can walk to b6 while she holds the cage.</figcaption></figure>
 <figure data-pos="b6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>Give the supported check</b><span class="notation">Qb7#</span>Our king guards b7. The queen checks on the diagonal and covers a7 and b8.</figcaption></figure>
 </div>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long can it take?</b><p>With White to move and the fifty-move count at zero, all <strong>144,508</strong> legal starting positions led to mate. The longest game took <strong>32 White moves</strong>. The mean was <strong>14.73 White moves</strong>. For each start the computer counted the longest game across every permitted White choice and every legal Black reply, then averaged those lengths with each start counted once. <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/decisions/approved-method-refinements-2026-11-16.md">See the exact measurements</a> and the <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal instructions</a>.</p></div></aside>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long can it take?</b><p>With White to move and the fifty-move count at zero, all <strong>144,508</strong> legal starting positions led to mate. The longest game took <strong>32 White moves</strong>. The mean is <strong>14.73 White moves</strong>. For each start the computer counted the longest game across every permitted White choice and every legal Black reply, then averaged those lengths with each start counted once. <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/decisions/approved-method-refinements-2026-11-16.md">See the exact measurements</a> and the <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal instructions</a>.</p></div></aside>
 <nav aria-label="Book contents"><a href="#build">Building the cage</a><a href="#follow">Knight Follow</a><a href="#finish">The finish</a><a href="#guide">Playing guide</a><a href="#game">Complete game</a><a href="#test">Friendly test</a></nav>
 </section>
 <article class="chapter" aria-labelledby="build"><h2 id="build">Build a cage and shrink it once</h2>
@@ -67,12 +73,13 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <p>Look from the queen towards Black’s king in both directions, across the board and along it. The board corner in those directions is the far corner of the rectangle. Count both walls and both corners when you measure its size. Black must be inside, clear of the queen’s own rank and file. Our king must be outside the whole rectangle, including the ends of the walls.</p>
 <div class="grid">
 <figure data-pos="c2 a3 c4" data-turn="white" data-corner="h8"><figcaption><b>Count the walls too</b>From a3 to h8 there are eight files and six ranks. That makes 48 squares. Our king on c2 leaves the third rank clear for the queen.</figcaption></figure>
-<figure data-pos="b6 c7 a8" data-turn="white"><figcaption><b>Recognize the six-square trap</b>From c7 to a8 is a knight’s move. The queen already covers a7 and b8. If White leaves her on c7 and simply moves the king away, Black has no move and is not in check. That would be stalemate.</figcaption></figure>
+<div class="board-note"><figure data-pos="b6 c7 a8" data-turn="white" data-control="b8 c8 a7 b7" data-closed="a7 b7 b8"><figcaption><b>Recognize the six-square trap</b>From c7 the queen covers the four amber squares. Three of them border the black king on a8. Its own square is outside the queen’s attack. If White now plays Kb5, the queen still closes every exit and Black is stalemated.</figcaption></figure>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · A rare build that gives mate</b><p>From this same diagram White can play <strong>Qb7#</strong>. The queen builds a valid two-by-two cage, checks on the diagonal and is guarded by the king on b6. This ordinary cage-building move happens to give mate.</p></div></aside></div>
 </div>
 <p>A valid cage excludes this three-by-two rectangle in either orientation. Always measure the queen’s distance to the <strong>board corner</strong> for this test. Later, in Knight Follow, you will measure her distance to the <strong>black king</strong>. Those squares can be different.</p>
 </section>
 <section id="prepare"><h3>How can the queen build the cage?</h3>
-<p>If you already have a valid cage, go straight to the one shrink. Otherwise look first for any legal queen move that forms a valid cage. The destination must be guarded by our king or beyond the black king’s attack. If the move mates, the game is over. Otherwise, after Black’s reply, consider the shrink.</p>
+<p>During the build and the one shrink, choose the queen’s move by the cage it makes. Knight distance comes into play during the chase. If you already have a valid cage, go straight to the one shrink. Otherwise look first for any legal queen move that forms a valid cage. The destination must be guarded by our king or beyond the black king’s attack. After Black replies, look for the one shrink.</p>
 <p>Sometimes every direct build is blocked. A <strong>king-free edge line</strong> is an outer rank or file occupied by neither king. If the queen is neither in a corner nor already on a king-free edge line, move her to an unattacked square on any such line. A corner on that line counts. Look again after Black replies. A valid cage may already have appeared. If it has, go to the shrink.</p>
 <p>If you still cannot build and the queen is already on a king-free edge line or in a corner, move to a reachable empty corner outside Black’s attack. After Black moves, look for a direct build again. Here is a start that takes all three White moves.</p>
 <div class="grid">
@@ -83,56 +90,66 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <h4>Did Black’s reply complete the cage?</h4>
 <p>With our king on b1 and queen on d7 against Black’s king on c3, no queen move builds a valid cage at once. White plays <strong>1.Qc8+</strong> to reach the eighth rank. Compare these two replies. In each diagram Black has moved and it is White’s turn again.</p>
 <div class="grid">
-<figure data-pos="b1 c8 d2" data-turn="white" data-corner="h1" data-moves="c8c4"><figcaption><b>The cage is ready. Shrink it.</b><span class="notation">1…Kd2 2.Qc4</span>From c8, look towards d2. The rectangle ends at h1 and our king on b1 is outside it. Black’s move completed the cage. Qc4 now takes the smallest cage available towards h1.</figcaption></figure>
+<figure data-pos="b1 c8 d2" data-turn="white" data-corner="h1" data-moves="c8c4" data-knight="c4"><figcaption><b>The cage is ready. Shrink it.</b><span class="notation">1…Kd2 2.Qc4</span>From c8, look towards d2. The rectangle ends at h1 and our king on b1 is outside it. Black’s move completed the cage. Qc4 now takes the smallest cage available towards h1.</figcaption></figure>
 <figure data-pos="b1 c8 b3" data-turn="white" data-moves="c8c2"><figcaption><b>Our king is inside. Build first.</b><span class="notation">1…Kb3 2.Qc2+</span>Black went to the other side of the c-file. The rectangle from c8 now ends at a1 and includes our king on b1. Qc2+ draws a wall above our king and builds a valid cage towards a8. Our king guards the queen on c2.</figcaption></figure>
 </div>
 </section>
 <section id="shrink"><h3>Take the smallest cage in one move</h3>
 <p>Keep the same board corner. Compare the valid smaller cages the queen can make in one legal move along a rank, file or diagonal. Her destination must be guarded by our king or outside Black’s attack. Choose the fewest squares. A tie gives you a choice. If no move makes a smaller valid cage, go directly to Knight Follow or, if the target cage is present, to the finish.</p>
 <div class="grid">
-<figure data-pos="a1 b1 d4" data-turn="white" data-corner="h8" data-moves="b1b3 b1c2"><figcaption><b>Two equally good cuts</b><span class="notation">Qb3 or Qc2</span>The cage runs from b1 to h8. Qb3 leaves seven files by six ranks. Qc2 leaves six files by seven ranks. Each gives the smallest available cage of 42 squares.</figcaption></figure>
-<figure data-pos="b6 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="d7b7"><figcaption><b>The first cut can already mate</b><span class="notation">Qb7#</span>At this fresh start the cage is already locked. The one shrink still comes first. Qb7 makes a two-by-two cage, and the white king guards the queen. It is mate.</figcaption></figure>
+<figure data-pos="a1 b1 d4" data-turn="white" data-corner="h8" data-moves="b1b3 b1c2" data-knight="b3 c2"><figcaption><b>Two ways to shrink the cage to 42 squares</b><span class="notation">Qb3 or Qc2</span>The cage runs from b1 to h8. Qb3 leaves seven files by six ranks. Qc2 leaves six files by seven ranks. Each gives the smallest available cage of 42 squares.</figcaption></figure>
+<figure data-pos="b6 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="d7b7"><figcaption><b>Shrinking the cage can give mate</b><span class="notation">Qb7#</span>At this fresh start the cage is already locked. The one shrink still comes first. Qb7 makes a two-by-two cage, and the white king guards the queen. It is mate.</figcaption></figure>
 </div>
-<aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><div><b>To remember · Make the cut once</b><p>After the shrink and Black’s reply, leave this step for good. If the target cage is ready, bring up the king. Otherwise begin Knight Follow. A later queen move may open up space again.</p></div></aside>
+<aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><div><b>To remember · Shrink the cage once</b><p>After the shrink and Black’s reply, leave this step for good. If the target cage is ready, bring up the king. Otherwise begin Knight Follow. A later queen move may open up space again.</p></div></aside>
 </section>
 </article>
 <article class="chapter" aria-labelledby="follow"><h2 id="follow">Follow the black king at knight distance</h2>
 <section id="distance"><h3>Find the next queen square</h3>
-<p>Imagine a knight standing on the queen’s square. Could it take the black king in one jump? Then the queen is at knight distance. She travels to her next square by an ordinary queen move. Each time Black moves, count the distance again.</p>
+<p>Imagine a knight standing on the queen’s square. Could it take the black king in one jump? Then the queen is at knight distance. After each Black move, check whether the queen is still at knight distance.</p>
 <p>First look for Black in a corner, then for the queen on an edge at knight distance. Those two cases come first. In the ordinary position, keep the same cage corner and a valid cage. You can always read the cage corner from the board: it is the corner towards Black’s king from the queen. If Black has moved out of knight distance, <strong>restore</strong> it if you can. If the queen is already at knight distance, <strong>follow</strong> by moving to another square at knight distance if you can.</p>
 <div class="grid">
-<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6"><figcaption><b>Restore the distance</b><span class="notation">Qb5 or Qc6</span>From c4 the queen is two files and three ranks from a7. Qb5 reaches knight distance and locks the cage. Qc6 also reaches knight distance and lets the chase continue. Either is permitted.</figcaption></figure>
-<figure data-pos="a1 b2 d1" data-turn="white" data-corner="h1" data-moves="b2c3"><figcaption><b>Follow even if the cage grows</b><span class="notation">Qc3</span>The queen on b2 is already a knight’s move from d1. Qc3 keeps that distance and the h1 corner. The rectangle grows from 14 to 18 squares. The one maximum shrink belongs earlier in the game.</figcaption></figure>
+<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-knight="b5 c6"><figcaption><b>Restore knight distance</b><span class="notation">Qb5 or Qc6</span>From c4 the queen is two files and three ranks from a7. Qb5 reaches knight distance and locks the cage. Qc6 also reaches knight distance and lets the chase continue. Either is permitted.</figcaption></figure>
+<figure data-pos="a1 b2 d1" data-turn="white" data-corner="h1" data-moves="b2c3" data-knight="c3" data-at-knight><figcaption><b>Follow even if the cage grows</b><span class="notation">Qc3</span>The queen on b2 is already a knight’s move from d1. Qc3 keeps knight distance and the h1 corner. The rectangle grows from 14 to 18 squares. The one maximum shrink belongs earlier in the game.</figcaption></figure>
+</div>
+<h4 id="same-corner">Which knight-distance square keeps the cage?</h4>
+<div class="grid">
+<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-cross="d3" data-knight="a4" data-at-knight><figcaption><b>Follow on the same side of the black king</b><span class="notation">Qa4</span>From a4 the queen sees Black’s king on c5 above and to her right. The cage still points to h8. The crossed square d3 is also a knight’s move from c5. To reach it, the queen would cross the c-file. Black would then be to her left, in a cage pointing to a8. Only Qa4 keeps the original corner.</figcaption></figure>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why keep the corner?</b><p>If White could switch corners freely on an ordinary follow, the queen and the black king could return to this very position. The same choices could then repeat. Keeping the corner rules out this loop. During the chase, the queen changes the cage corner only when the instructions say to <a href="#inversion">invert from an edge</a>.</p>
+<details><summary>See the repeating line</summary><p>Suppose White chooses Qd3 here and can change corners on later follows as well. One possible line is <strong>1.Qd3 Kb6 2.Qd5 Kc7 3.Qb5 Kd6 4.Qc4 Ke5 5.Qd3 Kf4 6.Qh3 Ke5 7.Qf3 Kd4 8.Qb3 Kc5</strong>. White again has Kd2 and Qb3 against Kc5, with White to move.</p></details></div></aside>
 </div>
 <p>After either kind of move, see whether the queen has reached the lock square of this cage. If so, begin the king approach after Black replies. Otherwise, after the reply, start again with the corner check.</p>
 </section>
-<section id="inversion"><h3>Turn the cage around at an edge</h3>
-<p>When Black is clear of the corner and the queen is on an edge <em>and already at knight distance</em>, move her straight away from that edge to knight distance. From an edge file she moves along her rank. From an edge rank she moves along her file. This turn, called an <strong>inversion</strong>, changes which board corner belongs to the cage. After Black’s reply, start again with the corner check.</p>
-<div class="grid">
-<figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8" data-moves="a4c4"><figcaption><b>From an edge file, cross the rank</b><span class="notation">Qc4</span>Black on b6 is one file and two ranks from a4. Qc4 puts the queen the same distance away, on Black’s other side. The cage turns from h8 towards a8.</figcaption></figure>
-<figure data-pos="c4 d1 f2" data-turn="white" data-corner="h8" data-moves="d1d3"><figcaption><b>From an edge rank, go up the file</b><span class="notation">Qd3</span>The queen and king are two files and one rank apart. Qd3 crosses to the other side of f2. The new corner is h1. Both diagrams show the position before the turn.</figcaption></figure>
+<section id="inversion"><h3>Invert from an edge</h3>
+<p>If Black’s king is clear of the corner and the queen stands on an edge <em>already at knight distance</em>, <strong>invert</strong>. Move the queen straight away from the edge to the square at knight distance on the other side of Black’s king. This inversion changes the cage corner. After Black’s reply, start again with the corner check.</p>
+<div class="grid edge-turns">
+<figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8" data-moves="a4c4" data-knight="c4" data-at-knight><figcaption><b>Invert from an edge file</b><span class="notation">Qc4</span>From a4 the queen moves along rank 4 to c4. She crosses the b-file, where Black’s king stands on b6. On c4 she is again at knight distance. The cage corner changes from h8 to a8.</figcaption></figure>
+<aside class="note" id="why-invert"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why invert from an edge?</b>
+<p>Suppose we leave out the edge-file inversion. With the queen on a4 and Black on b6, no queen move keeps knight distance and the h8 corner. White could wait with <strong>1.Kc2</strong>. After <strong>1…Kc5 2.Qb3</strong>, the queen again holds the h8 cage. Where can Black go now?</p>
+<figure data-pos="c2 b3 c5" data-turn="black" data-corner="h8" data-replies="c5d4 c5c6 c5d6"><figcaption><b>Black can turn back</b><span class="notation">After 2.Qb3 · Black to move</span>The queen on b3 closes the b-file, including b6. Of the three open squares, Black chooses d4.</figcaption></figure>
+<p>After <strong>2…Kd4</strong>, the queen has no follow towards h8. White can wait with <strong>3.Kd2</strong>. Now <strong>3…Kc5 4.Qa4 Kb6</strong> brings all three pieces back to their starting squares, with White to move again. The method plays <strong>1.Qc4</strong> at the outset. The inversion takes the cage from eight files wide to three and breaks this loop.</p></div></aside>
+<figure data-pos="c4 d1 f2" data-turn="white" data-corner="h8" data-moves="d1d3" data-knight="d3" data-at-knight><figcaption><b>Invert from an edge rank</b><span class="notation">Qd3</span>From d1 the queen moves along the d-file to d3. She crosses rank 2, where Black’s king stands on f2. On d3 she is again at knight distance. The cage corner changes from h8 to h1.</figcaption></figure>
 </div>
 </section>
 <section id="corner"><h3>When Black enters a corner</h3>
 <p>During Knight Follow, look for this before trying to restore knight distance. Move the queen to the reachable lock square for Black’s corner. You can find both possible locks in the <a href="#locks">finishing table</a>. In positions reached in this part of the method, exactly one is reachable. After Black moves, bring up your king.</p>
 <div class="grid">
-<figure data-pos="e5 c4 a1" data-turn="white" data-corner="a1" data-moves="c4b4"><figcaption><b>Lock the corner</b><span class="notation">Qb4</span>For a1 the locks are b4 and d2. From c4 the queen can slide straight to b4. That leaves Black a1 and a2. Qb3 or Qc2 would instead seal the last exit and stalemate Black.</figcaption></figure>
-<figure data-pos="e5 b4 a1" data-turn="black" data-corner="a1" data-locks="b4 c2" data-replies="a1a2"><figcaption><b>See the square left open</b>The queen’s file closes b1 and b2. Her diagonal closes a3. Only …Ka2 is possible. Once Black plays it, a1 is open for the return journey.</figcaption></figure>
+<figure id="lock-the-corner" data-pos="e5 c4 a1" data-turn="white" data-corner="a1" data-locks="b4" data-moves="c4b4"><figcaption><b>Lock the corner</b><span class="notation">Qb4</span>For a1 the locks are b4 and d2. From c4 the queen can reach the lock marked in plum on b4. That leaves Black a1 and a2. Qb3 or Qc2 would instead seal the last exit and stalemate Black.</figcaption></figure>
+<figure data-pos="e5 b4 a1" data-turn="black" data-corner="a1" data-locks="b4 c2" data-control="a3" data-replies="a1a2"><figcaption><b>See the square left open</b>The queen’s file closes b1 and b2. Her diagonal closes a3. Only …Ka2 is possible. Once Black plays it, a1 is open for the return journey.</figcaption></figure>
 </div>
 </section>
 <section id="wait"><h3>When the queen has no following move</h3>
 <p>If none of the queen moves in this sequence works, leave her where she is. Move your king to any legal square outside the entire cage, clear of its walls. After Black’s reply, start with the corner check again.</p>
 <div class="grid">
-<figure data-pos="c2 b3 d4" data-turn="white" data-corner="h8" data-moves="c2b1 c2b2 c2c1 c2d1 c2d2" data-chosen="c2d2"><figcaption><b>Give Black the move</b><span class="notation">Kd2</span>The queen is at knight distance. No other square at knight distance preserves the valid cage towards h8. The five arrows show the legal king waits outside it. The game chooses Kd2.</figcaption></figure>
-<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4"><figcaption><b>The queen can move again</b><span class="notation">Qa4</span>After Kd2 Black chose …Kc5. Now Qa4 preserves knight distance and the h8 corner. Other king waits in the first diagram are also allowed.</figcaption></figure>
+<figure data-pos="c2 b3 d4" data-turn="white" data-corner="h8" data-moves="c2b1 c2b2 c2c1 c2d1 c2d2" data-chosen="c2d2" data-knight="b3" data-at-knight><figcaption><b>Give Black the move</b><span class="notation">Kd2</span>The queen is at knight distance. No other square at knight distance preserves the valid cage towards h8. The five arrows show the legal king waits outside it. The game chooses Kd2.</figcaption></figure>
+<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-knight="a4" data-at-knight><figcaption><b>The queen can move again</b><span class="notation">Qa4</span>After Kd2 Black chose …Kc5. Now Qa4 preserves knight distance and the h8 corner. Other king waits in the first diagram are also allowed.</figcaption></figure>
 </div>
-<aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><div><b>To remember · Which piece moves?</b><p>Look for the corner lock, the edge turn, then a queen move to knight distance with the same cage corner. Only when none supplies a move does the king wait.</p></div></aside>
+<aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><div><b>To remember · Which piece moves?</b><p>Look for the corner lock, the edge inversion, then a queen move to knight distance with the same cage corner. Only when none supplies a move does the king wait.</p></div></aside>
 </section>
 </article>
 <article class="chapter" aria-labelledby="finish"><h2 id="finish">Hold two squares and bring up the king</h2>
 <section id="locks"><h3>Find the three finishing squares</h3>
-<p>The <strong>target cage</strong> is a valid cage with the queen on one of its corner’s two lock squares. The queen’s wall along the edge and her diagonal leave the black king just the corner and its neighbour. Find the row for the queen’s actual square. The next column gives the king’s support square. The mating square is always diagonally next to the corner.</p>
-<table><thead><tr><th scope="col">Corner</th><th scope="col">Queen lock</th><th scope="col">King support</th><th scope="col">Queen mates on</th></tr></thead><tbody>
+<p>The <strong>target cage</strong> is a valid cage with the queen on one of its corner’s two lock squares. The queen’s wall along the edge and her diagonal leave the black king just the corner and its neighbour. Find the row for the queen’s actual square. The next column gives the king’s <strong>support mating square</strong>. From there our king guards the square where the queen will give mate. The mating square is always diagonally next to the corner.</p>
+<table><thead><tr><th scope="col">Corner</th><th scope="col">Queen lock</th><th scope="col">Support mating square</th><th scope="col">Queen mates on</th></tr></thead><tbody>
 <tr><td>a8</td><td>d7</td><td>b6</td><td>b7</td></tr>
 <tr><td>a8</td><td>b5</td><td>c7</td><td>b7</td></tr>
 <tr><td>h8</td><td>e7</td><td>g6</td><td>g7</td></tr>
@@ -143,17 +160,52 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <tr><td>h1</td><td>g4</td><td>f2</td><td>g2</td></tr>
 </tbody></table>
 <div class="grid">
-<figure data-pos="d2 d7 a8" data-turn="black" data-corner="a8" data-locks="d7 b6" data-replies="a8b8"><figcaption><b>Black can move along rank 8</b>The queen on d7 keeps the seventh rank closed and covers c8 diagonally. Black has only …Kb8. While the queen stays, Black can only go back and forth. Our king heads for b6.</figcaption></figure>
-<figure data-pos="d2 b5 a7" data-turn="black" data-corner="a8" data-locks="b5 c7" data-replies="a7a8"><figcaption><b>The same corner can give a file finish</b>The queen on b5 covers the b-file and reaches a6 diagonally. Black has only …Ka8. Here our king heads for c7 to guard the same mating square, b7.</figcaption></figure>
+<figure data-pos="d2 d7 a8" data-turn="black" data-corner="a8" data-locks="d7 b6" data-control="c8" data-replies="a8b8"><figcaption><b>Black can move along rank 8</b>The queen on d7 keeps the seventh rank closed and covers c8 diagonally. Black has only …Kb8. While the queen stays, Black can only go back and forth. Our king heads for b6.</figcaption></figure>
+<figure data-pos="d2 b5 a7" data-turn="black" data-corner="a8" data-locks="b5 c7" data-control="a6" data-replies="a7a8"><figcaption><b>The same corner can give a file finish</b>The queen on b5 covers the b-file and reaches a6 diagonally. Black has only …Ka8. Here our king heads for c7 to guard the same mating square, b7.</figcaption></figure>
 </div>
 </section>
 <section id="walk"><h3>Walk around the cage to support mate</h3>
-<p>Hold the queen on her lock square. If your king shares a rank or file with its support square, step straight towards it. Otherwise step diagonally towards it. If that diagonal would enter the cage, take a straight step towards the support square that stays outside. After each Black reply, repeat. Once the king is on the support square, move the queen to the mating square.</p>
+<p>Hold the queen on her lock square. If your king shares a rank or file with its support mating square, step straight towards it. Otherwise step diagonally towards it. If that diagonal would enter the cage, take a straight step towards the support mating square that stays outside. After each Black reply, repeat. Once the king is on the support mating square, move the queen to the mating square.</p>
 <div class="grid">
-<figure data-pos="e8 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="e8e7"><figcaption><b>Go around a wall</b><span class="notation">Ke7</span>The king on e8 wants to reach b6. The diagonal d7 is part of the cage and occupied by the queen. Ke7 keeps the wall clear. After …Kb8, Kd6 resumes the diagonal approach.</figcaption></figure>
-<figure data-pos="b6 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="d7b7"><figcaption><b>Give the guarded check</b><span class="notation">Qb7#</span>Our king has reached b6. From d7 the queen can now go to b7. The same move mates if Black is on b8.</figcaption></figure>
+<figure data-pos="e8 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="e8e7"><figcaption><b>Go around a wall</b><span class="notation">Ke7</span>The king on e8 wants to reach b6. The diagonal d7 is part of the cage and occupied by the queen. Ke7 keeps the wall clear. After …Kb8, Kd6 resumes the diagonal approach.</figcaption></figure>
+<figure data-pos="b6 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="d7b7"><figcaption><b>Give the guarded check</b><span class="notation">Qb7#</span>While our king approaches b6, Black shuttles between a8 and b8. Whichever square Black occupies when it is our turn to give mate, we play Qb7#.</figcaption></figure>
 <figure data-pos="b6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>Account for every escape</b><span class="notation">Qb7#</span>The queen checks a8 and covers a7 and b8. Black cannot capture her on b7 because the king on b6 guards her.</figcaption></figure>
+<figure id="mate-on-b8" data-pos="b6 b7 b8" data-turn="mate" data-control="a7 b7 c7 a8 b8 c8" data-closed="a7 b7 c7 a8 b8 c8"><figcaption><b>The same mate with Black on b8</b><span class="notation">Qb7#</span>The queen checks up the b-file. Her diagonals close a8 and c8, and her rank closes a7 and c7. Our king on b6 guards the queen on b7.</figcaption></figure>
 </div>
+</section>
+</article>
+<article class="chapter why-page" aria-labelledby="why-reach-lock"><h2 id="why-reach-lock"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg> How it works · Why does the queen always reach a lock?</h2>
+<p>Start with the black king on <strong>b6</strong> in the first diagram. White has just played Qc4. The queen’s walls are the c-file and rank 4. Black is to the left of one wall and above the other, so its cage corner is <strong>a8</strong>. If Black reaches that corner during the chase, White can put the queen on a lock square. Can Black keep moving away from a8?</p>
+<section><h3>Can Black keep its distance from the corner?</h3>
+<p>To compare the replies, measure the <strong>Manhattan distance</strong> from Black’s king to the cage corner. Add the number of files across to the number of ranks up or down. From <strong>b6 to a8</strong>, b to a is one file and 6 to 8 is two ranks. The distance is <strong>1 + 2 = 3</strong>. A king can move diagonally, so this number measures separation on the board. It does not tell us how many king moves remain.</p>
+<div class="grid">
+<figure data-pos="d2 c4 b6" data-turn="black" data-corner="a8" data-replies="b6a7 b6b7 b6a5"><figcaption><b>Can any blue arrow take Black farther from a8?</b><span class="notation">After Qc4 · Black to move</span>The queen closes the c-file. Her diagonal closes a6 and b5. That leaves exactly the three replies shown. Compare each landing square with a8.
+<table><thead><tr><th scope="col">Black’s square</th><th scope="col">Files + ranks to a8</th><th scope="col">Distance</th></tr></thead><tbody>
+<tr><th scope="row">b6 (start)</th><td>1 + 2</td><td>3</td></tr>
+<tr><th scope="row">a7</th><td>0 + 1</td><td>1</td></tr>
+<tr><th scope="row">b7</th><td>1 + 1</td><td>2</td></tr>
+<tr><th scope="row">a5</th><td>0 + 3</td><td>3</td></tr>
+</tbody></table>Two replies bring Black closer. Only …Ka5 holds the distance, so follow that reply in the next diagram.</figcaption></figure>
+<figure data-pos="d2 b3 a5" data-turn="black" data-corner="a8" data-replies="a5a6"><figcaption><b>Can Black hold the distance a second time?</b><span class="notation">…Ka5 Qb3</span>Black has reached the a-file. The queen followed to b3. Her file closes b4, b5 and b6, and her diagonal closes a4. Only a6 is open. From a6 to a8 is zero files and two ranks. Even this reply brings Black closer on the next turn.</figcaption></figure>
+</div>
+<p>You can see the same pattern with either knight’s-move L. From b6, the move to a5 trades one file for one rank. The two other replies go closer to the corner. Rotate or reflect this position and the same three directions rotate or reflect with it. The edge of the board or White’s king can close some of them. When White restores knight distance, the L is in place again before Black moves.</p>
+<p>On an ordinary follow the queen keeps the same corner. If Black keeps trading a rank for a file, the queen follows one square diagonally. To keep the same Manhattan distance again, Black would have to continue in the same direction. In the second diagram that would mean going one file beyond a. An <a href="#inversion">inversion</a> also makes progress. Before Qc4, Black on b6 was six files from the old corner, h8. It is only one file from the new corner, a8. The rank distance stays two. More generally, at knight distance from a queen on an edge file, Black is only one or two files from that edge. Inverting makes that nearer edge the edge of the new corner. The same reasoning applies to ranks.</p>
+</section>
+<section><h3>What if our king has to wait?</h3>
+<div class="grid">
+<figure data-pos="a8 b6 c8" data-turn="white" data-corner="h8" data-moves="a8a7" data-at-knight><figcaption><b>Our king prevents a follow</b><span class="notation">Ka7</span>Black is on c8. The only other knight-distance square that keeps the h8 corner is a7. With the queen there, our king on a8 would be inside the cage. Leave the queen on b6 and wait with the king.</figcaption></figure>
+<figure data-pos="a7 b6 c8" data-turn="black" data-corner="h8" data-replies="c8d7"><figcaption><b>Watch which way the chase resumes</b><span class="notation">…Kd7 Qc5</span>Black has only d7. Now the queen can follow to c5. If Black keeps trading a rank for a file, it runs towards h3: …Ke6 Qd4, …Kf5 Qe3, …Kg4 Qf2, …Kh3 Qg1. At h3 there is no next file. Black must play …Kh4, one rank nearer h8.</figcaption></figure>
+</div>
+<p>The wait explains why a sideways run can reverse. Our king blocked the queen on the side she was heading towards. After the reversal the queen travels away from our king. In the example, each follow takes her one file farther from the a-file. You can check why the same is true on a longer diagonal. To prevent a follow, our king must be in the new strip the queen’s move would add to the cage. A king wait is just one step. Once the queen follows back the other way, she leaves that strip behind and moves farther from it with every follow. There is no second obstruction by our king along that return run. Black can break off earlier by moving closer to the corner.</p>
+</section>
+<section><h3>Where does the lock appear?</h3>
+<p>Return to the first diagram, with the queen on c4 and Black on b6. Here you can check the whole ending. Every allowed choice is included. Stop each line as soon as the queen reaches b5 or d7, the two lock squares for a8.</p>
+<ul>
+<li><strong>…Ka5.</strong> Qb3 Ka6 Qb4 Ka7 Qb5. On the a-file Black has only one reply at each step.</li>
+<li><strong>…Ka7.</strong> White can restore knight distance with <strong>Qb5</strong> and lock immediately, or with <strong>Qc6</strong>. After Qc6 Black has only …Kb8. White follows with Qd7 and locks.</li>
+<li><strong>…Kb7.</strong> White restores knight distance with <strong>Qc5</strong>. From here Black has three replies. After <strong>…Ka8</strong>, Qb5 locks the corner. After <strong>…Ka6</strong>, Qb4 Ka7 Qb5 locks. After <strong>…Kb8</strong>, Qc6 Ka7 Qb5 locks.</li>
+</ul>
+<p>Notice that only one of these lines needs Black to enter a8. In the others the queen reaches a lock while restoring knight distance or following. From a Manhattan distance of three, Black can get closer at most three times before reaching the corner. To avoid both the corner and the lock forever, Black would eventually have to hold the same distance forever. The sideways run shows where that attempt runs out of board. At distance zero, Black is in the cage corner. In every such position reached by the chase, the queen can move straight to a lock. The guarantee for <em>every</em> start comes from checking every permitted continuation, including every choice of king wait. The <a href="#guide">playing guide</a> links to that verification.</p>
 </section>
 </article>
 <article class="chapter" aria-labelledby="guide"><h2 id="guide">From any legal starting position</h2>
@@ -162,7 +214,7 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <li><strong><a href="#prepare">Build a valid cage.</a></strong> Skip this step if one already exists. Try a direct safe queen move first. Otherwise, if the queen is neither in a corner nor on a king-free edge line, go to an unattacked square on such a line. If Black’s reply makes a valid cage, continue to the shrink. If a direct build is still unavailable and the queen is already on a king-free edge line or in a corner, go to an unattacked free corner. Try the build again after Black moves.</li>
 <li><strong><a href="#shrink">Shrink once.</a></strong> If possible, make the smallest safe, valid cage with the same corner in one queen move. A direct build or a shrink that mates ends the game. After the shrink and Black’s reply, or immediately if there was no shrink, go to the finish if the target cage is present. Otherwise begin following.</li>
 <li><strong><a href="#follow">Follow.</a></strong> First, if Black is in a corner, take its reachable lock and go to the finish after the reply. Otherwise, if the queen is on an edge at knight distance, invert. Otherwise restore or maintain knight distance with a valid cage towards the same corner if you can. A lock reached by restoring or following takes you to the finish after the reply. If no queen rule supplies a move, wait with the king outside the cage. After an inversion, a king wait, or a queen move that restores or keeps knight distance without reaching the lock, look for Black in a corner again after the reply.</li>
-<li><strong><a href="#walk">Support and mate.</a></strong> Read the support square from the queen’s lock. Step towards it, straight when aligned, otherwise diagonally, or straight around an obstructing wall. Stay outside the cage. From the support square, play the queen to the mating square.</li>
+<li><strong><a href="#walk">Support and mate.</a></strong> Read the support mating square from the queen’s lock. Step towards it, straight when aligned, otherwise diagonally, or straight around an obstructing wall. Stay outside the cage. From the support mating square, play the queen to the mating square.</li>
 </ol>
 <aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b><p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal Knight Follow instructions</a> settle choices such as when our king waits. The program keeps the board and the stage reached, including whether the one shrink has already been used. Starting with a fresh fifty-move count, the computer followed every permitted White choice and every legal Black reply from every legal White-to-move start. Every continuation ended in mate. Separate comparisons checked the program’s move choices against the written procedure. <a href="https://github.com/dlbbld/krk-and-kqk/tree/384146f1a3c23de0479439bc4805d473042ce240">Explore this project version.</a></p></div></aside>
 </article>
@@ -171,26 +223,26 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <section id="game-1"><h3>Moves 1–3 · Build and shrink</h3>
 <div class="grid">
 <figure data-pos="c2 b2 e3" data-turn="white" data-moves="b2a1 b2a2 b2a3 b2b1 b2b8 b2c1 b2h8" data-chosen="b2a2"><figcaption><b>Find room for the queen</b><span class="notation">1.Qa2 <strong>1…Kd4</strong></span>Our king blocks the queen’s route along rank 2. The black king attacks d4. No direct build works. Qa2 puts the queen on a king-free file.</figcaption></figure>
-<figure data-pos="c2 a2 d4" data-turn="white" data-moves="a2a3 a2b3" data-chosen="a2a3"><figcaption><b>Put a wall above our king</b><span class="notation">2.Qa3 <strong>2…Kc4</strong></span>From a3 the queen closes rank 3. Black belongs to the rectangle towards h8, while our king stays below it.</figcaption></figure>
+<figure data-pos="c2 a2 d4" data-turn="white" data-moves="a2a3 a2b3" data-chosen="a2a3" data-knight="b3"><figcaption><b>Put a wall above our king</b><span class="notation">2.Qa3 <strong>2…Kc4</strong></span>From a3 the queen closes rank 3. Black belongs to the rectangle towards h8, while our king stays below it.</figcaption></figure>
 <figure data-pos="c2 a3 c4" data-turn="white" data-corner="h8" data-moves="a3b3" data-chosen="a3b3"><figcaption><b>Make the one shrink</b><span class="notation">3.Qb3+ <strong>3…Kd4</strong></span>The queen moves one file inward. The cage falls from 48 squares to 42. Black replies to the check by moving to d4.</figcaption></figure>
 </div>
 </section>
-<section id="game-4"><h3>Moves 4–8 · Wait, follow and turn the cage</h3>
+<section id="game-4"><h3>Moves 4–8 · Wait, follow and invert</h3>
 <div class="grid">
-<figure data-pos="c2 b3 d4" data-turn="white" data-corner="h8" data-moves="c2b1 c2b2 c2c1 c2d1 c2d2" data-chosen="c2d2"><figcaption><b>Keep the queen still</b><span class="notation">4.Kd2 <strong>4…Kc5</strong></span>The queen on b3 is a knight’s move from d4. Moving her to another such square would lose the valid h8 cage. Kd2 is one of five king waits outside it.</figcaption></figure>
-<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-chosen="b3a4"><figcaption><b>Follow the king</b><span class="notation">5.Qa4 <strong>5…Kb6</strong></span>Black’s last move brought the king to c5. Now the queen can move to a4 and remain at knight distance. Black goes to b6.</figcaption></figure>
-<figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8" data-moves="a4c4" data-chosen="a4c4"><figcaption><b>Turn away from the a-file</b><span class="notation">6.Qc4 <strong>6…Ka7</strong></span>The queen is on an edge at knight distance. Qc4 crosses over to the far side of b6. The cage now points towards a8.</figcaption></figure>
-<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-chosen="c4c6"><figcaption><b>Restore knight distance</b><span class="notation">7.Qc6 <strong>7…Kb8</strong></span>Black reached a7. Qc6 restores knight distance. White could also play Qb5 and lock the cage immediately. The game follows Qc6.</figcaption></figure>
-<figure data-pos="d2 c6 b8" data-turn="white" data-corner="a8" data-moves="c6d7" data-chosen="c6d7"><figcaption><b>Reach the lock by following</b><span class="notation">8.Qd7 <strong>8…Ka8</strong></span>From d7 the queen is a knight’s move from b8. She also covers c8, leaving only a8 and b8. Her work is done until the final check.</figcaption></figure>
+<figure data-pos="c2 b3 d4" data-turn="white" data-corner="h8" data-moves="c2b1 c2b2 c2c1 c2d1 c2d2" data-chosen="c2d2" data-knight="b3" data-at-knight><figcaption><b>Keep the queen still</b><span class="notation">4.Kd2 <strong>4…Kc5</strong></span>The queen on b3 is a knight’s move from d4. Moving her to another such square would lose the valid h8 cage. Kd2 is one of five king waits outside it.</figcaption></figure>
+<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-chosen="b3a4" data-knight="a4" data-at-knight><figcaption><b>Follow the king</b><span class="notation">5.Qa4 <strong>5…Kb6</strong></span></figcaption></figure>
+<figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8" data-moves="a4c4" data-chosen="a4c4" data-knight="c4" data-at-knight><figcaption><b>Invert from the a-file</b><span class="notation">6.Qc4 <strong>6…Ka7</strong></span>Qc4 crosses Black’s b-file. The new cage corner is a8.</figcaption></figure>
+<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-chosen="c4c6" data-knight="b5 c6"><figcaption><b>Restore knight distance</b><span class="notation">7.Qc6 <strong>7…Kb8</strong></span>Black reached a7. Qc6 restores knight distance. White could also play Qb5 and lock the cage immediately. The game follows Qc6.</figcaption></figure>
+<figure data-pos="d2 c6 b8" data-turn="white" data-corner="a8" data-moves="c6d7" data-chosen="c6d7" data-knight="d7" data-at-knight><figcaption><b>Reach the lock by following</b><span class="notation">8.Qd7 <strong>8…Ka8</strong></span>From d7 the queen is a knight’s move from b8. She also covers c8, leaving only a8 and b8. Her work is done until the final check.</figcaption></figure>
 </div>
 </section>
 <section id="game-9"><h3>Moves 9–13 · Bring up the king and mate</h3>
 <div class="grid">
-<figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="d2c3" data-chosen="d2c3"><figcaption><b>Take the first diagonal step</b><span class="notation">9.Kc3 <strong>9…Kb8</strong></span>The queen holds d7. Our king on d2 heads for b6. Kc3 shortens both the horizontal and vertical distance.</figcaption></figure>
-<figure data-pos="c3 d7 b8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="c3b4" data-chosen="c3b4"><figcaption><b>Reach the support file</b><span class="notation">10.Kb4 <strong>10…Ka8</strong></span>Kb4 is a second diagonal step. Now our king shares the b-file with its target, b6.</figcaption></figure>
-<figure data-pos="b4 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="b4b5" data-chosen="b4b5"><figcaption><b>Walk straight up the file</b><span class="notation">11.Kb5 <strong>11…Kb8</strong></span>Kb5 brings the king one square closer. Black still has only the two edge squares.</figcaption></figure>
-<figure data-pos="b5 d7 b8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="b5b6" data-chosen="b5b6"><figcaption><b>Guard the mating square</b><span class="notation">12.Kb6 <strong>12…Ka8</strong></span>Kb6 guards b7. Black returns to a8. The queen can give the supported check.</figcaption></figure>
-<figure data-pos="b6 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="d7b7" data-chosen="d7b7"><figcaption><b>Bring the queen in</b><span class="notation">13.Qb7#</span>The queen leaves the lock on d7 for the guarded square b7.</figcaption></figure>
+<figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="d2c3" data-chosen="d2c3"><figcaption><b>Take the first diagonal step</b><span class="notation">9.Kc3 <strong>9…Kb8</strong></span>The queen holds d7. Our king on d2 heads for b6. Kc3 shortens both the horizontal and vertical distance.</figcaption></figure>
+<figure data-pos="c3 d7 b8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="c3b4" data-chosen="c3b4"><figcaption><b>Reach the support file</b><span class="notation">10.Kb4 <strong>10…Ka8</strong></span>Kb4 is a second diagonal step. Now our king shares the b-file with its target, b6.</figcaption></figure>
+<figure data-pos="b4 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="b4b5" data-chosen="b4b5"><figcaption><b>Walk straight up the file</b><span class="notation">11.Kb5 <strong>11…Kb8</strong></span>Kb5 brings the king one square closer. Black still has only the two edge squares.</figcaption></figure>
+<figure data-pos="b5 d7 b8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="b5b6" data-chosen="b5b6"><figcaption><b>Guard the mating square</b><span class="notation">12.Kb6 <strong>12…Ka8</strong></span>Kb6 guards b7. Black returns to a8. The queen can give the supported check.</figcaption></figure>
+<figure data-pos="b6 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="d7b7" data-chosen="d7b7"><figcaption><b>Bring the queen in</b><span class="notation">13.Qb7#</span>The queen leaves the lock on d7 for the guarded square b7.</figcaption></figure>
 <figure data-pos="b6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>The final position</b><span class="notation">After 13.Qb7#</span>The queen checks from b7. Our king protects her. Black’s three neighbouring squares are all closed.</figcaption></figure>
 </div>
 </section>
@@ -221,25 +273,26 @@ Kb8 8. Qd7 { Follow at knight distance. } 8... Ka8 9. Kc3
 <figure data-pos="a1 b1 d4" data-turn="white"><figcaption><b>A · The one shrink</b>Which two moves tie for the smallest cage? How many squares does each leave?</figcaption></figure>
 <figure data-pos="c4 d1 f2" data-turn="white"><figcaption><b>B · The queen on an edge</b>You are following. Which way should the queen leave the edge, and where will the new corner be?</figcaption></figure>
 <figure data-pos="d1 f2 d3" data-turn="white"><figcaption><b>C · Whose move does the work?</b>You are following. Can the queen keep knight distance and the same corner? Find all the waits if she cannot.</figcaption></figure>
-<figure data-pos="a1 c4 a7" data-turn="white"><figcaption><b>D · Two ways to restore the distance</b>The one shrink has already been used. Can you find both queen moves and say which one locks the cage?</figcaption></figure>
+<figure data-pos="a1 c4 a7" data-turn="white"><figcaption><b>D · Two ways to restore knight distance</b>The one shrink has already been used. Can you find both queen moves and say which one locks the cage?</figcaption></figure>
 <figure data-pos="e8 d7 a8" data-turn="white"><figcaption><b>E · A wall in the king’s path</b>The queen is holding the target cage. Where does our king go first on its way to b6?</figcaption></figure>
-<figure data-pos="c2 b4 a2" data-turn="white"><figcaption><b>F · The file finish</b>White has reached the support square. Which queen move finishes against the king on a2? Would it also work against a1?</figcaption></figure>
+<figure data-pos="c2 b4 a2" data-turn="white"><figcaption><b>F · The file finish</b>White has reached the support mating square. Which queen move finishes against the king on a2? Would it also work against a1?</figcaption></figure>
 </div>
 <details><summary>Worked answers · What would you play?</summary>
 <div class="grid">
-<figure data-pos="a1 b1 d4" data-turn="white" data-corner="h8" data-moves="b1b3 b1c2"><figcaption><b>A · The one shrink</b><span class="notation">Qb3 or Qc2</span>Count the two sides after each cut. Both cages keep the h8 corner and both have 42 squares.</figcaption></figure>
-<figure data-pos="c4 d1 f2" data-turn="white" data-corner="h8" data-moves="d1d3"><figcaption><b>B · The queen on an edge</b><span class="notation">Qd3</span>The queen on d1 is already at knight distance. Moving up the d-file keeps that distance and turns the cage towards h1.</figcaption></figure>
-<figure data-pos="d1 f2 d3" data-turn="white" data-corner="a8" data-moves="d1c1 d1e1"><figcaption><b>C · Whose move does the work?</b><span class="notation">Kc1 or Ke1</span>No queen move keeps knight distance and the a8 cage. Both king moves stay below the second-rank wall and leave it clear.</figcaption></figure>
-<figure data-pos="a1 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6"><figcaption><b>D · Two ways to restore the distance</b><span class="notation">Qb5 or Qc6</span>Qb5 holds a7 and a8 for Black and leaves c7 for our king. Qc6 also restores knight distance, but Black can go to b8 and the queen follows again.</figcaption></figure>
-<figure data-pos="e8 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-moves="e8e7"><figcaption><b>E · A wall in the king’s path</b><span class="notation">Ke7</span>The direct diagonal would land on d7. Ke7 goes around the wall. After …Kb8 our king can step diagonally to d6.</figcaption></figure>
-<figure data-pos="c2 b4 a2" data-turn="white" data-corner="a1" data-locks="b4 c2" data-moves="b4b2"><figcaption><b>F · The file finish</b><span class="notation">Qb2#</span>The king on c2 guards b2. From b2 the queen covers the a-file escapes and checks either a2 or a1.</figcaption></figure>
+<figure data-pos="a1 b1 d4" data-turn="white" data-corner="h8" data-moves="b1b3 b1c2" data-knight="b3 c2"><figcaption><b>A · The one shrink</b><span class="notation">Qb3 or Qc2</span>Count the ranks and files after each possible shrink. Both cages keep the h8 corner and both have 42 squares.</figcaption></figure>
+<figure data-pos="c4 d1 f2" data-turn="white" data-corner="h8" data-moves="d1d3" data-knight="d3" data-at-knight><figcaption><b>B · The queen on an edge</b><span class="notation">Qd3</span>Invert from the edge rank. Qd3 crosses Black’s second rank and keeps knight distance. The new cage corner is h1.</figcaption></figure>
+<figure data-pos="d1 f2 d3" data-turn="white" data-corner="a8" data-moves="d1c1 d1e1" data-knight="f2" data-at-knight><figcaption><b>C · Whose move does the work?</b><span class="notation">Kc1 or Ke1</span>No queen move keeps knight distance and the a8 cage. Both king moves stay below the second-rank wall and leave it clear.</figcaption></figure>
+<figure data-pos="a1 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-knight="b5 c6"><figcaption><b>D · Two ways to restore knight distance</b><span class="notation">Qb5 or Qc6</span>Qb5 holds a7 and a8 for Black and leaves c7 for our king. Qc6 also restores knight distance, but Black can go to b8 and the queen follows again.</figcaption></figure>
+<figure data-pos="e8 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 b6" data-control="c8" data-moves="e8e7"><figcaption><b>E · A wall in the king’s path</b><span class="notation">Ke7</span>The direct diagonal would land on d7. Ke7 goes around the wall. After …Kb8 our king can step diagonally to d6.</figcaption></figure>
+<figure data-pos="c2 b4 a2" data-turn="white" data-corner="a1" data-locks="b4 c2" data-control="a3" data-moves="b4b2"><figcaption><b>F · The file finish</b><span class="notation">Qb2#</span>The king on c2 guards b2. From b2 the queen covers the a-file escapes and checks either a2 or a1.</figcaption></figure>
 </div>
 </details>
 <section id="why-test"><h3>Do you know why?</h3>
-<p>Why can the queen stand a knight’s move from Black during the chase, yet cause stalemate a knight’s move from the cage corner? Why can the king safely take several moves to reach its support square?</p>
+<p><strong>G · Which square matters?</strong> Why can the queen stand a knight’s move from Black during the chase, yet cause stalemate a knight’s move from the cage corner?</p>
+<p><strong>H · Why can the king take its time?</strong> Once the queen has locked the cage, why can White spend several moves bringing the king to its support mating square?</p>
 <details><summary>See the explanations</summary>
-<p>In the chase, the knight’s move is measured to the moving black king. The queen stays beyond its attack. A knight’s move from the <em>board corner</em> makes a different shape, a six-square rectangle. The queen’s walls and diagonals cover every square in it except the corner. A black king there has no legal move and is out of check.</p>
-<p>On the lock square the queen leaves exactly two neighbouring edge squares open. The white king stays outside the cage, following the prescribed path to support mate. Black must shuttle between those squares. The queen needs to leave the lock only for the mating move.</p>
+<p><strong>G · Which square matters?</strong> In the chase, the knight’s move is measured to the moving black king. The queen stays beyond its attack. A knight’s move from the <em>board corner</em> makes a different shape, a six-square rectangle. The queen’s walls and diagonals cover every square in it except the corner. A black king there has no legal move and is out of check.</p>
+<p><strong>H · Why can the king take its time?</strong> The queen on d7 leaves Black only a8 and b8. She stays on d7 while our king approaches b6 from outside the cage. Black must go back and forth between those two squares. Once our king reaches b6, it guards b7 and the queen can play Qb7#.</p>
 </details>
 </section>
 </article>
@@ -314,13 +367,25 @@ function arrow(svg, move, side = "white", secondary = false) {
 }
 
 function words(value) { return value ? value.split(" ") : []; }
+function knightShape(start, target) {
+  const file = files.indexOf(start[0]), rank = Number(start[1]);
+  const dx = files.indexOf(target[0]) - file, dy = Number(target[1]) - rank;
+  const stepX = Math.abs(dx) === 2 ? Math.sign(dx) : 0;
+  const stepY = Math.abs(dy) === 2 ? Math.sign(dy) : 0;
+  return [start, files[file+stepX]+(rank+stepY), files[file+2*stepX]+(rank+2*stepY), target];
+}
 function makeBoard(figure) {
-  const {pos, turn, corner, chosen, locks, control, closed, moves, replies} = figure.dataset;
+  const {pos, turn, corner, chosen, locks, control, closed, moves, replies, knight, cross} = figure.dataset;
   const [king, queen, black] = pos.split(" ");
+  const knightSquares = new Set(words(knight).flatMap(target => knightShape(black, target)));
+  const queenAtKnightDistance = figure.hasAttribute("data-at-knight");
   const side = turn === "mate" ? "Checkmate" : turn === "black" ? "Black to move" : "White to move";
   const description = [side, "White king " + king + " and queen " + queen + ", Black king " + black,
     corner && "Cage from " + queen + " to " + corner,
-    locks && "Queen lock and king support squares " + locks, moves && "White moves " + moves,
+    knight && "Blue L from the black king on " + black + " to " + knight,
+    queenAtKnightDistance && "Queen already at knight distance on " + queen,
+    cross && "Cross on " + cross + ". Moving there would change the cage corner.",
+    locks && "Queen lock and king support mating squares " + locks, moves && "White moves " + moves,
     replies && "Black replies " + replies, closed && "Closed squares " + closed].filter(Boolean).join(". ");
   const svg = document.createElementNS(svgNS, "svg");
   svg.setAttribute("viewBox","0 -2 338 340");
@@ -336,6 +401,8 @@ function makeBoard(figure) {
       draw(svg,"rect",{x,y,width:40,height:40,fill:cage ? (dark?"#91b7ac":"#d6e7db") : (dark?"#bec0ac":"#f4ecd9")});
       if (words(control).includes(sq) || (cage && (sq[0]===queen[0] || sq[1]===queen[1])))
         draw(svg,"rect",{x,y,width:40,height:40,fill:"#e68f00","fill-opacity":0.45});
+      if (knightSquares.has(sq))
+        draw(svg,"rect",{x,y,width:40,height:40,fill:"#739be5","fill-opacity":0.48});
       if (turn==="mate" && sq===black) draw(svg,"rect",{x,y,width:40,height:40,fill:"url(#mate-hatching)"});
     }
     draw(svg,"text",{x:7,y:(8-rank)*40+25,fill:"#36524f","font-size":13,"text-anchor":"middle"},rank);
@@ -344,6 +411,16 @@ function makeBoard(figure) {
   for (const sq of words(closed)) {
     const [x,y]=centre(sq);
     draw(svg,"rect",{x:x-20,y:y-20,width:40,height:40,fill:"none",stroke:"#555","stroke-width":1.5});
+  }
+  if (queenAtKnightDistance) {
+    const [x,y] = centre(queen);
+    draw(svg,"rect",{x:x-18,y:y-18,width:36,height:36,fill:"none",stroke:"#003088","stroke-opacity":0.6,"stroke-width":2});
+  }
+  if (cross) {
+    const [x,y] = centre(cross);
+    const group = draw(svg,"g",{opacity:0.85,stroke:"#a85520","stroke-width":3.6,"stroke-linecap":"round"});
+    draw(group,"line",{x1:x-9,y1:y-9,x2:x+9,y2:y+9});
+    draw(group,"line",{x1:x-9,y1:y+9,x2:x+9,y2:y-9});
   }
   for (const square of words(locks)) {
     const [cx,cy] = centre(square);

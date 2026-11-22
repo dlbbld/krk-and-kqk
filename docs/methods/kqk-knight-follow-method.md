@@ -395,6 +395,18 @@ White king a1, queen c4, Black king a7; White to move, already in phase three.
 phase three. Qc6 keeps a valid quarter cage but continues phase
 three, with Black's only reply being Kb8. 3.1 applies only when Black's king is in a corner.
 
+#### Choosing a following square that keeps the quarter cage corner
+
+With White Kd2 and Qb3 against Black Kc5 in phase three, the quarter cage corner is
+h8. Rule 3.5 gives **Qa4**. Both a4 and d3 are at knight distance from c5,
+but Qd3 crosses the black king’s file and changes the quarter cage corner to a8.
+The edge inversions in 3.2 and 3.3 have their own conditions.
+
+Allowing corner changes during ordinary following would permit repetition.
+For example, **1.Qd3 Kb6 2.Qd5 Kc7 3.Qb5 Kd6 4.Qc4 Ke5 5.Qd3 Kf4
+6.Qh3 Ke5 7.Qf3 Kd4 8.Qb3 Kc5** restores the starting position with White
+to move in the same phase.
+
 #### Following can enlarge the quarter cage
 
 Follow can enlarge the valid quarter cage. With our king a1, queen b2 and Black d1, 3.5
