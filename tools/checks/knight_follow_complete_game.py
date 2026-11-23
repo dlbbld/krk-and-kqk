@@ -60,14 +60,14 @@ def main():
         new = cage(*pieces(node.board()))
         assert old and new and old.corner != new.corner
     approach = [n for n in white if rule(n) == '4.1']
-    assert [diagonal(n.move) for n in approach] == [True]*2 + [False]*2
+    assert [diagonal(n.move) for n in approach] == [True] + [False]*3
     k, q, b = pieces(approach[0].parent.board())
     final = final_cage(k, q, b)
     assert final
     support = next(s for lock, s in TABLE[final.corner] if lock == q)
     assert approach[-1].move.to_square == support
     route = [approach[0].move.from_square] + [n.move.to_square for n in approach]
-    assert route == [chess.D2, chess.C3, chess.B4, chess.B5, chess.B6]
+    assert route == [chess.D2, chess.C3, chess.C4, chess.C5, chess.C6]
     memory = 'start'
     for node in nodes:
         assert node.move in board.legal_moves

@@ -188,8 +188,8 @@ class LongestDefenceAllowance(unittest.TestCase):
     """The companion's longest defence stays in the packet (Daniel, 2026-11-17)."""
     MEASURED = {'krk-half': {'starts': 175168, 'mating_starts': 175168, 'maximum': 37,
                              'mean': '18.143610705'},
-                'kqk-knight-follow': {'starts': 144508, 'mating_starts': 144508, 'maximum': 32,
-                                      'mean': '14.725080964'},
+                'kqk-knight-follow': {'starts': 144508, 'mating_starts': 144508, 'maximum': 31,
+                                      'mean': '14.047665181'},
                 'krk-quarter': {'starts': 175168, 'mating_starts': 175168, 'maximum': 36,
                                 'mean': '24.908864633'}}
 

@@ -1,14 +1,14 @@
 [Event "Knight Follow: prepare, wait, follow, invert and mate"]
 [Site "Illustrated companion; selected permitted choices"]
-[Date "2026.11.19"]
+[Date "2026.11.23"]
 [Round "?"]
 [White "KQK Knight Follow method"]
 [Black "Illustrative legal replies"]
 [Result "1-0"]
 [FEN "8/8/8/8/8/4k3/1QK5/8 w - - 0 1"]
 [SetUp "1"]
-[Source "f22ca3c8c77ccf8d"]
-[SourceCommit "546742476aa26ed6f280560c90d470bd24c6d8db"]
+[Source "b3b10fc94a20f447"]
+[SourceCommit "9e03d172123182748c9fe4de2d1fcd7aae4f720b"]
 [WhiteMoveCount "13"]
 [RulesCovered "1.2 1.1 2.1 3.6 3.5 3.3 3.4 4.1 4.2"]
 
@@ -28,15 +28,15 @@
 6... Ka7 7. Qc6
 { [%rule 3.4] [%phase 3] Black has moved out of knight distance. Restore it with Qc6, keeping a valid cage with corner a8. This does not yet make the target cage. Black replies ...Kb8. }
 7... Kb8 8. Qd7
-{ [%rule 3.5] [%phase 3] Follow from c6 to d7 at knight distance from Black's king b8. The queen reaches its cage lock square d7, creating the target cage. Black is confined to a8 and b8. The support mating square is b6 and the mating square is b7. }
+{ [%rule 3.5] [%phase 3] Follow from c6 to d7 at knight distance from Black's king b8. The queen reaches its cage lock square d7, creating the target cage. Black is confined to a8 and b8. The support mating square is c6 and the mating square is b7. }
 8... Ka8 9. Kc3
-{ [%rule 4.1] [%phase 4] Keep the queen on d7. Our king d2 shares neither rank nor file with the support mating square b6. Step diagonally towards it to c3, outside the cage. The red circles mark d7 and b6. }
-9... Kb8 10. Kb4
-{ [%rule 4.1] [%phase 4] Take the second diagonal step, to b4. Our king now shares the b-file with the support mating square b6, so the remaining approach is straight. }
-10... Ka8 11. Kb5
-{ [%rule 4.1] [%phase 4] Step straight along the shared b-file to b5, towards the fixed support mating square b6. The queen keeps Black confined to a8 and b8. }
-11... Kb8 12. Kb6
-{ [%rule 4.1] [%phase 4] Take the second straight step to b6. Our king has reached the support mating square and guards b7. The complete approach was d2-c3-b4-b5-b6: two diagonal steps, then two straight steps. }
+{ [%rule 4.1] [%phase 4] Keep the queen on d7. Our king d2 shares neither rank nor file with the support mating square c6. Step diagonally towards it to c3, outside the cage. The red circles mark d7 and c6. }
+9... Kb8 10. Kc4
+{ [%rule 4.1] [%phase 4] Our king now shares the c-file with the support mating square c6, so the remaining approach is straight. Step along the file to c4. }
+10... Ka8 11. Kc5
+{ [%rule 4.1] [%phase 4] Step straight along the shared c-file to c5, towards the fixed support mating square c6. The queen keeps Black confined to a8 and b8. }
+11... Kb8 12. Kc6
+{ [%rule 4.1] [%phase 4] Take the third straight step to c6. Our king has reached the support mating square and guards b7. The complete approach was d2-c3-c4-c5-c6: one diagonal step, then three straight steps. }
 12... Ka8 13. Qb7#
 { [%rule 4.2] [%phase 4] Move the queen from d7 to the mating square b7: Qb7 is checkmate under phase four's Mate rule. The final diagram omits both red circles so the mate is the focus. }
 1-0

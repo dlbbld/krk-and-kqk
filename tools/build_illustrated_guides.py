@@ -123,14 +123,14 @@ SPECS = [
               'Our king then walks towards the support mating square, and the queen mates.',
          main=[('kqk-knight-follow-illustrated-complete', 'Prepare, wait, follow, invert and mate')],
          extras=[],
-         longest=('kqk-knight-follow-illustrated-longest', 'The longest defence: 32 White moves'),
+         longest=('kqk-knight-follow-illustrated-longest', 'The longest defence: 31 White moves'),
          mate_note='In a mating diagram the mated king\'s square is light orange instead.',
          overview_game=1,
          overview=[(3, 'Build and shrink', 'After reaching the a-file, the queen builds the cage, then shrinks it.'),
                    (4, 'Wait with the king', 'No queen rule supplies a move. Kd2 waits outside the cage; after Black replies, the queen can follow again.'),
                    (8, 'Reach the target cage', 'After following, inversion and restoring knight distance, the queen reaches its cage lock square. King support and mate follow.')],
          scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner is invalid; building, shrinking and following use valid quarter cages. The overview checkpoints come from the complete game below.',
-         rule_note='One complete game shows edge-file preparation, construction, shrinking, the king waiting move on move 4, following, inversion from the a-file on move 6 and restoring knight distance on move 7. The king then approaches the support mating square with two diagonal steps followed by two straight steps. The longest-defence game follows the walkthrough.',
+         rule_note='One complete game shows edge-file preparation, construction, shrinking, the king waiting move on move 4, following, inversion from the a-file on move 6 and restoring knight distance on move 7. The king then approaches the support mating square with one diagonal step followed by three straight steps. The longest-defence game follows the walkthrough.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, if it can be made smaller; in phase 3, our queen follows Black\'s king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.'),
     dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
@@ -238,6 +238,13 @@ KNIGHT_PUSH_TABLE = {
     'a1': (('d2', 'b3'), ('b4', 'c2')), 'h1': (('e2', 'g3'), ('g4', 'f2')),
 }
 
+# Knight Follow finishing table since 2026-11-23: one support mating square per
+# corner, two diagonal steps from it, for both queen cage lock squares.
+KNIGHT_FOLLOW_TABLE = {
+    'a8': (('d7', 'c6'), ('b5', 'c6')), 'h8': (('e7', 'f6'), ('g5', 'f6')),
+    'a1': (('d2', 'c3'), ('b4', 'c3')), 'h1': (('e2', 'f3'), ('g4', 'f3')),
+}
+
 
 def marked_target(board, method, rule, move=None):
     rule = legacy(method, rule)
@@ -276,9 +283,9 @@ def marked_target(board, method, rule, move=None):
                                    and chess.square_distance(move.to_square,t)==1]
             if targets:return min(targets,key=lambda t:chess.square_distance(move.to_square,t))
     if method == 'knight-follow' and rule == 'M1':
-        # Final cage: the queen stands on a cage lock square. Mark the support
-        # mating square of that table row; the table is the same as Knight Push's.
-        for rows in KNIGHT_PUSH_TABLE.values():
+        # Target cage: the queen stands on a queen cage lock square. Mark the
+        # support mating square of that row of Knight Follow's own table.
+        for rows in KNIGHT_FOLLOW_TABLE.values():
             for lock,support in rows:
                 if chess.parse_square(lock)==piece:return chess.parse_square(support)
     if method == 'knight-push' and rule in ('FR4','FR5','FF4','FF5'):
@@ -320,7 +327,7 @@ def svg_image(board, method, rule='', move=None, after_mate=False, black_reply=N
         if not mating_move and block:
             _, corner = block
             queen = pieces(board)[1]
-            for lock, support in KNIGHT_PUSH_TABLE[chess.square_name(corner)]:
+            for lock, support in KNIGHT_FOLLOW_TABLE[chess.square_name(corner)]:
                 if queen == chess.parse_square(lock):
                     for square in (lock, support):
                         s = chess.parse_square(square)

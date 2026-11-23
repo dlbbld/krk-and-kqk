@@ -1,14 +1,14 @@
 [Event "Knight Follow: 3.2 invert from an edge rank"]
 [Site "Illustrated companion; selected permitted choices"]
-[Date "2026.11.14"]
+[Date "2026.11.23"]
 [White "KQK Knight Follow method"]
 [Black "Illustrative legal replies"]
 [Result "1-0"]
 [FEN "8/8/8/8/2K5/8/5k2/3Q4 w - - 0 1"]
 [SetUp "1"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
-[WhiteMoveCount "7"]
+[Source "b3b10fc94a20f447"]
+[SourceCommit "9e03d172123182748c9fe4de2d1fcd7aae4f720b"]
+[WhiteMoveCount "6"]
 [RulesCovered "3.2 3.4 4.1 4.2"]
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
@@ -17,13 +17,11 @@
 1... Kg1 2. Qe2
 { [%rule 3.4] [%phase 3] Restore knight distance. e2 is a queen cage lock square of h1, so this move also creates the target cage. Qf3 is also permitted. After Black's reply, continue with 4.1. }
 2... Kh1 3. Kd3
-{ [%rule 4.1] [%phase 4] The table row of e2 gives the support mating square g3. Our king steps diagonally towards it, outside the quarter cage. }
+{ [%rule 4.1] [%phase 4] The table row of e2 gives the support mating square f3. Our king steps diagonally towards it, outside the quarter cage. }
 3... Kg1 4. Ke3
-{ [%rule 4.1] [%phase 4] Our king shares the third rank with g3: step along that rank. }
+{ [%rule 4.1] [%phase 4] Our king shares the third rank with f3: step along that rank. }
 4... Kh1 5. Kf3
-{ [%rule 4.1] [%phase 4] Continue along the third rank. }
-5... Kg1 6. Kg3
-{ [%rule 4.1] [%phase 4] Our king reaches the support mating square g3. }
-6... Kh1 7. Qg2#
+{ [%rule 4.1] [%phase 4] Our king reaches the support mating square f3. }
+5... Kg1 6. Qg2#
 { [%rule 4.2] [%phase 4] Move the queen to the mating square g2: checkmate. }
 1-0

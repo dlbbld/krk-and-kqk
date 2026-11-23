@@ -210,6 +210,16 @@ APPROVED_FILES.setdefault('src/bin/support/cli.rs', set()).update({
      '110fc2962012732a2cb357c1283a7421d6d5300ca6a7b382b3b9c1ccd22f4625'),
 })
 
+# 2026-11-23: Knight Follow's support mating square, one per corner (9e03d17).
+# Only the Knight Follow games call this file, and they are re-pinned to that
+# commit. Games of the other methods keep their pins; accept this exact file.
+APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
+    ('06102cfb206685573e3e5a7361a8ac55ca65b020c4c1d6ca28f57386cff8ccaf',
+     '3e54e2ad9f11e02d8561195746324d517f2bb69d0d674d0f9b96011a4adcf776'),
+    ('20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307',
+     '3e54e2ad9f11e02d8561195746324d517f2bb69d0d674d0f9b96011a4adcf776'),
+})
+
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
 APPROVED_BODIES = {
     'src/kqk/quarter.rs': ('fn reduction_moves(', '\n/// Finishing row',

@@ -1,18 +1,18 @@
 [Event "Knight Follow: the longest defence"]
 [Site "Illustrated companion; longest permitted line"]
-[Date "2026.11.17"]
+[Date "2026.11.23"]
 [White "KQK Knight Follow method"]
 [Black "Longest defence"]
 [Result "1-0"]
 [FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
 [SetUp "1"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
-[WhiteMoveCount "32"]
+[Source "b3b10fc94a20f447"]
+[SourceCommit "9e03d172123182748c9fe4de2d1fcd7aae4f720b"]
+[WhiteMoveCount "31"]
 [RulesCovered "1.3 1.1 3.6 3.5 3.4 4.1 4.2"]
 
 1. Qh1
-{ [%rule 1.3] [%phase 1] Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 32, the longest game the method permits. }
+{ [%rule 1.3] [%phase 1] Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 31, the longest game the method permits. }
 1... Kd3 2. Qg2
 { [%rule 1.1] [%phase 1] From the corner the queen can build. Qg2 makes a valid quarter cage with corner a8: files a to g and ranks 2 to 8, with Black inside and our king outside on the first rank. g2 is not attacked by Black's king. Qb1+, Qb7, Qc1, Qc6 and Qh2 are also permitted. }
 2... Ke3 3. Kb1
@@ -62,17 +62,15 @@
 24... Ka7 25. Qb5
 { [%rule 3.4] [%phase 3] Restore knight distance once more. b5 is a queen cage lock square of a8, so this move also creates the target cage: Black's king has only a7 and a8. After Black's reply, continue with 4.1. }
 25... Ka8 26. Kc2
-{ [%rule 4.1] [%phase 4] The table row of b5 gives the support mating square c7 and the mating square b7. Our king shares neither rank nor file with c7, so it steps diagonally towards it, outside the quarter cage. }
+{ [%rule 4.1] [%phase 4] The table row of b5 gives the support mating square c6 and the mating square b7. Our king shares neither rank nor file with c6, so it steps diagonally towards it, outside the quarter cage. }
 26... Ka7 27. Kc3
-{ [%rule 4.1] [%phase 4] Our king shares the c-file with c7: step along that file. }
+{ [%rule 4.1] [%phase 4] Our king shares the c-file with c6: step along that file. }
 27... Ka8 28. Kc4
 { [%rule 4.1] [%phase 4] Continue along the c-file. }
 28... Ka7 29. Kc5
 { [%rule 4.1] [%phase 4] Continue along the c-file. }
 29... Ka8 30. Kc6
-{ [%rule 4.1] [%phase 4] Continue along the c-file. }
-30... Ka7 31. Kc7
-{ [%rule 4.1] [%phase 4] Our king reaches the support mating square c7. }
-31... Ka8 32. Qb7#
+{ [%rule 4.1] [%phase 4] Our king reaches the support mating square c6. }
+30... Ka7 31. Qb7#
 { [%rule 4.2] [%phase 4] Move the queen to the mating square b7: checkmate. }
 1-0

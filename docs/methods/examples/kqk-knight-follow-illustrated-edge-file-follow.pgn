@@ -1,13 +1,13 @@
 [Event "Knight Follow: 3.4 restore knight distance and continue phase three"]
 [Site "Illustrated companion; selected permitted choices"]
-[Date "2026.11.17"]
+[Date "2026.11.23"]
 [White "KQK Knight Follow method"]
 [Black "Illustrative legal replies"]
 [Result "1-0"]
 [FEN "8/8/1k6/8/Q7/3K4/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[Source "b3b10fc94a20f447"]
+[SourceCommit "9e03d172123182748c9fe4de2d1fcd7aae4f720b"]
 [WhiteMoveCount "7"]
 [RulesCovered "3.3 3.4 3.5 4.1 4.2"]
 
@@ -19,11 +19,11 @@
 2... Kb8 3. Qd7
 { [%rule 3.5] [%phase 3] Knight distance: c6 and b8. Follow to d7, the one other knight-distance square the queen can reach that keeps a valid quarter cage with corner a8. d7 is a queen cage lock square of a8, so this move creates the target cage. After Black's reply, continue with 4.1. }
 3... Ka8 4. Kc4
-{ [%rule 4.1] [%phase 4] The table row of d7 gives the support mating square b6. Our king steps diagonally towards it, outside the quarter cage. }
-4... Kb8 5. Kb5
-{ [%rule 4.1] [%phase 4] Another diagonal step towards b6. }
-5... Ka8 6. Kb6
-{ [%rule 4.1] [%phase 4] Our king shares the b-file with b6: step along it onto the support mating square. }
+{ [%rule 4.1] [%phase 4] The table row of d7 gives the support mating square c6. Our king steps diagonally towards it, outside the quarter cage. }
+4... Kb8 5. Kc5
+{ [%rule 4.1] [%phase 4] Our king shares the c-file with c6: step along that file. }
+5... Ka8 6. Kc6
+{ [%rule 4.1] [%phase 4] Continue along the c-file onto the support mating square c6. }
 6... Kb8 7. Qb7#
 { [%rule 4.2] [%phase 4] Move the queen to the mating square b7: checkmate. }
 1-0

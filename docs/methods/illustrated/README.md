@@ -26,7 +26,7 @@ its diagonal reflection, worked exercises and a 36-move longest defence.
 For KQK Knight Follow, **The KQK Knight Follow Method Book** shows how the
 queen follows the lone king to a two-square cage and how the white king
 then supports mate. The standalone HTML includes the playing guide, a
-13-move teaching game, worked exercises and the 32-move longest defence.
+13-move teaching game, worked exercises and the 31-move longest defence.
 [Open the Knight Follow book](kqk-knight-follow-method-book.html) or read the
 [book-only review notes for Claude Code](kqk-knight-follow-method-book-notes.md).
 
@@ -128,10 +128,10 @@ construction is available, so the queen first reaches the king-free a-file.
 It builds on move 2 and shrinks on move 3. Move 4 is the essential king waiting
 move: no queen rule supplies a move. The queen then follows, inverts from the
 a-file on move 6, restores knight distance on move 7 and follows to the target
-cage on move 8. The king's final route d2-c3-b4-b5-b6 has two diagonal steps
-followed by two straight steps to the fixed support mating square.
+cage on move 8. The king's final route d2-c3-c4-c5-c6 has one diagonal step
+followed by three straight steps to the fixed support mating square.
 There are no short entry examples in this companion; their PGNs remain in
-the checked collection. It ends with the longest defence of 32 White moves,
+the checked collection. It ends with the longest defence of 31 White moves,
 shown like the quarter-board one. The KQK quarter-board guide has two main games and
 three entry cases: 1.4, the edge-opposition case of 3.5, and 4.4. The KQK
 half-board guide has one rank-play and one file-play game and five entry

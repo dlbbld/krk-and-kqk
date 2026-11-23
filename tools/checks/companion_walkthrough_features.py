@@ -89,7 +89,7 @@ def inspect():
 
     follow = list(games['knight-follow'].mainline())[::2]
     approach = [n for n in follow if rule(n) == '4.1']
-    assert [n.move.uci() for n in approach] == ['c3b4', 'b4b5', 'b5b6']
+    assert [n.move.uci() for n in approach] == ['d3c4', 'c4c5', 'c5c6']
     assert [diagonal(n.move) for n in approach] == [True, False, False]
     assert all(n.parent.board().piece_at(chess.D7) == chess.Piece(chess.QUEEN, chess.WHITE) for n in approach)
     assert follow[-1].move.uci() == 'd7b7' and rule(follow[-1]) == '4.2'
