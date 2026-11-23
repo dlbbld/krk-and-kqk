@@ -107,7 +107,11 @@
   games, companion, method book and paper appendix follow. KQK quarter-board
   and Knight Push keep the earlier squares. Gemini's and Grok's reviews of
   Knight Follow cover the earlier table; the review of the changed
-  instructions is still to come. See the
+  instructions is still to come. The definition now names the square
+  directly, "the square two diagonal steps from the quarter cage corner",
+  instead of a table row; the table is unchanged. Four definitions that
+  no rule uses any more (the one-line quarter cage terms) are removed from
+  the Knight Follow instructions. See the
   [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16

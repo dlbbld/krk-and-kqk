@@ -315,11 +315,8 @@ A smaller half cage has a smaller depth.
 
 ## Support mating square (kqk-knight-follow)
 
-**Support mating square.** The square in the table row of the one-line quarter cage's
-queen cage lock square.
-
-**Note:** It is two diagonal steps from the quarter cage corner, and the same
-square for both queen cage lock squares of that corner.
+**Support mating square.** The square two diagonal steps from the quarter cage
+corner.
 
 ## Mating square (kqk-knight-follow)
 
@@ -371,24 +368,9 @@ two squares. With Black's king in its corner and Black to move, Black has no
 legal move. The ordinary building and
 shrinking rules therefore require a valid quarter cage.
 
-## One-rank quarter cage (KQK) (kqk-knight-follow)
-
-**One-rank quarter cage.** A valid quarter cage whose squares are contained on exactly two ranks.
-
-## One-file quarter cage (KQK) (kqk-knight-follow)
-
-**One-file quarter cage.** A valid quarter cage whose squares are contained on exactly two files.
-
 ## Queen cage lock squares
 
 **Queen cage lock squares.** Each corner has two, listed in the table.
-
-## Queen cage lock square of a one-line quarter cage
-
-**Queen cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
-the queen cage lock square of its quarter cage corner on the queen's rank. For a
-one-file quarter cage, the queen cage lock square of its quarter cage corner on
-the queen's file.
 
 ## Target cage (KQK)
 

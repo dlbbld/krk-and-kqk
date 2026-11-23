@@ -410,19 +410,12 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "One-rank quarter cage",
     "paragraphs": 1,
     "group": "kqk",
-    "heading": "One-rank quarter cage (KQK)",
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "One-rank quarter cage (KQK) (kqk-knight-follow)",
-        "paragraphs": 1
-      }
-    }
+    "heading": "One-rank quarter cage (KQK)"
   },
   {
     "id": "queen_one_file",
@@ -436,19 +429,12 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "One-file quarter cage",
     "paragraphs": 1,
     "group": "kqk",
-    "heading": "One-file quarter cage (KQK)",
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "One-file quarter cage (KQK) (kqk-knight-follow)",
-        "paragraphs": 1
-      }
-    }
+    "heading": "One-file quarter cage (KQK)"
   },
   {
     "id": "queen_one_line",
@@ -463,7 +449,6 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "One-line quarter cage",
@@ -676,9 +661,9 @@
     "method_definitions": {
       "kqk-knight-follow": {
         "heading": "Support mating square (kqk-knight-follow)",
-        "paragraphs": 2,
+        "paragraphs": 1,
         "depends": [
-          "queen_line_lock"
+          "queen_quarter_cage"
         ]
       }
     }
@@ -966,29 +951,6 @@
     ],
     "paragraphs": 1,
     "heading": "Queen cage lock squares",
-    "group": "kqk"
-  },
-  {
-    "id": "queen_line_lock",
-    "name": "Queen cage lock square of a one-line quarter cage",
-    "depends": [
-      "queen_one_rank",
-      "queen_one_file",
-      "queen_locks"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [
-      "rank",
-      "file"
-    ],
-    "forms": [
-      "Queen cage lock square of a one-line quarter cage"
-    ],
-    "methods": [
-      "kqk-knight-follow"
-    ],
-    "paragraphs": 1,
-    "heading": "Queen cage lock square of a one-line quarter cage",
     "group": "kqk"
   },
   {

@@ -29,6 +29,23 @@ queen cage lock squares of that corner."
 The frozen KQK quarter-board and Knight Push methods keep the earlier
 squares.
 
+**Update, later on 2026-11-23.** Daniel agreed to shorten the definition, now
+that each corner has one square. It reads: "**Support mating square.** The
+square two diagonal steps from the quarter cage corner." The note quoted
+above is removed, because the definition now says it. The finishing table is
+unchanged. No rule and no move changes: the document model takes the square
+from the definition, compares it with the table and agrees with the
+controller in all 270,736 paired states.
+
+Four definitions served only the earlier wording and are used by no rule
+now: one-rank quarter cage, one-file quarter cage, one-line quarter cage and
+queen cage lock square of a one-line quarter cage. Under Daniel's rule of
+2026-10-27 that a method defines only the words its rules use, checked by
+`tools/checks/unused_definition_check.py`, they are removed from the Knight
+Follow instructions. One explanation named a one-line quarter cage; it now
+reads "After 1. Qf5 Kh8, knight distance is not present." The glossary keeps
+these terms for the methods that use them.
+
 ## Where the earlier squares came from
 
 Until 2026-10-15 the king could go to any of three squares, c6, c7 or c8 for

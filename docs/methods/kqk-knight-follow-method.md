@@ -62,28 +62,12 @@ shrinking rules therefore require a valid quarter cage.
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
 
-**One-rank quarter cage.** A valid quarter cage whose squares are contained
-on exactly two ranks.
-
-**One-file quarter cage.** A valid quarter cage whose squares are contained
-on exactly two files.
-
-**One-line quarter cage.** A one-rank quarter cage or a one-file quarter cage.
-
 ### Finishing squares and cages
 
 **Queen cage lock squares.** Each corner has two, listed in the table.
 
-**Queen cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
-the queen cage lock square of its quarter cage corner on the queen's rank. For a
-one-file quarter cage, the queen cage lock square of its quarter cage corner on
-the queen's file.
-
-**Support mating square.** The square in the table row of the one-line quarter cage's
-queen cage lock square.
-
-**Note:** It is two diagonal steps from the quarter cage corner, and the same
-square for both queen cage lock squares of that corner.
+**Support mating square.** The square two diagonal steps from the quarter cage
+corner.
 
 **Mating square.** The square diagonally next to the quarter cage corner.
 
@@ -354,7 +338,7 @@ create a valid quarter cage of 42 squares, the smallest available with the
 same quarter cage corner.
 
 With our king a1, queen b1 and Black g7, 2.1 permits **Qf5**. After
-**1. Qf5 Kh8**, neither a one-line quarter cage nor knight distance is present.
+**1. Qf5 Kh8**, knight distance is not present.
 Phase three's 3.1 supplies **2. Qg5**, creating the target cage. Moving instead
 to f7 or g6 would leave the queen a knight's move from the corner and stalemate
 Black, so those destinations do not create valid quarter cages.

@@ -46,6 +46,12 @@ TABLE = {
 }
 
 
+def support_square(corner):
+    """Support mating square: two diagonal steps from the quarter cage corner."""
+    return chess.square(f(corner) + (2 if f(corner) == 0 else -2),
+                        r(corner) + (2 if r(corner) == 0 else -2))
+
+
 def f(s):
     return chess.square_file(s)
 
@@ -251,7 +257,8 @@ def rule(name, k, q, b):
         return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
     if name == "M1":
         here = final_cage(k, q, b)
-        support = dict(TABLE[here.corner])[q]
+        support = support_square(here.corner)
+        assert support == dict(TABLE[here.corner])[q], 'definition and table differ'
         if k == support:
             return None
         options = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
