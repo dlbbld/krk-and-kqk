@@ -747,10 +747,13 @@ EXPECTED_PREVIOUS = {
     "KRK half-board": {},
     # Synthetic wrong-continuation control: keep repeating A1 after its move.
     # The older K2 control applies to the superseded method, retained above.
+    # Since 2026-11-23 Knight Follow has one support mating square per corner:
+    # after A1 our king already stands on it in 64 states instead of 32, so 32
+    # of the 9,216 target-cage exits moved from M1 to M2. The total is unchanged.
     "KQK knight follow": {"A1 -> F1": 6432, "A1 -> F2": 1816,
                             "A1 -> F3": 1816, "A1 -> F4": 68736,
                             "A1 -> F5": 43808, "A1 -> F6": 1672,
-                            "A1 -> M1": 9184, "A1 -> M2": 32},
+                            "A1 -> M1": 9152, "A1 -> M2": 64},
     "KQK half-board": {"B2 -> FF6": 64, "B2 -> FF7": 48, "B2 -> FF8": 16,
                        "B2 -> FR6": 64, "B2 -> FR7": 48, "B2 -> FR8": 16},
     "KQK quarter-board": {},
