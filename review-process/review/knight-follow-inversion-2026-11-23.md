@@ -73,7 +73,27 @@ reproduces the adopted graph apart from its source line.
 A start counts as not guaranteed when permitted White moves and legal Black
 replies can return to an earlier position-and-memory state. One such loop,
 from White Kd2/Qa4 against Kb6: 1.Kc2 Kc5 2.Qb3 Kd4 3.Kd2 Kc5 4.Qa4 Kb6, and
-the starting position is back with White to move.
+the starting position is back with White to move. In the experiment graph
+1.Kc2 and 3.Kd2 are king waiting moves of 3.6, and 2.Qb3 and 4.Qa4 are
+follows of 3.5.
+
+A second count asks whether White could still mate by choosing well among
+the permitted moves, for example another king wait. A start counts as
+winnable when some permitted White move leads to mate, or to a winnable
+position, against every legal Black reply.
+
+| Without inversion | Starts |
+| --- | ---: |
+| Mate guaranteed for every permitted White choice | 94,016 |
+| Mate only if White chooses well among the permitted moves | 26,548 |
+| Black can avoid mate against every permitted White choice | 23,944 |
+
+White Kd2/Qa4 against Kb6 is in the last row: all eight king waits are
+permitted, and none leads to a forced mate. On the adopted graph the same
+count returns 144,508 winnable starts.
+
+The method book shows the loop move by move in four diagrams and quotes the
+figure of 50,492 starts (added on Daniel's request of 2026-11-23).
 
 ## Reproduction
 
@@ -87,3 +107,5 @@ In [knight-follow-inversion-2026-11-23](knight-follow-inversion-2026-11-23):
 - `worst.py <graph>`: starts guaranteed to mate, counting loops and dead ends
   as not guaranteed. On the adopted graph it returns 144,508 starts, longest
   31, mean 14.0477.
+- `loop.py <graph>`: starts from which White can force mate by choosing among
+  the permitted moves, and the permitted moves in the four loop positions.
