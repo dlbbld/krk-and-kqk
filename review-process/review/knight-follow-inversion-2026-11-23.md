@@ -95,6 +95,13 @@ count returns 144,508 winnable starts.
 The method book shows the loop move by move in four diagrams and quotes the
 figure of 50,492 starts (added on Daniel's request of 2026-11-23).
 
+Later on 2026-11-23 Daniel decided that the book no longer explains that the
+inversion shrinks the cage. The before-and-after diagrams, the table and the
+paragraph on the total of files and ranks are removed from the book. The
+passage is now "Why is the inversion necessary?": the loop in four diagrams
+and the figure of 50,492 starts, followed by a note to remember, "On an edge,
+look for the inversion".
+
 ## Reproduction
 
 In [knight-follow-inversion-2026-11-23](knight-follow-inversion-2026-11-23):

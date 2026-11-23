@@ -9,7 +9,6 @@
 * {box-sizing:border-box}
 body {margin:0;background:#dfdfd7;color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
 #start,.chapter {width:min(100%,210mm);margin:20px auto;padding:13mm 16mm 8mm;background:var(--paper)}
-.chapter.why-page {background:#fffbe6}
 header,small,.notation {font-family:"Segoe UI",Arial,sans-serif;color:#4a6560}
 header {text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-size:12px;font-weight:700;margin-bottom:1em}
 h1,h2,h3 {font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:.25em 0 .45em}
@@ -125,28 +124,17 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8" data-moves="a4c4" data-knight="c4" data-at-knight><figcaption><b>Invert from an edge file</b><span class="notation">Qc4</span>From a4 the queen moves along rank 4 to c4. She crosses the b-file, where Black’s king stands on b6. On c4 she is again at knight distance. The cage corner changes from h8 to a8.</figcaption></figure>
 <figure data-pos="c4 d1 f2" data-turn="white" data-corner="h8" data-moves="d1d3" data-knight="d3" data-at-knight><figcaption><b>Invert from an edge rank</b><span class="notation">Qd3</span>From d1 the queen moves along the d-file to d3. She crosses rank 2, where Black’s king stands on f2. On d3 she is again at knight distance. The cage corner changes from h8 to h1.</figcaption></figure>
 </div>
-<aside class="note" id="why-invert"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why is the inversion so important?</b>
-<p>The inversion is extremely important because it shrinks the cage. Compare the valid quarter cage before and after <strong>Qc4</strong> in the edge-file diagram.</p>
-<div class="grid">
-<figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8"><figcaption><b>Before the inversion</b><span class="notation">Queen on a4 · cage corner h8</span>The cage runs from a4 to h8. It has eight files and five ranks, 40 squares.</figcaption></figure>
-<figure data-pos="d2 c4 b6" data-turn="black" data-corner="a8"><figcaption><b>After the inversion</b><span class="notation">Queen on c4 · cage corner a8</span>The cage runs from c4 to a8. It has three files and five ranks, 15 squares.</figcaption></figure>
-</div>
-<table><thead><tr><th scope="col">Valid quarter cage</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Saved</th></tr></thead><tbody>
-<tr><th scope="row">Files</th><td>8</td><td>3</td><td>5</td></tr>
-<tr><th scope="row">Ranks</th><td>5</td><td>5</td><td>0</td></tr>
-<tr><th scope="row">Files + ranks</th><td>13</td><td>8</td><td>5</td></tr>
-<tr><th scope="row">Squares</th><td>40</td><td>15</td><td>25</td></tr>
-</tbody></table>
-<p><strong>The gain is permanent.</strong> Add the files and the ranks of the cage. Once the valid quarter cage is built, no move of the method increases this total. A follow can trade a file for a rank, and the number of squares can then grow, as in the <a href="#distance">earlier diagram of Qc3</a>. The total stays the same there: seven files and two ranks before, six files and three ranks after. An inversion always takes three or five off the total. Here it falls from 13 to 8 and can never climb back.</p>
-<p><strong>Without the inversion, the method would not always make progress and would not always mate.</strong> Suppose we leave out the edge inversion and play on from the same position with the other rules. The four diagrams follow one continuous line.</p>
+<aside class="note" id="why-invert"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why is the inversion necessary?</b>
+<p>Without the inversion the method would not always mate. Suppose we leave out the inversion and play on from the edge-file diagram with the other instructions. The four diagrams follow one continuous line.</p>
 <div class="grid">
 <figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8" data-moves="d2c2" data-knight="a4" data-at-knight><figcaption><b>The queen has no following move</b><span class="notation">1.Kc2</span>The queen is at knight distance. No other square at knight distance keeps the h8 corner. So the king waits outside the cage. Black replies 1…Kc5.</figcaption></figure>
-<figure data-pos="c2 a4 c5" data-turn="white" data-corner="h8" data-moves="a4b3" data-knight="b3" data-at-knight><figcaption><b>The queen follows</b><span class="notation">2.Qb3</span>Qb3 keeps knight distance and the h8 corner. The cage now has seven files and six ranks. The total is still 13. Black turns back with 2…Kd4.</figcaption></figure>
+<figure data-pos="c2 a4 c5" data-turn="white" data-corner="h8" data-moves="a4b3" data-knight="b3" data-at-knight><figcaption><b>The queen follows</b><span class="notation">2.Qb3</span>Qb3 keeps knight distance and the h8 corner. Black turns back with 2…Kd4.</figcaption></figure>
 <figure data-pos="c2 b3 d4" data-turn="white" data-corner="h8" data-moves="c2d2" data-knight="b3" data-at-knight><figcaption><b>The king has to wait again</b><span class="notation">3.Kd2</span>Again no other square at knight distance keeps the h8 corner. The king waits. Black replies 3…Kc5.</figcaption></figure>
-<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-knight="a4" data-at-knight><figcaption><b>The queen follows back to the edge</b><span class="notation">4.Qa4</span>Qa4 keeps knight distance and the h8 corner. The cage has eight files and five ranks again. After 4…Kb6 the first diagram is back, with White to move.</figcaption></figure>
+<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-knight="a4" data-at-knight><figcaption><b>The queen follows back to the edge</b><span class="notation">4.Qa4</span>Qa4 keeps knight distance and the h8 corner. After 4…Kb6 the first diagram is back, with White to move.</figcaption></figure>
 </div>
-<p>Four moves, and nothing has changed. The total of files and ranks stayed at 13, because without the inversion nothing brings it down. The same moves could repeat without end. Other king waits do not help. From this position Black can avoid mate against every move the remaining rules allow. Tested on all 144,508 starting positions, the method without the inversion would no longer be sure to mate from 50,492 of them.</p>
-<p>The method plays <strong>1.Qc4</strong> instead. The inversion takes the total from 13 to 8 and breaks this loop.</p></div></aside>
+<p>Four moves, and the same position is on the board again. The same moves could repeat without end. Other king waits do not help. From this position Black can avoid mate against every move the remaining instructions allow. Tested on all 144,508 starting positions, the method without the inversion would no longer be sure to mate from 50,492 of them.</p>
+<p>The method plays the inversion <strong>1.Qc4</strong> instead, and this loop cannot arise.</p></div></aside>
+<aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><div><b>To remember · On an edge, look for the inversion</b><p>While following, check before each move whether your queen stands on an edge at knight distance. If she does, invert. Without the inversion the same position can come back.</p></div></aside>
 </section>
 <section id="corner"><h3>When Black enters a corner</h3>
 <p>During Knight Follow, look for this before trying to restore knight distance. Move the queen to the reachable lock square for Black’s corner. You can find both possible locks in the <a href="#locks">finishing table</a>. In positions reached in this part of the method, exactly one is reachable. After Black moves, bring up your king.</p>
@@ -163,6 +151,7 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 </div>
 <aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><div><b>To remember · Which piece moves?</b><p>Look for the corner lock, the edge inversion, then a queen move to knight distance with the same cage corner. Only when none supplies a move does the king wait.</p></div></aside>
 </section>
+<aside class="note" id="why-reach-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why does the queen always reach a lock square?</b><p>This book does not explain it. An explanation is quite complex. That the queen always gets there is a property we verified by computer. With White to move and the fifty-move count at zero, the computer followed every permitted White choice and every legal Black reply from all 144,508 legal starting positions. Every game ended in mate. In every game that came to following, the queen reached a lock square.</p></div></aside>
 </article>
 <article class="chapter" aria-labelledby="finish"><h2 id="finish">Hold two squares and bring up the king</h2>
 <section id="locks"><h3>Find the three finishing squares</h3>
@@ -190,91 +179,6 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <figure data-pos="c6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>Account for every escape</b><span class="notation">Qb7#</span>The queen checks a8 and covers a7 and b8. Black cannot capture her on b7 because the king on c6 guards her.</figcaption></figure>
 <figure id="mate-on-b8" data-pos="c6 b7 b8" data-turn="mate" data-control="a7 b7 c7 a8 b8 c8" data-closed="a7 b7 c7 a8 b8 c8"><figcaption><b>The same mate with Black on b8</b><span class="notation">Qb7#</span>The queen checks up the b-file. Her diagonals close a8 and c8, and her rank closes a7 and c7. Our king on c6 guards the queen on b7.</figcaption></figure>
 </div>
-</section>
-</article>
-<article class="chapter why-page" aria-labelledby="why-reach-lock"><h2 id="why-reach-lock"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg> How it works · Why does the queen always reach the queen cage lock square?</h2>
-<section id="why-claim"><h3>What we prove</h3>
-<p>Call the part of the game in which White <a href="#follow">follows the black king at knight distance</a> the <strong>chase</strong>. It starts with a valid cage on the board and White to move.</p>
-<p><strong>Claim.</strong> Whatever Black replies, and whichever allowed move White chooses, the chase ends with the queen on a lock square of the cage corner. The corner can change on the way, with an inversion. The lock square belongs to the corner on the board at the end.</p>
-<p>The proof follows one number, the <strong>cage total</strong>: the files plus the ranks of the cage, with the queen’s two walls included. It is the total already used for <a href="#why-invert">the inversion</a>. The proof has three steps.</p>
-<ol>
-<li><strong>The cage total never rises.</strong> Every queen move of the chase lowers it, except a follow. A follow and a king wait keep it the same.</li>
-<li><strong>The cage total cannot stay the same for long.</strong> At most fifteen follows and king waits come in a row.</li>
-<li><strong>At a cage total of 6, the lock is there.</strong> The queen stands on a lock square or reaches one with her next move.</li>
-</ol>
-<p>Steps 1 and 2 make the total fall again and again. It cannot fall below 6. So it reaches 6, and step 3 completes the proof.</p>
-</section>
-<section id="why-never-rises"><h3>Step 1 · The cage total never rises</h3>
-<p><strong>Where does the queen stand after her move?</strong> Go through the instructions of the chase. The corner lock puts the queen on a lock square. The inversion, the restore and the follow each put her at knight distance from Black’s king. Our king waits only when she is at knight distance already. So whenever Black is to move in the chase, either the queen is on a lock square and the chase is over, or she is at knight distance. From here on we look at the second case.</p>
-<p><strong>What does the cage total measure?</strong> It measures how far Black’s king is from the cage corner. The first diagram shows the count.</p>
-<div class="grid">
-<figure data-pos="d2 c4 b6" data-turn="black" data-corner="a8" data-knight="c4" data-at-knight><figcaption><b>Count the cage from the queen to the corner</b><span class="notation">Queen on c4 · cage corner a8</span>Files: the queen’s file c, one file to Black’s king on b, one more file to the corner. Ranks: the queen’s rank 4, two ranks to Black’s king on rank 6, two more ranks to the corner. That makes three files and five ranks, a cage total of 8.</figcaption></figure>
-<figure data-pos="d2 c4 b6" data-turn="black" data-corner="a8" data-replies="b6a7 b6b7 b6a5"><figcaption><b>Black has three replies, and none leads away from the corner</b><span class="notation">After Qc4 · Black to move</span>The queen closes the c-file. Her diagonal closes a6 and b5. Three squares remain.
-<table><thead><tr><th scope="col">Black’s square</th><th scope="col">Files + ranks to a8</th><th scope="col">Distance</th></tr></thead><tbody>
-<tr><th scope="row">b6 (start)</th><td>1 + 2</td><td>3</td></tr>
-<tr><th scope="row">b7</th><td>1 + 1</td><td>2</td></tr>
-<tr><th scope="row">a7</th><td>0 + 1</td><td>1</td></tr>
-<tr><th scope="row">a5</th><td>0 + 3</td><td>3</td></tr>
-</tbody></table>…Kb7 and …Ka7 bring Black nearer the corner. …Ka5 is a trade.</figcaption></figure>
-</div>
-<p>At knight distance, Black’s king is one line from the queen in one direction and two lines in the other. That is the blue L, three lines in all. Add the queen’s own file and her own rank, and five lines of the cage are accounted for. The remaining lines lie between Black’s king and the corner. Call their number <strong>Black’s distance to the corner</strong>: the files plus the ranks from Black’s king to the cage corner. Then</p>
-<p><strong>cage total = 5 + Black’s distance to the corner.</strong></p>
-<p>In the first diagram Black’s king on b6 is one file and two ranks from a8. Its distance is 3, and the cage total is 5 + 3 = 8.</p>
-<p><strong>What can Black reply?</strong> At knight distance the queen takes five of the eight squares around Black’s king: three on her file or rank and two on her diagonal. Three squares remain, as in the second diagram. One is a straight step towards the corner. It lowers Black’s distance by 1. One is a diagonal step towards the corner. It lowers the distance by 2. The third is a <strong>trade</strong>: one line nearer the corner and one line farther from it, so the distance stays the same. No reply raises Black’s distance. A board edge can remove a reply, but one always remains. Our king stands outside the cage and cannot guard any of the three squares.</p>
-<p>Why count files plus ranks, and not king moves? Because of the trade. From b6 Black’s king needs two moves to reach a8. From a5 it needs three. Counted in king moves, …Ka5 would look like an escape. Counted in files plus ranks, nothing has changed: Black has paid its last file for one more rank.</p>
-<p><strong>What does White answer?</strong> The queen has not moved, so Black’s reply has not changed the cage. The reply decides which instruction White plays next.</p>
-<table><thead><tr><th scope="col">After Black’s reply</th><th scope="col">White plays</th><th scope="col">Cage total</th></tr></thead><tbody>
-<tr><td>Black’s king is in the corner</td><td>Corner lock</td><td>The queen is on a lock square</td></tr>
-<tr><td>Black’s king came nearer the corner</td><td>Restore knight distance, same corner</td><td>Falls by 1 or 2</td></tr>
-<tr><td>Black traded and the queen is on an edge</td><td>Invert</td><td>Falls by 3 or 5</td></tr>
-<tr><td>Black traded and the queen is not on an edge</td><td>Follow, same corner</td><td>Stays the same</td></tr>
-<tr><td>Black traded and our king blocks the follow</td><td>King wait</td><td>Stays the same</td></tr>
-</tbody></table>
-<p>The last column follows from the formula. After a restore or a follow the queen is again at knight distance, and the corner is the same. So the cage total is again 5 plus Black’s distance, now measured from the square Black’s king has just moved to. If Black came nearer by 1 or 2, the total falls by 1 or 2. A restore is always possible then: the queen can copy the step Black’s king has just made, and the two pieces stand to each other as before. If Black traded, the total stays the same. A king wait moves neither the queen nor Black’s king. An inversion changes the corner. A king one file from the queen’s edge is six files from the far edge, and a king two files from it is five. The inversion replaces 6 by 1, or 5 by 2. The diagrams for <a href="#why-invert">Qc4</a> show the first case.</p>
-<div class="grid">
-<figure data-pos="d2 c4 b7" data-turn="white" data-corner="a8" data-moves="c4c5" data-knight="c5"><figcaption><b>Black came nearer, the queen restores</b><span class="notation">…Kb7 Qc5</span>Black’s distance to a8 fell from 3 to 2. Qc5 restores knight distance. The cage now has three files and four ranks. The total falls from 8 to 7.</figcaption></figure>
-<figure data-pos="d2 c4 a5" data-turn="white" data-corner="a8" data-moves="c4b3" data-knight="b3" data-at-knight><figcaption><b>Black traded, the queen follows</b><span class="notation">…Ka5 Qb3</span>Black’s distance to a8 is still 3. Qb3 keeps knight distance and the a8 corner. The cage loses a file and gains a rank: two files and six ranks. The total stays at 8.</figcaption></figure>
-</div>
-<p>The first queen move of the chase can start from farther away than knight distance. She then closes in with a restore or a corner lock, and the cage total falls as well. That such a move is always available on this first turn is the one fact of this step taken from the computer check of all starting positions.</p>
-<p><strong>Result of step 1.</strong> The cage total never rises. It stays the same only when Black trades and White answers with a follow or a king wait.</p>
-</section>
-<section id="why-not-long"><h3>Step 2 · The cage total cannot stay the same for long</h3>
-<p>The total stays the same only while Black keeps trading. What happens then?</p>
-<p><strong>A follow copies Black’s step.</strong> A trade is one diagonal step. The queen follows with the same diagonal step, and the two pieces stand to each other exactly as before the trade. In the last diagram Black’s king went from b6 to a5, and the queen goes from c4 to b3. If Black trades again, it has to be the same step again, and the queen copies it again. Both pieces walk along one diagonal, side by side.</p>
-<div class="grid">
-<figure data-pos="a1 b3 c5" data-turn="black" data-corner="h8" data-replies="c5d4 c5c6 c5d6" data-knight="b3" data-at-knight><figcaption><b>Black starts trading</b><span class="notation">…Kd4 Qc2 · …Ke3 Qd1</span>The cage points to h8. Of Black’s three replies, …Kd4 is the trade: one file nearer the h-file, one rank farther from rank 8. The queen copies it with Qc2. After …Ke3 she copies again with Qd1. The cage total stays at 13.</figcaption></figure>
-<figure data-pos="a1 d1 f2" data-turn="white" data-corner="h8" data-moves="d1d3" data-knight="d3" data-at-knight><figcaption><b>The walk ends on the board edge</b><span class="notation">…Kf2 Qd3</span>The queen has reached rank 1. Black trades a third time with …Kf2. Now she stands on an edge at knight distance, so she inverts with Qd3. The new corner is h1. The cage total falls from 13 to 8.</figcaption></figure>
-</div>
-<p>A diagonal has at most seven steps. So the walk ends after at most seven follows. Either the queen reaches a board edge, and the next trade brings an inversion. Or Black’s king reaches a board edge first. Then it has no trade left and must move nearer the corner. In both cases the cage total falls.</p>
-<p><strong>Our king can interrupt the walk, but only once.</strong> Each follow adds one new line to the cage on the side away from the corner: the line the queen steps onto. The follow is ruled out only when our king stands on that line, inside the new cage. Then our king waits.</p>
-<div class="grid">
-<figure data-pos="a8 b6 c8" data-turn="white" data-corner="h8" data-moves="a8a7" data-at-knight><figcaption><b>Our king blocks the follow</b><span class="notation">Ka7</span>Black’s king is on c8. The follow that keeps knight distance and the h8 corner is Qa7. It would add the a-file to the cage, and our king stands on it. The queen stays on b6 and our king waits.</figcaption></figure>
-<figure data-pos="a7 b6 c8" data-turn="black" data-corner="h8" data-replies="c8d7"><figcaption><b>The walk turns round</b><span class="notation">…Kd7 Qc5</span>Black has only the trade …Kd7. Now the queen follows the other way, to c5. If Black keeps trading, the walk runs …Ke6 Qd4, …Kf5 Qe3, …Kg4 Qf2, …Kh3 Qg1. Each follow takes the queen one file farther from our king. On h3 Black has no trade left and must play …Kh4, nearer h8.</figcaption></figure>
-</div>
-<p>After the wait, a new trade takes Black’s king back the way it came. The queen’s follow now goes the opposite way along the diagonal. Her wall moves away from our king, one line with every follow. Our king does not move during these follows, so it cannot block again.</p>
-<p><strong>Result of step 2.</strong> At most seven follows one way, one king wait and seven follows back come in a row. That is fifteen White moves. The White move after them lowers the cage total. A computer count over all positions of the chase finds at most ten such moves in a row.</p>
-</section>
-<section id="why-six"><h3>Step 3 · At a cage total of 6, the lock is there</h3>
-<p>By the formula, a cage total of 5 would mean a distance of 0: Black’s king in the corner and the queen at knight distance from it. That is the <a href="#rectangle">six-square trap</a>, which the method never builds. So the smallest cage total of the chase is 6. Black’s king is then one step from the corner, on the edge.</p>
-<div class="grid">
-<figure data-pos="d2 c6 a7" data-turn="black" data-corner="a8" data-locks="b5 d7" data-replies="a7b8"><figcaption><b>Three queen squares give a cage total of 6</b><span class="notation">Queen on c6 · cage corner a8</span>For the corner a8 they are the two lock squares b5 and d7, ringed in plum, and c6 between them. From c6 the queen closes a6, b6, b7 and a8. Black’s only move is the trade …Kb8.</figcaption></figure>
-<figure data-pos="d2 c6 b8" data-turn="white" data-corner="a8" data-locks="b5 d7" data-moves="c6d7"><figcaption><b>The follow reaches the lock square</b><span class="notation">…Kb8 Qd7</span>The queen copies Black’s step and lands on the lock square d7. The cage total is still 6. With Black’s king on b8 first and the trade …Ka7, the follow would be Qb5, the other lock square.</figcaption></figure>
-</div>
-<p>If our king blocks this follow, it waits once. Black’s only move is then to trade back, and the queen’s follow reaches the other lock square.</p>
-<p><strong>Result of step 3.</strong> With a cage total of 6 the queen is on a lock square, or she is on one after her next move.</p>
-</section>
-<section id="why-conclusion"><h3>Conclusion</h3>
-<p>The cage total is a whole number. By step 1 it never rises. By step 2 it falls again after at most fifteen White moves, for as long as the chase lasts. It cannot fall below 6. So it reaches 6. By step 3 the queen then stands on a lock square, at once or after her next move. Black’s replies and White’s choices were arbitrary throughout. <strong>So the chase ends with the queen on a lock square of the cage corner.</strong> That is the claim.</p>
-<p>The steps also limit the length of the chase, but only roughly. A computer count over all positions gives the exact figure: the chase never lasts more than 23 White moves.</p>
-</section>
-<section id="why-example"><h3>The proof at work on one position</h3>
-<p>Return to the first diagram, with the queen on c4 and Black’s king on b6. The cage total is 8. The table follows every Black reply and every allowed White move until the queen stands on b5 or d7, the two lock squares for a8. The number after each queen move is the cage total.</p>
-<table><thead><tr><th scope="col">Black’s first reply</th><th scope="col">Play to the lock square</th></tr></thead><tbody>
-<tr><th scope="row">…Ka5, a trade</th><td>Qb3 (8) Ka6 Qb4 (7) Ka7 Qb5 (6)</td></tr>
-<tr><th scope="row">…Ka7, nearer by 2</th><td>Qb5 (6). White may also play Qc6 (6) Kb8 Qd7 (6).</td></tr>
-<tr><th scope="row">…Kb7, nearer by 1</th><td>Qc5 (7). Then …Ka8 Qb5 (6), the corner lock. Or …Ka6 Qb4 (7) Ka7 Qb5 (6). Or …Kb8 Qc6 (6) Ka7 Qb5 (6).</td></tr>
-</tbody></table>
-<p>In every line the cage total only falls or stays, and the queen ends on a lock square.</p>
 </section>
 </article>
 <article class="chapter" aria-labelledby="guide"><h2 id="guide">From any legal starting position</h2>

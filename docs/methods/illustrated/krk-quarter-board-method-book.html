@@ -30,7 +30,6 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .chapter h3 {font-size:28px;color:var(--teal)}
 .chapter h4,#start .legend-title {font:600 18px/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .4em}
 .legend-icon {width:1.2em;height:1.2em;vertical-align:-.2em}
-.chapter.why-page {background:#fffbe6}
 .variation {display:block;margin-top:.4em}
 .branches {grid-template-columns:repeat(3,minmax(0,1fr))}
 .board-note {min-width:0;break-inside:avoid}
@@ -251,71 +250,6 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/krk-quarter-board-method.md#playing-instructions">formal KRK quarter-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after the king steps onto a shrink target, the rook still owes the second move.</p>
 <p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
 <p><a href="https://github.com/dlbbld/krk-and-kqk/tree/384146f1a3c23de0479439bc4805d473042ce240">Explore this version of the project</a> or read the <a href="../krk-quarter-board-method.md">local copy of the instructions</a>.</p></div></aside>
-</section>
-</article>
-<article class="chapter why-page" aria-labelledby="chapter-why">
-<h2 id="chapter-why"><svg class="legend-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg> How it works · Why does the method always work?</h2>
-<section id="why-claim"><h3>What we prove</h3>
-<p>Take any position in which our king guards the rook, there is a valid cage and White is to move.</p>
-<p><strong>Claim.</strong> Whatever Black replies, and whichever allowed move White chooses, the method ends in checkmate.</p>
-<p>The proof follows one number, the <strong>size</strong> of the cage: the number of its squares, with the rook’s rank and file included. It has four steps.</p>
-<ol>
-<li><strong>The cage never grows.</strong> Every rook cut makes it smaller. King moves leave it as it is.</li>
-<li><strong>A rook cut comes at least every four White moves.</strong> This goes on until Black has only one line left to walk on.</li>
-<li><strong>On one line, both pieces reach their lock squares.</strong> The rook cuts the line down file by file, and our king walks beside it.</li>
-<li><strong>From the lock squares, mate takes at most two moves.</strong></li>
-</ol>
-<p><strong>Before there is a guarded cage.</strong> The rook first <a href="#connect">connects</a> with our king and then <a href="#build">builds the cage</a>. A computer count over all starting positions gives at most six White moves for both together. The <a href="#corner">rare corner start</a> is a forced mate in at most three moves.</p>
-</section>
-<section id="why-never-grows"><h3>Step 1 · The cage never grows</h3>
-<p><strong>The rook.</strong> While the cage is being reduced, the rook moves only to cut. It goes to a guarded square that makes a smaller valid cage with the same corner. One or more files, or one or more ranks, are gone.</p>
-<p><strong>Our king.</strong> When our king moves, the rook stays where it is. The cage is the rectangle from the rook to the corner, so it does not change. There is one exception, the first move of the <a href="#paired">two-move shrink</a>.</p>
-<p><strong>The two-move shrink.</strong> Our king steps onto a shrink target, which lies on a wall. For one Black move there is no cage. Can Black’s king get out?</p>
-<div class="grid">
-<figure data-pos="c5 c4 d2" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d4"><figcaption><b>Our king steps onto the wall</b><span class="notation">Kd4</span>The rook cannot cut with Rd4, because Black’s king is on the d-file. Our king can step onto d4, because Black’s king on d2 does not attack that square. So Black’s king is at least two ranks below our king.</figcaption></figure>
-<figure data-pos="d4 c4 d2" data-turn="black" data-replies="d2d1 d2e1 d2e2"><figcaption><b>Black cannot reach the wall</b><span class="notation">After Kd4 · Black to move</span>Our king guards c3, d3 and e3, the three squares in front of it. The rook closes the c-file. Black’s king stays below rank 3. After any reply Rc3 closes rank 3, and the cage is back with one rank less.</figcaption></figure>
-</div>
-<p>The same holds whenever our king steps onto a target. It can do so only if Black’s king does not attack the target. Black’s king is on the target’s file or rank, since otherwise the rook would have cut directly. So it stands at least two lines beyond our king, cannot cross the three squares our king guards, and the rook’s next move restores the cage with one line less.</p>
-<p><strong>Result of step 1.</strong> The cage never grows. It gets smaller with every rook cut.</p>
-</section>
-<section id="why-every-four"><h3>Step 2 · A rook cut comes at least every four White moves</h3>
-<p>The rook stands on one corner of the cage. Its two neighbours towards the cage corner are the <strong>king shrink targets</strong>, one on its rank and one on its file. Our king guards the rook from outside the cage. That leaves it five squares.</p>
-<div class="grid">
-<figure data-pos="b5 c4 f2" data-turn="white" data-corner="h1" data-targets="d4 c3" data-control="b5 c5 d5 b4 b3" data-moves="b5c5 b5b4"><figcaption><b>Five squares for our king</b><span class="notation">Kc5 or Kb4</span>With the rook on c4 and the corner h1, our king can stand on b5, c5, d5, b4 or b3. From c5 or d5 it guards the target d4. From b4 or b3 it guards the target c3. From b5 it guards neither, so it approaches with Kc5 or Kb4.</figcaption></figure>
-<figure data-pos="c5 c4 e2" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c4d4"><figcaption><b>The rook cuts onto a guarded target</b><span class="notation">Rd4</span>Our king on c5 guards d4. Black’s king is not on the d-file. The rook steps onto the target and the c-file is gone.</figcaption></figure>
-</div>
-<p><strong>From the far diagonal square, one approach is enough.</strong> On b5 our king guards neither target. One straight step takes it to c5 or b4, and from there it guards a target. It never needs a second approach in a row.</p>
-<p><strong>When our king guards a target, Black can delay the rook in only two ways.</strong> Say the target is d4, on the rook’s rank. The rook cuts onto d4 at once, unless Black’s king stands on the d-file.</p>
-<ul>
-<li><strong>Black’s king is on the d-file but does not attack d4.</strong> Our king steps onto d4 and the rook completes the two-move shrink, as in step 1.</li>
-<li><strong>Black’s king is on the d-file and attacks d4.</strong> Then it stands on d3, diagonally next to the rook. This is the only square from which Black’s king holds up both the rook and our king. White plays the <a href="#wait">king waiting move</a>.</li>
-</ul>
-<div class="grid">
-<figure data-pos="c5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d5"><figcaption><b>Black’s king blocks from d3</b><span class="notation">Kd5</span>From d3 Black’s king is on the d-file and attacks d4. The rook cannot cut and our king cannot step onto the target. Our king waits with Kd5 and still guards the rook.</figcaption></figure>
-<figure data-pos="d5 c4 d3" data-turn="black" data-corner="h1" data-targets="d4 c3" data-replies="d3e3 d3e2 d3d2"><figcaption><b>Black must leave the blocking square</b><span class="notation">After Kd5 · Black to move</span>The rook closes the c-file and rank 4. Three replies remain. After …Ke3 or …Ke2 Black’s king has left the d-file, and the rook cuts with Rd4. After …Kd2 it no longer attacks d4, and our king steps onto it.</figcaption></figure>
-</div>
-<p>After the waiting move Black’s king has to move, and every reply gives up the block. So a waiting move is never needed twice in a row either.</p>
-<p><strong>Result of step 2.</strong> In the worst case White plays an approach, a waiting move, the king step onto the target and the rook move that completes the shrink. That is four White moves, and the fourth is a rook cut. A computer count over all positions confirms that no more than three White moves ever pass before a rook cut.</p>
-<p>Every rook cut removes at least one file or one rank. The cage therefore keeps losing lines until it spans only two ranks or two files. Black’s king then has one line left to walk on. A computer count gives at most 30 White moves for this part.</p>
-</section>
-<section id="why-one-line"><h3>Step 3 · On one line, both pieces reach their lock squares</h3>
-<p>Picture the line along the bottom edge with the corner h1. The cage has two ranks. The rook is on rank 2 and Black’s king on rank 1. The <a href="#locks">lock squares</a> are f2 for the rook and g3 for our king. The number to watch is now the number of files of the cage. With the rook on f2 it is three.</p>
-<p><strong>The rook cuts whenever it can.</strong> It moves towards the corner onto a square our king guards, as far as it can without reaching the file of Black’s king or passing its lock square. Each such move takes one or two files off the cage.</p>
-<p><strong>Our king walks beside the rook.</strong> From the edge rank it needs two steps to get outside the cage on rank 3, as shown <a href="#rank-guide">on the bottom edge</a>. On rank 3 it walks towards g3 and guards the rook’s next square.</p>
-<p><strong>Black’s king can hold the rook up from one square only.</strong> That is the square on the edge rank diagonally in front of the rook. Our king walks up until the two kings face each other across the rook’s rank. Then Black’s king has to give way. If it is Black’s move, it gives way at once. If it is White’s move, our king steps back onto the rook’s file, and now Black must move.</p>
-<div class="grid">
-<figure data-pos="e3 d2 e1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="e3d3"><figcaption><b>The kings face each other</b><span class="notation">Kd3</span>Black’s king on e1 keeps the rook from e2. The kings share the e-file with one square between them. Our king steps back onto the rook’s file and still guards the rook.</figcaption></figure>
-<figure data-pos="d3 d2 e1" data-turn="black" data-corner="h1" data-locks="f2 g3" data-replies="e1f1"><figcaption><b>Black has exactly one reply</b><span class="notation">…Kf1 Re2</span>The rook closes the d-file and rank 2. Black’s king must step to f1, one file nearer the corner. Now the rook cuts with Re2.</figcaption></figure>
-</div>
-<p>After the step back, Black’s king always has exactly one move, towards the corner. So the block costs Black a file every time. A computer count confirms that at most three king moves pass between two rook cuts on the line.</p>
-<p><strong>Result of step 3.</strong> The cage loses file after file until the rook stands on its lock square. Our king, already beside it on rank 3, then walks on to its own lock square. This part takes at most 12 White moves by computer count. Along a side edge the same happens with ranks and files exchanged.</p>
-</section>
-<section id="why-mate"><h3>Step 4 · From the lock squares, mate takes at most two moves</h3>
-<p>With the rook and our king on their lock squares, Black’s king has two squares left: the corner and the square beside it. If it is in the corner, the rook mates at once. If it is beside the corner, the rook waits one square, Black’s only move is into the corner, and the rook mates. <a href="#finish">Give mate from the target cage</a> shows every square that is closed.</p>
-</section>
-<section id="why-conclusion"><h3>Conclusion</h3>
-<p>The size of the cage is a whole number. By step 1 it never grows. By step 2 it falls at least once in every four White moves, until Black’s king has one line left. By step 3 the line is cut down until the rook and our king stand on their lock squares. By step 4 mate follows in at most two moves. Black’s replies and White’s choices were arbitrary throughout. <strong>So the method ends in checkmate.</strong> That is the claim.</p>
-<p>The steps also limit the length of the game, but only roughly. A computer count over all starting positions gives the exact figure: with connecting and building included, mate takes at most 36 White moves.</p>
 </section>
 </article>
 <article class="chapter" aria-labelledby="chapter-game">

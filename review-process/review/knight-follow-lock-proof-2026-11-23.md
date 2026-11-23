@@ -1,5 +1,14 @@
 # Knight Follow book: one proof that the queen reaches a lock square
 
+**Status, later on 2026-11-23.** Daniel decided that this proof does not
+belong in the island book: it is a mathematical piece, and the book is for
+playing. The chapter is removed. In its place a short note at the end of the
+Follow chapter says that the book does not explain why the queen always
+reaches a lock square, that an explanation is quite complex, and that the
+property is verified by computer over all 144,508 legal starts. The chapter
+as described below is in the book at commit `e37a7ebc`. The checks in this
+record are unchanged.
+
 Asked by Daniel in chat on 2026-11-23. He read the chapter "How it works ·
 Why does the queen always reach the queen cage lock square?" of the Knight
 Follow method book and found no coherent proof in it: the formula "w + h = 3

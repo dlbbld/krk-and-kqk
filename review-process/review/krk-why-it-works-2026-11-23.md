@@ -1,5 +1,12 @@
 # KRK books: why the method always works
 
+**Status, later on 2026-11-23.** Daniel decided that the two KRK island
+books do not carry this explanation; the exhaustive computer check is the
+reason the methods are known to work. Both chapters are removed, and both
+books are again as they were before commit `06e1c68a`. The chapters as
+described below are in the books at commit `06e1c68a`. The checks in this
+record are unchanged.
+
 Asked by Daniel in chat on 2026-11-23, after the direct proof in the Knight
 Follow book: the two KRK methods need the same kind of explanation, "why it
 always works", and he will review it.
