@@ -60,6 +60,10 @@ SHA-256 sums. The frozen outputs (about 1.8 GB, mostly the 1.87 GB
 `comparison-states.jsonl`) stay outside the repository in
 `/Users/claudecode/review-krk-quarter/`.
 
+Note of 2026-11-23: this folder was deleted on Daniel's request to free disk
+space, after the review of 2026-11-18 replaced this one. See the
+[record](../../decisions/superseded-review-runs-removed-2026-11-23.md).
+
 ## Results
 
 **Measurement (stage two).** Grok's own implementation (Python, 2,193 lines,

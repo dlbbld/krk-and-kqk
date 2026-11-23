@@ -61,6 +61,10 @@ clean. The frozen outputs (about 264 MB, mostly the 220 MB
 `comparison-states.jsonl`) stay outside the repository in
 `/Users/claudecode/review-krk-half/`.
 
+Note of 2026-11-23: this folder was deleted on Daniel's request to free disk
+space, after the review of 2026-11-18 replaced this one. See the
+[record](../../decisions/superseded-review-runs-removed-2026-11-23.md).
+
 ## Results
 
 **Measurement (stage two).** Grok's own implementation, written from the
