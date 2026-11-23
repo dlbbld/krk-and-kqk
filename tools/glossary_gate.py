@@ -70,6 +70,19 @@ def rows(text):
     return result
 
 
+def master_rows(glossary_text, method_key):
+    """The finishing table a queen method must carry, and whether it is the method's own.
+
+    A method with a section 'Queen finishing table (<method>)' uses that table;
+    every other queen method uses the shared one.
+    """
+    sections = {m[1]: m[2] for m in ENTRY.finditer(glossary_text)}
+    own = sections.get(f'Queen finishing table ({method_key})')
+    if own is not None:
+        return rows(own), True
+    return rows(sections.get('Shared queen finishing table', '')), False
+
+
 def check_glossary(glossary_text=None, documents=None, excerpt_builder=instruction_excerpt, inventory=None):
     if glossary_text is None:
         glossary_text = (ROOT / 'docs/glossary.md').read_text(encoding='utf-8')
@@ -98,6 +111,7 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
             problems.append(f'{key}: chess source needs its relation to the project usage')
     actual_users = {key: set() for key in entries}
     queen_rows = {}
+    own_tables = set()
     for method in METHODS:
         group = 'krk' if method.piece == 'rook' else 'kqk'
         in_group = {key: e for key, e in entries.items() if e.get('group', group) == group}
@@ -174,14 +188,18 @@ def check_glossary(glossary_text=None, documents=None, excerpt_builder=instructi
         # A queen method carries the finishing table when it uses cage lock squares.
         if method.piece == 'queen' and ('locks' in defined or 'queen_locks' in defined):
             queen_rows[method.key] = rows(text)
-            if queen_rows[method.key] != rows(glossary_text):
+            master, own = master_rows(glossary_text, method.key)
+            if own:
+                own_tables.add(method.key)
+            if queen_rows[method.key] != master:
                 problems.append(f'{method.key}: finishing table differs from master glossary')
             if len(queen_rows[method.key]) != 8 or any(' | '.join(row) not in excerpt for row in queen_rows[method.key]):
                 problems.append(f'{method.key}: finishing table missing from definitions/export')
     for key, entry in entries.items():
         if set(entry['methods']) != actual_users[key]:
             problems.append(f'{key}: method list differs from defining spans')
-    if not all(table == next(iter(queen_rows.values())) for table in queen_rows.values()):
+    shared = [table for key, table in queen_rows.items() if key not in own_tables]
+    if not all(table == shared[0] for table in shared):
         problems.append('queen finishing tables differ')
     return sorted(set(problems))
 

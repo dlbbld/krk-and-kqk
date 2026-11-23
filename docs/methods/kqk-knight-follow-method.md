@@ -82,20 +82,21 @@ the queen's file.
 **Support mating square.** The square in the table row of the one-line quarter cage's
 queen cage lock square.
 
-**Note:** It is a knight's move from the quarter cage corner.
+**Note:** It is two diagonal steps from the quarter cage corner, and the same
+square for both queen cage lock squares of that corner.
 
 **Mating square.** The square diagonally next to the quarter cage corner.
 
 | Quarter cage corner | Queen cage lock square | Support mating square | Mating square |
 | --- | --- | --- | --- |
-| a8 | d7 | b6 | b7 |
-| a8 | b5 | c7 | b7 |
-| h8 | e7 | g6 | g7 |
-| h8 | g5 | f7 | g7 |
-| a1 | d2 | b3 | b2 |
-| a1 | b4 | c2 | b2 |
-| h1 | e2 | g3 | g2 |
-| h1 | g4 | f2 | g2 |
+| a8 | d7 | c6 | b7 |
+| a8 | b5 | c6 | b7 |
+| h8 | e7 | f6 | g7 |
+| h8 | g5 | f6 | g7 |
+| a1 | d2 | c3 | b2 |
+| a1 | b4 | c3 | b2 |
+| h1 | e2 | f3 | g2 |
+| h1 | g4 | f3 | g2 |
 
 **Target cage.** A valid quarter cage with our queen on a queen cage lock square of
 its quarter cage corner.
@@ -427,16 +428,16 @@ to Black.
 #### Approaching the support mating square
 
 With our king e8, queen d7 and Black a8, the target cage is ready.
-The support mating square is b6. The diagonal Kd7 enters the wall of the
+The support mating square is c6. The diagonal Kd7 enters the wall of the
 valid quarter cage, so 4.1 supplies **Ke7**. From there the king can step
 diagonally to d6.
 
 With our king d6, queen d7 and Black a8, 4.1 supplies **Kc6** along the shared
-rank. Our king then reaches b6 before 4.2.
+rank. Our king is then on the support mating square, and 4.2 follows.
 
 #### The mating square
 
-With our king c2, queen b4 and Black a2, our king has reached the support
+With our king c3, queen b4 and Black a2, our king has reached the support
 mating square. 4.2 supplies **Qb2#**. Other available mates are outside 4.2.
 
 ### A complete game
@@ -451,10 +452,9 @@ White king f2, queen g2, Black king c4.
 7. Qe5 Kd8 8. Qe6 Kc7 9. Qd5 Kc8
 10. Qd6 Kb7 11. Qc5 Kb8 12. Qc6 Ka7
 13. Qb5 Ka8 14. Ke3 Ka7 15. Kd4 Ka8
-16. Kc5 Ka7 17. Kc6 Ka8 18. Kc7 Ka7
-19. Qb7#
+16. Kc5 Ka7 17. Kc6 Ka8 18. Qb7#
 ```
 
 The queen builds a valid quarter cage with Qh3, then 2.1 shrinks it with Qe3. Phase three
 continues with the existing queen-following instructions. Qb5 establishes the
-target cage; our king then reaches c7 and 4.2 finishes with Qb7#.
+target cage; our king then reaches c6 and 4.2 finishes with Qb7#.

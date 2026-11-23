@@ -80,7 +80,7 @@ class InstructionLitmus(unittest.TestCase):
         methods = {m.key: m for m in litmus.METHODS}
         cage = litmus.instruction_excerpt(self.sources['kqk-knight-follow'], methods['kqk-knight-follow'])
         quarter = litmus.instruction_excerpt(self.sources['kqk-quarter'], methods['kqk-quarter'])
-        self.assertIn(b'| a8 | d7 | b6 | b7 |', cage)
+        self.assertIn(b'| a8 | d7 | c6 | b7 |', cage)
         self.assertIn(b'| a8 | d7 | b6 | b7 |', quarter)
 
     def test_packets_are_reproducible_and_existing_outputs_are_preserved(self):

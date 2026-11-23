@@ -3,8 +3,7 @@
 //! The named rules are evaluated in instruction order. A result contains every
 //! move permitted by the selected instruction.
 
-pub use super::geometry::final_squares;
-use super::geometry::{Cage, corner_finish_squares, king_steps};
+use super::geometry::{Cage, FinishSquares, corner_finish_squares, king_steps};
 use super::position::{legal_wtm, white_moves};
 use crate::board::{
     adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of, square_at,
@@ -330,6 +329,21 @@ fn cage_moves(
             cage(king, next_queen, black).map(|_| CageMove { square: next_queen })
         })
         .collect()
+}
+
+/// The finishing squares of the target cage. Knight Follow uses one support
+/// mating square per corner, two diagonal steps from the corner, for both
+/// queen cage lock squares. The frozen quarter-board method keeps the shared
+/// table in `geometry`.
+pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
+    let mut squares = super::geometry::final_squares(king, queen, black)?;
+    let (file, rank) = (
+        file_of(squares.mating_square),
+        rank_of(squares.mating_square),
+    );
+    let inward = |coordinate: i32| if coordinate == 1 { 1 } else { -1 };
+    squares.support_mating_square = square_at(file + inward(file), rank + inward(rank));
+    Some(squares)
 }
 
 fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> Vec<Move> {

@@ -39,10 +39,10 @@ DOCUMENT = ROOT / "docs/methods/kqk-knight-follow-method.md"
 CORNERS = (chess.A1, chess.H1, chess.A8, chess.H8)
 # Finishing table: corner -> [(cage lock square, support mating square)].
 TABLE = {
-    chess.A8: [(chess.D7, chess.B6), (chess.B5, chess.C7)],
-    chess.H8: [(chess.E7, chess.G6), (chess.G5, chess.F7)],
-    chess.A1: [(chess.D2, chess.B3), (chess.B4, chess.C2)],
-    chess.H1: [(chess.E2, chess.G3), (chess.G4, chess.F2)],
+    chess.A8: [(chess.D7, chess.C6), (chess.B5, chess.C6)],
+    chess.H8: [(chess.E7, chess.F6), (chess.G5, chess.F6)],
+    chess.A1: [(chess.D2, chess.C3), (chess.B4, chess.C3)],
+    chess.H1: [(chess.E2, chess.F3), (chess.G4, chess.F3)],
 }
 
 

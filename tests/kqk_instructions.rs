@@ -163,7 +163,7 @@ fn available_mates_do_not_override_cage_building() {
 
 #[test]
 fn m2_moves_only_to_the_defined_mating_square() {
-    example("c2", "b4", "a2", Rule::M2, &[("c2", "b2")]);
+    example("c3", "b4", "a2", Rule::M2, &[("c3", "b2")]);
 }
 
 #[test]
@@ -389,14 +389,10 @@ fn merged_mating_phase_approaches_before_moving_the_queen() {
     assert_eq!(actions[0].movement, (sq("c6"), sq("b5")));
     play.advance(actions[0]);
     assert_eq!(play.phase, Phase::Mate);
-    let approach = play.moves(sq("c6"), sq("b5"), sq("a7"));
-    assert_eq!(approach.len(), 1);
-    assert_eq!(approach[0].movement, (sq("c7"), sq("b5")));
-    play.advance(approach[0]);
-    assert_eq!(play.phase, Phase::Mate);
-    let mates = play.moves(sq("c7"), sq("b5"), sq("a8"));
-    assert!(!mates.is_empty());
-    assert!(mates.iter().all(|a| a.rule == Rule::M2));
+    let mates = play.moves(sq("c6"), sq("b5"), sq("a7"));
+    assert_eq!(mates.len(), 1);
+    assert_eq!(mates[0].rule, Rule::M2);
+    assert_eq!(mates[0].movement, (sq("c6"), sq("b7")));
 }
 
 #[test]

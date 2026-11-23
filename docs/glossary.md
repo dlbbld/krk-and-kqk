@@ -318,11 +318,25 @@ A smaller half cage has a smaller depth.
 **Support mating square.** The square in the table row of the one-line quarter cage's
 queen cage lock square.
 
-**Note:** It is a knight's move from the quarter cage corner.
+**Note:** It is two diagonal steps from the quarter cage corner, and the same
+square for both queen cage lock squares of that corner.
 
 ## Mating square (kqk-knight-follow)
 
 **Mating square.** The square diagonally next to the quarter cage corner.
+
+## Queen finishing table (kqk-knight-follow)
+
+| Quarter cage corner | Queen cage lock square | Support mating square | Mating square |
+| --- | --- | --- | --- |
+| a8 | d7 | c6 | b7 |
+| a8 | b5 | c6 | b7 |
+| h8 | e7 | f6 | g7 |
+| h8 | g5 | f6 | g7 |
+| a1 | d2 | c3 | b2 |
+| a1 | b4 | c3 | b2 |
+| h1 | e2 | f3 | g2 |
+| h1 | g4 | f3 | g2 |
 
 ## King approach square (krk-half)
 

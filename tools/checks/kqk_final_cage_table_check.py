@@ -3,8 +3,14 @@
 Read each document's corner-level table independently of the controller, select
 each one-line cage's lock square by the written rule (on the queen's rank for a
 rank cage, on the queen's file for a file cage), compare
-the shared production finish detector on the complete domain, then check the
-knight follow rules that explicitly test the final cage after White's move.
+Knight Follow's production finish detector with the Knight Follow table on the
+complete domain, then check the knight follow rules that explicitly test the
+final cage after White's move.
+
+Since 2026-11-23 Knight Follow has one support mating square per corner. The
+frozen quarter-board method keeps the earlier one, so the two tables are
+required to agree only on the lock squares and the mating squares; the
+quarter-board support mating squares are no longer compared here.
 """
 import argparse
 import hashlib
@@ -121,8 +127,9 @@ def main():
         assert retained.replace(b'\r\n', b'\n') == raw, path
         hashes[path] = hashlib.sha256(raw).hexdigest()
     tables = [read_table((ROOT / 'docs/methods' / n).read_text(encoding='utf-8')) for n in DOCUMENTS]
-    assert tables[0] == tables[1]
-    table = tables[0]
+    locks_and_mates = [{key: (row[0], row[2]) for key, row in t.items()} for t in tables]
+    assert locks_and_mates[0] == locks_and_mates[1]
+    table = tables[DOCUMENTS.index('kqk-knight-follow-method.md')]
     source, binary_hash = artifact_identity('queen')
     positions = [(k, q, b) for k in range(64) for q in range(64) for b in range(64)
                  if len({k, q, b}) == 3 and not adjacent(k, b) and not queen_checks(k, q, b)]
@@ -166,11 +173,12 @@ def main():
     result = dict(commit=commit, runtime_source_identity=source, binary_sha256=binary_hash,
                   dependency_sha256_lf=hashes, legal_white_turn_positions=len(positions),
                   final_cages=len(finals), differences=0, finishing_square_differences=0,
-                  tables_identical=True, after_white_checks=checked,
+                  lock_and_mating_squares_identical=True, after_white_checks=checked,
                   after_white_differences=0, scope='White-turn definitions and reached F4 after-White tests')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes((json.dumps(result, indent=2, sort_keys=True) + '\n').encode())
-    print(f'Both tables agree: 144508 positions, 896 final cages, no differences; after-White checks {checked}.')
+    print(f'Knight Follow table agrees: 144508 positions, 896 final cages, no differences; '
+          f'both tables share lock and mating squares; after-White checks {checked}.')
 
 
 if __name__ == '__main__':

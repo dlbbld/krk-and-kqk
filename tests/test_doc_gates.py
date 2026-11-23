@@ -179,6 +179,13 @@ class GlossaryGate(unittest.TestCase):
         docs['kqk-quarter'] = docs['kqk-quarter'].replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')
         self.assertTrue(any('finishing table differs' in p for p in self.check(docs)))
 
+    def test_knight_follow_keeps_its_own_finishing_table(self):
+        docs = dict(self.documents)
+        self.assertIn('| h1 | e2 | f3 | g2 |', docs['kqk-knight-follow'])
+        docs['kqk-knight-follow'] = docs['kqk-knight-follow'].replace(
+            '| h1 | e2 | f3 | g2 |', '| h1 | e2 | g3 | g2 |')
+        self.assertIn('kqk-knight-follow: finishing table differs from master glossary', self.check(docs))
+
     def test_changing_all_copies_still_fails_the_master_table(self):
         docs = {k: v.replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')
                 for k, v in self.documents.items()}
