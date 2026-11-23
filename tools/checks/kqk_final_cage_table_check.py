@@ -1,8 +1,10 @@
 """Check the two KQK table definitions against all legal White-turn positions.
 
 Read each document's corner-level table independently of the controller, select
-each one-line cage's lock square by the written rule (on the queen's rank for a
-rank cage, on the queen's file for a file cage), compare
+each cage's lock square from the table (on the queen's rank for a rank cage,
+on the queen's file for a file cage; the quarter-board document states this
+rule for one-line cages, Knight Follow names the lock squares of the corner),
+compare
 Knight Follow's production finish detector with the Knight Follow table on the
 complete domain, then check the knight follow rules that explicitly test the
 final cage after White's move.
@@ -52,10 +54,15 @@ def read_table(document):
     else:
         final, lock = FINAL, LOCK
     if '**Target cage.**' in words:
+        # Knight Follow defines the target cage by the queen cage lock squares
+        # of its corner alone. Since 2026-11-23 it no longer defines a
+        # one-line quarter cage or that cage's lock square.
         final = final.replace('Final cage', 'Target cage').replace('cage lock square', 'queen cage lock square')
-        lock = lock.replace('Cage lock square', 'Queen cage lock square').replace('the cage lock square', 'the queen cage lock square')
-    assert plain.count(final) == plain.count(lock) == 1
-    assert '**One-line quarter cage.**' in words
+        assert plain.count(final) == 1
+        assert 'One-line quarter cage' not in plain
+    else:
+        assert plain.count(final) == plain.count(lock) == 1
+        assert '**One-line quarter cage.**' in words
     table = {}
     for line in words.splitlines():
         # Since 2026-10-25 one corner-level table: two cage lock squares per corner.
