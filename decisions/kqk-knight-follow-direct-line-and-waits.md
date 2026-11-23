@@ -35,7 +35,7 @@ The [replayable discussion PGNs](evidence/kqk-knight-follow-direct-line/discussi
 
 ## Continue here with Claude Code
 
-- Read the adopted proof as a forward construction. From any point where it is Black's turn at knight distance, can you draw every child, show where its gain survives and explain how the lock and mate follow? Identify exactly where preparation still relies on enumeration. Daniel's understanding of the complete argument is an [open publication requirement](../publication-readiness.md#kqk-knight-follow-why-every-permitted-game-reaches-mate).
+- Read the adopted proof as a forward construction. From any point where it is Black's turn at knight distance, can you draw every child, show where its gain survives and explain how the lock and mate follow? Identify exactly where preparation still relies on enumeration. Daniel's understanding of the complete argument was an open publication requirement when this was written; he removed that requirement later on 2026-11-23, see [PROJECT_DNA.md](../PROJECT_DNA.md).
 - Assess the **priority build with the wait retained** as a specific design choice. Its benefit is three fewer moves in the measured worst case. Its cost to the player is looking for an immediate valid one-line cage when Black is on an edge. The 680 remaining wider waiting positions concern a different design question.
 - If investigating removal of the wait, write down which rules act after White has temporarily lost the cage, including what happens if Black stays inside the board. Specify whether a corner change away from an edge is allowed. Test this as a separate experiment before offering an adoption decision to Daniel. The direct-build measurements cover neither temporary cage loss nor relaxed lock geometry.
 

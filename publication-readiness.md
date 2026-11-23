@@ -213,22 +213,6 @@ why each proposed change was adopted, rejected or deferred without compromising
 readiness. Daniel must judge the instructions and evidence ready for the
 scientific publication and its stated claims; learner certification is not sought.
 
-## KQK Knight Follow: why every permitted game reaches mate
-
-**Open publication requirement, adopted by Daniel on 2026-11-23.** Before
-publishing a candidate that includes Knight Follow, Daniel must understand
-and accept a constructive explanation of why its written instructions lead
-to mate from every start in their stated domain, for every permitted White
-choice and legal Black reply.
-
-Trace the argument forward from the board. Explain how play enters the chase,
-what progress each kind of reply allows, how that progress survives a king
-wait or a change of corner where the candidate permits it, and how the queen
-lock and the supported mate follow. Identify which claims use exhaustive
-verification. A verified move bound and sample winning games supply evidence;
-the candidate also needs a board-level explanation Daniel can follow.
-Record the explanation and Daniel's decision against the exact candidate.
-
 ## Technical and authorship evidence
 
 - Verify the exact implementation against the final playing instructions, including
@@ -245,8 +229,6 @@ Record the explanation and Daniel's decision against the exact candidate.
 
 Record separate outcomes for AI reviewer 1, AI reviewer 2, claim-scope review,
 simplification, technical verification and manuscript/attribution preparation.
-For a candidate that includes Knight Follow, also record the outcome of the
-constructive mating explanation above.
 No player study or author-testing statement is required. Assess the stated
 claims against their supporting evidence.
 Unresolved correctness or instruction-clarity findings block publication.

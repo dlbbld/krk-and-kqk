@@ -14,13 +14,14 @@ book follows the change. The independent AI review of the changed
 instructions is still to come. See the
 [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
 
-## Understanding Knight Follow before publication, 2026-11-23
+## Knight Follow: no explanation requirement for publication, 2026-11-23
 
-Daniel requires a constructive explanation he can follow from the chessboard
-of why every permitted game under the exact KQK Knight Follow candidate reaches
-mate. This is an open condition for scientific publication alongside exhaustive
-verification. Record Daniel's acceptance in the candidate's
-[publication-readiness report](publication-readiness.md#kqk-knight-follow-why-every-permitted-game-reaches-mate).
+Earlier on 2026-11-23 Daniel had made a constructive explanation of why every
+permitted Knight Follow game reaches mate, which he understands and accepts,
+an open condition for scientific publication. Later the same day he removed
+that condition. The exhaustive computer check is the evidence that the method
+mates; a mathematical proof is his personal ambition and not a publication
+requirement. The island books do not carry such a proof.
 
 ## The book to take to an island: Daniel's manifest, 2026-11-19
 
