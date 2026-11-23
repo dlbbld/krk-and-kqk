@@ -47,7 +47,7 @@ implementations are derived from it, and their permitted moves and
 continuations are compared with it. For every legal position with White to move
 (175{,}168 for king and rook, 144{,}508 for king and queen), we verify
 computationally that every play the instructions permit, under every legal
-Black reply, ends in checkmate within at most 37, 36 and 32 White moves
+Black reply, ends in checkmate within at most 37, 36 and 31 White moves
 respectively, without a third repetition of a position. We also describe the
 layered verification framework that establishes this. It represents every
 permitted game in a finite state graph that includes the method's remembered
@@ -577,7 +577,9 @@ instruction-first inputs.
 
 The completed independent computations give maxima of 37, 36 and 32 White
 moves for half-board, quarter-board and Knight Follow respectively, with
-all legal starts mating. This statement uses Gemini half-board's corrected
+all legal starts mating. \todo{Knight Follow's support mating square changed
+on 23 November 2026, after these reviews; its maximum is now 31. Report the
+review of the changed instructions once it exists.} This statement uses Gemini half-board's corrected
 selector, frozen before author-code disclosure; its earlier coding errors
 and failed runs remain in the record. Its final comparison agrees on moves,
 replies, successor states and game lengths but retains 23,056 selecting-rule
@@ -613,12 +615,14 @@ Procedure & Starts mating & Graph nodes & Longest & Mean \\
 \midrule
 KRK half-board & 175{,}168 / 175{,}168 & 242{,}840 & 37 & 18.14 \\
 KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 24.91 \\
-KQK Knight Follow & 144{,}508 / 144{,}508 & 176{,}756 & 32 & 14.73 \\
+KQK Knight Follow & 144{,}508 / 144{,}508 & 176{,}756 & 31 & 14.05 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
-mating move. Graph nodes are position-and-memory states. All rows: source
-commit \texttt{93b68a6}, runtime identity \texttt{37070183f472de43}.
+mating move. Graph nodes are position-and-memory states. The two KRK rows:
+source commit \texttt{93b68a6}, runtime identity \texttt{37070183f472de43}.
+The Knight Follow row: source commit \texttt{9e03d17}, runtime identity
+\texttt{b3b10fc94a20f447}, after the change of its support mating square.
 \todo{regenerate all rows at the final candidate.}}
 \label{tab:results}
 \end{table}
@@ -690,7 +694,7 @@ every rule label must match the rule the controller applies.
 \begin{itemize}
 \item \textbf{Optimality.} The procedures are not optimal. With best play
   KRK never needs more than 16 moves to mate and KQK never more than 10;
-  the procedures' longest permitted lines are 37, 36 and 32 moves.
+  the procedures' longest permitted lines are 37, 36 and 31 moves.
   Omitting a general immediate-mate override deliberately allows the
   procedure to continue when an available mate falls outside the applicable
   rule, as in the Rc7 example in Section~\ref{sec:related}. This keeps move

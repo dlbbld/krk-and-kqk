@@ -98,6 +98,17 @@
   Daniel's decision. No instruction changed by the review; publication
   status is unchanged. See the
   [record](decisions/grok-krk-half-review-2026-11-18.md).
+- KQK Knight Follow support mating square, 2026-11-23, adopted by Daniel:
+  our king goes to one square per corner, two diagonal steps from it (c6
+  for corner a8, f6 for h8, c3 for a1, f3 for h1), for both queen cage lock
+  squares. Rule 4.1's stepping instruction is unchanged. All 144,508 starts
+  mate; the longest game falls from 32 to 31 White moves and the mean from
+  14.725080964 to 14.047665181. Instructions, glossary, controller, example
+  games, companion, method book and paper appendix follow. KQK quarter-board
+  and Knight Push keep the earlier squares. Gemini's and Grok's reviews of
+  Knight Follow cover the earlier table; the review of the changed
+  instructions is still to come. See the
+  [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

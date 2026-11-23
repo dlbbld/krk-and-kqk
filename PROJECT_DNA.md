@@ -2,6 +2,18 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Knight Follow support mating square, 2026-11-23
+
+Daniel adopted one support mating square per corner for KQK Knight Follow:
+the square two diagonal steps from the corner, c6 for corner a8, f6 for h8,
+c3 for a1 and f3 for h1. It serves both queen cage lock squares of that
+corner and replaces the knight's-move squares (b6 and c7 for a8) fixed on
+2026-10-15. Rule 4.1's stepping instruction is unchanged. The frozen KQK
+quarter-board and Knight Push methods keep the earlier squares. The method
+book follows the change. The independent AI review of the changed
+instructions is still to come. See the
+[adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+
 ## Understanding Knight Follow before publication, 2026-11-23
 
 Daniel requires a constructive explanation he can follow from the chessboard

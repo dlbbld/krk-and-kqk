@@ -183,7 +183,11 @@ method-specific checkers and tests have been removed. Queen `--quarter` selects 
 geometry, outside king steps and final-cage detection. The finishing
 coordinates shared by the half-board and knight follow controllers are the cage
 lock square, support mating square and mating square. The quarter-board draft
-uses the same coordinates in its instructions. Each controller keeps
+uses the same coordinates in its instructions. Since 2026-11-23 Knight Follow
+has its own support mating square: `knight_follow::final_squares` returns the
+square two diagonal steps from the corner for both queen cage lock squares,
+while the shared table keeps the earlier squares for the frozen queen methods.
+Each controller keeps
 its own rule priorities and continuations. No controller calls another controller.
 
 For quarter-board play, initialise `Play::new` once and call
@@ -301,7 +305,7 @@ records and pinned experiments below retain the labels of their measured source.
 Phase four keeps the queen on the cage lock square. 4.1 steps along a shared
 line towards the support mating square or diagonally towards it. When the
 diagonal enters the quarter cage, 4.1 selects the straight step towards the
-target outside the cage. For White Ke8/Qd7 against Ka8, the target is b6 and
+target outside the cage. For White Ke8/Qd7 against Ka8, the target is c6 and
 the cage wall blocks Kd7, so 4.1 supplies Ke7. The controller keeps `Mate`
 throughout the approach and applies 4.2 once the king reaches the target.
 

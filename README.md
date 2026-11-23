@@ -231,6 +231,10 @@ quarter cage shrink instead of using its former rules K1–K3. Its separate
 confirmed a 33-move maximum for that version. The revised king walk in 4.1
 now gives a 32-move maximum and a mean of 14.725 White moves over the longest
 game from each start. See the [king walk verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md).
+Since 2026-11-23 our king goes to one support mating square per corner, two
+diagonal steps from it (c6 for corner a8). This gives a 31-move maximum and
+a mean of 14.048 White moves; the table above keeps the 0.7.0 figures. See
+the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
 
 The method documents above contain the current rules and examples. The
 [decision records](decisions/) retain scoped adoption checks and earlier

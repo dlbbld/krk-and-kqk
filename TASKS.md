@@ -40,6 +40,18 @@ A later method change needs a scoped assessment of its effect on that evidence.
   errors, nonzero-clock limits and axis-switch experiments distinct; no new
   recovery playing instruction has been adopted.
 
+## Knight Follow support mating square, 2026-11-23
+
+Daniel adopted one support mating square per corner for KQK Knight Follow;
+see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+
+- [ ] Independent AI review of the changed Knight Follow instructions.
+  Gemini's and Grok's completed reviews cover the finishing table before
+  this change. Daniel stated on 2026-11-23 that this review is still to come.
+- [ ] Rebuild `output/pdf/three-methods-playing-instructions.pdf` on Windows.
+  It still prints the earlier Knight Follow finishing table; the Mac used
+  for this change lacks its Aptos Display font.
+
 ## Existing publication and method work
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK

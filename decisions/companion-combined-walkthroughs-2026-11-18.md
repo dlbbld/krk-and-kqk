@@ -62,3 +62,16 @@ Both companion PDFs and Markdown copies were rebuilt and their new pages
 visually inspected. Existing overview diagrams remain from the former first
 games, now Game 2; the companions and paper captions identify that numbering.
 The paper reading copy was rebuilt. Earlier examples remain available.
+
+## Update, 2026-11-23
+
+Knight Follow's support mating square changed on 2026-11-23; see the
+[adoption record](kqk-knight-follow-support-square-2026-11-23.md). To keep
+one diagonal step followed by two straight steps, the Knight Follow game now
+starts with White Kd3/Qf3 against Black Kb8:
+
+`1.Qe4 Ka7 2.Qc6 Kb8 3.Qd7 Ka8 4.Kc4 Kb8 5.Kc5 Ka8 6.Kc6 Kb8 7.Qb7#`
+
+Its king route is d3-c4-c5-c6 and the support mating square is c6. The KRK
+half-board game is unchanged apart from its source pin. The text and
+evidence above describe the games as they were on the date of this record.

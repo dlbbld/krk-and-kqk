@@ -33,6 +33,16 @@ The accepted Knight Follow phase-two mate changes no instruction and does not
 restart this milestone. Final-candidate technical checks, the remaining gate
 items and Daniel's publication-readiness decision still apply.
 
+**Knight Follow changed after its reviews, 2026-11-23.** Daniel adopted one
+support mating square per corner
+([record](decisions/kqk-knight-follow-support-square-2026-11-23.md)). This
+changes the finishing table and its note in the instruction excerpt. Gemini's
+and Grok's Knight Follow reviews cover the excerpt before this change, with
+its 32-move maximum. Daniel stated on 2026-11-23 that the independent AI
+review of the changed instructions is still to come; until it is recorded,
+the completed milestone does not cover the current Knight Follow excerpt.
+The KRK half-board and KRK quarter-board excerpts are unchanged.
+
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
 the basis for carrying their evidence forward. Grok's new KRK half-board

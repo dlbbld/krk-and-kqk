@@ -1,0 +1,157 @@
+{
+  "decision": "Knight Follow: one support mating square per corner, adopted by Daniel on 2026-11-23",
+  "source_commit": "9e03d172123182748c9fe4de2d1fcd7aae4f720b",
+  "checked_commit": "9268defd8dc1d0b93c08f060cafb39fab3077923",
+  "runtime_source_identity": "b3b10fc94a20f447",
+  "graph_sha256_raw": "bd66a4ce590adabffa14f9f4e2501979fead81ff7eb4b644c23e9924289c10f8",
+  "legal_starts": 144508,
+  "mating_starts": 144508,
+  "states": 176756,
+  "edges": 1669328,
+  "maximum_white_moves": 31,
+  "starts_at_maximum": 64,
+  "sum_start_longest_white_moves": 2030000,
+  "mean_start_longest_white_moves": 14.04766518116644,
+  "baseline": {
+    "source_commit": "992cfde53bc6f51232068f5b0d17258b094ede37",
+    "runtime_source_identity": "f22ca3c8c77ccf8d",
+    "graph_sha256_raw": "76c3d29cbe07da6cfd450b88560014a037326e6ce84ef1d3e96a05f91bc00753",
+    "legal_starts": 144508,
+    "mating_starts": 144508,
+    "states": 176756,
+    "edges": 1669328,
+    "maximum_white_moves": 32,
+    "starts_at_maximum": 64,
+    "sum_start_longest_white_moves": 2127892,
+    "mean_start_longest_white_moves": 14.725080964375675
+  },
+  "starts_by_change_in_white_moves": {
+    "-1": 99780,
+    "0": 42840,
+    "1": 1888
+  },
+  "example_start_one_move_longer": {
+    "fen": "8/8/8/8/8/8/8/k1KQ4 w - - 0 1",
+    "before": 6,
+    "now": 7
+  },
+  "longest_game_start": {
+    "fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+    "before": 32,
+    "now": 31
+  },
+  "experiment_graph_identical_apart_from_source_line": {
+    "runtime_source_identity": "5728e4d7209878c9",
+    "identical": true
+  },
+  "independent_graph_replay": {
+    "tool": "tools/method_graph.py",
+    "legal_starts": 144508,
+    "mating_starts": 144508,
+    "maximum_white_moves": 31
+  },
+  "validator": {
+    "tool": "tools/kqk_validate.py --graph --n 400",
+    "roots_mating": 144508,
+    "longest": 31,
+    "sample_games_replayed": 400
+  },
+  "document_model": {
+    "source": "b3b10fc94a20f447",
+    "graph_sha256": "bd66a4ce590adabffa14f9f4e2501979fead81ff7eb4b644c23e9924289c10f8",
+    "document_sha256_lf": "800550234871a877e9a4a18e406aef289df006404d0527a1d409879b31a0b778",
+    "checker_sha256_lf": "36642200f5296a364646bc0a399092d790dfe847f25618f911d79324e92f8017",
+    "legal_starts": 144508,
+    "paired_states": 270736,
+    "decisions_by_rule": {
+      "A1": 124816,
+      "C1": 78904,
+      "C2": 176,
+      "C3": 400,
+      "F1": 1792,
+      "F2": 3476,
+      "F3": 3476,
+      "F4": 30248,
+      "F5": 22016,
+      "F6": 2008,
+      "M1": 3376,
+      "M2": 48
+    },
+    "gaps": 0,
+    "mismatches": 0,
+    "passed": true
+  },
+  "live_checks": {
+    "run": "20261123T101823Z-93013",
+    "checks": 34,
+    "passed": 34,
+    "names": [
+      "board-history-kqk-half",
+      "board-history-kqk-knight-follow",
+      "board-history-kqk-knight-push",
+      "board-history-kqk-quarter",
+      "board-history-krk-half",
+      "board-history-krk-half-optimized",
+      "board-history-krk-quarter",
+      "continuations",
+      "example-games",
+      "exit-state-kqk-half",
+      "exit-state-kqk-knight-follow",
+      "exit-state-kqk-knight-push",
+      "exit-state-kqk-quarter",
+      "exit-state-krk-half",
+      "exit-state-krk-quarter",
+      "finishing-tables",
+      "knight-document-model",
+      "knight-push-document-model",
+      "knight-push-finishing-and-symmetry",
+      "kqk-half-document-model",
+      "kqk-quarter-document-model",
+      "kqk-quarter-l1-replay",
+      "krk-half-optional-optimization",
+      "krk-quarter-pairing",
+      "move-choice-markers",
+      "queen-terminal-choices",
+      "rule-forms",
+      "skipped-condition-kqk-half",
+      "skipped-condition-kqk-knight-follow",
+      "skipped-condition-kqk-knight-push",
+      "skipped-condition-kqk-quarter",
+      "skipped-condition-krk-half",
+      "skipped-condition-krk-quarter",
+      "unused-definitions"
+    ],
+    "failed": []
+  },
+  "example_games": {
+    "replayed": 101,
+    "of": 101
+  },
+  "illustrated_games": {
+    "games": 57,
+    "white_choices": 515,
+    "false_label_control_rejected": true
+  },
+  "rust_tests": {
+    "command": "cargo test --all-targets",
+    "passed": 141,
+    "failed": 0
+  },
+  "python_tests": {
+    "passed": 139,
+    "failed": 1,
+    "failure": "tests/test_half_board_examples.py example file inventory; unrelated, failing before this change"
+  },
+  "checker_sha256_lf": {
+    "tools/method_graph.py": "1cdf63890891f0f42bedef77461b65d9c70ab780e8bd59111545bd857ac5ef44",
+    "tools/checks/kqk_knight_document_model.py": "36642200f5296a364646bc0a399092d790dfe847f25618f911d79324e92f8017",
+    "tools/checks/kqk_final_cage_table_check.py": "c40689a300f587cd824e920ef98ec3239801601d9da3ee9bd378d197d861907c",
+    "tools/live_checks.py": "4f6ffd97b85cd01a84af6a5ab7cbe9c32676cabd5434d5208c4ec65724c607d1",
+    "tools/checks/illustrated_guides_check.py": "13bd737bbd8bc9aad0d498ab2cc732d836ba9d0fd0974507781dd095fd11ee90",
+    "tools/glossary_gate.py": "4dc461e8ff938daf305a9c73fa6ac52c40a5d7c6e745523720f76fb539700159",
+    "tools/checks/skipped_condition_check.py": "b02326ae35ce24777a2525408cbc66e928d1c64480bd49fc362a3951cdb844c5",
+    "tools/checks/explicit_continuations_check.py": "e5231d5c6501708a997b9ca366bce4c3875ed6d6ff28221ee7495415bdaef55f"
+  },
+  "instructions_sha256_lf": "800550234871a877e9a4a18e406aef289df006404d0527a1d409879b31a0b778",
+  "platform": "macOS on Apple silicon (Darwin 25.6.0), native release build"
+}

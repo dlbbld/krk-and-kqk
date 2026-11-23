@@ -82,3 +82,12 @@ All eight companion pages were rendered and visually inspected. The six final
 king-approach diagrams have both red rings; the mate has neither. The manuscript
 builds without warnings, retains 25 pages and changes visually only on page 6,
 which was inspected. The document dependency and whitespace checks pass.
+
+## Update, 2026-11-23
+
+Knight Follow's support mating square changed on 2026-11-23; see the
+[adoption record](kqk-knight-follow-support-square-2026-11-23.md). The
+game's first eight moves are unchanged. Its king now walks d2-c3-c4-c5-c6,
+one diagonal step followed by three straight steps, and the queen mates on
+move 13 as before. The text and evidence above describe the game as it was
+on the date of this record.

@@ -72,3 +72,12 @@ All six companion pages were rendered and inspected. The longest PGN still
 round-trips from both the Markdown and PDF copy text. The
 [manifest](evidence/knight-follow-waiting-demonstration-2026-11-19/manifest.json)
 retains checker identities and result hashes.
+
+## Update, 2026-11-23
+
+Knight Follow's support mating square changed on 2026-11-23; see the
+[adoption record](kqk-knight-follow-support-square-2026-11-23.md). The main
+game's king now walks d2-c3-c4-c5-c6 and reaches Kc6/Qd7 against Ka8 before
+13.Qb7#. The one-move fresh-start case starts from that same placement,
+Kc6/Qd7 against Ka8, where 2.1 again plays Qb7#. The text and evidence above
+describe the games as they were on the date of this record.
