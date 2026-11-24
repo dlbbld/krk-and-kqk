@@ -22,8 +22,8 @@ instructions.
 This plan is an informal overview; the playing instructions follow under
 Playing instructions.
 
-1. Build a valid quarter cage, then make it as small as possible in one move,
-   if it can be made smaller.
+1. Build a valid quarter cage, then bring the queen to knight distance from
+   Black's king.
 2. Follow Black's king with queen moves to knight distance until Black is confined to
    two neighbouring edge squares.
 3. Bring our king to support the mate, then mate.
@@ -48,19 +48,18 @@ We call such a block a quarter cage when Black's king occupies a square of
 the block that is not on the queen's rank or file and our king is outside the
 whole block. The block's board corner is the quarter cage's corner.
 
-**Valid quarter cage.** A quarter cage in which the queen is not a knight's
-move from its corner.
+**Valid quarter cage.** A quarter cage in which the queen is neither
+diagonally next to its corner nor a knight's move from its corner.
 
-**Invalid quarter cage.** A quarter cage in which the queen is a knight's
-move from its corner.
+**Invalid quarter cage.** A quarter cage in which the queen is diagonally next
+to its corner or a knight's move from its corner.
 
-**Note:** An invalid quarter cage consists of two times three or three times
-two squares. With Black's king in its corner and Black to move, Black has no
-legal move. The ordinary building and
-shrinking rules therefore require a valid quarter cage.
-
-**Quarter cage size.** The number of squares in the quarter cage. A
-smaller quarter cage has fewer squares.
+**Note:** With the queen a knight's move from its corner, the quarter cage
+consists of two times three or three times two squares. With Black's king in
+its corner and Black to move, Black has no legal move. With the queen
+diagonally next to its corner, the quarter cage consists of two times two
+squares, and Black's king in its corner is in check. The rules therefore
+require a valid quarter cage.
 
 ### Finishing squares and cages
 
@@ -100,7 +99,7 @@ Each rule begins with a bold heading that describes its purpose. The heading
 adds no instruction.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
-rule of phase one.
+rule of phase one. **0.1** is the rule of phase zero.
 
 Start with the first phase. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
@@ -135,15 +134,23 @@ says so in its exit state. It adds no check for the player.
 
 ## Playing instructions
 
-### Phase one: build a quarter cage
+### Phase zero: corner mate
 
-**Enter if:** there is no quarter cage or there is an invalid quarter cage.
+**Enter if:** Black's king is in a corner, our king guards the square
+diagonally next to that corner, and the queen can move to that square.
 
-**Exit state:** a valid quarter cage, or checkmate.
-- **1.1 Build a quarter cage.** If a queen move to a square guarded by our
-  king or a square not attacked by Black's king can build a valid quarter
-  cage, play it - Then if this move produces mate, we are finished. Otherwise,
-  after any Black move, proceed to phase two.
+**Exit state:** checkmate.
+- **0.1 Corner mate.** * Move the queen to the square diagonally next to the
+  corner of Black's king. This is mate.
+
+### Phase one: build a valid quarter cage
+
+**Enter if:** there is no valid quarter cage.
+
+**Exit state:** a valid quarter cage.
+- **1.1 Build a valid quarter cage.** If a queen move to a square guarded by
+  our king or a square not attacked by Black's king can build a valid quarter
+  cage, play it - Then after any Black move, proceed to phase two.
 - **1.2 Reach a king-free edge line.** If the queen is neither in a corner nor
   on a king-free edge line, move it to any king-free edge line, to a square
   not attacked by Black's king, including a corner - Then after Black's move,
@@ -153,20 +160,23 @@ says so in its exit state. It adds no check for the player.
   queen to any free corner not attacked by Black's king - Then after any Black
   move, continue with 1.1.
 
-### Phase two: shrink the quarter cage as much as possible
+### Phase two: establish knight distance
 
-**Enter if:** there is a valid quarter cage and a queen move to a square guarded
-by our king or a square not attacked by Black's king can make a smaller valid quarter
-cage with the same quarter cage corner.
+**Enter if:** there is a valid quarter cage, there is no target cage, and the
+queen is not at knight distance.
 
-**Exit state:** a smaller valid quarter cage, or checkmate.
-- **2.1 Shrink as much as possible.** Move the queen along its rank, file or
-  diagonal to a square guarded by our king or a square not attacked by Black's king
-  to make the smallest valid quarter cage available with the same quarter cage corner -
-  Then if this move produces mate, we are finished. Otherwise, after any
-  Black move, proceed to phase three.
+**Exit state:** a valid quarter cage in which the queen is at knight distance
+after Black's move, or in which the queen's last move went to knight distance.
+- **2.1 Move to knight distance.** If you can move the queen to a square at
+  knight distance, keeping a valid quarter cage with the same quarter cage
+  corner, play it - Then after any Black move, proceed to phase three.
+- **2.2 Move to an adjacent rank or file.** Move the queen to a rank or file
+  next to that of Black's king, to a square guarded by our king or a square
+  not attacked by Black's king, keeping a valid quarter cage with the same
+  quarter cage corner - Then after any Black move, if the queen is at knight
+  distance, proceed to phase three. Otherwise, continue with 2.1.
 
-### Phase three: reach the target cage
+### Phase three: follow at knight distance until the target cage is reached
 
 **Enter if:** there is no target cage.
 
@@ -211,7 +221,18 @@ Use the support mating square and mating square of the target cage.
 
 ## Explanations
 
-### Phase one: build a quarter cage
+### Phase zero: corner mate
+
+With Black's king in a corner, a queen on the square diagonally next to it
+gives check and covers the two other squares next to the corner. Guarded by
+our king, it cannot be taken, so the move is mate.
+
+The phase comes first, so it is also played when a valid quarter cage or a
+target cage already exists. It applies to **192** of the legal starting
+positions. Phases go forward only: if the shape arises later in a game, the
+rules of the current phase are played.
+
+### Phase one: build a valid quarter cage
 
 **Information:** This phase takes at most three White moves.
 
@@ -223,7 +244,7 @@ against Kc3, 1.2 permits Qh3+; after Kb4 the queen's rank and file form a
 valid quarter cage. 1.2's continuation then proceeds to phase two.
 
 A valid quarter cage describes geometry, independently of whose turn it is or whether
-the queen is guarded. 1.1 and 2.1 state their safety conditions explicitly.
+the queen is guarded. 1.1 and 2.2 state their safety conditions explicitly.
 The knight-distance moves are not attacked by Black's king, and the prescribed
 target-cage moves also keep the queen safe. Any valid quarter cage formed after 1.2 has
 at least 16 squares: its queen remains on an edge, so it is never a
@@ -238,21 +259,31 @@ cage. Such a block has six squares and leaves only the corner square unattacked.
 With Black's king in the corner, it has no legal move. On the neighbouring edge square,
 Black's king is in check and can only move into the corner.
 
-### Phase two: shrink the quarter cage as much as possible
+A block with the queen diagonally next to its corner is not a valid quarter
+cage either. It has four squares, and the queen stands next to the corner
+square. Only 0.1 moves the queen there; 1.1, 2.1 and 2.2 never do.
 
-This phase makes at most one White move. Keep the valid quarter cage's corner and choose
-its smallest available size, including any tied diagonal queen move. If no
-smaller valid quarter cage is available, skip the phase. After Black replies, proceed to
-phase three; never return to shrinking.
+### Phase two: establish knight distance
 
-The queen need not finish at knight distance. Phase three's rule 3.4
-can restore it; if Black reaches a corner, Corner finish creates the
-target cage. After phase two has been played or skipped, a target cage already
-present skips phase three and enters phase four. Phase two still comes first:
-with White Kb6/Qd7 against Ka8 the target cage is on the board, and 2.1's
-Qb7 mates at once.
+**Information:** This phase takes at most three White moves.
 
-### Phase three: reach the target cage
+Phase three follows Black's king from knight distance, so the queen is
+brought there first. If the queen can move to knight distance at once, 2.1
+plays that move. Otherwise 2.2 moves it to a rank or file next to that of
+Black's king, and after Black's reply the queen is at knight distance or 2.1
+or 2.2 applies again. 2.2 is played at most twice in a game.
+
+2.2 gives a choice of two to five moves. None of them has to be compared with
+the others; the size of the valid quarter cage plays no part.
+
+With Black's king in a corner, the queen is never at knight distance in a
+valid quarter cage, so 2.2 applies until Black's king has left the corner.
+
+A target cage already present skips phases two and three and enters phase
+four. A move of 2.1 can itself establish the target cage; proceeding to phase
+three then leads on to phase four.
+
+### Phase three: follow at knight distance until the target cage is reached
 
 After following the method into a phase-three position with Black's king in a corner,
 the queen is one move from exactly one of that corner's two queen cage lock squares.
@@ -322,25 +353,33 @@ For the a8 corner, these blocks have six squares and are not valid quarter cages
 | b8 | c7 |
 
 Use the same pictures at the other corners, rotated or reflected.
-A four-square block is a valid quarter cage: the queen on b7 is not a knight's move from
-a8. With Black's king on a8 and the queen on b7,
-guarded by our king outside the valid quarter cage, it is checkmate. In a
-starting position such as Kb6 and Qc7 against Ka8, 1.1 therefore permits Qb7#;
-no preparatory rule reaches such a mate later.
 
-### Phase two: one maximum shrink
+#### The queen diagonally next to the corner
+
+With Black's king on a8, a queen on b7 makes a four-square block, which is not
+a valid quarter cage. Guarded by our king, the queen on b7 mates. In a starting
+position such as Kb6 and Qc7 against Ka8, phase zero plays **Qb7#**. The rules
+of phases one and two never move the queen to that square.
+
+### Phase two: establishing knight distance
 
 With our king a1, queen b1 and Black d4, 2.1 permits **Qb3 or Qc2**. Both
-create a valid quarter cage of 42 squares, the smallest available with the
-same quarter cage corner.
+squares are at knight distance from d4 and keep the valid quarter cage with
+corner h8.
 
-With our king a1, queen b1 and Black g7, 2.1 permits **Qf5**. After
-**1. Qf5 Kh8**, knight distance is not present.
-Phase three's 3.1 supplies **2. Qg5**, creating the target cage. Moving instead
-to f7 or g6 would leave the queen a knight's move from the corner and stalemate
-Black, so those destinations do not create valid quarter cages.
+With our king a1, queen d1 and Black g7, the queen cannot move to knight
+distance. 2.2 permits **Qd6, Qf1 or Qf3**: d6 is on the rank next to Black's
+king, f1 and f3 are on the file next to it.
 
-### Phase three: reaching the target cage
+```text
+1. Qf3 Kh8 2. Qg4 Kh7 3. Qg5
+```
+
+After 1...Kh8 the queen is not at knight distance and cannot move to it, so
+2.2 applies again and permits Qb7, Qg2, Qg3 or Qg4. After 2...Kh7, 2.1 supplies
+Qg5, which also establishes the target cage.
+
+### Phase three: following until the target cage is reached
 
 #### Moving from an edge
 
@@ -428,14 +467,16 @@ White king f2, queen g2, Black king c4.
 [FEN "8/8/8/8/2k5/8/5KQ1/8 w - - 0 1"].
 
 ```text
-1. Qh3 Kd4 2. Qe3+ Kd5 3. Qf4 Ke6
-4. Qg5 Kf7 5. Qh6 Ke8 6. Qf6 Kd7
-7. Qe5 Kd8 8. Qe6 Kc7 9. Qd5 Kc8
-10. Qd6 Kb7 11. Qc5 Kb8 12. Qc6 Ka7
-13. Qb5 Ka8 14. Ke3 Ka7 15. Kd4 Ka8
-16. Kc5 Ka7 17. Kc6 Ka8 18. Qb7#
+1. Qh3 Kd4 2. Qf3 Kc4 3. Qe3 Kd5
+4. Qf4 Ke6 5. Qg5 Kf7 6. Qh6 Ke8
+7. Qf6 Kd7 8. Qe5 Kc6 9. Qd4 Kb5
+10. Qc3 Ka4 11. Qb2 Ka5 12. Qb3 Ka6
+13. Qb4 Ka7 14. Qb5 Ka8 15. Ke3 Ka7
+16. Kd4 Ka8 17. Kc5 Ka7 18. Kc6 Ka8
+19. Qb7#
 ```
 
-The queen builds a valid quarter cage with Qh3, then 2.1 shrinks it with Qe3. Phase three
-continues with the existing queen-following instructions. Qb5 establishes the
-target cage; our king then reaches c6 and 4.2 finishes with Qb7#.
+The queen builds a valid quarter cage with Qh3, then 2.1 moves it to knight
+distance with Qf3. Phase three follows Black's king from move 3. Qb5
+establishes the target cage; our king then reaches c6 and 4.2 finishes with
+Qb7#.

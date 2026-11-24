@@ -15,10 +15,12 @@ pub type Move = (u8, u8);
 pub enum Rule {
     M1,
     M2,
+    Z1,
     C1,
     C2,
     C3,
     A1,
+    A2,
     F1,
     F2,
     F3,
@@ -26,11 +28,13 @@ pub enum Rule {
     F5,
 }
 
-pub const RULES: [Rule; 11] = [
+pub const RULES: [Rule; 13] = [
+    Rule::Z1,
     Rule::C1,
     Rule::C2,
     Rule::C3,
     Rule::A1,
+    Rule::A2,
     Rule::F1,
     Rule::F2,
     Rule::F3,
@@ -45,10 +49,12 @@ impl Rule {
         match self {
             Self::M1 => "4.1 Reach the support mating square",
             Self::M2 => "4.2 Mate",
-            Self::C1 => "1.1 Build a quarter cage",
+            Self::Z1 => "0.1 Corner mate",
+            Self::C1 => "1.1 Build a valid quarter cage",
             Self::C2 => "1.2 Reach a king-free edge line",
             Self::C3 => "1.3 Reach a corner",
-            Self::A1 => "2.1 Shrink as much as possible",
+            Self::A1 => "2.1 Move to knight distance",
+            Self::A2 => "2.2 Move to an adjacent rank or file",
             Self::F1 => "3.1 Corner finish",
             Self::F2 => "3.2 Invert from edge rank",
             Self::F3 => "3.3 Invert from edge file",
@@ -60,8 +66,12 @@ impl Rule {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Phase {
+    CornerMate,
     BuildCage,
-    ShrinkCage,
+    /// Proceeding to phase two: its entry condition is still to be checked.
+    EstablishDistance,
+    /// After 2.2: continue with 2.1 unless the queen is at knight distance.
+    ContinueDistance,
     ReachFinalCage,
     Mate,
 }
@@ -80,9 +90,13 @@ pub struct Action {
 
 impl Play {
     pub fn new(king: u8, queen: u8, black: u8) -> Self {
-        Self {
-            phase: starting_phase(king, queen, black),
-        }
+        // Phase zero is checked once, at the start. Phases go forward only.
+        let phase = if corner_mate(king, queen, black).is_empty() {
+            starting_phase(king, queen, black)
+        } else {
+            Phase::CornerMate
+        };
+        Self { phase }
     }
 
     pub fn moves(&self, king: u8, queen: u8, black: u8) -> Vec<Action> {
@@ -91,15 +105,26 @@ impl Play {
         }
         let mut legal = Vec::new();
         white_moves(king, queen, black, &mut legal);
+        if self.phase == Phase::CornerMate {
+            return actions(Rule::Z1, corner_mate(king, queen, black), Phase::Mate);
+        }
         let phase = match self.phase {
             Phase::BuildCage => starting_phase(king, queen, black),
-            Phase::ShrinkCage if shrink_cage(king, queen, black, &legal).is_empty() => {
+            phase => phase,
+        };
+        let phase = match phase {
+            // Phase two is entered only without a target cage and with the
+            // queen away from knight distance; otherwise proceed to phase three.
+            Phase::EstablishDistance if final_squares(king, queen, black).is_some() => Phase::Mate,
+            // After 2.2 the phase's entry condition is not rechecked.
+            Phase::EstablishDistance | Phase::ContinueDistance
+                if knight_distance(queen, black) =>
+            {
                 Phase::ReachFinalCage
             }
             phase => phase,
         };
-        // Phase two may shrink an already final cage. Check mate-phase entry
-        // only after that one-shot preparation has been completed or skipped.
+        // Phase three's entry condition: a target cage leads on to phase four.
         if matches!(phase, Phase::ReachFinalCage | Phase::Mate)
             && let Some(squares) = final_squares(king, queen, black)
         {
@@ -119,18 +144,21 @@ impl Play {
         }
         let (rule, moves) = match phase {
             Phase::BuildCage => build_cage(king, queen, black, &legal),
-            Phase::ShrinkCage => (Rule::A1, shrink_cage(king, queen, black, &legal)),
+            Phase::EstablishDistance | Phase::ContinueDistance => {
+                establish_distance(king, queen, black, &legal)
+            }
             Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
-            Phase::Mate => return Vec::new(),
+            Phase::CornerMate | Phase::Mate => return Vec::new(),
         };
         let next_phase = match rule {
-            Rule::C1 => Phase::ShrinkCage,
+            Rule::C1 => Phase::EstablishDistance,
             Rule::A1 => Phase::ReachFinalCage,
+            Rule::A2 => Phase::ContinueDistance,
             _ => phase,
         };
         let mut choices = actions(rule, moves, next_phase);
         for action in &mut choices {
-            if matches!(rule, Rule::F1 | Rule::F4)
+            if matches!(rule, Rule::A1 | Rule::F1 | Rule::F4)
                 && final_squares(action.movement.0, action.movement.1, black).is_some()
             {
                 action.next_phase = Phase::Mate;
@@ -146,17 +174,29 @@ impl Play {
 
 fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
     if cage(king, queen, black).is_none() {
-        return Phase::BuildCage;
+        Phase::BuildCage
+    } else {
+        Phase::EstablishDistance
+    }
+}
+
+/// Phase zero: Black's king in a corner, the square diagonally next to it
+/// guarded by our king and within the queen's reach. The move is mate.
+fn corner_mate(king: u8, queen: u8, black: u8) -> Vec<Move> {
+    if !legal_wtm(king, queen, black) || !is_corner(black) {
+        return Vec::new();
+    }
+    let inward = |coordinate: i32| if coordinate == 0 { 1 } else { 6 };
+    let square = square_at(inward(file_of(black)), inward(rank_of(black)));
+    if !adjacent(king, square) {
+        return Vec::new();
     }
     let mut legal = Vec::new();
     white_moves(king, queen, black, &mut legal);
-    if !shrink_cage(king, queen, black, &legal).is_empty() {
-        Phase::ShrinkCage
-    } else if final_squares(king, queen, black).is_some() {
-        Phase::Mate
-    } else {
-        Phase::ReachFinalCage
-    }
+    legal
+        .into_iter()
+        .filter(|&movement| movement == (king, square))
+        .collect()
 }
 
 fn actions(rule: Rule, mut moves: Vec<Move>, next_phase: Phase) -> Vec<Action> {
@@ -209,26 +249,27 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
     )
 }
 
-fn shrink_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Move> {
-    let Some(here) = cage(king, queen, black) else {
-        return Vec::new();
-    };
-    let candidates = cage_moves(king, queen, black, false, legal)
-        .into_iter()
+fn establish_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
+    let candidates = cage_moves(king, queen, black, false, legal);
+    let to_distance = candidates
+        .iter()
+        .filter(|c| knight_distance(c.square, black))
+        .map(|c| (king, c.square))
+        .collect::<Vec<_>>();
+    if !to_distance.is_empty() {
+        return (Rule::A1, to_distance);
+    }
+    // A2: a rank or file next to Black's king, on a safe square.
+    let adjacent_line = candidates
+        .iter()
         .filter(|c| {
             guarded_or_not_attacked(king, c.square, black)
-                && cage(king, c.square, black).unwrap().size() < here.size()
+                && ((rank_of(c.square) - rank_of(black)).abs() == 1
+                    || (file_of(c.square) - file_of(black)).abs() == 1)
         })
-        .collect::<Vec<_>>();
-    let minimum = candidates
-        .iter()
-        .map(|c| cage(king, c.square, black).unwrap().size())
-        .min();
-    candidates
-        .iter()
-        .filter(|c| Some(cage(king, c.square, black).unwrap().size()) == minimum)
         .map(|c| (king, c.square))
-        .collect()
+        .collect();
+    (Rule::A2, adjacent_line)
 }
 
 fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
@@ -287,11 +328,11 @@ fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
         .collect()
 }
 
-/// Geometric cage: a block with the queen a knight's move from its corner is not a cage.
-/// Move-specific safety belongs in C1 and A1.
+/// Geometric cage: a block with the queen a knight's move from its corner or
+/// diagonally next to it is not a cage. Move-specific safety belongs in C1 and A2.
 pub fn cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
     let cage = Cage::new(queen, black)?;
-    (!cage.contains(king) && cage.size() != 6).then_some(cage)
+    (!cage.contains(king) && !matches!(cage.size(), 4 | 6)).then_some(cage)
 }
 
 fn guarded_or_not_attacked(king: u8, queen: u8, black: u8) -> bool {
