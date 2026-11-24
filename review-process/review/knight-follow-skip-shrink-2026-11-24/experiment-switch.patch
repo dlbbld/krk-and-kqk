@@ -1,8 +1,8 @@
 diff --git a/src/kqk/knight_follow.rs b/src/kqk/knight_follow.rs
-index 9893fd1..0a2a972 100644
+index 9893fd1..94ac642 100644
 --- a/src/kqk/knight_follow.rs
 +++ b/src/kqk/knight_follow.rs
-@@ -65,10 +65,43 @@ impl Rule {
+@@ -65,10 +65,46 @@ impl Rule {
  pub enum Phase {
      BuildCage,
      ShrinkCage,
@@ -31,6 +31,9 @@ index 9893fd1..0a2a972 100644
 +/// 13: as 12, and a block with the queen diagonally next to its corner (one interior square)
 +///     is not a valid quarter cage, so that neither 1.1 nor phase two can give mate.
 +/// 14: the adopted method with that block excluded.
++/// 15: as 13, and phase one begins with a rule of its own: if the queen can build the
++///     two-by-two block on a square guarded by our king, play it (mate).
++/// 16: as 12 with that first rule; the two-by-two block stays a valid quarter cage.
 +/// 11: phase two repeats while the queen stands on no rank or file adjacent to Black's king and
 +///     can move to one; no condition on knight distance.
 +fn skip_mode() -> u8 {
@@ -46,7 +49,7 @@ index 9893fd1..0a2a972 100644
  #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
  pub struct Play {
      pub phase: Phase,
-@@ -96,6 +129,32 @@ impl Play {
+@@ -96,6 +132,33 @@ impl Play {
          white_moves(king, queen, black, &mut legal);
          let phase = match self.phase {
              Phase::BuildCage => starting_phase(king, queen, black),
@@ -57,12 +60,13 @@ index 9893fd1..0a2a972 100644
 +            Phase::AfterBuild => Phase::ShrinkCage,
 +            Phase::ShrinkCage if matches!(skip_mode(), 4 | 6 | 8) => Phase::ReachFinalCage,
 +            Phase::ShrinkCage
-+                if matches!(skip_mode(), 12 | 13) && final_squares(king, queen, black).is_some() =>
++                if matches!(skip_mode(), 12 | 13 | 15 | 16)
++                    && final_squares(king, queen, black).is_some() =>
 +            {
 +                Phase::Mate
 +            }
 +            Phase::ShrinkCage
-+                if matches!(skip_mode(), 5 | 7 | 9 | 10 | 12 | 13)
++                if matches!(skip_mode(), 5 | 7 | 9 | 10 | 12 | 13 | 15 | 16)
 +                    && (knight_distance(queen, black)
 +                        || cage_moves(king, queen, black, false, &legal)
 +                            .iter()
@@ -79,7 +83,7 @@ index 9893fd1..0a2a972 100644
              Phase::ShrinkCage if shrink_cage(king, queen, black, &legal).is_empty() => {
                  Phase::ReachFinalCage
              }
-@@ -124,10 +183,12 @@ impl Play {
+@@ -124,10 +187,12 @@ impl Play {
              Phase::BuildCage => build_cage(king, queen, black, &legal),
              Phase::ShrinkCage => (Rule::A1, shrink_cage(king, queen, black, &legal)),
              Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
@@ -89,11 +93,11 @@ index 9893fd1..0a2a972 100644
          let next_phase = match rule {
 +            Rule::C1 if skip_mode() == 2 => Phase::AfterBuild,
              Rule::C1 => Phase::ShrinkCage,
-+            Rule::A1 if matches!(skip_mode(), 10 | 11 | 12 | 13) => Phase::ShrinkCage,
++            Rule::A1 if matches!(skip_mode(), 10 | 11 | 12 | 13 | 15 | 16) => Phase::ShrinkCage,
              Rule::A1 => Phase::ReachFinalCage,
              _ => phase,
          };
-@@ -138,6 +199,9 @@ impl Play {
+@@ -138,6 +203,9 @@ impl Play {
              {
                  action.next_phase = Phase::Mate;
              }
@@ -103,11 +107,32 @@ index 9893fd1..0a2a972 100644
          }
          choices
      }
-@@ -213,6 +277,47 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
+@@ -185,6 +253,20 @@ pub fn rule_moves(king: u8, queen: u8, black: u8) -> (Option<Rule>, Vec<Move>) {
+ }
+ 
+ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
++    if matches!(skip_mode(), 15 | 16) {
++        let two_by_two = legal
++            .iter()
++            .copied()
++            .filter(|&(k, q)| {
++                k == king
++                    && adjacent(king, q)
++                    && Cage::new(q, black).is_some_and(|c| c.size() == 4 && !c.contains(king))
++            })
++            .collect::<Vec<_>>();
++        if !two_by_two.is_empty() {
++            return (Rule::C1, two_by_two);
++        }
++    }
+     let cages = cage_moves(king, queen, black, true, legal)
+         .into_iter()
+         .filter(|candidate| guarded_or_not_attacked(king, candidate.square, black))
+@@ -213,6 +295,47 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
  }
  
  fn shrink_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Move> {
-+    if matches!(skip_mode(), 7 | 10 | 12 | 13) {
++    if matches!(skip_mode(), 7 | 10 | 12 | 13 | 15 | 16) {
 +        return adjacent_line(king, queen, black, legal);
 +    }
 +    if skip_mode() == 11 {
@@ -151,7 +176,7 @@ index 9893fd1..0a2a972 100644
      let Some(here) = cage(king, queen, black) else {
          return Vec::new();
      };
-@@ -247,7 +352,9 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
+@@ -247,7 +370,9 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
              .copied()
              .filter(|&(next_king, next_queen)| next_king == king && locks.contains(&next_queen))
              .collect::<Vec<_>>();
@@ -162,7 +187,7 @@ index 9893fd1..0a2a972 100644
      }
      if knight_distance(queen, black) {
          if matches!(rank_of(queen), 0 | 7) {
-@@ -285,6 +392,18 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
+@@ -285,6 +410,18 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
          };
          return (rule, queen_moves);
      }
@@ -181,14 +206,14 @@ index 9893fd1..0a2a972 100644
      (Rule::F6, king_steps(king, queen, black, legal))
  }
  
-@@ -299,7 +418,10 @@ fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
+@@ -299,7 +436,10 @@ fn destinations(king: u8, candidates: &[CageMove]) -> Vec<Move> {
  /// Move-specific safety belongs in C1 and A1.
  pub fn cage(king: u8, queen: u8, black: u8) -> Option<Cage> {
      let cage = Cage::new(queen, black)?;
 -    (!cage.contains(king) && cage.size() != 6).then_some(cage)
 +    (!cage.contains(king)
 +        && cage.size() != 6
-+        && !(matches!(skip_mode(), 13 | 14) && cage.size() == 4))
++        && !(matches!(skip_mode(), 13 | 14 | 15) && cage.size() == 4))
 +    .then_some(cage)
  }
  

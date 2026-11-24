@@ -29,7 +29,7 @@ and their order are unchanged. Four readings were measured:
   three.
 
 Patched build of commit `70a9ac13` with the environment switch `KF_SKIP`,
-runtime source identity `c174104a219fbf0c`. With `KF_SKIP` unset the build
+runtime source identity `438ea4a5d5efde1e`. With `KF_SKIP` unset the build
 reproduces the adopted graph (source identity `b3b10fc94a20f447`) exactly
 apart from its source line.
 
@@ -475,6 +475,42 @@ writes into the graph. By those values the results of the other readings
 stand: no start of the adopted graph or of A, B, C, D, E, H, J and L lacks a
 guaranteed mate.
 
+## A first rule for the two-by-two mate
+
+Daniel's proposal on 2026-11-25: make the mate explicit. Phase one begins
+with a rule of its own: if you can build a two-by-two quarter cage, do it,
+and the game is finished.
+
+Read here as: Black's king is in a corner and the queen can move to the
+square diagonally next to it, a square guarded by our king. Counted with its
+walls and the queen's square the block is two by two. The move is always
+mate. The present rules of phase one follow it.
+
+- **Reading O.** L with this first rule, and the two-by-two block is not a
+  valid quarter cage, as in reading M. Only the new rule can play that move.
+- **Reading P.** L with this first rule; the two-by-two block stays a valid
+  quarter cage.
+
+| All 144,508 starts | Adopted | L | O | P |
+| --- | ---: | ---: | ---: | ---: |
+| Guaranteed to mate | 144,508 | 144,508 | 144,508 | 144,508 |
+| Longest game, White moves | 31 | 31 | 31 | 31 |
+| Mean of each start's longest game | 14.048 | 14.386 | 14.385 | 14.385 |
+| Starts mated by the new first rule | | | 72 | 72 |
+| Starts where phase two can mate | 120 | 96 | 0 | 96 |
+
+The new rule applies in the 72 starts where 1.1 can mate today, and only on
+the first move of a game. In 64 of them other building moves are permitted
+today; there the longest game falls to one move. The eight starts that failed
+in reading M are mated by the new rule. No start is longer than in L.
+
+In O neither the building rule nor phase two can give mate, so their
+continuations and exit states need no mention of it. In the 96 starts where
+phase two could mate, the longest game is the same as in L. In P phase two
+can still mate by accident in those 96 starts.
+
+In the experiment build the new rule carries the label of 1.1.
+
 ## Reproduction
 
 In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
@@ -482,7 +518,8 @@ In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
 - `experiment-switch.patch` on commit `70a9ac13`. `KF_SKIP=1` reading A,
   `2` reading B, `3` reading C, `4` no phase two, `5` reading D, `6`
   reading E, `7` reading G, `8` reading H, `9` reading I, `10` reading J, `11` reading K, `12`
-  reading L, `13` reading M, `14` reading N.
+  reading L, `13` reading M, `14` reading N, `15` reading O,
+  `16` reading P.
   In G to L the adjacent-line move carries the label of 2.1. Export with
   `KF_SKIP=<n> kqk_daniel --knight-follow graph`.
 - `stuck.py <graph>`: positions with no instructed move and the shortest
