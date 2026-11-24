@@ -29,7 +29,7 @@ and their order are unchanged. Four readings were measured:
   three.
 
 Patched build of commit `70a9ac13` with the environment switch `KF_SKIP`,
-runtime source identity `4334af79337bf56e`. With `KF_SKIP` unset the build
+runtime source identity `fe4d9966e2640e43`. With `KF_SKIP` unset the build
 reproduces the adopted graph (source identity `b3b10fc94a20f447`) exactly
 apart from its source line.
 
@@ -107,15 +107,57 @@ After 6...Kb6 the queen is no longer at knight distance.
 
 Only reading A permits the move played.
 
+## Two further readings, for discussion
+
+Daniel's follow-up on 2026-11-24: the core idea is that a move restoring or
+following knight distance is always permitted, and the shrink is there for
+when no such move exists. Reading A permits 7. Qd5 in the game, but not from
+the same position taken as a start, where the adopted phase two applies.
+Two readings carry the idea through:
+
+- **D, shrink only when knight distance is out of reach.** Phase two is kept
+  as its own phase with one move. Its entry gets one more condition: the
+  queen is not at knight distance and cannot move to a square at knight
+  distance keeping a valid quarter cage with the same quarter cage corner.
+- **E, shrink inside phase three.** There is no phase two. The shrink stands
+  in phase three after 3.5 and before the king waiting move. Rule 3.1 then
+  needs the condition that the queen can move to a queen cage lock square;
+  without it the 1,736 positions with Black's king in a corner and no lock
+  square in reach have no move.
+
+| | Adopted | D | E |
+| --- | ---: | ---: | ---: |
+| Guaranteed to mate, of 144,508 starts | 144,508 | 144,508 | 144,508 |
+| Longest game, White moves | 31 | 31 | 29 |
+| Mean of each start's longest game | 14.048 | 14.324 | 13.573 |
+| Starts that get shorter | | 9,776 | 47,000 |
+| Starts that get longer | | 26,400 | 18,784 |
+| Most shrink moves in one game | 1 | 1 | 3 |
+| Best permitted move: longest game | 24 | 24 | 23 |
+| Best permitted move: mean | 10.224 | 10.192 | 10.129 |
+
+From White Ka2, Qe4 against Black Kb6 as a start, D and E permit Qc4 and
+Qd5 (3.4); the adopted method and readings A, B and C permit only Qc4 (2.1).
+
+In E the shrink is not a rule used once. By the most shrink moves a start
+can see in one game: none for 64,248 starts, one for 44,660, two for 34,200
+and three for 1,400. It is played in 7,424 positions: 4,936 with the queen
+away from knight distance, 752 with the queen at knight distance and no
+square to follow to, where the adopted method makes a king waiting move,
+and the 1,736 corner positions above.
+
 ## Reproduction
 
 In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
 
 - `experiment-switch.patch` on commit `70a9ac13`. `KF_SKIP=1` reading A,
-  `2` reading B, `3` reading C, `4` no phase two. Export with
+  `2` reading B, `3` reading C, `4` no phase two, `5` reading D, `6`
+  reading E. Export with
   `KF_SKIP=<n> kqk_daniel --knight-follow graph`.
 - `stuck.py <graph>`: positions with no instructed move and the shortest
   repeating line.
+- `shrinks.py <graph>`: the most shrink moves in one game and the positions
+  where the shrink is played.
 - `worst.py` and `cross.py` from
   [knight-follow-crossing-2026-11-24](knight-follow-crossing-2026-11-24)
   give the guaranteed mates, longest games, means and the starts that get

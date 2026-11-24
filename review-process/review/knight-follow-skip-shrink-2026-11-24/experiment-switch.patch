@@ -1,8 +1,8 @@
 diff --git a/src/kqk/knight_follow.rs b/src/kqk/knight_follow.rs
-index 9893fd1..e604384 100644
+index 9893fd1..883cc92 100644
 --- a/src/kqk/knight_follow.rs
 +++ b/src/kqk/knight_follow.rs
-@@ -65,10 +65,27 @@ impl Rule {
+@@ -65,10 +65,29 @@ impl Rule {
  pub enum Phase {
      BuildCage,
      ShrinkCage,
@@ -17,6 +17,8 @@ index 9893fd1..e604384 100644
 +/// 2: after 1.1, go to phase three if the queen is at knight distance after Black's reply.
 +/// 3: skip phase two whenever the queen is at knight distance on White's turn.
 +/// 4: no phase two at all.
++/// 5: skip phase two whenever the queen is at knight distance or can move to it (3.4 has a move).
++/// 6: no phase two; shrink as much as possible inside phase three, after 3.5 and before 3.6.
 +fn skip_mode() -> u8 {
 +    static MODE: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
 +    *MODE.get_or_init(|| {
@@ -30,7 +32,7 @@ index 9893fd1..e604384 100644
  #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
  pub struct Play {
      pub phase: Phase,
-@@ -96,6 +113,18 @@ impl Play {
+@@ -96,6 +115,27 @@ impl Play {
          white_moves(king, queen, black, &mut legal);
          let phase = match self.phase {
              Phase::BuildCage => starting_phase(king, queen, black),
@@ -39,7 +41,16 @@ index 9893fd1..e604384 100644
 +        let phase = match phase {
 +            Phase::AfterBuild if knight_distance(queen, black) => Phase::ReachFinalCage,
 +            Phase::AfterBuild => Phase::ShrinkCage,
-+            Phase::ShrinkCage if skip_mode() == 4 => Phase::ReachFinalCage,
++            Phase::ShrinkCage if matches!(skip_mode(), 4 | 6) => Phase::ReachFinalCage,
++            Phase::ShrinkCage
++                if skip_mode() == 5
++                    && (knight_distance(queen, black)
++                        || cage_moves(king, queen, black, false, &legal)
++                            .iter()
++                            .any(|c| knight_distance(c.square, black))) =>
++            {
++                Phase::ReachFinalCage
++            }
 +            Phase::ShrinkCage if skip_mode() == 3 && knight_distance(queen, black) => {
 +                Phase::ReachFinalCage
 +            }
@@ -49,7 +60,7 @@ index 9893fd1..e604384 100644
              Phase::ShrinkCage if shrink_cage(king, queen, black, &legal).is_empty() => {
                  Phase::ReachFinalCage
              }
-@@ -124,9 +153,10 @@ impl Play {
+@@ -124,9 +164,10 @@ impl Play {
              Phase::BuildCage => build_cage(king, queen, black, &legal),
              Phase::ShrinkCage => (Rule::A1, shrink_cage(king, queen, black, &legal)),
              Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
@@ -61,7 +72,7 @@ index 9893fd1..e604384 100644
              Rule::C1 => Phase::ShrinkCage,
              Rule::A1 => Phase::ReachFinalCage,
              _ => phase,
-@@ -138,6 +168,9 @@ impl Play {
+@@ -138,6 +179,9 @@ impl Play {
              {
                  action.next_phase = Phase::Mate;
              }
@@ -71,3 +82,27 @@ index 9893fd1..e604384 100644
          }
          choices
      }
+@@ -247,7 +291,9 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
+             .copied()
+             .filter(|&(next_king, next_queen)| next_king == king && locks.contains(&next_queen))
+             .collect::<Vec<_>>();
+-        return (Rule::F1, final_moves);
++        if skip_mode() != 6 || !final_moves.is_empty() {
++            return (Rule::F1, final_moves);
++        }
+     }
+     if knight_distance(queen, black) {
+         if matches!(rank_of(queen), 0 | 7) {
+@@ -285,6 +331,12 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
+         };
+         return (rule, queen_moves);
+     }
++    if skip_mode() == 6 {
++        let shrink = shrink_cage(king, queen, black, legal);
++        if !shrink.is_empty() {
++            return (Rule::A1, shrink);
++        }
++    }
+     (Rule::F6, king_steps(king, queen, black, legal))
+ }
+ 
