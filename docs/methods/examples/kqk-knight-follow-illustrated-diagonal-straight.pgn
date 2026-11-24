@@ -7,10 +7,10 @@
 [Result "1-0"]
 [FEN "1k6/8/8/8/8/3K1Q2/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "b3b10fc94a20f447"]
-[SourceCommit "9e03d172123182748c9fe4de2d1fcd7aae4f720b"]
+[Source "fc46cb6b5a29dbd7"]
+[SourceCommit "1f9a719e8fa046c9a7e07aa16f2c42f645d16a9d"]
 [WhiteMoveCount "7"]
-[RulesCovered "1.1 2.1 3.5 4.1 4.2"]
+[RulesCovered "1.1 2.1 3.4 4.1 4.2"]
 
 { Complete game from cage construction to mate. The finishing king route is d3-c4-c5-c6: first diagonal, then two steps straight along the c-file to the fixed support mating square. Black's replies illustrate the instructions rather than longest defence. }
 1. Qe4
@@ -18,7 +18,7 @@
 1... Ka7 2. Qc6
 { [%rule 2.1] [%phase 2] Shrink once to the smallest valid quarter cage available with the same corner a8. Qc6 confines Black to the nine-square block on files a-c and ranks 6-8; our king remains outside. After the reply, proceed to phase three. }
 2... Kb8 3. Qd7
-{ [%rule 3.5] [%phase 3] The queen c6 is at knight distance from Black's king b8. Follow to d7, keeping a valid quarter cage. d7 is the queen cage lock square, so the target cage is now present. The table gives the support mating square c6 and mating square b7. }
+{ [%rule 3.4] [%phase 3] The queen c6 is at knight distance from Black's king b8. Follow to d7, keeping a valid quarter cage. d7 is the queen cage lock square, so the target cage is now present. The table gives the support mating square c6 and mating square b7. }
 3... Ka8 4. Kc4
 { [%rule 4.1] [%phase 4] The queen stays on d7 and the support mating square stays c6. Our king d3 shares neither rank nor file with c6: step diagonally towards it, to c4, outside the quarter cage. }
 4... Kb8 5. Kc5

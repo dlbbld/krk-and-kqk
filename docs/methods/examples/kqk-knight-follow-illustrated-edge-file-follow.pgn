@@ -6,10 +6,10 @@
 [Result "1-0"]
 [FEN "8/8/1k6/8/Q7/3K4/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "b3b10fc94a20f447"]
-[SourceCommit "9e03d172123182748c9fe4de2d1fcd7aae4f720b"]
+[Source "fc46cb6b5a29dbd7"]
+[SourceCommit "1f9a719e8fa046c9a7e07aa16f2c42f645d16a9d"]
 [WhiteMoveCount "7"]
-[RulesCovered "3.3 3.4 3.5 4.1 4.2"]
+[RulesCovered "3.3 3.4 4.1 4.2"]
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qc4
@@ -17,7 +17,7 @@
 1... Ka7 2. Qc6
 { [%rule 3.4] [%phase 3] The queen c4 is not at knight distance from Black's king a7. Two moves restore it and keep a valid quarter cage with corner a8. Qb5 goes to a queen cage lock square and creates the target cage at once. This game chooses Qc6: c6 is not a queen cage lock square, so there is no target cage yet and phase three continues with 3.1. Black's only reply is Kb8. }
 2... Kb8 3. Qd7
-{ [%rule 3.5] [%phase 3] Knight distance: c6 and b8. Follow to d7, the one other knight-distance square the queen can reach that keeps a valid quarter cage with corner a8. d7 is a queen cage lock square of a8, so this move creates the target cage. After Black's reply, continue with 4.1. }
+{ [%rule 3.4] [%phase 3] Knight distance: c6 and b8. Follow to d7, the one other knight-distance square the queen can reach that keeps a valid quarter cage with corner a8. d7 is a queen cage lock square of a8, so this move creates the target cage. After Black's reply, continue with 4.1. }
 3... Ka8 4. Kc4
 { [%rule 4.1] [%phase 4] The table row of d7 gives the support mating square c6. Our king steps diagonally towards it, outside the quarter cage. }
 4... Kb8 5. Kc5

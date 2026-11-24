@@ -65,7 +65,7 @@ Black replies **3... Kd4**.
 
 ### Game 1, move 4: Kd2
 
-**Phase 3 - 3.6: King waiting move.**
+**Phase 3 - 3.5: King waiting move.**
 
 ![KQK Knight Follow, game 1, move 4; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-04.svg)
 
@@ -75,7 +75,7 @@ Black replies **4... Kc5**.
 
 ### Game 1, move 5: Qa4
 
-**Phase 3 - 3.5: Follow.**
+**Phase 3 - 3.4: Follow.**
 
 ![KQK Knight Follow, game 1, move 5; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-05.svg)
 
@@ -95,7 +95,7 @@ Black replies **6... Ka7**.
 
 ### Game 1, move 7: Qc6
 
-**Phase 3 - 3.4: Restore knight distance.**
+**Phase 3 - 3.4: Follow.**
 
 ![KQK Knight Follow, game 1, move 7; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-07.svg)
 
@@ -105,7 +105,7 @@ Black replies **7... Kb8**.
 
 ### Game 1, move 8: Qd7
 
-**Phase 3 - 3.5: Follow.**
+**Phase 3 - 3.4: Follow.**
 
 ![KQK Knight Follow, game 1, move 8; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-08.svg)
 
@@ -186,13 +186,13 @@ The rule for each White move is a comment in curly braces. Copy the complete blo
 [FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
 [SetUp "1"]
 
-1. Qh1 { 1.3 } 1... Kd3 2. Qg2 { 1.1 } 2... Ke3 3. Kb1 { 3.6 } 3... Kf4 4. Qh3 { 3.5 }
-4... Ke5 5. Qf3 { 3.4 } 5... Kd4 6. Qe2 { 3.5 } 6... Kc3 7. Ka1 { 3.6 } 7... Kd4 8. Qf3
-{ 3.5 } 8... Ke5 9. Qg4 { 3.5 } 9... Kf6 10. Qh5 { 3.5 } 10... Ke7 11. Qf5 { 3.4 }
-11... Kd6 12. Qe4 { 3.5 } 12... Kc5 13. Qd3 { 3.5 } 13... Kb4 14. Qc2 { 3.5 } 14... Ka3
-15. Kb1 { 3.6 } 15... Kb4 16. Qd3 { 3.5 } 16... Kc5 17. Qe4 { 3.5 } 17... Kd6 18. Qf5
-{ 3.5 } 18... Ke7 19. Qg6 { 3.5 } 19... Kd8 20. Qe6 { 3.4 } 20... Kc7 21. Qd5 { 3.5 }
-21... Kb6 22. Qc4 { 3.5 } 22... Ka5 23. Qb3 { 3.5 } 23... Ka6 24. Qb4 { 3.4 } 24... Ka7
+1. Qh1 { 1.3 } 1... Kd3 2. Qg2 { 1.1 } 2... Ke3 3. Kb1 { 3.5 } 3... Kf4 4. Qh3 { 3.4 }
+4... Ke5 5. Qf3 { 3.4 } 5... Kd4 6. Qe2 { 3.4 } 6... Kc3 7. Ka1 { 3.5 } 7... Kd4 8. Qf3
+{ 3.4 } 8... Ke5 9. Qg4 { 3.4 } 9... Kf6 10. Qh5 { 3.4 } 10... Ke7 11. Qf5 { 3.4 }
+11... Kd6 12. Qe4 { 3.4 } 12... Kc5 13. Qd3 { 3.4 } 13... Kb4 14. Qc2 { 3.4 } 14... Ka3
+15. Kb1 { 3.5 } 15... Kb4 16. Qd3 { 3.4 } 16... Kc5 17. Qe4 { 3.4 } 17... Kd6 18. Qf5
+{ 3.4 } 18... Ke7 19. Qg6 { 3.4 } 19... Kd8 20. Qe6 { 3.4 } 20... Kc7 21. Qd5 { 3.4 }
+21... Kb6 22. Qc4 { 3.4 } 22... Ka5 23. Qb3 { 3.4 } 23... Ka6 24. Qb4 { 3.4 } 24... Ka7
 25. Qb5 { 3.4 } 25... Ka8 26. Kc2 { 4.1 } 26... Ka7 27. Kc3 { 4.1 } 27... Ka8 28. Kc4
 { 4.1 } 28... Ka7 29. Kc5 { 4.1 } 29... Ka8 30. Kc6 { 4.1 } 30... Ka7 31. Qb7# { 4.2 }
 1-0
