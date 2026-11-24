@@ -29,7 +29,7 @@ and their order are unchanged. Four readings were measured:
   three.
 
 Patched build of commit `70a9ac13` with the environment switch `KF_SKIP`,
-runtime source identity `fe4d9966e2640e43`. With `KF_SKIP` unset the build
+runtime source identity `e8f0d600d884564e`. With `KF_SKIP` unset the build
 reproduces the adopted graph (source identity `b3b10fc94a20f447`) exactly
 apart from its source line.
 
@@ -146,13 +146,72 @@ away from knight distance, 752 with the queen at knight distance and no
 square to follow to, where the adopted method makes a king waiting move,
 and the 1,736 corner positions above.
 
+## A move to an adjacent rank or file instead of the shrink
+
+Daniel's next proposal on 2026-11-24: the shrink is only there to let the
+queen establish knight distance on the following move, so replace it. If the
+queen is not at knight distance and cannot establish it, move the queen to a
+rank or file adjacent to Black's king, keeping a valid quarter cage. This
+spares the player the count of cage squares.
+
+Read here as: a queen move to a square whose rank is next to Black's king's
+rank or whose file is next to Black's king's file, keeping a valid quarter
+cage with the same quarter cage corner, to a square guarded by our king or
+not attacked by Black's king. Every such move is permitted. Two placements:
+
+- **G, as phase two.** One move, entered as in reading D.
+- **H, in phase three.** No phase two. The rule stands after 3.5 and before
+  the king waiting move and applies when the queen is not at knight distance.
+  As in reading E, rule 3.1 gets the condition that the queen can move to a
+  queen cage lock square.
+
+| | Adopted | G | H |
+| --- | ---: | ---: | ---: |
+| Guaranteed to mate, of 144,508 starts | 144,508 | 127,352 | 144,508 |
+| Longest game, White moves | 31 | no bound | 31 |
+| Mean of each start's longest game | 14.048 | | 14.359 |
+| Starts that get shorter | | | 10,088 |
+| Starts that get longer | | | 28,696 |
+| Most uses of the rule in one game | 1 | 1 | 2 |
+| Best permitted move: longest game | 24 | | 24 |
+| Best permitted move: mean | 10.224 | | 10.153 |
+
+H always mates. G does not: 17,156 starts reach one of 744 positions with
+no instructed move. Those are exactly the starts that use the rule twice
+in H.
+
+**Where G fails.** White Ka1, Qb1 against Black Kg8, White to move, cage
+corner h8.
+
+| Move | White | Black |
+| --- | --- | --- |
+| 1 | Qf1 (to the f-file, next to Black's g-file) | Kh8 |
+
+Black's king is in the corner. Rule 3.1 asks for the queen cage lock square
+e7 or g5, and the queen on f1 reaches neither. The one move of phase two is
+spent. In H the rule applies again: 2. Qg1 or 2. Qg2, and after 2...Kh7
+3. Qg5 reaches the lock square.
+
+**Daniel's example.** White Kh2, Qa3 against Black Kg7, White to move, after
+1. Qa3 Kg7 from White Kh2, Qa8 against Black Kf7. G and H permit Qa6 and Qd6
+(rank 6) and Qf3 (f-file). The adopted method permits only Qd6.
+
+In H the rule offers two, three or four moves. It is played in 7,416
+positions: 4,936 with Black's king off the corners and 2,480 with Black's
+king in a corner and no lock square in reach. After the move and Black's
+reply the next move is always a queen move: restore 39,776 times, follow
+6,808, corner finish 4,928, an inversion 256, and the rule itself again
+2,512 times, each time after Black has stepped into a corner. A king
+waiting move never follows. The counts are of move-and-reply pairs.
+
 ## Reproduction
 
 In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
 
 - `experiment-switch.patch` on commit `70a9ac13`. `KF_SKIP=1` reading A,
   `2` reading B, `3` reading C, `4` no phase two, `5` reading D, `6`
-  reading E. Export with
+  reading E, `7` reading G, `8` reading H. In G and H the adjacent-line move
+  carries the label of 2.1. Export with
   `KF_SKIP=<n> kqk_daniel --knight-follow graph`.
 - `stuck.py <graph>`: positions with no instructed move and the shortest
   repeating line.
