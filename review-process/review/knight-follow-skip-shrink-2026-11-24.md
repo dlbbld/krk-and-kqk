@@ -29,7 +29,7 @@ and their order are unchanged. Four readings were measured:
   three.
 
 Patched build of commit `70a9ac13` with the environment switch `KF_SKIP`,
-runtime source identity `1326933c341eecec`. With `KF_SKIP` unset the build
+runtime source identity `124c25584fa080c2`. With `KF_SKIP` unset the build
 reproduces the adopted graph (source identity `b3b10fc94a20f447`) exactly
 apart from its source line.
 
@@ -375,14 +375,75 @@ longer (mean 14.394 against 14.359). In J, 6,200 of the 11,136 positions
 have Black's king in a corner, where the queen is never at knight distance;
 there phase two is played before the corner finish.
 
+## Daniel's draft of the new phases
+
+Dictated by Daniel on 2026-11-24 as the direction for the instructions. It is
+a draft under discussion; nothing is adopted.
+
+- **Phase one, build a valid quarter cage.** Enter if there is no valid
+  quarter cage. Rule 1.1 is renamed "Build a valid quarter cage". The mate
+  that 1.1 can give is to be looked at.
+- **Phase two, establish knight distance.** Enter if there is a valid
+  quarter cage and the queen is not at knight distance. Exit state: a valid
+  quarter cage with the queen at knight distance, reached by the queen's
+  move or by Black's.
+  - 2.1: if the queen can move to knight distance, keeping a valid quarter
+    cage with the same corner, play it; then phase three.
+  - 2.2: move the queen to a rank or file adjacent to Black's king, keeping
+    a valid quarter cage with the same corner; then 2.1.
+- **Phase three, reach the target cage,** unchanged in its rules.
+
+Move for move this is reading J: J leaves phase two when the queen can move
+to knight distance and 3.4 then plays that move; the draft plays it as 2.1.
+The measured figures of J therefore apply: every start mates, in at most 31
+White moves, mean 14.394. Three points of the draft were filled in from J:
+
+- 2.2 moves the queen to a square guarded by our king or not attacked by
+  Black's king, as 1.1 and the present 2.1 do. Without that, White Ka1, Qd1
+  against Black Kg4 permits 1. Qf3, and Black takes the queen.
+- After 2.2 and Black's reply, the queen can already be at knight distance
+  (3,528 positions). Play then proceeds to phase three, so that 3.2 and 3.3
+  are checked before 3.4. This is the second half of the drafted exit state.
+- 2.1 proceeds to phase three, not to a named rule. The entry condition of
+  phase three is then checked, and a target cage made by 2.1 leads on to
+  phase four without more words in 2.1. That happens in 4,304 of the 47,048
+  positions where 2.1 applies.
+
+**Checkmate inside phase two.** 2.1 never mates: a queen at knight distance
+gives no check. 2.2 mates in 120 positions, all of one kind: Black's king in
+a corner, the queen moves to the square diagonally next to it, guarded by
+our king. White Kc1, Qb4 against Black Ka1: 1. Qb2 mate; Qb5 to Qb8 are also
+permitted.
+
+**Checkmate by 1.1.** The same kind of move is the only way 1.1 mates. 72
+starts have such a move, none of them reached from another position by the
+method. The quarter cage built there has the corner square as its only
+interior square.
+
+**A target cage already on the board.** With Black's king in a corner and
+the queen on a queen cage lock square, the queen is not at knight distance,
+so the drafted entry sends 448 starts into phase two, and 2.2 moves the queen
+off the lock square. White Ka1, Qe2 against Black Kh1 is one. **Reading L**
+is J with the entry "and there is no target cage" added:
+
+| All 144,508 starts | Adopted | J | L |
+| --- | ---: | ---: | ---: |
+| Guaranteed to mate | 144,508 | 144,508 | 144,508 |
+| Longest game, White moves | 31 | 31 | 31 |
+| Mean of each start's longest game | 14.048 | 14.394 | 14.386 |
+| Positions where 2.2 is played | | 11,136 | 10,688 |
+
+520 starts are shorter in L than in J and none is longer.
+
 ## Reproduction
 
 In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
 
 - `experiment-switch.patch` on commit `70a9ac13`. `KF_SKIP=1` reading A,
   `2` reading B, `3` reading C, `4` no phase two, `5` reading D, `6`
-  reading E, `7` reading G, `8` reading H, `9` reading I, `10` reading J, `11` reading K.
-  In G to K the adjacent-line move carries the label of 2.1. Export with
+  reading E, `7` reading G, `8` reading H, `9` reading I, `10` reading J, `11` reading K, `12`
+  reading L.
+  In G to L the adjacent-line move carries the label of 2.1. Export with
   `KF_SKIP=<n> kqk_daniel --knight-follow graph`.
 - `stuck.py <graph>`: positions with no instructed move and the shortest
   repeating line.
