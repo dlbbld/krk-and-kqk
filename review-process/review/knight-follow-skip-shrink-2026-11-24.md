@@ -29,7 +29,7 @@ and their order are unchanged. Four readings were measured:
   three.
 
 Patched build of commit `70a9ac13` with the environment switch `KF_SKIP`,
-runtime source identity `124c25584fa080c2`. With `KF_SKIP` unset the build
+runtime source identity `c174104a219fbf0c`. With `KF_SKIP` unset the build
 reproduces the adopted graph (source identity `b3b10fc94a20f447`) exactly
 apart from its source line.
 
@@ -435,6 +435,46 @@ is J with the entry "and there is no target cage" added:
 
 520 starts are shorter in L than in J and none is longer.
 
+On 2026-11-25 Daniel agreed to the three points filled in from J and L: the
+safe square in 2.2, phase three after 2.2 when the queen is already at
+knight distance, and no phase two while a target cage is on the board.
+Adoption into the instructions and the controller has not been started.
+
+## The mate by 1.1 and by phase two
+
+Daniel's question on 2026-11-25: a cage of one square that mates is an odd
+thing to build. Would a rule "if you can mate in one, play it" be better, and
+would the player then have to look for a mate again after 1.2 and after 1.3?
+
+**Mates by 1.1 and by phase two occur only on the first move of a game.** No
+position reached by a move of the method has a mating 1.1 or phase-two move;
+all are starts. In the adopted method these are 72 starts for 1.1 and 120
+for 2.1; in reading L, 72 for 1.1 and 96 for phase two. A look for mate
+after 1.2 or 1.3 would never find one.
+
+**Reading M** is L with one more exclusion in the definition: a block with
+the queen diagonally next to its corner, which has the corner as its only
+interior square, is not a valid quarter cage. **Reading N** is the adopted
+method with the same exclusion. Neither 1.1 nor phase two can then mate.
+
+| All 144,508 starts | Adopted | N | L | M |
+| --- | ---: | ---: | ---: | ---: |
+| Guaranteed to mate | 144,508 | 144,500 | 144,508 | 144,500 |
+| Longest game, White moves | 31 | 31 | 31 | 31 |
+| Starts with a longer longest game | | 176 | | 0 |
+
+Eight starts lose the guarantee, two for each corner. White Kc1, Qc2 against
+Black Ka1, White to move: the mating 1. Qb2 was the only move of 1.1. Without
+it 1.2 applies, and one of its moves is 1. Qh2, stalemate. The other seven
+are of the same form. So the mate cannot be removed by the definition alone;
+1.2 would need a condition against stalemate.
+
+`worst.py` counts a stalemating move as a mate and reports these eight
+starts as guaranteed. The figures of this section are the values the program
+writes into the graph. By those values the results of the other readings
+stand: no start of the adopted graph or of A, B, C, D, E, H, J and L lacks a
+guaranteed mate.
+
 ## Reproduction
 
 In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
@@ -442,7 +482,7 @@ In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
 - `experiment-switch.patch` on commit `70a9ac13`. `KF_SKIP=1` reading A,
   `2` reading B, `3` reading C, `4` no phase two, `5` reading D, `6`
   reading E, `7` reading G, `8` reading H, `9` reading I, `10` reading J, `11` reading K, `12`
-  reading L.
+  reading L, `13` reading M, `14` reading N.
   In G to L the adjacent-line move carries the label of 2.1. Export with
   `KF_SKIP=<n> kqk_daniel --knight-follow graph`.
 - `stuck.py <graph>`: positions with no instructed move and the shortest
