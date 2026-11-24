@@ -63,6 +63,9 @@ see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.
   candidate figures and archive DOI, the per-method review citations with
   reviewed-version reconciliation, and the AI-assistance disclosure. The draft is not a submission
   candidate.
+- [ ] A separate e-mail address for publishing is needed (recorded by Daniel
+  on 2026-11-24). Set it up before the author contact is entered in the
+  paper, an archival deposit or a submission.
 
 ## Remaining review wording
 
