@@ -29,7 +29,7 @@ and their order are unchanged. Four readings were measured:
   three.
 
 Patched build of commit `70a9ac13` with the environment switch `KF_SKIP`,
-runtime source identity `e8f0d600d884564e`. With `KF_SKIP` unset the build
+runtime source identity `a5719f2efd1ce400`. With `KF_SKIP` unset the build
 reproduces the adopted graph (source identity `b3b10fc94a20f447`) exactly
 apart from its source line.
 
@@ -204,17 +204,107 @@ reply the next move is always a queen move: restore 39,776 times, follow
 2,512 times, each time after Black has stepped into a corner. A king
 waiting move never follows. The counts are of move-and-reply pairs.
 
+## A diagonal move first
+
+Daniel's question on 2026-11-24, for the one-move phase two entered only when
+the queen is not at knight distance and cannot move to it (the entry of
+readings D and G): among the moves to an adjacent rank or file, does a
+diagonal queen move always tighten the cage more than a move along a rank or
+file? And if a diagonal move is taken whenever there is one, is the queen on
+White's next move at knight distance or able to move to it?
+
+Read here as **reading I**: as G, and if one or more of the permitted moves
+is a diagonal queen move, only the diagonal moves are permitted. Since this
+experiment was started, rules 3.4 Restore and 3.5 Follow have been merged
+into 3.4 Follow; the counts below name the two cases separately.
+
+11,136 positions meet the entry condition and have such a move: 4,936 with
+Black's king off the corners and 6,200 with Black's king in a corner, where
+the queen is never at knight distance.
+
+**A diagonal move does not always tighten more.** 10,168 positions have both
+a diagonal move and a move along a rank or file; 16 have only diagonal moves
+and 952 only moves along a rank or file. Cage sizes are counted as the method
+counts them, with the walls and the queen's square.
+
+| Among the 10,168 positions with both kinds | Positions |
+| --- | ---: |
+| Every diagonal move gives a smaller cage than every other move | 1,984 |
+| The smallest diagonal cage is smaller than the smallest other cage | 3,360 |
+| The two are equal | 1,304 |
+| A move along a rank or file gives the smaller cage | 5,504 |
+
+White Ka1, Qb1 against Black Kg4, White to move, cage corner h8.
+
+| Queen move | Kind | Reaches | Cage squares |
+| --- | --- | --- | ---: |
+| Qd3 | diagonal | rank 3, next to Black's rank 4 | 30 |
+| Qf1 | along rank 1 | f-file, next to Black's g-file | 24 |
+| Qb3 | along the b-file | rank 3, next to Black's rank 4 | 42 |
+
+A diagonal move can also move one wall away from Black's king: with White
+Ka1, Qc1 against Black Kh4, Qa3 reaches rank 3 and gives up two files. 6,176
+of the diagonal moves are of that kind.
+
+**The next move.** After the diagonal-first move and Black's reply, by pair
+of move and reply:
+
+| White's next move | Pairs |
+| --- | ---: |
+| Move the queen to knight distance (not at knight distance) | 20,088 |
+| Follow (already at knight distance) | 3,128 |
+| Corner finish | 1,968 |
+| Reach the support mating square | 1,880 |
+| Black is mated by the move | 88 |
+| No instructed move | 768 |
+
+With Black's king off the corners after the reply, the answer is yes without
+exception: the queen is at knight distance or can move to it, and a king
+waiting move never follows. That already holds for every move to an adjacent
+rank or file (reading G); the diagonal preference is not needed for it.
+
+The 768 failures are all the same case: Black steps into a corner and the
+queen reaches neither queen cage lock square. Diagonal first lowers the
+count from 2,512 pairs (G) to 768 but does not remove it.
+
+White Ka1, Qd1 against Black Kg7, White to move, cage corner h8.
+
+| Move | White | Black |
+| --- | --- | --- |
+| 1 | Qf3 (diagonal, to the f-file, next to Black's g-file) | Kh8 |
+
+Rule 3.1 asks for e7 or g5, and the queen on f3 reaches neither. The move
+along the d-file, 1. Qd6, would have reached e7 after 1...Kh8.
+
+| All 144,508 starts | Adopted | G | I |
+| --- | ---: | ---: | ---: |
+| Guaranteed to mate | 144,508 | 127,352 | 133,348 |
+| Not guaranteed | 0 | 17,156 | 11,160 |
+
+Two further counts over the 11,136 positions. Every position has at least
+one move to an adjacent rank or file that cannot fail in this way; 1,784
+positions have at least one that can. A move that gives the smallest cage
+among the moves to an adjacent rank or file never fails in this way; a
+diagonal move is such a move in 4,680 of the 10,184 positions that have a
+diagonal move. The whole method was not measured with that selection.
+
+Reading H permits every move to an adjacent rank or file and always mates,
+so the same placement with diagonal first also always mates, in at most 31
+White moves: it only removes choices.
+
 ## Reproduction
 
 In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
 
 - `experiment-switch.patch` on commit `70a9ac13`. `KF_SKIP=1` reading A,
   `2` reading B, `3` reading C, `4` no phase two, `5` reading D, `6`
-  reading E, `7` reading G, `8` reading H. In G and H the adjacent-line move
-  carries the label of 2.1. Export with
+  reading E, `7` reading G, `8` reading H, `9` reading I. In G, H and I the
+  adjacent-line move carries the label of 2.1. Export with
   `KF_SKIP=<n> kqk_daniel --knight-follow graph`.
 - `stuck.py <graph>`: positions with no instructed move and the shortest
   repeating line.
+- `diag.py <graph of reading G>`: the counts of the section on the diagonal
+  move, read from the graph of reading G.
 - `shrinks.py <graph>`: the most shrink moves in one game and the positions
   where the shrink is played.
 - `worst.py` and `cross.py` from

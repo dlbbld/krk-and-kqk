@@ -1,8 +1,8 @@
 diff --git a/src/kqk/knight_follow.rs b/src/kqk/knight_follow.rs
-index 9893fd1..5f4da8d 100644
+index 9893fd1..748b491 100644
 --- a/src/kqk/knight_follow.rs
 +++ b/src/kqk/knight_follow.rs
-@@ -65,10 +65,33 @@ impl Rule {
+@@ -65,10 +65,35 @@ impl Rule {
  pub enum Phase {
      BuildCage,
      ShrinkCage,
@@ -23,6 +23,8 @@ index 9893fd1..5f4da8d 100644
 +///    the smallest cage.
 +/// 8: as 6, with that adjacent-line move instead of the shrink, only when the queen is not at
 +///    knight distance.
++/// 9: as 7, and a diagonal queen move is taken whenever one of the adjacent-line moves is
++///    diagonal.
 +fn skip_mode() -> u8 {
 +    static MODE: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
 +    *MODE.get_or_init(|| {
@@ -36,7 +38,7 @@ index 9893fd1..5f4da8d 100644
  #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
  pub struct Play {
      pub phase: Phase,
-@@ -96,6 +119,27 @@ impl Play {
+@@ -96,6 +121,27 @@ impl Play {
          white_moves(king, queen, black, &mut legal);
          let phase = match self.phase {
              Phase::BuildCage => starting_phase(king, queen, black),
@@ -47,7 +49,7 @@ index 9893fd1..5f4da8d 100644
 +            Phase::AfterBuild => Phase::ShrinkCage,
 +            Phase::ShrinkCage if matches!(skip_mode(), 4 | 6 | 8) => Phase::ReachFinalCage,
 +            Phase::ShrinkCage
-+                if matches!(skip_mode(), 5 | 7)
++                if matches!(skip_mode(), 5 | 7 | 9)
 +                    && (knight_distance(queen, black)
 +                        || cage_moves(king, queen, black, false, &legal)
 +                            .iter()
@@ -64,7 +66,7 @@ index 9893fd1..5f4da8d 100644
              Phase::ShrinkCage if shrink_cage(king, queen, black, &legal).is_empty() => {
                  Phase::ReachFinalCage
              }
-@@ -124,9 +168,10 @@ impl Play {
+@@ -124,9 +170,10 @@ impl Play {
              Phase::BuildCage => build_cage(king, queen, black, &legal),
              Phase::ShrinkCage => (Rule::A1, shrink_cage(king, queen, black, &legal)),
              Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
@@ -76,7 +78,7 @@ index 9893fd1..5f4da8d 100644
              Rule::C1 => Phase::ShrinkCage,
              Rule::A1 => Phase::ReachFinalCage,
              _ => phase,
-@@ -138,6 +183,9 @@ impl Play {
+@@ -138,6 +185,9 @@ impl Play {
              {
                  action.next_phase = Phase::Mate;
              }
@@ -86,12 +88,23 @@ index 9893fd1..5f4da8d 100644
          }
          choices
      }
-@@ -213,6 +261,27 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
+@@ -213,6 +263,38 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
  }
  
  fn shrink_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> Vec<Move> {
 +    if skip_mode() == 7 {
 +        return adjacent_line(king, queen, black, legal);
++    }
++    if skip_mode() == 9 {
++        let moves = adjacent_line(king, queen, black, legal);
++        let diagonal = moves
++            .iter()
++            .copied()
++            .filter(|&(_, to)| {
++                (file_of(to) - file_of(queen)).abs() == (rank_of(to) - rank_of(queen)).abs()
++            })
++            .collect::<Vec<_>>();
++        return if diagonal.is_empty() { moves } else { diagonal };
 +    }
 +    max_shrink(king, queen, black, legal)
 +}
@@ -114,7 +127,7 @@ index 9893fd1..5f4da8d 100644
      let Some(here) = cage(king, queen, black) else {
          return Vec::new();
      };
-@@ -247,7 +316,9 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
+@@ -247,7 +329,9 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
              .copied()
              .filter(|&(next_king, next_queen)| next_king == king && locks.contains(&next_queen))
              .collect::<Vec<_>>();
@@ -125,7 +138,7 @@ index 9893fd1..5f4da8d 100644
      }
      if knight_distance(queen, black) {
          if matches!(rank_of(queen), 0 | 7) {
-@@ -285,6 +356,18 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
+@@ -285,6 +369,18 @@ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Ve
          };
          return (rule, queen_moves);
      }
