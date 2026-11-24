@@ -181,17 +181,12 @@ queen cage lock squares, and this move creates the target cage.
 - **3.3 Invert from edge file.** * If the queen stands on an edge file and
   the queen is at knight distance, move the queen along its rank to knight
   distance from Black's king - Then after any Black move, continue with 3.1.
-- **3.4 Restore knight distance.** If the queen is not at knight distance and
-  you can move it to a square at knight distance, keeping a valid quarter cage
-  with the same quarter cage corner, play it - Then if after White's move there is a target
-  cage, after any Black move, continue with 4.1. Otherwise, after any Black
-  move, continue with 3.1.
-- **3.5 Follow.** * If the queen is at knight distance and you can move it to
-  another square at knight distance, keeping a valid quarter cage with the same
-  quarter cage corner, play it - Then if after White's move there is a target cage, after any
-  Black move, continue with 4.1. Otherwise, after any Black move, continue with
-  3.1.
-- **3.6 King waiting move.** Move our king to any square outside the valid quarter cage - Then
+- **3.4 Follow.** If you can move the queen to a square at knight distance,
+  keeping a valid quarter cage with the same quarter cage corner, play it
+  (also if the queen is already at knight distance) - Then if after White's
+  move there is a target cage, after any Black move, continue with 4.1.
+  Otherwise, after any Black move, continue with 3.1.
+- **3.5 King waiting move.** Move our king to any square outside the valid quarter cage - Then
   after any Black move, continue with 3.1.
 
 ### Phase four: mate
@@ -276,11 +271,13 @@ one square: with Qa4 against Kb6, play Qc4. This inversion always shrinks the
 valid quarter cage: from an edge, the interior spans seven files or seven ranks. Moving
 away from the edge shortens that span while the other wall stays where it is.
 
-3.4 restores knight distance; 3.5 moves the queen to another square at
-knight distance. Both keep a valid quarter cage with the same quarter cage corner, and both
-can establish the target cage. Following under 3.5 can enlarge the valid
-quarter cage. If 3.4 offers two moves, one may establish the target cage while
-the other continues phase three; either may be chosen.
+3.4 moves the queen to a square at knight distance. It restores knight
+distance when Black has stepped out of it, and it moves the queen to another
+square at knight distance when the queen already stands at knight distance.
+The move keeps a valid quarter cage with the same quarter cage corner and
+can establish the target cage. A move from knight distance to knight distance
+can enlarge the valid quarter cage. If 3.4 offers two moves, one may establish
+the target cage while the other continues phase three; either may be chosen.
 
 Our king waits while a permitted queen move is available. Otherwise move it to
 any square outside the valid quarter cage, staying off its walls. In positions
@@ -383,7 +380,7 @@ three, with Black's only reply being Kb8. 3.1 applies only when Black's king is 
 #### Choosing a following square that keeps the quarter cage corner
 
 With White Kd2 and Qb3 against Black Kc5 in phase three, the quarter cage corner is
-h8. Rule 3.5 gives **Qa4**. Both a4 and d3 are at knight distance from c5,
+h8. Rule 3.4 gives **Qa4**. Both a4 and d3 are at knight distance from c5,
 but Qd3 crosses the black king’s file and changes the quarter cage corner to a8.
 The edge inversions in 3.2 and 3.3 have their own conditions.
 
@@ -394,15 +391,15 @@ to move in the same phase.
 
 #### Following can enlarge the quarter cage
 
-Follow can enlarge the valid quarter cage. With our king a1, queen b2 and Black d1, 3.5
+Follow can enlarge the valid quarter cage. With our king a1, queen b2 and Black d1, 3.4
 requires **Qc3**: the valid quarter cage grows from 14 to 18 squares.
 
 #### Choosing a king step
 
 With our king d1, queen f2 and Black d3, phase three permits **Kc1 or Ke1**
-under 3.6: both stay outside the valid quarter cage.
+under 3.5: both stay outside the valid quarter cage.
 
-With our king c3, queen g4 and Black e5, 3.6 permits **Kb2, Kc2, Kd2, Kb3 or
+With our king c3, queen g4 and Black e5, 3.5 permits **Kb2, Kc2, Kd2, Kb3 or
 Kd3**. Kb2 moves our king farther from Black's king, but is still permitted. The
 valid quarter cage's fourth-rank wall excludes Kb4 and Kc4; Kd4 is also next
 to Black.

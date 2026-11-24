@@ -245,7 +245,7 @@ QUARTER_PREVIOUS = dict(
 # KQK knight follow.
 KC = rules("C1", "C2", "C3")
 KK = rules("K1", "K2", "K3")
-KF = rules("F1", "F2", "F3", "F4", "F5", "F6")
+KF = rules("F1", "F2", "F3", "F4", "F5")
 KM = rules("M1", "M2")
 KNIGHT_FOLLOW_LEGACY = {
     "C1": KK | KF | KM,
@@ -319,8 +319,8 @@ KNIGHT_FOLLOW.update(C1=KA | KF | KM,
                        C2=Branch(king_outside,"black",KA | KF | KM,KC),
                        A1=KF | KM)
 # On 2026-11-01 Follow was split into 3.4 Restore (F4) and 3.5 Follow (F5);
-# the waiting move became 3.6 (F6).
-KNIGHT_FOLLOW.update(F5=Branch(knight_follow_final, "white", KM, KF), F6=KF)
+# the waiting move became 3.6 (F6). On 2026-11-24 the two were merged again:
+# 3.4 Follow (F4) and 3.5 King waiting move (F5), as in the table above.
 KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL = dict(KNIGHT_FOLLOW,A1=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
@@ -454,8 +454,7 @@ TEXT = {
         "F2": AFTER + "continue with F1.",
         "F3": AFTER + "continue with F1.",
         "F4": "Then if after White's move there is a target cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
-        "F5": "Then if after White's move there is a target cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
-        "F6": AFTER + "continue with F1.",
+        "F5": AFTER + "continue with F1.",
         "M1": AFTER + "continue with M1.",
         "M2": Ends("Move the queen to the mating square."),
     },
@@ -750,9 +749,11 @@ EXPECTED_PREVIOUS = {
     # Since 2026-11-23 Knight Follow has one support mating square per corner:
     # after A1 our king already stands on it in 64 states instead of 32, so 32
     # of the 9,216 target-cage exits moved from M1 to M2. The total is unchanged.
+    # Since 2026-11-24 F4 holds the former F4 and F5 (68,736 + 43,808) and the
+    # king waiting move is F5.
     "KQK knight follow": {"A1 -> F1": 6432, "A1 -> F2": 1816,
-                            "A1 -> F3": 1816, "A1 -> F4": 68736,
-                            "A1 -> F5": 43808, "A1 -> F6": 1672,
+                            "A1 -> F3": 1816, "A1 -> F4": 112544,
+                            "A1 -> F5": 1672,
                             "A1 -> M1": 9152, "A1 -> M2": 64},
     "KQK half-board": {"B2 -> FF6": 64, "B2 -> FF7": 48, "B2 -> FF8": 16,
                        "B2 -> FR6": 64, "B2 -> FR7": 48, "B2 -> FR8": 16},

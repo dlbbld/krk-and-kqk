@@ -42,7 +42,7 @@ MAPS = {
                     'R5': '3.3', 'R5.2': '3.3(2)', 'R3': '3.4', 'R4': '3.5',
                     **series('L', 4, 4), **series('M', 5, 2)},
     'kqk-knight-follow': {**series('C', 1, 3), 'A1': '2.1',
-                            **series('F', 3, 6), **series('M', 4, 2)},
+                            **series('F', 3, 5), **series('M', 4, 2)},
     'kqk-knight-push': {**series('C', 1, 3), 'A1': '2.1',
                         **series('FR', 3, 5, 'R'), **series('FF', 3, 5, 'F'),
                         **series('L', 4, 4), **series('M', 5, 2)},

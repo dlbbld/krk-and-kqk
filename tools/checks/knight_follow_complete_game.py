@@ -47,8 +47,17 @@ def main():
     after = cage(*pieces(white[2].board()))
     assert before and after and before.corner == after.corner
     assert (len(before.files)*len(before.ranks), len(after.files)*len(after.ranks)) == (48, 42)
-    assert labels.count('3.3') == 1 and labels.count('3.5') == 2
-    assert labels[3] == '3.6' and labels[6] == '3.4'
+    # 3.4 Follow since 2026-11-24: two moves from knight distance to knight
+    # distance, and move 7 restores knight distance.
+    assert labels.count('3.3') == 1 and labels.count('3.4') == 3
+    assert labels[3] == '3.5' and labels[6] == '3.4'
+    def at_knight_distance(node):
+        _, queen, black = pieces(node.parent.board())
+        return {abs(chess.square_file(queen) - chess.square_file(black)),
+                abs(chess.square_rank(queen) - chess.square_rank(black))} == {1, 2}
+    follows = [n for n in white if rule(n) == '3.4']
+    assert sum(at_knight_distance(n) for n in follows) == 2
+    assert not at_knight_distance(white[6])
     waiting = white[3]
     assert waiting.move.uci() == 'c2d2'
     waiting_cage = cage(*pieces(waiting.parent.board()))
