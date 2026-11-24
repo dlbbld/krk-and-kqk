@@ -446,11 +446,20 @@ Daniel's question on 2026-11-25: a cage of one square that mates is an odd
 thing to build. Would a rule "if you can mate in one, play it" be better, and
 would the player then have to look for a mate again after 1.2 and after 1.3?
 
-**Mates by 1.1 and by phase two occur only on the first move of a game.** No
-position reached by a move of the method has a mating 1.1 or phase-two move;
-all are starts. In the adopted method these are 72 starts for 1.1 and 120
-for 2.1; in reading L, 72 for 1.1 and 96 for phase two. A look for mate
-after 1.2 or 1.3 would never find one.
+**Mates by 1.1 occur only on the first move of a game.** No position reached
+by a move of the method has a mating 1.1 move; all 72 are starts. A look for
+mate after 1.2 or 1.3 would never find one.
+
+**Correction, 2026-11-25.** This paragraph first said the same of phase two.
+That was wrong, as Codex showed in
+[its follow-up](knight-follow-opening-mate-scope-2026-11-25.md). In reading
+L, White Kc1, Qf1 against Black Ka2 has no mate in one, and the permitted
+line 1. Qb5 Ka1 2. Qb2 ends in a phase-two mate. The count behind the claim
+looked only for positions that are not starts, but every legal position is a
+start, and a position reached during a game is the same entry in the graph.
+As starts, 120 positions have a mating 2.1 move in the adopted method and 96
+a mating phase-two move in reading L; some of them are also reached later.
+Reading O, which excludes the two-by-two block, has no later mate.
 
 **Reading M** is L with one more exclusion in the definition: a block with
 the queen diagonally next to its corner, which has the corner as its only

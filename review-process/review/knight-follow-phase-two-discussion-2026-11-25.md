@@ -200,8 +200,11 @@ next to it, guarded by our king. Phase two can mate in the same way.
 He considered a rule "if you can mate in one, play it" and did not want the
 player to search for mate again after 1.2 and 1.3. The measurements:
 
-- These mates occur only on the first move of a game. No position reached by
-  a move of the method has one.
+- The mates by 1.1 occur only on the first move of a game. No position
+  reached by a move of the method has one. (Corrected on 2026-11-25: this
+  was first claimed for phase two as well. Codex showed that in reading L a
+  phase-two mate can come later, as in White Kc1, Qf1 against Black Ka2:
+  1. Qb5 Ka1 2. Qb2 mate. Reading O has no later mate.)
 - Removing the mate through the definition (the block with the queen
   diagonally next to its corner is not a valid quarter cage) fails for eight
   starts. White Kc1, Qc2 against Black Ka1: without 1. Qb2 mate, rule 1.2
