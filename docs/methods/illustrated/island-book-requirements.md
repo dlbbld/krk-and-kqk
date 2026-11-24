@@ -14,6 +14,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 - Use one name for a procedure in its heading, links and guide. Follow the structure of the particular method. Half-board chooses a cage direction. Quarter-board shrinks one rectangle towards its corner. The final edge determines the orientation of its finish.
 - Give rare starts their proper weight and illustrate them. Show the order of checks, what happens after Black replies, and when a second White move is already prescribed.
 - Use a light bulb for **How it works** and a bookmark for **To remember**. Give every **How it works** explanation a pale yellow background, including the diagrams and captions when the explanation spans a whole section. Explanations are optional. Keep required steps and reminders in the main reading order so a reader can skip every optional explanation and still play.
+- A **How it works** box may explain a single instruction: why the step is there, or what goes wrong without it. A book does not have to explain why its method as a whole always mates. A proof of a whole method is not part of an island book. The verification box says how the mating guarantee is known.
 
 ## Boards, games and exercises
 

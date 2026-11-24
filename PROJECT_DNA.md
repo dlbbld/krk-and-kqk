@@ -23,6 +23,16 @@ that condition. The exhaustive computer check is the evidence that the method
 mates; a mathematical proof is his personal ambition and not a publication
 requirement. The island books do not carry such a proof.
 
+## Island books explain single instructions, not the whole method, 2026-11-24
+
+Daniel's rule for the three island books: an explanation may be added to a
+single instruction, for example why a step is there or what goes wrong
+without it. No book is obliged to explain how its method works as a whole,
+that is, to give a proof of the whole method. Such a proof is not part of the
+island books. The
+[editorial requirements](docs/methods/illustrated/island-book-requirements.md)
+carry the rule.
+
 ## The book to take to an island: Daniel's manifest, 2026-11-19
 
 Daniel's goal for the method book, dictated on 2026-11-19 and lightly edited:
