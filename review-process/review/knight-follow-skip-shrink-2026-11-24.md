@@ -29,7 +29,7 @@ and their order are unchanged. Four readings were measured:
   three.
 
 Patched build of commit `70a9ac13` with the environment switch `KF_SKIP`,
-runtime source identity `a5719f2efd1ce400`. With `KF_SKIP` unset the build
+runtime source identity `1326933c341eecec`. With `KF_SKIP` unset the build
 reproduces the adopted graph (source identity `b3b10fc94a20f447`) exactly
 apart from its source line.
 
@@ -292,19 +292,105 @@ Reading H permits every move to an adjacent rank or file and always mates,
 so the same placement with diagonal first also always mates, in at most 31
 White moves: it only removes choices.
 
+## A repeating phase two
+
+Daniel's next question on 2026-11-24: let phase two repeat. As long as the
+queen can move to a rank or file adjacent to Black's king, keeping a valid
+quarter cage with the same corner, do so, without looking for the smallest
+cage; leave the phase only then. Is the queen then always at knight distance
+or able to move to it?
+
+Two readings were measured. In both, every move to an adjacent rank or file
+is permitted, as in reading G, and the phase is never entered again once
+left.
+
+- **J, with the entry condition of readings D and G.** Phase two is played
+  again on every turn on which the queen is not at knight distance and
+  cannot move to it. It is left as soon as the queen is at knight distance
+  or can move to it.
+- **K, without a condition on knight distance.** Phase two is played on
+  every turn on which the queen stands on no rank or file adjacent to
+  Black's king and can move to one.
+
+| All 144,508 starts | Adopted | J | K |
+| --- | ---: | ---: | ---: |
+| Guaranteed to mate | 144,508 | 144,508 | 58,924 |
+| Longest game, White moves | 31 | 31 | no bound |
+| Mean of each start's longest game | 14.048 | 14.394 | |
+| Starts that get shorter | | 10,088 | |
+| Starts that get longer | | 33,016 | |
+| Most phase-two moves in one game | 1 | 2 | no bound |
+
+**J always mates, with no other rule changed.** Rule 3.1 keeps its wording:
+in every position where it applies, the queen reaches exactly one lock
+square. By the most phase-two moves a start can see in one game: none for
+94,836 starts, one for 29,404 and two for 20,268. The phase is played in
+11,136 positions and offers between one and six moves.
+
+Where phase two is left after a move and Black's reply, by position:
+
+| White's first move after phase two | J | K |
+| --- | ---: | ---: |
+| Move the queen to knight distance | 16,736 | 18,720 |
+| Follow, the queen already at knight distance | 3,336 | 7,864 |
+| King waiting move, the queen at knight distance | 0 | 560 |
+| Inversion from an edge | 192 | 1,344 |
+| Corner finish | 0 | 1,472 |
+| Phase four | 448 | 832 |
+| No instructed move | 0 | 0 |
+
+So the answer to the question is yes in both readings: where the phase is
+left, the queen is at knight distance or can move to it, or the corner
+finish or phase four applies.
+
+The case that failed as a one-move phase two is now covered. White Ka1, Qd1
+against Black Kg7, White to move, cage corner h8.
+
+| Move | White | Black |
+| --- | --- | --- |
+| 1 | Qf3 (to the f-file, next to Black's g-file) | Kh8 |
+| 2 | Qg4 (to the g-file, next to Black's h-file) | Kh7 |
+| 3 | Qg5 (3.4, knight distance) | |
+
+At move 2 the queen is not at knight distance and cannot move to it, so
+phase two is played again; Qg2, Qg3 and Qb7 are also permitted.
+
+**K does not always mate.** The difficulty is not where the phase is left
+but that it need not be left: 85,584 starts are not guaranteed. White Ka1,
+Qc1 against Black Ke4, White to move, cage corner h8.
+
+| Move | White | Black |
+| --- | --- | --- |
+| 1 | Qa3 (to rank 3, next to Black's rank 4) | Kd5 |
+| 2 | Qc1 (to the c-file, next to Black's d-file) | Ke4 |
+
+The position after move 2 is the starting one. At move 1 the queen could
+have moved to knight distance with Qc3; K permits that move but does not
+require it.
+
+J differs from reading H only in where the rule stands. H has it in phase
+three and needs the added condition on 3.1; J keeps it as phase two and
+needs no other change. No start is shorter in J than in H and 4,496 are
+longer (mean 14.394 against 14.359). In J, 6,200 of the 11,136 positions
+have Black's king in a corner, where the queen is never at knight distance;
+there phase two is played before the corner finish.
+
 ## Reproduction
 
 In [knight-follow-skip-shrink-2026-11-24](knight-follow-skip-shrink-2026-11-24):
 
 - `experiment-switch.patch` on commit `70a9ac13`. `KF_SKIP=1` reading A,
   `2` reading B, `3` reading C, `4` no phase two, `5` reading D, `6`
-  reading E, `7` reading G, `8` reading H, `9` reading I. In G, H and I the
-  adjacent-line move carries the label of 2.1. Export with
+  reading E, `7` reading G, `8` reading H, `9` reading I, `10` reading J, `11` reading K.
+  In G to K the adjacent-line move carries the label of 2.1. Export with
   `KF_SKIP=<n> kqk_daniel --knight-follow graph`.
 - `stuck.py <graph>`: positions with no instructed move and the shortest
   repeating line.
 - `diag.py <graph of reading G>`: the counts of the section on the diagonal
   move, read from the graph of reading G.
+- `exits.py <graph>`: the positions where a repeating phase two is left and
+  the most phase-two moves in one game. The last count is not meaningful for
+  a graph with repeating lines, as for reading K.
 - `shrinks.py <graph>`: the most shrink moves in one game and the positions
   where the shrink is played.
 - `worst.py` and `cross.py` from
