@@ -36,6 +36,7 @@ in moves. Prescribed early mates remain part of the methods.
 | `figures/*.pdf` | Diagrams rendered from the illustrated companions, generated. |
 | `tools/instructions_to_tex.py` | Writes the appendix from the method documents. |
 | `tools/make_figures.py` | Renders the figures (svglib and reportlab; any platform). |
+| `tools/optimal_maxima.py` | Retrograde analysis of optimal play: KRK 16 and KQK 10 White moves at most. |
 
 The appendix uses the same instruction excerpt as the independent review
 packets (`tools/make_instruction_litmus.py`). Each generated file records
@@ -63,13 +64,18 @@ Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`), rebuilt on 2026-11-19 with the agreed publication framing
-and the six-review version reconciliation. It includes Daniel's instruction
-refinements and removal of the quarter-board king-building rule. The measured
-runtime source is commit `93b68a6`, identity `37070183f472de43`; quarter-board's
-mean longest line is now 24.91 White moves. The appendix is regenerated from
-the current method documents. Recompile `main.tex` after
-any later source change; the reading copy is not updated automatically.
+and `figures/`), rebuilt on 2026-11-24 after a revision pass. All three
+result rows are measured at source commit `9e03d17`, runtime identity
+`b3b10fc94a20f447`: longest lines of 37, 36 and 31 White moves, means of
+18.14, 24.91 and 14.05. The pass added the per-method coverage table, the
+account of what the six reviews cover after Knight Follow's change of
+2026-11-23, and the optimal-play comparison with its own retrograde
+analysis. On 2026-11-24 all 34 live checks of `tools/live_checks.py` passed
+at commit `5de7331`, which has the same runtime source, and the graph replay
+of `tools/krk_validate.py` and `tools/kqk_validate.py` confirmed the three
+maxima. The appendix is regenerated from the current method documents.
+Recompile `main.tex` after any later source change; the reading copy is not
+updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.
@@ -77,12 +83,18 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 The [six-review reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
 closes the current review milestone. The paper links all six records and
 identifies which inputs preceded the descriptive exit-state clarification.
-It retains Gemini half-board's rule-attribution qualification. Later changes
-to the publication candidate still need a scoped evidence assessment.
+It retains Gemini half-board's rule-attribution qualification. The KRK
+instruction excerpts are still the reviewed ones. Knight Follow's support
+mating square changed on 2026-11-23, after its two reviews; the paper says
+what they cover, and the independent review of the changed text is still to
+come. Later changes to the publication candidate still need a scoped
+evidence assessment.
 
 ## Open items before the gate
 
-- Author name, affiliation and contact (Daniel's choice).
+- Author name, affiliation and contact (Daniel's choice). A separate e-mail
+  address for publishing is needed first; see [TASKS.md](../TASKS.md).
+- The independent review of the changed Knight Follow instructions.
 - Related work: the references were compared with catalogue records on
   2026-11-15, as noted above each entry in `references.bib`; a check against
   the printed originals remains, and the page range of the ICGA Journal
@@ -92,12 +104,14 @@ to the publication candidate still need a scoped evidence assessment.
   is drafted: exhaustive and proof-assistant verification of a KRK strategy
   already exist. Listing four differences from that work does not complete
   the novelty assessment; it needs the wider survey.
-- Per-method verification coverage and figures regenerated at the final
-  candidate, with its commit, runtime source identity and archive DOI.
+- Per-method verification coverage and figures confirmed at the final
+  candidate, with its commit, runtime source identity and archive DOI. The
+  draft states both at commit `9e03d17`.
 - AI-assistance disclosure completed per the publication plan and the
-  venue's policy; citation for the optimal KRK/KQK mate lengths (the
-  UCI King-Rook vs. King dataset documents 16 for KRK; no citable source
-  for the KQK maximum of 10 has been found yet).
+  venue's policy.
+- A published source for the KQK optimal maximum of 10. The KRK maximum of
+  16 is cited from the UCI King-Rook vs. King dataset, and
+  `tools/optimal_maxima.py` reproduces both maxima.
 - arXiv subject category (to assess, see
   [the publication plan](../docs/authorship-and-publication.md)).
 

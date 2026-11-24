@@ -378,9 +378,10 @@ file or rank to knight distance again, which changes the cage's corner
 (3.2, 3.3); restore knight distance when Black has stepped out of it
 (3.4); move to another square at knight distance (3.5); and otherwise make
 a waiting move with our king outside the cage (3.6). Phase four walks our
-king to the \emph{support mating square} given by a finishing table, and
-the queen mates beside the corner. The procedure has no rank or file play
-to choose.
+king to the \emph{support mating square}, the square two diagonal steps
+from the cage's corner, and the queen then mates on the square diagonally
+next to that corner. A finishing table lists these squares for each corner.
+The procedure has no rank or file play to choose.
 
 \begin{figure}[t]
 \centering
@@ -523,12 +524,34 @@ address.}
 \label{tab:layers}
 \end{table}
 
-The layers do not apply identically to every procedure. KRK quarter-board
-and KQK Knight Follow have complete instruction-model pairings. KRK
-half-board has no such model; it relies on focused rule tests and on the
-rule-priority, continuation, phase-exit and marker checks.
-\todo{state per-method coverage from the
-final candidate's verification record.}
+The layers do not apply identically to every procedure
+(Table~\ref{tab:coverage}). KRK quarter-board and KQK Knight Follow have
+complete instruction-model pairings. KRK half-board has no such model; it
+relies on focused rule tests and on the rule-priority, continuation,
+phase-exit and marker checks. Every other layer runs for all three
+procedures on the complete graph of permitted play.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Check on the complete graph & Half-board & Quarter-board & Knight Follow \\
+\midrule
+Independent chess replay, universal termination & yes & yes & yes \\
+Instruction model pairing & no & yes & yes \\
+Rule priority & yes & yes & yes \\
+Written continuations & yes & yes & yes \\
+Phase exits & yes & yes & yes \\
+Markers (*) & yes & yes & yes \\
+Board history, both turns & yes & yes & yes \\
+Published example games & yes & yes & yes \\
+\bottomrule
+\end{tabular}
+\caption{Coverage by procedure at the source of Table~\ref{tab:results}.
+All listed checks pass. \todo{confirm at the final candidate.}}
+\label{tab:coverage}
+\end{table}
 
 \subsection{Instruction-first independent review}
 
@@ -567,19 +590,34 @@ KQK Knight Follow & \href{https://github.com/dlbbld/krk-and-kqk/blob/546742476aa
 
 The three starred inputs precede the descriptive exit-state clarification:
 a phase also ends immediately when White delivers its already prescribed
-mate. Their instruction excerpts otherwise match the current excerpts
-exactly; the three unstarred inputs match exactly. All six use identical
-runtime source files. The clarification changes no move, priority,
-continuation or player check. On 19 November 2026 the author accepted these
-reviews as completing the two-review milestone, with this version caveat.
-Later companion examples are explanatory material, not part of those
-instruction-first inputs.
+mate. The clarification changes no move, priority, continuation or player
+check. All six reviews used identical runtime source files. On 19 November
+2026 the author accepted these reviews as completing the two-review
+milestone, with this version caveat. Later companion examples are
+explanatory material, not part of those instruction-first inputs.
+
+For the two KRK procedures the reviewed text is the text of the appendix:
+apart from the exit-state clarification in the starred inputs, the four
+instruction excerpts are identical to the current ones, and the KRK
+controller source is unchanged since the reviews.
+
+KQK Knight Follow changed after its two reviews, on 23 November 2026. The
+\emph{support mating square} became one square per corner, two diagonal
+steps from it, where the reviewed text gave one square per queen cage lock
+square, a knight's move from the corner. One column of the finishing table
+and the definition changed accordingly, and four definitions that served
+only the earlier wording were removed. The wording of the rules is
+unchanged. The
+change shortens the longest permitted line from 32 to 31 White moves and
+affects only phase four, after the queen has reached its lock square. The
+two Knight Follow reviews therefore cover the phases up to the target cage
+as printed here, and phase four with the earlier squares.
+\todo{report the independent review of the changed Knight Follow text once
+it exists.}
 
 The completed independent computations give maxima of 37, 36 and 32 White
-moves for half-board, quarter-board and Knight Follow respectively, with
-all legal starts mating. \todo{Knight Follow's support mating square changed
-on 23 November 2026, after these reviews; its maximum is now 31. Report the
-review of the changed instructions once it exists.} This statement uses Gemini half-board's corrected
+moves for half-board, quarter-board and the reviewed Knight Follow text
+respectively, with all legal starts mating. This statement uses Gemini half-board's corrected
 selector, frozen before author-code disclosure; its earlier coding errors
 and failed runs remain in the record. Its final comparison agrees on moves,
 replies, successor states and game lengths but retains 23,056 selecting-rule
@@ -619,17 +657,17 @@ KQK Knight Follow & 144{,}508 / 144{,}508 & 176{,}756 & 31 & 14.05 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
-mating move. Graph nodes are position-and-memory states. The two KRK rows:
-source commit \texttt{93b68a6}, runtime identity \texttt{37070183f472de43}.
-The Knight Follow row: source commit \texttt{9e03d17}, runtime identity
-\texttt{b3b10fc94a20f447}, after the change of its support mating square.
-\todo{regenerate all rows at the final candidate.}}
+mating move. Graph nodes are position-and-memory states. All three rows:
+source commit \texttt{9e03d17}, runtime identity \texttt{b3b10fc94a20f447}.
+\todo{confirm all rows at the final candidate.}}
 \label{tab:results}
 \end{table}
 
 All three procedures mate within 50 White moves from every start, so with
 the half-move clock at zero no permitted game reaches the fifty-move
-rule~\cite{fide-laws}. The board-history check finds no path on which any
+rule~\cite{fide-laws}. The distance between these maxima and fifty moves
+is not a tolerance for mistakes: a move the instructions do not permit
+leaves the verified play, and the count is not reset. The board-history check finds no path on which any
 board occurs a third time, on either side's turn, so no permitted game
 allows a draw by threefold repetition.
 
@@ -693,17 +731,24 @@ every rule label must match the rule the controller applies.
 
 \begin{itemize}
 \item \textbf{Optimality.} The procedures are not optimal. With best play
-  KRK never needs more than 16 moves to mate and KQK never more than 10;
-  the procedures' longest permitted lines are 37, 36 and 31 moves.
+  by both sides KRK never needs more than 16 White moves to mate and KQK
+  never more than 10; the procedures' longest permitted lines are 37, 36
+  and 31 moves. The optimal maxima are standard tablebase results; a public
+  KRK database lists optimal depths of win from zero to
+  sixteen~\cite{bain1994}. A retrograde analysis over the same two domains,
+  included with the paper's tools and independent of the controllers,
+  reproduces both maxima.
   Omitting a general immediate-mate override deliberately allows the
   procedure to continue when an available mate falls outside the applicable
   rule, as in the Rc7 example in Section~\ref{sec:related}. This keeps move
   selection within the stated geometric rules and prescribed manoeuvres.
-  \todo{cite the source for the optimal maxima.}
+  \todo{cite a published source for the KQK maximum of 10.}
 \item \textbf{Verification.} The result is exhaustive computation over a
   finite domain, with the interpretation of the natural-language text
   supported by models, focused tests and independent reviews. It is not a
-  proof checked by a proof assistant. Formalising the procedures in a proof
+  proof checked by a proof assistant, and we give no pen-and-paper argument
+  for why each procedure always reaches mate: the guarantee rests on the
+  computation. Formalising the procedures in a proof
   assistant, as has been done for a KRK strategy~\cite{janicic2019}, is
   possible future work.
 \item \textbf{Domain.} The domain is every legal position of the material
@@ -719,7 +764,11 @@ illustrated companions are available in the project repository
 \url{https://github.com/dlbbld/krk-and-kqk}. The repository also
 contains three further KQK procedures: half-board, quarter-board and
 Knight Push. They are frozen development methods outside the scope of
-this article, and no claim is made about them here. \todo{cite the archived
+this article, and no claim is made about them here. Besides the illustrated
+companions, each of the three procedures has a method book that teaches it
+to a player with diagrams, a playing guide and exercises. The books and
+companions are teaching material; the results of this article do not rest
+on them. \todo{cite the archived
 snapshot of the final candidate: release tag, commit hash and archive
 DOI.} The exact instruction texts in the appendix are generated from the
 repository documents; their SHA-256 digests are recorded in the generated

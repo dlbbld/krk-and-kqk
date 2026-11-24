@@ -113,6 +113,15 @@
   no rule uses any more (the one-line quarter cage terms) are removed from
   the Knight Follow instructions. See the
   [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+- Paper draft, revision pass of 2026-11-24: all three result rows are stated
+  at source commit `9e03d17`; a table gives the verification coverage per
+  method; the review section says what the six reviews cover after Knight
+  Follow's change of 2026-11-23; the comparison with optimal play cites the
+  UCI King-Rook vs. King dataset and is reproduced by the new
+  `paper/tools/optimal_maxima.py` (KRK 16, KQK 10 White moves); the
+  limitations say that no pen-and-paper argument is given and that the
+  distance to fifty moves is not a tolerance for mistakes. The draft is
+  still not a submission candidate.
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 
