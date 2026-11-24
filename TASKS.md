@@ -48,6 +48,9 @@ see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.
 - [ ] Independent AI review of the changed Knight Follow instructions.
   Gemini's and Grok's completed reviews cover the finishing table before
   this change. Daniel stated on 2026-11-23 that this review is still to come.
+  It also has to cover the merge of 3.4 Restore knight distance and 3.5
+  Follow into 3.4 Follow, decided by Daniel on 2026-11-24; see the
+  [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
 - [ ] Rebuild `output/pdf/three-methods-playing-instructions.pdf` on Windows.
   It still prints the earlier Knight Follow finishing table; the Mac used
   for this change lacks its Aptos Display font.

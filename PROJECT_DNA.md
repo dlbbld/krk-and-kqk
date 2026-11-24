@@ -2,6 +2,17 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Knight Follow: one rule for following, 2026-11-24
+
+Daniel merged Knight Follow's 3.4 Restore knight distance and 3.5 Follow
+into one rule, 3.4 Follow: "If you can move the queen to a square at knight
+distance, keeping a valid quarter cage with the same quarter cage corner,
+play it (also if the queen is already at knight distance)". The king waiting
+move is 3.5. The two rules had been split on 2026-11-01 for clarity after
+Grok's review; they always played the same moves. No permitted move changes.
+The independent AI review of the changed instructions is still to come. See
+the [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
+
 ## Knight Follow support mating square, 2026-11-23
 
 Daniel adopted one support mating square per corner for KQK Knight Follow:

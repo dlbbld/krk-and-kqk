@@ -375,9 +375,10 @@ squares. Its rules, in order: with Black in a corner, move the queen to a
 queen cage lock square of that corner (3.1); with the queen on an edge rank or
 edge file and Black's king a knight's move away, move the queen along its
 file or rank to knight distance again, which changes the cage's corner
-(3.2, 3.3); restore knight distance when Black has stepped out of it
-(3.4); move to another square at knight distance (3.5); and otherwise make
-a waiting move with our king outside the cage (3.6). Phase four walks our
+(3.2, 3.3); move the queen to a square at knight distance, keeping the
+cage's corner, which restores knight distance when Black has stepped out of
+it and otherwise takes the queen to another such square (3.4); and otherwise
+make a waiting move with our king outside the cage (3.5). Phase four walks our
 king to the \emph{support mating square}, the square two diagonal steps
 from the cage's corner, and the queen then mates on the square diagonally
 next to that corner. A finishing table lists these squares for each corner.
@@ -601,17 +602,23 @@ apart from the exit-state clarification in the starred inputs, the four
 instruction excerpts are identical to the current ones, and the KRK
 controller source is unchanged since the reviews.
 
-KQK Knight Follow changed after its two reviews, on 23 November 2026. The
-\emph{support mating square} became one square per corner, two diagonal
+KQK Knight Follow changed twice after its two reviews. On 23 November 2026
+the \emph{support mating square} became one square per corner, two diagonal
 steps from it, where the reviewed text gave one square per queen cage lock
 square, a knight's move from the corner. One column of the finishing table
 and the definition changed accordingly, and four definitions that served
-only the earlier wording were removed. The wording of the rules is
-unchanged. The
+only the earlier wording were removed. This
 change shortens the longest permitted line from 32 to 31 White moves and
-affects only phase four, after the queen has reached its lock square. The
-two Knight Follow reviews therefore cover the phases up to the target cage
-as printed here, and phase four with the earlier squares.
+affects only phase four, after the queen has reached its lock square. On
+24 November 2026 two rules of phase three were merged into one. The reviewed
+text had 3.4 for a queen not at knight distance and 3.5 for a queen already
+at knight distance, both moving the queen to a square at knight distance
+with the same cage corner; the text printed here has the single rule 3.4,
+and the king waiting move is 3.5 instead of 3.6. The merge changes no
+permitted move: the exported graph is the same apart from rule names. The
+two Knight Follow reviews therefore cover the moves of the phases up to the
+target cage as printed here, under the earlier two-rule wording, and phase
+four with the earlier squares.
 \todo{report the independent review of the changed Knight Follow text once
 it exists.}
 
@@ -658,7 +665,7 @@ KQK Knight Follow & 144{,}508 / 144{,}508 & 176{,}756 & 31 & 14.05 \\
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
 mating move. Graph nodes are position-and-memory states. All three rows:
-source commit \texttt{9e03d17}, runtime identity \texttt{b3b10fc94a20f447}.
+source commit \texttt{1f9a719}, runtime identity \texttt{fc46cb6b5a29dbd7}.
 \todo{confirm all rows at the final candidate.}}
 \label{tab:results}
 \end{table}

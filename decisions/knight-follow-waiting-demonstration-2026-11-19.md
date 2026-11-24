@@ -81,3 +81,10 @@ game's king now walks d2-c3-c4-c5-c6 and reaches Kc6/Qd7 against Ka8 before
 13.Qb7#. The one-move fresh-start case starts from that same placement,
 Kc6/Qd7 against Ka8, where 2.1 again plays Qb7#. The text and evidence above
 describe the games as they were on the date of this record.
+
+## Update, 2026-11-24
+
+Knight Follow's 3.4 Restore knight distance and 3.5 Follow were merged into
+3.4 Follow; see the
+[adoption record](kqk-knight-follow-follow-merge-2026-11-24.md). The king
+waiting move named above as 3.6 is now 3.5. The moves are unchanged.

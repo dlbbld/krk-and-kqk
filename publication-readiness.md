@@ -43,6 +43,12 @@ review of the changed instructions is still to come; until it is recorded,
 the completed milestone does not cover the current Knight Follow excerpt.
 The KRK half-board and KRK quarter-board excerpts are unchanged.
 
+On 2026-11-24 Daniel merged Knight Follow's 3.4 Restore knight distance and
+3.5 Follow into one rule, 3.4 Follow, and the king waiting move became 3.5
+([record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md)). No
+permitted move changes, but the instruction excerpt does. The independent AI
+review of the changed instructions has to cover this wording as well.
+
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
 the basis for carrying their evidence forward. Grok's new KRK half-board

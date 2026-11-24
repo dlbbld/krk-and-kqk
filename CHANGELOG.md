@@ -122,6 +122,18 @@
   limitations say that no pen-and-paper argument is given and that the
   distance to fifty moves is not a tolerance for mistakes. The draft is
   still not a submission candidate.
+- KQK Knight Follow, one rule for following, 2026-11-24, decided by Daniel:
+  3.4 Restore knight distance and 3.5 Follow are merged into **3.4 Follow**,
+  "If you can move the queen to a square at knight distance, keeping a valid
+  quarter cage with the same quarter cage corner, play it (also if the queen
+  is already at knight distance)". The king waiting move is 3.5. The merged
+  rule carries no (*) marker. No permitted move changes: the graph is the
+  same apart from rule names, with all 144,508 starts mating, a longest game
+  of 31 White moves and a mean of 14.047665181. Instructions, controller
+  labels, tests, checks, example games, companion, paper and the method
+  book's links follow. The review of the changed instructions is still to
+  come. See the
+  [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
 
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 

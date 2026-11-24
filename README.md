@@ -235,6 +235,11 @@ Since 2026-11-23 our king goes to one support mating square per corner, two
 diagonal steps from it (c6 for corner a8). This gives a 31-move maximum and
 a mean of 14.048 White moves; the table above keeps the 0.7.0 figures. See
 the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+Since 2026-11-24 one rule, 3.4 Follow, moves the queen to a square at knight
+distance, whether or not it already stands at knight distance; it replaces
+3.4 Restore knight distance and 3.5 Follow, and the king waiting move is 3.5.
+No permitted move changes. See the
+[adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
 
 The method documents above contain the current rules and examples. The
 [decision records](decisions/) retain scoped adoption checks and earlier
