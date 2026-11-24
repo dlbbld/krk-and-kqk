@@ -105,9 +105,9 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <article class="chapter" aria-labelledby="follow"><h2 id="follow">Follow the black king at knight distance</h2>
 <section id="distance"><h3>Find the next queen square</h3>
 <p>Imagine a knight standing on the queen’s square. Could it take the black king in one jump? Then the queen is at knight distance. After each Black move, check whether the queen is still at knight distance.</p>
-<p>First look for Black in a corner, then for the queen on an edge at knight distance. Those two cases come first. In the ordinary position, keep the same cage corner and a valid cage. You can always read the cage corner from the board: it is the corner towards Black’s king from the queen. If Black has moved out of knight distance, <strong>restore</strong> it if you can. If the queen is already at knight distance, <strong>follow</strong> by moving to another square at knight distance if you can.</p>
+<p>First look for Black in a corner, then for the queen on an edge at knight distance. Those two cases come first. In the ordinary position, keep the same cage corner and a valid cage. You can always read the cage corner from the board: it is the corner towards Black’s king from the queen. Then <strong>follow</strong> if you can: move the queen to a square at knight distance. If she is not at knight distance, the move brings her to it. If she is already at knight distance, she moves to another square at knight distance.</p>
 <div class="grid">
-<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-knight="b5 c6"><figcaption><b>Restore knight distance</b><span class="notation">Qb5 or Qc6</span>From c4 the queen is two files and three ranks from a7. Qb5 reaches knight distance and locks the cage. Qc6 also reaches knight distance and lets the chase continue. Either is permitted.</figcaption></figure>
+<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-knight="b5 c6"><figcaption><b>Follow when not at knight distance</b><span class="notation">Qb5 or Qc6</span>From c4 the queen is two files and three ranks from a7. Qb5 reaches knight distance and locks the cage. Qc6 also reaches knight distance and lets the chase continue. Either is permitted.</figcaption></figure>
 <figure data-pos="a1 b2 d1" data-turn="white" data-corner="h1" data-moves="b2c3" data-knight="c3" data-at-knight><figcaption><b>Follow even if the cage grows</b><span class="notation">Qc3</span>The queen on b2 is already a knight’s move from d1. Qc3 keeps knight distance and the h1 corner. The rectangle grows from 14 to 18 squares. The one maximum shrink belongs earlier in the game.</figcaption></figure>
 </div>
 <h4 id="same-corner">Which knight-distance square keeps the cage?</h4>
@@ -137,7 +137,7 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><div><b>To remember · On an edge, look for the inversion</b><p>While following, check before each move whether your queen stands on an edge at knight distance. If she does, invert. Without the inversion the same position can come back.</p></div></aside>
 </section>
 <section id="corner"><h3>When Black enters a corner</h3>
-<p>During Knight Follow, look for this before trying to restore knight distance. Move the queen to the reachable lock square for Black’s corner. You can find both possible locks in the <a href="#locks">finishing table</a>. In positions reached in this part of the method, exactly one is reachable. After Black moves, bring up your king.</p>
+<p>During Knight Follow, look for this before trying to follow. Move the queen to the reachable lock square for Black’s corner. You can find both possible locks in the <a href="#locks">finishing table</a>. In positions reached in this part of the method, exactly one is reachable. After Black moves, bring up your king.</p>
 <div class="grid">
 <figure id="lock-the-corner" data-pos="e5 c4 a1" data-turn="white" data-corner="a1" data-locks="b4" data-moves="c4b4"><figcaption><b>Lock the corner</b><span class="notation">Qb4</span>For a1 the locks are b4 and d2. From c4 the queen can reach the lock marked in plum on b4. That leaves Black a1 and a2. Qb3 or Qc2 would instead seal the last exit and stalemate Black.</figcaption></figure>
 <figure data-pos="e5 b4 a1" data-turn="black" data-corner="a1" data-locks="b4 c3" data-control="a3" data-replies="a1a2"><figcaption><b>See the square left open</b>The queen’s file closes b1 and b2. Her diagonal closes a3. Only …Ka2 is possible. Once Black plays it, a1 is open for the return journey.</figcaption></figure>
@@ -186,7 +186,7 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <ol>
 <li><strong><a href="#prepare">Build a valid cage.</a></strong> Skip this step if one already exists. Try a direct safe queen move first. Otherwise, if the queen is neither in a corner nor on a king-free edge line, go to an unattacked square on such a line. If Black’s reply makes a valid cage, continue to the shrink. If a direct build is still unavailable and the queen is already on a king-free edge line or in a corner, go to an unattacked free corner. Try the build again after Black moves.</li>
 <li><strong><a href="#shrink">Shrink once.</a></strong> If possible, make the smallest safe, valid cage with the same corner in one queen move. A direct build or a shrink that mates ends the game. After the shrink and Black’s reply, or immediately if there was no shrink, go to the finish if the target cage is present. Otherwise begin following.</li>
-<li><strong><a href="#follow">Follow.</a></strong> First, if Black is in a corner, take its reachable lock and go to the finish after the reply. Otherwise, if the queen is on an edge at knight distance, invert. Otherwise restore or maintain knight distance with a valid cage towards the same corner if you can. A lock reached by restoring or following takes you to the finish after the reply. If no queen rule supplies a move, wait with the king outside the cage. After an inversion, a king wait, or a queen move that restores or keeps knight distance without reaching the lock, look for Black in a corner again after the reply.</li>
+<li><strong><a href="#follow">Follow.</a></strong> First, if Black is in a corner, take its reachable lock and go to the finish after the reply. Otherwise, if the queen is on an edge at knight distance, invert. Otherwise follow if you can: move the queen to a square at knight distance with a valid cage towards the same corner. A lock reached by following takes you to the finish after the reply. If no queen rule supplies a move, wait with the king outside the cage. After an inversion, a king wait, or a follow that does not reach the lock, look for Black in a corner again after the reply.</li>
 <li><strong><a href="#walk">Support and mate.</a></strong> Read the support mating square from the queen’s lock. Step towards it, straight when aligned, otherwise diagonally, or straight around an obstructing wall. Stay outside the cage. From the support mating square, play the queen to the mating square.</li>
 </ol>
 <aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b><p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/0a0985e96481423353e6a857d3ce8845459a223a/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal Knight Follow instructions</a> settle choices such as when our king waits. The program keeps the board and the stage reached, including whether the one shrink has already been used. Starting with a fresh fifty-move count, the computer followed every permitted White choice and every legal Black reply from every legal White-to-move start. Every continuation ended in mate. Separate comparisons checked the program’s move choices against the written procedure. <a href="https://github.com/dlbbld/krk-and-kqk/tree/0a0985e96481423353e6a857d3ce8845459a223a">Explore this project version.</a></p></div></aside>
@@ -205,7 +205,7 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <figure data-pos="c2 b3 d4" data-turn="white" data-corner="h8" data-moves="c2b1 c2b2 c2c1 c2d1 c2d2" data-chosen="c2d2" data-knight="b3" data-at-knight><figcaption><b>Keep the queen still</b><span class="notation">4.Kd2 <strong>4…Kc5</strong></span>The queen on b3 is a knight’s move from d4. Moving her to another such square would lose the valid h8 cage. Kd2 is one of five king waits outside it.</figcaption></figure>
 <figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-chosen="b3a4" data-knight="a4" data-at-knight><figcaption><b>Follow the king</b><span class="notation">5.Qa4 <strong>5…Kb6</strong></span></figcaption></figure>
 <figure data-pos="d2 a4 b6" data-turn="white" data-corner="h8" data-moves="a4c4" data-chosen="a4c4" data-knight="c4" data-at-knight><figcaption><b>Invert from the a-file</b><span class="notation">6.Qc4 <strong>6…Ka7</strong></span>Qc4 crosses Black’s b-file. The new cage corner is a8.</figcaption></figure>
-<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-chosen="c4c6" data-knight="b5 c6"><figcaption><b>Restore knight distance</b><span class="notation">7.Qc6 <strong>7…Kb8</strong></span>Black reached a7. Qc6 restores knight distance. White could also play Qb5 and lock the cage immediately. The game follows Qc6.</figcaption></figure>
+<figure data-pos="d2 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-chosen="c4c6" data-knight="b5 c6"><figcaption><b>Follow when not at knight distance</b><span class="notation">7.Qc6 <strong>7…Kb8</strong></span>Black reached a7, out of knight distance. Qc6 follows. White could also play Qb5 and lock the cage immediately. The game chooses Qc6.</figcaption></figure>
 <figure data-pos="d2 c6 b8" data-turn="white" data-corner="a8" data-moves="c6d7" data-chosen="c6d7" data-knight="d7" data-at-knight><figcaption><b>Reach the lock by following</b><span class="notation">8.Qd7 <strong>8…Ka8</strong></span>From d7 the queen is a knight’s move from b8. She also covers c8, leaving only a8 and b8. Her work is done until the final check.</figcaption></figure>
 </div>
 </section>
@@ -232,8 +232,8 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 1. Qa2 { Reach a king-free edge. } 1... Kd4 2. Qa3 { Build the cage. } 2... Kc4
 3. Qb3+ { Make the one shrink. } 3... Kd4 4. Kd2 { Wait with the king. } 4...
 Kc5 5. Qa4 { Follow at knight distance. } 5... Kb6 6. Qc4
-{ Invert from an edge file. } 6... Ka7 7. Qc6 { Restore knight distance. } 7...
-Kb8 8. Qd7 { Follow at knight distance. } 8... Ka8 9. Kc3
+{ Invert from an edge file. } 6... Ka7 7. Qc6 { Follow at knight distance. }
+7... Kb8 8. Qd7 { Follow at knight distance. } 8... Ka8 9. Kc3
 { Approach the support square. } 9... Kb8 10. Kc4
 { Approach the support square. } 10... Ka8 11. Kc5
 { Approach the support square. } 11... Kb8 12. Kc6
@@ -246,7 +246,7 @@ Kb8 8. Qd7 { Follow at knight distance. } 8... Ka8 9. Kc3
 <figure data-pos="a1 b1 d4" data-turn="white"><figcaption><b>A · The one shrink</b>Which two moves tie for the smallest cage? How many squares does each leave?</figcaption></figure>
 <figure data-pos="c4 d1 f2" data-turn="white"><figcaption><b>B · The queen on an edge</b>You are following. Which way should the queen leave the edge, and where will the new corner be?</figcaption></figure>
 <figure data-pos="d1 f2 d3" data-turn="white"><figcaption><b>C · Whose move does the work?</b>You are following. Can the queen keep knight distance and the same corner? Find all the waits if she cannot.</figcaption></figure>
-<figure data-pos="a1 c4 a7" data-turn="white"><figcaption><b>D · Two ways to restore knight distance</b>The one shrink has already been used. Can you find both queen moves and say which one locks the cage?</figcaption></figure>
+<figure data-pos="a1 c4 a7" data-turn="white"><figcaption><b>D · Two ways to follow</b>The one shrink has already been used. Can you find both queen moves and say which one locks the cage?</figcaption></figure>
 <figure data-pos="e8 d7 a8" data-turn="white"><figcaption><b>E · A wall in the king’s path</b>The queen is holding the target cage. Where does our king go first on its way to c6?</figcaption></figure>
 <figure data-pos="c3 b4 a2" data-turn="white"><figcaption><b>F · The file finish</b>White has reached the support mating square. Which queen move finishes against the king on a2? Would it also work against a1?</figcaption></figure>
 </div>
@@ -255,7 +255,7 @@ Kb8 8. Qd7 { Follow at knight distance. } 8... Ka8 9. Kc3
 <figure data-pos="a1 b1 d4" data-turn="white" data-corner="h8" data-moves="b1b3 b1c2" data-knight="b3 c2"><figcaption><b>A · The one shrink</b><span class="notation">Qb3 or Qc2</span>Count the ranks and files after each possible shrink. Both cages keep the h8 corner and both have 42 squares.</figcaption></figure>
 <figure data-pos="c4 d1 f2" data-turn="white" data-corner="h8" data-moves="d1d3" data-knight="d3" data-at-knight><figcaption><b>B · The queen on an edge</b><span class="notation">Qd3</span>Invert from the edge rank. Qd3 crosses Black’s second rank and keeps knight distance. The new cage corner is h1.</figcaption></figure>
 <figure data-pos="d1 f2 d3" data-turn="white" data-corner="a8" data-moves="d1c1 d1e1" data-knight="f2" data-at-knight><figcaption><b>C · Whose move does the work?</b><span class="notation">Kc1 or Ke1</span>No queen move keeps knight distance and the a8 cage. Both king moves stay below the second-rank wall and leave it clear.</figcaption></figure>
-<figure data-pos="a1 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-knight="b5 c6"><figcaption><b>D · Two ways to restore knight distance</b><span class="notation">Qb5 or Qc6</span>Qb5 holds a7 and a8 for Black and leaves c6 for our king. Qc6 also restores knight distance, but Black can go to b8 and the queen follows again.</figcaption></figure>
+<figure data-pos="a1 c4 a7" data-turn="white" data-corner="a8" data-moves="c4b5 c4c6" data-knight="b5 c6"><figcaption><b>D · Two ways to follow</b><span class="notation">Qb5 or Qc6</span>Qb5 holds a7 and a8 for Black and leaves c6 for our king. Qc6 also reaches knight distance, but Black can go to b8 and the queen follows again.</figcaption></figure>
 <figure data-pos="e8 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 c6" data-control="c8" data-moves="e8e7"><figcaption><b>E · A wall in the king’s path</b><span class="notation">Ke7</span>The direct diagonal would land on d7. Ke7 goes around the wall. After …Kb8 our king can step diagonally to d6.</figcaption></figure>
 <figure data-pos="c3 b4 a2" data-turn="white" data-corner="a1" data-locks="b4 c3" data-control="a3" data-moves="b4b2"><figcaption><b>F · The file finish</b><span class="notation">Qb2#</span>The king on c3 guards b2. From b2 the queen covers the a-file escapes and checks either a2 or a1.</figcaption></figure>
 </div>
@@ -287,20 +287,20 @@ Kb8 8. Qd7 { Follow at knight distance. } 8... Ka8 9. Kc3
 
 1. Qh1 { Prepare from a corner. } 1... Kd3 2. Qg2 { Build the cage. } 2... Ke3
 3. Kb1 { Wait with the king. } 3... Kf4 4. Qh3 { Follow at knight distance. }
-4... Ke5 5. Qf3 { Restore knight distance. } 5... Kd4 6. Qe2
+4... Ke5 5. Qf3 { Follow at knight distance. } 5... Kd4 6. Qe2
 { Follow at knight distance. } 6... Kc3 7. Ka1 { Wait with the king. } 7... Kd4
 8. Qf3 { Follow at knight distance. } 8... Ke5 9. Qg4
 { Follow at knight distance. } 9... Kf6 10. Qh5 { Follow at knight distance. }
-10... Ke7 11. Qf5 { Restore knight distance. } 11... Kd6 12. Qe4
+10... Ke7 11. Qf5 { Follow at knight distance. } 11... Kd6 12. Qe4
 { Follow at knight distance. } 12... Kc5 13. Qd3 { Follow at knight distance. }
 13... Kb4 14. Qc2 { Follow at knight distance. } 14... Ka3 15. Kb1
 { Wait with the king. } 15... Kb4 16. Qd3 { Follow at knight distance. } 16...
 Kc5 17. Qe4 { Follow at knight distance. } 17... Kd6 18. Qf5
 { Follow at knight distance. } 18... Ke7 19. Qg6 { Follow at knight distance. }
-19... Kd8 20. Qe6 { Restore knight distance. } 20... Kc7 21. Qd5
+19... Kd8 20. Qe6 { Follow at knight distance. } 20... Kc7 21. Qd5
 { Follow at knight distance. } 21... Kb6 22. Qc4 { Follow at knight distance. }
 22... Ka5 23. Qb3 { Follow at knight distance. } 23... Ka6 24. Qb4
-{ Restore knight distance. } 24... Ka7 25. Qb5 { Restore knight distance. }
+{ Follow at knight distance. } 24... Ka7 25. Qb5 { Follow at knight distance. }
 25... Ka8 26. Kc2 { Approach the support square. } 26... Ka7 27. Kc3
 { Approach the support square. } 27... Ka8 28. Kc4
 { Approach the support square. } 28... Ka7 29. Kc5
