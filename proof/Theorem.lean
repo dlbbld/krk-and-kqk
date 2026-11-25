@@ -20,13 +20,7 @@ theorem krk_half_board_mates (wk bk r : Nat) (hw : wk < 64) (hb : bk < 64) (hr :
   have hc := table_certified
   simp only [certified, Bool.and_eq_true] at hc
   obtain ⟨hloc, hstart⟩ := hc
-  have hp : wk + 64 * bk + 4096 * r < boards := by simp only [boards]; omega
-  have hd : dec (wk + 64 * bk + 4096 * r) = ⟨⟨wk, bk, r⟩, .start⟩ := by
-    have h1 : (wk + 64 * bk + 4096 * r) % 64 = wk := by omega
-    have h2 : (wk + 64 * bk + 4096 * r) / 64 % 64 = bk := by omega
-    have h3 : (wk + 64 * bk + 4096 * r) / 4096 % 64 = r := by omega
-    have h4 : (wk + 64 * bk + 4096 * r) / boards = 0 := by simp only [boards]; omega
-    simp only [dec, h1, h2, h3, h4, Mode.ofCode]
+  obtain ⟨i, hp, hd⟩ := start_index wk bk r hw hb hr
   have hs := allBelow_spec _ _ hstart _ hp
   rw [hd] at hs
   simp only [hl, Bool.not_true, Bool.false_or, decide_eq_true_eq] at hs

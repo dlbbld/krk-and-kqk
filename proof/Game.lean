@@ -49,6 +49,16 @@ def enc (s : St) : Nat :=
 def dec (i : Nat) : St :=
   ⟨⟨i % 64, i / 64 % 64, i / 4096 % 64⟩, Mode.ofCode (i / boards)⟩
 
+/-- The starting-board enumeration represents every in-bounds placement. -/
+theorem start_index (wk bk r : Nat) (hw : wk < 64) (hb : bk < 64) (hr : r < 64) :
+    ∃ i, i < boards ∧ dec i = ⟨⟨wk,bk,r⟩, .start⟩ := by
+  let i := wk + 64*bk + 4096*r
+  have hi : i < boards := by dsimp [i, boards]; omega
+  have h₁ : i % 64 = wk := by dsimp [i]; omega
+  have h₂ : i / 64 % 64 = bk := by dsimp [i]; omega
+  have h₃ : i / 4096 % 64 = r := by dsimp [i]; omega
+  exact ⟨i, hi, by simp only [dec, h₁, h₂, h₃, Nat.div_eq_of_lt hi, Mode.ofCode]⟩
+
 /-! ### The local condition on a table of move counts
 
 `rk i` is the claimed number of White moves within which state `i` is mated.

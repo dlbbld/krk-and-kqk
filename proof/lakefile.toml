@@ -1,5 +1,5 @@
 name = "proof"
-defaultTargets = ["Probe", "Native", "Theorem"]
+defaultTargets = ["Probe", "Native", "Theorem", "HistoryTheorem", "HalfWitness", "QuarterTheorem"]
 
 [[lean_lib]]
 name = "Probe"
@@ -12,11 +12,23 @@ name = "Kernel"
 
 [[lean_lib]]
 name = "Krk"
-roots = ["Chess", "Method", "Game", "Table"]
+roots = ["Chess", "Method", "Game", "Table", "History", "QuarterFinish"]
 precompileModules = true
 
 [[lean_lib]]
 name = "Theorem"
+
+[[lean_lib]]
+name = "HistoryCertificate"
+
+[[lean_lib]]
+name = "HistoryTheorem"
+
+[[lean_lib]]
+name = "QuarterTheorem"
+
+[[lean_lib]]
+name = "HalfWitness"
 
 [[lean_lib]]
 name = "Stats"

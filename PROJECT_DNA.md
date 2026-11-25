@@ -2,6 +2,15 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Castling rights and Lean verification for the rook methods, 2026-11-25
+
+Daniel requested that both article KRK methods state their existing starting
+assumption explicitly. White has no castling rights, including when the king
+is on e1 and the rook on a1 or h1. Each legal placement is counted once.
+Daniel also requested a Lean check of threefold repetition for half-board,
+its inclusion in the draft paper, and the start of a quarter-board proof
+along the same lines. Report the scope and trust assumptions of each theorem.
+
 ## Knight Follow: corner mate first, knight distance instead of the shrink, 2026-11-25
 
 Daniel replaced Knight Follow's phase two. The one largest shrink asked the
