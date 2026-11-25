@@ -62,8 +62,9 @@ Describe the particular verification architecture and its development as a
 contribution to assess against prior work. Do not assert first-ever novelty
 without that comparison, or give an exact review-round count without checking
 the history. Keep code-aware development review distinct from the qualifying
-independent instruction-first reviews. Report finite-domain computational
-verification accurately; do not imply proof-assistant certification.
+independent instruction-first reviews. Report finite-domain graph verification
+for all three methods. Attribute additional Lean results to their specific
+method, theorem, starting domain and trust assumptions.
 
 ## arXiv
 

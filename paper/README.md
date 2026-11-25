@@ -16,6 +16,9 @@ is welcome and may inform future revisions.
 
 The verification section follows
 [the verification methodology](../docs/verification-methodology.md).
+It also reports the [Lean results](../proof/README.md) at `b23eb4f2`:
+the exact half-board bound, exclusion of threefold repetition on either
+turn, and the first quarter-board theorem for the target-cage finish.
 
 The central design distinction is concrete move selection throughout play,
 including the mating manoeuvres. The player applies geometric definitions,
@@ -88,8 +91,9 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
 The [six-review reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
 closes the current review milestone. The paper links all six records and
 identifies which inputs preceded the descriptive exit-state clarification.
-It retains Gemini half-board's rule-attribution qualification. The KRK
-instruction excerpts are still the reviewed ones. Knight Follow's support
+It retains Gemini half-board's rule-attribution qualification. The current
+KRK prefaces explicitly state the no-castling-rights condition used in the
+reviewed domain. Knight Follow's support
 mating square changed on 2026-11-23, after its two reviews, on 2026-11-24
 its rules 3.4 and 3.5 were merged into 3.4 Follow without a change in play,
 and on 2026-11-25 its phases before phase three changed;

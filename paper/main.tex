@@ -44,11 +44,14 @@ avoids stalemate. There is no general priority to take an available mate,
 so a prescribed continuation can take longer than a tactical shortcut.
 The text is written for a person;
 implementations are derived from it, and their permitted moves and
-continuations are compared with it. For every legal position with White to move
+continuations are compared with it. We start with White to move, a zero
+half-move clock and no castling rights. For every legal placement
 (175{,}168 for king and rook, 144{,}508 for king and queen), we verify
 computationally that every play the instructions permit, under every legal
 Black reply, ends in checkmate within at most 37, 36 and 31 White moves
-respectively, without a third repetition of a position. We also describe the
+respectively, without a third occurrence of a position. For KRK half-board,
+a formalisation in Lean also establishes the exact maximum and the absence
+of a threefold repetition. We describe the
 layered verification framework that establishes this. It represents every
 permitted game in a finite state graph that includes the method's remembered
 state, and it checks compliance with the written rules: their order,
@@ -128,10 +131,10 @@ The procedures are written to be human-readable and human-understandable.
 They provide explicit steps for human play. Reader feedback is welcome and
 may inform future versions.
 
-The verification is computational over a finite, stated domain; it is not a
-proof checked by a proof assistant. Its justification includes the reading
-of natural-language instructions, the supplied models and the checking
-programs, which we describe explicitly.
+The graph verification covers all three procedures over a finite domain.
+KRK half-board also has a compiler-trusted proof in Lean
+(Section~\ref{sec:lean-half}). In each case the connection to the
+written instructions depends on the reading embodied in the model.
 
 \section{Related work}
 \label{sec:related}
@@ -193,10 +196,9 @@ Third, the framework checks compliance with the text's structure (rule
 priorities, named continuations, phase exits and permitted endings) and
 tests that interpretation with separately written instruction models and
 with independent instruction-first reviews. Fourth, it covers three
-procedures, including one for KQK. Their approach gives a stronger
-guarantee for its formal strategy: proof-assistant checking and, for the
-generalised strategy, every board size from $4 \times 4$, which our computational verification on the $8 \times 8$
-board does not provide. \todo{survey verified strategies for other
+procedures, including one for KQK. Their formal result for the
+generalised strategy covers every board size from $4 \times 4$.
+Our results concern the $8 \times 8$ board. \todo{survey verified strategies for other
 elementary endgames, including KQK, before any further novelty statement.}
 
 \paragraph{Concrete moves and prescribed endings.}
@@ -438,7 +440,10 @@ edges are every White move the instructions permit (all tied candidates,
 not one) followed by every legal Black reply, leading to the successor
 node with the updated memory.
 
-The roots are all legal positions of the material with White to move:
+The roots are all legal placements of the material with White to move,
+no castling rights and the half-move clock at zero. For example, White
+Ke1 and Rh1 against Black Ke8 is counted once, with castling unavailable.
+The resulting counts are
 175{,}168 for KRK and 144{,}508 for KQK. A node is \emph{mating} when every
 permitted White move either delivers checkmate or leads, under every legal
 Black reply, to a mating node. Its value is the length of the longest
@@ -610,10 +615,10 @@ check. All six reviews used identical runtime source files. On 19 November
 milestone, with this version caveat. Later companion examples are
 explanatory material, not part of those instruction-first inputs.
 
-For the two KRK procedures the reviewed text is the text of the appendix:
-apart from the exit-state clarification in the starred inputs, the four
-instruction excerpts are identical to the current ones, and the KRK
-controller source is unchanged since the reviews.
+For both KRK procedures the appendix makes explicit the exclusion of
+castling rights used in the reviewed measurements. The starred inputs
+also preceded the exit-state clarification. The KRK controller source is
+unchanged since the reviews.
 
 KQK Knight Follow changed three times after its two reviews. On 23
 November 2026 the \emph{support mating square} became one square per corner,
@@ -667,6 +672,35 @@ challenged each other's work. Findings from these exchanges led to the
 continuation, phase-exit, board-history and rejection-control layers.
 These development reviews are code-aware and are distinct from the
 independent instruction-first reviews above.
+
+\subsection{A Lean proof for KRK half-board}
+\label{sec:lean-half}
+
+The Lean formalisation defines legal KRK moves and the moves permitted by
+the half-board instructions. It constructs its own table from these
+definitions. One theorem counts 175{,}168 legal starts. Another shows that
+from each start every permitted White move is legal and either checkmates
+or leaves the rook safe, with at least one legal Black reply. Every reply
+then leads to a smaller remaining bound. Induction gives mate within
+37 White moves. From White Ka1 and Rc1 against Black Kb3, Lean checks
+a permitted game ending with \mbox{37.~Rh7\#}. This establishes sharpness.
+
+A separate theorem counts a chess position by its three piece squares and
+the side to move, beginning with the starting position's first occurrence.
+The method can remember different instructions on two visits to that same
+position. To bound the number of visits, the proof assigns a height to
+each board, side and stage of play. It checks a strict decrease on every
+permitted half-move. A game can pass from its opening stage to only one
+continuation (rank play, file play or one of the two corner manoeuvres).
+The same position therefore occurs at most once in each of at most two
+stages, even when Black is to move.
+
+The count and the two exhaustive certificates use compiled evaluation
+(\texttt{native\_decide}) and trust Lean's compiler and its C toolchain
+along with the kernel. The kernel checks the replay of the 37-move witness
+without compiled evaluation. The rank and file prose was compared with the
+formal definitions; Lean implements file play by transposing rank play.
+The sources are in \texttt{proof/} at commit \texttt{b23eb4f2} (Lean 4.36.0).
 
 \section{Results}
 \label{sec:results}
@@ -774,17 +808,14 @@ every rule label must match the rule the controller applies.
   rule, as in the Rc7 example in Section~\ref{sec:related}. This keeps move
   selection within the stated geometric rules and prescribed manoeuvres.
   \todo{cite a published source for the KQK maximum of 10.}
-\item \textbf{Verification.} The result is exhaustive computation over a
-  finite domain, with the interpretation of the natural-language text
-  supported by models, focused tests and independent reviews. It is not a
-  proof checked by a proof assistant, and we give no pen-and-paper argument
-  for why each procedure always reaches mate: the guarantee rests on the
-  computation. Formalising the procedures in a proof
-  assistant, as has been done for a KRK strategy~\cite{janicic2019}, is
-  possible future work.
+\item \textbf{Verification.} All three guarantees have exhaustive graph
+  checks. The full-domain Lean proof covers KRK half-board. For KRK
+  quarter-board, the first Lean theorem covers phase five from the
+  16 legal target-cage placements, with mate in at most two White moves.
+  The earlier phases remain to be formalised. The evidence for KQK
+  Knight Follow comes from its graph and instruction checks.
 \item \textbf{Domain.} The domain is every legal position of the material
-  with White to move and the half-move clock at zero. Starting positions
-  with Black to move are not covered.
+  with White to move, no castling rights and the half-move clock at zero.
 \end{itemize}
 
 \section{Availability and reproducibility}
@@ -814,6 +845,9 @@ This work used generative AI substantially. Codex (OpenAI) and Claude Code
 (Anthropic) assisted in developing the instructions under the author's
 direction, implemented the controllers and verification tools, reviewed
 each other's work, and drafted parts of this text, including this draft.
+Claude Code formalised the half-board mating bound in Lean. Codex checked
+the implementation against the instructions and formalised the repetition
+theorem, the sharpness witness and the quarter-board finishing phase.
 Grok (xAI) and Gemini (Google) were used as independent instruction-first
 reviewers. The author decided every adopted rule and takes responsibility
 for the content. AI systems are not authors. \todo{complete per the

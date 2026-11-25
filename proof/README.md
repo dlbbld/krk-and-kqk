@@ -1,10 +1,9 @@
-# Proof-system backup for KRK half-board: proof of concept
+# Lean verification of the KRK methods
 
-**Status: development experiment. A first proof exists since 2026-11-25.**
-It is a proof of concept, not project evidence. Codex reviewed it once, at
-commit `63c1ec4`, and its two findings are corrected here; see
-[Review](#review). The project's statement that its verification is not
-proof-assistant certified stays as it is until Daniel decides otherwise.
+**Development draft, Lean 4.36.0.** The paper reports the half-board result
+at source commit `b23eb4f2`. The initial [review](#review) covered the
+earlier mating proof at `63c1ec4`. Quarter-board verification starts with
+the finishing phase.
 
 Daniel asked whether the KRK half-board mating guarantee can also be proved
 in a proof system, as an independent backup to the exhaustive graph check.
@@ -47,7 +46,43 @@ one stands for a computation run as compiled code. The proof therefore
 trusts Lean's compiler and the C compiler shipped with Lean, in addition to
 Lean's kernel.
 
-## The files
+## Repetition, sharpness and the quarter-board finish
+
+[History.lean](History.lean) represents a game by legal Black replies and
+permitted White moves, one half-move at a time. Its certificate covers every
+legal start and is closed under every continuation. Each half-move strictly
+decreases a height depending only on the pieces, side to move and stage.
+An opening can lead to ordinary rank or file play, or to one of the two
+phase-zero manoeuvres. Once entered, that stage is kept.
+[HistoryTheorem.lean](HistoryTheorem.lean) proves that three ordered visits
+on one path cannot all have the same pieces and side to move. Two equal
+positions within one stage would have the same height. A game visits at
+most two stages. The initial board and positions with Black to move,
+including the final mating position, are part of the path. The certificate
+is evaluated in [HistoryCertificate.lean](HistoryCertificate.lean) by
+`native_decide`.
+
+[HalfWitness.lean](HalfWitness.lean) replays all 73 half-moves of a game
+from Ka1/Rc1 against Kb3, ending with 37.Rh7#. Every step is checked against
+the same method and Black reply definitions. The kernel checks this witness
+without a native computation axiom. Together with the upper bound, this
+establishes that 37 is the exact worst case.
+
+[QuarterFinish.lean](QuarterFinish.lean) derives the target cages from
+the quarter-board definitions and implements 5.R1–5.F2, keeping the axis
+through the waiting move. [QuarterTheorem.lean](QuarterTheorem.lean)
+counts 16 legal target-cage starts and proves mate in one or two White
+moves from every one. The certificate checks the waiting move's uniqueness
+and legality, rook safety, the existence of a Black reply and mate after
+every reply. Reaching a target cage or an earlier prescribed mate from
+other starts remains open for the quarter-board formalisation.
+
+A clean native Windows build of the pinned source passed with Lean 4.36.0.
+Two rejection checks used a disposable copy: replacing every history height
+by zero made the repetition certificate fail, and changing the witness's
+last move from g7h7 to g7g6 made the kernel reject the replay.
+
+## The files for the original mating proof
 
 | file | holds |
 | --- | --- |
@@ -158,23 +193,20 @@ kernel-only proof is out of reach. Other forms may exist; see below.
 
 ## What the proof does not cover
 
-- **The step from the prose to Lean.** [Method.lean](Method.lean) and
-  [Chess.lean](Chess.lean) must still be compared with the instructions and
-  the laws of chess by a reader. The graph comparison supports them but
-  both sides could share a misreading.
-- **Draw claims.** Threefold repetition is not modelled in Lean. The
-  fifty-move rule cannot apply within 37 White moves from a halfmove clock
-  of zero.
-- **That 37 is reached.** The diagnostics report 60 starts with exactly 37,
-  among them Ka1, Rc1 against Kb3. The theorem states only the upper bound.
+- **The step from the prose to Lean.** Agreement with the prose is a
+  reading judgment. The review included both the rank and file instructions.
+- **Prior history.** The starting position counts as the first occurrence.
+  The fifty-move rule cannot apply within 37 White moves from a halfmove
+  clock of zero.
 - **Castling rights.** Starts in which White may still castle are outside
   the domain.
-- **The other methods.** Only KRK half-board is covered.
+- **The other methods.** The full-domain mating theorem covers half-board.
+  Quarter-board has a theorem for its target-cage finish.
 
 The build compiles the Lean modules to a shared library
-(`precompileModules`). If that fails on some computer, remove the
-`precompileModules` line from [lakefile.toml](lakefile.toml): the same proof
-then builds in about 22 minutes, as measured above.
+(`precompileModules`). The earlier 22-minute fallback timing was for
+`lake build Theorem` with that line removed. It predates the history and
+quarter-board targets.
 
 ## Review
 
@@ -217,8 +249,8 @@ In this directory:
 lake build
 ```
 
-builds the probe, the method and the theorem, and prints the axioms the
-theorem depends on.
+builds the count, mating, repetition, sharpness and quarter-board finishing
+theorems. It prints the axiom dependencies of the main results.
 
 ```
 lake build Stats
@@ -247,12 +279,11 @@ None of these has been decided.
    again, after any change to either.
 2. Write the file instructions and 0.2 out in Lean as the text does, and
    let Lean prove they equal the mirrored rank instructions.
-3. State the theorem over a structure with readable names in place of the
-   three square numbers, and state that 37 is reached.
-4. Add threefold repetition.
-5. Try a kernel-only form: for example binary numbers and a table stored as
+3. State the half-board mating theorem over a structure with readable names
+   in place of the three square numbers.
+4. Try a kernel-only form: for example binary numbers and a table stored as
    a literal, checked in pieces. Whether this fits in memory is unknown.
-6. Add lemmas a player would recognise, as in the route below.
+5. Add lemmas a player would recognise, as in the route below.
 
 ## Routes that were considered
 
