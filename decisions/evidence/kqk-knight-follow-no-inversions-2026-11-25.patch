@@ -1,0 +1,31 @@
+--- a/src/kqk/knight_follow.rs
++++ b/src/kqk/knight_follow.rs
+@@ -289,28 +289,6 @@
+             .collect::<Vec<_>>();
+         return (Rule::F1, final_moves);
+     }
+-    if knight_distance(queen, black) {
+-        if matches!(rank_of(queen), 0 | 7) {
+-            let moves = legal
+-                .iter()
+-                .copied()
+-                .filter(|&(k, q)| {
+-                    k == king && file_of(q) == file_of(queen) && knight_distance(q, black)
+-                })
+-                .collect();
+-            return (Rule::F2, moves);
+-        }
+-        if matches!(file_of(queen), 0 | 7) {
+-            let moves = legal
+-                .iter()
+-                .copied()
+-                .filter(|&(k, q)| {
+-                    k == king && rank_of(q) == rank_of(queen) && knight_distance(q, black)
+-                })
+-                .collect();
+-            return (Rule::F3, moves);
+-        }
+-    }
+     let queen_moves = cage_moves(king, queen, black, false, legal)
+         .iter()
+         .filter(|c| knight_distance(c.square, black))

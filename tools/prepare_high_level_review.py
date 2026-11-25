@@ -37,6 +37,7 @@ class Packet:
     hide_numbers: tuple       # measured whole numbers of earlier or other variants
     hide_decimals: tuple      # first digits of their measured means
     longest: str = ''         # the companion's longest-defence game, if it shows one
+    hidden_counts: tuple = ()  # measured counts also hidden in longest-defence material
 
 
 PACKETS = (
@@ -49,9 +50,10 @@ PACKETS = (
            ('### Verification and scope',), (),
            ('33',), ('24.95', '25.03', '25.04', '24.26', '24.07'),
            'krk-quarter-illustrated-longest.pgn'),
-    # The Knight Follow document has no section that reports measurements.
     Packet('kqk-knight-follow', 'kqk-knight-follow', 'kqk-knight-follow-illustrated-',
-           (), (), ('33',), ('15.15',), 'kqk-knight-follow-illustrated-longest.pgn'),
+           (), (('It applies to **192**', 'of the legal starting\npositions.'),),
+           ('33',), ('15.15',), 'kqk-knight-follow-illustrated-longest.pgn',
+           hidden_counts=('192',)),
 )
 
 
@@ -117,10 +119,10 @@ def hidden_patterns(measured, packet, longest=False):
     """Text forms of the author's measured figures that must not reach the reviewer.
 
     With `longest`, those that must not appear in the longest-defence text:
-    the number of starts and the means, not the whole numbers.
+    the start total, other hidden counts and the means.
     """
     starts, mean = measured['starts'], measured['mean']
-    numbers = [f'{starts:,}', str(starts)]
+    numbers = [f'{starts:,}', str(starts), *packet.hidden_counts]
     if not longest:
         numbers += [str(measured['maximum']), *packet.hide_numbers]
     decimals = [mean[:mean.index('.') + 3], *packet.hide_decimals]
@@ -137,6 +139,9 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
     for first, last in packet.removed_spans:
         text = remove_span(text, first, last)
     text = rewrite_links(text, {f'illustrated/{packet.companion}.md': 'companion/companion.md'})
+    image_links = {target for image, _, target in LINK.findall(companion_source) if image}
+    images = {name: data for name, data in images.items()
+              if f'images/{packet.companion}/{name}' in image_links}
     companion_targets = {f'../{method.source}': '../method.md'}
     companion_targets.update({f'images/{packet.companion}/{name}': f'images/{name}' for name in images})
     companion_targets.update({f'../examples/{name}': f'games/{name}' for name in games})

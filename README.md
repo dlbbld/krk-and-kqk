@@ -86,8 +86,9 @@ before king approach, now 2.R7/2.F7, and the wait, now 2.R8/2.F8. The maximum
 falls to 26 and the mean to 11.771
 ([record](decisions/kqk-half-knight-queen-move-2026-11-02.md)).
 
-Queen quarter-board and the knight follow also have no phase zero since
-2026-10-27; phase one handles those starts.
+Queen quarter-board handles its former phase-zero starts in phase one.
+Knight Follow begins with the once-only corner mate (0.1), adopted on
+2026-11-25.
 
 Source comments identify the relevant rules, explain state and clarify technical
 invariants. The method documents contain the instructions, explanations and
@@ -225,14 +226,14 @@ than the current core. See the [KRK half-board switching comparison](decisions/k
 for the means, the 0.6.0 baseline and the experimental combination, and the
 [decision record](decisions/krk-half-wording-and-switch-removal-2026-11-12.md).
 
-On this development branch, Knight Follow phase two now makes one maximum
-quarter cage shrink instead of using its former rules K1–K3. Its separate
+On 2026-10-27, Knight Follow replaced its former rules K1–K3 with one
+maximum quarter cage shrink in phase two. Its separate
 [adoption verification](decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
-confirmed a 33-move maximum for that version. The revised king walk in 4.1
-now gives a 32-move maximum and a mean of 14.725 White moves over the longest
+confirmed a 33-move maximum for that version. The king walk adopted on 2026-11-05
+then gave a 32-move maximum and a mean of 14.725 White moves over the longest
 game from each start. See the [king walk verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md).
-Since 2026-11-23 our king goes to one support mating square per corner, two
-diagonal steps from it (c6 for corner a8). This gives a 31-move maximum and
+On 2026-11-23 the method adopted one support mating square per corner, two
+diagonal steps from it (c6 for corner a8). That revision gave a 31-move maximum and
 a mean of 14.048 White moves; the table above keeps the 0.7.0 figures. See
 the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
 Since 2026-11-24 one rule, 3.4 Follow, moves the queen to a square at knight

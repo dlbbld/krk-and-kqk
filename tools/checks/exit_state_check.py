@@ -109,6 +109,11 @@ def kqk_one_line(p):
     return c is not None and (c[1] == 1 or c[2] == 1)
 
 
+def knight_follow_valid_cage(p):
+    c = quarter_cage(p)
+    return c is not None and c[3] not in (4, 6)
+
+
 def kqk_final(p):
     """A one-line cage with the queen on its cage lock square."""
     c = quarter_cage(p)
@@ -221,10 +226,10 @@ RESULTS = {
     # move or by the queen's own last move.
     "kqk-knight-follow": {
         "0": ("checkmate", MATE),
-        "1": ("a valid quarter cage", lambda e, w, p: kqk_cage(p) is not None),
+        "1": ("a valid quarter cage", lambda e, w, p: knight_follow_valid_cage(p)),
         "2": ("a valid quarter cage with the queen at knight distance after Black's move, "
               "or reached by the queen's last move",
-              lambda e, w, p: kqk_cage(p) is not None and (knight_distance(p) or knight_distance(w))),
+              lambda e, w, p: knight_follow_valid_cage(p) and (knight_distance(p) or knight_distance(w))),
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
     },

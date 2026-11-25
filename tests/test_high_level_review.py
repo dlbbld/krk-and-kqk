@@ -131,7 +131,8 @@ class KrkHalfPacket(unittest.TestCase):
         self.assertEqual(text, {'prompt.md', 'method.md', 'companion/companion.md'}
                          | {'companion/games/' + name for name in self.games})
         self.assertEqual({name for name in files if name.endswith('.svg')},
-                         {'companion/images/' + name for name in self.images})
+                         {'companion/images/' + name for name in self.images
+                          if f'](images/krk-half-board/{name})' in self.companion})
 
     def test_the_instructions_are_unchanged(self):
         def instructions(text):
@@ -224,6 +225,17 @@ class LongestDefenceAllowance(unittest.TestCase):
             source['games'][other] += f"\n{{ Mate follows after {measured['maximum']} moves. }}\n".encode()
             with self.assertRaises(ValueError, msg=key):
                 prepare.packet_files(**source)
+
+    def test_knight_follow_hides_the_corner_count_and_omits_retired_images(self):
+        source = self.sources('kqk-knight-follow')
+        source['images']['retired.svg'] = b'<svg/>'
+        files = prepare.packet_files(**source)
+        self.assertNotIn(b'192', files['method.md'])
+        self.assertNotIn('companion/images/retired.svg', files)
+        self.assertIn('companion/images/kqk-knight-follow-illustrated-corner-mate-01.svg', files)
+        source['games'][source['packet'].longest] += b'\n{ The corner mate applies to 192 starts. }\n'
+        with self.assertRaisesRegex(ValueError, '192'):
+            prepare.packet_files(**source)
 
     def test_starts_and_mean_stay_hidden_in_the_longest_defence(self):
         for key, measured in self.MEASURED.items():

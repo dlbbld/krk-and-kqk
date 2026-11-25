@@ -55,8 +55,8 @@ a corner mate as phase zero, a valid quarter cage that excludes the block
 with the queen diagonally next to its corner, and a phase two that
 establishes knight distance in place of the one largest shrink. This changes
 permitted moves. Gemini's and Grok's Knight Follow reviews do not cover
-phase zero, the changed definition or phase two; the independent AI review of
-the changed instructions has to cover them.
+phase zero, the revised phase-one build and its exit, the changed cage
+definition or phase two. The next instruction-first review must cover them.
 
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and

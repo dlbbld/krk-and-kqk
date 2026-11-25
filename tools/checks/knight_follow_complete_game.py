@@ -110,7 +110,7 @@ def main():
     result = dict(passed=True, runtime_source_identity=source_digest(), white_moves=len(white),
                   initial_construction_unavailable=True, first_move_to_king_free_edge_file=True,
                   corner_move_needed=False, first_cage_move=2, knight_distance_move=3,
-                  edge_file_inversions=1, inversion_files=['a'], following_moves=3,
+                  edge_file_inversions=1, inversion_files=['a'], following_moves=len(follows),
                   king_waiting_move=4, knight_distance_regained_move=8,
                   written_model_replay_passed=True, target_cage_mate_labels_depend_on_continuation=True,
                   final_king_route=[chess.square_name(s) for s in route],

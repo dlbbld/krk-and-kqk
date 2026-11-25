@@ -63,9 +63,9 @@ With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflate
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
-with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`), rebuilt on 2026-11-25 after Knight Follow's change of that
-day. All three result rows are measured at source commit `b18c781`, runtime
+with pdfLaTeX and BibTeX from the paper sources (`main.tex`, `references.bib`,
+`generated/` and `figures/`). The 2026-11-25 copy identifies the edition of
+Knight Follow phase one used in the two instruction-first reviews. All three result rows are measured at source commit `b18c781`, runtime
 identity `c2ae5cb5aed561e8`: longest lines of 37, 36 and 31 White moves,
 means of 18.14, 24.91 and 14.38. The revision pass of 2026-11-24 added the per-method coverage table, the
 account of what the six reviews cover after Knight Follow's change of
@@ -122,8 +122,11 @@ evidence assessment.
 
 ## Instructions for printing
 
-[Three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
-contains each method up to, but not including, its explanations. Rebuild with
+The [older three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
+still prints Knight Follow's previous support squares and shrink rule. For the
+current instructions, print appendices A–C of the [paper PDF](../output/pdf/paper-draft.pdf).
+Knight Follow is in appendix C.
+Rebuild the separate instruction PDF with
 `python tools/build_playing_instructions_pdf.py`. The printing copy uses Aptos
 for body text and list numbers, and Aptos Display for headings, with embedded
 font subsets. The builder finds the installed Office cloud fonts on Windows.

@@ -178,6 +178,21 @@ they verify is replaced by this decision.
 Not rebuilt: `output/pdf/three-methods-playing-instructions.pdf`, which needs
 a font the iMac lacks.
 
+## Book follow-up on the edge inversions
+
+The book's count for play without edge inversions was measured again after
+the change to phases zero through two. In this experiment, omitting 3.2 and
+3.3 lets an edge position fall through to ordinary following and the king
+wait. Of 144,508 starts, 91,256 still guarantee mate and 53,252 lose the
+guarantee. The four-move repetition in the book illustrates one such start.
+
+To reproduce the measurement, apply the [experiment patch](evidence/kqk-knight-follow-no-inversions-2026-11-25.patch)
+to a separate checkout of `9b0217ba33f1cbfe8b2bb5bb10fc8edce4e8b0b3`.
+Build with `cargo build --release --bin kqk_daniel`. The reconstructed
+binary's `build-id` was `5f492582106dee6b`, matching the experimental
+source. Its `--knight-follow audit` produced the counts above. The adopted
+controller at the same commit has runtime identity `c2ae5cb5aed561e8`.
+
 ## Reviews
 
 Gemini's and Grok's independent reviews of Knight Follow cover the text
