@@ -1,8 +1,13 @@
 /-! Chess rules for king and rook against king (experiment, not project evidence).
 
 Squares are numbers 0..63: file + 8 * rank, with file 0 = a and rank 0 = rank 1.
-White has king and rook; Black has only the king. Castling, en passant and
-promotion cannot occur. -/
+White has king and rook; Black has only the king.
+
+A position is the three squares and nothing else: it carries no castling
+rights, and castling is not among White's moves. This matches the project's
+domain, which starts without castling rights. With rights, a king on e1 and
+a rook on a1 or h1 could castle; such starts are outside this proof.
+Without pawns, en passant and promotion cannot occur. -/
 
 def fileOf (s : Nat) : Nat := s % 8
 def rankOf (s : Nat) : Nat := s / 8

@@ -64,6 +64,13 @@ theorem allBelow_spec (f : Nat → Bool) :
     · subst hin; exact h.1
     · exact ih h.2 i (by omega)
 
+/-- How many numbers below `n` satisfy `f`. -/
+def countBelow (f : Nat → Bool) (n : Nat) : Nat := go n 0
+where
+  go : Nat → Nat → Nat
+    | 0, acc => acc
+    | k + 1, acc => go k (if f k then acc + 1 else acc)
+
 /-- The bound on White's moves. -/
 def bound : Nat := 37
 

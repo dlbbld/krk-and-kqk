@@ -4,6 +4,12 @@ import Table
 project evidence). `native_decide` runs the check as compiled code, so this
 proof trusts Lean's compiler in addition to its kernel. -/
 
+/-- The theorem below covers 175,168 positions: the placements that
+`wtmLegal` accepts. Each placement of three pieces on 64 squares has one
+number below `boards`. -/
+theorem legal_start_count :
+    countBelow (fun p => wtmLegal (dec p).pos) boards = 175168 := by native_decide
+
 theorem table_certified : certified (computeTable ()) = true := by native_decide
 
 /-- From every legal position with White to move, every game played by the

@@ -1,11 +1,10 @@
 # Proof-system backup for KRK half-board: proof of concept
 
 **Status: development experiment. A first proof exists since 2026-11-25.**
-It is a proof of concept, not project evidence. It has not been reviewed,
-and its Lean definitions have not been compared with the instructions by
-anyone but the session that wrote them. The project's statement that its
-verification is not proof-assistant certified stays as it is until Daniel
-decides otherwise.
+It is a proof of concept, not project evidence. Codex reviewed it once, at
+commit `63c1ec4`, and its two findings are corrected here; see
+[Review](#review). The project's statement that its verification is not
+proof-assistant certified stays as it is until Daniel decides otherwise.
 
 Daniel asked whether the KRK half-board mating guarantee can also be proved
 in a proof system, as an independent backup to the exhaustive graph check.
@@ -37,7 +36,12 @@ move ends in checkmate within 37 White moves.
 A state is a position together with what the player remembers: the phase,
 the playing direction, and the step of a manoeuvre.
 
-Lean reports that the theorem depends on three axioms: `propext` and
+A position is three squares and nothing else. It carries no castling rights,
+which matches the project's domain. A second theorem, `legal_start_count`,
+states that `wtmLegal` accepts 175,168 placements; these are the starts the
+main theorem covers.
+
+Lean reports that the main theorem depends on three axioms: `propext` and
 `Quot.sound`, which are standard, and one `native_decide` axiom. The last
 one stands for a computation run as compiled code. The proof therefore
 trusts Lean's compiler and the C compiler shipped with Lean, in addition to
@@ -54,7 +58,7 @@ Lean's kernel.
 | [Theorem.lean](Theorem.lean) | the run of the check and the final theorem |
 | [Stats.lean](Stats.lean), [Dump.lean](Dump.lean) | diagnostics: figures, and files for the comparison below |
 | [compare_with_graph.py](compare_with_graph.py) | comparison with the project's exported graph |
-| [Probe.lean](Probe.lean), [Native.lean](Native.lean), [Kernel.lean](Kernel.lean) | the earlier feasibility probe: the count of 175,168 legal starts |
+| [Probe.lean](Probe.lean), [Native.lean](Native.lean), [Kernel.lean](Kernel.lean) | the earlier feasibility probe: the count of 175,168 with its own legality test, which no lemma links to `wtmLegal` |
 
 ## How the proof works
 
@@ -104,21 +108,37 @@ as first written.
 ## Comparison with the project's graph
 
 After the proof was built, the Lean table and moves were compared with the
-graph exported by the project's program (`krk_daniel --half graph`, build
-identity `b803a5c998ab9804`). This is a reading from one run on 2026-11-25,
-not a recorded measurement.
+graph exported by the project's program (`krk_daniel --half graph`). These
+are readings from runs on 2026-11-25, not recorded measurements. The first
+run used build identity `b803a5c998ab9804`. The run after the review used
+`c2ae5cb5aed561e8`, whose source differs only in Knight Follow; its
+half-board graph is the same apart from the identity line.
+
+A graph node that is a legal start and is also reached during play has two
+Lean states: one for starting there, one for arriving there. Both are
+compared. The first version of the comparison checked only the start state
+of such nodes; the review found this.
 
 | | project graph | Lean |
 | --- | --- | --- |
 | legal starts | 175,168 | 175,168 |
 | longest line, White moves | 37 | 37 |
+| starts with the longest line | | 60 |
 | sum of longest lines over starts | mean 18.143610705 | 3,178,180, the same mean |
-| nodes with a different move count | | 0 of 242,840 |
-| nodes with different moves, replies or next states | | 0 of 242,840, over 1,100,296 edges |
+| nodes, edges | 242,840 and 1,100,296 | |
+| nodes with two Lean states | | 70,496 |
+| Lean states compared | | 313,336, with 1,401,624 edges |
+| states with a different move count | | 0 |
+| states with different moves, replies or next states | | 0 |
 
 So the two implementations agree on every reachable state: the same
 permitted White moves, the same Black replies, the same next states and
 the same move counts.
+
+The comparison ends with negative controls. At node 14 (Ka1, Rb1 against
+Kc4; Lean states 5760 and 2102912) it lowers one move count and removes one
+edge, for each of the two states. All four alterations are reported as
+differences.
 
 ## Measurements on one computer
 
@@ -142,15 +162,49 @@ kernel-only proof is out of reach. Other forms may exist; see below.
   [Chess.lean](Chess.lean) must still be compared with the instructions and
   the laws of chess by a reader. The graph comparison supports them but
   both sides could share a misreading.
-- **Draw claims.** Threefold repetition is not modelled. The fifty-move
-  rule cannot apply within 37 White moves from a halfmove clock of zero.
-- **That 37 is reached.** The diagnostics report a start with exactly 37
-  (Ka1, Rc1 against Kb3). The theorem states only the upper bound.
+- **Draw claims.** Threefold repetition is not modelled in Lean. The
+  fifty-move rule cannot apply within 37 White moves from a halfmove clock
+  of zero.
+- **That 37 is reached.** The diagnostics report 60 starts with exactly 37,
+  among them Ka1, Rc1 against Kb3. The theorem states only the upper bound.
+- **Castling rights.** Starts in which White may still castle are outside
+  the domain.
 - **The other methods.** Only KRK half-board is covered.
-- **Windows.** The build compiles the Lean modules to a shared library
-  (`precompileModules`). This was run on Linux only. If it fails elsewhere,
-  remove the `precompileModules` line from [lakefile.toml](lakefile.toml):
-  the same proof then builds in about 22 minutes, as measured above.
+
+The build compiles the Lean modules to a shared library
+(`precompileModules`). If that fails on some computer, remove the
+`precompileModules` line from [lakefile.toml](lakefile.toml): the same proof
+then builds in about 22 minutes, as measured above.
+
+## Review
+
+Codex reviewed commit `63c1ec4` on 2026-11-25. As it reports:
+
+- It rebuilt the theorem with the same three axioms on Daniel's notebook:
+  under Ubuntu through WSL in 44 s, and with native Windows Lean in 72 s.
+  Without `precompileModules` the WSL build took 28 minutes.
+- It read `Chess.lean`, `Method.lean` and `Game.lean` against the
+  instructions, including the written file rules against the mirroring, and
+  found no change in the moves available to a player on a reachable board.
+- With the bound and theorem changed to 36 in a copy, the build failed at
+  `table_certified`.
+- The project's repetition check on the exported graph found no third visit
+  of a position on one game path, on either player's turn. This comes from
+  the graph, not from Lean. It was not repeated in the session that wrote
+  the proof.
+
+Its two findings, both corrected in this directory:
+
+- **L1.** The comparison script checked only one of the two Lean states of
+  70,496 graph nodes. It now checks both and runs negative controls.
+- **L2.** `Chess.lean` said castling cannot occur. It now says positions
+  carry no castling rights.
+
+It also noted that no lemma links the probe's count to `wtmLegal`. The
+theorem `legal_start_count` now states the count for `wtmLegal` directly.
+
+One review of a development experiment is not confirmation of a finished
+proof.
 
 ## How to run it
 
@@ -189,8 +243,8 @@ repeats the kernel-only count. It needs about 13 GB of memory.
 
 None of these has been decided.
 
-1. Have the Lean chess rules and method read against the instructions by
-   someone other than their author.
+1. Have the Lean chess rules and method read against the instructions
+   again, after any change to either.
 2. Write the file instructions and 0.2 out in Lean as the text does, and
    let Lean prove they equal the mirrored rank instructions.
 3. State the theorem over a structure with readable names in place of the
