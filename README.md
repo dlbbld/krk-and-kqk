@@ -240,6 +240,12 @@ distance, whether or not it already stands at knight distance; it replaces
 3.4 Restore knight distance and 3.5 Follow, and the king waiting move is 3.5.
 No permitted move changes. See the
 [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
+Since 2026-11-25 Knight Follow begins with a corner mate as phase zero, and
+phase two no longer shrinks the cage: it brings the queen to knight distance,
+by 2.1 at once or by 2.2 over a rank or file next to that of Black's king. A
+block with the queen diagonally next to its corner is not a valid quarter
+cage. The maximum stays at 31 White moves and the mean is 14.383. See the
+[adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
 
 The method documents above contain the current rules and examples. The
 [decision records](decisions/) retain scoped adoption checks and earlier
