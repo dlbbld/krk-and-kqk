@@ -91,3 +91,24 @@ is rebuilt with Tectonic. The book-review request names the new book commit.
 Not checked: the fonts and page layout of the rebuilt paper beyond its page
 count and text, and the Aptos printing PDF, which still shows the older rules
 as its link now says.
+
+## State of the branch tip, later on 2026-11-25
+
+Checked at `8fb42a26`, the tip after the three fixes above. Codex's latest
+Knight Follow commits on the branch are `5dee757f`, `6a5c90ee` and
+`b4ed883b`, the ones verified above; no later commit of Codex's is on the
+remote. The source is unchanged, runtime identity `c2ae5cb5aed561e8`.
+
+- `tools/live_checks.py` in a clean checkout: 34 of 34 pass.
+- `cargo fmt --check` and `cargo clippy -D warnings` are clean;
+  `cargo test --release --all-targets`: 143 pass.
+- The guides check replays 58 games and 525 White choices; the teaching-game
+  check, the document gates and the method surface check pass.
+- The Python suite: 141 pass, with the one failure it had before the
+  adoption (`tests/test_half_board_examples.py`).
+- The book: all 66 diagrams are legal positions with legal moves, the 15
+  diagrams of the complete game show exactly the moves the controller
+  permits, and both copyable games replay to mate.
+- A search of the current Knight Follow instructions, companion, book, games
+  and generated paper text finds no leftover of the shrink rule or of the
+  old rule and phase names.
