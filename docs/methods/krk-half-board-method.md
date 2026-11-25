@@ -1,7 +1,7 @@
 # The KRK half-board method
 
 We play White's king and rook against Black's king, with White to move
-in any legal position.
+in any legal position without castling rights.
 
 The KRK half-board method gives concrete instructions for choosing White's
 moves, including the mating manoeuvres. We assume that the halfmove clock

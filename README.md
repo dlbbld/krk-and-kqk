@@ -200,7 +200,7 @@ games per variant. These checks validate the implementation.
 The table below records the verified 0.7.0 candidate, runtime source identity
 `37070183f472de43`. Maximum is the longest permitted continuation
 in White moves; the mean averages each legal starting position's longest game.
-The starting halfmove clock is zero.
+The starting halfmove clock is zero. Both KRK methods assume no castling rights.
 
 | Method / variant | Mating / legal starts | Reached states | Maximum White moves | Mean per-start longest line |
 | --- | ---: | ---: | ---: | ---: |
