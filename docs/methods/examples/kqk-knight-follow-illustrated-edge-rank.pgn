@@ -6,14 +6,14 @@
 [Result "1-0"]
 [FEN "8/8/8/8/2K5/8/5k2/3Q4 w - - 0 1"]
 [SetUp "1"]
-[Source "fc46cb6b5a29dbd7"]
-[SourceCommit "1f9a719e8fa046c9a7e07aa16f2c42f645d16a9d"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
 [WhiteMoveCount "6"]
 [RulesCovered "3.2 3.4 4.1 4.2"]
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qd3
-{ [%rule 3.2] [%phase 3] Phase two is skipped because no permitted move shrinks the cage with the same corner, h8. The queen stands on an edge rank with Black's king at knight distance: invert. Qd3 moves along the queen's file to knight distance and shrinks the cage by changing its corner to h1. }
+{ [%rule 3.2] [%phase 3] Phases one and two are skipped: there is a valid quarter cage with corner h8, and the queen is already at knight distance. The queen stands on an edge rank with Black's king at knight distance: invert. Qd3 moves along the queen's file to knight distance and shrinks the cage by changing its corner to h1. }
 1... Kg1 2. Qe2
 { [%rule 3.4] [%phase 3] Restore knight distance. e2 is a queen cage lock square of h1, so this move also creates the target cage. Qf3 is also permitted. After Black's reply, continue with 4.1. }
 2... Kh1 3. Kd3

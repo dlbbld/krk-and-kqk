@@ -1,16 +1,16 @@
-[Event "Knight Follow: 2.1 shrink first, although the target cage is on the board"]
+[Event "Knight Follow: 0.1 corner mate first, although the target cage is on the board"]
 [Site "Illustrated companion; selected permitted choices"]
-[Date "2026.11.23"]
+[Date "2026.11.25"]
 [White "KQK Knight Follow method"]
 [Black "Illustrative legal replies"]
 [Result "1-0"]
 [FEN "k7/3Q4/2K5/8/8/8/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "fc46cb6b5a29dbd7"]
-[SourceCommit "1f9a719e8fa046c9a7e07aa16f2c42f645d16a9d"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
 [WhiteMoveCount "1"]
-[RulesCovered "2.1"]
+[RulesCovered "0.1"]
 
 1. Qb7#
-{ [%rule 2.1] [%phase 2] The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase two is still checked first, and its entry condition holds: Qb7, guarded by our king, makes a smaller valid quarter cage with the same corner. 2.1 plays it: checkmate. The target cage skips phase three only after phase two has been played or skipped. }
+{ [%rule 0.1] [%phase 0] The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase zero is still checked first, and its entry condition holds: Black's king is in a corner, our king guards b7, the square diagonally next to that corner, and the queen can move there. 0.1 plays Qb7: checkmate. Phase zero is checked at the start only; when the same position arises later in a game, phase four's 4.2 plays the same move. }
 1-0

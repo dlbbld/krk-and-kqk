@@ -38,7 +38,7 @@ EXPECTED = {
     'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
         | {f'L{i}' for i in range(1, 5)},
-    'knight-follow': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'} | {f'F{i}' for i in range(1, 6)},
+    'knight-follow': {'Z1', 'C1', 'C2', 'C3', 'A1', 'A2', 'M1', 'M2'} | {f'F{i}' for i in range(1, 6)},
     'queen-quarter': {f'B{i}' for i in range(1, 5)} | {'A1', 'R1', 'R2', 'R3', 'R4', 'R5', 'R5.2', 'M1', 'M2'}
         | {f'L{i}' for i in range(1, 5)},
     'queen-half': {f'B{i}' for i in range(1, 5)}
@@ -230,6 +230,20 @@ APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
      'f0e9dd5c9759ed2e22b347a1bf61701cec452c5042550513547f6381bbf87c86'),
     ('20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307',
      'f0e9dd5c9759ed2e22b347a1bf61701cec452c5042550513547f6381bbf87c86'),
+})
+
+# 2026-11-25: Knight Follow has the corner mate as phase zero and establishes
+# knight distance in phase two (b18c781). Only the Knight Follow games call
+# this file, and they are re-pinned to that commit together with the KRK games
+# that shared their pin. Games of the other methods keep their pins; accept
+# this exact file.
+APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
+    ('06102cfb206685573e3e5a7361a8ac55ca65b020c4c1d6ca28f57386cff8ccaf',
+     'e42eb07d4eaea8f8eec0eccbb17aeb90419f2fb5c25f2bc768c35c91fa7970f9'),
+    ('20ceae1da1a994e0b2d6a27ab9ae8de8dd4b1037dbdfa19101ccbb059fd50307',
+     'e42eb07d4eaea8f8eec0eccbb17aeb90419f2fb5c25f2bc768c35c91fa7970f9'),
+    ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
+     'e42eb07d4eaea8f8eec0eccbb17aeb90419f2fb5c25f2bc768c35c91fa7970f9'),
 })
 
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
