@@ -180,7 +180,10 @@ so it can be repeated. `--list` prints the check names that `--only` accepts.
 
 **Release 0.8.0 verification:** the
 [release verification record](decisions/release-0.8.0-verification.md) records
-the fresh checks of the versioned candidate. This development release does
+143 Rust tests, 142 Python tests, seven complete graph checks,
+2,800 sample games and 34 live checks passing for the versioned candidate,
+and the build of the [Lean proofs](proof/README.md) with their comparison
+against the exported graphs. This development release does
 not certify scientific publication readiness.
 
 **Historical release 0.7.0 verification:** the
@@ -201,8 +204,8 @@ optional KRK half-board optimization. The harness checks every exported
 state, permitted White choice and legal Black reply, and replays 400 complete
 games per variant. These checks validate the implementation.
 
-The table below records the verified 0.7.0 candidate, runtime source identity
-`37070183f472de43`. Maximum is the longest permitted continuation
+The table below records the verified 0.8.0 candidate, runtime source identity
+`c2ae5cb5aed561e8`. Maximum is the longest permitted continuation
 in White moves; the mean averages each legal starting position's longest game.
 The starting halfmove clock is zero. Both KRK methods assume no castling rights.
 
@@ -211,7 +214,7 @@ The starting halfmove clock is zero. Both KRK methods assume no castling rights.
 | KRK half-board | 175,168 / 175,168 | 242,840 | 37 | 18.143610705 |
 | KRK half-board axis-switch experiment | 175,168 / 175,168 | 241,040 | 31 | 16.770574534 |
 | KRK quarter-board | 175,168 / 175,168 | 176,672 | 36 | 24.908864633 |
-| KQK Knight Follow | 144,508 / 144,508 | 176,756 | 32 | 14.725080964 |
+| KQK Knight Follow | 144,508 / 144,508 | 195,172 | 31 | 14.382788496 |
 | KQK half-board | 144,508 / 144,508 | 202,508 | 26 | 11.771251419 |
 | KQK quarter-board | 144,508 / 144,508 | 279,368 | 30 | 13.694660503 |
 | KQK Knight Push | 144,508 / 144,508 | 293,968 | 30 | 13.021673541 |
@@ -238,7 +241,7 @@ then gave a 32-move maximum and a mean of 14.725 White moves over the longest
 game from each start. See the [king walk verification](decisions/kqk-knight-follow-king-walk-2026-11-05.md).
 On 2026-11-23 the method adopted one support mating square per corner, two
 diagonal steps from it (c6 for corner a8). That revision gave a 31-move maximum and
-a mean of 14.048 White moves; the table above keeps the 0.7.0 figures. See
+a mean of 14.048 White moves. See
 the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
 Since 2026-11-24 one rule, 3.4 Follow, moves the queen to a square at knight
 distance, whether or not it already stands at knight distance; it replaces
