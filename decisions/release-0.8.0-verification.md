@@ -97,20 +97,20 @@ inventory; `tests/test_krk_half_method_book.py` compares them with the book.
 No runtime source or method document changed. The dry run was stopped during
 its live checks and none of its results is used here.
 
-## Not rebuilt
+## Paper PDF
 
-No PDF was rebuilt for this release. The machine has no LaTeX. The paper draft
-in `output/pdf/` is the committed one; it reports the Lean proof for KRK
-half-board, and its coverage of the other two proofs is an open task in
-[TASKS.md](../TASKS.md).
+The verifying machine has no LaTeX and rebuilt no PDF. After the candidate,
+commit `e09a5a7` refreshed `output/pdf/paper-draft.pdf` from the current LaTeX
+draft on Daniel's computer; the LaTeX source did not change. The paper reports
+the Lean proof for KRK half-board, and its coverage of the other two proofs is
+an open task in [TASKS.md](../TASKS.md).
 
 ## Release preflight
 
 The GitHub API reported zero Actions workflows for the repository on
 2026-11-25. Repository webhooks and Zenodo settings could not be read from the
-verifying session. **Before the GitHub release is published, Daniel confirms
-that no automatic GitHub-to-Zenodo archiving is connected.** No archival
-deposit is authorized.
+verifying session. On 2026-11-25, before the merge, Daniel confirmed that
+automatic GitHub-to-Zenodo archiving is off. No archival deposit is authorized.
 
 After this candidate, only release evidence and documentation may change.
 Before tagging, rerun the documentation gate on the final merge commit and
