@@ -104,7 +104,7 @@ pre {overflow-wrap:anywhere}
 <p>This book assumes you know the rules of chess. The four diagrams below show separate examples. After the lessons, a <a href="#reference">playing guide</a> brings the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate.</p>
 <p class="legend-title">Reading the diagrams</p>
 <p>Orange arrows show White’s moves. Blue arrows show Black’s replies. An orange cross marks a square where the rook could be captured. The shaded area is the cage. Where an amber line marks the fence, it shows the rank or file the rook controls.</p>
-<p>A light bulb marks an optional explanation. You can follow the playing lessons first and return to it whenever you want to see why a move works.</p>
+<p>A light bulb marks an optional explanation. A bookmark marks something to remember during play.</p>
 <p class="key-line">In the moves, K means king, R means rook, + means check, # means mate and x means capture. An ellipsis, as in …Kd6, marks Black’s move.</p>
 <div class="grid">
 <figure data-pos="c3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kc3 and Rh5 against Kc6</span>The rook controls the amber fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
@@ -116,7 +116,7 @@ pre {overflow-wrap:anywhere}
 <p class="tip-title">How it works · How long does mate take?</p>
 <p>A computer checked all <strong>175,168 legal starting positions</strong> with White to move, no castling rights and the fifty-move count at zero. Following the method, White gives mate from every one of them. The longest game takes <strong>37 White moves</strong>.</p>
 <p>How long can Black hold out from a given position? For each start, the check followed every move the method allows White and every legal reply for Black, and kept the longest game. Averaging those lengths, with each start counted once, gives <strong>18.14 White moves</strong>.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/blob/41d3289c559a122565693b1267654262deeb43e3/docs/methods/krk-half-board-method.md#measurements-and-source-status">Read the measurements in the KRK half-board method instructions.</a></p>
+<p><a href="https://github.com/dlbbld/krk-and-kqk/blob/50e15d3b5c856102269f6ab6964eaf8acab80592/docs/methods/krk-half-board-method.md#measurements-and-source-status">Read the measurements in the KRK half-board method instructions.</a></p>
 </div>
 </section>
 <article class="chapter" aria-labelledby="chapter-idea">
@@ -218,7 +218,7 @@ pre {overflow-wrap:anywhere}
 <h2 id="chapter-begin">Before the first move</h2>
 <section id="entry"><h3>What does the starting position need?</h3>
 <p>In about half of all legal starting positions, a rook fence is already in place and White can start cage play. In nearly half, White builds a cage with the first rook move. About 3% need some preparation. There is also a very rare corner start where three rook moves finish the game.</p>
-<p>On your first turn, look for the <a href="#zero">rare corner start</a>. Otherwise, if the rook already separates the kings, use that fence. If there is no fence, try the <a href="#build">direct cage build</a>. If that is blocked, use the <a href="#multi-step">multi-step cage build</a>.</p><div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Counting the starts</p><p>The method was checked from every legal starting position with White to move and the fifty-move count at zero. Of those 175,168 positions, 87,800 go straight to cage play, 82,404 allow a direct cage build, 4,908 need a multi-step cage build and 56 have the rare corner start. Each board position is counted once.</p><p><a href="https://github.com/dlbbld/krk-and-kqk/blob/41d3289c559a122565693b1267654262deeb43e3/docs/methods/krk-half-board-method.md#playing-instructions">Read the starting conditions in the KRK half-board method instructions.</a></p></div>
+<p>On your first turn, look for the <a href="#zero">rare corner start</a>. Otherwise, if the rook already separates the kings, use that fence. If there is no fence, try the <a href="#build">direct cage build</a>. If that is blocked, use the <a href="#multi-step">multi-step cage build</a>.</p><div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Counting the starts</p><p>The method was checked from every legal starting position with White to move and the fifty-move count at zero. Of those 175,168 positions, 87,800 go straight to cage play, 82,404 allow a direct cage build, 4,908 need a multi-step cage build and 56 have the rare corner start. Each board position is counted once.</p><p><a href="https://github.com/dlbbld/krk-and-kqk/blob/50e15d3b5c856102269f6ab6964eaf8acab80592/docs/methods/krk-half-board-method.md#playing-instructions">Read the starting conditions in the KRK half-board method instructions.</a></p></div>
 </section>
 <section id="zero"><h3>Rare corner start</h3>
 <p>Black’s king stands in a corner and the kings are in opposition, with one square between them. If they share a file, look for the rook on the neighbouring file. If they share a rank, look for it on the neighbouring rank. Every escape is already covered. White’s first rook move opens one square for Black. The rook then waits and gives mate. In other starting positions, look for a cage.</p>
@@ -320,12 +320,12 @@ pre {overflow-wrap:anywhere}
 <li><strong>Approach.</strong> Find the knight’s-move target across the fence, with the short leg towards the centre (see the <a href="#approach">rank</a> and <a href="#file">file</a> diagrams). Step towards it along a shared rank or file, diagonally otherwise.</li>
 <li><strong>Already there?</strong> Wait with the rook along the fence at the end farthest from Black, or one square inward if already there.</li>
 </ol>
-<p><strong>Lost your place?</strong> With all three pieces still on the board and White to move in a legal position, start again at the top. In a game already under way, the fifty-move count continues.</p>
+<p><strong>If you miss a step.</strong> After Black replies, if the game is still in progress and you still have your rook, you can treat the board as a new starting position and read this guide from the top. For example, if only a rank cage is present and the rare corner start does not apply, you go straight to rank play. Recovering within an interrupted phase is outside the scope of this guide. The fifty-move count continues, and earlier positions still count towards a draw by repetition. If you have at least 37 of your moves left before the fifty-move limit, even the longest restart fits. With fewer moves left, you may still have time to mate, depending on the position and how you and Black play.</p>
 <p><a href="#practice">Practice</a> · <a href="#file-reference">File play</a> · <a href="#test">A friendly test</a></p>
 <div class="why"><svg class="bulb" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><p class="tip-title">How it works · How do we know the method gives mate?</p>
-<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/384146f1a3c23de0479439bc4805d473042ce240/docs/methods/krk-half-board-method.md#playing-instructions">formal KRK half-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after Black comes forward into the mate trap, the rook still owes its waiting move.</p>
+<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/50e15d3b5c856102269f6ab6964eaf8acab80592/docs/methods/krk-half-board-method.md#playing-instructions">formal KRK half-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after Black comes forward into the mate trap, the rook still owes its waiting move.</p>
 <p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/384146f1a3c23de0479439bc4805d473042ce240">Explore this version of the project</a> or read the <a href="../krk-half-board-method.md">local copy of the instructions</a>.</p></div>
+<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/50e15d3b5c856102269f6ab6964eaf8acab80592">Explore this version of the project</a> or read the <a href="../krk-half-board-method.md">local copy of the instructions</a>.</p></div>
 </section>
 </article>
 <article class="chapter" aria-labelledby="chapter-rank-game">
@@ -527,37 +527,6 @@ Kh8 10. Kf6 { Approach with the king } 10... Kh7 11. Rg2 { Wait with the rook } 
 <section id="longest"><h3>The same start in 37 and 47 moves</h3>
 <p>Both games start with White Ka1 and Rc1 against Kb3. Both begin <strong>1.Rc8 Kb4 2.Rc2 Kb3</strong> and use a rank cage throughout cage play. The earlier method shown here waits for opposition before a checking advance. The current method also permits the mate-trap check under its stated conditions. Black can choose different defences against the two procedures.</p>
 <p>Each game below attains its method’s maximum over all 175,168 legal White-to-move starts with a fresh fifty-move count. Expand either score and copy from the Event header through the result to replay it. The comments describe what White is doing.</p>
-<details class="score"><summary>Current method · 37 White moves · rank-play PGN</summary><pre id="pgn">[Event "KRK half-board, current method, 37 moves in rank play"]
-[Site "?"]
-[Date "????.??.??"]
-[Round "?"]
-[White "Fixed-direction KRK method"]
-[Black "Longest defence"]
-[Result "1-0"]
-[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
-[SetUp "1"]
-
-1. Rc8 { Reach a king-free edge } 1... Kb4 2. Rc2 { Build the first cage } 2... Kb3 3. Rh2
-{ Move the rook out of attack } 3... Kc3 4. Kb1 { Approach with the king } 4... Kd3 5. Kc1
-{ Approach with the king } 5... Ke3 6. Kd1 { Approach with the king } 6... Kf3 7. Ke1
-{ Approach with the king } 7... Kg4 8. Ra2
-{ Move away from the attacked tightening square } 8... Kf3 9. Rb2 { Wait with the rook }
-9... Ke4 10. Rb3 { Tighten the cage } 10... Kd4 11. Ke2 { Approach with the king } 11...
-Kc5 12. Rh3 { Move away from the attacked tightening square } 12... Kd4 13. Rg3
-{ Wait with the rook } 13... Kc4 14. Kd2 { Approach with the king } 14... Kd5 15. Rg4
-{ Tighten the cage } 15... Ke5 16. Kd3 { Approach with the king } 16... Kf6 17. Ra4
-{ Move away from the attacked tightening square } 17... Kg5 18. Ke3
-{ Approach with the king } 18... Kf5 19. Rb4 { Wait with the rook } 19... Ke6 20. Rb5
-{ Tighten the cage } 20... Kd6 21. Ke4 { Approach with the king } 21... Kc7 22. Rh5
-{ Move away from the attacked tightening square } 22... Kd6 23. Rg5 { Wait with the rook }
-23... Kc6 24. Kd4 { Approach with the king } 24... Kd7 25. Rg6 { Tighten the cage } 25...
-Ke7 26. Kd5 { Approach with the king } 26... Kf8 27. Ra6
-{ Move away from the attacked tightening square } 27... Kg7 28. Ke5
-{ Approach with the king } 28... Kf7 29. Rb6 { Wait with the rook } 29... Ke8 30. Rb7
-{ Tighten the cage } 30... Kd8 31. Ke6 { Approach with the king } 31... Kc8 32. Rh7
-{ Move the rook out of attack } 32... Kd8 33. Rg7 { Wait with the rook } 33... Kc8 34. Kd6
-{ Approach with the king } 34... Kb8 35. Kc6 { Approach with the king } 35... Ka8 36. Kb6
-{ Approach with the king } 36... Kb8 37. Rg8# { Mate in opposition } 1-0</pre></details>
 <details class="score"><summary>Earlier method · 47 White moves · rank-play PGN</summary><pre id="old-pgn">[Event "KRK half-board, earlier method, 47 moves in rank play"]
 [Site "?"]
 [Date "????.??.??"]
@@ -594,6 +563,37 @@ Ke7 26. Kd5 { Approach with the king } 26... Kf8 27. Ra6
 { Approach with the king } 45... Ka8 46. Kb6 { Approach with the king } 46... Kb8 47. Rh8#
 { Mate in opposition } 1-0</pre></details>
 <figure class="historic" data-pos="c4 h5 a6" data-cage="rank" data-moves="c4b4"><figcaption><b>The choice on move 32</b><span class="notation">(After 31…Ka6)</span>In the game White approached with Kb4. Black retreated and soon crossed the board from c7 to h7. From this same position the mate-trap check Rh6+ keeps a retreating king on a7 or b7. See <a href="#early-check">the side-by-side comparison</a>.</figcaption></figure>
+<details class="score"><summary>Current method · 37 White moves · rank-play PGN</summary><pre id="pgn">[Event "KRK half-board, current method, 37 moves in rank play"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Fixed-direction KRK method"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
+[SetUp "1"]
+
+1. Rc8 { Reach a king-free edge } 1... Kb4 2. Rc2 { Build the first cage } 2... Kb3 3. Rh2
+{ Move the rook out of attack } 3... Kc3 4. Kb1 { Approach with the king } 4... Kd3 5. Kc1
+{ Approach with the king } 5... Ke3 6. Kd1 { Approach with the king } 6... Kf3 7. Ke1
+{ Approach with the king } 7... Kg4 8. Ra2
+{ Move away from the attacked tightening square } 8... Kf3 9. Rb2 { Wait with the rook }
+9... Ke4 10. Rb3 { Tighten the cage } 10... Kd4 11. Ke2 { Approach with the king } 11...
+Kc5 12. Rh3 { Move away from the attacked tightening square } 12... Kd4 13. Rg3
+{ Wait with the rook } 13... Kc4 14. Kd2 { Approach with the king } 14... Kd5 15. Rg4
+{ Tighten the cage } 15... Ke5 16. Kd3 { Approach with the king } 16... Kf6 17. Ra4
+{ Move away from the attacked tightening square } 17... Kg5 18. Ke3
+{ Approach with the king } 18... Kf5 19. Rb4 { Wait with the rook } 19... Ke6 20. Rb5
+{ Tighten the cage } 20... Kd6 21. Ke4 { Approach with the king } 21... Kc7 22. Rh5
+{ Move away from the attacked tightening square } 22... Kd6 23. Rg5 { Wait with the rook }
+23... Kc6 24. Kd4 { Approach with the king } 24... Kd7 25. Rg6 { Tighten the cage } 25...
+Ke7 26. Kd5 { Approach with the king } 26... Kf8 27. Ra6
+{ Move away from the attacked tightening square } 27... Kg7 28. Ke5
+{ Approach with the king } 28... Kf7 29. Rb6 { Wait with the rook } 29... Ke8 30. Rb7
+{ Tighten the cage } 30... Kd8 31. Ke6 { Approach with the king } 31... Kc8 32. Rh7
+{ Move the rook out of attack } 32... Kd8 33. Rg7 { Wait with the rook } 33... Kc8 34. Kd6
+{ Approach with the king } 34... Kb8 35. Kc6 { Approach with the king } 35... Ka8 36. Kb6
+{ Approach with the king } 36... Kb8 37. Rg8# { Mate in opposition } 1-0</pre></details>
 <small>Method and positions from the KRK and KQK project. Chess-piece artwork by Colin M. L. Burnett, via python-chess, available under the GFDL, BSD and GPL licences. This is a development draft.</small>
 </section>
 </article>
