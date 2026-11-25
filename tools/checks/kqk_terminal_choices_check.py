@@ -83,7 +83,9 @@ def audit(method):
     if method == 'queen-half':
         verify_half_wait_endings((ROOT/'docs/methods/kqk-half-board-method.md').read_text(encoding='utf-8'))
     explicit_mating_rules = {
-        'queen': {'C1', 'A1', 'M2'},
+        # Knight Follow since 2026-11-25: only the corner mate 0.1 (Z1) and
+        # 4.2 (M2) may mate; 1.1 and phase two no longer can.
+        'queen': {'Z1', 'M2'},
         'queen-push': {'C1', 'A1', 'L1', 'M2'},
         'queen-half': {'B1', 'FR4', 'FF4', 'FR5', 'FF5', 'FR8', 'FF8'},
         'queen-quarter': {'B1', 'A1', 'M2'},
