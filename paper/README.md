@@ -63,8 +63,10 @@ With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflate
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
-with pdfLaTeX and BibTeX from the paper sources (`main.tex`, `references.bib`,
-`generated/` and `figures/`). The 2026-11-25 copy identifies the edition of
+from the paper sources (`main.tex`, `references.bib`,
+`generated/` and `figures/`). The current copy was built with Tectonic on
+2026-11-25; an earlier copy of the same day was built with pdfLaTeX and
+BibTeX. The 2026-11-25 copy identifies the edition of
 Knight Follow phase one used in the two instruction-first reviews. All three result rows are measured at source commit `b18c781`, runtime
 identity `c2ae5cb5aed561e8`: longest lines of 37, 36 and 31 White moves,
 means of 18.14, 24.91 and 14.38. The revision pass of 2026-11-24 added the per-method coverage table, the
