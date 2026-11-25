@@ -1,89 +1,214 @@
-# Proof-system backup for KRK half-board: feasibility probe
+# Proof-system backup for KRK half-board: proof of concept
 
-**Status: development experiment, started and paused on 2026-11-25.**
-Nothing here is project evidence, and no proof of the method exists yet.
-The project's statement that its verification is not proof-assistant
-certified stays as it is.
+**Status: development experiment. A first proof exists since 2026-11-25.**
+It is a proof of concept, not project evidence. It has not been reviewed,
+and its Lean definitions have not been compared with the instructions by
+anyone but the session that wrote them. The project's statement that its
+verification is not proof-assistant certified stays as it is until Daniel
+decides otherwise.
 
 Daniel asked whether the KRK half-board mating guarantee can also be proved
-in a proof system, as an independent backup to the exhaustive graph check,
-and how to go about it. This directory holds what was found before the work
-was paused, so that it can be continued on another computer.
+in a proof system, as an independent backup to the exhaustive graph check.
+The answer from this experiment: yes, with a proof that trusts Lean's
+compiler; not with Lean's kernel alone in the form tried here.
 
-## The statement a proof would establish
+## What is proved
 
-From each of the 175,168 legal starting positions with White to move, every
-game in which White plays a move the instructions permit and Black plays
-any legal move ends in checkmate within 37 White moves.
+[Theorem.lean](Theorem.lean) ends with:
 
-Three things must be written in the proof system: the chess rules for king
-and rook against king, the method (rules 0.1 to 2.F7, with the remembered
-playing direction and manoeuvre step), and the proof.
+```lean
+theorem krk_half_board_mates (wk bk r : Nat) (hw : wk < 64) (hb : bk < 64) (hr : r < 64)
+    (hl : wtmLegal ⟨wk, bk, r⟩ = true) :
+    wins 37 ⟨⟨wk, bk, r⟩, .start⟩ = true
+```
 
-## What is established so far
+In words: from every legal position with White to move, every game in
+which White plays moves the instructions permit and Black plays any legal
+move ends in checkmate within 37 White moves.
 
-- **Size.** The half-board graph has 242,840 states (board plus method
-  memory) and 1,100,296 edges. The existing binary exports it in about one
-  second (`krk_daniel --half graph`; it printed build identity
-  `b803a5c998ab9804`). This is a size reading, not a recorded measurement.
-  For a proof system the domain is small.
-- **Lean 4 works on the iMac.** Version 4.36.0, installed with
-  `brew install elan-init`. No other proof tool was installed.
-- **First independent agreement.** [Probe.lean](Probe.lean) defines a legal
-  White-to-move position from the chess rules alone: three distinct squares,
-  kings not next to each other, Black's king not attacked by the rook, with
-  our king able to block the rook's line. Lean counts 175,168 such positions,
-  the project's number.
-- **Compiler-trusted check is fast.** [Native.lean](Native.lean) proves the
-  count with `native_decide` in under one second. That kind of proof trusts
-  Lean's compiler in addition to its kernel.
+`wins n s` is defined in [Game.lean](Game.lean). It holds when, in state
+`s`, the method permits at least one move, and every permitted move
 
-## The open measurement
+- is a legal chess move, and
+- either mates at once,
+- or leaves Black unable to capture the rook and not stalemated, and after
+  every Black move reaches a state with `wins (n - 1)`.
 
-[Kernel.lean](Kernel.lean) proves the same count with `decide +kernel`,
-which relies on Lean's kernel alone. The run was interrupted on 2026-11-25
-because the iMac was busy with other work; its duration is unknown.
+A state is a position together with what the player remembers: the phase,
+the playing direction, and the step of a manoeuvre.
 
-The result decides how strong the cheap proof can be. It evaluates the
-legality test on 262,144 piece placements. A complete proof would evaluate
-move generation and the method's rules on 242,840 states with about 1.1
-million edges, so it will cost more than this run; how much more is not
-yet known.
+Lean reports that the theorem depends on three axioms: `propext` and
+`Quot.sound`, which are standard, and one `native_decide` axiom. The last
+one stands for a computation run as compiled code. The proof therefore
+trusts Lean's compiler and the C compiler shipped with Lean, in addition to
+Lean's kernel.
 
-## Routes under consideration
+## The files
 
-These are preliminary and have not been discussed with Daniel.
+| file | holds |
+| --- | --- |
+| [Chess.lean](Chess.lean) | the chess rules for king and rook against king: legal positions, White's and Black's moves, check, capture of the rook, checkmate |
+| [Method.lean](Method.lean) | the method, rules 0.1 to 2.F7, as the list of permitted moves in each state |
+| [Game.lean](Game.lean) | `wins`, the numbering of states, and the theorem `sound` |
+| [Table.lean](Table.lean) | the computation of a move count for every state, and the check `certified` |
+| [Theorem.lean](Theorem.lean) | the run of the check and the final theorem |
+| [Stats.lean](Stats.lean), [Dump.lean](Dump.lean) | diagnostics: figures, and files for the comparison below |
+| [compare_with_graph.py](compare_with_graph.py) | comparison with the project's exported graph |
+| [Probe.lean](Probe.lean), [Native.lean](Native.lean), [Kernel.lean](Kernel.lean) | the earlier feasibility probe: the count of 175,168 legal starts |
 
-1. **Proof by computation.** Give every state a number (the remaining White
-   moves) and let Lean check, state by state, that each permitted White move
-   followed by each legal Black reply either mates or reaches a state with a
-   smaller number. The top-level theorem then follows by a short induction.
-   This is the cheap route. With the kernel alone it is the strongest form;
-   with `native_decide` it also trusts the compiler.
+## How the proof works
+
+1. `computeTable` gives every state a number: the White moves needed to
+   mate it. How this table is computed needs no trust.
+2. `certified` checks the table. For every state numbered 37 or less: the
+   number is positive, every permitted move is legal, and every permitted
+   move mates or leads, after every Black reply, to a state with a smaller
+   number. And every legal start is numbered 37 or less.
+3. `sound` is an ordinary Lean proof by induction, checked by the kernel:
+   if the check holds, each such state satisfies `wins` with its number.
+4. `table_certified` runs the check by `native_decide`. This is the one
+   compiler-trusted step.
+
+There are 13 memories for each of the 262,144 piece placements, so the check
+runs over 3,407,872 state numbers. The table assigns a number to 555,360 of
+them; this includes states no game reaches.
+
+## How the method was written down
+
+[Method.lean](Method.lean) was written from
+[the instructions](../docs/methods/krk-half-board-method.md) as they stand
+at commit `9eaaf80`. The session that wrote it had not read the Rust
+controller. It had seen the controller's state labels in the exported graph,
+and it read this directory's earlier notes.
+
+Where the text leaves a case open, the Lean method supplies no move there.
+The theorem would then fail for any start that can reach such a case, so
+the proved theorem shows these cases never arise:
+
+- A prescribed move that is not a legal chess move is not repaired.
+- A rule whose condition holds must supply its move; play does not fall
+  through to the next rule.
+- Rank play needs a rank cage and file play a file cage, except in the
+  two-move finish of 2.R5/2.F5.
+- Resuming at 1.1 needs a position without a half cage.
+- A move the text calls mate has no continuation.
+
+One shortcut: the file instructions are obtained from the rank instructions
+by exchanging files and ranks, and 0.2 from 0.1 in the same way. The written
+text gives both directions in full. That they mirror each other was checked
+by reading, not inside Lean.
+
+The Lean method was not adjusted after its first run. It proved the theorem
+as first written.
+
+## Comparison with the project's graph
+
+After the proof was built, the Lean table and moves were compared with the
+graph exported by the project's program (`krk_daniel --half graph`, build
+identity `b803a5c998ab9804`). This is a reading from one run on 2026-11-25,
+not a recorded measurement.
+
+| | project graph | Lean |
+| --- | --- | --- |
+| legal starts | 175,168 | 175,168 |
+| longest line, White moves | 37 | 37 |
+| sum of longest lines over starts | mean 18.143610705 | 3,178,180, the same mean |
+| nodes with a different move count | | 0 of 242,840 |
+| nodes with different moves, replies or next states | | 0 of 242,840, over 1,100,296 edges |
+
+So the two implementations agree on every reachable state: the same
+permitted White moves, the same Black replies, the same next states and
+the same move counts.
+
+## Measurements on one computer
+
+A cloud Linux machine with 4 cores and 16 GB of memory, Lean 4.36.0.
+
+| build | time | peak memory |
+| --- | --- | --- |
+| `lake build Theorem`, modules compiled first | 24 s | not measured |
+| `lake build Kernel`, the count of 175,168 by the kernel alone | 121 s | 13.2 GB |
+
+The kernel-only run settles the open question of the earlier probe. The
+kernel needed two minutes and 13 GB to evaluate one legality test on
+262,144 placements. The full check evaluates move generation and the
+method's rules on thirteen times as many state numbers. In this form a
+kernel-only proof is out of reach. Other forms may exist; see below.
+
+## What the proof does not cover
+
+- **The step from the prose to Lean.** [Method.lean](Method.lean) and
+  [Chess.lean](Chess.lean) must still be compared with the instructions and
+  the laws of chess by a reader. The graph comparison supports them but
+  both sides could share a misreading.
+- **Draw claims.** Threefold repetition is not modelled. The fifty-move
+  rule cannot apply within 37 White moves from a halfmove clock of zero.
+- **That 37 is reached.** The diagnostics report a start with exactly 37
+  (Ka1, Rc1 against Kb3). The theorem states only the upper bound.
+- **The other methods.** Only KRK half-board is covered.
+- **Windows.** The build compiles the Lean modules to a shared library
+  (`precompileModules`). This was run on Linux only.
+
+## How to run it
+
+Install Lean's version manager `elan` (<https://lean-lang.org/install/>).
+The [lean-toolchain](lean-toolchain) file selects version 4.36.0.
+
+In this directory:
+
+```
+lake build
+```
+
+builds the probe, the method and the theorem, and prints the axioms the
+theorem depends on.
+
+```
+lake build Stats
+```
+
+prints the figures: starts, failing starts, longest line, sum.
+
+```
+lake build Dump
+```
+
+writes `table.bin` and `edges.txt` for the comparison; the usage is at the
+top of [compare_with_graph.py](compare_with_graph.py).
+
+```
+lake build Kernel
+```
+
+repeats the kernel-only count. It needs about 13 GB of memory.
+
+## Possible next steps
+
+None of these has been decided.
+
+1. Have the Lean chess rules and method read against the instructions by
+   someone other than their author.
+2. Write the file instructions and 0.2 out in Lean as the text does, and
+   let Lean prove they equal the mirrored rank instructions.
+3. State the theorem over a structure with readable names in place of the
+   three square numbers, and state that 37 is reached.
+4. Add threefold repetition.
+5. Try a kernel-only form: for example binary numbers and a table stored as
+   a literal, checked in pieces. Whether this fits in memory is unknown.
+6. Add lemmas a player would recognise, as in the route below.
+
+## Routes that were considered
+
+1. **Proof by computation.** Give every state a number and let Lean check
+   state by state that each permitted move followed by each reply mates or
+   reaches a smaller number. This is what was built.
 2. **Proof from named lemmas.** State facts a player would recognise, for
    example: phase zero mates in three moves; phase one makes a half cage
-   within four White moves; the rook is never captured; the depth of the
-   half cage never grows. Let Lean check each over all positions and combine
-   them by a short argument. This also explains why the method works. It is
-   more work, and it needs a simple quantity that always decreases; whether
-   one exists for this method is not known.
+   within four White moves; the rook is never captured. Let Lean check each
+   over all positions and combine them. This also explains why the method
+   works. It is more work, and it needs a simple quantity that always
+   decreases; whether one exists for this method is not known.
 3. **A written mathematical proof**, formalised line by line. Not cheap.
-
-Preliminary recommendation: route 1 first, as the backup layer; then add
-lemmas from route 2 where they come cheaply.
-
-## What a proof adds, and what it does not
-
-It adds a third implementation of the chess rules and of the method, checked
-by a small trusted kernel, with the theorem written out explicitly.
-
-It does not remove the step from the written instructions to a formal
-definition: the Lean definition of the method must still be compared with
-the prose. For the backup to be independent, that definition must be written
-from [the instructions](../docs/methods/krk-half-board-method.md), not from
-the Rust controller. The session that wrote this probe read the instructions,
-the verification notes and the Python graph verifier, and saw the controller's
-state labels in the exported graph. It did not read the controller's source.
 
 ## Prior work
 
@@ -95,35 +220,3 @@ state labels in the exported graph. It did not read the controller's source.
   of its size and effort were not verified here.
 - Hurd built endgame tables in HOL4 that follow formally from the laws of
   chess: <https://gilith.com/papers/chess.pdf>.
-
-## How to continue
-
-Install Lean's version manager `elan` (<https://lean-lang.org/install/>);
-the [lean-toolchain](lean-toolchain) file selects version 4.36.0.
-
-In this directory:
-
-```
-lake build
-```
-
-builds the probe and the compiler-trusted proof and prints the count.
-
-```
-lake build Kernel
-```
-
-runs the open kernel measurement. Time it and watch its memory use; it
-occupies one processor core.
-
-Next steps after that, in order:
-
-1. Record the kernel timing and choose between kernel-only and
-   compiler-trusted computation.
-2. Write the chess rules: White's and Black's legal moves, check, checkmate
-   and stalemate. Compare the move counts with the exported graph.
-3. Write the method from the instructions as the set of permitted moves in
-   each state.
-4. Prove the theorem by route 1, then compare states and bounds with the
-   graph. Any difference is a finding to report, not something to repair
-   silently.
