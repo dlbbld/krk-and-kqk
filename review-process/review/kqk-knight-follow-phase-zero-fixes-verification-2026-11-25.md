@@ -63,6 +63,13 @@ Two of the findings were errors of substance in Claude's work:
 
 None of the three touches a playing rule.
 
+**Fixed on 2026-11-25** at Daniel's request, in commit `b2512076`. The
+paper's summary of phase two now says when the phase ends, its account of
+the reviews names the rules worded as the reviewers saw them (compared with
+both reviewed versions, `db07505a` and `063a1e81`), and the book's links
+name `6a5c90e`, whose tree holds the corrected book. The paper reading copy
+is rebuilt with Tectonic. The book-review request names the new book commit.
+
 ## What was run
 
 - The exported graph of the controller, SHA-256
