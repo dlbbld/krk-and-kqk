@@ -202,7 +202,8 @@ elementary endgames, including KQK, before any further novelty statement.}
 \paragraph{Concrete moves and prescribed endings.}
 For example, KRK quarter-board excludes a two-by-two quarter cage through
 its geometric definition of validity. KQK Knight Follow excludes the
-corner block in which the queen is a knight's move from the corner.
+corner blocks in which the queen is a knight's move from the corner or
+diagonally next to it.
 The player applies those definitions together with the move conditions
 and continuations. Verification establishes that every permitted move
 avoids stalemate. The mating rules likewise give a rook or queen move to
@@ -219,8 +220,8 @@ a general immediate-mate override.
 
 Checkmate can nevertheless occur before the final phase. KRK half-board
 has its phase-zero mating manoeuvres, KRK quarter-board calls its mating
-task from phases one and two, and KQK Knight Follow allows cage building
-or shrinking to deliver mate. Each ending follows the applicable written
+task from phases one and two, and KQK Knight Follow begins with a
+phase-zero mate by the queen next to a cornered king. Each ending follows the applicable written
 rule. The design objective is explicit move selection throughout play,
 including these early endings. The player still checks move legality,
 recognises geometric configurations, compares candidate squares where
@@ -359,15 +360,25 @@ king g3 on their cage lock squares leave Black two edge squares.}
 
 \subsection{KQK Knight Follow}
 
-The queen procedure has four phases (Figure~\ref{fig:follow}). Phase one
-builds a \emph{valid quarter cage}: the rectangular block between the queen
-and a board corner, with Black's king inside it and off the queen's rank
-and file and our king outside it. A block in which the queen is a knight's
-move from the corner is called an \emph{invalid quarter cage} and is
-excluded; its geometry can cause stalemate. The queen builds the cage
-directly when a safe square allows it (1.1), and otherwise first goes to a
-king-free edge line (1.2) or a free corner (1.3). Phase two makes one maximal
-shrink of that cage with the same corner, if the cage can be made smaller.
+The queen procedure has five phases, numbered from zero
+(Figure~\ref{fig:follow}). Phase zero is a single mate (0.1): with Black's
+king in a corner, the queen moves to the square diagonally next to that
+corner when our king guards that square. It is checked at the start only.
+Phase one builds a \emph{valid quarter cage}: the rectangular block between
+the queen and a board corner, with Black's king inside it and off the
+queen's rank and file and our king outside it. A block in which the queen
+is a knight's move from the corner, or diagonally next to it, is not a valid
+quarter cage: the first can cause stalemate, and the second is the mating
+position of phases zero and four. The queen builds the cage directly when a
+safe square allows it (1.1), and otherwise first goes to a king-free edge
+line (1.2) or a free corner (1.3). Phase two brings the queen to
+\emph{knight distance} from Black's king, a knight's move away from it. If
+the queen can move there and keep the cage's corner, it does (2.1).
+Otherwise it moves to a rank or file next to that of Black's king, on a safe
+square (2.2), and after Black's reply the test is repeated. The phase is
+skipped when the queen already stands at knight distance or the target cage
+is on the board, and it takes at most three White moves. The player compares
+no cage sizes.
 
 Phase three brings the queen to a \emph{queen cage lock square}, which forms the
 \emph{target cage}: Black's king is confined to two neighbouring edge
@@ -376,8 +387,8 @@ queen cage lock square of that corner (3.1); with the queen on an edge rank or
 edge file and Black's king a knight's move away, move the queen along its
 file or rank to knight distance again, which changes the cage's corner
 (3.2, 3.3); move the queen to a square at knight distance, keeping the
-cage's corner, which restores knight distance when Black has stepped out of
-it and otherwise takes the queen to another such square (3.4); and otherwise
+cage's corner, which takes it back to knight distance when Black has stepped
+out of it and otherwise to another such square (3.4); and otherwise
 make a waiting move with our king outside the cage (3.5). Phase four walks our
 king to the \emph{support mating square}, the square two diagonal steps
 from the cage's corner, and the queen then mates on the square diagonally
@@ -388,7 +399,7 @@ The procedure has no rank or file play to choose.
 \centering
 \begin{minipage}{0.31\textwidth}\centering
 \includegraphics[width=\linewidth]{kqk-knight-follow-overview-1}\\[2pt]
-\small Build and shrink
+\small Build, then knight distance
 \end{minipage}\hfill
 \begin{minipage}{0.31\textwidth}\centering
 \includegraphics[width=\linewidth]{kqk-knight-follow-overview-2}\\[2pt]
@@ -399,7 +410,7 @@ The procedure has no rank or file play to choose.
 \small Target cage
 \end{minipage}
 \caption{KQK Knight Follow. Left: Black inside a valid quarter cage after
-the one shrink, our king outside. Centre: the queen a knight's move from
+the queen's move to knight distance, our king outside. Centre: the queen a knight's move from
 Black's king. Right: the queen on a queen cage lock square forms the target cage;
 king support and mate follow. From a retained Knight Follow example.}
 \label{fig:follow}
@@ -602,23 +613,31 @@ apart from the exit-state clarification in the starred inputs, the four
 instruction excerpts are identical to the current ones, and the KRK
 controller source is unchanged since the reviews.
 
-KQK Knight Follow changed twice after its two reviews. On 23 November 2026
-the \emph{support mating square} became one square per corner, two diagonal
-steps from it, where the reviewed text gave one square per queen cage lock
-square, a knight's move from the corner. One column of the finishing table
-and the definition changed accordingly, and four definitions that served
-only the earlier wording were removed. This
-change shortens the longest permitted line from 32 to 31 White moves and
-affects only phase four, after the queen has reached its lock square. On
-24 November 2026 two rules of phase three were merged into one. The reviewed
-text had 3.4 for a queen not at knight distance and 3.5 for a queen already
-at knight distance, both moving the queen to a square at knight distance
-with the same cage corner; the text printed here has the single rule 3.4,
-and the king waiting move is 3.5 instead of 3.6. The merge changes no
-permitted move: the exported graph is the same apart from rule names. The
-two Knight Follow reviews therefore cover the moves of the phases up to the
-target cage as printed here, under the earlier two-rule wording, and phase
-four with the earlier squares.
+KQK Knight Follow changed three times after its two reviews. On 23
+November 2026 the \emph{support mating square} became one square per corner,
+two diagonal steps from it, where the reviewed text gave one square per queen
+cage lock square, a knight's move from the corner. One column of the
+finishing table and the definition changed accordingly, and four definitions
+that served only the earlier wording were removed. This change shortens the
+longest permitted line from 32 to 31 White moves and affects only phase four,
+after the queen has reached its lock square. On 24 November 2026 two rules of
+phase three were merged into one. The reviewed text had 3.4 for a queen not
+at knight distance and 3.5 for a queen already at knight distance, both
+moving the queen to a square at knight distance with the same cage corner;
+the text printed here has the single rule 3.4, and the king waiting move is
+3.5 instead of 3.6. The merge changes no permitted move. On 25 November 2026
+the phases before phase three changed. The reviewed text had no phase zero,
+counted the block with the queen diagonally next to its corner as a valid
+quarter cage, so that a cage-building move could mate, and in phase two made
+one largest shrink of the cage, for which the player compared cage sizes. The
+text printed here has the corner mate as phase zero, excludes that block, and
+in phase two brings the queen to knight distance by rules 2.1 and 2.2. This
+change alters permitted moves: the longest permitted line remains 31 White
+moves, and the mean of the longest lines rises from 14.05 to 14.38. The two
+Knight Follow reviews therefore cover the rules of phases one and three as
+printed here, the latter under the earlier two-rule wording. They do not
+cover phase zero, the changed definition of the valid quarter cage, phase
+two, or phase four with its present squares.
 \todo{report the independent review of the changed Knight Follow text once
 it exists.}
 
@@ -660,12 +679,12 @@ Procedure & Starts mating & Graph nodes & Longest & Mean \\
 \midrule
 KRK half-board & 175{,}168 / 175{,}168 & 242{,}840 & 37 & 18.14 \\
 KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 24.91 \\
-KQK Knight Follow & 144{,}508 / 144{,}508 & 176{,}756 & 31 & 14.05 \\
+KQK Knight Follow & 144{,}508 / 144{,}508 & 195{,}172 & 31 & 14.38 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
 mating move. Graph nodes are position-and-memory states. All three rows:
-source commit \texttt{1f9a719}, runtime identity \texttt{fc46cb6b5a29dbd7}.
+source commit \texttt{b18c781}, runtime identity \texttt{c2ae5cb5aed561e8}.
 \todo{confirm all rows at the final candidate.}}
 \label{tab:results}
 \end{table}
@@ -680,7 +699,7 @@ allows a draw by threefold repetition.
 
 At the same source, the KRK quarter-board instruction-model pairing found
 no difference in rule, candidate set or continuation over 289{,}888
-paired states, and the KQK Knight Follow pairing none over 270{,}736
+paired states, and the KQK Knight Follow pairing none over 288{,}744
 paired states. These are development-model comparisons, not blinded
 instruction-first reviews.
 
