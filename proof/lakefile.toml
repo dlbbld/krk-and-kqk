@@ -1,0 +1,11 @@
+name = "proof"
+defaultTargets = ["Probe", "Native"]
+
+[[lean_lib]]
+name = "Probe"
+
+[[lean_lib]]
+name = "Native"
+
+[[lean_lib]]
+name = "Kernel"
