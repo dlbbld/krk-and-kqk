@@ -43,6 +43,12 @@ def square(name):
     return 'abcdefgh'.index(name[0]) + 8 * (int(name[1]) - 1)
 
 
+def add_edge(edges, parent, action, child):
+    if action in edges[parent]:
+        raise ValueError(f'duplicate move and reply at {parent}: {action}')
+    edges[parent][action] = child
+
+
 def read_graph(graph):
     board, value, starts = {}, {}, []
     theirs = defaultdict(dict)
@@ -57,10 +63,10 @@ def read_graph(graph):
         elif c[0] == 'edge':
             white = (square(c[3][:2]), square(c[3][2:4]))
             if c[4] == '-':
-                theirs[int(c[1])][white + (None, None)] = None
+                add_edge(theirs, int(c[1]), white + (None, None), None)
             else:
                 key = white + (square(c[4][:2]), square(c[4][2:4]))
-                theirs[int(c[1])][key] = int(c[5])
+                add_edge(theirs, int(c[1]), key, int(c[5]))
     return board, value, starts, theirs
 
 
@@ -69,9 +75,9 @@ def read_lean(edges):
     for line in open(edges):
         state, a, b, c, d, nxt = line.split()
         if c == '-':
-            mine[int(state)][(int(a), int(b), None, None)] = None
+            add_edge(mine, int(state), (int(a), int(b), None, None), None)
         else:
-            mine[int(state)][(int(a), int(b), int(c), int(d))] = int(nxt)
+            add_edge(mine, int(state), (int(a), int(b), int(c), int(d)), int(nxt))
     return mine
 
 
@@ -121,9 +127,19 @@ def negative_controls(board, value, starts, theirs, counts, mine, pairs):
     return reported == tried
 
 
+def check_starts(board, starts, counts):
+    # The first memory block holds all start boards. 254 and 255 are sentinels.
+    placements = 64 ** 3
+    numbered = {i for i, value in enumerate(counts[:placements]) if value < 254}
+    roots = {board[node] for node in starts}
+    if len(counts) < placements or roots != numbered or len(roots) != len(starts):
+        raise ValueError('Rust roots and numbered Lean start boards differ')
+
+
 def main(graph, table, edges):
     counts = open(table, 'rb').read()
     board, value, starts, theirs = read_graph(graph)
+    check_starts(board, starts, counts)
     mine = read_lean(edges)
     pairs, edge_total, differences = compare(board, value, starts, theirs, counts, mine)
     for kind, node, state in differences[:10]:
