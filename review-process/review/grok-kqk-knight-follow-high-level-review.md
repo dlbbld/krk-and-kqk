@@ -8,6 +8,9 @@ summarises the frozen outputs. The earlier instruction-first review of this
 method by Grok is a separate record:
 [grok-kqk-knight-follow-review.md](grok-kqk-knight-follow-review.md).
 
+A second run on the revised text was made on 2026-11-25:
+[second run](grok-kqk-knight-follow-high-level-review-2026-11-25.md).
+
 Source commit of method, companion, request and builder:
 `9810669e5e2cfe05d58391eda2122d176c8668cd`.
 Author runtime source identity: `4d241a147da76bb8`.
