@@ -65,12 +65,24 @@ see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.
   the [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
 - [ ] Windows build of the Knight Follow method book PDF, if one is wanted:
   the HTML was revised on 2026-11-25 on the iMac.
-- [ ] Rebuild `output/pdf/three-methods-playing-instructions.pdf` on Windows.
-  It still prints the earlier Knight Follow finishing table and, since
-  2026-11-25, the earlier phases one and two; the Mac used for these changes
-  lacks its Aptos Display font.
 
 ## Existing publication and method work
+
+- [ ] In the KRK half-board paper, distinguish two contributions. First,
+  describe how the familiar rook fence, king opposition and checking advance
+  become an explicit procedure covering every legal White-to-move start,
+  including blocked builds and corner stalemates. Compare earlier teaching
+  instructions before claiming that this degree of coverage is new. Second,
+  explain Daniel's check with mate trap and its measured improvement over
+  the fixed-direction 0.6.0 core, which could tighten directly and used
+  opposition for its checking advance. Across 175,168 starts with a zero
+  halfmove clock, the maximum fell from 47 White moves to 37 with the
+  depth-restricted mate-trap check. That saves ten moves in the worst case
+  and increases the margin to fifty from three moves to thirteen. Attribute
+  the figures to these specific procedures. Check historical sources for
+  precedents for the motif and for its use as a systematic playing rule.
+  [Controlled comparison](decisions/krk-half-edge-push-2026-11-01.md)
+  and [adopted-method verification](decisions/approved-method-refinements-2026-11-16.md).
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since

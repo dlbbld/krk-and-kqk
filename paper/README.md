@@ -128,17 +128,5 @@ evidence assessment.
 
 ## Instructions for printing
 
-The [older three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
-still prints Knight Follow's previous support squares and shrink rule. For the
-current instructions, print appendices A–C of the [paper PDF](../output/pdf/paper-draft.pdf).
-Knight Follow is in appendix C.
-Rebuild the separate instruction PDF with
-`python tools/build_playing_instructions_pdf.py`. The printing copy uses Aptos
-for body text and list numbers, and Aptos Display for headings, with embedded
-font subsets. The builder finds the installed Office cloud fonts on Windows.
-On another system, supply `--font-dir PATH` with locally licensed Aptos regular,
-bold, italic and bold italic TTF files and Aptos Display bold, either directly
-in that directory or in its `Aptos` and `Aptos Display` subdirectories. Font
-files are not redistributed in the repository. It includes the definitions,
-plan, how-to-play section and complete instructions, with the Knight Follow
-table. It is a development draft, like the paper.
+For a printed copy of the three methods, use appendices A–C of the
+[paper PDF](../output/pdf/paper-draft.pdf). Knight Follow is in appendix C.

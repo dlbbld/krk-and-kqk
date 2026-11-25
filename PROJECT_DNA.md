@@ -514,6 +514,9 @@ size as the body, rather than the PDF library's default bullet typography.
 Embed font subsets in the PDF; keep locally installed font files outside the
 repository. This choice concerns the printing copy, not the paper's typography.
 
+On 2026-11-25 Daniel retired the standalone three-method PDF. It was a
+one-time printout. For printing, use appendices A-C of the paper.
+
 ## Preparation before the next independent AI review
 
 On 2026-10-31 Daniel requested three stages of technical verification across
