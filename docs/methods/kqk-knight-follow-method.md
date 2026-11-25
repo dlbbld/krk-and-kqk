@@ -51,9 +51,6 @@ whole block. The block's board corner is the quarter cage's corner.
 **Valid quarter cage.** A quarter cage in which the queen is neither
 diagonally next to its corner nor a knight's move from its corner.
 
-**Invalid quarter cage.** A quarter cage in which the queen is diagonally next
-to its corner or a knight's move from its corner.
-
 **Note:** With the queen a knight's move from its corner, the quarter cage
 consists of two times three or three times two squares. With Black's king in
 its corner and Black to move, Black has no legal move. With the queen
@@ -293,7 +290,7 @@ This guarantee concerns positions reached by the method, rather than
 arbitrary positions with Black's king in a corner.
 
 A queen on either of the corner's two knight-distance squares would leave only one
-unattacked square in the block. Such a block is an invalid quarter cage.
+unattacked square in the block. Such a block is not a valid quarter cage.
 
 Otherwise, restore knight distance whenever Black steps out of it. 3.2/3.3
 apply when the queen is on an edge and Black's king is already at knight

@@ -314,14 +314,20 @@ KNIGHT_FOLLOW_PREVIOUS = dict(
 KNIGHT_FOLLOW = dict(KNIGHT_FOLLOW_LEGACY)
 for removed in ("K1", "K2", "K3"):
     del KNIGHT_FOLLOW[removed]
-KA = rules("A1")
+# Since 2026-11-25 phase two establishes knight distance: 2.1 (A1) proceeds
+# to phase three; 2.2 (A2) proceeds to phase three if Black's reply leaves the
+# queen at knight distance and otherwise continues with 2.1. Phase zero's 0.1
+# (Z1) ends play.
+KA = rules("A1", "A2")
 KNIGHT_FOLLOW.update(C1=KA | KF | KM,
                        C2=Branch(king_outside,"black",KA | KF | KM,KC),
-                       A1=KF | KM)
+                       A1=KF | KM,
+                       A2=Branch(queen_knight_distance, "black", KF | KM, KA))
 # On 2026-11-01 Follow was split into 3.4 Restore (F4) and 3.5 Follow (F5);
 # the waiting move became 3.6 (F6). On 2026-11-24 the two were merged again:
 # 3.4 Follow (F4) and 3.5 King waiting move (F5), as in the table above.
-KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL = dict(KNIGHT_FOLLOW,A1=KA)
+# The negative control drops 2.2's condition and always continues with 2.1.
+KNIGHT_FOLLOW_ALWAYS_CONTINUE_CONTROL = dict(KNIGHT_FOLLOW, A2=KA)
 
 # Half-board methods: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
@@ -446,10 +452,12 @@ TEXT = {
         "FF6": AFTER + "continue with FF1.",
     },
     "KQK knight follow": {
-        "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
+        "Z1": Ends("This is mate."),
+        "C1": AFTER + "proceed to phase two.",
         "C2": "Then after Black's move, if there is a valid quarter cage, proceed to phase two. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
-        "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
+        "A1": AFTER + "proceed to phase three.",
+        "A2": "Then after any Black move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with A1.",
         "F1": AFTER + "continue with M1.",
         "F2": AFTER + "continue with F1.",
         "F3": AFTER + "continue with F1.",
@@ -730,7 +738,7 @@ def loose_starts(expected, labels, edges):
 METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
-    ("KQK knight follow", "kqk_daniel", "--knight-follow", KNIGHT_FOLLOW, KNIGHT_FOLLOW_REPEAT_SHRINK_CONTROL),
+    ("KQK knight follow", "kqk_daniel", "--knight-follow", KNIGHT_FOLLOW, KNIGHT_FOLLOW_ALWAYS_CONTINUE_CONTROL),
     ("KQK knight push", "kqk_daniel", "--knight-push", KNIGHT_PUSH, KNIGHT_PUSH),
     ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
     ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
@@ -744,17 +752,12 @@ EXPECTED_PREVIOUS = {
     "KRK quarter-board": {"B4 -> R1": 1600, "B4 -> FR1": 160, "B4 -> FF1": 160, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
-    # Synthetic wrong-continuation control: keep repeating A1 after its move.
-    # The older K2 control applies to the superseded method, retained above.
-    # Since 2026-11-23 Knight Follow has one support mating square per corner:
-    # after A1 our king already stands on it in 64 states instead of 32, so 32
-    # of the 9,216 target-cage exits moved from M1 to M2. The total is unchanged.
-    # Since 2026-11-24 F4 holds the former F4 and F5 (68,736 + 43,808) and the
-    # king waiting move is F5.
-    "KQK knight follow": {"A1 -> F1": 6432, "A1 -> F2": 1816,
-                            "A1 -> F3": 1816, "A1 -> F4": 112544,
-                            "A1 -> F5": 1672,
-                            "A1 -> M1": 9152, "A1 -> M2": 64},
+    # Synthetic wrong-continuation control since 2026-11-25: 2.2 (A2) without
+    # its condition, always continuing with 2.1. It must flag the 13,280 exits
+    # where Black's reply leaves the queen at knight distance: 6,808 to Follow,
+    # 256 to an inversion and 6,216 to phase four.
+    "KQK knight follow": {"A2 -> F2": 128, "A2 -> F3": 128, "A2 -> F4": 6808,
+                            "A2 -> M1": 6184, "A2 -> M2": 32},
     "KQK half-board": {"B2 -> FF6": 64, "B2 -> FF7": 48, "B2 -> FF8": 16,
                        "B2 -> FR6": 64, "B2 -> FR7": 48, "B2 -> FR8": 16},
     "KQK quarter-board": {},

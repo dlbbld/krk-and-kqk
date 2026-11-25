@@ -179,12 +179,17 @@ while their current public numbers are 3.4/3.5.
 
 ### kqk-knight-follow
 
+Since 2026-11-25 Z1 is the corner mate of phase zero, and phase two has the
+two rules A1 and A2 in place of the one shrink rule.
+
 | Former identifier | Current number |
 | --- | --- |
+| Z1 | 0.1 |
 | C1 | 1.1 |
 | C2 | 1.2 |
 | C3 | 1.3 |
 | A1 | 2.1 |
+| A2 | 2.2 |
 | F1 | 3.1 |
 | F2 | 3.2 |
 | F3 | 3.3 |

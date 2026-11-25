@@ -328,7 +328,10 @@ METHODS = {
     },
     "kqk-knight-follow": {
         "C": [("C1", AV), ("C2", knight_c2), ("C3", NONE)],
-        "A": [("A1", NONE)],
+        # Since 2026-11-25: 0.1 alone in phase zero; 2.1 states its own move
+        # ("If you can move the queen ..."), 2.2 has no condition.
+        "Z": [("Z1", NONE)],
+        "A": [("A1", AV), ("A2", NONE)],
         "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],
         "M": [("M1", not_on_knight_follow_support), ("M2", NONE)],
     },
