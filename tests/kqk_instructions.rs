@@ -53,7 +53,10 @@ fn phase_two_keeps_off_the_knight_posts_and_the_mating_square_of_a_corner() {
     let choices = play.moves(sq("d6"), sq("h7"), sq("a8"));
     assert!(choices.iter().all(|a| a.rule == Rule::A2));
     assert_eq!(
-        choices.iter().map(|a| a.movement.1).collect::<BTreeSet<_>>(),
+        choices
+            .iter()
+            .map(|a| a.movement.1)
+            .collect::<BTreeSet<_>>(),
         BTreeSet::from([sq("b1"), sq("d7"), sq("e7"), sq("f7"), sq("g7")]),
     );
     let lock = *choices.iter().find(|a| a.movement.1 == sq("d7")).unwrap();
