@@ -32,9 +32,9 @@ inductive Path : Nat → Ply → Ply → Prop
 
 def board (x : Ply) : Pos × Turn := (x.pos, x.turn)
 
-/-- Stage 0 while phases one and two are still possible; stage 1 from the
-first knight-distance move of 2.1 onwards. The certificate checks on every
-reachable edge that stage 1 is kept. -/
+/-- Stage 1 begins with a move carrying a toThree, three or four
+continuation. It can start with 2.1 or directly in phase three or four
+when earlier phases are skipped. The certificate checks that stage 1 is kept. -/
 def stage : Mode → Nat
   | .toThree | .three | .four => 1
   | _ => 0
