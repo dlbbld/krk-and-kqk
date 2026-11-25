@@ -175,6 +175,10 @@ impl Play {
 fn starting_phase(king: u8, queen: u8, black: u8) -> Phase {
     if cage(king, queen, black).is_none() {
         Phase::BuildCage
+    } else if final_squares(king, queen, black).is_some() {
+        Phase::Mate
+    } else if knight_distance(queen, black) {
+        Phase::ReachFinalCage
     } else {
         Phase::EstablishDistance
     }
