@@ -51,9 +51,15 @@ see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.
   It also has to cover the merge of 3.4 Restore knight distance and 3.5
   Follow into 3.4 Follow, decided by Daniel on 2026-11-24; see the
   [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
+  It also has to cover the corner mate of phase zero, the changed valid
+  quarter cage and the new phase two, adopted by Daniel on 2026-11-25; see
+  the [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
+- [ ] Windows build of the Knight Follow method book PDF, if one is wanted:
+  the HTML was revised on 2026-11-25 on the iMac.
 - [ ] Rebuild `output/pdf/three-methods-playing-instructions.pdf` on Windows.
-  It still prints the earlier Knight Follow finishing table; the Mac used
-  for this change lacks its Aptos Display font.
+  It still prints the earlier Knight Follow finishing table and, since
+  2026-11-25, the earlier phases one and two; the Mac used for these changes
+  lacks its Aptos Display font.
 
 ## Existing publication and method work
 

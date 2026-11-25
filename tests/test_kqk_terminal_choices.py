@@ -6,10 +6,22 @@ import unittest
 import chess
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/checks'))
+from exit_state_check import Pos, RESULTS
 from kqk_terminal_choices_check import cage_size, queen_checks, verify_half_wait_endings
 
 
 class TerminalChoiceControls(unittest.TestCase):
+    def test_knight_follow_build_exits_exclude_the_corner_mating_block(self):
+        corner_mate = Pos.from_fen('k7/1Q6/2K5/8/8/8/8/8 b - - 0 1')
+        at_knight_distance = Pos.from_fen('8/k7/2K5/1Q6/8/8/8/8 b - - 0 1')
+        for phase in ('1', '2'):
+            _, holds = RESULTS['kqk-knight-follow'][phase]
+            self.assertTrue(holds(None, at_knight_distance, at_knight_distance))
+            self.assertFalse(holds(None, at_knight_distance, corner_mate))
+        for method in ('kqk-quarter', 'kqk-knight-push'):
+            _, holds = RESULTS[method]['1']
+            self.assertTrue(holds(None, corner_mate, corner_mate))
+
     def test_old_wait_ending_cannot_authorize_a_mating_choice(self):
         text = (Path(__file__).resolve().parents[1]/'docs/methods/kqk-half-board-method.md').read_text(encoding='utf-8')
         self.assertTrue(verify_half_wait_endings(text))

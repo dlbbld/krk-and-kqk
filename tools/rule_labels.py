@@ -41,7 +41,9 @@ MAPS = {
     'kqk-quarter': {**series('B', 1, 4), 'A1': '2.1', **series('R', 3, 2),
                     'R5': '3.3', 'R5.2': '3.3(2)', 'R3': '3.4', 'R4': '3.5',
                     **series('L', 4, 4), **series('M', 5, 2)},
-    'kqk-knight-follow': {**series('C', 1, 3), 'A1': '2.1',
+    # 2026-11-25: phase zero 0.1 (Z1) returned as the corner mate; phase two
+    # has 2.1 (A1) and 2.2 (A2) in place of the one shrink rule.
+    'kqk-knight-follow': {'Z1': '0.1', **series('C', 1, 3), **series('A', 2, 2),
                             **series('F', 3, 5), **series('M', 4, 2)},
     'kqk-knight-push': {**series('C', 1, 3), 'A1': '2.1',
                         **series('FR', 3, 5, 'R'), **series('FF', 3, 5, 'F'),

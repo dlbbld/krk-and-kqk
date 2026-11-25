@@ -2,6 +2,25 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Knight Follow: corner mate first, knight distance instead of the shrink, 2026-11-25
+
+Daniel replaced Knight Follow's phase two. The one largest shrink asked the
+player to compare cage sizes, which in fast play is an estimate that can be
+wrong; its purpose was only to let the queen reach knight distance. Phase two
+now establishes knight distance: 2.1 moves the queen to knight distance when
+it can, and 2.2 otherwise moves it to a rank or file next to that of Black's
+king and is repeated until knight distance is reached. A mate is not to
+appear as an accident inside a building rule: the block with the queen
+diagonally next to its corner is no longer a valid quarter cage, and that
+mate is phase zero, 0.1 Corner mate, as Codex proposed, checked once at the
+start. Daniel also named 1.1 "Build a valid quarter cage" and phase three
+"follow at knight distance until the target cage is reached". He decided
+against remarks on how rare a case is: playing instructions carry no playing
+tips. The rule names 0.1 Corner mate, 2.1 Move to knight distance and 2.2
+Move to an adjacent rank or file were proposed by Claude and approved by
+Daniel. The independent AI review of the changed instructions is still to
+come. See the [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
+
 ## Knight Follow: one rule for following, 2026-11-24
 
 Daniel merged Knight Follow's 3.4 Restore knight distance and 3.5 Follow

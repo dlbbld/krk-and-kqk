@@ -51,9 +51,6 @@ whole block. The block's board corner is the quarter cage's corner.
 **Valid quarter cage.** A quarter cage in which the queen is neither
 diagonally next to its corner nor a knight's move from its corner.
 
-**Invalid quarter cage.** A quarter cage in which the queen is diagonally next
-to its corner or a knight's move from its corner.
-
 **Note:** With the queen a knight's move from its corner, the quarter cage
 consists of two times three or three times two squares. With Black's king in
 its corner and Black to move, Black has no legal move. With the queen
@@ -261,7 +258,8 @@ Black's king is in check and can only move into the corner.
 
 A block with the queen diagonally next to its corner is not a valid quarter
 cage either. It has four squares, and the queen stands next to the corner
-square. Only 0.1 moves the queen there; 1.1, 2.1 and 2.2 never do.
+square. The opening mate (0.1) and the final mate (4.2) both send the queen
+to the square diagonally next to the mating corner.
 
 ### Phase two: establish knight distance
 
@@ -293,7 +291,7 @@ This guarantee concerns positions reached by the method, rather than
 arbitrary positions with Black's king in a corner.
 
 A queen on either of the corner's two knight-distance squares would leave only one
-unattacked square in the block. Such a block is an invalid quarter cage.
+unattacked square in the block. Such a block is not a valid quarter cage.
 
 Otherwise, restore knight distance whenever Black steps out of it. 3.2/3.3
 apply when the queen is on an edge and Black's king is already at knight
@@ -378,6 +376,17 @@ king, f1 and f3 are on the file next to it.
 After 1...Kh8 the queen is not at knight distance and cannot move to it, so
 2.2 applies again and permits Qb7, Qg2, Qg3 or Qg4. After 2...Kh7, 2.1 supplies
 Qg5, which also establishes the target cage.
+
+An edge-file preparation can lead to both 2.2 and a king waiting move in
+one game. With White Ke7/Qf7 against Kc6, the queen reaches the h-file on
+move 1 and builds a valid quarter cage on move 2. On move 3, Qb3 puts the queen on
+the file next to Black’s a-file. After ...Ka5 the queen is at knight
+distance, so play proceeds to following. Ke6 is the waiting move on move 6.
+
+```text
+1. Qh5 Kb6 2. Qd1 Ka6 3. Qb3 Ka5 4. Qc4 Kb6 5. Qd5 Kc7
+6. Ke6 Kb8 7. Qd7 Ka8 8. Kd6 Kb8 9. Kc6 Ka8 10. Qb7#
+```
 
 ### Phase three: following until the target cage is reached
 

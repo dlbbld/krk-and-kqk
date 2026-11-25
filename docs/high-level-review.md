@@ -43,7 +43,9 @@ to them. The packet builder removes the sections of the method document that
 report measurements and implementation, turns links to project records into
 plain words, and fails if a measured figure remains anywhere in the packet:
 the number of starts, the maximum, the mean, and the figures of earlier
-variants.
+variants. For Knight Follow it also removes the measured number of starts
+covered by the opening corner mate. Diagram files come from the images
+referenced by the current companion.
 
 **Allowance for the longest defence (Daniel, 2026-11-17).** The companions of
 KRK quarter-board and KQK Knight Follow show the longest defence, and since

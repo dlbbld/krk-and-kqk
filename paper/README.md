@@ -63,19 +63,22 @@ With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflate
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
-with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`), rebuilt on 2026-11-24 after a revision pass. All three
-result rows are measured at source commit `1f9a719`, runtime identity
-`fc46cb6b5a29dbd7`: longest lines of 37, 36 and 31 White moves, means of
-18.14, 24.91 and 14.05. The pass added the per-method coverage table, the
+from the paper sources (`main.tex`, `references.bib`,
+`generated/` and `figures/`). The current copy was built with Tectonic on
+2026-11-25; an earlier copy of the same day was built with pdfLaTeX and
+BibTeX. The 2026-11-25 copy identifies the edition of
+Knight Follow phase one used in the two instruction-first reviews. All three result rows are measured at source commit `b18c781`, runtime
+identity `c2ae5cb5aed561e8`: longest lines of 37, 36 and 31 White moves,
+means of 18.14, 24.91 and 14.38. The revision pass of 2026-11-24 added the per-method coverage table, the
 account of what the six reviews cover after Knight Follow's change of
 2026-11-23, and the optimal-play comparison with its own retrograde
 analysis. Later on 2026-11-24 Knight Follow's rules 3.4 and 3.5 were merged
-without a change in play, and the reading copy was rebuilt. All 34 live
-checks of `tools/live_checks.py` passed at commit `add78ba`, which has the
-same runtime source, and the graph replay
-of `tools/krk_validate.py` and `tools/kqk_validate.py` confirmed the three
-maxima. The appendix is regenerated from the current method documents.
+without a change in play. On 2026-11-25 Knight Follow got the corner mate as
+phase zero and a phase two that establishes knight distance in place of the
+one shrink; the procedure description, the account of what the reviews
+cover, the Knight Follow results row and its overview figure were rewritten.
+All 34 live checks of `tools/live_checks.py` passed at commit `94e6def`,
+which has the same runtime source. The appendix is regenerated from the current method documents.
 Recompile `main.tex` after any later source change; the reading copy is not
 updated automatically.
 
@@ -87,8 +90,9 @@ closes the current review milestone. The paper links all six records and
 identifies which inputs preceded the descriptive exit-state clarification.
 It retains Gemini half-board's rule-attribution qualification. The KRK
 instruction excerpts are still the reviewed ones. Knight Follow's support
-mating square changed on 2026-11-23, after its two reviews, and on 2026-11-24
-its rules 3.4 and 3.5 were merged into 3.4 Follow without a change in play;
+mating square changed on 2026-11-23, after its two reviews, on 2026-11-24
+its rules 3.4 and 3.5 were merged into 3.4 Follow without a change in play,
+and on 2026-11-25 its phases before phase three changed;
 the paper says what the reviews cover, and the independent review of the
 changed text is still to come. Later changes to the publication candidate still need a scoped
 evidence assessment.
@@ -120,8 +124,11 @@ evidence assessment.
 
 ## Instructions for printing
 
-[Three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
-contains each method up to, but not including, its explanations. Rebuild with
+The [older three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
+still prints Knight Follow's previous support squares and shrink rule. For the
+current instructions, print appendices A–C of the [paper PDF](../output/pdf/paper-draft.pdf).
+Knight Follow is in appendix C.
+Rebuild the separate instruction PDF with
 `python tools/build_playing_instructions_pdf.py`. The printing copy uses Aptos
 for body text and list numbers, and Aptos Display for headings, with embedded
 font subsets. The builder finds the installed Office cloud fonts on Windows.

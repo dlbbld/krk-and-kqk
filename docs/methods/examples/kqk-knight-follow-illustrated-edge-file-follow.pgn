@@ -6,14 +6,14 @@
 [Result "1-0"]
 [FEN "8/8/1k6/8/Q7/3K4/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "fc46cb6b5a29dbd7"]
-[SourceCommit "1f9a719e8fa046c9a7e07aa16f2c42f645d16a9d"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
 [WhiteMoveCount "7"]
 [RulesCovered "3.3 3.4 4.1 4.2"]
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qc4
-{ [%rule 3.3] [%phase 3] Phase two is skipped because no permitted move shrinks the cage with the same corner, h8. The queen stands on an edge file with Black's king at knight distance: invert. Qc4 moves along the queen's rank to knight distance and shrinks the cage by changing its corner to a8. }
+{ [%rule 3.3] [%phase 3] Phases one and two are skipped: there is a valid quarter cage with corner h8, and the queen is already at knight distance. The queen stands on an edge file with Black's king at knight distance: invert. Qc4 moves along the queen's rank to knight distance and shrinks the cage by changing its corner to a8. }
 1... Ka7 2. Qc6
 { [%rule 3.4] [%phase 3] The queen c4 is not at knight distance from Black's king a7. Two moves restore it and keep a valid quarter cage with corner a8. Qb5 goes to a queen cage lock square and creates the target cage at once. This game chooses Qc6: c6 is not a queen cage lock square, so there is no target cage yet and phase three continues with 3.1. Black's only reply is Kb8. }
 2... Kb8 3. Qd7

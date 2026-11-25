@@ -1,0 +1,33 @@
+[Event "Knight Follow: 2.2 twice, then 2.1 reaches knight distance and the target cage"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.25"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/6k1/8/8/8/8/8/K2Q4 w - - 0 1"]
+[SetUp "1"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[WhiteMoveCount "9"]
+[RulesCovered "2.2 2.1 4.1 4.2"]
+
+{ Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
+1. Qf3
+{ [%rule 2.2] [%phase 2] There is a valid quarter cage with corner h8: phase one is skipped. The queen d1 is not at knight distance from Black's king g7 and cannot move to it, so 2.1 supplies no move. 2.2: move the queen to a rank or file next to that of Black's king. Qf3 reaches the f-file, next to Black's g-file, and keeps a valid quarter cage with corner h8. Qf1, also on the f-file, and Qd6, on the rank next to Black's seventh, are permitted too. f3 is not attacked by Black's king. }
+1... Kh8 2. Qg4
+{ [%rule 2.2] [%phase 2] Black's reply did not leave the queen at knight distance, so continue with 2.1. With Black's king in the corner h8, the two squares a knight's move from it, f7 and g6, make no valid quarter cage: 2.1 supplies no move. 2.2 again: Qg4 reaches the g-file, next to Black's h-file. Qg2, Qg3 and Qb7, on the rank next to Black's eighth, are also permitted. }
+2... Kh7 3. Qg5
+{ [%rule 2.1] [%phase 2] Now the queen can move to knight distance: g5 and h7. Qg5 keeps a valid quarter cage with corner h8. g5 is also a queen cage lock square of h8, so the target cage is present: proceeding to phase three leads on to phase four. Black's only reply is Kh8. }
+3... Kh8 4. Kb2
+{ [%rule 4.1] [%phase 4] The queen stays on g5. The table row of g5 gives the support mating square f6 and the mating square g7. Our king shares neither rank nor file with f6, so it steps diagonally towards it, outside the quarter cage. }
+4... Kh7 5. Kc3
+{ [%rule 4.1] [%phase 4] Another diagonal step towards f6. Black's king can only move between h7 and h8. }
+5... Kh8 6. Kd4
+{ [%rule 4.1] [%phase 4] Diagonally again. }
+6... Kh7 7. Ke5
+{ [%rule 4.1] [%phase 4] Diagonally again; f6 is one step away. }
+7... Kh8 8. Kf6
+{ [%rule 4.1] [%phase 4] The last diagonal step reaches the support mating square f6. From there our king guards the mating square g7. }
+8... Kh7 9. Qg7#
+{ [%rule 4.2] [%phase 4] Our king is on the support mating square. Move the queen to the mating square g7, diagonally next to the corner: checkmate. }
+1-0

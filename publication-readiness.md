@@ -49,6 +49,15 @@ On 2026-11-24 Daniel merged Knight Follow's 3.4 Restore knight distance and
 permitted move changes, but the instruction excerpt does. The independent AI
 review of the changed instructions has to cover this wording as well.
 
+On 2026-11-25 Daniel changed the phases before phase three
+([record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md)):
+a corner mate as phase zero, a valid quarter cage that excludes the block
+with the queen diagonally next to its corner, and a phase two that
+establishes knight distance in place of the one largest shrink. This changes
+permitted moves. Gemini's and Grok's Knight Follow reviews do not cover
+phase zero, the revised phase-one build and its exit, the changed cage
+definition or phase two. The next instruction-first review must cover them.
+
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
 the basis for carrying their evidence forward. Grok's new KRK half-board

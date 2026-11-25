@@ -117,9 +117,7 @@ impl Play {
             // queen away from knight distance; otherwise proceed to phase three.
             Phase::EstablishDistance if final_squares(king, queen, black).is_some() => Phase::Mate,
             // After 2.2 the phase's entry condition is not rechecked.
-            Phase::EstablishDistance | Phase::ContinueDistance
-                if knight_distance(queen, black) =>
-            {
+            Phase::EstablishDistance | Phase::ContinueDistance if knight_distance(queen, black) => {
                 Phase::ReachFinalCage
             }
             phase => phase,

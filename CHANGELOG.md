@@ -2,6 +2,20 @@
 
 ## Unreleased development work
 
+- KQK Knight Follow, 2026-11-25: phase zero is back as the **corner mate**
+  (0.1): with Black's king in a corner, the queen moves to the square
+  diagonally next to it when our king guards that square. A block with the
+  queen diagonally next to its corner is no longer a valid quarter cage, so
+  no building move mates and 1.1 is **Build a valid quarter cage**. Phase
+  two, **establish knight distance**, replaces the one largest shrink: 2.1
+  **Move to knight distance** and 2.2 **Move to an adjacent rank or file**.
+  The player no longer compares cage sizes. Phase three is named "follow at
+  knight distance until the target cage is reached"; its rules are
+  unchanged. All 144,508 legal starts mate, with the same maximum of 31
+  White moves; the mean of each start's longest game changes from
+  14.047665181 to 14.382788496. Instructions, glossary, controller, tests,
+  checkers, example games, companion, method book and paper follow. See the
+  [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
 - Article presentation after 0.7.0, 2026-11-16: the three article methods
   open with the starting domain, the zero halfmove clock and the mating
   guarantee, and are ordered introduction, plan, definitions, how to follow

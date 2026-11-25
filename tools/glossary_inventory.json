@@ -390,8 +390,7 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-push",
-      "kqk-knight-follow"
+      "kqk-knight-push"
     ],
     "name": "Quarter cage size",
     "paragraphs": 1,
@@ -851,7 +850,13 @@
     "name": "Valid quarter cage",
     "paragraphs": 1,
     "group": "kqk",
-    "heading": "Valid quarter cage (KQK)"
+    "heading": "Valid quarter cage (KQK)",
+    "method_definitions": {
+      "kqk-knight-follow": {
+        "heading": "Valid quarter cage (KQK) (kqk-knight-follow)",
+        "paragraphs": 2
+      }
+    }
   },
   {
     "id": "invalid_queen_quarter",
@@ -866,19 +871,13 @@
     ],
     "methods": [
       "kqk-quarter",
-      "kqk-knight-follow",
       "kqk-knight-push"
     ],
     "name": "Invalid quarter cage",
     "paragraphs": 2,
     "group": "kqk",
     "heading": "Invalid quarter cage (KQK)",
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "Invalid quarter cage (KQK) (kqk-knight-follow)",
-        "paragraphs": 2
-      }
-    }
+    "method_definitions": {}
   },
   {
     "id": "valid_queen_half",

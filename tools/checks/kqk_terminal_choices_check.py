@@ -83,7 +83,9 @@ def audit(method):
     if method == 'queen-half':
         verify_half_wait_endings((ROOT/'docs/methods/kqk-half-board-method.md').read_text(encoding='utf-8'))
     explicit_mating_rules = {
-        'queen': {'C1', 'A1', 'M2'},
+        # Knight Follow since 2026-11-25: only the corner mate 0.1 (Z1) and
+        # 4.2 (M2) may mate; 1.1 and phase two no longer can.
+        'queen': {'Z1', 'M2'},
         'queen-push': {'C1', 'A1', 'L1', 'M2'},
         'queen-half': {'B1', 'FR4', 'FF4', 'FR5', 'FF5', 'FR8', 'FF8'},
         'queen-quarter': {'B1', 'A1', 'M2'},
@@ -169,11 +171,12 @@ def witnesses():
     king, queen, black = placement(board.fen())
     assert cage_size(king, queen, black) == 4 and adjacent(king, queen)
     selected = subprocess.check_output(command('queen', 'moves') + [c1_fen], text=True)
-    assert 'c7b7 | 1.1 Build a quarter cage' in selected
+    # Knight Follow since 2026-11-25: this mate is phase zero's corner mate.
+    assert 'c7b7 | 0.1 Corner mate' in selected
     fen = 'k7/8/2K5/8/8/8/1Q6/8 w - - 0 1'
     knight = subprocess.check_output(command('queen', 'moves') + [fen], text=True)
     quarter = subprocess.check_output(command('queen-quarter', 'moves') + [fen], text=True)
-    assert 'b2b7 | 2.1' in knight and 'b2b7 | 2.1' in quarter
+    assert 'b2b7 | 0.1' in knight and 'b2b7 | 2.1' in quarter
     return dict(z2_four_square_mate=dict(fen=c1_fen, move='c7b7', selected=selected.splitlines()),
                 method_difference=dict(fen=fen, knight=knight.splitlines(), quarter=quarter.splitlines()))
 

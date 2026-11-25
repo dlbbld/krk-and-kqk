@@ -358,15 +358,17 @@ immediately next to the rook's file. Locate it in two steps.
 
 **Note:** The king approach square is a knight's move from Black's king.
 
-## Invalid quarter cage (KQK) (kqk-knight-follow)
+## Valid quarter cage (KQK) (kqk-knight-follow)
 
-**Invalid quarter cage.** A quarter cage in which the queen is a knight's
-move from its corner.
+**Valid quarter cage.** A quarter cage in which the queen is neither
+diagonally next to its corner nor a knight's move from its corner.
 
-**Note:** An invalid quarter cage consists of two times three or three times
-two squares. With Black's king in its corner and Black to move, Black has no
-legal move. The ordinary building and
-shrinking rules therefore require a valid quarter cage.
+**Note:** With the queen a knight's move from its corner, the quarter cage
+consists of two times three or three times two squares. With Black's king in
+its corner and Black to move, Black has no legal move. With the queen
+diagonally next to its corner, the quarter cage consists of two times two
+squares, and Black's king in its corner is in check. The rules therefore
+require a valid quarter cage.
 
 ## Queen cage lock squares
 
