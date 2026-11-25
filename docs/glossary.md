@@ -2,8 +2,8 @@
 
 This is the master copy of the definitions. Each method also includes its
 own complete definitions and tables, so instruction-only review packets
-remain self-contained. `{piece}` is replaced by rook or queen. Terms are
-unique within each group: KRK methods and KQK methods. Where the two groups
+remain self-contained. `{piece}` is replaced by rook or queen. Terms shared across methods have explicit method-specific definitions where
+needed. KRK and KQK cage lock squares name the participating pieces. Where the two groups
 use the same short name, such as quarter cage, the heading names the group. The separate
 [definition inventory](../tools/glossary_inventory.json) identifies each
 defining heading, paragraph span, method, dependency, scope and branch.
@@ -47,13 +47,15 @@ the queen is at knight distance from Black.
 
 ## Rank cage (KRK)
 
-**Rank cage.** When Black's king is on one side of the rook's rank and our
-king is on the other, the ranks on Black's king's side form a rank cage.
+**Rank cage.** When Black's king and our king are on opposite sides of the
+rook's rank, we call the ranks on Black's king's side, including the rook's
+rank, the rank cage.
 
 ## File cage (KRK)
 
-**File cage.** When Black's king is on one side of the rook's file and our
-king is on the other, the files on Black's king's side form a file cage.
+**File cage.** When Black's king and our king are on opposite sides of the
+rook's file, we call the files on Black's king's side, including the rook's
+file, the file cage.
 
 ## Half cage (KRK)
 
@@ -106,11 +108,11 @@ whole block. The block's board corner is the quarter cage's corner.
 
 ## One-rank quarter cage (KRK)
 
-**One-rank quarter cage.** A valid quarter cage whose squares lie on exactly two ranks.
+**One-rank quarter cage.** A valid quarter cage whose squares are contained on exactly two ranks.
 
 ## One-file quarter cage (KRK)
 
-**One-file quarter cage.** A valid quarter cage whose squares lie on exactly two files.
+**One-file quarter cage.** A valid quarter cage whose squares are contained on exactly two files.
 
 ## One-line quarter cage (KRK)
 
@@ -161,22 +163,22 @@ corner: one on the rook's file and one on the rook's rank.
 
 **Connected.** Our rook is on a square guarded by our king.
 
-## Final rook target
+## Rook cage lock square
 
-**Final rook target.** For a one-line quarter cage, the square of the quarter
+**Rook cage lock square.** For a one-line quarter cage, the square of the quarter
 cage a knight's move from the quarter cage's corner.
 
-## Final king target
+## King cage lock square
 
-**Final king target.** For a one-line quarter cage, the square outside the
+**King cage lock square.** For a one-line quarter cage, the square outside the
 quarter cage a knight's move from the quarter cage's corner.
 
-## Target cage
+## Target cage (KRK)
 
-**Target cage.** A one-line quarter cage with our rook on the final rook target
-and our king on the final king target.
+**Target cage.** A one-line quarter cage with our rook on the rook cage lock square
+and our king on the king cage lock square.
 
-Note: In the target cage, only two squares of the quarter cage are not on the
+**Note:** In the target cage, only two squares of the quarter cage are not on the
 rook's rank or file: the quarter cage's corner and one square next to it.
 Black's king is confined to these two squares.
 
@@ -263,7 +265,7 @@ B begins. Remember it throughout that phase.
 **Invalid quarter cage.** A quarter cage consisting of two times two squares.
 
 **Note:** With our king guarding the rook, Black's king in the corner of an
-invalid quarter cage has no legal move. The ordinary building and shrinking rules
+invalid quarter cage and Black to move, Black has no legal move. The ordinary building and shrinking rules
 therefore require a valid quarter cage.
 
 ## Valid quarter cage (KQK)
@@ -308,33 +310,30 @@ a knight on our queen's square would attack Black's king.
 
 ## Depth (krk-half)
 
-**Depth.** For a rank cage, the number of ranks on Black's king's
-side, not counting the rook's rank. For a file cage, the number of
-files on Black's king's side, not counting the rook's file. A smaller
-half cage has a smaller depth.
-
-## Final cage (kqk-knight-follow)
-
-**Final cage.** A valid quarter cage with our queen on a cage lock square of
-its quarter cage corner.
-
-## Cage lock square of a one-line quarter cage (kqk-knight-follow)
-
-**Cage lock square of a one-line quarter cage.** For a one-rank quarter cage,
-the cage lock square of its quarter cage corner on the queen's rank. For a
-one-file quarter cage, the cage lock square of its quarter cage corner on
-the queen's file.
+**Depth.** The number of ranks in a rank cage or files in a file cage.
+A smaller half cage has a smaller depth.
 
 ## Support mating square (kqk-knight-follow)
 
-**Support mating square.** The square in the table row of the one-line quarter cage's
-cage lock square.
-
-**Note:** It is a knight's move from the quarter cage corner.
+**Support mating square.** The square two diagonal steps from the quarter cage
+corner.
 
 ## Mating square (kqk-knight-follow)
 
 **Mating square.** The square diagonally next to the quarter cage corner.
+
+## Queen finishing table (kqk-knight-follow)
+
+| Quarter cage corner | Queen cage lock square | Support mating square | Mating square |
+| --- | --- | --- | --- |
+| a8 | d7 | c6 | b7 |
+| a8 | b5 | c6 | b7 |
+| h8 | e7 | f6 | g7 |
+| h8 | g5 | f6 | g7 |
+| a1 | d2 | c3 | b2 |
+| a1 | b4 | c3 | b2 |
+| h1 | e2 | f3 | g2 |
+| h1 | g4 | f3 | g2 |
 
 ## King approach square (krk-half)
 
@@ -359,12 +358,23 @@ immediately next to the rook's file. Locate it in two steps.
 
 **Note:** The king approach square is a knight's move from Black's king.
 
-## Invalid quarter cage (KQK) (kqk-knight-follow)
+## Valid quarter cage (KQK) (kqk-knight-follow)
 
-**Invalid quarter cage.** A quarter cage in which the queen is a knight's
-move from its corner.
+**Valid quarter cage.** A quarter cage in which the queen is neither
+diagonally next to its corner nor a knight's move from its corner.
 
-**Note:** An invalid quarter cage consists of two times three or three times
-two squares. With Black's king in its corner and Black to move, Black has no
-legal move. The ordinary building and
-shrinking rules therefore require a valid quarter cage.
+**Note:** With the queen a knight's move from its corner, the quarter cage
+consists of two times three or three times two squares. With Black's king in
+its corner and Black to move, Black has no legal move. With the queen
+diagonally next to its corner, the quarter cage consists of two times two
+squares, and Black's king in its corner is in check. The rules therefore
+require a valid quarter cage.
+
+## Queen cage lock squares
+
+**Queen cage lock squares.** Each corner has two, listed in the table.
+
+## Target cage (KQK)
+
+**Target cage.** A valid quarter cage with our queen on a queen cage lock square of
+its quarter cage corner.

@@ -1,0 +1,11 @@
+[package]
+name = "krk-half-compare"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+krk-and-kqk = { path = "../author-workspace" }
+
+[profile.release]
+lto = false
+codegen-units = 16

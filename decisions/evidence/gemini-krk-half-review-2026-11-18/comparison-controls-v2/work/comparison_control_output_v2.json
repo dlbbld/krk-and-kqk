@@ -1,0 +1,78 @@
+{
+  "controls_status": "ALL_10_CONTROLS_PASSED",
+  "total_duration_seconds": 42.149,
+  "controls": {
+    "control_1_baseline_match": {
+      "status": "PASS",
+      "fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+      "author_node_id": 54,
+      "candidate_variants_matched": 2,
+      "replies_matched": 9,
+      "successor_memories_matched": 9
+    },
+    "control_2_missing_white_candidate": {
+      "status": "PASS",
+      "missing_candidate_variants": 1,
+      "detected_mismatch": "Missing candidate variant: move=c1h1 rule=1.2 Reach a king-free edge line"
+    },
+    "control_3_extra_white_candidate": {
+      "status": "PASS",
+      "extra_candidate_variants": 1,
+      "detected_mismatch": "Extra candidate variant: move=c1c7 rule=1.2"
+    },
+    "control_4_different_memory_variant": {
+      "status": "PASS",
+      "missing_candidate_variants": 1,
+      "extra_candidate_variants": 1,
+      "detected_mismatches": [
+        "Missing candidate variant: move=c1c8 rule=1.2 Reach a king-free edge line",
+        "Extra candidate variant: move=c1c8 rule=1.2"
+      ]
+    },
+    "control_5_omitted_black_reply": {
+      "status": "PASS",
+      "detected_mismatch": "Extra Black replies on c1c8: ['b3b4']"
+    },
+    "control_6_wrong_dest_fen": {
+      "status": "PASS",
+      "destination_fen_mismatches": 1,
+      "detected_mismatch": "Successor FEN mismatch after c1c8 b3a3 -> node 2632: author='2R5/8/8/8/k7/8/8/K7 w - - 0 1' vs expected='2R5/8/8/8/8/k7/8/K7 w - - 2 2'"
+    },
+    "control_7_wrong_continuation": {
+      "status": "PASS",
+      "detected_mismatches": [
+        "Missing candidate variant: move=c1c8 rule=1.2 Reach a king-free edge line",
+        "Extra candidate variant: move=c1c8 rule=1.2"
+      ]
+    },
+    "control_8_terminal_mismatch": {
+      "status": "PASS",
+      "clean_terminal_matches": 1,
+      "mutated_terminal_mismatches": 1,
+      "detected_mismatch": "Mating move b3a3 has invalid author reply map: {'-': -1, 'a1a2': 100}"
+    },
+    "control_9_root_correspondence": {
+      "status": "PASS",
+      "canonical_legal_roots": 175168,
+      "detected_ls_mismatches": 1,
+      "detected_missing_author_roots": 1
+    },
+    "control_10_smoke_traversal": {
+      "status": "PASS",
+      "starts_examined": 50,
+      "paired_states_expanded": 6573,
+      "unique_author_nodes_covered": 6571,
+      "candidate_variants_missing": 0,
+      "candidate_variants_extra": 0,
+      "black_reply_matches": 24177,
+      "destination_fen_matches": true,
+      "destination_memory_matches": 24177,
+      "destination_memory_mismatches": 0,
+      "terminal_matches": 71,
+      "root_ls_matches": 175168,
+      "rule_raw_mismatches": 6573,
+      "duration_seconds": 19.13,
+      "peak_rss_mb": 1101.19
+    }
+  }
+}

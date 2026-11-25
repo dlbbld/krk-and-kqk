@@ -1,0 +1,60 @@
+nodes 242840 nodes with White moves 242840
+24 0.1 step 2: farther
+4 0.1 step 2: the other way
+24 0.2 step 2: farther
+4 0.2 step 2: the other way
+2808 1.1 move to a square Black attacks (our king guards it)
+61144 1.1 nodes with 1 moves
+21260 1.1 nodes with 2 moves
+80 1.3 nodes with 1 moves
+1632 1.3 nodes with 2 moves
+264 1.4 nodes with 1 moves
+68 1.4 nodes with 2 moves
+2280 2.F4: check on another line, play continues
+164 2.F4: check on the outer line, mate
+440 2.F5: cage gone after the reply
+1080 2.F5: cage of the direction still there after the reply
+808 2.F7: king already on the approach square
+2280 2.R4: check on another line, play continues
+164 2.R4: check on the outer line, mate
+440 2.R5: cage gone after the reply
+1080 2.R5: cage of the direction still there after the reply
+808 2.R7: king already on the approach square
+24 mate by 0.1(3)
+24 mate by 0.2(3)
+40 mate by 2.F5(2)
+40 mate by 2.R5(2)
+120 no file cage on the board when 2.F5(1) is used
+40 no file cage on the board when 2.F5(2) is used
+120 no rank cage on the board when 2.R5(1) is used
+40 no rank cage on the board when 2.R5(2) is used
+28 nodes of 0.1(1)
+28 nodes of 0.1(2)
+24 nodes of 0.1(3)
+28 nodes of 0.2(1)
+28 nodes of 0.2(2)
+24 nodes of 0.2(3)
+82404 nodes of 1.1
+2864 nodes of 1.2
+1712 nodes of 1.3
+332 nodes of 1.4
+41364 nodes of 2.F1
+6180 nodes of 2.F2
+8848 nodes of 2.F3
+1004 nodes of 2.F4
+440 nodes of 2.F5
+120 nodes of 2.F5(1)
+40 nodes of 2.F5(2)
+25152 nodes of 2.F6
+808 nodes of 2.F7
+41364 nodes of 2.R1
+6180 nodes of 2.R2
+8848 nodes of 2.R3
+1004 nodes of 2.R4
+440 nodes of 2.R5
+120 nodes of 2.R5(1)
+40 nodes of 2.R5(2)
+25152 nodes of 2.R6
+808 nodes of 2.R7
+12544 nodes with more than one rule
+{}

@@ -6,11 +6,11 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/1K6/2R5/k7 w - - 0 1"]
 [SetUp "1"]
-[Source "37070183f472de43"]
-[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
+[Source "4d241a147da76bb8"]
+[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
 [WhiteMoveCount "1"]
 [RulesCovered "5.R1"]
 
 1. Rc1#
-{ [%rule 5.R1] [%phase 5] The start is already the target cage: our rook is on the final rook target, c2, and our king on the final king target, b3. Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate. }
+{ [%rule 5.R1] [%phase 5] The start is already the target cage: our rook is on the rook cage lock square, c2, and our king on the king cage lock square, b3. Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate. }
 1-0

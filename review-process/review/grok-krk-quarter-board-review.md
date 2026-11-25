@@ -1,5 +1,8 @@
 # Grok independent review of KRK quarter-board — 2026-11-12
 
+A later review of the revised text exists:
+[grok-krk-quarter-independent-2026-11-18.md](grok-krk-quarter-independent-2026-11-18.md).
+
 Candidate instruction/author-source commit:
 `bed7fb26f9edfd3ac9c4d9cfdd4bf9893a359b14`.
 Author runtime source identity: `f6a62cf03f7761a9`.
@@ -56,6 +59,10 @@ leftover-text scan was clean. All three freezes verify against their
 SHA-256 sums. The frozen outputs (about 1.8 GB, mostly the 1.87 GB
 `comparison-states.jsonl`) stay outside the repository in
 `/Users/claudecode/review-krk-quarter/`.
+
+Note of 2026-11-23: this folder was deleted on Daniel's request to free disk
+space, after the review of 2026-11-18 replaced this one. See the
+[record](../../decisions/superseded-review-runs-removed-2026-11-23.md).
 
 ## Results
 

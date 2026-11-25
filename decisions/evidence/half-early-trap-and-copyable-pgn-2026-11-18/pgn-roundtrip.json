@@ -1,0 +1,17 @@
+{
+  "krk-half-board": {
+    "white_moves": 37,
+    "markdown_and_pdf_pgn_roundtrip": true,
+    "starting_position_and_rules_preserved": true
+  },
+  "krk-quarter-board": {
+    "white_moves": 36,
+    "markdown_and_pdf_pgn_roundtrip": true,
+    "starting_position_and_rules_preserved": true
+  },
+  "kqk-knight-follow": {
+    "white_moves": 32,
+    "markdown_and_pdf_pgn_roundtrip": true,
+    "starting_position_and_rules_preserved": true
+  }
+}

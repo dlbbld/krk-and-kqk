@@ -1,0 +1,69 @@
+name = "proof"
+defaultTargets = ["Probe", "Native", "Theorem", "HistoryTheorem", "HalfWitness", "QuarterTheorem",
+  "KnightFollowTheorem", "KnightFollowHistoryTheorem", "KnightFollowWitness", "QuarterFullTheorem"]
+
+[[lean_lib]]
+name = "Probe"
+
+[[lean_lib]]
+name = "Native"
+
+[[lean_lib]]
+name = "Kernel"
+
+[[lean_lib]]
+name = "Krk"
+roots = ["Chess", "Method", "Game", "Table", "History", "QuarterFinish", "QuarterMethod", "QuarterGraph", "KqkChess", "KnightFollow", "KnightFollowGame", "KnightFollowHistory"]
+precompileModules = true
+
+[[lean_lib]]
+name = "Theorem"
+
+[[lean_lib]]
+name = "HistoryCertificate"
+
+[[lean_lib]]
+name = "HistoryTheorem"
+
+[[lean_lib]]
+name = "QuarterTheorem"
+
+[[lean_lib]]
+name = "HalfWitness"
+
+[[lean_lib]]
+name = "Stats"
+
+[[lean_lib]]
+name = "Dump"
+
+[[lean_lib]]
+name = "KnightFollowStats"
+
+[[lean_lib]]
+name = "KnightFollowDump"
+
+[[lean_lib]]
+name = "KnightFollowTheorem"
+
+[[lean_lib]]
+name = "KnightFollowHistoryCertificate"
+
+[[lean_lib]]
+name = "KnightFollowHistoryTheorem"
+
+[[lean_lib]]
+name = "KnightFollowWitness"
+
+[[lean_lib]]
+name = "QuarterDump"
+
+[[lean_lib]]
+name = "QuarterCertificate"
+
+[[lean_lib]]
+name = "QuarterFullTheorem"
+
+[[lean_lib]]
+name = "QuarterDiagnostics"
+precompileModules = true

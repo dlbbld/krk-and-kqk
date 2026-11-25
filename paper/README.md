@@ -10,9 +10,15 @@ The draft covers the three methods of the article scope confirmed on
 replaced the earlier Knight Push selection on 2026-11-14. Each has an
 illustrated companion. It follows the claim scope Daniel set on 2026-10-29: complete,
 human-readable and human-understandable instructions, computationally
-verified for every legal White-to-move start, with practical usability
-untested and unclaimed. The verification section follows
+verified for every legal White-to-move start in the stated domain. The methods
+are explicit, step-by-step procedures intended for human play. Reader feedback
+is welcome and may inform future revisions.
+
+The verification section follows
 [the verification methodology](../docs/verification-methodology.md).
+It also reports the [Lean results](../proof/README.md) at `b23eb4f2`:
+the exact half-board bound, exclusion of threefold repetition on either
+turn, and the first quarter-board theorem for the target-cage finish.
 
 The central design distinction is concrete move selection throughout play,
 including the mating manoeuvres. The player applies geometric definitions,
@@ -33,6 +39,7 @@ in moves. Prescribed early mates remain part of the methods.
 | `figures/*.pdf` | Diagrams rendered from the illustrated companions, generated. |
 | `tools/instructions_to_tex.py` | Writes the appendix from the method documents. |
 | `tools/make_figures.py` | Renders the figures (svglib and reportlab; any platform). |
+| `tools/optimal_maxima.py` | Retrograde analysis of optimal play: KRK 16 and KQK 10 White moves at most. |
 
 The appendix uses the same instruction excerpt as the independent review
 packets (`tools/make_instruction_litmus.py`). Each generated file records
@@ -59,20 +66,46 @@ With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflate
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
-with Tectonic from the paper sources (`main.tex`, `references.bib`, `generated/`
-and `figures/`) as revised on 2026-11-16, including Daniel's instruction
-refinements and removal of the quarter-board king-building rule. The measured
-runtime source is commit `93b68a6`, identity `37070183f472de43`; quarter-board's
-mean longest line is now 24.91 White moves. The appendix is regenerated from
-the current method documents. Recompile `main.tex` after
-any later source change; the reading copy is not updated automatically.
+from the paper sources (`main.tex`, `references.bib`,
+`generated/` and `figures/`). The current copy was built with Tectonic on
+2026-11-25; an earlier copy of the same day was built with pdfLaTeX and
+BibTeX. The 2026-11-25 copy identifies the edition of
+Knight Follow phase one used in the two instruction-first reviews. All three result rows are measured at source commit `b18c781`, runtime
+identity `c2ae5cb5aed561e8`: longest lines of 37, 36 and 31 White moves,
+means of 18.14, 24.91 and 14.38. The revision pass of 2026-11-24 added the per-method coverage table, the
+account of what the six reviews cover after Knight Follow's change of
+2026-11-23, and the optimal-play comparison with its own retrograde
+analysis. Later on 2026-11-24 Knight Follow's rules 3.4 and 3.5 were merged
+without a change in play. On 2026-11-25 Knight Follow got the corner mate as
+phase zero and a phase two that establishes knight distance in place of the
+one shrink; the procedure description, the account of what the reviews
+cover, the Knight Follow results row and its overview figure were rewritten.
+All 34 live checks of `tools/live_checks.py` passed at commit `94e6def`,
+which has the same runtime source. The appendix is regenerated from the current method documents.
+Recompile `main.tex` after any later source change; the reading copy is not
+updated automatically.
 
 arXiv compiles LaTeX source but does not run BibTeX: include the generated
 `main.bbl` with the source files.
 
+The [six-review reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
+closes the current review milestone. The paper links all six records and
+identifies which inputs preceded the descriptive exit-state clarification.
+It retains Gemini half-board's rule-attribution qualification. The current
+KRK prefaces explicitly state the no-castling-rights condition used in the
+reviewed domain. Knight Follow's support
+mating square changed on 2026-11-23, after its two reviews, on 2026-11-24
+its rules 3.4 and 3.5 were merged into 3.4 Follow without a change in play,
+and on 2026-11-25 its phases before phase three changed;
+the paper says what the reviews cover, and the independent review of the
+changed text is still to come. Later changes to the publication candidate still need a scoped
+evidence assessment.
+
 ## Open items before the gate
 
-- Author name, affiliation and contact (Daniel's choice).
+- Author name, affiliation and contact (Daniel's choice). A separate e-mail
+  address for publishing is needed first; see [TASKS.md](../TASKS.md).
+- The independent review of the changed Knight Follow instructions.
 - Related work: the references were compared with catalogue records on
   2026-11-15, as noted above each entry in `references.bib`; a check against
   the printed originals remains, and the page range of the ICGA Journal
@@ -82,27 +115,18 @@ arXiv compiles LaTeX source but does not run BibTeX: include the generated
   is drafted: exhaustive and proof-assistant verification of a KRK strategy
   already exist. Listing four differences from that work does not complete
   the novelty assessment; it needs the wider survey.
-- Per-method verification coverage and figures regenerated at the final
-  candidate, with its commit, runtime source identity and archive DOI.
-- Two qualifying independent instruction-first reviews of the final
-  candidate for each method.
+- Per-method verification coverage and figures confirmed at the final
+  candidate, with its commit, runtime source identity and archive DOI. The
+  draft states both at commit `1f9a719`.
 - AI-assistance disclosure completed per the publication plan and the
-  venue's policy; citation for the optimal KRK/KQK mate lengths (the
-  UCI King-Rook vs. King dataset documents 16 for KRK; no citable source
-  for the KQK maximum of 10 has been found yet).
+  venue's policy.
+- A published source for the KQK optimal maximum of 10. The KRK maximum of
+  16 is cited from the UCI King-Rook vs. King dataset, and
+  `tools/optimal_maxima.py` reproduces both maxima.
 - arXiv subject category (to assess, see
   [the publication plan](../docs/authorship-and-publication.md)).
 
 ## Instructions for printing
 
-[Three-method instruction PDF](../output/pdf/three-methods-playing-instructions.pdf)
-contains each method up to, but not including, its explanations. Rebuild with
-`python tools/build_playing_instructions_pdf.py`. The printing copy uses Aptos
-for body text and list numbers, and Aptos Display for headings, with embedded
-font subsets. The builder finds the installed Office cloud fonts on Windows.
-On another system, supply `--font-dir PATH` with locally licensed Aptos regular,
-bold, italic and bold italic TTF files and Aptos Display bold, either directly
-in that directory or in its `Aptos` and `Aptos Display` subdirectories. Font
-files are not redistributed in the repository. It includes the definitions,
-plan, how-to-play section and complete instructions, with the Knight Follow
-table. It is a development draft, like the paper.
+For a printed copy of the three methods, use appendices A–C of the
+[paper PDF](../output/pdf/paper-draft.pdf). Knight Follow is in appendix C.

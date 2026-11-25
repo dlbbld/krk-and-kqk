@@ -9,12 +9,20 @@ Daniel revised the scope on 2026-10-29: practical testing by chess players is
 not a publication requirement. Present complete mating procedures expressed
 as human-readable, human-understandable instructions, with computational
 verification for every legal White-to-move starting position in the stated
-domain and under the stated assumptions. Practical usability has not been
-tested. Do not claim easy learning, remembering or playing, or demonstrated
-suitability for beginners. Readability and interpretation still require review;
-these do not establish practical usability. Optional practice observations
-must state their limits. The two qualifying independent AI reviews and the
-other publication requirements remain in force.
+domain and under the stated assumptions. Present the methods as explicit,
+step-by-step procedures intended for human play. Player-usability studies are
+outside the publication scope, not an unfinished requirement; no routine
+disclaimer or author-testing statement is required. Practical experience may be
+mentioned when relevant. Reader feedback is welcome for future revisions.
+Readability and interpretation still require review.
+
+The independent-review evidence and other publication requirements remain
+in force. Gemini and Grok have each completed an instruction-first review of
+the three article methods (2026-11-18); the descriptive exit-state
+clarification is accepted as preserving completed reviews.
+The [2026-11-19 reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
+records all six reviewed versions, their exact relationship to the current
+instructions, and the qualifications that accompany the completed milestone.
 
 ## The eventual record
 
@@ -54,9 +62,9 @@ Describe the particular verification architecture and its development as a
 contribution to assess against prior work. Do not assert first-ever novelty
 without that comparison, or give an exact review-round count without checking
 the history. Keep code-aware development review distinct from the qualifying
-independent instruction-first reviews. Report finite-domain computational
-verification accurately; do not imply proof-assistant certification or tested
-practical usability.
+independent instruction-first reviews. Report finite-domain graph verification
+for all three methods. Attribute additional Lean results to their specific
+method, theorem, starting domain and trust assumptions.
 
 ## arXiv
 

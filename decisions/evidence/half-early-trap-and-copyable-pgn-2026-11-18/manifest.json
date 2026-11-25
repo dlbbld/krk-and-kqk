@@ -1,0 +1,17 @@
+{
+  "example_and_checker_commit": "420d115cd15bc86bf91ab47723e9a23007d76489",
+  "production_source_commit": "cb4acc70db926de1c42f19362f6a551535bcc013",
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "checker_hash_form": "Git blob bytes, LF",
+  "checker_sha256": {
+    "tools/checks/half_companion_complete_games.py": "da9fbcbb07b8ca161b0be77f8dc5a51deebf96677b1013decc7ba3167bfb9881",
+    "tools/checks/illustrated_guides_check.py": "a7ff4b018e971c0d081ed01100577f1f8a4fcdaaf16318c977fa1c76c00d1be9",
+    "tools/checks/longest_pgn_exports.py": "cea16fac36e4193a7f4e6df2ddcfa4e012aecfba5830ef5b515bdbcc3036fafd"
+  },
+  "evidence_sha256": {
+    "half-features.json": "df5ca8a20b1c6ef5284124f24cc2f437698f73f86a32861ccaab3b6f6c3f3195",
+    "all-games.json": "4f5df8d2d9bd4849ce87da4577b9b7f8355444b2f6ad0f93eed8f3698167ed61",
+    "pgn-roundtrip.json": "322556b82b670c7314d49aa7cd2d950034b113bea86514190b80bfc303f5bea4"
+  },
+  "execution": "Ubuntu/WSL controller replay; Windows Python PDF and Markdown parsing"
+}

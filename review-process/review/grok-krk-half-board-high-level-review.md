@@ -6,6 +6,9 @@ check. It is **not** one of the two qualifying reviews of the publication
 gate, and it is not human practice. Coordinator: Claude Code. This file
 summarises the frozen outputs.
 
+A second run on the revised text was made on 2026-11-17:
+[second run](grok-krk-half-board-high-level-review-2026-11-17.md).
+
 Source commit of method, companion, request and builder:
 `12846b62205e4d3d508824143375617c8eeaa010`.
 Author runtime source identity: `ec2f249b4d53e004`.

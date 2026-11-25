@@ -1,0 +1,52 @@
+[Event "Quarter-board: connect, step off the shared line, then build and shrink"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.18"]
+[Round "?"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/5R2/2k5/4K3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[WhiteMoveCount "18"]
+[RulesCovered "1.3 2.3 2.2 3.3 3.1 3.4 3.2 3.2(2) 4.F3 4.F1 4.F4 4.F2 5.F2 5.F2(2)"]
+
+{ No quarter cage exists initially or immediately after connection. Build the first cage on move three. Both direct rook shrinking and the king-and-rook manoeuvre are illustrated. }
+1. Rf4
+{ [%rule 1.3] [%phase 1] The pieces are not connected and there is no quarter cage. No guarded rook move builds one. Rf4 connects our king and rook; after ...Kc4 there is still no cage. Phase two is needed. }
+1... Kc4 2. Rf3
+{ [%rule 2.3] [%phase 2] No guarded rook move yet builds a valid cage. The rook shares our king's rank: step it off that line to f3, keeping it guarded. After ...Kb5 there is still no quarter cage. }
+2... Kb5 3. Rd3
+{ [%rule 2.2] [%phase 2] Now build with the rook: Rd3 is guarded by our king e4 and creates a valid quarter cage with corner a8. Its four files and six ranks contain 24 squares, including the rook boundaries. }
+3... Kc4 4. Ke3
+{ [%rule 3.3] [%phase 3] The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. Make the prescribed king waiting move to e3, still guarding the rook. Black retreats to c5. }
+4... Kc5 5. Rd4
+{ [%rule 3.1] [%phase 3] Black has moved away from c4 to c5. Shrink directly with Rd4: our king stays on e3 and guards the rook. The same-corner valid cage shrinks from 24 to 20 squares. No king-to-target manoeuvre is needed. }
+5... Kb5 6. Ke4
+{ [%rule 3.4] [%phase 3] Neither shrink nor the earlier king rules apply. Move our king along its file to e4, onto the rook's rank. The rook stays guarded. }
+6... Ka5 7. Kd5
+{ [%rule 3.2] [%phase 3] Begin the two-move shrinking manoeuvre. Move our king to the shrink target d5. After Black replies, complete the rook step before checking other rules. }
+7... Kb5 8. Rc4
+{ [%rule 3.2(2)] [%phase 3] Complete the manoeuvre: our king is on the rook's file, so step the rook along its rank towards Black to c4. It remains guarded and reduces the valid cage from 20 to 15 squares. }
+8... Ka5 9. Kc5
+{ [%rule 3.2] [%phase 3] Begin another two-move manoeuvre by moving our king to the shrink target c5. Continue with the prescribed rook step after Black replies. }
+9... Ka6 10. Rb4
+{ [%rule 3.2(2)] [%phase 3] Step the rook from c4 to b4. The cage now occupies only files a and b, so enter file finishing. Fix the rook cage lock square b6 and king cage lock square c7 for this a8 cage. }
+10... Ka5 11. Kc4
+{ [%rule 4.F3] [%phase 4] The kings share a rank with one square between them. Move our king back to c4, onto the rook's rank, still guarding it. Black must move away and allow further shrinking. }
+11... Ka6 12. Rb5
+{ [%rule 4.F1] [%phase 4] The rook cannot yet reach its cage lock square b6 while guarded. Move it to b5, the furthest guarded square that shrinks the cage towards that lock square. }
+12... Ka7 13. Kc5
+{ [%rule 4.F4] [%phase 4] Approach the fixed king cage lock square c7. From c4, step along the file to c5, onto the rook's rank. Keep guarding the rook. }
+13... Ka8 14. Rb6
+{ [%rule 4.F1] [%phase 4] The rook can now reach its fixed cage lock square b6 while guarded by our king c5. Shrink to that square. }
+14... Ka7 15. Kc6
+{ [%rule 4.F4] [%phase 4] The king cage lock square is c7. From c5, step along the file to c6, onto the rook's rank, keeping the rook guarded. }
+15... Ka8 16. Kc7
+{ [%rule 4.F2] [%phase 4] The rook is on its cage lock square b6 and our king can reach c7 in one move. Build the target cage with Kc7. Black replies ...Ka7, outside the corner. }
+16... Ka7 17. Rc6
+{ [%rule 5.F2] [%phase 5] Black is not in the corner yet. Move the rook one square along its rank to c6, guarded by our king. Black has only ...Ka8. }
+17... Ka8 18. Ra6#
+{ [%rule 5.F2(2)] [%phase 5] Complete the manoeuvre by moving the rook onto Black's file. Ra6 is mate; our king c7 covers b6, b7 and b8. }
+1-0

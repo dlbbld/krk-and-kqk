@@ -1,0 +1,112 @@
+--- a/src/kqk/knight_follow.rs
++++ b/src/kqk/knight_follow.rs
+@@ -26,9 +26,14 @@
+     F4,
+     F5,
+     F6,
+-}
+-
+-pub const RULES: [Rule; 12] = [
++    LineBuild,
++    LineLock,
++    LineFollow,
++    LineKing,
++    LineLeave,
++}
++
++pub const RULES: [Rule; 17] = [
+     Rule::C1,
+     Rule::C2,
+     Rule::C3,
+@@ -39,6 +44,11 @@
+     Rule::F4,
+     Rule::F5,
+     Rule::F6,
++    Rule::LineBuild,
++    Rule::LineLock,
++    Rule::LineFollow,
++    Rule::LineKing,
++    Rule::LineLeave,
+     Rule::M1,
+     Rule::M2,
+ ];
+@@ -46,6 +56,11 @@
+ impl Rule {
+     pub fn label(self) -> &'static str {
+         match self {
++            Self::LineBuild => "LB Create a one-line cage",
++            Self::LineLock => "L1 Reach the lock",
++            Self::LineFollow => "L2 Follow on the existing line",
++            Self::LineKing => "L3 King step outside the cage",
++            Self::LineLeave => "L4 Leave support temporarily",
+             Self::M1 => "4.1 Reach the support mating square",
+             Self::M2 => "4.2 Mate",
+             Self::C1 => "1.1 Build a quarter cage",
+@@ -101,6 +116,11 @@
+                 Phase::ReachFinalCage
+             }
+             phase => phase,
++        };
++        let phase = if super::knight_push::one_line_cage(king, queen, black) {
++            Phase::ReachFinalCage
++        } else {
++            phase
+         };
+         // Phase two may shrink an already final cage. Check mate-phase entry
+         // only after that one-shot preparation has been completed or skipped.
+@@ -124,6 +144,9 @@
+         let (rule, moves) = match phase {
+             Phase::BuildCage => build_cage(king, queen, black, &legal),
+             Phase::ShrinkCage => (Rule::A1, shrink_cage(king, queen, black, &legal)),
++            Phase::ReachFinalCage if super::knight_push::one_line_cage(king, queen, black) => {
++                follow_line(king, queen, black, &legal)
++            }
+             Phase::ReachFinalCage => reach_final_cage(king, queen, black, &legal),
+             Phase::Mate => return Vec::new(),
+         };
+@@ -139,6 +162,13 @@
+             {
+                 action.next_phase = Phase::Mate;
+             }
++        }
++        if phase == Phase::ReachFinalCage && !super::knight_push::one_line_cage(king, queen, black) {
++            let builds: Vec<Move> = legal.iter().copied().filter(|&(k, q)| {
++                k == king && guarded_or_not_attacked(king, q, black)
++                    && super::knight_push::one_line_cage(king, q, black)
++            }).collect();
++            choices.extend(actions(Rule::LineBuild, builds, Phase::ReachFinalCage));
+         }
+         choices
+     }
+@@ -235,6 +265,31 @@
+         .collect()
+ }
+ 
++fn follow_line(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
++    let (rule, moves) = super::quarter::phase_four_moves(king, queen, black);
++    if rule == super::quarter::Rule::L1 {
++        return (Rule::LineLock, moves);
++    }
++    let rank_line = (rank_of(black) == 0 && rank_of(queen) == 1)
++        || (rank_of(black) == 7 && rank_of(queen) == 6);
++    let follows = cage_moves(king, queen, black, false, legal)
++        .into_iter()
++        .filter(|candidate| {
++            let q = candidate.square;
++            knight_distance(q, black) && if rank_line {
++                rank_of(q) == rank_of(queen)
++            } else {
++                file_of(q) == file_of(queen)
++            }
++        })
++        .collect::<Vec<_>>();
++    if follows.is_empty() {
++        (Rule::LineKing, king_steps(king, queen, black, legal))
++    } else {
++        (Rule::LineFollow, destinations(king, &follows))
++    }
++}
++
+ fn reach_final_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
+     if cage(king, queen, black).is_none() {
+         return (Rule::F4, Vec::new());

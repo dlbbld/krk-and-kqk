@@ -171,7 +171,7 @@ fn labels(method: Method) {
         Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
             use half::Rule::*;
             for rule in [
-                TrapStep, TrapWait, TrapMate, TrapStepF, TrapWaitF, TrapMateF, B1, B2, B3, B4, FR0,
+                TrapStepF, TrapWaitF, TrapMateF, TrapStep, TrapWait, TrapMate, B1, B2, B3, B4, FR0,
                 FR1, FR2, FR3, FR4, PushR, WaitR, MateR, FR5, FR6, FF0, FF1, FF2, FF3, FF4, PushF,
                 WaitF, MateF, FF5, FF6,
             ] {
@@ -184,10 +184,19 @@ fn labels(method: Method) {
             }
         }
         Method::Quarter => {
+            // 1.1 and 2.1 have no label of their own: every move they select
+            // is a named step of the corner mating task.
             for rule in quarter::RULES {
-                println!("{}", rule.label());
+                match rule {
+                    quarter::Rule::C1 => {
+                        quarter::TASK_LABELS_C1.iter().for_each(|l| println!("{l}"))
+                    }
+                    quarter::Rule::B1 => {
+                        quarter::TASK_LABELS_B1.iter().for_each(|l| println!("{l}"))
+                    }
+                    _ => println!("{}", rule.label()),
+                }
             }
-            println!("Quick mating task");
         }
         Method::QuarterFinalRank => {
             for rule in quarter::RULES {

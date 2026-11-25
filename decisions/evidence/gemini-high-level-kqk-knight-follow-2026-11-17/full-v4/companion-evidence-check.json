@@ -1,0 +1,192 @@
+{
+  "games_replayed": 10,
+  "white_moves_and_rule_labels_checked": 106,
+  "rules_covered": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "2.1",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "4.1",
+    "4.2"
+  ],
+  "svg_piece_placements_checked": 34,
+  "diagrams": [
+    {
+      "file": "kqk-knight-follow-illustrated-edge-file-01.svg",
+      "placement": "8/8/1k6/8/Q7/3K4/8/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-edge-file-follow-02.svg",
+      "placement": "8/k7/8/8/2Q5/3K4/8/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-edge-line-cage-01.svg",
+      "placement": "8/3Q4/8/8/8/2k5/8/1K6",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-edge-rank-01.svg",
+      "placement": "8/8/8/8/2K5/8/5k2/3Q4",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-01.svg",
+      "placement": "8/8/8/8/2k5/8/5KQ1/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-02.svg",
+      "placement": "8/8/8/8/3k4/7Q/5K2/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-03.svg",
+      "placement": "8/8/8/3k4/8/4Q3/5K2/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-04.svg",
+      "placement": "8/8/4k3/8/5Q2/8/5K2/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-05.svg",
+      "placement": "8/3k4/8/6Q1/8/8/5K2/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-06.svg",
+      "placement": "8/2k5/5Q2/8/8/8/5K2/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-07.svg",
+      "placement": "1k6/8/4Q3/8/8/8/5K2/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-08.svg",
+      "placement": "k7/3Q4/8/8/8/8/5K2/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-09.svg",
+      "placement": "1k6/3Q4/8/8/8/4K3/8/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-10.svg",
+      "placement": "k7/3Q4/8/8/3K4/8/8/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-11.svg",
+      "placement": "1k6/3Q4/8/2K5/8/8/8/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-follow-12.svg",
+      "placement": "k7/1Q6/1K6/8/8/8/8/8",
+      "display": "after mate"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-01.svg",
+      "placement": "8/8/1Q6/8/3K4/8/2k5/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-02.svg",
+      "placement": "3Q4/8/8/8/3K4/8/8/2k5",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-03.svg",
+      "placement": "Q7/8/8/8/3K4/8/2k5/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-04.svg",
+      "placement": "8/8/8/8/3K4/Q7/3k4/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-05.svg",
+      "placement": "8/8/8/8/3K4/2Q5/4k3/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-06.svg",
+      "placement": "8/8/8/8/4K3/2Q5/8/5k2",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-07.svg",
+      "placement": "8/8/8/8/4K3/4Q3/6k1/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-08.svg",
+      "placement": "8/8/8/8/4KQ2/8/8/7k",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-09.svg",
+      "placement": "8/8/8/8/4K1Q1/8/7k/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-10.svg",
+      "placement": "8/8/8/8/6Q1/5K2/8/7k",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-interior-11.svg",
+      "placement": "8/8/8/8/8/8/5KQk/8",
+      "display": "after mate"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-king-detour-01.svg",
+      "placement": "k3K3/3Q4/8/8/8/8/8/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-longest-01.svg",
+      "placement": "8/8/8/8/8/7Q/2k5/K7",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-shrink-first-01.svg",
+      "placement": "k7/3Q4/1K6/8/8/8/8/8",
+      "display": "before White move"
+    },
+    {
+      "file": "kqk-knight-follow-illustrated-tied-shrink-01.svg",
+      "placement": "8/8/8/8/3k4/8/8/KQ6",
+      "display": "before White move"
+    },
+    {
+      "file": "overview-1.svg",
+      "placement": "8/8/8/3k4/8/4Q3/5K2/8",
+      "display": "game checkpoint after Black reply or mate"
+    },
+    {
+      "file": "overview-2.svg",
+      "placement": "8/8/4k3/8/5Q2/8/5K2/8",
+      "display": "game checkpoint after Black reply or mate"
+    },
+    {
+      "file": "overview-3.svg",
+      "placement": "k7/3Q4/8/8/8/8/5K2/8",
+      "display": "game checkpoint after Black reply or mate"
+    }
+  ],
+  "scope": "PGN legality, independent permitted moves/memory, rule labels, mate; SVG pieces and diagram timing. No raster rendering or complete arrow/shading audit claimed."
+}

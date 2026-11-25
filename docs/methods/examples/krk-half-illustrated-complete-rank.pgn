@@ -1,0 +1,50 @@
+[Event "Half-board: complete rank play with mate-trap variation"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.18"]
+[Round "?"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/2k5/8/2K5/2R5/8 w - - 0 1"]
+[SetUp "1"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[WhiteMoveCount "15"]
+[RulesCovered "1.1 1.2 1.3 2.R1 2.R2 2.R3 2.R4 2.R5 2.R6 2.R7"]
+
+{ Start without a half cage. Reach a king-free edge line, then a corner, then build a depth-five rank cage on move three. Demonstrate all seven rank-play rules. Black retreats at the mate-trap check in the main line; the refusal variation ends in mate. }
+1. Rc1
+{ [%rule 1.2] [%phase 1] No half cage exists. Our king c3 blocks the rook from reaching c4 to separate the kings; they share a file, so no file cage can be built. Reach the king-free edge line with Rc1. }
+1... Kc6 2. Ra1
+{ [%rule 1.3] [%phase 1] After ...Kc6, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the king-free edge line to the corner a1. }
+2... Kc5 3. Ra4
+{ [%rule 1.1] [%phase 1] From the corner, the rook can reach a4 without crossing our king. Build the first rank cage on move three. After Black replies, choose rank play; the cage has depth five. }
+3... Kb6 4. Rh4
+{ [%rule 2.R2] [%phase 2] The tightening square a5 is attacked by Black's king b6. Move the rook along its fence to h4, the edge farthest from Black. Black replies ...Kb5, setting up the mate trap. }
+4... Kb5 5. Rh5+
+{ [%rule 2.R5] [%phase 2] Check with the mate trap while the rank cage still has depth five. If Black refuses to retreat with 5...Ka4, the variation ends in mate on move 7. In the main line, 5...Kc6 retreats into a depth-four cage; further shrinking and king play are needed, and mate comes on move 15. }
+5... Kc6 ( 5... Ka4 6. Rg5
+{ [%rule 2.R5(1)] [%phase 2] After 5...Ka4, complete the refusal manoeuvre. The rook is already on the far edge h5, so move it one square inward to g5. Black has only ...Ka3. }
+6... Ka3 7. Ra5#
+{ [%rule 2.R5(2)] [%phase 2] Move the rook onto Black's file: Ra5 is mate. Our king c3 covers b2, b3 and b4. Refusing the retreat ended the game on move 7. Return to 5...Kc6 for the much longer main line. }
+) 6. Kd4
+{ [%rule 2.R6] [%phase 2] Return to the main line after 5...Kc6. The approach square is d4: move diagonally from c3 to d4. Black replies ...Kd6, bringing the kings into opposition. }
+6... Kd6 7. Rh6+
+{ [%rule 2.R4] [%phase 2] The kings on d4 and d6 are in opposition. Check on Black's rank with Rh6+. Black must retreat, shrinking the rank cage from depth four to three. This opposition check comes after the earlier mate trap. }
+7... Ke7 8. Kd5
+{ [%rule 2.R6] [%phase 2] The new approach square is d5. Move straight from d4 to d5 along the shared file. The first two king approach moves have been diagonal, then straight. }
+8... Kf8 9. Rh7
+{ [%rule 2.R1] [%phase 2] Tighten from h6 to h7, the furthest safe rank that still separates the kings. The rank cage now has depth two. Black replies ...Ke8. }
+9... Ke8 10. Kd6
+{ [%rule 2.R6] [%phase 2] The approach square is d6. Step straight from d5 to d6. Black replies ...Kf8. }
+10... Kf8 11. Ke6
+{ [%rule 2.R6] [%phase 2] After Black's reply, the approach square is e6. Step along the rank from d6 to e6. Black replies ...Kg8, attacking the rook. }
+11... Kg8 12. Ra7
+{ [%rule 2.R3] [%phase 2] Black's king g8 attacks the rook h7. Evade along the fence to a7, the edge farthest from Black. The rank cage stays at depth two. }
+12... Kh8 13. Kf6
+{ [%rule 2.R6] [%phase 2] With Black on h8, the approach square is g6. Step along the rank from e6 to f6. Black replies ...Kg8. }
+13... Kg8 14. Rb7
+{ [%rule 2.R7] [%phase 2] The new approach square is f6, where our king already stands. The rook is already on the far edge a7, so make the waiting move one square inward to b7. Black replies ...Kf8. }
+14... Kf8 15. Rb8#
+{ [%rule 2.R4] [%phase 2] The kings on f6 and f8 are in opposition. Move the rook from b7 to b8 to check on the edge: mate. The retreating main line needed ten more White moves after the trap check; refusing it needed only two. }
+1-0

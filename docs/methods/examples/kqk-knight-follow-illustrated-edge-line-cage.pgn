@@ -1,0 +1,37 @@
+[Event "Knight Follow: 1.2 and a valid quarter cage after Black's reply"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.23"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1"]
+[SetUp "1"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[WhiteMoveCount "11"]
+[RulesCovered "1.2 2.1 3.4 4.1 4.2"]
+
+{ Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
+1. Qh3+
+{ [%rule 1.2] [%phase 1] There is no quarter cage: our king b1 is inside the block between the queen and the corner a1. No queen move builds a valid one. The queen is on no edge line, so it moves to a king-free one: Qh3+; Qa4, Qa7, Qc8+, Qd8, Qe8 and Qh7 are also permitted. After 1... Kb4 there is a valid quarter cage with corner a8: proceed to phase two. After 1... Kd2 there would be none, and 1.1 would follow. }
+1... Kb4 2. Qd3
+{ [%rule 2.1] [%phase 2] The queen h3 is not at knight distance from Black's king b4. Move it to knight distance with Qd3, keeping a valid quarter cage with the same corner a8. }
+2... Ka5 3. Qb3
+{ [%rule 3.4] [%phase 3] The queen d3 is not at knight distance from Black's king a5. Restore it with Qb3, keeping a valid quarter cage with corner a8. Qc4 is also permitted. Black's only reply is Ka6. }
+3... Ka6 4. Qb4
+{ [%rule 3.4] [%phase 3] Restore knight distance: b4 and a6. Black's only reply is Ka7. }
+4... Ka7 5. Qb5
+{ [%rule 3.4] [%phase 3] Restore knight distance once more. b5 is a queen cage lock square of a8, so this move also creates the target cage. After Black's reply, continue with 4.1. }
+5... Ka8 6. Kc2
+{ [%rule 4.1] [%phase 4] The table row of b5 gives the support mating square c6. Our king steps diagonally towards it, outside the quarter cage. }
+6... Ka7 7. Kc3
+{ [%rule 4.1] [%phase 4] Our king shares the c-file with c6: step along that file. }
+7... Ka8 8. Kc4
+{ [%rule 4.1] [%phase 4] Continue along the c-file. }
+8... Ka7 9. Kc5
+{ [%rule 4.1] [%phase 4] Continue along the c-file. }
+9... Ka8 10. Kc6
+{ [%rule 4.1] [%phase 4] Our king reaches the support mating square c6. }
+10... Ka7 11. Qb7#
+{ [%rule 4.2] [%phase 4] Move the queen to the mating square b7: checkmate. }
+1-0

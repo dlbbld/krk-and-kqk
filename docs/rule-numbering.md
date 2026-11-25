@@ -8,10 +8,27 @@ KRK half-board **2.R0** and **2.F0** were the optional rank/file switches.
 They were dropped from the instructions on 2026-11-12 and now label only the
 experimental switching variant of the controller. KRK half-board **0.1** and
 **0.2** are the rules of phase zero, stalemate prevention with the kings sharing
-a rank or a file (2026-11-14; named Stalemate prevention on 2026-11-16); phase zero replaced **1.0** on 2026-11-12.
+a file or a rank (order revised on 2026-11-16; split on 2026-11-14; named Stalemate prevention on 2026-11-16); phase zero replaced **1.0** on 2026-11-12.
 
 KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
 continuation. It is not a new independently selected rule.
+
+Since 2026-11-17 each manoeuvre step of KRK quarter-board and KRK half-board
+begins with a bold name in the instructions, and the program prints that name
+after the step number. The moves of the quarter-board corner mating task are
+**1.1(1)**-**1.1(3)** and **2.1(1)**-**2.1(3)**, after the rule that started
+the task: **Prepare rook waiting move**, **Rook waiting move**, then **Rank mate** or
+**File mate**. The task's single mating move is step 1 of its own list,
+**1.1(1) Rank mate** or **1.1(1) File mate**. Rules 1.1 and 2.1 label no move
+themselves. Until then the program labelled the first move **1.1** or **2.1
+Stalemate prevention** and the later moves **Quick mating task**; checkers
+written before keep **C1**, **B1** and **Quick** as internal identifiers.
+
+Quarter-board **3.2**, **5.R2** and **5.F2** retain the existing shorthand
+number for their first move. Their move labels now name step 1: **King to
+shrink target**, **Rook waiting move** and **Rook waiting move**, respectively.
+The parent rule headings remain **Shrink with king and rook** and **Wait and
+mate**. The second moves retain **3.2(2)**, **5.R2(2)** and **5.F2(2)**.
 
 Descriptive rule titles, phase numbers, move choices, order, continuations and
 method memory are unchanged. Shared numbers in different methods do not imply
@@ -66,11 +83,12 @@ On 2026-11-12 the rule title changed from Mate trap check to **Check with mate
 trap**; the numbers are unchanged.
 
 The 2026-11-12 phase zero removes B0, formerly **1.0**. Since 2026-11-14 it has
-two rules, each a three-move manoeuvre: **0.1** with the kings sharing a rank
-(model identifier Z1, moves Z1.1–Z1.3, TrapStep/TrapWait/TrapMate in Rust,
-public labels 0.1(1)–0.1(3)) and **0.2** with the kings sharing a file (Z2,
-Z2.1–Z2.3, TrapStepF/TrapWaitF/TrapMateF, 0.2(1)–0.2(3)). Until then one rule
-0.1 covered both cases. Historical evidence retains B0 and 1.0.
+two rules, each a three-move manoeuvre. On 2026-11-16 Daniel put the file case
+first: **0.1** with the kings sharing a file (model identifier Z2, moves
+Z2.1-Z2.3, TrapStepF/TrapWaitF/TrapMateF in Rust, public labels 0.1(1)-0.1(3)),
+then **0.2** with the kings sharing a rank (Z1, Z1.1-Z1.3,
+TrapStep/TrapWait/TrapMate, 0.2(1)-0.2(3)). Earlier evidence keeps its original
+numbering. Before the split, one rule 0.1 covered both cases.
 
 ### krk-quarter
 
@@ -89,6 +107,8 @@ Z2.1–Z2.3, TrapStepF/TrapWaitF/TrapMateF, 0.2(1)–0.2(3)). Until then one rul
 | R3 | 3.3 |
 | R4 | 3.4 |
 | R2.2 | 3.2(2) |
+| C1.1, C1.2, C1.3 | 1.1(1), 1.1(2), 1.1(3) |
+| B1.1, B1.2, B1.3 | 2.1(1), 2.1(2), 2.1(3) |
 | FR1, FR2 | 4.R1 |
 | FR3 | 4.R2 |
 | FR4 | 4.R3 |
@@ -159,12 +179,17 @@ while their current public numbers are 3.4/3.5.
 
 ### kqk-knight-follow
 
+Since 2026-11-25 Z1 is the corner mate of phase zero, and phase two has the
+two rules A1 and A2 in place of the one shrink rule.
+
 | Former identifier | Current number |
 | --- | --- |
+| Z1 | 0.1 |
 | C1 | 1.1 |
 | C2 | 1.2 |
 | C3 | 1.3 |
 | A1 | 2.1 |
+| A2 | 2.2 |
 | F1 | 3.1 |
 | F2 | 3.2 |
 | F3 | 3.3 |
@@ -214,8 +239,10 @@ This checks current numbers and parent-rule titles. A step label such as
 the steps there and do not print the label, and the check requires the
 numbered steps of each rule to match its step labels. KRK half-board 0.1 and
 0.2 consist of steps only, so the program lists 0.1(1)-0.1(3) and no 0.1.
-KRK quarter-board lists 4.R1 and 4.F1 twice, once for each of the two
-internal rules that share the label. It also checks static continuation text, example rule tags,
+So do KRK quarter-board 1.1 and 2.1, whose steps are written in the section
+on the corner mating task; a step number with several names is listed once
+for each name. KRK quarter-board lists 4.R1 and 4.F1 twice, once for each of
+the two internal rules that share the label. It also checks static continuation text, example rule tags,
 instruction-packet metadata and generated instruction appendices. It does not
 verify playing equivalence or replace the full technical checks. Use the
 binary directory appropriate to the build being checked.

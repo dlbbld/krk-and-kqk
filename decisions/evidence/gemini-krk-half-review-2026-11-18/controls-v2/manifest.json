@@ -1,0 +1,29 @@
+{
+  "frozen_utc": "2026-11-18T06:34:56.153848+00:00",
+  "source_commit": "342f11718776fbdaff90a928d039cf1513367911",
+  "source_snapshot": "measurement-v2",
+  "source_reconstructed_verified": true,
+  "coordinator_execution": true,
+  "files": {
+    "stdout.log": {
+      "raw_bytes": 3190,
+      "raw_sha256": "4b49aac7944a12c302630e43293bd1ba86d321b62c71bd170ccaa9c78dbfbcbd",
+      "stored_sha256": "4b49aac7944a12c302630e43293bd1ba86d321b62c71bd170ccaa9c78dbfbcbd"
+    },
+    "stderr.log": {
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status.json": {
+      "raw_bytes": 8036,
+      "raw_sha256": "22302088b4181306adf25b330737a356d811cbbacab5d839cc0450c814153b94",
+      "stored_sha256": "22302088b4181306adf25b330737a356d811cbbacab5d839cc0450c814153b94"
+    },
+    "work/control_output_v2.json": {
+      "raw_bytes": 11592,
+      "raw_sha256": "85d5b301cbbf2daeb22c793e8aec93a20e24e3dd555b9e24a2875f3cd71793fd",
+      "stored_sha256": "85d5b301cbbf2daeb22c793e8aec93a20e24e3dd555b9e24a2875f3cd71793fd"
+    }
+  }
+}

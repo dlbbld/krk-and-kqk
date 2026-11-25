@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "white_moves": 13,
+  "initial_construction_unavailable": true,
+  "first_move_to_king_free_edge_file": true,
+  "corner_move_needed": false,
+  "first_cage_move": 2,
+  "shrink_move": 3,
+  "edge_file_inversions": 1,
+  "inversion_files": [
+    "a"
+  ],
+  "following_moves": 2,
+  "king_waiting_move": 4,
+  "knight_distance_restored_move": 7,
+  "written_model_replay_passed": true,
+  "target_cage_mate_labels_depend_on_continuation": true,
+  "final_king_route": [
+    "d2",
+    "c3",
+    "b4",
+    "b5",
+    "b6"
+  ],
+  "controller_output": "source\tf22ca3c8c77ccf8d\n1 illustrated games; 13 White choices and their rule labels match the current controllers"
+}

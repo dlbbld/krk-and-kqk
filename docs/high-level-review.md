@@ -43,7 +43,20 @@ to them. The packet builder removes the sections of the method document that
 report measurements and implementation, turns links to project records into
 plain words, and fails if a measured figure remains anywhere in the packet:
 the number of starts, the maximum, the mean, and the figures of earlier
-variants.
+variants. For Knight Follow it also removes the measured number of starts
+covered by the opening corner mate. Diagram files come from the images
+referenced by the current companion.
+
+**Allowance for the longest defence (Daniel, 2026-11-17).** The companions of
+KRK quarter-board and KQK Knight Follow show the longest defence, and since
+2026-11-18 the companion of KRK half-board does too; Daniel extended the
+allowance to it on that day. That section and its game stay in the packet.
+The reviewer of these methods therefore sees the author's maximum and one longest line before it measures,
+and its agreement on the maximum is not blind. The number of starts and the
+mean stay hidden, in that section too, and the maximum stays forbidden
+everywhere else in the packet. The comparison by board does not use the
+maximum. The request tells the reviewer to check the stated maximum with its
+own measurement and not to fit its implementation to it.
 
 ## Comparison
 
@@ -90,5 +103,6 @@ Findings about the instructions go to Daniel; a method change needs his
 agreement, as always. Findings about the companion are feedback for the
 companion.
 
-Packets are defined per method in the builder. On 2026-11-15 one is defined:
-KRK half-board.
+Packets are defined per method in the builder. Three are defined: KRK
+half-board (2026-11-15), KRK quarter-board (2026-11-16) and KQK Knight Follow
+(2026-11-17).

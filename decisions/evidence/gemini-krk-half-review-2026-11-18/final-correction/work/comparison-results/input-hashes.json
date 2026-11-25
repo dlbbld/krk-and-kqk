@@ -1,0 +1,8 @@
+{
+  "stdout.log": "9bd52a589c8a86f65c8786850b5f9cf682cfe6c55bfe263a462f6cd7c6288ced",
+  "manifest.json": "ee48c6f3ab35c7aa0b0cc2faa89a8cd75e00dabfe0a57bc03604f02f7fe44e5d",
+  "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status.json": "013599914d64bc36b840368945d123c57e1a2f71183adbc6d20eba026272df2b",
+  "work/comparison-states.jsonl.gz": "b682306c3ae0258ad8668bcbe680a5236e6fb6eff046148582d8d7f41a948e0b",
+  "work/comparison-summary.json": "b44d93a0d5824b77e936623830689c6f36e6759456fc03178242b4101f9c25ac"
+}

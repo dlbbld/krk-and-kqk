@@ -1,5 +1,187 @@
 # Changelog
 
+## 0.8.0 — Knight-follow and lean proofs — 2026-11-25
+
+This is a development release. It collects the revised KQK Knight Follow
+method, the Lean proofs for the three article methods, the reviews and
+teaching material written since 0.7.0, and the current paper draft. It is
+not cleared for scientific publication and creates no archival deposit.
+
+- KQK Knight Follow now begins with a corner mate as phase zero and brings
+  the queen to knight distance in phase two; it uses one support mating
+  square per corner and one rule, 3.4 Follow, for following. All 144,508
+  legal starts mate; the longest game is 31 White moves, one fewer than in
+  0.7.0. The entries below give each change and its adoption record.
+- Lean 4 proofs, in [proof/](proof/README.md), for KRK half-board, KRK
+  quarter-board and KQK Knight Follow. For each method and every legal
+  White-to-move start, every game played by the written rules ends in
+  checkmate within 37, 36 and 31 White moves respectively, and no game
+  reaches the same position three times. Games replayed by Lean's kernel
+  show that 37 and 31 are reached; for quarter-board, that 36 is reached is
+  a result of the program's graph. The theorems over all starts trust Lean's
+  compiler in addition to its kernel. The Lean rules were written from the
+  instructions and agree with the program's exported graph on every
+  reachable state: the same moves, replies, continuations and move counts.
+  The paper reports the half-board proof; its coverage of the other two is
+  an open task.
+- Both KRK methods state that the starting position has no castling rights.
+- The one-time instruction printout is retired; the paper's appendices carry
+  the instructions.
+- The generated-example inventory of KRK half-board no longer counts the two
+  method-book games, which `tests/test_krk_half_method_book.py` checks
+  against the book. The complete Python suite passes again.
+- Fresh candidate verification is recorded in
+  [the release record](decisions/release-0.8.0-verification.md).
+
+### Changes since 0.7.0
+
+- KQK Knight Follow, 2026-11-25: phase zero is back as the **corner mate**
+  (0.1): with Black's king in a corner, the queen moves to the square
+  diagonally next to it when our king guards that square. A block with the
+  queen diagonally next to its corner is no longer a valid quarter cage, so
+  no building move mates and 1.1 is **Build a valid quarter cage**. Phase
+  two, **establish knight distance**, replaces the one largest shrink: 2.1
+  **Move to knight distance** and 2.2 **Move to an adjacent rank or file**.
+  The player no longer compares cage sizes. Phase three is named "follow at
+  knight distance until the target cage is reached"; its rules are
+  unchanged. All 144,508 legal starts mate, with the same maximum of 31
+  White moves; the mean of each start's longest game changes from
+  14.047665181 to 14.382788496. Instructions, glossary, controller, tests,
+  checkers, example games, companion, method book and paper follow. See the
+  [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
+- Article presentation after 0.7.0, 2026-11-16: the three article methods
+  open with the starting domain, the zero halfmove clock and the mating
+  guarantee, and are ordered introduction, plan, definitions, how to follow
+  the instructions, playing instructions. KRK half-board cages include the
+  rook's line, so every depth is one higher and 2.R5/2.F5 require depth
+  greater than two; phase zero lists the file case as 0.1 and the rank case
+  as 0.2. KRK quarter-board 3.3 is **King waiting move**, 3.4 names its two
+  king moves and 4.R4/4.F4 give three cases; the finishing squares are the
+  **rook cage lock square** and **king cage lock square**. KQK Knight Follow
+  says **queen cage lock square** and **target cage**. No permitted move
+  changed. See the
+  [adoption record](decisions/article-presentation-cage-lock-2026-11-16.md),
+  which also holds the review results and the corrected leftovers.
+- Manoeuvre step names, 2026-11-17: in KRK quarter-board and KRK half-board
+  each manoeuvre step begins with a bold name, and "How to follow the
+  instructions" says so. The corner manoeuvre's steps are **Prepare rook
+  waiting move**, **Rook waiting move** and **Rank mate** or **File mate**;
+  the program prints them as 1.1(1)-1.1(3), 2.1(1)-2.1(3), 0.1(1)-0.1(3) and
+  0.2(1)-0.2(3), and no longer prints "Quick mating task". The other steps
+  are **Rook waiting move** and **File mate** or **Rank mate** in half-board
+  2.R5 and 2.F5, **King to shrink target** and **Shrink with rook** in
+  quarter-board 3.2, and **Rook waiting move** and **Rank mate** or **File
+  mate** in quarter-board 5.R2 and 5.F2. These names follow the
+  [alignment record](decisions/manoeuvre-step-name-alignment-2026-11-17.md),
+  which replaced the first names of the same day. KRK quarter-board
+  4.R4/4.F4 name our king and say one square. The quarter-board companion
+  names tied moves in three captions, shades the invalid quarter cage and adds
+  the single mating move and the longest defence. The comparison program of
+  the high-level review no longer counts a move twice. No permitted move
+  changed. See the
+  [adoption record](decisions/manoeuvre-step-names-2026-11-17.md).
+- KRK half-board after Gemini's high-level review, 2026-11-17, approved by
+  Daniel: 2.R2 and 2.F2 say "Black's king attacks that square"; the
+  explanations say "playing direction" instead of "axis"; the companion
+  explains the step numbers in parentheses, the corner game's third caption
+  names the selection of file play, and a short entry case shows an interior
+  opposition check (White king c5, rook a6, Black king c7). No permitted
+  move changed. See the
+  [review record](decisions/gemini-high-level-krk-half-2026-11-16.md).
+- KRK quarter-board, 2026-11-17, approved by Daniel: "How to follow the
+  instructions" no longer explains **3.2(2)** and **1.1(2)**. No instruction
+  refers to a single manoeuvre step; the companion and the rule-numbering
+  guide explain the notation where it is used. KRK half-board never had the
+  sentence. No permitted move changed.
+- High-level review packets, 2026-11-17: by Daniel's allowance the
+  longest-defence section of a companion and its game stay in the packet, so
+  the reviewer of KRK quarter-board or KQK Knight Follow sees the maximum.
+  The number of starts and the mean stay hidden; the request tells the
+  reviewer to check the stated maximum itself. Extended by Daniel on
+  2026-11-18 to KRK half-board, whose companion shows its longest defence
+  since that day.
+- KQK Knight Follow companion, 2026-11-17, approved by Daniel after Grok's
+  high-level review: four captions are corrected (the reason why game 1
+  starts without a quarter cage, two cage sizes now given as "after this
+  move", and the scope no longer mentions rank play or file play); the
+  waiting move of game 2 names its five squares; game 1, move 5 names
+  Black's other reply and White's answer; the introduction explains the
+  colour of the mated king's square. Three short entry cases are added: a
+  valid quarter cage after Black's reply to 1.2, two moves that make the
+  smallest quarter cage in 2.1, and a 3.4 move after which phase three
+  continues. The longest defence of 32 White moves is shown with the rule of
+  each White move. The playing instructions are unchanged.
+- KRK half-board companion, 2026-11-17, approved by Daniel after Grok's
+  second high-level review: the diagram legend says that a mating diagram
+  has no half cage and that any pale squares there are the rook's rank or
+  file; the green ring is described as the king approach square; and the
+  second overview caption gives the rank cage's depth, two, instead of "one
+  rank behind the rook". The paper draft's caption of the same picture
+  (Figure 1) is corrected likewise. Pictures, games and instructions are
+  unchanged.
+- Independent review, 2026-11-18: Grok 4.7 reviewed KRK quarter-board
+  instruction-first at commit `f3520fc`, as one of the two independent
+  reviews of the publication gate. Its own program mates from all 175,168
+  starts (maximum 36, mean 24.908864633) and equals the author's program on
+  every paired state. Three wording points, none reached in play, stay as
+  they are by Daniel's decision of 2026-11-18. No instruction changed;
+  publication status is unchanged. See the
+  [record](decisions/grok-krk-quarter-review-2026-11-18.md).
+- Independent review, 2026-11-18: Grok 4.7 reviewed KQK Knight Follow
+  instruction-first at commit `063a1e8`, as an independent review of the
+  publication gate. Its own program mates from all 144,508 starts (maximum
+  32, mean 14.725080964) and equals the author's program on every paired
+  state. Four wording points, none reached in play, are open for Daniel's
+  decision. The Exit state definition changed in `c9922e39` while the review
+  ran; Grok reviewed the earlier wording. No instruction changed by the
+  review; publication status is unchanged. See the
+  [record](decisions/grok-kqk-knight-follow-review-2026-11-18.md).
+- Independent review, 2026-11-18: Grok 4.7 reviewed KRK half-board
+  instruction-first at commit `737b6eb`, as an independent review of the
+  publication gate, with the current Exit state wording. Its own program
+  mates from all 175,168 starts (maximum 37, mean 18.143610705) and equals
+  the author's program on every paired state. Six wording points, none
+  reached in play, and two wrong comments in `src/krk/half.rs` are open for
+  Daniel's decision. No instruction changed by the review; publication
+  status is unchanged. See the
+  [record](decisions/grok-krk-half-review-2026-11-18.md).
+- KQK Knight Follow support mating square, 2026-11-23, adopted by Daniel:
+  our king goes to one square per corner, two diagonal steps from it (c6
+  for corner a8, f6 for h8, c3 for a1, f3 for h1), for both queen cage lock
+  squares. Rule 4.1's stepping instruction is unchanged. All 144,508 starts
+  mate; the longest game falls from 32 to 31 White moves and the mean from
+  14.725080964 to 14.047665181. Instructions, glossary, controller, example
+  games, companion, method book and paper appendix follow. KQK quarter-board
+  and Knight Push keep the earlier squares. Gemini's and Grok's reviews of
+  Knight Follow cover the earlier table; the review of the changed
+  instructions is still to come. The definition now names the square
+  directly, "the square two diagonal steps from the quarter cage corner",
+  instead of a table row; the table is unchanged. Four definitions that
+  no rule uses any more (the one-line quarter cage terms) are removed from
+  the Knight Follow instructions. See the
+  [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+- Paper draft, revision pass of 2026-11-24: all three result rows are stated
+  at source commit `9e03d17`; a table gives the verification coverage per
+  method; the review section says what the six reviews cover after Knight
+  Follow's change of 2026-11-23; the comparison with optimal play cites the
+  UCI King-Rook vs. King dataset and is reproduced by the new
+  `paper/tools/optimal_maxima.py` (KRK 16, KQK 10 White moves); the
+  limitations say that no pen-and-paper argument is given and that the
+  distance to fifty moves is not a tolerance for mistakes. The draft is
+  still not a submission candidate.
+- KQK Knight Follow, one rule for following, 2026-11-24, decided by Daniel:
+  3.4 Restore knight distance and 3.5 Follow are merged into **3.4 Follow**,
+  "If you can move the queen to a square at knight distance, keeping a valid
+  quarter cage with the same quarter cage corner, play it (also if the queen
+  is already at knight distance)". The king waiting move is 3.5. The merged
+  rule carries no (*) marker. No permitted move changes: the graph is the
+  same apart from rule names, with all 144,508 starts mating, a longest game
+  of 31 White moves and a mean of 14.047665181. Instructions, controller
+  labels, tests, checks, example games, companion, paper and the method
+  book's links follow. The review of the changed instructions is still to
+  come. See the
+  [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
+
 ## 0.7.0 — Three article methods, refined instructions — 2026-11-16
 
 This is a development release; practical usability has not been tested.

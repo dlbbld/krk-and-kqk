@@ -39,11 +39,17 @@ DOCUMENT = ROOT / "docs/methods/kqk-knight-follow-method.md"
 CORNERS = (chess.A1, chess.H1, chess.A8, chess.H8)
 # Finishing table: corner -> [(cage lock square, support mating square)].
 TABLE = {
-    chess.A8: [(chess.D7, chess.B6), (chess.B5, chess.C7)],
-    chess.H8: [(chess.E7, chess.G6), (chess.G5, chess.F7)],
-    chess.A1: [(chess.D2, chess.B3), (chess.B4, chess.C2)],
-    chess.H1: [(chess.E2, chess.G3), (chess.G4, chess.F2)],
+    chess.A8: [(chess.D7, chess.C6), (chess.B5, chess.C6)],
+    chess.H8: [(chess.E7, chess.F6), (chess.G5, chess.F6)],
+    chess.A1: [(chess.D2, chess.C3), (chess.B4, chess.C3)],
+    chess.H1: [(chess.E2, chess.F3), (chess.G4, chess.F3)],
 }
+
+
+def support_square(corner):
+    """Support mating square: two diagonal steps from the quarter cage corner."""
+    return chess.square(f(corner) + (2 if f(corner) == 0 else -2),
+                        r(corner) + (2 if r(corner) == 0 else -2))
 
 
 def f(s):
@@ -77,9 +83,9 @@ def unattacked(b, s):
 
 
 class Cage:
-    """Quarter cage: the block from the queen to a corner, with Black's
-    king inside off the queen's lines, our king outside, and the queen not a
-    knight's move from the block's corner."""
+    """Valid quarter cage: the block from the queen to a corner, with Black's
+    king inside off the queen's lines, our king outside, and the queen neither
+    diagonally next to the block's corner nor a knight's move from it."""
 
     def __init__(self, k, q, b):
         self.ok = False
@@ -91,7 +97,7 @@ class Cage:
         self.files = range(min(cf, f(q)), max(cf, f(q)) + 1)
         self.ranks = range(min(cr, r(q)), max(cr, r(q)) + 1)
         self.interior_files, self.interior_ranks = abs(cf - f(q)), abs(cr - r(q))
-        if self.contains(k) or knight(q, self.corner):
+        if self.contains(k) or knight(q, self.corner) or q == diagonal_neighbour(self.corner):
             return
         self.q = q
         self.ok = True
@@ -112,6 +118,12 @@ class Cage:
             if self.interior_files == 1 and f(lock) == f(self.q):
                 found.append(lock)
         return found[0] if len(set(found)) == 1 else None
+
+
+def diagonal_neighbour(corner):
+    """The square diagonally next to a board corner."""
+    return chess.square(f(corner) + (1 if f(corner) == 0 else -1),
+                        r(corner) + (1 if r(corner) == 0 else -1))
 
 
 def cage(k, q, b):
@@ -165,26 +177,22 @@ def bordering_edges(corner):
 # Each rule returns None when its condition is false, else (moves, next memory)
 # where next memory is a function of the position after White's move.
 
-def shrink_moves(k, q, b):
-    here = cage(k, q, b)
-    if here is None:
+def corner_mate_moves(k, q, b):
+    """Phase zero's entry: Black's king in a corner, our king guards the square
+    diagonally next to that corner, and the queen can move to that square."""
+    if b not in CORNERS or not guarded(k, diagonal_neighbour(b)):
         return []
-    size = lambda c: len(c.files) * len(c.ranks)
-    candidates = [(m, c) for m in queen_moves(k,q,b)
-                  if (guarded(k,m.to_square) or unattacked(b,m.to_square))
-                  and (c := cage(k,m.to_square,b)) and c.corner == here.corner
-                  and size(c) < size(here)]
-    if not candidates:
-        return []
-    smallest = min(size(c) for _,c in candidates)
-    return [m.uci() for m,c in candidates if size(c) == smallest]
+    return [m.uci() for m in queen_moves(k, q, b) if m.to_square == diagonal_neighbour(b)]
 
 
 def entry(phase, k, q, b):
+    if phase == "0":
+        return bool(corner_mate_moves(k, q, b))
     if phase == "1":
         return cage(k, q, b) is None
     if phase == "2":
-        return bool(shrink_moves(k,q,b))
+        return (cage(k, q, b) is not None and final_cage(k, q, b) is None
+                and not knight(q, b))
     if phase == "3":
         return final_cage(k, q, b) is None
     if phase == "4":
@@ -192,12 +200,13 @@ def entry(phase, k, q, b):
     raise ValueError(phase)
 
 
-PHASES = ["1", "2", "3", "4"]  # phase zero removed 2026-10-27
-FIRST_RULE = {"1": "C1", "2": "A1", "3": "F1", "4": "M1"}
+PHASES = ["0", "1", "2", "3", "4"]  # phase zero returned 2026-11-25 as the corner mate
+FIRST_RULE = {"0": "Z1", "1": "C1", "2": "A1", "3": "F1", "4": "M1"}
 SCAN = {
+    "Z1": ["Z1"],
     "C1": ["C1", "C2", "C3"],
-    "A1": ["A1"],
-    "F1": ["F1", "F2", "F3", "F4", "F5", "F6"],
+    "A1": ["A1", "A2"],
+    "F1": ["F1", "F2", "F3", "F4", "F5"],
     "M1": ["M1", "M2"],
 }
 
@@ -205,6 +214,8 @@ SCAN = {
 def rule(name, k, q, b):
     """Return (moves, continuation) or None. A continuation is a memory value,
     or a callable taking the position after White's move."""
+    if name == "Z1":
+        return corner_mate_moves(k, q, b), "end"
     if name == "C1":
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if (guarded(k, m.to_square) or unattacked(b, m.to_square))
@@ -223,7 +234,22 @@ def rule(name, k, q, b):
                  if m.to_square in CORNERS and unattacked(b, m.to_square)]
         return moves, "C1"
     if name == "A1":
-        return shrink_moves(k,q,b), "proceed3"
+        # 2.1: a square at knight distance, keeping a valid quarter cage with
+        # the same quarter cage corner.
+        here = cage(k, q, b)
+        moves = [m.uci() for m in queen_moves(k, q, b)
+                 if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
+                 and c.corner == here.corner]
+        return (moves, "proceed3") if moves else None
+    if name == "A2":
+        # 2.2: a rank or file next to that of Black's king, on a square guarded
+        # by our king or not attacked by Black's king.
+        here = cage(k, q, b)
+        moves = [m.uci() for m in queen_moves(k, q, b)
+                 if (abs(r(m.to_square) - r(b)) == 1 or abs(f(m.to_square) - f(b)) == 1)
+                 and (guarded(k, m.to_square) or unattacked(b, m.to_square))
+                 and (c := cage(k, m.to_square, b)) and c.corner == here.corner]
+        return moves, "A2then"
     if name == "F1":
         if b not in CORNERS:
             return None
@@ -237,21 +263,22 @@ def rule(name, k, q, b):
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if along(m.to_square) == along(q) and knight(m.to_square, b)]
         return moves, "F1"
-    if name in ("F4", "F5"):
-        # 3.4 restores knight distance; 3.5 follows from knight distance.
+    if name == "F4":
+        # 3.4 Follow: also if the queen is already at knight distance.
         here = cage(k, q, b)
-        if here is None or knight(q, b) != (name == "F5"):
+        if here is None:
             return None
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
                  and c.corner == here.corner]
         return (moves, ("M1-if-final", "F1")) if moves else None
-    if name == "F6":
+    if name == "F5":
         here = cage(k, q, b)
         return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
     if name == "M1":
         here = final_cage(k, q, b)
-        support = dict(TABLE[here.corner])[q]
+        support = support_square(here.corner)
+        assert support == dict(TABLE[here.corner])[q], 'definition and table differ'
         if k == support:
             return None
         options = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
@@ -291,6 +318,10 @@ def start_rule(memory, k, q, b):
         return enter(["3", "4"], k, q, b)
     if memory == "C2then":
         return enter(["2", "3", "4"], k, q, b) if cage(k, q, b) else "C1"
+    if memory == "A2then":
+        # After any Black move: phase three if the queen is at knight distance,
+        # otherwise 2.1 without rechecking phase two's entry condition.
+        return enter(["3", "4"], k, q, b) if knight(q, b) else "A1"
     return memory
 
 

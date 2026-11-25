@@ -24,7 +24,7 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'output/pdf/three-methods-playing-instructions.pdf'
 METHODS = (
-    ('krk-half-board-method.md', 'KRK half-board', '## Understanding the method'),
+    ('krk-half-board-method.md', 'KRK half-board', '## Explanations'),
     ('krk-quarter-board-method.md', 'KRK quarter-board', '## Explanations'),
     ('kqk-knight-follow-method.md', 'KQK Knight Follow', '## Explanations'),
 )
@@ -88,7 +88,7 @@ def footer(canvas, doc):
     canvas.setStrokeColor(colors.HexColor('#b0b0b0'))
     canvas.line(45, 39, A4[0] - 45, 39)
     canvas.setFont('Aptos', 8)
-    canvas.drawString(45, 26, 'Development draft | Practical usability untested')
+    canvas.drawString(45, 26, 'Development draft')
     canvas.drawRightString(A4[0] - 45, 26, str(doc.page))
     canvas.restoreState()
 
@@ -144,6 +144,8 @@ def flowables(source, title):
             flush()
             level = len(heading[1])
             heading_text = title if level == 1 else heading[2]
+            if heading_text == 'Playing instructions':
+                out.append(CondPageBreak(300))
             if 'Phase ' in heading_text or heading_text in ('Rank Instructions', 'File Instructions'):
                 out.append(CondPageBreak(225))
             p = Paragraph(markup(heading_text), HEAD[level])
@@ -177,7 +179,7 @@ def flowables(source, title):
             'Phase zero: stalemate prevention', 'Corner mating task'}
     while index < len(out):
         element = out[index]
-        if isinstance(element, Paragraph) and element.getPlainText().startswith('3.3 Move aside.'):
+        if isinstance(element, Paragraph) and element.getPlainText().startswith('3.3 King waiting move.'):
             end = index + 1
             while end < len(out) and not (isinstance(out[end], Paragraph)
                     and out[end].getPlainText().startswith('3.4 Approach.')):

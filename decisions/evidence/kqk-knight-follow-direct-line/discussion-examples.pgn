@@ -1,0 +1,107 @@
+[Event "A direct one-file build after the temporary follow"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/2Q5/8/8/8/k7/3K4/8 w - - 32 16"]
+[SetUp "1"]
+
+16. Qc4 Kb2 17. Qd3 { Experimental temporary follow. The version that retains the king wait would move its king here. } 17... Ka1 18. Qb5 { The queen creates a valid a-file cage. From here all Black replies are forced. } 18... Ka2 19. Qb4 Ka1 20. Kc2 Ka2 21. Qb2# 1-0
+
+[Event "A wider cage with Black still in the interior"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "*"]
+[FEN "8/8/2Q5/8/3k4/8/8/1K6 w - - 0 1"]
+[SetUp "1"]
+
+{ White to move. An immediate one-line build is impossible while Black is on d4. } 1. Qb5 Kc3 { The temporary follow has left White with a choice outside the tested priority rule. } 2. Qa4 { The rectangle towards h1 still contains the white king on b1. } ( 2. Qd5 { The rectangle towards a1 contains the white king on b1. } ) ( 2. Qe2 { This restores a valid cage by changing the corner from h1 to a8 while the queen is away from the edge. } ) *
+
+[Event "The king wait and the stalemate"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/1Q6/8/k7/8/2K5 w - - 0 1"]
+[SetUp "1"]
+
+1. Kc2 ( 1. Qc4 { Stalemate. The queen takes a2, a4 and b3. The white king takes b2. } ) 1... Ka2 2. Qb4 Ka1 3. Qb2# 1-0
+
+[Event "A temporary cage cannot always be restored on the next follow"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "*"]
+[FEN "8/8/1Q6/8/k7/8/8/2K5 w - - 0 1"]
+[SetUp "1"]
+
+1. Qc5 Kb3 2. Qd4 { Knight distance again, but the white king on c1 is inside the new rectangle. } ( 2. Qa5 { Knight distance again, but the white king on c1 is inside the new rectangle. } ) *
+
+[Event "A guarded shrink works here"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "*"]
+[FEN "8/8/8/8/8/3K2k1/4Q3/8 b - - 11 6"]
+[SetUp "1"]
+
+6... Kf4 7. Qe3+ Kg4 ( 7... Kf5 8. Qd4 ) 8. Qf2 *
+
+[Event "A temporary cage works here"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "*"]
+[FEN "8/8/8/2K5/5k2/3Q4/8/8 b - - 15 8"]
+[SetUp "1"]
+
+8... Ke5 9. Qc4 Kf6 ( 9... Kf5 10. Qd4 ) 10. Qd5 *
+
+[Event "Knight Follow: a wide cage before the king wait"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/2Q5/8/1k6/3K4 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd2 ( 1. Qd3 Ka1 2. Qc2 { Stalemate. } ( 2. Qb3 { Stalemate. } ) ) 1... Ka1 2. Qb4 Ka2 3. Kc2 Ka1 4. Qb2# 1-0
+
+[Event "The relaxed d2 lock works with the white king on d1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/2Q5/8/1k6/3K4 w - - 19 10"]
+[SetUp "1"]
+
+10. Qd3 Ka1 11. Qd2 Kb1 12. Ke2 Ka1 13. Kd3 Kb1 14. Kc3 Ka1 15. Kb3 Kb1 16. Qb2# 1-0
+
+[Event "Both corner lock squares are unavailable"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and queen"]
+[Black "Lone king"]
+[Result "1/2-1/2"]
+[FEN "8/2Q5/8/8/8/k7/3K4/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Qc4 Kb2 { The cage towards a1 has two interior files and three interior ranks. } 2. Qd3 Ka1 3. Qb3 { Stalemate. } ( 3. Qc2 { Stalemate. } ) 1/2-1/2

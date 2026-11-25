@@ -159,13 +159,13 @@ class GlossaryGate(unittest.TestCase):
 
     def test_registered_but_undefined_term_is_rejected(self):
         docs = dict(self.documents)
-        docs['kqk-knight-follow'] += '\nBuild the target cage.\n'
+        docs['krk-half'] += '\nBuild the target cage.\n'
         self.assertTrue(any('uses undefined glossary term Target cage' in p for p in self.check(docs)))
 
     def test_unregistered_definition_is_rejected(self):
         docs = dict(self.documents)
-        docs['krk-half'] = docs['krk-half'].replace('## How to play',
-            '**Mystery target.** The other corner.\n\n## How to play', 1)
+        docs['krk-half'] = docs['krk-half'].replace('## How to follow the instructions',
+            '**Mystery target.** The other corner.\n\n## How to follow the instructions', 1)
         self.assertTrue(any('unregistered definition Mystery target' in p for p in self.check(docs)))
 
     def test_method_membership_is_exact(self):
@@ -178,6 +178,13 @@ class GlossaryGate(unittest.TestCase):
         docs = dict(self.documents)
         docs['kqk-quarter'] = docs['kqk-quarter'].replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')
         self.assertTrue(any('finishing table differs' in p for p in self.check(docs)))
+
+    def test_knight_follow_keeps_its_own_finishing_table(self):
+        docs = dict(self.documents)
+        self.assertIn('| h1 | e2 | f3 | g2 |', docs['kqk-knight-follow'])
+        docs['kqk-knight-follow'] = docs['kqk-knight-follow'].replace(
+            '| h1 | e2 | f3 | g2 |', '| h1 | e2 | g3 | g2 |')
+        self.assertIn('kqk-knight-follow: finishing table differs from master glossary', self.check(docs))
 
     def test_changing_all_copies_still_fails_the_master_table(self):
         docs = {k: v.replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')

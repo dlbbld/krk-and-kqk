@@ -1,0 +1,19 @@
+[start] 2026-11-18T17:14:42Z cmd=/work/measurement.py --limit 100 --stride 1500 --progress-every 2000 --output-json /work/smoke-summary.json --per-start-csv /work/smoke-per-start.csv
+[sha256] 2ea62c89c2d09ba20f6d9a97261889f044f5a9f5a0dd2e3fe361b2f9a6e978d9  /work/instructions.md
+[sha256] f9300a1d60868250daa4e6deaf44da0ea92d4d517b113f62c03141ac497f9009  /work/reading.md
+[sha256] eb56339d54f60cba8792f724d44cbbdf5fb64ec864bf34b31ea7a4660897c483  /work/knight_follow.py
+[sha256] dda73b1d7ea5176948275e50218c036ba990e7ca4a77755428f2bb2b1ed1e0f1  /work/measurement.py
+[domain] exact_legal_starts=144508 (derivation={'total_distinct_triples': 249984, 'adjacent_king_pairs': 420, 'adjacent_king_triples': 26040, 'non_adjacent_king_pairs': 3612, 'black_in_check_triples': 79436, 'legal_white_to_move_starts': 144508})
+[enumerate] prepared 97 start(s) (exhaustive=False)
+[progress] expanded W=2000 B=1139 queue=1592 total_nodes=4731 elapsed=0.9s
+[progress] expanded W=4000 B=2451 queue=2125 total_nodes=8576 elapsed=1.8s
+[progress] expanded W=6000 B=3663 queue=2216 total_nodes=11879 elapsed=3.1s
+[progress] expanded W=8000 B=3663 queue=1086 total_nodes=12749 elapsed=4.1s
+[progress] expanded W=10000 B=5353 queue=1158 total_nodes=16511 elapsed=4.9s
+[progress] expanded W=12000 B=5894 queue=57 total_nodes=17951 elapsed=5.8s
+[graph] built V=18065 (W=12113, B=5952) E=27161 in 5.84s
+[scc] sccs=18065 directly_cyclic=0 can_reach_cycle=0
+[repetition] dag_board_groups_ge3=67 dfs_checked=0 acyclic_3fold_triggers=0 reaches_acyclic_3fold=0
+[wrote] /work/smoke-summary.json
+[wrote] /work/smoke-per-start.csv
+[done] 2026-11-18T17:14:48Z examined=97 succeeding=97 all_max_L=None cohort_max_L=30 cohort_sum_L=1420 failures={'instruction_gap': 0, 'stalemate': 0, 'queen_loss': 0, 'non_mate_on_4_2': 0, 'error_terminal_other': 0, 'cycle_non_terminating': 0, 'threefold_repetition': 0, 'fifty_move_draw': 0} audits={'deep_red_terminal_mismatch': 0, 'deep_red_non_mate_on_4_2': 0, 'deep_red_exit_state_mismatch': 0, 'uniqueness_claim_violation': 0, 'note_claim_violation': 0, 'instruction_gap_audit': 0, 'invariant_anomaly': 0}

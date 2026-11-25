@@ -1,0 +1,51 @@
+{
+  "base": "9abb940a82886a6fd81568a3a7d391333102a658",
+  "variants": {
+    "direct-line-priority": {
+      "source": "5bc796e058842612",
+      "graph_sha256": "acbe68cd00baa4e2293aa2a2a70e35da4161d99595bb093b7de17db92bee75af",
+      "roots": 144508,
+      "sum_white_moves": 2095308,
+      "maximum": 29,
+      "mean": 14.49959863813768,
+      "wider_wait_positions": 680,
+      "history": {
+        "controls": 250,
+        "white": {
+          "groups_with_at_least_three_occurrences": 816,
+          "maximum_chain_within_those_groups": 1,
+          "groups_with_a_third_visit_on_one_path": 0
+        },
+        "black": {
+          "groups_with_at_least_three_occurrences": 61532,
+          "maximum_chain_within_those_groups": 1,
+          "groups_with_a_third_visit_on_one_path": 0
+        },
+        "passed": true
+      }
+    },
+    "direct-line-optional": {
+      "source": "d97a8224dafcc009",
+      "graph_sha256": "c22b283f71190c385566913cd5f57139cdded781ae3ce595a167abd08febbbfb",
+      "roots": 144508,
+      "sum_white_moves": 2259800,
+      "maximum": 32,
+      "mean": 15.637888559802917,
+      "wider_wait_positions": 752,
+      "history": {
+        "controls": 250,
+        "white": {
+          "groups_with_at_least_three_occurrences": 816,
+          "maximum_chain_within_those_groups": 1,
+          "groups_with_a_third_visit_on_one_path": 0
+        },
+        "black": {
+          "groups_with_at_least_three_occurrences": 61532,
+          "maximum_chain_within_those_groups": 1,
+          "groups_with_a_third_visit_on_one_path": 0
+        },
+        "passed": true
+      }
+    }
+  }
+}

@@ -1,19 +1,26 @@
-# The half-board method, written out
+# The KRK half-board method
 
-The half-board method stated as instructions rather than code.  Everything
-needed to produce a move from any position is here: the rules in order and the
-constraints that apply to every move. Text introduced by **Note:** is
-explanatory and is not part of the playing instructions.
+We play White's king and rook against Black's king, with White to move
+in any legal position without castling rights.
+
+The KRK half-board method gives concrete instructions for choosing White's
+moves, including the mating manoeuvres. We assume that the halfmove clock
+is zero in the starting position. Following the instructions leads to
+checkmate within 50 White moves, whichever permitted moves White chooses
+and however Black replies.
 
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
 In my informal judgment, the steps are generally straightforward for an
-average club player, though practical usability has not been tested.
+average club player.
+
+Text introduced by **Note** provides explanation outside the playing
+instructions.
 
 ## Plan of play
 
 This plan is an informal overview; the playing instructions follow under
-How to play.
+Playing instructions.
 
 1. Build a half cage.
 2. Shrink it until mate.
@@ -29,18 +36,18 @@ interior.
 
 ### Half cages
 
-**Rank cage.** When Black's king is on one side of the rook's rank and our
-king is on the other, the ranks on Black's king's side form a rank cage.
+**Rank cage.** When Black's king and our king are on opposite sides of the
+rook's rank, we call the ranks on Black's king's side, including the rook's
+rank, the rank cage.
 
-**File cage.** When Black's king is on one side of the rook's file and our
-king is on the other, the files on Black's king's side form a file cage.
+**File cage.** When Black's king and our king are on opposite sides of the
+rook's file, we call the files on Black's king's side, including the rook's
+file, the file cage.
 
 **Half cage.** A rank cage or a file cage.
 
-**Depth.** For a rank cage, the number of ranks on Black's king's
-side, not counting the rook's rank. For a file cage, the number of
-files on Black's king's side, not counting the rook's file. A smaller
-half cage has a smaller depth.
+**Depth.** The number of ranks in a rank cage or files in a file cage.
+A smaller half cage has a smaller depth.
 
 **Tightening.** Reducing the depth of a half cage.
 
@@ -80,27 +87,20 @@ immediately next to the rook's file. Locate it in two steps.
 file. If neither is shared, step diagonally, reducing both coordinate
 differences.
 
-## How to play
+## How to follow the instructions
 
 A **manoeuvre** is a sequence of numbered White moves, with a Black reply
 between successive moves. Perform its steps in order before resuming the
 rule checks as instructed.
 
-Each rule begins with a bold heading that describes its purpose. The heading
-adds no instruction.
+Each rule and each manoeuvre step begins with a bold heading that describes
+its purpose. The headings add no instruction.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
 **0.1** and **0.2** are the rules of phase zero.
 The numbered steps in 0.1, 0.2, 2.R5 and 2.F5 are the moves of a manoeuvre
 within their rule.
-
-### Instructions
-
-We play White's king and rook against Black's king, with White to move,
-in any legal position.
-
-#### How to perform the instructions
 
 Start with the first phase. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
@@ -119,49 +119,51 @@ the first one that supplies a candidate.
 On entering a phase, check its rules in order and use the first one that
 supplies a candidate. If it supplies several candidates, any may be chosen.
 
+The instructions guarantee that a rule whose condition holds supplies at
+least one move. They also guarantee that, whenever you enter a phase or
+resume checking at the rule you are referred to, one pass through the
+applicable rules supplies a move.
+
 An instruction marked (*) allows exactly one move when it applies. This
 applies to positions reached by following the method and adds no check
 for the player.
 
-**Exit state** describes the position in which a phase is left: the position
-after Black's reply to the phase's last White move. A phase that can end the
-game says so in its exit state. It adds no check for the player.
+**Exit state** describes the position in which a phase is left: after Black's
+reply to the phase's last White move, or immediately after that White move if
+it delivers the phase's prescribed checkmate. A phase that can end the game
+says so in its exit state. It adds no check for the player.
 
-**Note:** The instructions are designed so that a rule whose condition holds
-always supplies at least one move. They are also designed so that, whenever
-you enter a phase or resume checking rules at the rule you are referred to,
-one pass through the applicable rules supplies a move.
+## Playing instructions
 
-We assume that the half-move clock is zero in the starting position. Following the rules leads
-to mate within 50 White moves, whichever permitted candidates and Black
-replies are chosen.
-
-#### Phase zero: stalemate prevention
+### Phase zero: stalemate prevention
 
 **Enter if:** Black's king is in a corner, the kings are in opposition, and
-either the kings share a rank and the rook stands on the neighbouring rank,
-or the kings share a file and the rook stands on the neighbouring file.
+either the kings share a file and the rook stands on the neighbouring file,
+or the kings share a rank and the rook stands on the neighbouring rank.
 
 **Exit state:** checkmate.
-- **0.1 Stalemate prevention - sharing a rank.** If the kings share a rank, perform
+- **0.1 Stalemate prevention - sharing a file.** If the kings share a file,
+  perform this three-move manoeuvre:
+
+  1. **Prepare rook waiting move.** Move the rook along its rank one square further
+     from the kings' file. *
+  2. **Rook waiting move.** After Black's reply, move the rook one square along its
+     file farther from Black's king's rank. If that would leave the board,
+     move it one square the other way instead. *
+  3. **Rank mate.** After Black's reply, move the rook along its file onto
+     Black's king's rank: mate. *
+- **0.2 Stalemate prevention - sharing a rank.** Perform
   this three-move manoeuvre:
 
-  1. Move the rook along its file one square further from the kings' rank. *
-  2. After Black's reply, move the rook one square along its rank farther
-     from Black's king's file. If that would leave the board, move it one
-     square the other way instead. *
-  3. After Black's reply, move the rook along its rank onto Black's king's file:
-     mate. *
-- **0.2 Stalemate prevention - sharing a file.** Perform this three-move manoeuvre:
+  1. **Prepare rook waiting move.** Move the rook along its file one square further
+     from the kings' rank. *
+  2. **Rook waiting move.** After Black's reply, move the rook one square along its
+     rank farther from Black's king's file. If that would leave the board,
+     move it one square the other way instead. *
+  3. **File mate.** After Black's reply, move the rook along its rank onto
+     Black's king's file: mate. *
 
-  1. Move the rook along its rank one square further from the kings' file. *
-  2. After Black's reply, move the rook one square along its file farther
-     from Black's king's rank. If that would leave the board, move it one
-     square the other way instead. *
-  3. After Black's reply, move the rook along its file onto Black's king's rank:
-     mate. *
-
-#### Phase one: build a half cage
+### Phase one: build a half cage
 
 **Enter if:** there is no half cage.
 
@@ -181,13 +183,13 @@ or the kings share a file and the rook stands on the neighbouring file.
 - **1.4 Go to another corner.** Move the rook to another corner where Black's
   king does not attack it - Then after any Black move, continue with 1.1.
 
-#### Phase two: shrink the half cage and mate
+### Phase two: shrink the half cage and mate
 
 **Enter if:** there is a half cage.
 
 **Exit state:** checkmate.
 
-##### Select rank or file
+#### Select rank or file
 
 Before your first move in this phase, select the playing direction:
 
@@ -195,36 +197,38 @@ Before your first move in this phase, select the playing direction:
 - Otherwise, if only a file cage exists, it is file play.
 - Otherwise, both half cages exist: choose either direction.
 
-Keep the chosen rank or file play. On the same turn, follow the rank or
-file instructions below and make a move.
+Keep the chosen playing direction for the rest of the game. Continue
+immediately with the corresponding rank or file instructions below and
+make a move.
 
-##### Rank Instructions
+#### Rank Instructions
 - **2.R1 Tighten the rank cage.** * If you can tighten the rank cage by moving
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If moving the rook one square along
-  its file towards Black's king would tighten the rank cage, but that square is attacked,
+  its file towards Black's king would tighten the rank cage, but Black's king attacks that square,
   move the rook along its rank to the edge file farthest from Black's
   king's file - Then after any Black move, continue with 2.R1.
 - **2.R3 Evade rook.** *  If Black's king attacks the rook (it does not matter
   whether our own king guards it or not), move the rook along its rank to the
-  edge file **farthest from Black's king's file** - Then after any Black move,
+  edge file farthest from Black's king's file - Then after any Black move,
   continue with 2.R1.
 - **2.R4 Check in king opposition.** * If the kings stand in opposition, move
   the rook along its file onto Black's king's rank to check. A check on rank
   1 or rank 8 is mate. If the check is on another rank, then after any Black
   move, continue with 2.R1.
-- **2.R5 Check with mate trap.** * If the rank cage has depth greater than one,
+- **2.R5 Check with mate trap.** * If the rank cage has depth greater than two,
   Black's king is two ranks from our king with the rook on the rank between
   them, and either our king is on file c with Black's king on file a or b, or our
   king is on file f with Black's king on file g or h, move the rook along its file
   onto Black's king's rank to check - Then after Black's reply, if we still have a rank
   cage, continue with 2.R1. Otherwise continue with this two-move manoeuvre:
 
-  1. Move the rook along its rank to the edge file farthest from Black's king's
-     file. If it is already on that file, move it one square inward instead. *
-  2. After Black's reply, move the rook along its rank onto Black's king's file:
-     mate. *
+  1. **Rook waiting move.** Move the rook along its rank to the edge file farthest
+     from Black's king's file. If it is already on that file, move it one
+     square inward instead. *
+  2. **File mate.** After Black's reply, move the rook along its rank onto
+     Black's king's file: mate. *
 - **2.R6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.R1.
@@ -232,33 +236,34 @@ file instructions below and make a move.
   Black's king's file. If it is already on that file, move it one square
   inward instead - Then after any Black move, continue with 2.R1.
 
-##### File Instructions
+#### File Instructions
 - **2.F1 Tighten the file cage.** * If you can tighten the file cage by moving
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If moving the rook one square along
-  its rank towards Black's king would tighten the file cage, but that square is attacked,
+  its rank towards Black's king would tighten the file cage, but Black's king attacks that square,
   move the rook along its file to the edge rank farthest from Black's
   king's rank - Then after any Black move, continue with 2.F1.
 - **2.F3 Evade rook.** *  If Black's king attacks the rook (it does not matter
   whether our own king guards it or not), move the rook along its file to the
-  edge rank **farthest from Black's king's rank** - Then after any Black move,
+  edge rank farthest from Black's king's rank - Then after any Black move,
   continue with 2.F1.
 - **2.F4 Check in king opposition.** * If the kings stand in opposition, move
   the rook along its rank onto Black's king's file to check. A check on the
   a-file or h-file is mate. If the check is on another file, then after any
   Black move, continue with 2.F1.
-- **2.F5 Check with mate trap.** * If the file cage has depth greater than one,
+- **2.F5 Check with mate trap.** * If the file cage has depth greater than two,
   Black's king is two files from our king with the rook on the file between
   them, and either our king is on rank 3 with Black's king on rank 1 or 2, or our
   king is on rank 6 with Black's king on rank 7 or 8, move the rook along its rank
   onto Black's king's file to check - Then after Black's reply, if we still have a file
   cage, continue with 2.F1. Otherwise continue with this two-move manoeuvre:
 
-  1. Move the rook along its file to the edge rank farthest from Black's king's
-     rank. If it is already on that rank, move it one square inward instead. *
-  2. After Black's reply, move the rook along its file onto Black's king's rank:
-     mate. *
+  1. **Rook waiting move.** Move the rook along its file to the edge rank farthest
+     from Black's king's rank. If it is already on that rank, move it one
+     square inward instead. *
+  2. **Rank mate.** After Black's reply, move the rook along its file onto
+     Black's king's rank: mate. *
 - **2.F6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.F1.
@@ -266,7 +271,7 @@ file instructions below and make a move.
   Black's king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with 2.F1.
 
-## Understanding the method
+## Explanations
 
 These explanations add no playing rule. The [illustrated
 companion](illustrated/krk-half-board.md) introduces the visual plan and
@@ -280,10 +285,10 @@ This section explains the playing instructions. It adds no rule or safety test
 that the player must remember.
 
 For example, with the rook on rank 7 and Black's king on rank 8, the rank
-cage has depth one. With the rook on file b and Black's king on file a,
-the file cage has depth one. The rook's own rank or file is not counted.
+cage has depth two. With the rook on file b and Black's king on file a,
+the file cage has depth two. The rook's own rank or file is included.
 
-#### Phase zero: stalemate prevention
+### Phase zero: stalemate prevention
 
 In this shape Black's king has only one square left besides the corner, and
 taking it away with the rook is stalemate. Phase zero mates with three rook
@@ -297,7 +302,7 @@ Black's king and a half cage already exists. It applies to **56** of the
 legal starting positions. Phases go forward only: if the shape arises later
 in a game, the rules of the current phase are played.
 
-#### Phase one: build a half cage
+### Phase one: build a half cage
 
 1.2–1.4 name 1.1 as their continuation. Resume there without rechecking
 phase one's entry condition. 1.1's successful construction then proceeds to
@@ -323,12 +328,12 @@ method therefore need to be learned; the instructions do not promise rank play.
 Rank play runs up and down the board; file play runs left and right.
 Both directions are written out explicitly.
 
-#### Phase two: shrink the half cage and mate
+### Phase two: shrink the half cage and mate
 
-##### Select rank or file
+#### Select rank or file
 
 Choose from the half cages that exist at the beginning of White's turn. 1.1 does
-not commit you to an axis: make this choice after 1.1 and Black's reply.
+not commit you to a playing direction: make this choice after 1.1 and Black's reply.
 Choose rank play when only a rank cage exists, file play when only a file
 cage exists, or either direction when both exist, even if one half cage can
 still be tightened. If a half cage already exists at startup, make this choice
@@ -336,7 +341,7 @@ before the first move in phase two. Selection consumes no move.
 
 Once chosen, the direction stays fixed.
 
-##### Shrinking and mating
+#### Shrinking and mating
 
 The rook's rank in rank play, or its file in file play, separates the kings.
 The rook controls that rank or file, while our king stays on the other side.
@@ -348,15 +353,14 @@ Black's king from coming towards it, and the rook prevents Black's king from
 staying on the checked line. Black's king must retreat towards the edge. At
 the final edge, that check is mate.
 
-The new 2.R5/2.F5 check applies only while the active half cage has depth greater
-than one. For example, with Kc3/Rh4 against Ka5, Rh5+ either forces Black's king onto
-rank 6, shrinking the rank cage from depth four to three, or allows ...Ka4.
+The new 2.R5/2.F5 check applies only while the active half cage has depth greater than two. For example, with Kc3/Rh4 against Ka5, Rh5+ either forces Black's king onto
+rank 6, shrinking the rank cage from depth five to four, or allows ...Ka4.
 In the latter case, keep our king on c3: Rg5 forces ...Ka3, then Ra5 is mate.
 During this refusal finish there is temporarily no rank cage. Complete the
 two-move manoeuvre directly instead of applying ordinary half-cage rules. The file
 instructions give the corresponding finish after exchanging ranks and files.
 
-With a depth-one half cage, use the existing approach, wait and edge-check finish.
+With a depth-two half cage, use the existing approach, wait and edge-check finish.
 The new check is not applied there. The current core, measured on 2026-11-16
 with the prescribed phase-zero waiting move, has a maximum of 37 White moves; see
 [Measurements and source status](#measurements-and-source-status) below and
@@ -384,7 +388,7 @@ the attack. Safety is not part of the half cage definition.
 
 The individual rules also supply safety through the moves they prescribe:
 
-- 1.2, 1.3 and same-axis tightening explicitly use squares Black's king does
+- 1.2, 1.3 and tightening in the chosen playing direction explicitly use squares Black's king does
   not attack.
 - 1.1 may use an attacked square when our king guards it.
 - 2.R2/2.F2 and 2.R3/2.F3 take the rook to the specified far end. In the positions
@@ -399,13 +403,13 @@ often unguarded, which is harmless when Black's king cannot capture it.
 The all-choices audit includes every legal Black reply, not merely replies that
 leave the rook alone.
 
-#### Axis choice is part of playing the method
+#### Choosing a playing direction is part of playing the method
 
-Only half cages that already exist are available for the initial axis choice. A
+Only half cages that already exist are available for the initial choice of playing direction. A
 half cage that could be made on the next move is not an existing half cage.
 
-1.1 does not fix the later axis: after Black replies, choose from the half cages then
-present. Once chosen, the axis is remembered. A second half cage appearing does not
+1.1 does not fix the later playing direction: after Black replies, choose from the half cages then
+present. Once chosen, the playing direction is remembered. A second half cage appearing does not
 by itself change the instructions being followed.
 
 A variant in which the rook may also switch between rank play and file play
@@ -442,37 +446,37 @@ instructions until 2026-11-12, when it was dropped from them. It skips
 [switching comparison](../../decisions/krk-half-switching-comparison.md)
 gives the figures side by side. Release 0.6.0 retains the former
 47-move core. These are longest-line bounds under every permitted White choice
-and legal Black reply, not average game lengths or human-usability results.
+and legal Black reply, not average game lengths.
 
 ### The rules in detail, with examples
 
-The examples below do not add playing rules. Each gives the axis already
+The examples below do not add playing rules. Each gives the playing direction already
 being followed where relevant, the three pieces and their squares, the FEN,
 and **every White move the method permits in that position**, in SAN.
 Alternatives are choices for the current turn, not a sequence. 0.1, 0.2, 2.R5
 and 2.F5 show the first move of their rule.
 
-The move lists are generated from the current program with the stated axis
+The move lists are generated from the current program with the stated playing direction
 remembered, and a test compares them with this section.
 
 The rank and file cases are written out separately below so the reader need not
 mentally rotate a position to follow the explanation.
 
-#### Phase zero: stalemate prevention
+### Phase zero: stalemate prevention
 
-##### 0.1 and 0.2 — stalemate prevention
+#### 0.1 and 0.2 — stalemate prevention
 
-0.1, the kings share a rank: with Kc1/Rf2 against Ka1, the first move of the
+0.2, the kings share a rank: with Kc1/Rf2 against Ka1, the first move of the
 manoeuvre plays Rf3. After the forced ...Ka2, the second move takes the rook
 one square along the third rank farther from Black's king's file, to g3.
 After the forced ...Ka1, the third move plays Ra3 mate.
 
-0.2, the kings share a file: with Ka3/Rb5 against Ka1, Rb2 would stalemate.
+0.1, the kings share a file: with Ka3/Rb5 against Ka1, Rb2 would stalemate.
 The first move of the manoeuvre plays Rc5. After the forced ...Kb1, the second
 move takes the rook one square along the c-file farther from Black's king's
 rank, to c6. After the forced ...Ka1, the third move plays Rc1 mate.
 
-**Example — 0.1: stalemate prevention with kings sharing a rank**
+**Example — 0.2: stalemate prevention with kings sharing a rank**
 
 Step 1 moves the rook along its file, one square further from the kings' rank.
 
@@ -482,7 +486,7 @@ White king C1, White rook F2, Black king A1.
 
 White plays **Rf3**.
 
-**Example — 0.2: stalemate prevention with kings sharing a file**
+**Example — 0.1: stalemate prevention with kings sharing a file**
 
 Step 1 moves the rook along its rank, one square further from the kings' file.
 
@@ -492,15 +496,15 @@ White king A3, White rook B6, Black king A1.
 
 White plays **Rc6**.
 
-#### Phase one: build a half cage
+### Phase one: build a half cage
 
-##### 1.1 — make a half cage
+#### 1.1 — make a half cage
 
 Find the smallest available rank cage and the smallest available file cage,
 using squares on which the rook cannot be captured. If both are available,
 either may be chosen: 1.1 does not require
-choosing the smaller of the two axes. After Black replies, choose your playing
-axis from the half cages that then exist.
+choosing the smaller of the two half cages. After Black replies, choose your playing
+direction from the half cages that then exist.
 
 1.1 describes what the eligible rook moves can make. It does not classify half
 cages already on the board: 1.1 starts without a half cage. One rook move
@@ -511,7 +515,7 @@ after Black's reply; phase two then permits either playing direction.
 
 **Example — 1.1: choose the smallest rank cage**
 
-This starting position offers a smallest half cage on each axis. Rd5 makes the
+This starting position offers a smallest half cage in each playing direction. Rd5 makes the
 rank cage; Rb1 makes the file cage. Both are permitted.
 
 White king C4, White rook D1, Black king A6.
@@ -523,7 +527,7 @@ White may play **Rb1** or **Rd5**.
 **Example — 1.1: choose the smallest file cage**
 
 In the same position, Rb1 makes the file cage and Rd5 makes the rank cage. 1.1
-does not require comparing the two depths to choose the smaller axis.
+does not require comparing the two depths to choose the playing direction with the smaller half cage.
 
 White king C4, White rook D1, Black king A6.
 
@@ -542,7 +546,7 @@ White king B1, White rook H1, Black king D2.
 
 White plays **Rc1**.
 
-##### 1.2 — reach a king-free edge line
+#### 1.2 — reach a king-free edge line
 
 1.2 is reached when the rook cannot make a half cage now. A king-free edge line has
 neither king on it. It need not be empty of the rook. Choose among the reachable
@@ -559,7 +563,7 @@ White king C1, White rook B3, Black king E2.
 
 White may play **Ra3**, **Rb8**, or **Rh3**.
 
-##### 1.3 — go to a corner
+#### 1.3 — go to a corner
 
 This is still preparation: the rook cannot make a half cage now, and it already
 stands on a king-free edge line, but not in a corner.
@@ -575,7 +579,7 @@ White king D3, White rook D1, Black king C8.
 
 White may play **Ra1** or **Rh1**.
 
-##### 1.4 — go to another corner
+#### 1.4 — go to another corner
 
 The rook cannot make a half cage and already stands in a corner. Being in a corner
 is not permission to stay there: the rook moves to another corner.
@@ -591,9 +595,9 @@ White king E1, White rook H1, Black king C1.
 
 White plays **Rh8**.
 
-#### Phase two: shrink the half cage and mate
+### Phase two: shrink the half cage and mate
 
-##### Select rank or file
+#### Select rank or file
 
 The 1.1 rank cage and file cage examples above start from the same
 position.
@@ -604,11 +608,11 @@ file play. Neither selection adds a move to the game.
 With Ka1/Rb2 against Ke3, both half cages exist at startup. The selection
 subsection allows either direction.
 
-##### Shrinking and mating
+#### Shrinking and mating
 
-##### Rank Instructions
+#### Rank Instructions
 
-##### 2.R1 — tighten the rank cage
+#### 2.R1 — tighten the rank cage
 
 Tighten as much as possible to a square Black's king does not attack.
 
@@ -623,7 +627,7 @@ Following **rank instructions**. White king A1, White rook H2, Black king D6.
 
 White plays **Rh5**.
 
-##### 2.R2 — the rank-tightening square is attacked
+#### 2.R2 — the rank-tightening square is attacked
 
 Read this when 2.R1 cannot tighten. The
 rook's one-square advance would tighten the rank cage, but Black's king
@@ -641,7 +645,7 @@ Following **rank instructions**. White king A1, White rook B2, Black king C4.
 
 White plays **Rh2**.
 
-##### 2.R3 — evade along the rank
+#### 2.R3 — evade along the rank
 
 Here Black's king attacks the rook where it stands. Evade even if our king
 guards it. The destination is the edge file farthest from Black's king's
@@ -658,7 +662,7 @@ Following **rank instructions**. White king A1, White rook B2, Black king C3.
 
 White plays **Rh2**.
 
-##### 2.R4 — check in king opposition along the file
+#### 2.R4 — check in king opposition along the file
 
 The rank cage puts the rook's rank between the kings in opposition. The rook
 checks by moving along its own file onto Black's king's rank. On rank 1 or
@@ -693,15 +697,15 @@ Following **rank instructions**. White king D6, White rook A7, Black king D8.
 
 White plays **Ra8#**.
 
-##### 2.R5 — check with mate trap
+#### 2.R5 — check with mate trap
 
-2.R5 applies when the rank cage has depth greater than one, Black's king is
+2.R5 applies when the rank cage has depth greater than two, Black's king is
 two ranks from our king with the rook's rank between them, and our king is on
 file c with Black's king on file a or b, or on file f with Black's king on file g or h. The
 rook checks on Black's king's rank.
 
 With Kc3/Rh4 against Ka5, 2.R5 plays Rh5+. If Black retreats to rank 6, the
-rank cage has shrunk from depth four to three; resume with 2.R1. If Black
+rank cage has shrunk from depth five to four; resume with 2.R1. If Black
 steps to a4, on our king's side of the rook's rank, there is no rank cage for
 the moment and the two-move manoeuvre follows. The rook is already on file h,
 the edge file farthest from Black's king's file, so it moves one square inward: Rg5.
@@ -710,7 +714,7 @@ Black's king is held on the a-file.
 
 **Example — 2.R5: check with mate trap**
 
-The rank cage has depth four. Black's king is two ranks from ours with the
+The rank cage has depth five. Black's king is two ranks from ours with the
 rook's rank between them, and our king is on file c with Black's king on file a.
 
 Following **rank instructions**. White king C3, White rook H4, Black king A5.
@@ -719,7 +723,7 @@ Following **rank instructions**. White king C3, White rook H4, Black king A5.
 
 White plays **Rh5+**.
 
-##### 2.R6 — approach the rank-play target
+#### 2.R6 — approach the rank-play target
 
 Determine the target from Black's king's current position. It is on the rank
 beside the rook's rank on our king's side, a knight's move from Black's king.
@@ -771,7 +775,7 @@ Following **rank instructions**. White king G5, White rook H6, Black king F7.
 
 White plays **Kf5**.
 
-##### 2.R7 — wait along the rank
+#### 2.R7 — wait along the rank
 
 When 2.R7 is reached, our king stands on the king approach square and the rook
 makes a waiting move along its rank. The target places our king one file from
@@ -815,9 +819,9 @@ Following **rank instructions**. White king D1, White rook H2, Black king E3.
 
 White plays **Ra2**.
 
-##### File Instructions
+#### File Instructions
 
-##### 2.F1 — tighten the file cage
+#### 2.F1 — tighten the file cage
 
 Tighten as much as possible to a square Black's king does not attack.
 
@@ -832,7 +836,7 @@ Following **file instructions**. White king A1, White rook B8, Black king F4.
 
 White plays **Re8**.
 
-##### 2.F2 — the file-tightening square is attacked
+#### 2.F2 — the file-tightening square is attacked
 
 Read this only after 2.F1 has not supplied a move. The rook's one-square advance
 would tighten the file cage, but Black's king attacks the destination.
@@ -850,7 +854,7 @@ Following **file instructions**. White king A1, White rook B2, Black king D3.
 
 White plays **Rb8**.
 
-##### 2.F3 — evade along the file
+#### 2.F3 — evade along the file
 
 Black's king attacks the rook where it stands. Whether our king guards it
 makes no difference: the rook goes along its file to the edge rank farthest from
@@ -867,7 +871,7 @@ Following **file instructions**. White king A1, White rook B2, Black king C3.
 
 White plays **Rb8**.
 
-##### 2.F4 — check in king opposition along the rank
+#### 2.F4 — check in king opposition along the rank
 
 The file cage puts the rook's file between the kings in opposition. The rook
 checks by moving along its own rank onto Black's king's file. On the a-file
@@ -903,15 +907,15 @@ Following **file instructions**. White king F4, White rook G1, Black king H4.
 
 White plays **Rh1#**.
 
-##### 2.F5 — check with mate trap
+#### 2.F5 — check with mate trap
 
-2.F5 applies when the file cage has depth greater than one, Black's king is
+2.F5 applies when the file cage has depth greater than two, Black's king is
 two files from our king with the rook's file between them, and our king is on
 rank 3 with Black's king on rank 1 or 2, or on rank 6 with Black's king on rank 7 or 8. The
 rook checks on Black's king's file.
 
 With Kc3/Rd8 against Ke1, 2.F5 plays Re8+. If Black retreats to file f, the
-file cage has shrunk from depth four to three; resume with 2.F1. If Black
+file cage has shrunk from depth five to four; resume with 2.F1. If Black
 steps to d1, on our king's side of the rook's file, there is no file cage for
 the moment and the two-move manoeuvre follows. The rook is already on rank 8,
 the edge rank farthest from Black's king's rank, so it moves one square inward: Re7.
@@ -920,7 +924,7 @@ Black's king is held on rank 1.
 
 **Example — 2.F5: check with mate trap**
 
-The file cage has depth four. Black's king is two files from ours with the
+The file cage has depth five. Black's king is two files from ours with the
 rook's file between them, and our king is on rank 3 with Black's king on rank 1.
 
 Following **file instructions**. White king C3, White rook D8, Black king E1.
@@ -929,7 +933,7 @@ Following **file instructions**. White king C3, White rook D8, Black king E1.
 
 White plays **Re8+**.
 
-##### 2.F6 — approach the file-play target
+#### 2.F6 — approach the file-play target
 
 Determine the target from Black's king's current position. It is on the file
 beside the rook's file on our king's side, a knight's move from Black's king.
@@ -980,7 +984,7 @@ Following **file instructions**. White king E7, White rook F8, Black king G6.
 
 White plays **Ke6**.
 
-##### 2.F7 — wait along the file
+#### 2.F7 — wait along the file
 
 When 2.F7 is reached, our king stands on the king approach square. Move the rook
 along its file to the edge rank farthest from Black's king's rank; if already
@@ -1023,9 +1027,9 @@ White plays **Rb2**.
 ### Implementation and verification
 
 The code follows the short instructions through one complete stateful method.
-The chosen axis is remembered, and so is the current move of the 0.1, 0.2,
+The chosen playing direction is remembered, and so is the current move of the 0.1, 0.2,
 2.R5 or 2.F5 manoeuvre.
-Every permitted ordinary move is returned with its deciding rule and next axis.
+Every permitted ordinary move is returned with its deciding rule and next playing direction.
 
 The [1.0 adoption
 verification](../../decisions/krk-half-b0-adopted-2026-10-28.md) identifies
@@ -1044,7 +1048,7 @@ has a maximum of 37 White moves; 47 belongs to the 0.6.0 core. The unchanged
 31-move bound belongs to the rank/file switching variant, which is not part
 of these instructions.
 The means above average each legal start's longest permitted line; they are
-not measurements of human play. Practical usability has not been tested.
+not measurements of human play.
 
 When execution is authorised:
 
@@ -1056,7 +1060,7 @@ python tools/krk_validate.py --half --graph
 python tools/krk_pgn.py --half-board-examples
 ```
 
-The example generator queries the current permitted moves with the held axis
+The example generator queries the current permitted moves with the held playing direction
 carried from turn to turn. Its lines use illustrative legal Black replies.
 The measurement separately checks every permitted continuation and counts
 the longest line.

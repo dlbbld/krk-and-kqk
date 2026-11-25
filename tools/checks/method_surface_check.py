@@ -31,10 +31,17 @@ def sha(data):
 
 # Rules whose every move is a numbered step: the program prints only their
 # step labels, 0.1(1)-0.1(3), and no label for the rule itself.
-STEP_ONLY = {'krk-half': {'0.1', '0.2'}}
+# Quarter-board 1.1 and 2.1 perform the corner mating task; every move they
+# select is a numbered, named step of the task.
+STEP_ONLY = {'krk-half': {'0.1', '0.2'}, 'krk-quarter': {'1.1', '2.1'}}
 # One public label carried by two internal rules, printed once for each:
 # quarter-board FR1 and FR2 are both 4.R1, FF1 and FF2 are both 4.F1.
-SHARED = {'krk-quarter': {'4.R1': 2, '4.F1': 2}}
+# One step number with several names: step 3 of the corner mating task is
+# Rank mate or File mate; under 1.1 step 1 is Prepare rook waiting move, or the
+# single mating move Rank mate or File mate.
+SHARED = {'krk-quarter': {'4.R1': 2, '4.F1': 2, '1.1(1)': 3, '1.1(3)': 2, '2.1(3)': 2}}
+# Rules whose numbered steps are written in a section of their own.
+TASK_SECTION = {'krk-quarter': ('### Corner mating task', {'1.1', '2.1'})}
 BULLET = re.compile(r'^- \*\*([\w.()]+) ([^*]+)\*\*', re.M)
 
 
@@ -93,10 +100,30 @@ def compare_labels(method, document, output):
         last[parent] = max(last.get(parent, 0), int(step))
     for number in STEP_ONLY.get(method, set()):
         if number+'(1)' not in steps: problems.append(number+': no step label for its first move')
+    heading, task_rules = TASK_SECTION.get(method, ('', set()))
     for parent, body in rule_bodies(play):
+        if parent in task_rules:
+            # Parts A and B: each a three-move manoeuvre and one single move.
+            section = play.split(heading, 1)[1] if heading in play else ''
+            if [int(n) for n in re.findall(r'^(\d+)\. \*\*', section, re.M)] != [1, 2, 3, 1] * 2:
+                problems.append(f'{parent}: the task section does not number and name its steps 1-3 and 1, twice')
+            continue
         written = numbered_steps(body)
         if written != list(range(1, last.get(parent, 0)+1)):
             problems.append(f'{parent}: numbered steps {written} differ from step labels up to ({last.get(parent, 0)})')
+    # These first moves keep the parent number but print their step name.
+    if method == 'krk-quarter':
+        bodies = dict(rule_bodies(play))
+        for parent in ('3.2', '5.R2', '5.F2'):
+            first = re.search(r'^  1\. \*\*([^*]+)\.\*\*', bodies[parent], re.M)
+            if first:
+                titles[parent] = first[1]
+            else:
+                problems.append(parent+': missing first-step name')
+    # Check the names of all explicitly numbered moves against their text.
+    for parent, body in rule_bodies(play):
+        for step, title in re.findall(r'^  (\d+)\. \*\*([^*]+)\.\*\*', body, re.M):
+            titles[f'{parent}({step})'] = title
     for number, title in rows:
         if number in titles and titles[number] != title.strip():
             problems.append(number+': document and CLI titles differ')
@@ -182,7 +209,7 @@ def main():
         labels = re.findall(r'\[%rule ([\w.()]+)\]', text)
         if labels: tagged_games += 1
         method = key(method_of(path.name))
-        allowed = set(MAPS[method].values()) | ({'Quick'} if method == 'krk-quarter' else set())
+        allowed = set(MAPS[method].values())
         bad = sorted(set(labels)-allowed)
         annotations += len(labels)
         if bad:

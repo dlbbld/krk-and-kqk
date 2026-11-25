@@ -1,0 +1,30 @@
+2026-11-18T03:11:02 compare start 2026-11-18T02:11:02Z
+2026-11-18T03:11:03 author graph lines 500000
+2026-11-18T03:11:04 author graph lines 1000000
+2026-11-18T03:11:05 author graph lines 1500000
+2026-11-18T03:11:06 author graph lines 2000000
+2026-11-18T03:11:07 author graph lines 2500000
+2026-11-18T03:11:07 author graph nodes 176672 edges 2611664 roots 175168 in 5.2s build f22ca3c8c77ccf8d method KRK quarter-board
+2026-11-18T03:11:07 expand independent selector
+2026-11-18T03:11:07 independent starts queued 175168
+2026-11-18T03:11:27 independent nodes reached 220000 queue 149549
+2026-11-18T03:12:15 independent white nodes 293456 memories 70
+2026-11-18T03:12:15 solve independent lengths
+2026-11-18T03:12:15 solve done in 73.3s
+2026-11-18T03:12:15 paired starts 175168 missing author starts 0
+2026-11-18T03:12:16 paired white 20000 queue 166633 black 11319
+2026-11-18T03:12:17 paired white 40000 queue 160019 black 24350
+2026-11-18T03:12:18 paired white 60000 queue 153221 black 37268
+2026-11-18T03:12:19 paired white 80000 queue 147290 black 50900
+2026-11-18T03:12:20 paired white 100000 queue 140307 black 63591
+2026-11-18T03:12:21 paired white 120000 queue 133435 black 76374
+2026-11-18T03:12:22 paired white 140000 queue 127231 black 89880
+2026-11-18T03:12:23 paired white 160000 queue 119220 black 101689
+2026-11-18T03:12:24 paired white 180000 queue 107578 black 110001
+2026-11-18T03:12:25 paired white 200000 queue 87991 black 110302
+2026-11-18T03:12:25 paired white 220000 queue 68385 black 110577
+2026-11-18T03:12:26 paired white 240000 queue 48717 black 110795
+2026-11-18T03:12:26 paired white 260000 queue 29075 black 111056
+2026-11-18T03:12:27 paired white 280000 queue 9406 black 111292
+2026-11-18T03:12:27 compare done paired 408308 mismatch records 0 candidate 0 rule 0 reply 0 memory 0 L equal 175168 differ 0
+2026-11-18T03:12:27 wrote comparison-summary.json complete_equivalence True

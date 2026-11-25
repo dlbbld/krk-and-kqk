@@ -1,0 +1,29 @@
+{
+  "frozen_utc": "2026-11-18T07:44:26.643385+00:00",
+  "source_commit": "582046df12583a2311fd402516174821a7696491",
+  "source_snapshot": "final-correction",
+  "source_reconstructed_verified": true,
+  "coordinator_execution": true,
+  "files": {
+    "stdout.log": {
+      "raw_bytes": 601,
+      "raw_sha256": "8b597d004cbb62269e21c552e7985f3264d92637da79a0086742a72415f5b57a",
+      "stored_sha256": "8b597d004cbb62269e21c552e7985f3264d92637da79a0086742a72415f5b57a"
+    },
+    "stderr.log": {
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status.json": {
+      "raw_bytes": 33742,
+      "raw_sha256": "da422cd7281d21ff9c72c0990c556f7cff53ecb4bf5a8bf8339b77a2897534c4",
+      "stored_sha256": "da422cd7281d21ff9c72c0990c556f7cff53ecb4bf5a8bf8339b77a2897534c4"
+    },
+    "work/longest-game-corrected.pgn": {
+      "raw_bytes": 2119,
+      "raw_sha256": "9dc194827dcaab73ad486bb396ab48b6dd7e45752f46894fb1f5649835f480dd",
+      "stored_sha256": "9dc194827dcaab73ad486bb396ab48b6dd7e45752f46894fb1f5649835f480dd"
+    }
+  }
+}

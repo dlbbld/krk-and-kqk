@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-11-17T16:01:49.319937+00:00",
+  "runner_pid": 523,
+  "requested_model": "gemini-3.8-flash-high",
+  "effort": "high",
+  "stage": "approved Flash fallback: finish verifier and controls",
+  "status": "running",
+  "reviewer_pid": 524
+}

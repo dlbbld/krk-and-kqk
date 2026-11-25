@@ -1,0 +1,39 @@
+{
+  "frozen_utc": "2026-11-18T06:50:51.478390+00:00",
+  "source_commit": "8a394868a6896f5a788098e3807c2fbcc8817ef4",
+  "source_snapshot": "measurement-v4",
+  "source_reconstructed_verified": true,
+  "coordinator_execution": true,
+  "files": {
+    "stdout.log": {
+      "raw_bytes": 2491,
+      "raw_sha256": "ab1bad8f9cd3993cc46c26bca1d141f78d1dc114f50e49a86972b783762e8813",
+      "stored_sha256": "ab1bad8f9cd3993cc46c26bca1d141f78d1dc114f50e49a86972b783762e8813"
+    },
+    "stderr.log": {
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status.json": {
+      "raw_bytes": 12142,
+      "raw_sha256": "5d387801fdea3e9c96f90544238fbf02d6fbebcb7a6ef02bd03e2d5c5276d6de",
+      "stored_sha256": "5d387801fdea3e9c96f90544238fbf02d6fbebcb7a6ef02bd03e2d5c5276d6de"
+    },
+    "work/graph-metadata.json.gz": {
+      "raw_bytes": 8053382,
+      "raw_sha256": "0bc850cffec16ace9d0cce5a28856e5f93874068951c278d3d7756581ca259b4",
+      "stored_sha256": "3f8dea30e85b68cdd052cd184fd34d06a1a7421ad6123427dda55d7d0a7a2e74"
+    },
+    "work/summary.json": {
+      "raw_bytes": 2070,
+      "raw_sha256": "ad23e1d6b1c90f7b1acbbf1ed857ea1a0adc4ab1efe9b3e13ab8a2e03b2bf65b",
+      "stored_sha256": "ad23e1d6b1c90f7b1acbbf1ed857ea1a0adc4ab1efe9b3e13ab8a2e03b2bf65b"
+    },
+    "work/per-start.jsonl.gz": {
+      "raw_bytes": 131309836,
+      "raw_sha256": "44e59b981bf4b405017578908ebe5cd61b99916698fae17bec50a2105a3cb30b",
+      "stored_sha256": "2b395de251291e34c7d3276154a8c916d973df5291190210b5dae4de5700c42c"
+    }
+  }
+}

@@ -1,5 +1,8 @@
 # Grok independent review of KRK half-board — 2026-11-11
 
+A later review of the revised text exists:
+[grok-krk-half-independent-2026-11-18.md](grok-krk-half-independent-2026-11-18.md).
+
 Candidate instruction/author-source commit:
 `0498b2a9596271c0e366bfe9ec96ed7ffc217f12`.
 Author runtime source identity: `7c1dd36aae7de39c`.
@@ -57,6 +60,10 @@ After stage three, Grok's session state was archived, its memory cleared, its
 clean. The frozen outputs (about 264 MB, mostly the 220 MB
 `comparison-states.jsonl`) stay outside the repository in
 `/Users/claudecode/review-krk-half/`.
+
+Note of 2026-11-23: this folder was deleted on Daniel's request to free disk
+space, after the review of 2026-11-18 replaced this one. See the
+[record](../../decisions/superseded-review-runs-removed-2026-11-23.md).
 
 ## Results
 

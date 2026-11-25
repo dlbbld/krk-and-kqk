@@ -34,6 +34,7 @@ USAGE = {
     "queen_size": ["smaller quarter cage", "smallest quarter cage", "smaller valid quarter cage", "smallest valid quarter cage"],
     "tightening": ["tighten", "tightening"],
     "king_towards": ["our king towards", "move it towards"],
+    "queen_line_lock": ["one-line quarter cage's queen cage lock square"],
     "line_lock": ["cage lock square of the one-line cage", "one-line cage's cage lock square",
                   "cage lock square of the one-line quarter cage",
                   "one-line quarter cage's cage lock square",
@@ -55,6 +56,7 @@ CONTROL_FINDINGS = {
 
 
 def sections(text):
+    text = text.replace("## How to follow the instructions", "## How to play")
     words = text.replace("## Definitions", "## The words").split("## The words", 1)[-1].split("## How to play", 1)[0]
     play = re.split(r"(?m)^## Explanations?\b", text.split("## How to play", 1)[1])[0]
     return words, play

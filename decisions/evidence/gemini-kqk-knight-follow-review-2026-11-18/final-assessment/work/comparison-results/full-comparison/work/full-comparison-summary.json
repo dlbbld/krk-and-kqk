@@ -1,0 +1,30 @@
+{
+  "starts_total": 144508,
+  "starts_examined": 144508,
+  "paired_states_visited": 270648,
+  "examined_author_nodes": 176756,
+  "total_author_nodes": 176756,
+  "unexamined_author_nodes": 0,
+  "compared_white_candidate_sets": 270648,
+  "compared_white_candidate_moves": 584392,
+  "compared_black_replies": 1922312,
+  "compared_successor_memories": 1922312,
+  "compared_root_values": 144508,
+  "mismatches": {
+    "white_candidate_mismatches": 0,
+    "selecting_rule_mismatches": 0,
+    "black_reply_mismatches": 0,
+    "successor_board_mismatches": 0,
+    "successor_memory_mismatches": 0,
+    "terminal_mismatches": 0,
+    "root_value_mismatches": 0,
+    "source_identity_mismatches": 0,
+    "root_domain_mismatches": 0
+  },
+  "duration_seconds": 857.2723274230957,
+  "command": "python3 comparison.py --require-full-author-coverage --output-summary /work/full-comparison-summary.json --output-states /work/full-comparison-states.jsonl",
+  "full_records_command": "python3 comparison.py --emit-states all --output-states /work/comparison-states.jsonl",
+  "harness_sha256": "98bd047d1ee583d4b06eebedc9e1e0da4b943928a3600826812cf854d9f3661d",
+  "author_runtime": "f22ca3c8c77ccf8d",
+  "author_graph_sha256": "78b00743cd162a0a4e49e768118865909367bde8444067e94d1c7d61700b5b1c"
+}

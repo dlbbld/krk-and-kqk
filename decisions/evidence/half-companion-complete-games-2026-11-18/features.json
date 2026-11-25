@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "games": {
+    "rank": {
+      "main_line_white_moves": 12,
+      "complete_branches": 2,
+      "initial_cage_depth": 5,
+      "all_seven_rules": true,
+      "first_two_king_approaches": "diagonal, straight",
+      "opposition_shrink_move": 6,
+      "mate_trap_move": 10,
+      "opposition_mate_move": 12
+    },
+    "file": {
+      "main_line_white_moves": 12,
+      "complete_branches": 2,
+      "initial_cage_depth": 5,
+      "all_seven_rules": true,
+      "first_two_king_approaches": "diagonal, straight",
+      "opposition_shrink_move": 6,
+      "mate_trap_move": 10,
+      "opposition_mate_move": 12
+    }
+  },
+  "controller_output": "source\tf22ca3c8c77ccf8d\n4 illustrated games; 48 White choices and their rule labels match the current controllers"
+}

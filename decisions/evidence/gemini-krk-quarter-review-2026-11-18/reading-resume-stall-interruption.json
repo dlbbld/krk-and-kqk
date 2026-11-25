@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-18T12:55:50.893846+00:00",
+  "pid": 1004,
+  "reason": "Over five minutes without activity after access.md; request compact immediate saved reading.",
+  "previous_status": {
+    "started_utc": "2026-11-18T12:49:59.229062+00:00",
+    "runner_pid": 1003,
+    "requested_model": "gemini-4-argon-high",
+    "effort": "high",
+    "stage": "reading-resume",
+    "status": "running",
+    "reviewer_pid": 1004
+  }
+}

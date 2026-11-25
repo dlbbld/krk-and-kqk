@@ -1,0 +1,14 @@
+{
+  "conversation_id": "59eb8713-ebbb-40e5-963f-7b1a90fd64ba",
+  "status": "ERROR",
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 150h22m5s.",
+  "duration_seconds": 12101.486604399,
+  "num_turns": 3,
+  "usage": {
+    "input_tokens": 2321725,
+    "output_tokens": 324172,
+    "thinking_tokens": 169369,
+    "cache_read_tokens": 21180016,
+    "total_tokens": 2645897
+  }
+}

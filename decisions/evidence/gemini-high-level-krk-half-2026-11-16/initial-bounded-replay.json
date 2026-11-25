@@ -1,0 +1,37 @@
+{
+  "kind": "Coordinator replay of frozen reviewer programs; no author implementation",
+  "commit": "03f9e483db9253dc04caeece9cc2bed23271ddc9",
+  "completed_utc": "2026-11-16T23:54:13.979880+00:00",
+  "network_isolated": true,
+  "sources_sha256": {
+    "krk_method.py": "824ee414179837fae038da240f95d36aa28761f3ce08cae2f69539182cb77255",
+    "run_enumeration.py": "c8043894f581ea55fafbdbb64f5ea9e3be37b6169a888f0455d0ee9950705c1d",
+    "verify_examples_and_companion.py": "8d0f0bdb4a266502d9313708b6f3dd1c04d84be413aacd16067c32ebff1d2b96"
+  },
+  "results": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "verify_examples_and_companion.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3133145040000045,
+      "stdout": "Found 34 worked examples in method.md.\nMethod worked examples issues: 0\nFound 9 PGN games in /work/companion/games.\nCompanion PGN games issues: 0\nFound 42 SVG diagrams in /work/companion/images.\nCompanion SVG diagrams issues: 0\nFound 36 walkthrough move sections in companion.md.\nCompanion markdown consistency issues: 0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "run_enumeration.py",
+        "--smoke-limit",
+        "200"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.12970094699998924,
+      "stdout": "Running bounded smoke check (limit=200 starts)...\nBounded smoke check passed on 200 starts (0 gaps, 0 illegal moves).\n",
+      "stderr": ""
+    }
+  ]
+}

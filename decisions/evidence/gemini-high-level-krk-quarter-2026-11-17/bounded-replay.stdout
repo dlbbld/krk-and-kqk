@@ -1,0 +1,22 @@
+Running verification controls and self-tests...
+  [1/7] Derived legal starting positions: 175168
+  [2/7] Control passed: failed choice among tied choices fails the start and records stalemate.
+  [3/7] Control passed: actual board repetition on both White and Black turns detected even across distinct MemoryStates.
+  [4/7] Control passed: fifty-move limit enforcement (both negative and positive) verified.
+  [5/7] Control passed: failures, gaps, one-move flags, and continuation flags propagate from cached descendants to all ancestors.
+  [6/7] Control passed: illegal move and rook capture failures detected.
+  [7/7] Control passed: reached.tsv records both rules when two rules select the same move on the same board under different remembered states.
+All self-tests passed successfully!
+Checking companion PGN games and SVG diagrams...
+  Verified PGN: krk-quarter-illustrated-b1.pgn (3 White moves)
+  Verified PGN: krk-quarter-illustrated-b3.pgn (14 White moves)
+  Verified PGN: krk-quarter-illustrated-b4.pgn (6 White moves)
+  Verified PGN: krk-quarter-illustrated-c1-mate.pgn (1 White moves)
+  Verified PGN: krk-quarter-illustrated-c1.pgn (3 White moves)
+  Verified PGN: krk-quarter-illustrated-file.pgn (17 White moves)
+  Verified PGN: krk-quarter-illustrated-longest.pgn (36 White moves)
+  Verified PGN: krk-quarter-illustrated-mf1.pgn (1 White moves)
+  Verified PGN: krk-quarter-illustrated-mr1.pgn (1 White moves)
+  Verified PGN: krk-quarter-illustrated-rank.pgn (19 White moves)
+  Verified all 47 SVG diagrams in /work/companion/images/.
+Smoke check passed on 25 starts (from 175168 total legal starts) in 1.86s. States cached: 8675, twofold=True, threefold=False (None).

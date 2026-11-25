@@ -1,0 +1,26 @@
+{
+  "frozen_utc": "2026-11-17T23:28:21.957289+00:00",
+  "candidate": "8cd7d8c8a512ec7efbe200151825634d2599ccd5",
+  "files": {
+    "access.md": {
+      "sha256_raw": "4d29bbf86cc3a7fe82d2e3e16a93216468ae09b2c04c73ed94355d7b9e1052b5",
+      "bytes": 2321
+    },
+    "instructions.md": {
+      "sha256_raw": "1b3c664fcafa400bed0a2ef6a055d23080076e7feda11ca8c1c18d3177599f8a",
+      "bytes": 12457
+    },
+    "prompt.md": {
+      "sha256_raw": "bcd74f9c65a077d5638b3132658fa28583a3c8ae4d845ef2567855de775e84c7",
+      "bytes": 7088
+    },
+    "reading.md": {
+      "sha256_raw": "f238c8dedb74d2e8055f086d317c033ccfb7e4e4db9e2ba4cea39baf4b81530f",
+      "bytes": 45975
+    }
+  },
+  "inputs_verified": true,
+  "author_source_exposed": false,
+  "trace_policy": "Access/tool metadata only; model response and private reasoning omitted. Original retained privately outside repository.",
+  "private_stream_sha256": "8725e64b0168383a2fffe1d36bf544bd2fa19fa8582535cef41ed772d519e8f6"
+}

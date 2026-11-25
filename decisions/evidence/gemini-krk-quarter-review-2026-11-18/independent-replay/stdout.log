@@ -1,0 +1,14 @@
+{
+  "witness_verified_ok": true,
+  "replayed_white_moves": 36,
+  "final_is_checkmate": true,
+  "final_halfmove_clock": 71,
+  "max_white_occ": 1,
+  "max_black_occ": 1,
+  "tied_choices_count": 7,
+  "errors": [],
+  "per_start_matches_summary": true,
+  "min_L": 1,
+  "max_L": 36,
+  "count_starts_at_max_L": 1096
+}

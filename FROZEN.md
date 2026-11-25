@@ -107,6 +107,27 @@ example, companion or PDF changed. All three methods remain frozen. The
 the findings, boundary controls, mutation experiments and evidence identities.
 This does not reopen the parked tasks or change the publication status.
 
+## Runtime identity after the article edits, 2026-11-16
+
+The global runtime identity is `e5b9fdf83240b99e` since the
+[article presentation edits](decisions/article-presentation-cage-lock-2026-11-16.md),
+which changed rule labels of the article methods only. No frozen controller,
+instruction, example or companion changed, and the exported graphs of the
+three frozen methods are identical to those of `37070183f472de43`.
+
+## Finishing-table check after the Knight Follow change, 2026-11-23
+
+Daniel adopted one support mating square per corner for Knight Follow, an
+article method. KQK quarter-board and Knight Push keep the earlier squares,
+so the queen finishing tables are no longer identical. The live check
+`finishing-tables` now compares Knight Follow's table with Knight Follow's
+finish detector and requires the quarter-board table to share only the lock
+squares and mating squares. The quarter-board support mating squares are
+dropped from that check. The quarter-board document model still compares
+them with the quarter-board controller, and the glossary gate still requires
+the quarter-board and Knight Push tables to equal the shared glossary table.
+No frozen method's instructions, controller or games changed.
+
 ## Parked tasks
 
 These were open in [TASKS.md](TASKS.md) at the freeze. They are parked, not

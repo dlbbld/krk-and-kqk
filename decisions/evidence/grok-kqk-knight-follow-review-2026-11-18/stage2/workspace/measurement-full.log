@@ -1,0 +1,59 @@
+Wed Nov 18 12:22:28 UTC 2026
+controls
+pass: single authorized mate succeeds with L=1
+pass: best edge records the mate
+pass: stalemate choice fails the start and is deep red; the mate does not hide it
+pass: unauthorized checkmate is chess success and a separate deep-red flag
+pass: state cycle is non-termination, not a hidden success
+pass: second white-board occurrence is not a threefold draw
+pass: third white-board occurrence is a threefold failure
+pass: third black-to-move occurrence is a threefold failure
+pass: second black-to-move occurrence is not a threefold draw
+pass: White's 50th move is still before a fifty-move claim
+pass: White's 51st move is faced with a fifty-move claim
+pass: aggregator sees a failed start
+pass: successful cohort keeps its own lengths
+pass: deep red is visible on a successful row
+controls passed
+harness_runtime e472019de3021a495f672488b356a65c6e5dc6bb94673c3d46bb79a859cacd12
+harness_prerecorded e472019de3021a495f672488b356a65c6e5dc6bb94673c3d46bb79a859cacd12
+input_hashes {"instructions": "6477cd7abe830a3485fe456ac93bbdfc8cccd51acfba321e988fe32c017d4d57", "reading": "54c24078e7b6f056863c9d4275c05117aedcfd8d7ef27747e6f34ca38de65567", "source": "0e41d7f99bab494e730ed56d7da27310821cca589006e1a26ef5d6c1551efcc0", "harness_runtime": "e472019de3021a495f672488b356a65c6e5dc6bb94673c3d46bb79a859cacd12"}
+counting starts
+geom 144508 is_valid 144508
+exploring
+driver setup
+i=10000 bad=0 nodes=22865 sec=12.7
+i=20000 bad=0 nodes=42847 sec=24.8
+i=30000 bad=0 nodes=62087 sec=36.5
+i=40000 bad=0 nodes=81051 sec=48.4
+i=50000 bad=0 nodes=99239 sec=58.6
+i=60000 bad=0 nodes=117187 sec=69.4
+i=70000 bad=0 nodes=134231 sec=79.3
+i=80000 bad=0 nodes=152619 sec=90.2
+i=90000 bad=0 nodes=169989 sec=100.2
+i=100000 bad=0 nodes=189111 sec=111.4
+i=110000 bad=0 nodes=206941 sec=122.3
+i=120000 bad=0 nodes=225972 sec=134.1
+i=130000 bad=0 nodes=244366 sec=146.0
+i=140000 bad=0 nodes=263266 sec=157.9
+explore done bad=0 nodes=270736 sec=163.0
+repetition
+rep i=10000 fails=0 maxc=2 sec=12.1
+rep i=20000 fails=0 maxc=2 sec=24.4
+rep i=30000 fails=0 maxc=2 sec=38.2
+rep i=40000 fails=0 maxc=2 sec=52.3
+rep i=50000 fails=0 maxc=2 sec=60.9
+rep i=60000 fails=0 maxc=2 sec=71.9
+rep i=70000 fails=0 maxc=2 sec=78.2
+rep i=80000 fails=0 maxc=2 sec=86.8
+rep i=90000 fails=0 maxc=2 sec=94.0
+rep i=100000 fails=0 maxc=2 sec=104.6
+rep i=110000 fails=0 maxc=2 sec=115.7
+rep i=120000 fails=0 maxc=2 sec=129.7
+rep i=130000 fails=0 maxc=2 sec=143.9
+rep i=140000 fails=0 maxc=2 sec=155.4
+repetition done fails=0 maxc=2 sec=161.0
+wrote measurement.md
+{"starts": 144508, "success_starts": 144508, "all_start_max": 32, "all_start_mean": "40921/2779", "cohort_max": 32, "cohort_mean": "40921/2779", "failures": {"instruction-gap": 0, "stalemate": 0, "loss of the queen": 0, "non-terminating cycle": 0, "fifty-move draw": 0, "threefold repetition": 0, "other terminal": 0}, "deep_red_starts": 0, "deep_red_events": 0, "star_positions": 0, "star_starts": 0, "gap_results": 0, "gap_starts": 0, "repeat_max": 2, "exit_checks": 1876264, "exit_holds": 1741664, "exit_doubtful": 0, "selector_calls": 270736, "complete": true, "started": "2026-11-18T12:22:28.485403+00:00", "finished": "2026-11-18T12:27:53.921991+00:00", "harness_sha256": "e472019de3021a495f672488b356a65c6e5dc6bb94673c3d46bb79a859cacd12", "hashes": {"instructions": "6477cd7abe830a3485fe456ac93bbdfc8cccd51acfba321e988fe32c017d4d57", "reading": "54c24078e7b6f056863c9d4275c05117aedcfd8d7ef27747e6f34ca38de65567", "source": "0e41d7f99bab494e730ed56d7da27310821cca589006e1a26ef5d6c1551efcc0", "harness_runtime": "e472019de3021a495f672488b356a65c6e5dc6bb94673c3d46bb79a859cacd12", "geom_count": 144508, "valid_count": 144508}, "structural_bad": 0, "repeat_fails": 0}
+EXIT:0
+Wed Nov 18 12:27:54 UTC 2026

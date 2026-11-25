@@ -1,0 +1,14 @@
+Loading longest witness record from /work/independent-results/full-corrected-v4/summary.json...
+Start FEN: 8/8/8/8/8/R7/2k5/K7 w - - 0 1
+Reported White moves: 37
+Total steps in witness: 73
+Writing corrected PGN to /work/longest-game-corrected.pgn...
+PGN successfully written.
+
+Verifying PGN from disk: /work/longest-game-corrected.pgn...
+Verified 73 half-moves (plies).
+Final FEN: 1k4R1/8/1K6/8/8/8/8/8 b - - 73 37
+Is Checkmate: True
+Is Stalemate: False
+
+ALL CHECKS PASSED: /work/longest-game-corrected.pgn is 100% legal, matches start FEN, has 73 plies (37 White moves), and terminates in checkmate.

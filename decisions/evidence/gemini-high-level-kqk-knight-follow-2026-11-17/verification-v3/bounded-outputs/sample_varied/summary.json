@@ -1,0 +1,19 @@
+{
+  "is_complete": false,
+  "is_fully_successful": false,
+  "total_starts_examined": 500,
+  "starts_succeeded": 500,
+  "starts_failed": 0,
+  "total_l_sum": null,
+  "mean_l_exact": null,
+  "max_l": null,
+  "states_reached_count": 31855,
+  "reached_boards_count": 24529,
+  "failure_counts": {},
+  "gap_counts": {},
+  "one_move_counts": {},
+  "continuation_counts": {},
+  "threefold_possible": false,
+  "peak_rss_mb": 812.44140625,
+  "elapsed_seconds": 17.166771173477173
+}

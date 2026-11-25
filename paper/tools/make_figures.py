@@ -17,7 +17,7 @@ from svglib.svglib import svg2rlg
 ROOT = Path(__file__).resolve().parents[2]
 IMAGES = ROOT / 'docs/methods/illustrated/images'
 METHODS = ('krk-half-board', 'krk-quarter-board', 'kqk-knight-follow')
-WALKTHROUGH = ('06', '07', '08', '12')  # KRK half-board, rank game 1
+WALKTHROUGH = ('06', '07', '08', '12')  # KRK half-board, rank game 2
 
 
 def figures():

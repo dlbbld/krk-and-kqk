@@ -1,4 +1,4 @@
-//! Quarter-board method: `docs/methods/krk-quarter-board-method.md#how-to-play`.
+//! Quarter-board method: `docs/methods/krk-quarter-board-method.md#playing-instructions`.
 //!
 //! Ordinary play selects C, B, R, F or M from the position. Quick owns a complete
 //! explicit mating sequence, started by corner opposition in C1/B1 (no phase zero since 2026-10-27).
@@ -86,26 +86,26 @@ impl Rule {
             Self::B2 => "2.2 Build with the rook",
             Self::B4 => "2.3 Step the rook off the shared line",
             Self::R1 => "3.1 Shrink",
-            Self::R2 => "3.2 Shrink with king and rook",
-            Self::R2Rook => "3.2(2) Restore the quarter cage",
-            Self::R3 => "3.3 Move aside",
+            Self::R2 => "3.2 King to shrink target",
+            Self::R2Rook => "3.2(2) Shrink with rook",
+            Self::R3 => "3.3 King waiting move",
             Self::R4 => "3.4 Approach",
             // 4.R1/4.F1 is one shrink rule since 2026-11-14: reaching the final
             // rook target (FR1/FF1) and approaching it (FR2/FF2) share its label.
-            Self::FR1 | Self::FR2 => "4.R1 Approach or reach the final rook target",
+            Self::FR1 | Self::FR2 => "4.R1 Approach or reach the rook cage lock square",
             Self::FR3 => "4.R2 Build the target cage",
             Self::FR4 => "4.R3 King backward step to force shrinking",
-            Self::FR5 => "4.R4 Approach the final king target",
-            Self::FF1 | Self::FF2 => "4.F1 Approach or reach the final rook target",
+            Self::FR5 => "4.R4 Approach the king cage lock square",
+            Self::FF1 | Self::FF2 => "4.F1 Approach or reach the rook cage lock square",
             Self::FF3 => "4.F2 Build the target cage",
             Self::FF4 => "4.F3 King backward step to force shrinking",
-            Self::FF5 => "4.F4 Approach the final king target",
+            Self::FF5 => "4.F4 Approach the king cage lock square",
             Self::MR1 => "5.R1 Mate",
-            Self::MR2 => "5.R2 Wait and mate",
-            Self::MR2Mate => "5.R2(2) Mate",
+            Self::MR2 => "5.R2 Rook waiting move",
+            Self::MR2Mate => "5.R2(2) Rank mate",
             Self::MF1 => "5.F1 Mate",
-            Self::MF2 => "5.F2 Wait and mate",
-            Self::MF2Mate => "5.F2(2) Mate",
+            Self::MF2 => "5.F2 Rook waiting move",
+            Self::MF2Mate => "5.F2(2) File mate",
         }
     }
 }
@@ -117,6 +117,54 @@ pub struct Play {
     quick_remaining: u8,
     r2_rook_pending: bool,
     finish_pending: bool,
+    /// The running corner mating task was started by 2.1, not by 1.1. Only its
+    /// step labels use this; the prescribed moves do not depend on it.
+    quick_from_b1: bool,
+}
+
+/// Public labels of the corner mating task's moves, in document order. The
+/// number names the rule that started the task and the step in its list.
+/// A connected rook is always on the kings' line or next to it, so 2.1 never
+/// reaches the task's single mating move.
+pub const TASK_LABELS_C1: [&str; 6] = [
+    "1.1(1) Prepare rook waiting move",
+    "1.1(2) Rook waiting move",
+    "1.1(3) Rank mate",
+    "1.1(3) File mate",
+    "1.1(1) Rank mate",
+    "1.1(1) File mate",
+];
+pub const TASK_LABELS_B1: [&str; 4] = [
+    "2.1(1) Prepare rook waiting move",
+    "2.1(2) Rook waiting move",
+    "2.1(3) Rank mate",
+    "2.1(3) File mate",
+];
+
+/// Label of one task move. `step` is 1 to 3; a first move with the rook away
+/// from the kings' line and its neighbour is the single mating move.
+fn task_label(from_b1: bool, step: u8, king: u8, rook: u8) -> &'static str {
+    // Kings sharing a file: the rook mates on Black's king's rank.
+    let rank_mate = matches!(file_of(king), 0 | 7);
+    let near = if rank_mate {
+        (file_of(rook) - file_of(king)).abs() <= 1
+    } else {
+        (rank_of(rook) - rank_of(king)).abs() <= 1
+    };
+    match (from_b1, step, near, rank_mate) {
+        (false, 1, true, _) => "1.1(1) Prepare rook waiting move",
+        (false, 1, false, true) => "1.1(1) Rank mate",
+        (false, 1, false, false) => "1.1(1) File mate",
+        (false, 2, _, _) => "1.1(2) Rook waiting move",
+        (false, _, _, true) => "1.1(3) Rank mate",
+        (false, _, _, false) => "1.1(3) File mate",
+        (true, 1, true, _) => "2.1(1) Prepare rook waiting move",
+        (true, 1, false, true) => "2.1(1) Rank mate",
+        (true, 1, false, false) => "2.1(1) File mate",
+        (true, 2, _, _) => "2.1(2) Rook waiting move",
+        (true, _, _, true) => "2.1(3) Rank mate",
+        (true, _, _, false) => "2.1(3) File mate",
+    }
 }
 
 impl Play {
@@ -130,7 +178,31 @@ impl Play {
             quick_remaining: 0,
             r2_rook_pending: false,
             finish_pending: false,
+            quick_from_b1: false,
         }
+    }
+    /// `rule_moves` together with the public label of the selected moves.
+    /// Call once per White turn instead of `rule_moves`.
+    pub fn labelled_moves(
+        &mut self,
+        king: u8,
+        rook: u8,
+        black: u8,
+    ) -> (Option<Rule>, &'static str, Vec<Move>) {
+        let before = *self;
+        let (rule, moves) = self.rule_moves(king, rook, black);
+        let label = match rule {
+            Some(Rule::C1 | Rule::B1) => task_label(self.quick_from_b1, 1, king, rook),
+            Some(rule) => rule.label(),
+            None if before.quick_task => task_label(
+                before.quick_from_b1,
+                4 - before.quick_remaining.clamp(1, 2),
+                king,
+                rook,
+            ),
+            None => "no rule",
+        };
+        (rule, label, moves)
     }
     pub fn quick_active(&self) -> bool {
         self.quick_task
@@ -179,6 +251,7 @@ impl Play {
         if matches!(result.0, Some(Rule::C1 | Rule::B1)) {
             self.quick_task = true;
             self.quick_remaining = 2;
+            self.quick_from_b1 = result.0 == Some(Rule::B1);
         } else if result.0 == Some(Rule::R2) {
             self.r2_rook_pending = true;
         } else if matches!(result.0, Some(Rule::MR2 | Rule::MF2)) {

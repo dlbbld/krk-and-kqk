@@ -1,0 +1,10 @@
+{
+  "snapshots": 18,
+  "retained_files_verified_against_HEAD": 615,
+  "cited_execution_sources_reconstructed": 293,
+  "all_hashes_match": true,
+  "coordinator_verification": true,
+  "checked_commit": "84db93457f0c5bc2f1b2f44e8eaffa9e7b9a7139",
+  "checker_path": "decisions/evidence/gemini-kqk-knight-follow-review-2026-11-18/coordinator/verify-retained.py",
+  "checker_sha256_lf": "82eb1a6ee879c0896aff6252f54e0f221ad99e5ae8f0f0f58427add6176d381c"
+}

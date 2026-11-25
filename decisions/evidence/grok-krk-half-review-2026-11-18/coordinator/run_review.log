@@ -1,0 +1,10 @@
+manifest ok: KRK half-board 737b6eb f22ca3c8c77ccf8d
+bcd74f9c65a077d5638b3132658fa28583a3c8ae4d845ef2567855de775e84c7  /Users/reviewer/gate-2026-11-18/grok/krk-half/prompt.md
+ad2435234a86941dcfcc58b4160db9dd2f47e8d3c9bdc2cf35f29d58f66385b3  /Users/reviewer/gate-2026-11-18/grok/krk-half/instructions.md
+frozen grok krk-half stage1:       65 files
+krk-half stage1 frozen
+frozen grok krk-half stage2:       94 files
+krk-half stage2 frozen
+frozen grok krk-half stage3:      174 files
+krk-half stage3 frozen
+grok krk half-board stages complete; workspace kept until reviewed

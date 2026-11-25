@@ -2,6 +2,471 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Castling rights and Lean verification for the rook methods, 2026-11-25
+
+Daniel requested that both article KRK methods state their existing starting
+assumption explicitly. White has no castling rights, including when the king
+is on e1 and the rook on a1 or h1. Each legal placement is counted once.
+Daniel also requested a Lean check of threefold repetition for half-board,
+its inclusion in the draft paper, and the start of a quarter-board proof
+along the same lines. Report the scope and trust assumptions of each theorem.
+
+## Knight Follow: corner mate first, knight distance instead of the shrink, 2026-11-25
+
+Daniel replaced Knight Follow's phase two. The one largest shrink asked the
+player to compare cage sizes, which in fast play is an estimate that can be
+wrong; its purpose was only to let the queen reach knight distance. Phase two
+now establishes knight distance: 2.1 moves the queen to knight distance when
+it can, and 2.2 otherwise moves it to a rank or file next to that of Black's
+king and is repeated until knight distance is reached. A mate is not to
+appear as an accident inside a building rule: the block with the queen
+diagonally next to its corner is no longer a valid quarter cage, and that
+mate is phase zero, 0.1 Corner mate, as Codex proposed, checked once at the
+start. Daniel also named 1.1 "Build a valid quarter cage" and phase three
+"follow at knight distance until the target cage is reached". He decided
+against remarks on how rare a case is: playing instructions carry no playing
+tips. The rule names 0.1 Corner mate, 2.1 Move to knight distance and 2.2
+Move to an adjacent rank or file were proposed by Claude and approved by
+Daniel. The independent AI review of the changed instructions is still to
+come. See the [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
+
+## Knight Follow: one rule for following, 2026-11-24
+
+Daniel merged Knight Follow's 3.4 Restore knight distance and 3.5 Follow
+into one rule, 3.4 Follow: "If you can move the queen to a square at knight
+distance, keeping a valid quarter cage with the same quarter cage corner,
+play it (also if the queen is already at knight distance)". The king waiting
+move is 3.5. The two rules had been split on 2026-11-01 for clarity after
+Grok's review; they always played the same moves. No permitted move changes.
+The independent AI review of the changed instructions is still to come. See
+the [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
+
+## Knight Follow support mating square, 2026-11-23
+
+Daniel adopted one support mating square per corner for KQK Knight Follow:
+the square two diagonal steps from the corner, c6 for corner a8, f6 for h8,
+c3 for a1 and f3 for h1. It serves both queen cage lock squares of that
+corner and replaces the knight's-move squares (b6 and c7 for a8) fixed on
+2026-10-15. Rule 4.1's stepping instruction is unchanged. The frozen KQK
+quarter-board and Knight Push methods keep the earlier squares. The method
+book follows the change. The independent AI review of the changed
+instructions is still to come. See the
+[adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+
+## Knight Follow: no explanation requirement for publication, 2026-11-23
+
+Earlier on 2026-11-23 Daniel had made a constructive explanation of why every
+permitted Knight Follow game reaches mate, which he understands and accepts,
+an open condition for scientific publication. Later the same day he removed
+that condition. The exhaustive computer check is the evidence that the method
+mates; a mathematical proof is his personal ambition and not a publication
+requirement. The island books do not carry such a proof.
+
+## Island books explain single instructions, not the whole method, 2026-11-24
+
+Daniel's rule for the three island books: an explanation may be added to a
+single instruction, for example why a step is there or what goes wrong
+without it. No book is obliged to explain how its method works as a whole,
+that is, to give a proof of the whole method. Such a proof is not part of the
+island books. The
+[editorial requirements](docs/methods/illustrated/island-book-requirements.md)
+carry the rule.
+
+## The book to take to an island: Daniel's manifest, 2026-11-19
+
+Daniel's goal for the method book, dictated on 2026-11-19 and lightly edited:
+
+> A player can take this book onto an island where he or she is all alone,
+> and can learn the method without any help from outside.
+>
+> This mirrors a deep experience of my own. I wrote instructions for my team
+> in Java programming on how to set up the development environment. Several
+> times I saw how happy they were when they could do it on their own and did
+> not need any help. They were proud that they had learned it and could stand
+> on their own. They could follow the documentation, it gave them everything,
+> and it gave them independence. I felt I had done a good thing. I want to
+> repeat that with this chess.
+
+The playing instructions are the basis on which the book is built. They are
+known to work; the book is written from them, not the other way round. Review
+the book against the island goal: can a reader who is alone learn the method
+from it?
+
+## Book editions, 2026-11-20
+
+Develop, review and publish branch updates from the standalone HTML master.
+Daniel froze the current PDF on 2026-11-20. Before the next release, generate
+the PDF from the release-candidate HTML on Windows and check the diagrams,
+captions, complete game scores and page fit.
+
+The book's own playing reference is *From any legal starting position*.
+Use plain-language actions in captions and annotated games. Omit the formal
+rule identifiers in the book. Link to the detailed method instructions from
+the playing guide for readers who want the exact wording.
+
+On 2026-11-21 Daniel moved the illustrated starting decisions before the
+complete half-board game. Show the corner start and cage construction there,
+then identify the existing fence when the game begins. At depth two, teach
+the ordinary king approach followed by the opposition check. The corner
+example illustrates those existing rules. Keep the historical comparison
+of checking advances in one optional lesson.
+
+Daniel approved a single chapter heading for the complete game, with smaller
+subheadings that give the move range and playing idea. Use the same hierarchy
+in the file-play appendix so the reader can follow one game across its stages.
+
+Use the same name for a procedure in the book’s headings and in the text
+that points readers to it. In *Before the first move*, the names are
+*Rare corner start*, *Direct cage build* and *Multi-step cage build*.
+Open with the goal of mating a lone king with king and rook. After the four
+opening diagrams, give the verified start count, maximum and mean in an
+optional explanation. Explain that the mean counts each start’s longest
+permitted game once.
+
+The two counts boxes link to the corresponding sections of the formal
+instructions on GitHub. Pin the draft links to a published commit. When
+preparing the 1.0.0 edition, point them to the instructions at tag
+`1.0.0` and verify both links after the tag is pushed.
+
+For the island books, Daniel chose the familiar Lichess blue for Black’s
+arrows, green for the moving targets and translucent amber for highlighted
+squares. Use muted plum for the fixed finishing squares in KRK quarter-board
+and KQK Knight Follow. The [island-book editorial requirements](docs/methods/illustrated/island-book-requirements.md)
+give the colours, opacity and ring conventions.
+
+## A player-facing KRK half-board book, 2026-11-19
+
+Daniel wants players to be able to learn and play from a self-contained
+method book. Start with KRK half-board. Teach the concepts before the
+complete game. The formal instructions supply the precise procedure and
+its explanations. The method book is the home for worked games.
+
+For rank play, illustrate king approach along the rank, along the file and
+diagonally, and distinguish the rook wait when the king is already on target.
+Give cage construction its own lessons, including a king-free edge file
+followed by a direct build, preparation through a corner, and a line that
+attains the four-White-move maximum. Daniel wants the uncommon opening
+positions taught to a player who might otherwise get stuck there.
+The [draft book](docs/methods/illustrated/krk-half-board-method-book.html)
+uses *The KRK Half-Board Method Book* as its working title.
+
+Open with a visual overview from the first fence to mate. In the first
+checking lessons, show the checked position, which piece takes each escape
+square, and where Black can still go. Use a longest defence against the
+method in the main game. Show shorter replies as variations when they teach
+a different decision. In positions offering a choice, show the move played
+and the other moves the method permits. Connect the complete game to the
+construction chapter by asking how to obtain its starting fence.
+
+Write for a reader following the diagrams on paper or on screen. Use plain
+chess language and let the diagram supply the position. For checks, shade
+the rook's checking line and the white king's coverage in translucent amber
+so the underlying light and dark squares remain visible. Use thin
+dark gray outlines on the closed escape squares. When Black is in check,
+shade and outline the black king's own square as well. Apply the same treatment
+before and after the mate-trap waiting move to show the forced reply.
+Lead each diagram
+caption with the playing idea and put the moves underneath in smaller type.
+When Black's reply matters, show its blue arrows on a separate board after
+White has moved. Give routine replies in the caption. Show the approach square as a shaded knight's-move L across the
+rook's fence with a ring on its target. Follow the mate trap through the
+rook waiting move and forced reply to a diagram of the actual mate. Give
+the complete file-play counterpart and its playing instructions in an
+appendix. Include a short self-test with unmarked diagrams and separate
+worked answers so readers can check their own decisions.
+
+## Completed review milestone and focused companion, 2026-11-19
+
+Daniel accepts the completed Gemini and Grok instruction-first reviews for
+each of the three article methods, with the descriptive exit-state change
+documented against the actual reviewed versions. Do not imply that every
+reviewer read the later wording or that every review was discrepancy-free.
+The [six-review reconciliation](decisions/two-independent-reviews-2026-11-19.md)
+retains the versions, results and review-specific qualifications. This closes
+the two-reviews-per-method milestone, not the remaining publication gate.
+
+For Knight Follow, Daniel accepts the existing phase-two Qb7# from an initial
+target cage as a minor presentation awkwardness, not a reason to change the
+method or restart the two independent reviews. No target-cage exclusion is
+adopted for phase two and no general tactical-mate override is added. Record
+the case honestly; this decision does not prejudge future substantive defects.
+
+Remove all short entry examples from the Knight Follow companion. Its complete
+game must include the king waiting move when no queen rule supplies a move,
+with edge-file preparation, following and inversion, and a final king approach
+that moves diagonally before straight. One illustrated inversion is enough;
+this supersedes the earlier two-inversion and separate-entry-example preference.
+Keep the source PGNs for verification. The
+[companion record](decisions/knight-follow-waiting-demonstration-2026-11-19.md)
+documents the revised game and the accepted phase-two case.
+
+## Softer lock-square rings and the locked cage, 2026-11-19
+
+Daniel requested the same softer red for lock-square rings across the current
+companions, so the markers do not dominate the pieces. In KRK quarter-board,
+retain both rings in the second-last diagram, before the rook waiting move:
+the king and rook both occupy their cage lock squares. Keep mating diagrams
+free of rings. This supersedes the earlier deep-red colour and the instruction
+to remove the rings throughout the final mating manoeuvre. Knight Follow uses
+the same softer red, retaining its existing marker placement. No playing rules
+or example moves change.
+
+## Early mate trap and importable longest-defence games, 2026-11-18
+
+Daniel requested an earlier mate-trap check in the complete KRK half-board
+game, before the opposition check, so refusal leads to a visibly quicker
+mate than retreat. The revised example checks with the trap on move 5:
+refusal mates on move 7; retreat leaves a depth-four cage and the main line
+continues to move 15. Keep the exact transposed file game and the other
+requested teaching features.
+
+For every method's longest-defence section, present the complete line as
+copyable PGN with the starting position in SetUp/FEN headers and each White
+move's rule in a curly-brace comment. This applies to the repository guide
+and PDF. These are example and presentation changes, not playing-rule changes.
+See the [early-trap and PGN record](decisions/half-early-trap-and-copyable-pgn-2026-11-18.md).
+
+## Complete Knight Follow demonstration and lock markers, 2026-11-18
+
+Daniel requested one main demonstration game that teaches the method's cases,
+starting where no queen move builds a cage and an edge-file preparation move
+is needed. Include repeated following and two inversions, with the final king
+approach diagonal before straight. The selected game shows inversions from
+the a-file and h-file. A complete-path check finds that edge-rank and edge-file
+inversions cannot coexist in one permitted game; the rank counterpart remains
+a separate example. Keep waiting and restoration examples available as well.
+
+Once the queen occupies its cage lock square, mark that square and the king
+support mating square with deep-red rings. Omit both rings in mating diagrams.
+No playing instruction changes. The [demonstration record](decisions/knight-follow-complete-demonstration-2026-11-18.md)
+retains the selected game, inversion-path check and verification.
+
+## Readable phase-zero examples, 2026-11-18
+
+Daniel requested a dedicated Phase zero examples section in the KRK half-board
+companion, with 0.1 (sharing a file) first, followed by its exact rank/file
+transpose for 0.2 (sharing a rank). Show all three moves of each manoeuvre,
+including the final mating position. Use natural numbered step headings:
+Prepare rook waiting move, Rook waiting move, and Rank mate or File mate;
+do not repeat compressed rule-and-step codes in these diagrams.
+
+Remove the separate 1.4 corner illustration from the companion. Retain its
+checked PGN and clarify the final position: White Kc2, Black Ka2, so Ra8#
+is the opposition check of 2.F4. Coverage across the retained PGNs does not
+require a companion diagram for every rule. No playing instruction changes.
+See the [phase-zero presentation record](decisions/half-companion-phase-zero-2026-11-18.md).
+
+## Companion construction and lock-square emphasis, 2026-11-18
+
+Daniel requested that the half-board main game first send the rook to a
+king-free edge line, then a corner, building the cage on move three. The
+quarter-board main game must start unconnected and without a cage, connect
+without already creating a cage, and build later. Use a larger first cage and
+show the direct rook shrink after Black moves away, with our king staying put,
+as well as the two-move shrinking manoeuvre. For each method, the file game
+must be the exact rank/file transpose of the rank game.
+
+In the KRK quarter-board companion, show both fixed cage lock squares in deep
+red throughout one-line cage preparation, distinct from earlier green target
+rings. Remove target rings in the final mating manoeuvre so its moves are the
+focus. These are example and presentation changes, with no playing-rule change.
+Daniel also requested removing the rule maps from the current companions:
+they are verification checklists, not teaching material for the player.
+Keep rule coverage in the checking tools. Preserve the frozen companions.
+The [construction record](decisions/companion-cage-construction-2026-11-18.md)
+records the revised games and verification.
+
+## Complete companion games and guarded-rook plan, 2026-11-18
+
+Daniel requested simplifying the KRK half-board companion to one complete
+rank-play game and one file-play game. Each starts without a cage, builds a
+large cage and shows all seven ordinary rules. At the mate-trap check, show
+the refusal-and-mate variation first, then resume the main line with Black
+retreating. This supersedes the earlier seven-main-game arrangement described
+below. Keep the diagonal-then-straight king approach within the walkthrough.
+He also requested that the quarter-board opening first explain connection
+and emphasize the king's guard of the rook throughout cage play and preparation
+for mate. The [companion record](decisions/half-companion-complete-games-2026-11-18.md)
+describes the examples and checks. No playing instruction changes.
+
+## Publication framing for human-play procedures, 2026-11-18
+
+Daniel approved the following framing after reconsidering the earlier same-day
+author-play-testing wording. This supersedes presentation requirements in that
+section and all earlier requirements to disclose untested practical usability
+or the absence of broader player testing in current publication material.
+
+Present the three article methods as explicit, step-by-step mating procedures
+intended for human play, with computational verification of their mating
+guarantees over the stated domain. Player-usability studies are outside the
+publication scope, not an unfinished requirement. Do not require routine
+"practical usability untested" disclaimers or substitute compulsory statements
+about author testing or the absence of broader testing. Mention practical
+experience only where relevant, describing what was actually done. Reader
+feedback is welcome and may inform future revisions. Review concrete readability,
+ambiguity, calculations, memory and other player obligations; support claims
+with the appropriate evidence.
+
+The other publication gates and the pending Grok KRK half-board review remain
+unchanged. Preserve historical reviews and evidence, and the three frozen
+methods. See the [adoption record](decisions/publication-framing-2026-11-18.md).
+That Grok review was completed later on 2026-11-18; see its
+[record](decisions/grok-krk-half-review-2026-11-18.md).
+
+## Combined companion walkthroughs, 2026-11-18
+
+Daniel requested one KRK half-board companion game showing an opposition-check
+shrink and the mate-trap checking technique with its refusal-and-mate finish,
+plus a king approach that moves diagonally before moving straight. He also
+requested a Knight Follow game whose final king approach goes diagonally,
+then one or two straight steps to the support mating square. The new first
+games demonstrate these features using the existing rules. The
+[walkthrough record](decisions/companion-combined-walkthroughs-2026-11-18.md)
+retains their verification; no playing instruction changed.
+
+## Author play-testing and review status, 2026-11-18
+
+The presentation requirements in the next two paragraphs are superseded by
+the later publication-framing decision above. The review-status facts remain.
+
+Daniel clarified that he has personally played through the three article
+methods and tested their usability. Describe this as author play-testing,
+with broader testing by other players not yet conducted. The blanket statement
+"practical usability has not been tested" omits that experience and is no
+longer the prescribed wording. This supersedes the earlier wording requirements
+below and in the 2026-10-29 publication policy. No participant count beyond
+the author, test protocol, position coverage or measured human results is supplied.
+
+Present the methods as proposals for human play, supported by computational
+verification and the author's own practice. Broader feedback is welcome;
+Daniel may invite other players to try them and use their feedback in a
+later version. Do not turn that intention into a completed external trial,
+or claim demonstrated ease, learnability or suitability for a wider audience.
+State the scope once in an appropriate overview or limitations section;
+do not repeat a negative usability disclaimer on every companion page.
+Keep historical reviews, evidence and release records unchanged.
+
+Daniel accepts the later descriptive exit-state clarification as preserving
+the completed reviews: it adds no playing action or player check. Record
+review dates and actual input versions transparently; do not imply a reviewer
+saw later wording. After checking the inventory, Daniel confirmed that the
+new Grok KRK half-board instruction-first review is still in progress.
+Leave the overall two-independent-AI-review milestone pending until it is
+completed. This discussion does not request a release, submission or
+publication-readiness certification. See the
+[status and presentation record](decisions/author-play-testing-and-review-status-2026-11-18.md).
+
+Grok's review was completed later on 2026-11-18
+([record](decisions/grok-krk-half-review-2026-11-18.md)). Gemini and Grok
+have now each completed an instruction-first review of all three article
+methods. This does not certify publication readiness: reconciling the
+reviewed versions with the final candidate, the other gate items and
+Daniel's readiness decision remain open.
+
+## Exit-state clarification for the three article methods, 2026-11-18
+
+Daniel approved clarifying the shared exit-state definition in KRK half-board,
+KRK quarter-board and KQK Knight Follow: it describes the position after
+Black's reply to the phase's last White move, or immediately after that White
+move if it delivers the phase's prescribed checkmate. Retain the statement
+that the exit state adds no check for the player. This is a descriptive
+clarification; it adds no move, condition, priority or continuation.
+
+Leave KRK half-board rule 0.2 unchanged. The phase-zero entry condition and
+the preceding rule 0.1 already establish that the kings share a rank when
+0.2 is reached; no instruction is supplied by its heading. This resolves
+both editorial points from the [Gemini review](decisions/gemini-krk-half-review-2026-11-18.md).
+The new definition supersedes the 2026-11-12 wording for these three methods
+only. The other three methods remain frozen.
+
+## Continuously supervise Gemini reviews, 2026-11-18
+
+Daniel requires the coordinating assistant to keep Gemini moving through an
+independent review until the requested exhaustive checks, final comparison,
+assessment, commit and push are complete. Launching a detached process is not
+completion: do not end the turn at a checkpoint and leave the remaining stages
+waiting for Daniel to ask again. Actively monitor execution, advance completed
+stages promptly and follow up when Gemini stalls. Inspect tool/process progress
+and saved files to distinguish a long computation from a hang. If stalled,
+preserve partial artifacts and logs, then nudge or resume the same isolated
+review context with a focused next action. Record interruptions and retries.
+Maintain input isolation, source freezes and honest verification; urgency does
+not waive those requirements. Report an actual external blocker promptly.
+See the [review procedure](docs/instruction-litmus-test.md).
+
+## Gemini quarter-board and Knight Follow follow-up, 2026-11-17
+
+Daniel approved the supported editorial improvements from both high-level
+reviews: correct the two quarter-board alternative-move check signs, name
+the fixed cage lock squares at phase-four entry in both main games, and make
+the Knight Follow green-ring legend specific to the support mating square.
+Keep all discussion points as they are and add no examples. No playing-rule
+change is adopted. The [quarter-board record](decisions/gemini-high-level-krk-quarter-2026-11-17.md)
+and [Knight Follow record](decisions/gemini-high-level-kqk-knight-follow-2026-11-17.md)
+record implementation and verification.
+
+## Manoeuvre step naming alignment, 2026-11-17
+
+Daniel approved consistent names across the two KRK methods. Three-move
+corner manoeuvres use **Prepare rook waiting move**, **Rook waiting move**,
+then **Rank mate** or **File mate**. Half-board 2.R5's refusal continuation
+uses **Rook waiting move**, **File mate**; 2.F5 uses **Rook waiting move**,
+**Rank mate**. Quarter-board 3.2 uses **King to shrink target**, **Shrink with
+rook**. Quarter-board 5.R2 uses **Rook waiting move**, **Rank mate**; 5.F2 uses
+**Rook waiting move**, **File mate**. Rank/file names identify the line on
+which the rook gives mate, not its direction of travel or the selected play.
+This supersedes the earlier step names without changing the moves, rule
+headings or numbering. The [alignment record](decisions/manoeuvre-step-name-alignment-2026-11-17.md)
+records implementation and verification.
+
+## Gemini high-level review follow-up, 2026-11-17
+
+Daniel approved three KRK half-board editorial improvements: explicitly describe
+the first selection of file play in the corner example, explain parenthesized
+manoeuvre-step numbers in the companion, and name Black's king as the attacker
+in 2.R2/2.F2. He also approved one short interior opposition-check example.
+Keep the existing corner-move captions and opposition overview. Daniel also
+approved replacing "axis" with "playing direction" in the half-board
+explanations, keeping rook fence and cage distinct, and publishing all approved
+changes. No playing-rule change is adopted.
+The [review record](decisions/gemini-high-level-krk-half-2026-11-16.md)
+records the findings and their disposition.
+
+## Article feedback after development release 0.7.0, 2026-11-16
+
+Daniel approved the item-by-item discussion and then explicitly requested
+implementation on `codex/post-0.7.0`. The three article methods use a common
+introduction stating the starting domain, zero halfmove clock and mating
+guarantee. Retain the existing paragraph about detailed wording, informal
+judgment and untested practical usability. Follow it with the Note convention,
+plan, definitions, common reading guidance, playing instructions and explanations.
+Move-availability guarantees are ordinary reading-guidance text. Within a rule,
+only its number and name are bold.
+
+KRK half-board cages include the rook's boundary line. Depth counts every
+included rank or file, so the edge cage has depth two and 2.R5/2.F5 require
+depth greater than two. Phase zero puts kings sharing a file first (0.1), then
+sharing a rank (0.2). The stable internal identifiers retain their meanings.
+Direction selection continues immediately with the chosen instructions.
+
+KRK quarter-board determines king shrink targets at phase level before
+3.2-3.4. Rule 3.3 is King waiting move. Rule 3.4 names the rank/file steps
+onto the rook's file/rank. Rules 4.R4/4.F4 use the agreed three geometric
+cases, retaining the outside-cage condition in the diagonal case. This
+supersedes the earlier distance-selection wording below. The rule bodies
+omit the redundant phrase one square for these king moves.
+
+Use rook cage lock square and king cage lock square in KRK quarter-board,
+and queen cage lock square and target cage in Knight Follow. Daniel approves
+this shared conceptual terminology with precise method-specific definitions.
+Both quarter-cage methods use contained on exactly two ranks/files. KRK's
+invalid-cage note explicitly assumes Black to move. Keep the explicit entry
+condition no quarter cage or an invalid quarter cage.
+
+The [adoption record](decisions/article-presentation-cage-lock-2026-11-16.md)
+records the scope and verification procedure. These development edits leave
+renewed independent review and the existing publication gate pending.
+
 ## Approved article-method refinements, 2026-11-16
 
 Daniel completed the wording discussion and explicitly requested implementing
@@ -34,11 +499,23 @@ that check. Under How to play, state: "Each rule begins with a bold heading
 that describes its purpose. The heading adds no instruction." Rule numbers
 continue to identify rules for continuations; no playing rule changes.
 
+On 2026-11-17 Daniel extended this to manoeuvre steps in KRK quarter-board
+and KRK half-board: "Each rule and each manoeuvre step begins with a bold
+heading that describes its purpose. The headings add no instruction." Every
+manoeuvre step has a name. The names in force are those of the section
+"Manoeuvre step naming alignment, 2026-11-17" above, which replaced the first
+names of the same day. Quarter-board
+4.R4/4.F4 name our king and say one square. See the
+[adoption record](decisions/manoeuvre-step-names-2026-11-17.md).
+
 For the three-method instruction-only printing PDF, Daniel chose Aptos body
 text with Aptos Display headings. List numbers use the same Aptos face and
 size as the body, rather than the PDF library's default bullet typography.
 Embed font subsets in the PDF; keep locally installed font files outside the
 repository. This choice concerns the printing copy, not the paper's typography.
+
+On 2026-11-25 Daniel retired the standalone three-method PDF. It was a
+one-time printout. For printing, use appendices A-C of the paper.
 
 ## Preparation before the next independent AI review
 

@@ -1,0 +1,11 @@
+/.lake/
+*.olean
+*.ilean
+/table.bin
+/edges.txt
+/graph.txt
+/quarter-table.bin
+/quarter-edges.txt
+/kf-table.bin
+/kf-edges.txt
+/kf-graph.txt

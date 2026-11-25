@@ -1,0 +1,148 @@
+================================================================================
+KRK HALF-BOARD METHOD: EXECUTABLE GAME REPLAY & CONTROL VERIFICATION
+================================================================================
+
+--- REPLAYING GAME 1: Phase 0.1 Corner Manoeuvre ---
+Move 1w:
+  Expected Pre-move FEN: k7/1R6/K7/8/8/8/8/8 w - - 0 1
+  Actual Pre-move FEN:   k7/1R6/K7/8/8/8/8/8 w - - 0 1
+  FEN check: PASS
+  Expected Rule: 0.1.1 | Actual Rule: 0.1.1
+  Candidate Moves: ['Rc7'] | Move Played: Rc7
+Move 1b: Kb8
+Move 2w:
+  Expected Pre-move FEN: 1k6/2R5/K7/8/8/8/8/8 w - - 2 2
+  Actual Pre-move FEN:   1k6/2R5/K7/8/8/8/8/8 w - - 2 2
+  FEN check: PASS
+  Expected Rule: 0.1.2 | Actual Rule: 0.1.2
+  Candidate Moves: ['Rc6'] | Move Played: Rc6
+Move 2b: Ka8
+Move 3w:
+  Expected Pre-move FEN: k7/8/K1R5/8/8/8/8/8 w - - 4 3
+  Actual Pre-move FEN:   k7/8/K1R5/8/8/8/8/8 w - - 4 3
+  FEN check: PASS
+  Expected Rule: 0.1.3 | Actual Rule: 0.1.3
+  Candidate Moves: ['Rc8#'] | Move Played: Rc8#
+Game 1 Result: Checkmate (PASS)
+
+--- REPLAYING GAME 2: Phase 1 Transition & 2.R5 Mate Trap ---
+Move 1w:
+  Listed Pre-move FEN: 8/8/1k6/8/2K5/8/8/R7 w - - 0 1
+  Actual Pre-move FEN: 8/8/1k6/8/2K5/8/8/R7 w - - 0 1
+  FEN check: PASS
+  Expected Rule: 1.1 | Actual Rule: 1.1
+  Candidate Moves: ['Ra5'] | Move Played: Ra5
+Move 1b: Kb7
+Move 2w:
+  Listed Pre-move FEN: 8/1k6/8/R7/2K5/8/8/8 w - - 2 2
+  Actual Pre-move FEN: 8/1k6/8/R7/2K5/8/8/8 w - - 2 2
+  FEN check: PASS
+  Expected Rule: 2.R2 | Actual Rule: 2.R2
+  Candidate Moves: ['Rh5'] | Move Played: Rh5
+Move 2b: Kb6
+Move 3w:
+  Listed Pre-move FEN: 8/8/1k6/7R/2K5/8/8/8 w - - 4 3
+  Actual Pre-move FEN: 8/8/1k6/7R/2K5/8/8/8 w - - 4 3
+  FEN check: PASS
+  Expected Rule: 2.R5 | Actual Rule: 2.R5
+  Candidate Moves: ['Rh6+'] | Move Played: Rh6+
+Move 3b: Ka5
+Move 4w:
+  Listed Pre-move FEN: 8/8/8/k6R/2K5/8/8/8 w - - 6 4
+  Actual Pre-move FEN: 8/8/7R/k7/2K5/8/8/8 w - - 6 4
+  [DISCREPANCY / TRANSCRIPTION ERROR] Game 2 Move 4 FEN transcription error in games.md: listed 8/8/8/k6R/2K5/8/8/8 w - - 6 4, actual 8/8/7R/k7/2K5/8/8/8 w - - 6 4
+  Expected Rule: 2.R5.step1 | Actual Rule: 2.R5.step1
+  Candidate Moves: ['Rg6'] | Move Played: Rg6
+Move 4b: Ka4
+Move 5w:
+  Listed Pre-move FEN: 8/8/8/8/k1K5/8/8/6R1 w - - 8 5
+  Actual Pre-move FEN: 8/8/6R1/8/k1K5/8/8/8 w - - 8 5
+  [DISCREPANCY / TRANSCRIPTION ERROR] Game 2 Move 5 FEN transcription error in games.md: listed 8/8/8/8/k1K5/8/8/6R1 w - - 8 5, actual 8/8/6R1/8/k1K5/8/8/8 w - - 8 5
+  Expected Rule: 2.R5.step2 | Actual Rule: 2.R5.step2
+  Candidate Moves: ['Ra6#'] | Move Played: Ra6#
+Game 2 Result: Checkmate (PASS)
+
+--- REPLAYING GAME 3: Rank Play Long Defence ---
+Move 1w: Listed FEN = 8/8/8/3k4/8/8/8/R3K3 w - - 0 1 | Actual FEN = 8/8/8/3k4/8/8/8/R3K3 w - - 0 1
+  FEN check: PASS
+Move 2w: Listed FEN = 8/8/8/4k3/R7/8/8/4K3 w - - 2 2 | Actual FEN = 8/8/8/4k3/R7/8/8/4K3 w - - 2 2
+  FEN check: PASS
+Move 3w: Listed FEN = 8/8/8/3k4/R7/8/3K4/8 w - - 4 3 | Actual FEN = 8/8/8/3k4/R7/8/3K4/8 w - - 4 3
+  FEN check: PASS
+Move 4w: Listed FEN = 8/8/4k3/8/R7/4K3/8/8 w - - 6 4 | Actual FEN = 8/8/4k3/8/R7/4K3/8/8 w - - 6 4
+  FEN check: PASS
+Move 5w: Listed FEN = 8/8/3k4/R7/8/4K3/8/8 w - - 8 5 | Actual FEN = 8/8/3k4/R7/8/4K3/8/8 w - - 8 5
+  FEN check: PASS
+Move 6w: Listed FEN = 8/4k3/8/R7/4K3/8/8/8 w - - 10 6 | Actual FEN = 8/4k3/8/R7/4K3/8/8/8 w - - 10 6
+  FEN check: PASS
+Move 7w: Listed FEN = 8/3k4/R7/8/4K3/8/8/8 w - - 12 7 | Actual FEN = 8/3k4/R7/8/4K3/8/8/8 w - - 12 7
+  FEN check: PASS
+Move 8w: Listed FEN = 4k3/8/R7/4K3/8/8/8/8 w - - 14 8 | Actual FEN = 4k3/8/R7/4K3/8/8/8/8 w - - 14 8
+  FEN check: PASS
+Move 9w: Listed FEN = 3k4/R7/8/4K3/8/8/8/8 w - - 16 9 | Actual FEN = 3k4/R7/8/4K3/8/8/8/8 w - - 16 9
+  FEN check: PASS
+Move 10w: Listed FEN = 2k5/R7/4K3/8/8/8/8/8 w - - 18 10 | Actual FEN = 2k5/R7/4K3/8/8/8/8/8 w - - 18 10
+  FEN check: PASS
+Move 11w: Listed FEN = 1k6/R7/3K4/8/8/8/8/8 w - - 20 11 | Actual FEN = 1k6/R7/3K4/8/8/8/8/8 w - - 20 11
+  FEN check: PASS
+Move 12w: Listed FEN = 2k5/7R/3K4/8/8/8/8/8 w - - 22 12 | Actual FEN = 2k5/7R/3K4/8/8/8/8/8 w - - 22 12
+  FEN check: PASS
+Move 13w: Listed FEN = 1k6/6R1/3K4/8/8/8/8/8 w - - 24 13 | Actual FEN = 1k6/6R1/3K4/8/8/8/8/8 w - - 24 13
+  FEN check: PASS
+Move 14w: Listed FEN = k7/6R1/2K5/8/8/8/8/8 w - - 26 14 | Actual FEN = k7/6R1/2K5/8/8/8/8/8 w - - 26 14
+  FEN check: PASS
+Move 15w: Listed FEN = 1k6/6R1/1K6/8/8/8/8/8 w - - 28 15 | Actual FEN = 1k6/6R1/1K6/8/8/8/8/8 w - - 28 15
+  FEN check: PASS
+Game 3 Result: Checkmate (PASS)
+
+--- REPLAYING GAME 4: Dedicated File Play ---
+Move 1w: Listed FEN = 8/8/8/8/1k6/8/4K3/3R4 w - - 0 1 | Actual FEN = 8/8/8/8/1k6/8/4K3/3R4 w - - 0 1
+  FEN check: PASS
+Move 2w: Listed FEN = 8/8/8/1k6/8/8/4K3/2R5 w - - 2 2 | Actual FEN = 8/8/8/1k6/8/8/4K3/2R5 w - - 2 2
+  FEN check: PASS
+Move 3w: Listed FEN = 8/8/8/8/1k6/3K4/8/2R5 w - - 4 3 | Actual FEN = 8/8/8/8/1k6/3K4/8/2R5 w - - 4 3
+  FEN check: PASS
+Move 4w: Listed FEN = 8/8/8/1k6/3K4/8/8/2R5 w - - 6 4 | Actual FEN = 8/8/8/1k6/3K4/8/8/2R5 w - - 6 4
+  FEN check: PASS
+Move 5w: Listed FEN = 8/8/1k6/8/3K4/8/2R5/8 w - - 8 5 | Actual FEN = 8/8/1k6/8/3K4/8/2R5/8 w - - 8 5
+  FEN check: PASS
+Move 6w: Listed FEN = 8/8/8/k2K4/8/8/2R5/8 w - - 10 6 | Actual FEN = 8/8/8/k2K4/8/8/2R5/8 w - - 10 6
+  FEN check: PASS
+Move 7w: Listed FEN = 8/8/8/3K4/k7/8/1R6/8 w - - 12 7 | Actual FEN = 8/8/8/3K4/k7/8/1R6/8 w - - 12 7
+  FEN check: PASS
+Move 8w: Listed FEN = 8/8/8/2K5/8/k7/1R6/8 w - - 14 8 | Actual FEN = 8/8/8/2K5/8/k7/1R6/8 w - - 14 8
+  FEN check: PASS
+Move 9w: Listed FEN = 1R6/8/8/2K5/k7/8/8/8 w - - 16 9 | Actual FEN = 1R6/8/8/2K5/k7/8/8/8 w - - 16 9
+  FEN check: PASS
+Move 10w: Listed FEN = 8/1R6/8/2K5/8/k7/8/8 w - - 18 10 | Actual FEN = 8/1R6/8/2K5/8/k7/8/8 w - - 18 10
+  FEN check: PASS
+Move 11w: Listed FEN = 8/1R6/8/8/2K5/8/k7/8 w - - 20 11 | Actual FEN = 8/1R6/8/8/2K5/8/k7/8 w - - 20 11
+  FEN check: PASS
+Move 12w: Listed FEN = 8/1R6/8/8/8/2K5/8/k7 w - - 22 12 | Actual FEN = 8/1R6/8/8/8/2K5/8/k7 w - - 22 12
+  FEN check: PASS
+Move 13w: Listed FEN = 8/1R6/8/8/8/8/k1K5/8 w - - 24 13 | Actual FEN = 8/1R6/8/8/8/8/k1K5/8 w - - 24 13
+  FEN check: PASS
+Game 4 Result: Checkmate (PASS)
+
+================================================================================
+FOCUSED CONTROLS: TIED INITIAL PLAYING DIRECTION EXPOSURE
+================================================================================
+
+Control Position FEN: 8/8/8/4k3/8/3R4/8/2K5 w - - 0 1
+  Rank cage depth: 6 (exists)
+  File cage depth: 5 (exists)
+Total Candidate Choices Returned: 2
+  Choice 1: Move Ra3 (d3a3) | Rule: 2.R2 | Successor State: KRKState(phase=2, direction='rank', continuation_rule='2.R1', manoeuvre_rule=None, manoeuvre_step=None)
+  Choice 2: Move Kc2 (c1c2) | Rule: 2.F6 | Successor State: KRKState(phase=2, direction='file', continuation_rule='2.F1', manoeuvre_rule=None, manoeuvre_step=None)
+
+Verification of Direction Exposure:
+  Rank play choices count: 1
+  File play choices count: 1
+  [CONTROL PASS] Both tied initial playing directions are exposed with their distinct successor memories.
+
+================================================================================
+REPLAY & VERIFICATION SUMMARY
+================================================================================
+Total Discrepancies Found Across All 4 Games: 2
+  * Game 2 Move 4 FEN transcription error in games.md: listed 8/8/8/k6R/2K5/8/8/8 w - - 6 4, actual 8/8/7R/k7/2K5/8/8/8 w - - 6 4
+  * Game 2 Move 5 FEN transcription error in games.md: listed 8/8/8/8/k1K5/8/8/6R1 w - - 8 5, actual 8/8/6R1/8/k1K5/8/8/8 w - - 8 5

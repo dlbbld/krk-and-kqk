@@ -20,9 +20,10 @@ evidence, prepared only when Daniel asks for one. It requires:
   documentation gate on the final commit and confirm with
   `git diff --stat <candidate> <final>` that no runtime source, method document
   or package configuration changed;
-- the words "development release" and "practical usability has not been tested"
-  in the changelog entry, the pull-request body and the GitHub release notes.
-  This follows Daniel's narrower scientific claim adopted on 2026-10-29;
+- the words "development release" in the changelog entry, pull-request body
+  and GitHub release notes, with an accurate description of the methods and
+  the scope of their computational verification. Daniel's final 2026-11-18
+  framing requires no player-testing disclaimer or author-testing statement;
   preserve earlier releases' historical learner-certification labels;
 - no archival deposit: confirm that any automatic GitHub-to-Zenodo archiving is
   off for the repository before publishing the GitHub release.
@@ -41,9 +42,9 @@ and a prepared authorship/manuscript
 package. If evidence is missing or blocking findings remain, continue development
 without such a release. Passing tests alone does not satisfy this gate.
 
-Practical testing by chess players is not required following Daniel's
-2026-10-29 decision. Practical usability remains untested and must not be
-advertised as established. The remaining reviews and verification still apply.
+Player-usability studies are outside the publication scope, following Daniel's
+2026-10-29 decision and final 2026-11-18 framing. They are not an unfinished
+release requirement. The remaining reviews and verification still apply.
 
 For a readiness release, repeat this check immediately before merging the release
 PR and before pushing the release tag, publishing the GitHub release, submitting a

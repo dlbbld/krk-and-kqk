@@ -160,14 +160,27 @@ def krk_fr4(wk, p, bk, group):
     return wk[1] == bk[1] and abs(wk[0] - bk[0]) == 2
 
 
-SUPPORT = {  # cage lock square -> support mating square (all KQK tables)
+SUPPORT = {  # cage lock square -> support mating square (KQK quarter-board, Knight Push)
     "d7": "b6", "b5": "c7", "e7": "g6", "g5": "f7",
     "d2": "b3", "b4": "c2", "e2": "g3", "g4": "f2",
+}
+# Knight Follow since 2026-11-23: one support mating square per corner, two
+# diagonal steps from it, for both queen cage lock squares.
+KNIGHT_FOLLOW_SUPPORT = {
+    "d7": "c6", "b5": "c6", "e7": "f6", "g5": "f6",
+    "d2": "c3", "b4": "c3", "e2": "f3", "g4": "f3",
 }
 
 
 def not_on_support(wk, p, bk, group):
     s = SUPPORT.get(nm(p))
+    if s is None:
+        return None
+    return wk != sq(s)
+
+
+def not_on_knight_follow_support(wk, p, bk, group):
+    s = KNIGHT_FOLLOW_SUPPORT.get(nm(p))
     if s is None:
         return None
     return wk != sq(s)
@@ -315,9 +328,12 @@ METHODS = {
     },
     "kqk-knight-follow": {
         "C": [("C1", AV), ("C2", knight_c2), ("C3", NONE)],
-        "A": [("A1", NONE)],
+        # Since 2026-11-25: 0.1 alone in phase zero; 2.1 states its own move
+        # ("If you can move the queen ..."), 2.2 has no condition.
+        "Z": [("Z1", NONE)],
+        "A": [("A1", AV), ("A2", NONE)],
         "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],
-        "M": [("M1", not_on_support), ("M2", NONE)],
+        "M": [("M1", not_on_knight_follow_support), ("M2", NONE)],
     },
     'kqk-knight-push': {
         "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],

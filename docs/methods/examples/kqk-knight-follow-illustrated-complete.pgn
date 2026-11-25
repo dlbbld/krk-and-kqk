@@ -1,0 +1,46 @@
+[Event "Knight Follow: prepare, wait, follow, invert and mate"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.25"]
+[Round "?"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/3k4/5KQ1 w - - 0 1"]
+[SetUp "1"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[WhiteMoveCount "15"]
+[RulesCovered "1.2 1.1 2.1 3.5 3.4 3.3 4.1 4.2"]
+
+{ One complete game: reach a king-free edge file, build, move to knight distance, wait with the king when the queen cannot follow, follow and invert, return to knight distance, then approach the support mating square diagonally and straight. }
+1. Qa7
+{ [%rule 1.2] [%phase 1] No queen move builds a valid quarter cage. The queen g1 is neither in a corner nor on a king-free edge line, because our king shares the first rank. Move to the king-free a-file with Qa7. Qg8, Qh1 and Qh2+ are also permitted. After ...Kc3 there is still no cage. }
+1... Kc3 2. Qa2
+{ [%rule 1.1] [%phase 1] Build with Qa2. The valid quarter cage has corner h8: files a-h and ranks 2-8, including the queen boundaries, contain 56 squares. Our king f1 stays outside below it. Qd7, Qe7 and Qf2 are also permitted. }
+2... Kd4 3. Qc2
+{ [%rule 2.1] [%phase 2] The queen a2 is not at knight distance from Black's king d4. Move it to knight distance with Qc2, keeping a valid cage with the same corner h8. Qb3 is also permitted. After ...Ke3, the queen is at knight distance, but cannot make a permitted following move. }
+3... Ke3 4. Ke1
+{ [%rule 3.5] [%phase 3] No queen rule supplies a move: no move to knight distance keeps a valid cage with the same corner h8. Play the king waiting move Ke1, outside the cage. Kg1 is also permitted. The queen stays on c2. After ...Kd4 it can follow again. }
+4... Kd4 5. Qb3
+{ [%rule 3.4] [%phase 3] Our queen c2 is at knight distance from Black's king d4. Follow with Qb3, keeping knight distance and a valid cage with corner h8. Black replies ...Kc5. }
+5... Kc5 6. Qa4
+{ [%rule 3.4] [%phase 3] Our queen b3 is at knight distance from Black's king c5. Follow with Qa4, keeping knight distance and a valid cage with corner h8. Black replies ...Kb6, leaving the queen at knight distance on the a-file. }
+6... Kb6 7. Qc4
+{ [%rule 3.3] [%phase 3] Invert from the edge file. Move the queen from a4 along its rank to c4, again at knight distance from Black's king b6. The valid cage changes corner from h8 to a8. Black replies ...Ka7. }
+7... Ka7 8. Qc6
+{ [%rule 3.4] [%phase 3] Black has moved out of knight distance. Follow with Qc6, back to knight distance, keeping a valid cage with corner a8. This does not yet make the target cage; Qb5 is also permitted and would make it at once. Black replies ...Kb8. }
+8... Kb8 9. Qd7
+{ [%rule 3.4] [%phase 3] Follow from c6 to d7 at knight distance from Black's king b8. The queen reaches its cage lock square d7, creating the target cage. Black is confined to a8 and b8. The support mating square is c6 and the mating square is b7. }
+9... Ka8 10. Kd2
+{ [%rule 4.1] [%phase 4] Keep the queen on d7. Our king e1 shares neither rank nor file with the support mating square c6. Step diagonally towards it to d2, outside the cage. The red circles mark d7 and c6. }
+10... Kb8 11. Kc3
+{ [%rule 4.1] [%phase 4] Still neither rank nor file is shared with c6. Step diagonally again, to c3. }
+11... Ka8 12. Kc4
+{ [%rule 4.1] [%phase 4] Our king now shares the c-file with the support mating square c6, so the remaining approach is straight. Step along the file to c4. }
+12... Kb8 13. Kc5
+{ [%rule 4.1] [%phase 4] Step straight along the shared c-file to c5, towards the fixed support mating square c6. The queen keeps Black confined to a8 and b8. }
+13... Ka8 14. Kc6
+{ [%rule 4.1] [%phase 4] Take the third straight step to c6. Our king has reached the support mating square and guards b7. The complete approach was e1-d2-c3-c4-c5-c6: two diagonal steps, then three straight steps. }
+14... Kb8 15. Qb7#
+{ [%rule 4.2] [%phase 4] Move the queen from d7 to the mating square b7: Qb7 is checkmate under phase four's Mate rule. The final diagram omits both red circles so the mate is the focus. }
+1-0

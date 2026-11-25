@@ -1,0 +1,52 @@
+[Event "Half-board: the longest defence"]
+[Site "Illustrated companion; longest permitted line"]
+[Date "2026.11.18"]
+[Round "?"]
+[White "KRK half-board method"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
+[SetUp "1"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[WhiteMoveCount "37"]
+[RulesCovered "1.2 1.1 2.F2 2.F6 2.F3 2.F7 2.F4"]
+
+1. Rh1
+{ [%rule 1.2] [%phase 1] Rc2 would build a rank cage, but Black's king could capture the rook there. Rh1 reaches a king-free edge file. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered. }
+1... Kc2 2. Rb1 { [%rule 1.1] [%phase 1] Half cage now. } 2... Kd2 3. Rb8
+{ [%rule 2.F2] [%phase 2] Tightening square attacked. } 3... Kc3 4. Ka2
+{ [%rule 2.F6] [%phase 2] King approach. } 4... Kc4 5. Ka3
+{ [%rule 2.F6] [%phase 2] King approach. } 5... Kc5 6. Ka4
+{ [%rule 2.F6] [%phase 2] King approach. } 6... Kc6 7. Ka5
+{ [%rule 2.F6] [%phase 2] King approach. } 7... Kc7 8. Rb1
+{ [%rule 2.F3] [%phase 2] Evade rook. } 8... Kc6 9. Rb2
+{ [%rule 2.F7] [%phase 2] Rook waiting move. } 9... Kc5 10. Rc2+
+{ [%rule 2.F4] [%phase 2] Check in king opposition. } 10... Kd4 11. Kb5
+{ [%rule 2.F6] [%phase 2] King approach. } 11... Kd3 12. Rc8
+{ [%rule 2.F3] [%phase 2] Evade rook. } 12... Kd2 13. Kb4
+{ [%rule 2.F6] [%phase 2] King approach. } 13... Kd3 14. Rc7
+{ [%rule 2.F7] [%phase 2] Rook waiting move. } 14... Kd2 15. Kb3
+{ [%rule 2.F6] [%phase 2] King approach. } 15... Kd3 16. Rd7+
+{ [%rule 2.F4] [%phase 2] Check in king opposition. } 16... Ke4 17. Kc4
+{ [%rule 2.F6] [%phase 2] King approach. } 17... Ke5 18. Rd1
+{ [%rule 2.F7] [%phase 2] Rook waiting move. } 18... Ke6 19. Kc5
+{ [%rule 2.F6] [%phase 2] King approach. } 19... Ke5 20. Re1+
+{ [%rule 2.F4] [%phase 2] Check in king opposition. } 20... Kf4 21. Kd5
+{ [%rule 2.F6] [%phase 2] King approach. } 21... Kf3 22. Kd4
+{ [%rule 2.F6] [%phase 2] King approach. } 22... Kf2 23. Re8
+{ [%rule 2.F3] [%phase 2] Evade rook. } 23... Kf3 24. Re7
+{ [%rule 2.F7] [%phase 2] Rook waiting move. } 24... Kf2 25. Kd3
+{ [%rule 2.F6] [%phase 2] King approach. } 25... Kf3 26. Rf7+
+{ [%rule 2.F4] [%phase 2] Check in king opposition. } 26... Kg4 27. Ke4
+{ [%rule 2.F6] [%phase 2] King approach. } 27... Kg5 28. Rf1
+{ [%rule 2.F7] [%phase 2] Rook waiting move. } 28... Kg6 29. Ke5
+{ [%rule 2.F6] [%phase 2] King approach. } 29... Kg5 30. Rg1+
+{ [%rule 2.F4] [%phase 2] Check in king opposition. } 30... Kh4 31. Kf5
+{ [%rule 2.F6] [%phase 2] King approach. } 31... Kh3 32. Kf4
+{ [%rule 2.F6] [%phase 2] King approach. } 32... Kh2 33. Rg8
+{ [%rule 2.F3] [%phase 2] Evade rook. } 33... Kh1 34. Kf3
+{ [%rule 2.F6] [%phase 2] King approach. } 34... Kh2 35. Rg7
+{ [%rule 2.F7] [%phase 2] Rook waiting move. } 35... Kh1 36. Kf2
+{ [%rule 2.F6] [%phase 2] King approach. } 36... Kh2 37. Rh7#
+{ [%rule 2.F4] [%phase 2] Check in king opposition. } 1-0

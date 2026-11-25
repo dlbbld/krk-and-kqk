@@ -1,0 +1,6 @@
+{
+  "code": "import chess\nfrom measure import ExhaustiveMeasurer\nb=chess.Board('k7/3Q4/1K6/8/8/8/8/8 w - - 0 1')\nm=ExhaustiveMeasurer()\nprint('Mating move after 50 White moves already spent:',m.evaluate_board_state(b,'START',50,[b.board_fen()],[],[],set(),b.fen()))\nprint('Next evaluate as a fresh start:',m.evaluate_board_state(b,'START',0,[b.board_fen()],[],[],set(),b.fen()))\n",
+  "exit_code": 0,
+  "stdout": "Mating move after 50 White moves already spent: (True, 1, None)\nNext evaluate as a fresh start: (True, 1, None)\n",
+  "stderr": ""
+}

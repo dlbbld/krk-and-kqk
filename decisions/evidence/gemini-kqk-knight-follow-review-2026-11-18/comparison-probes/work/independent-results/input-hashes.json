@@ -1,0 +1,13 @@
+{
+  "frozen-controls/stdout.log": "a19630a3434fa6bb38c4c0daef95a691c186403f35a3f1f3b04a9a218eab2d65",
+  "frozen-controls/manifest.json": "f1088c97fac528d33538ff7f03754b279418c98534090d9017cf5562fd91495b",
+  "frozen-controls/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "frozen-controls/status.json": "03669292f16a0b56072dba4cbdb96177ab9ba2a574513e4d4b6237d0fd676fe5",
+  "full-independent/stdout.log": "3b5880acd81679557c8318c358d5ec64d15c01485bedd979c5904c69a4a2579c",
+  "full-independent/manifest.json": "a9859842b107fe67e6c20d5f77fe323d4b3aa97828e6f9b3a2333f29d7825071",
+  "full-independent/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "full-independent/status.json": "65fe676c7cb86be18f47f0bb3bdd2ea7b2a90a1dc56506cdfceb619fd299448c",
+  "full-independent/work/measurement-per-start.csv.gz": "f4bc1840e26a6950512be3dda9254987a43de81a53401e3047a522043c995cf9",
+  "full-independent/work/measurement-summary.json": "b148045f8eb19759a9f5f7f656ec1c63a4963e69e4272dde6f2506b4dde7b9de",
+  "full-independent/work/measurement.md": "038289dc2756f731b67bf25f07e0ae335592d5df56dbc924ba60edafe9d51e2b"
+}

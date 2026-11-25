@@ -1,0 +1,17 @@
+[2026-11-17T00:12:27Z] IN_PROGRESS_START_ENUM: {'elapsed_sec': 0.0}
+[2026-11-17T00:12:38Z] IN_PROGRESS_BFS: {'explored_white_states': 25000, 'queued_white_states': 182148, 'black_states': 14563, 'elapsed_sec': 10.38}
+[2026-11-17T00:12:41Z] IN_PROGRESS_BFS: {'explored_white_states': 50000, 'queued_white_states': 183271, 'black_states': 26926, 'elapsed_sec': 13.88}
+[2026-11-17T00:12:44Z] IN_PROGRESS_BFS: {'explored_white_states': 75000, 'queued_white_states': 177129, 'black_states': 36483, 'elapsed_sec': 17.0}
+[2026-11-17T00:12:48Z] IN_PROGRESS_BFS: {'explored_white_states': 100000, 'queued_white_states': 169703, 'black_states': 44926, 'elapsed_sec': 20.58}
+[2026-11-17T00:12:51Z] IN_PROGRESS_BFS: {'explored_white_states': 125000, 'queued_white_states': 161314, 'black_states': 53388, 'elapsed_sec': 23.56}
+[2026-11-17T00:12:54Z] IN_PROGRESS_BFS: {'explored_white_states': 150000, 'queued_white_states': 153565, 'black_states': 62783, 'elapsed_sec': 26.84}
+[2026-11-17T00:12:57Z] IN_PROGRESS_BFS: {'explored_white_states': 175000, 'queued_white_states': 138180, 'black_states': 70419, 'elapsed_sec': 29.98}
+[2026-11-17T00:13:00Z] IN_PROGRESS_BFS: {'explored_white_states': 200000, 'queued_white_states': 113220, 'black_states': 70500, 'elapsed_sec': 32.35}
+[2026-11-17T00:13:02Z] IN_PROGRESS_BFS: {'explored_white_states': 225000, 'queued_white_states': 88246, 'black_states': 70526, 'elapsed_sec': 34.89}
+[2026-11-17T00:13:05Z] IN_PROGRESS_BFS: {'explored_white_states': 250000, 'queued_white_states': 63266, 'black_states': 70546, 'elapsed_sec': 38.08}
+[2026-11-17T00:13:08Z] IN_PROGRESS_BFS: {'explored_white_states': 275000, 'queued_white_states': 38280, 'black_states': 70560, 'elapsed_sec': 40.51}
+[2026-11-17T00:13:10Z] IN_PROGRESS_BFS: {'explored_white_states': 300000, 'queued_white_states': 13304, 'black_states': 70584, 'elapsed_sec': 42.97}
+[2026-11-17T00:13:11Z] IN_PROGRESS_TOPO: {'explored_white_states': 313336, 'black_states': 70616, 'elapsed_sec': 44.29}
+[2026-11-17T00:13:16Z] IN_PROGRESS_REPETITION: {'cycle_w': 0, 'cycle_b': 0, 'elapsed_sec': 48.54}
+[2026-11-17T00:13:17Z] WRITING_OUTPUTS: {'complete': True, 'num_starts': 175168, 'successful_starts': 175168}
+[2026-11-17T00:13:23Z] COMPLETE: {'complete': True, 'incomplete_reason': None, 'num_starts': 175168, 'successful_starts': 175168, 'all_starts_max_l': 37, 'all_starts_mean_l': 18.143610705151627}

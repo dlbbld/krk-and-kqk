@@ -1,0 +1,11 @@
+source	c2ae5cb5aed561e8
+method	KRK quarter-board
+ea0d3e2c8a14d045c80f21f7060aa31bf6cb105eb8ffb8ab111d1373ee0a1401  quarter.txt
+163ef5c01c9a8a317337898feb3963894de94d0a0293d59ba3e5675bf9d0eb71  quarter-table.bin
+ce4f9a75af3c8b4ab76864bcdfad2b8b5fc2abee839dc650c1ef6d0c1f967956  quarter-edges.txt
+graph: nodes 176672, of them starts 175168, edges 2611664
+longest line over starts: 36, sum 4363236
+pairs compared 289888, with 3410808 edges
+graph nodes in a pair: 176672; Lean states in a pair: 289888
+differences: 0
+negative controls at Lean states 4736 and 529024: 4 of 4 alterations reported

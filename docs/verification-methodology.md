@@ -28,7 +28,8 @@ in general, was first invented here.
 ## What "every game" means
 
 For a specified method and candidate, the graph includes every legal
-White-to-move starting board in the documented domain. A node records both
+White-to-move starting board in the documented domain. Both KRK procedures
+start without castling rights, with the halfmove clock at zero. A node records both
 the board and the method memory: for example a held playing direction,
 a pending second manoeuvre step, a mating-task step or a continuation that
 must resume at a named rule. Identical boards with different method memory
@@ -169,8 +170,10 @@ Distinguish a Git commit, runtime source identity and raw artifact hash. The
 existing measurement policy requires reproducible source identities and
 preservation of cited commits; see [Project DNA](../PROJECT_DNA.md).
 
-This is computational verification over a specified finite domain. Do not
-describe it as proof-assistant-certified formal verification. Natural-language
-interpretation, the supplied models and the checking programs remain explicit
-parts of the justification. The checks do not establish ease of learning or
-practical playability; practical usability has not been tested.
+The graph checks are finite-domain computational verification. A separate
+[Lean formalisation](../proof/README.md) proves mating bounds of 37, 36
+and 31 White moves for KRK half-board, KRK quarter-board and KQK Knight
+Follow, respectively. For each method it excludes three occurrences of
+the same position on one permitted game. The exhaustive certificates trust
+compiled evaluation. The reading of the natural-language instructions remains
+part of the justification for each model.

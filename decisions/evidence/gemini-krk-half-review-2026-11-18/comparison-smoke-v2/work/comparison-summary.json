@@ -1,0 +1,76 @@
+{
+  "comparator_version": "v2",
+  "harness_sha256": "225f9050d24aec39075823f1040f57a358a568692d0765b50f2388e7254f9478",
+  "is_complete_run": false,
+  "build_identity": {
+    "candidate": "8cd7d8c8a512ec7efbe200151825634d2599ccd5",
+    "runtime": "f22ca3c8c77ccf8d",
+    "binary_sha256": "8e31820aa0394a2aeb46c8970db3fae7ed2645a77f55f076862d218feda3b96c",
+    "graph_sha256": "8f99d046f3e11f1c6448965d75f362bfcfbae64ecd3c480005cca8a01587b78d",
+    "environment": "Ubuntu WSL; author material outside reviewer mounts"
+  },
+  "source_runtime": "f22ca3c8c77ccf8d",
+  "krk_v3_sha256": "d6d353c43f00c718f26663598fb222b2ae606524fd86f9537af88c7add8785d0",
+  "author_graph_compressed_sha256": "8c5b74ce89426cf19c62320c6500faf57f413d165ce58aa9291ca9a691cb7aed",
+  "per_start_results_sha256": "2b395de251291e34c7d3276154a8c916d973df5291190210b5dae4de5700c42c",
+  "root_correspondence": {
+    "canonical_legal_roots": 175168,
+    "author_roots_count": 175168,
+    "author_duplicate_roots": 0,
+    "missing_in_author": 0,
+    "extra_in_author": 0,
+    "root_ls_compared": 175168,
+    "root_ls_matches": 175168,
+    "root_ls_mismatches": 0,
+    "missing_indep_results": 0
+  },
+  "starts_examined": 500,
+  "paired_states_expanded": 12594,
+  "unique_author_nodes_covered": 12497,
+  "total_author_nodes": 242840,
+  "candidate_variants": {
+    "missing_in_independent": 0,
+    "extra_in_independent": 0
+  },
+  "rule_labels": {
+    "raw_matches": 0,
+    "raw_mismatches": 12760,
+    "normalized_matches": 11778,
+    "normalized_mismatches": 982
+  },
+  "terminal_outcomes": {
+    "compared": 83,
+    "matches": 83,
+    "mismatches": 0,
+    "stalemate_mismatches": 0
+  },
+  "black_replies": {
+    "compared": 49583,
+    "matches": 49583,
+    "mismatches": 0
+  },
+  "successor_destinations": {
+    "fen_mismatches": 0,
+    "bounds_mismatches": 0,
+    "memory_matches": 49583,
+    "memory_mismatches": 0
+  },
+  "mismatch_breakdown": {
+    "missing_candidate_variants": 0,
+    "extra_candidate_variants": 0,
+    "raw_rule_mismatches": 12760,
+    "norm_rule_mismatches": 982,
+    "terminal_mismatches": 0,
+    "stalemate_mismatches": 0,
+    "black_reply_mismatches": 0,
+    "destination_fen_mismatches": 0,
+    "destination_bounds_mismatches": 0,
+    "successor_memory_mismatches": 0,
+    "root_ls_mismatches": 0
+  },
+  "mismatch_records_in_states_file": 979,
+  "total_records_in_states_file": 979,
+  "duration_seconds": 21.19,
+  "peak_rss_mb": 446.44,
+  "run_command": "python3 /work/comparison_v2.py --author-graph /work/author-comparison/author-graph.tsv.gz --per-start-results /work/independent-results/full-corrected-v4/per-start.jsonl.gz --summary-output /work/comparison-summary.json --states-output /work/comparison-states.jsonl --limit 500"
+}

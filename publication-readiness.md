@@ -6,13 +6,68 @@ Policy established by Daniel on 2026-10-07. No candidate has yet been certified
 under this policy. Release 0.2.0 verification remains historical technical
 evidence; it is not a completed publication-readiness review.
 
-**Scope revised by Daniel on 2026-10-29.** Practical testing by chess players
+**Scope revised on 2026-10-29; framing approved on 2026-11-18.** Practical testing by chess players
 and a mandatory human-practice record are no longer publication requirements.
-Present complete human-readable, human-understandable mating instructions with
-computational verification for the stated starting-position domain. Do not claim
-easy learning, memorisation or practical playability; state that practical
-usability has not been tested. Readability and instruction clarity still require
-review. All other requirements below remain in force.
+Present the three article methods as explicit, step-by-step mating procedures
+intended for human play, with computational verification of their mating
+guarantees over the stated domain. Player-usability studies are outside the
+publication scope, not an unfinished requirement. Do not require routine
+"practical usability untested" disclaimers or substitute compulsory statements
+about author testing or the absence of broader testing. Mention practical
+experience only where relevant, describing what was actually done. Reader
+feedback is welcome and may inform future revisions. Review concrete readability,
+ambiguity, calculations, memory and other player obligations; support claims
+with the appropriate evidence.
+
+The other publication requirements remain in force.
+
+**Two-independent-review milestone completed and reconciled, 2026-11-19.**
+Daniel accepts Gemini and Grok's completed reviews of each article method.
+The [version reconciliation](decisions/two-independent-reviews-2026-11-19.md)
+checks all six actual instruction packets: three match the current excerpt
+exactly; three differ only in the approved descriptive exit-state definition.
+All runtime sources match. The record preserves reviewer errors and other
+qualifications, including Gemini half-board's selecting-rule attribution
+discrepancies; completion is not a claim of six discrepancy-free reviews.
+The accepted Knight Follow phase-two mate changes no instruction and does not
+restart this milestone. Final-candidate technical checks, the remaining gate
+items and Daniel's publication-readiness decision still apply.
+
+**Knight Follow changed after its reviews, 2026-11-23.** Daniel adopted one
+support mating square per corner
+([record](decisions/kqk-knight-follow-support-square-2026-11-23.md)). This
+changes the finishing table and its note in the instruction excerpt. Gemini's
+and Grok's Knight Follow reviews cover the excerpt before this change, with
+its 32-move maximum. Daniel stated on 2026-11-23 that the independent AI
+review of the changed instructions is still to come; until it is recorded,
+the completed milestone does not cover the current Knight Follow excerpt.
+The KRK half-board and KRK quarter-board excerpts are unchanged.
+
+On 2026-11-24 Daniel merged Knight Follow's 3.4 Restore knight distance and
+3.5 Follow into one rule, 3.4 Follow, and the king waiting move became 3.5
+([record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md)). No
+permitted move changes, but the instruction excerpt does. The independent AI
+review of the changed instructions has to cover this wording as well.
+
+On 2026-11-25 Daniel changed the phases before phase three
+([record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md)):
+a corner mate as phase zero, a valid quarter cage that excludes the block
+with the queen diagonally next to its corner, and a phase two that
+establishes knight distance in place of the one largest shrink. This changes
+permitted moves. Gemini's and Grok's Knight Follow reviews do not cover
+phase zero, the revised phase-one build and its exit, the changed cage
+definition or phase two. The next instruction-first review must cover them.
+
+Daniel accepts the later descriptive exit-state clarification as preserving
+the completed reviews (2026-11-18). Record the actual reviewed versions and
+the basis for carrying their evidence forward. Grok's new KRK half-board
+review was completed later on 2026-11-18
+([record](decisions/grok-krk-half-review-2026-11-18.md)). Gemini and Grok
+have now each completed an instruction-first review of all three article
+methods. The current instruction versions are now reconciled as recorded above;
+any later candidate changes must be assessed, and Daniel's readiness decision
+remains open. See the
+[current status record](decisions/author-play-testing-and-review-status-2026-11-18.md).
 
 Since 2026-10-14, clearly labelled development releases are permitted without
 this evidence, as [PROJECT_DNA.md](PROJECT_DNA.md) records. Their technical
@@ -146,12 +201,11 @@ Each reviewer must address all three questions:
    Subsequently compare with the intended instructions and implementation.
 3. **Readability and player obligations:** assess the checks, memory burden,
    ambiguity and required calculations. Suggest clearer equivalent wording and
-   distinguish predictions about human use from observations. This is an
-   instruction review, not a practical usability test or certification.
+   distinguish predictions about human use from observations.
 
-Full-domain success and agreement between implementations do not establish
-practical usability. Review the player's obligations explicitly even when every
-permitted line mates; practical usability remains untested and unclaimed.
+Review the player's obligations explicitly even when every permitted line mates.
+Check that readers can identify each condition and perform each required action
+from the instructions. Player studies are outside this review's required scope.
 
 For both reviewers record the verdict on each question, the evidence, all findings,
 their resolution and any re-review. A general statement that the method looks
@@ -160,13 +214,12 @@ also be reflected in the instructions if readers would need that explanation.
 
 ## Claim scope, optional human observations and simplification
 
-Human practice or trials with chess players are optional; their absence does
-not block publication under the narrower scientific claim adopted on 2026-10-29.
-If observations are included, state who practised, what they read, positions
-tried, assistance and limitations. Do not describe AI play, AI opinions or an
-informal expert conversation as a practical usability study. State that practical
-usability has not been tested; do not advertise easy learning, remembering or
-playing, or demonstrated suitability for beginners.
+Player-usability studies are outside the publication scope. Do not treat their
+absence as an incomplete task or require a disclaimer, an author-testing
+statement or a statement that broader testing has not occurred. Practical
+experience may be mentioned when relevant; describe the actual activity without
+inventing a protocol or measured outcomes. Readers can assess the presentation
+and share feedback for future revisions.
 
 Maintain a short list of simplification questions and their disposition. Include
 unique queen moves, redundant conditions, phase-specific corner handling, cage
@@ -191,8 +244,8 @@ scientific publication and its stated claims; learner certification is not sough
 
 Record separate outcomes for AI reviewer 1, AI reviewer 2, claim-scope review,
 simplification, technical verification and manuscript/attribution preparation.
-Record practical usability as untested and not claimed, not as a missing
-mandatory test. Optional human observations do not replace the other evidence.
+No player study or author-testing statement is required. Assess the stated
+claims against their supporting evidence.
 Unresolved correctness or instruction-clarity findings block publication.
 Missing evidence stays pending. Record Daniel's readiness decision for the
 identified candidate; do not infer it from an earlier release or a generic request

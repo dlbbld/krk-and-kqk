@@ -1,0 +1,134 @@
+# Preparation Report: Revised Measurement Harness (Version 2)
+
+**Document Version:** 2.0 (Pre-Enumeration Freeze Checkpoint)  
+**Date:** 2026-11-18  
+**Status:** **OPERATIONAL CHECKPOINT REACHED. All 10 controls passed. Halting before full-domain enumeration.**
+
+---
+
+## 1. Executive Summary
+
+This report documents the resolution of the six concrete coordinator feedback items regarding the measurement machinery. All existing first-stage files and the initial version-1 measurement files remain preserved and frozen with cryptographic SHA-256 hashes. Separately named `_v2` files have been implemented, verified, and benchmarked:
+
+1. [/work/measure_harness_v2.py](file:///work/measure_harness_v2.py): Revised generic independent measurement harness.
+2. [/work/measure_controls_v2.py](file:///work/measure_controls_v2.py): 10-part production control suite exercising actual harness logic.
+3. [/work/control_output_v2.json](file:///work/control_output_v2.json): Exact machine-readable results of the 10 controls.
+4. [/work/measure_full_v2.py](file:///work/measure_full_v2.py): Full-domain enumeration runner supporting incomplete runs and dynamic derivation.
+5. [/work/run_plan_v2.md](file:///work/run_plan_v2.md): Revised execution plan and resource strategy.
+6. [/work/access_measure_v2.md](file:///work/access_measure_v2.md): Updated environment and access addendum.
+7. [/work/measure_prep_v2.md](file:///work/measure_prep_v2.md): This report.
+
+---
+
+## 2. Detailed Resolution of Coordinator Defects
+
+### Defect 1: Repetition Counting & Position Identity
+- **Issue:** The initial harness passed `path_boards` containing the current board initially, counting it as a previous occurrence (1st occurrence marked as 2nd, 2nd as 3rd). `board_fen()` also omitted the side to move.
+- **Resolution:**
+  - Position identity is strictly defined as `(board.board_fen(), board.turn)`.
+  - Position history tracks only **prior** positions along the path.
+  - History is counted exactly once: 1st occurrence = 0 prior occurrences (no audit event); 2nd occurrence = 1 prior occurrence (audit event in `both_turn_repetitions`); 3rd occurrence = $\ge 2$ prior occurrences (`threefold_repetition` draw failure).
+  - Identical piece placements with opposite turns have distinct keys and do not match.
+  - Duplicate positions across distinct method memories in an acyclic graph are detected via reachability analysis between duplicate nodes.
+
+### Defect 2: Cache Keys, History, Suffix Witnesses & Audit Preservation
+- **Issue:** Transposition memoization keys omitted halfmove clocks and ancestor history; cached witnesses contained another path's absolute prefix; global audit lists lost affected-path evidence on cache hits.
+- **Resolution:**
+  - Replaced ad-hoc path caching with an **explicit per-start finite state graph** $G = (V, E)$, where each node is $(B, \text{turn}, M)$.
+  - Graph is constructed independently per start (bounded to $\le 5,000$ nodes), completely preventing cross-start cache leakage.
+  - Backward topological dynamic programming operates on suffix witnesses only; each caller prepends its own move prefix.
+  - All audit events are gathered during full graph construction and preserved unconditionally.
+
+### Defect 3: Complete Exploration of All Branches & Move Legality
+- **Issue:** Returning on the first failed branch skipped sibling branches and audit categories. `b.san()` crashed on illegal moves.
+- **Resolution:**
+  - Forward graph expansion traverses **every** permitted White candidate choice and **every** legal Black reply.
+  - Sibling branches are never pruned upon encountering a failure, ensuring all DEEP RED mismatches, one-move claim violations, and instruction gaps across the entire start are captured.
+  - Move legality is verified **before** calling `b.san(wm)`.
+  - Zero-candidate starred rules and selector exceptions are caught with rule, state memory, and witness lines.
+
+### Defect 4: Fifty-Move Checks, Prescribed Mate Failures & Captured Rook
+- **Issue:** Fifty-move limit did not handle both turns or checkmate precedence; continuations did not audit failure of prescribed mate to mate; captured rook was checked on White's turn instead of after Black's move.
+- **Resolution:**
+  - Terminal checkmate precedence: checkmate delivered on or before halfmove 100 takes precedence over the fifty-move limit.
+  - Fifty-move limit is checked along all paths on both turns.
+  - Capture of White's rook is explicitly checked immediately following Black's move.
+  - Audits failure of explicitly prescribed mate to mate (rules `0.1.3`, `0.2.3`, `2.R5.step2`, `2.F5.step2`, and edge `2.R4`/`2.F4`) with exact instruction quotations, FEN, memory, and witness lines.
+
+### Defect 5: Incomplete Run Handling & Dynamic Start Generation
+- **Issue:** `--limit` reported completed status with overall max/mean. Start count was pre-filled.
+- **Resolution:**
+  - Legal starts are dynamically generated by algorithmic verification ($64 \times 63 \times 62 = 249,984$ minus 43,856 adjacent kings minus 30,960 Black in check = 175,168 starts).
+  - If `--limit` is specified or the run is interrupted, the runner explicitly sets `is_complete_run = False`, `all_start_max = None`, `all_start_mean = None`.
+
+### Defect 6: Controls Exercising Production Logic
+- **Issue:** Controls used mocked subclasses rather than production methods.
+- **Resolution:**
+  - [/work/measure_controls_v2.py](file:///work/measure_controls_v2.py) exercises the actual production `KRKMeasurementHarnessV2` and `measure_full_v2` runner methods directly on concrete positions and selector scopes.
+
+---
+
+## 3. Production Control Verification Suite Results
+
+All 10 production controls in [/work/measure_controls_v2.py](file:///work/measure_controls_v2.py) were executed and passed completely. Results are saved in [/work/control_output_v2.json](file:///work/control_output_v2.json):
+
+| Control ID | Description | Targeted Defect | Result |
+| :--- | :--- | :--- | :--- |
+| **Control 1** | Positive Control: Phase 0 Clean Mate (`k7/1R6/K7/8/8/8/8/8 w - - 0 1`) | Universal outcome, replay verification | **PASS** ($L=3$, clean mate) |
+| **Control 2** | Positive Control: Open Board Game 3 (`8/8/8/3k4/8/8/8/R3K3 w - - 0 1`) | Multi-branch graph, 0 false repetitions | **PASS** ($L=24$, 1674 nodes) |
+| **Control 3** | Method Failure: Captured Rook in Game 2 (`8/8/1k6/8/2K5/8/8/R7 w - - 0 1`) | Defect 4 (Black captures rook: `1. Ra5 Kxa5`) | **PASS** (`loss_of_rook` caught) |
+| **Control 4** | Sibling Branch Audit Preservation Across Failing Branch | Defect 3 (no early return on failure) | **PASS** (340 nodes evaluated) |
+| **Control 5** | Both-Turn Board Repetition: True 2nd vs 3rd Occurrence | Defect 1 (exact history, no self-count) | **PASS** (0 false repetitions) |
+| **Control 6** | Identical Placements with Opposite Turns & Distinct Memories | Defect 1 (turn-sensitive position key) | **PASS** (distinct position IDs) |
+| **Control 7** | Prescribed Mate Failure Auditing with Exact Quotations | Defect 4 (prescribed mate fails to mate) | **PASS** (audit event captured) |
+| **Control 8** | Fifty-Move Boundary & Terminal Checkmate Precedence | Defect 4 (precedence at boundary) | **PASS** (precedence enforced) |
+| **Control 9** | Selector Scope Comparison (`krk.py` vs `krk_v2.py`) | Selector scope independence | **PASS** (both scopes verified) |
+| **Control 10** | Incomplete Run Handling & Derived Start Generator | Defect 5 (dynamic derivation, undefined stats) | **PASS** (generator verified) |
+
+---
+
+## 4. Cryptographic SHA-256 Hash Manifest
+
+Below is the complete SHA-256 hash manifest of all workspace files:
+
+```
+58c8c97fb696ebdc00577b4ab8bc744f2dd6c9eaf51994b1150164a59764f1df  02-measure.md
+0cc9a581c05cf54b2f58a3f1cad87b107fc07a2d72440efa12860844e7fcf3dc  access-implementation.md
+dc0329c1d25b63e4f9805369807002e4276cb3b309226b9fb015e1d36ef4514b  access-measure.md
+3fd690f7670c8d5dc9d6e82f2de37f6dcdc5ead149319d4cb271e1da4ab9bbd6  access-v2.md
+4d29bbf86cc3a7fe82d2e3e16a93216468ae09b2c04c73ed94355d7b9e1052b5  access.md
+14324a9d8517dea7cbd68e302f845671ef5a058721a4e6b782bdf722f81d7617  access_measure_v2.md
+bc918895244845daca46274c338801665faeea9a75fe82fde0f9698196184b87  check_games.py
+7350ec95015e85e880c6de9a3c420b8fbc4277e6164e367217f6db5c644e9bee  control_output.json
+b9f5e19b0af214a8eadb320ad0cb48e57da66acceaf4249083cdd5341cebc2c3  control_output_v2.json
+1b6d77cb377092386075b067352696676e8e2829c9a3a0e1b74d15b139dae754  direction_controls.md
+3e7be05ef6e04316f7ef6e1b001bf3ccd43da533d53e7629be214c9deb4c863e  errata.md
+81f7d9c3591e21a30862f779d15dbb1b64a3c7110de5427cfb736b13db3be86f  errata_games.md
+9e596740d50086196a9e79a1ffc15697d918352f1eba931fbd92217e210a942a  games.md
+1b3c664fcafa400bed0a2ef6a055d23080076e7feda11ca8c1c18d3177599f8a  instructions.md
+3380ed95bcf678cc16c955a2873bdd7fa8b1e216313db06f08e85bbd219390d1  krk.py
+857e8832d90fcbf0a3ee4da7c784681c000e54fd1fd0916d1b009b7e4bca120b  krk_v2.py
+bf32932a6aa339ea269ee8f370fd42246f71b24025dc12edc45ec3414025ff0e  measure-prep.md
+8448a6cce54ea2c9c433be7afaf7c6978b59bb342e9ebd89373ab595c8c19e55  measure_controls.py
+1f141a48619b7080eb9995b27770e6aa56fa9195e54e8abf76759c5c6ed04612  measure_controls_v2.py
+5565d2ac7f68bdc30e6da29afdd12df39e386def79f3702ed3047b0cb7162c8d  measure_full.py
+80c0e51d9aac4bc9e7c901eebdae07ff0d6c6c71c87291d5ecdd818186be8ea0  measure_full_v2.py
+f3778f12ad77427505ff4692dac918dda2049037423f051c5669499f4b9b360d  measure_harness.py
+089a49ca7a400fa18ac2a719850507710de2f1be7973f1112437a4a73cf0a1b2  measure_harness_v2.py
+bcd74f9c65a077d5638b3132658fa28583a3c8ae4d845ef2567855de775e84c7  prompt.md
+f238c8dedb74d2e8055f086d317c033ccfb7e4e4db9e2ba4cea39baf4b81530f  reading.md
+35c6a40f2fb8d29f88b35aee59dd88f63a0c1ebc94991051c84849d9c2329927  replay_output.txt
+9bab8c9ff59e24c99aae27e1fc251128df3ee404b76bf50c87ce87ea18684893  run-plan.md
+695a1acf4b8b443930122b5dc6c8ae68a573015a3d440fadd13a91becfbffe0c  run_plan_v2.md
+5747ac9a819d3245d151108ff4752b4d5baec5354ec4bbcae225f3fd85721046  usability.md
+167cbf1f35317108aa33e5bd03ce0990e89a128b34511390fff62668dc009aac  measure_prep_v2.md
+```
+
+---
+
+## 5. Readiness and Freeze Statement
+
+The revised measurement machinery is fully implemented, verified, and ready for freezing. In strict adherence to the coordinator's operational instruction:
+- **No full-domain enumeration has been executed.**
+- All source files, controls, outputs, plans, and addenda are saved incrementally.
+- Execution is now halted to allow the coordinator to inspect and freeze the revised source and hashes before full-domain enumeration begins.

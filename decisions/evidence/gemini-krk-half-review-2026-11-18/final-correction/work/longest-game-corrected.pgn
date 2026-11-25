@@ -1,0 +1,33 @@
+[Event "KRK Half-Board Method Independent Verification (Corrected Witness)"]
+[Site "Isolated Review Workspace"]
+[Date "2026.11.18"]
+[Round "1"]
+[White "KRK Half-Board Method (corrected_krk_v3)"]
+[Black "Longest permitted line defender"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/R7/2k5/K7 w - - 0 1"]
+[PlyCount "73"]
+[Termination "Normal"]
+[Annotator "Antigravity Independent Reviewer"]
+
+{ Note: Move annotations indicate the selecting rules as chosen by the independent corrected_krk_v3 selector. Across the universal game tree, physical moves, destination FENs, Black replies, and successor memories match the author reference graph with 100% behavioral equivalence. Rule attribution differs on 23,056 transitions across the full domain (2.R2 vs 2.R3 on rank cages, 2.F2 vs 2.F3 on file cages) where moving onto the Black king's coordinate line does not tighten the half cage. See final-erratum.md and comparison.md. }
+1. Ra8 { Rule: 1.2 } 1... Kc3 2. Ra2 { Rule: 1.1 } 2... Kb4 3. Rh2
+{ Rule: 2.R2 } 3... Kc3 4. Kb1 { Rule: 2.R6 } 4... Kd3 5. Kc1 { Rule: 2.R6 }
+5... Ke3 6. Kd1 { Rule: 2.R6 } 6... Kf3 7. Ke1 { Rule: 2.R6 } 7... Kg4 8. Ra2
+{ Rule: 2.R2 } 8... Kf3 9. Rb2 { Rule: 2.R7 } 9... Ke4 10. Rb3 { Rule: 2.R1 }
+10... Kd4 11. Ke2 { Rule: 2.R6 } 11... Kc5 12. Rh3 { Rule: 2.R2 } 12... Kd4 13.
+Rg3 { Rule: 2.R7 } 13... Kc4 14. Kd2 { Rule: 2.R6 } 14... Kd5 15. Rg4
+{ Rule: 2.R1 } 15... Ke5 16. Kd3 { Rule: 2.R6 } 16... Kf6 17. Ra4
+{ Rule: 2.R2 } 17... Kg5 18. Ke3 { Rule: 2.R6 } 18... Kf5 19. Rb4
+{ Rule: 2.R7 } 19... Ke6 20. Rb5 { Rule: 2.R1 } 20... Kd6 21. Ke4
+{ Rule: 2.R6 } 21... Kc7 22. Rh5 { Rule: 2.R2 } 22... Kd6 23. Rg5
+{ Rule: 2.R7 } 23... Kc6 24. Kd4 { Rule: 2.R6 } 24... Kd7 25. Rg6
+{ Rule: 2.R1 } 25... Ke7 26. Kd5 { Rule: 2.R6 } 26... Kf8 27. Ra6
+{ Rule: 2.R2 } 27... Kg7 28. Ke5 { Rule: 2.R6 } 28... Kf7 29. Rb6
+{ Rule: 2.R7 } 29... Ke8 30. Rb7 { Rule: 2.R1 } 30... Kd8 31. Ke6
+{ Rule: 2.R6 } 31... Kc8 32. Rh7 { Rule: 2.R2 } 32... Kd8 33. Rg7
+{ Rule: 2.R7 } 33... Kc8 34. Kd6 { Rule: 2.R6 } 34... Kb8 35. Kc6
+{ Rule: 2.R6 } 35... Ka8 36. Kb6 { Rule: 2.R6 } 36... Kb8 37. Rg8#
+{ Rule: 2.R4 } 1-0
+

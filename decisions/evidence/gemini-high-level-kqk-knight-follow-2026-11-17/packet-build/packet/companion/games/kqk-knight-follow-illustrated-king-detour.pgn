@@ -1,0 +1,24 @@
+[Event "Knight Follow: 4.1 go around the target cage"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.14"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "k3K3/3Q4/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "4d241a147da76bb8"]
+[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[WhiteMoveCount "5"]
+[RulesCovered "4.1 4.2"]
+
+1. Ke7
+{ [%rule 4.1] [%phase 4] The target cage is ready and the support mating square is b6. The diagonal step to d7 enters the cage. Of the two straight steps towards b6, d8 also enters the cage. Play Ke7, which stays outside it. }
+1... Kb8 2. Kd6
+{ [%rule 4.1] [%phase 4] The diagonal step towards b6 now stays outside the cage. }
+2... Ka8 3. Kc6
+{ [%rule 4.1] [%phase 4] The king shares the sixth rank with b6. Step along it. }
+3... Kb8 4. Kb6
+{ [%rule 4.1] [%phase 4] The king reaches the support mating square. }
+4... Ka8 5. Qb7#
+{ [%rule 4.2] [%phase 4] The queen moves to the mating square b7. }
+1-0

@@ -49,12 +49,21 @@ or publication-readiness announcement, read:
 - [Authorship and publication plan](docs/authorship-and-publication.md).
 
 On 2026-10-29 Daniel removed practical tests by chess players and mandatory
-human practice as publication requirements. Present complete human-readable,
-human-understandable instructions with computational verification for their
-stated domain. Practical usability is untested: do not advertise easy learning,
-remembering or playing, or learner validation. Readability and player obligations
-still require review. Keep the other gate requirements and the exact-candidate
-decision; this change does not itself certify publication readiness.
+human practice as publication requirements. His final 2026-11-18 framing is:
+
+Present the three article methods as explicit, step-by-step mating procedures
+intended for human play, with computational verification of their mating
+guarantees over the stated domain. Player-usability studies are outside the
+publication scope, not an unfinished requirement. Do not require routine
+"practical usability untested" disclaimers or substitute compulsory statements
+about author testing or the absence of broader testing. Mention practical
+experience only where relevant, describing what was actually done. Reader
+feedback is welcome and may inform future revisions. Review concrete readability,
+ambiguity, calculations, memory and other player obligations; support claims
+with the appropriate evidence.
+
+Keep the other gate requirements and the exact-candidate decision; this framing
+does not itself certify publication readiness.
 
 Check the gate against the exact methods and documents being published. Existing
 code audits, an old release, a passing test suite or a generic request to publish
@@ -83,12 +92,11 @@ not require deleting or rewriting existing public releases.
 
 Since 2026-10-14 Daniel permits clearly labelled **development releases**: a
 version tag and GitHub release, not yet cleared for scientific publication.
-State that practical usability has not been tested. Prepare one only
-when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
+Describe the methods and the scope of their computational verification. Prepare
+one only when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
 technical verification, not the readiness evidence. They must not create an
-archival deposit or imply tested practical usability, and they do not pass
-the gate. [PROJECT_DNA.md](PROJECT_DNA.md) records the decision and what follows
-from it.
+archival deposit, and they do not pass the gate. [PROJECT_DNA.md](PROJECT_DNA.md)
+records the decision and what follows from it.
 
 Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.
@@ -105,6 +113,14 @@ Do not claim that a rule is unique, simpler or safe without checking its scope.
 | `review-process/` | the current review and the current reply | throwaway |
 
 ## The review exchange
+
+For Gemini independent reviews, actively supervise and keep Gemini progressing
+through all requested stages until the review is completed, committed and
+pushed. Do not end at a launched background stage or wait for Daniel to ask
+for the next checkpoint. Investigate stalls, preserve partial artifacts/logs,
+and nudge or resume the isolated context when needed. Keep all isolation and
+verification gates. See [the review procedure](docs/instruction-litmus-test.md)
+and the 2026-11-18 standing decision in [PROJECT_DNA.md](PROJECT_DNA.md).
 
 `review-process/` is the correspondence between two assistants, and **nothing
 outside it may depend on a file inside it**. The reviewer writes this round's

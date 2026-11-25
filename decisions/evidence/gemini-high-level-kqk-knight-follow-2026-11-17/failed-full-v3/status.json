@@ -1,0 +1,53 @@
+{
+  "status": "failed",
+  "runner_pid": 488,
+  "started_utc": "2026-11-17T18:58:50.010732+00:00",
+  "source_commit": "0db315b14d23c1aae24cc049e50b93202b32ffb4",
+  "source_sha256": {
+    "kqk_knight_follow.py": "01af2f67f30016589aebe63c5548a739757ff92f7b02ad567e02aca852f791ad",
+    "measure_v3.py": "168b4c3abb131fdd71fb750e7058c3a2853c1eadd897f5bc633f832fad01a1a4",
+    "controls_v3.py": "3780e6b4a390353ce0342f66c1a8fefb7af16e687000eb499446da3d229f148d"
+  },
+  "command": [
+    "python3",
+    "/work/measure_v3.py",
+    "--full-run",
+    "--output-dir",
+    "/work/output/full-v3"
+  ],
+  "coordinator_execution": true,
+  "memory_limit_bytes": 5905580032,
+  "process_pid": 489,
+  "exit_code": 1,
+  "ended_utc": "2026-11-17T19:02:07.733849+00:00",
+  "peak_rss_kib": 12732,
+  "source_unchanged": true,
+  "outputs_sha256": {
+    "verification-v3.md": "e7c016802b58f0c7b179bf97afe6d1de525df8380f87c1c934697821f8326602",
+    "prompt.md": "e682e189913718573e66d64c1bdb3de75c0e0be938bac4b08db25542c8b28982",
+    "reading.md": "54654676b57900ff9fee526701b267e9b4345fcc94d692d6a4f9cd09aa6329b9",
+    "access-v3.md": "92777ac7c481615ff495b0c910dc6303ddaa816f68f50f27eb66514795312cd2",
+    "companion-review.md": "31c80db0acee7a649e69c5bb8ff26d0aba6a4b77f3dbc5684f3273628a1fa02b",
+    "text-gaps.md": "dc99c115f24ae9b2aeceef13b68f859ae26273bf92923580a617060592a7455e",
+    "run-plan.md": "e9fe7ca27821328c7a4e9892ca62956b4d1341b86df3bf5002fda2c9fc7c2bc7",
+    "access.md": "53204547dfacfa80cbd76ab413c287d52684ab1a3a197d6441e3f402a2aff73a",
+    "method.md": "66d23999c1320305a87b380c4b1705ce82f7aba453204c02f7c2adbdcdbbd9b9",
+    "access-followup.md": "45e4b7fa4bb0bab747ecc86efa2365cc7c87a51d4cc33ff1c2b2944a5009082c",
+    "verification-followup.md": "bd68eaf67f96455c1abe3775bc9b6f239bbfeb6618cb7186882b4a2f9bc1f19b",
+    "per-start.tsv": "775f005f5d76b6711fccbaa2ce49dcde34a5c25588deade5d75fec0bc628009d",
+    "reached.tsv": "83fe5bbe81e7eb0c62c6070370d46f521d375b08c57513460cf7f019fc1b2403",
+    "measurement.md": "76366944a937dfe5ad08d101f49ae0b5bcb5076f0e5a5bda1ca5a2e4bce071db",
+    "output/full-v3/progress.json": "9bf633d0b457ba26a51cf7dcd9609fd22676126535e9096c85d184607e854715",
+    "output/full-v3/per-start.tsv": "f26a4e75f2640a8b6e9b081f1459c1be5d0aa9b735b3da1df3b6137599e6a9a8",
+    "output/sample_1000/progress.json": "cb8641348e92e61c6b7db04724b0312335035c4af344bc7ca37c37fb77826a5d",
+    "output/sample_1000/summary.json": "01b29bc888315e19672aeb42a25f3b7f1d6ba4753fe33308fb3c78313e5320bc",
+    "output/sample_1000/per-start.tsv": "0d14faa091a02deeaa95d8ab0e0570ca5b20c704ac6af83ba8f36ec7a41dfdb9",
+    "output/sample_1000/reached.tsv": "12424dd75b57cd728fae319507824e250f1e47701945cfca80f34a2186221ffb",
+    "output/sample_1000/measurement.md": "6d645feebe3aebcceb36df7fab507a7deab565da111179f5306ef1c1ba388b60",
+    "output/sample_varied/progress.json": "030c155af94fb178aa307cb4c776a7f5fd05ccfe6d0ef558b9f3e1e863df5a53",
+    "output/sample_varied/summary.json": "cc57c614a62646bffd9e5082736ee6c585296f126cab65b6554136f197de928d",
+    "output/sample_varied/per-start.tsv": "6d13a91fe8fe70dbe2fa9993e8f1eb7cca6ae5300a5c4d1096f8adc03c89944b",
+    "output/sample_varied/reached.tsv": "6a17ea2dcd795fc1c1b627d1b2d335fc9b2a7be2c02c8c88462b295eaa5d9f1a",
+    "output/sample_varied/measurement.md": "1e215d384571b6691dbeeccd031bb4b321894d17242719545ef97eb333a0301b"
+  }
+}

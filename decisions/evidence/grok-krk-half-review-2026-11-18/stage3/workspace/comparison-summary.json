@@ -1,0 +1,188 @@
+{
+  "started": "2026-11-18T21:26:17.684340+00:00",
+  "ended": "2026-11-18T21:27:20.720000+00:00",
+  "elapsed_sec": 63.035,
+  "command": "PYTHONPATH=/Users/reviewer/gate-2026-11-18/grok/krk-half python3 -u /Users/reviewer/gate-2026-11-18/grok/krk-half/compare_krk.py full",
+  "harness_sha256": "408b86faa669784ebd944794f8af56bc466505abc9083ccd1ddd831817ffc0be",
+  "query_binary_sha256": "07ea33212a54a956dfaf5b78b6b317a1f17304a59c828f787a9462336781004a",
+  "independent_selector_sha256": "72fd5b6adf9cb41338223d5da71b90c89b47d40d3bcaad80e281684d15c450d4",
+  "starts": 175168,
+  "enumeration": {
+    "piece_placements": 249984,
+    "ordered_adjacent_king_pairs": 420,
+    "adjacent_times_rook_squares": 26040,
+    "same_square_king_pairs": 64,
+    "predicate_black_in_check": 48776,
+    "library_rejected_nonadjacent": 0,
+    "legal_starts": 175168,
+    "identity": "white king, white rook, black king, white to move, halfmove clock 0, no castling, no en passant, python-chess is_valid"
+  },
+  "paired_white_states": 313336,
+  "paired_black_states": 70832,
+  "white_candidate_sets_compared": 313336,
+  "black_reply_sets_compared": 70832,
+  "successor_memories_compared": 642936,
+  "paired_continuation_edges": 1401040,
+  "white_states_matched": 313336,
+  "black_states_matched": 70832,
+  "mismatch_kinds": {},
+  "mismatch_kind_meaning": "counts are unique paired states, except L (one per start whose lengths differ), illegal_uci (edges) and walk_loop (a paired state re-entered on the current path; not a method difference)",
+  "independent_L_matches_stage2": true,
+  "stage2_reference": {
+    "starts": 175168,
+    "sum_L": 3178180,
+    "max_L": 37
+  },
+  "starts_with_any_mismatch": 0,
+  "independent_L_defined": 175168,
+  "author_L_defined": 175168,
+  "L_compared_starts": 175168,
+  "L_mismatches": 0,
+  "max_L_independent": 37,
+  "mean_L_independent": 18.143610705151627,
+  "max_L_author": 37,
+  "mean_L_author": 18.143610705151627,
+  "sum_L_independent": 3178180,
+  "sum_L_author": 3178180,
+  "author_queries": 464264,
+  "examples": [
+    {
+      "fen": "8/8/8/8/8/8/R7/K1k5 w - - 0 1",
+      "side": "w",
+      "independent_memory": "mode=start",
+      "author_memory": "phase=Build, axis=none",
+      "independent_candidates": [
+        {
+          "uci": "a2b2",
+          "rule": "1.1",
+          "next_memory": "mode=enter:2, phase=1"
+        }
+      ],
+      "author_candidates": [
+        {
+          "uci": "a2b2",
+          "rule": "1.1",
+          "author_label": "1.1 Half cage now",
+          "next_memory": "phase=Reduce, axis=none"
+        }
+      ],
+      "successors": [
+        {
+          "uci": "a2b2",
+          "independent_rule": "1.1",
+          "author_rule": "1.1",
+          "author_label": "1.1 Half cage now",
+          "independent_next_memory": "mode=enter:2, phase=1",
+          "author_next_memory": "phase=Reduce, axis=none"
+        }
+      ],
+      "independent_gaps": [],
+      "matched": true,
+      "mismatches": []
+    },
+    {
+      "fen": "8/8/8/8/8/8/1R6/K2k4 w - - 0 1",
+      "side": "w",
+      "independent_memory": "mode=enter:2, phase=1",
+      "author_memory": "phase=Reduce, axis=none",
+      "independent_candidates": [
+        {
+          "uci": "b2b8",
+          "rule": "2.F2",
+          "next_memory": "mode=from:2.F1, phase=2, direction=file"
+        }
+      ],
+      "author_candidates": [
+        {
+          "uci": "b2b8",
+          "rule": "2.F2",
+          "author_label": "2.F2 Tightening square attacked",
+          "next_memory": "phase=Reduce, axis=file"
+        }
+      ],
+      "successors": [
+        {
+          "uci": "b2b8",
+          "independent_rule": "2.F2",
+          "author_rule": "2.F2",
+          "author_label": "2.F2 Tightening square attacked",
+          "independent_next_memory": "mode=from:2.F1, phase=2, direction=file",
+          "author_next_memory": "phase=Reduce, axis=file"
+        }
+      ],
+      "independent_gaps": [],
+      "matched": true,
+      "mismatches": []
+    },
+    {
+      "fen": "1R6/8/8/8/8/8/8/K1k5 w - - 0 1",
+      "side": "w",
+      "independent_memory": "mode=from:2.F1, phase=2, direction=file",
+      "author_memory": "phase=Reduce, axis=file",
+      "independent_candidates": [
+        {
+          "uci": "b8c8",
+          "rule": "2.F4",
+          "next_memory": "mode=from:2.F1, phase=2, direction=file"
+        }
+      ],
+      "author_candidates": [
+        {
+          "uci": "b8c8",
+          "rule": "2.F4",
+          "author_label": "2.F4 Check in king opposition",
+          "next_memory": "phase=Reduce, axis=file"
+        }
+      ],
+      "successors": [
+        {
+          "uci": "b8c8",
+          "independent_rule": "2.F4",
+          "author_rule": "2.F4",
+          "author_label": "2.F4 Check in king opposition",
+          "independent_next_memory": "mode=from:2.F1, phase=2, direction=file",
+          "author_next_memory": "phase=Reduce, axis=file"
+        }
+      ],
+      "independent_gaps": [],
+      "matched": true,
+      "mismatches": []
+    },
+    {
+      "fen": "2R5/8/8/8/8/8/8/K2k4 w - - 0 1",
+      "side": "w",
+      "independent_memory": "mode=from:2.F1, phase=2, direction=file",
+      "author_memory": "phase=Reduce, axis=file",
+      "independent_candidates": [
+        {
+          "uci": "a1b2",
+          "rule": "2.F6",
+          "next_memory": "mode=from:2.F1, phase=2, direction=file"
+        }
+      ],
+      "author_candidates": [
+        {
+          "uci": "a1b2",
+          "rule": "2.F6",
+          "author_label": "2.F6 King approach",
+          "next_memory": "phase=Reduce, axis=file"
+        }
+      ],
+      "successors": [
+        {
+          "uci": "a1b2",
+          "independent_rule": "2.F6",
+          "author_rule": "2.F6",
+          "author_label": "2.F6 King approach",
+          "independent_next_memory": "mode=from:2.F1, phase=2, direction=file",
+          "author_next_memory": "phase=Reduce, axis=file"
+        }
+      ],
+      "independent_gaps": [],
+      "matched": true,
+      "mismatches": []
+    }
+  ],
+  "scope": "every legal White-to-move KRK start",
+  "complete_domain": true
+}

@@ -1,0 +1,13 @@
+{
+  "candidate_commit": "a79eb9acefdcc48540c71647daaa0be05a1648e6",
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "checker_commit": "a79eb9acefdcc48540c71647daaa0be05a1648e6",
+  "checker_sha256_lf": {
+    "tools/checks/review_version_reconciliation.py": "1bf43b50823a4e7a3559285701914941c358b89d2ff766fab3cac008dbd20f3e",
+    "tools/make_instruction_litmus.py": "bf312527dd389398aa4ac71a33484ba1da800e4a4cb380b706f541609cf241cb",
+    "tools/method_tools.py": "703df9e980e062a60464f4b08e8dfb29db72f126f069fc36560b4f3bc78cda29"
+  },
+  "result_sha256_lf": {
+    "reconciliation.json": "36e6bbcf184e6d93668651f8dc579959aaea35b96ef5c30996dc974e91812019"
+  }
+}

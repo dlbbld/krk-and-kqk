@@ -243,8 +243,7 @@ fn choices(method: Method, state: State) -> Vec<Choice> {
         })
         .collect(),
         Memory::Quarter(mut play) => {
-            let (rule, moves) = play.rule_moves(state.king, state.piece, state.black);
-            let label = rule.map(|rule| rule.label()).unwrap_or("Quick mating task");
+            let (_, label, moves) = play.labelled_moves(state.king, state.piece, state.black);
             moves
                 .into_iter()
                 .map(|movement| Choice {

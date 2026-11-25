@@ -7,6 +7,32 @@ gate's two independent reviews and actual human practice.
 
 ## Running Gemini reviews through the installed CLI
 
+### Active supervision is required
+
+Daniel's standing instruction, 2026-11-18: continuously push Gemini forward
+until the requested review is finished. The coordinator must remain active
+through independent derivation, exhaustive checks, final comparison and
+assessment, and commit and push the completed review. Do not end the turn merely
+because a background stage was launched; do not leave completed checkpoints
+waiting for Daniel to request continuation.
+
+Monitor status, tool progress, output files and process activity regularly.
+Advance each completed stage promptly after its required validation and freeze.
+When progress appears stalled, inspect the outstanding tool or computation;
+do not mistake a live process alone for useful progress. For a genuine hang,
+retain partial outputs and original logs, interrupt only the stalled operation
+as needed, and nudge or resume the same isolated context with a focused request
+to save progress and finish the next concrete deliverable. Record retries,
+interruptions and any model change. Do not repeatedly restart productive work.
+If an external blocker prevents continuation, state it explicitly rather than
+leaving an unattended run presented as active coordination.
+
+This supervision requirement preserves all isolation, immutable-stage,
+measurement-quality and method-adoption requirements below. It does not permit
+invented results, premature completion claims or exposing author material early.
+
+### CLI, models and isolation
+
 Use the installed **Antigravity CLI (`agy.exe`)** for Gemini, rather than assuming
 a command named `gemini`. Check its version, `models` inventory and supported
 effort flags before starting. Daniel's preference, updated on 2026-10-26, is

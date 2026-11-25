@@ -1,0 +1,8 @@
+{
+  "runtime_source_identity": "f22ca3c8c77ccf8d",
+  "graph_sha256_raw": "76c3d29cbe07da6cfd450b88560014a037326e6ce84ef1d3e96a05f91bc00753",
+  "legal_starts": 144508,
+  "method_states": 176756,
+  "starts_allowing_both_inversion_types": 0,
+  "maximum_inversions_in_one_game": 2
+}

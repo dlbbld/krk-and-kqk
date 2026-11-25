@@ -1,0 +1,40 @@
+after-review check for Grok's instruction-first review of KRK half-board, 2026-11-18
+check started: 2026-11-18T21:47:47Z
+reviewer cannot list /Users/claudecode: ls: /Users/claudecode: Permission denied
+grok sessions dir: ls: /Users/reviewer/.grok/sessions: No such file or directory 
+grok memtrace dir: ls: /Users/reviewer/.grok/memtrace: No such file or directory 
+grok memory clear (--all): Nothing to clear: no memory files found. 
+grok log unified.jsonl:     4338 bytes
+reviewer files in /tmp and /var/tmp:        0
+reviewer's own temp folder /var/folders/wq/p2sl0kkx70qc6n43c9548r980000gv/T/:        1 files
+top-level entries of reviewer: .CFUserTextEncoding .Trash .cargo .codex .gemini .grok .npm .rustup .zsh_history .zsh_sessions Desktop Documents Downloads Library Movies Music Pictures Public knight-follow knight-push krk-half krk-quarter round2 round3 
+  files under /Users/reviewer/gate-2026-11-18:        0
+  files under /Users/reviewer/high-level:        0
+  files under /Users/reviewer/knight-follow:        0
+  files under /Users/reviewer/knight-push:        0
+  files under /Users/reviewer/krk-half:        0
+  files under /Users/reviewer/krk-quarter:        0
+  files under /Users/reviewer/round2:        0
+  files under /Users/reviewer/round3:        0
+method-content scan (regular files; home, /tmp, /var/tmp, own temp; without Library, .rustup, .cargo/registry, .grok/bundled, .grok/docs, .codex/cache, .codex/plugins):
+(end content scan)
+name scan (krk|kqk|half-board|quarter-board|knight.follow, any case; home without Library):
+/Users/reviewer/.gemini/config/projects/ae6d3c45-079b-4802-baba-aa7597a8649b.json
+/Users/reviewer/.gemini/config/projects/b507c492-8cfa-479e-be0a-2f4f40a335c6.json
+/Users/reviewer/.gemini/config/projects/d0c9fa8d-28f5-4e65-b431-9e92ebf02b17.json
+/Users/reviewer/.gemini/config/projects/89bd711d-47cd-42f5-95ff-e2215802a362.json
+/Users/reviewer/.gemini/config/projects/66f7c605-2935-4e45-a80e-e91cc9366688.json
+/Users/reviewer/.gemini/antigravity-cli/cache/last_conversations.json
+/Users/reviewer/.codex/cache/remote_plugin_catalog/3573637503744fb4.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/skills/sites/templates/vinext-starter/package-lock.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/assets/pnpm/vinext/pnpm-lock.yaml
+/Users/reviewer/.npm/_cacache/content-v2/sha512/f8/4c/6632cb96d434b82730e90b737181e139b4c83efdea2a1e283add64d6cfcf7e24e6d91397355a6e8a016c23c26b9df7ed9acac7502d09f444ffeb4fd2c828
+(end name scan)
+grok: grok 1.0.67 (2fe064390d07)
+grok models: You are logged in with grok.com.  Default model: grok-4.7  Available models:   * grok-4.7 (default)   - grok-4.7-build-fast   - grok-4.6   - grok-4.5 
+grok sessions dir after sign-in check: session_search.sqlite 
+check ended: 2026-11-18T21:47:50Z
+
+notes:
+- Before this check (21:47Z) the files of `reviewer` left in /tmp (pilot_measure.py, krk_frozen_hashes.txt, an empty session folder and a lock folder) were archived to grok-after-method-archive/reviewer-tmp.tgz, and Grok's session folder and log to grok-state.tgz; then the session folder, the log, the workspace and the /tmp files were removed and Grok's memory cleared (nothing to clear). Grok had already removed its other /tmp files itself (game logs, a self-test log, a probe output of stage one, and the comparison sample folder of stage three); their text is in the frozen run streams.
+- The name-scan matches are the same ten files as before the run; they hold no method text (see pre-run-check.txt).

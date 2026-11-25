@@ -8,8 +8,8 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/8/8/2k1K2R w - - 0 1"]
 [StartingAxis "not chosen"]
-[Source "37070183f472de43"]
-[SourceCommit "93b68a6af78a703922cb299795ef6e9df37afca4"]
+[Source "4d241a147da76bb8"]
+[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
 [WhiteMoveCount "6"]
 [RulesCovered "1.1 1.4 2.F1 2.F4 2.F6"]
 
@@ -18,11 +18,11 @@
 1... Kb1 2. Rc8
 { [%rule 1.1] [%phase 1] The rook now separates the kings. After Black replies, choose an available playing direction and keep it. }
 2... Ka1 3. Rb8
-{ [%rule 2.F1] [%phase 2] Move the fence towards Black as far as the safe tightening permits. The held playing direction stays the same. }
+{ [%rule 2.F1] [%phase 2] Enter phase two and select file play: only a file cage exists. Tighten the file cage as far as safe tightening permits. }
 3... Ka2 4. Kd2
 { [%rule 2.F6] [%phase 2] Recompute the king approach square from the current position: c3. Step towards it while the rook holds its fence. }
 4... Ka1 5. Kc2
 { [%rule 2.F6] [%phase 2] Recompute the king approach square from the current position: c2. Step towards it while the rook holds its fence. }
 5... Ka2 6. Ra8#
-{ [%rule 2.F4] [%phase 2] The kings are in opposition. The rook moves along its rank onto Black's file to check; on the edge file this is checkmate. }
+{ [%rule 2.F4] [%phase 2] After ...Ka2, our king is on c2 and Black's king is on a2: they share rank 2 with b2 between them. This is opposition in file play. Move the rook from b8 to a8, checking on Black's edge file: mate. The two-file cage does not require the mate-trap rule. }
 1-0

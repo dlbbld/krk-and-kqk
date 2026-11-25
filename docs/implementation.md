@@ -38,7 +38,7 @@ presentation order.
 | --- | --- | --- | --- |
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 and 0.2 with moves 0.1(1)–0.1(3) / 0.2(1)–0.2(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7 (2.R5/2.F5 with manoeuvre moves (1) and (2)) |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; pending second step of 5.R2/5.F2 | 1.1–1.4, 2.1–2.3, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R4 / 4.F1–4.F4, 5.R1–5.R2 / 5.F1–5.F2 (including steps 5.R2(2) / 5.F2(2)) |
-| [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; one-shot shrink before phase three | 1.1–1.3, 2.1, 3.1–3.6, 4.1–4.2 |
+| [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; corner mate at the start; knight distance before phase three | 0.1, 1.1–1.3, 2.1–2.2, 3.1–3.5, 4.1–4.2 |
 | [KQK Knight Push (development)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
 | [KQK half-board](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
 | [KQK quarter-board](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation; pending queen step of 3.3 | 1.1–1.4, 2.1, 3.1–3.5 (including step 3.3(2)), 4.1–4.4, 5.1–5.2 |
@@ -47,6 +47,13 @@ Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
 reply. Input positions must be legal, White to move and have exactly the named
 three pieces.
+
+The written KRK half-board depth includes the rook's boundary line. The
+shared `half::cage` API retains its open-side count for existing callers,
+including experiments: written depth equals the returned count plus one.
+The edge-push boundary therefore represents written depth greater than two.
+Public phase-zero labels put the file case first; stable enum and model
+identifiers retain their original rank/file meanings.
 
 For half-board play, initialise `Play::new` once at the beginning of a game.
 Obtain `play.moves(king, rook, black)`, choose an action, and call
@@ -176,13 +183,19 @@ method-specific checkers and tests have been removed. Queen `--quarter` selects 
 geometry, outside king steps and final-cage detection. The finishing
 coordinates shared by the half-board and knight follow controllers are the cage
 lock square, support mating square and mating square. The quarter-board draft
-uses the same coordinates in its instructions. Each controller keeps
+uses the same coordinates in its instructions. Since 2026-11-23 Knight Follow
+has its own support mating square: `knight_follow::final_squares` returns the
+square two diagonal steps from the corner for both queen cage lock squares,
+while the shared table keeps the earlier squares for the frozen queen methods.
+Each controller keeps
 its own rule priorities and continuations. No controller calls another controller.
 
 For quarter-board play, initialise `Play::new` once and call
 `play.moves(king, rook, black)` once on each White turn. The call enters a remembered
 Quick task when required. 1.1 and 2.1, both named Stalemate prevention, start
-the task when corner opposition applies. Once Quick starts, the method continues it through mate, including
+the task when corner opposition applies. `play.labelled_moves` returns the
+same moves with their public label: a task move is labelled by the rule that
+started the task and its step, for example `1.1(2) Rook waiting move`. Once Quick starts, the method continues it through mate, including
 positions outside its entry geometry. It supplies the prescribed rook move:
 mate immediately from a sufficiently distant file/rank, or place the rook two
 files/ranks inward, make its one-square waiting move, and mate. Our king stays
@@ -242,57 +255,62 @@ Black reply, without rechecking phase-three entry.
 
 For KQK, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
 choose an action and call `play.advance(action)` before Black replies.
-Each action carries its next phase. The method has no phase zero since
-2026-10-27 ([record](../decisions/kqk-no-phase-zero-2026-10-27.md)); 1.1 offers
-the guarded corner mates and ends on mate.
+Each action carries its next phase. Since 2026-11-25 phase zero is the corner
+mate ([record](../decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md)):
+`Play::new` selects it when Black's king is in a corner, our king guards the
+square diagonally next to that corner and the queen can move there. It is
+checked at the start only; phases go forward.
 A 1.1 move completes phase one and queues phase two. After Black's reply,
-phase two attempts one maximum shrink with 2.1, keeping every tied smallest
-inclusive-area cage with the same corner and a guarded or unattacked queen
-destination. If no smaller cage can be made, skip phase two. 2.1 proceeds to
-phase three after Black's reply; it never repeats or restores knight distance
-as a prerequisite. Phase three's existing rules are unchanged.
+phase two is entered only if there is no target cage and the queen is not at
+knight distance. 2.1 moves the queen to knight distance, keeping a valid
+quarter cage with the same corner, and proceeds to phase three. Otherwise 2.2
+moves the queen to a rank or file next to that of Black's king, to a guarded or
+unattacked square; after Black's reply play proceeds to phase three if the
+queen is at knight distance and otherwise continues with 2.1 without
+rechecking the phase's entry condition. Phase three's rules are unchanged.
 
-The quarter cage definition is geometric. Its size includes the walls,
-and our king stays outside the whole block. 1.1 and 2.1 supply their own safety
-conditions; knight-distance moves are unattacked by Black. The six-square
-corner-knight blocks are excluded. Four-square cages remain permitted, so
-1.1 and 2.1 can mate and both have explicit mate endings. A final cage does not
-suppress an available 2.1 shrink; after phase two is completed or skipped,
-a final cage skips phase three and enters phase four.
+The quarter cage definition is geometric, and our king stays outside the whole
+block. 1.1 and 2.2 supply their own safety conditions; knight-distance moves
+are unattacked by Black. The six-square corner-knight blocks and the
+four-square block with the queen diagonally next to the corner are excluded, so
+only 0.1 and 4.2 move the queen to that square. A target cage skips phases two
+and three and enters phase four.
 
 The stateless `rule_moves` function and `moves` command inspect a starting
 position. Stateful play must call `advance` after each selected action so
-that the one-shot shrink is not restarted. The replaced K1–K3 preparation
-and its measurements remain in the historical records.
+that phase zero and the entry to phase two are not rechecked. The replaced
+one-shot shrink, the K1–K3 preparation and their measurements remain in the
+historical records.
 
 4.2 still moves the queen to the fixed mating square after our king reaches
 the support mating square. There is no global mate search or override.
 In phase three, 3.1 Corner finish applies
-when Black is in a corner and moves the queen to a cage lock square of that
-corner, without a final-cage search or a line-crossing test.
-The move establishes the final cage in every reachable phase-three corner
+when Black is in a corner and moves the queen to a queen cage lock square of that
+corner, without a target-cage search or a line-crossing test.
+The move establishes the target cage in every reachable phase-three corner
 position. 3.2 applies on an edge rank and moves the queen along its file;
 3.3 applies on an edge file and moves it along its rank. Both require knight
 distance from Black and restore it on the unique inversion destination,
-which may cross Black's rank or file. 3.4 Restore knight distance (queen not
-at knight distance) and 3.5 Follow (queen at knight distance) keep every
-permitted move to another queen square at knight distance without crossing
-Black's rank or file. Either may establish the final cage; 3.4 may, when two
-moves are available, permit a continuing move as well. A 3.4 or 3.5 move
-establishing the final cage completes phase three immediately.
+which may cross Black's rank or file. 3.4 Follow keeps every permitted queen
+move to a square at knight distance without crossing Black's rank or file,
+whether or not the queen already stands at knight distance. It may establish
+the target cage; when two moves are available, it may permit a continuing
+move as well. A 3.4 move establishing the target cage completes phase three
+immediately.
 All phase-two and phase-three moves must preserve a quarter cage.
-3.6 retains every legal king step outside the quarter cage, including steps increasing
+3.5 retains every legal king step outside the quarter cage, including steps increasing
 the distance to Black. The quarter cage's walls remain excluded.
 The 2026-11-01 split of Follow made 3.4 Restore knight distance (F4) and
-3.5 Follow (F5), and renumbered the waiting move from 3.5 (F5) to 3.6 (F6);
-the moves are unchanged.
+3.5 Follow (F5), and renumbered the waiting move from 3.5 (F5) to 3.6 (F6).
+On 2026-11-24 the two were merged again into 3.4 Follow (F4), and the waiting
+move is 3.5 (F5) again. The moves are unchanged both times.
 The 2026-10-27 inversion split renumbered former F3/F4 as F4/F5 under the earlier labels. Historical
 records and pinned experiments below retain the labels of their measured source.
 
 Phase four keeps the queen on the cage lock square. 4.1 steps along a shared
 line towards the support mating square or diagonally towards it. When the
 diagonal enters the quarter cage, 4.1 selects the straight step towards the
-target outside the cage. For White Ke8/Qd7 against Ka8, the target is b6 and
+target outside the cage. For White Ke8/Qd7 against Ka8, the target is c6 and
 the cage wall blocks Kd7, so 4.1 supplies Ke7. The controller keeps `Mate`
 throughout the approach and applies 4.2 once the king reaches the target.
 
@@ -322,7 +340,7 @@ before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
 
 The [maximum-shrink adoption](../decisions/kqk-knight-max-shrink-adopted-2026-10-27.md)
-checks the current Knight Follow controller: 176,756 reached states,
+checked the Knight Follow controller of that revision, replaced on 2026-11-25: 176,756 reached states,
 270,736 instruction-model pairs, all 144,508 starts mating and maximum 33
 White moves. Both-turn board-history checks find no third occurrence on a path.
 

@@ -33,12 +33,20 @@ presented as ready. Clearly labelled development releases follow
 Current status: **NOT READY FOR FURTHER PUBLICATION**.
 
 On 2026-10-29 Daniel removed practical tests by chess players and mandatory
-human practice as publication requirements. Present complete human-readable,
-human-understandable instructions, computationally verified for their stated
-domain. Practical usability remains untested; do not advertise easy learning,
-remembering or playing, or learner validation. Keep readability and player-burden
-review, both qualifying independent AI reviews and the remaining evidence gate.
-This narrows the claims; it does not certify a publication candidate.
+human practice as publication requirements. His final 2026-11-18 framing is:
+
+Present the three article methods as explicit, step-by-step mating procedures
+intended for human play, with computational verification of their mating
+guarantees over the stated domain. Player-usability studies are outside the
+publication scope, not an unfinished requirement. Do not require routine
+"practical usability untested" disclaimers or substitute compulsory statements
+about author testing or the absence of broader testing. Mention practical
+experience only where relevant, describing what was actually done. Reader
+feedback is welcome and may inform future revisions. Review concrete readability,
+ambiguity, calculations, memory and other player obligations; support claims
+with the appropriate evidence.
+
+Keep both qualifying independent AI reviews and the remaining evidence gate.
 
 The first independent AI review round is diagnostic, not confirmation of a
 finished method. Review the revised instructions again. Daniel permits removing

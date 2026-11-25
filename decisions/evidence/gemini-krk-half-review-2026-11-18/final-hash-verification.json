@@ -1,0 +1,10 @@
+{
+  "coordinator_verification": true,
+  "checked_commit": "2ee9b0fa126e06daa6d9b9837489e937e8b80d45",
+  "checker_at_checked_commit": "decisions/evidence/gemini-krk-half-review-2026-11-18/coordinator/verify-retained.py",
+  "environment": "Ubuntu WSL",
+  "snapshots": 22,
+  "retained_files_verified_against_HEAD": 726,
+  "cited_execution_sources_reconstructed": 658,
+  "all_hashes_match": true
+}

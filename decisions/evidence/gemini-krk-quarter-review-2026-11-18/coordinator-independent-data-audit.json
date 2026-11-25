@@ -1,0 +1,14 @@
+{
+  "coordinator_audit": true,
+  "scope": "All retained per-start records; independent python-chess legality set and exact arithmetic; not a second method implementation",
+  "python_chess_version": "1.11.2",
+  "distinct_legal_starts": 175168,
+  "complete_domain_set_equal": true,
+  "successful_starts": 175168,
+  "sum_L": 4363236,
+  "maximum_L": 36,
+  "mean_rational": "1090809/43792",
+  "failures": {},
+  "audits": {},
+  "checker_sha256_raw": "4bbf6d26792c4ce0baa2bc8f7745e23bbbb5f004dcffca58873d82d27e8086aa"
+}

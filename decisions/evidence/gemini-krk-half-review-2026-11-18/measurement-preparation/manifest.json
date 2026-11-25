@@ -1,0 +1,102 @@
+{
+  "frozen_utc": "2026-11-18T06:19:06.139071+00:00",
+  "candidate": "8cd7d8c8a512ec7efbe200151825634d2599ccd5",
+  "files": {
+    "02-measure.md": {
+      "sha256_raw": "58c8c97fb696ebdc00577b4ab8bc744f2dd6c9eaf51994b1150164a59764f1df",
+      "bytes": 5844
+    },
+    "access-implementation.md": {
+      "sha256_raw": "0cc9a581c05cf54b2f58a3f1cad87b107fc07a2d72440efa12860844e7fcf3dc",
+      "bytes": 3470
+    },
+    "access-measure.md": {
+      "sha256_raw": "dc0329c1d25b63e4f9805369807002e4276cb3b309226b9fb015e1d36ef4514b",
+      "bytes": 3579
+    },
+    "access-v2.md": {
+      "sha256_raw": "3fd690f7670c8d5dc9d6e82f2de37f6dcdc5ead149319d4cb271e1da4ab9bbd6",
+      "bytes": 3069
+    },
+    "access.md": {
+      "sha256_raw": "4d29bbf86cc3a7fe82d2e3e16a93216468ae09b2c04c73ed94355d7b9e1052b5",
+      "bytes": 2321
+    },
+    "check_games.py": {
+      "sha256_raw": "bc918895244845daca46274c338801665faeea9a75fe82fde0f9698196184b87",
+      "bytes": 13721
+    },
+    "control_output.json": {
+      "sha256_raw": "7350ec95015e85e880c6de9a3c420b8fbc4277e6164e367217f6db5c644e9bee",
+      "bytes": 10303
+    },
+    "direction_controls.md": {
+      "sha256_raw": "1b6d77cb377092386075b067352696676e8e2829c9a3a0e1b74d15b139dae754",
+      "bytes": 8683
+    },
+    "errata.md": {
+      "sha256_raw": "3e7be05ef6e04316f7ef6e1b001bf3ccd43da533d53e7629be214c9deb4c863e",
+      "bytes": 6315
+    },
+    "errata_games.md": {
+      "sha256_raw": "81f7d9c3591e21a30862f779d15dbb1b64a3c7110de5427cfb736b13db3be86f",
+      "bytes": 2762
+    },
+    "games.md": {
+      "sha256_raw": "9e596740d50086196a9e79a1ffc15697d918352f1eba931fbd92217e210a942a",
+      "bytes": 13690
+    },
+    "instructions.md": {
+      "sha256_raw": "1b3c664fcafa400bed0a2ef6a055d23080076e7feda11ca8c1c18d3177599f8a",
+      "bytes": 12457
+    },
+    "krk.py": {
+      "sha256_raw": "3380ed95bcf678cc16c955a2873bdd7fa8b1e216313db06f08e85bbd219390d1",
+      "bytes": 42562
+    },
+    "krk_v2.py": {
+      "sha256_raw": "857e8832d90fcbf0a3ee4da7c784681c000e54fd1fd0916d1b009b7e4bca120b",
+      "bytes": 33282
+    },
+    "measure-prep.md": {
+      "sha256_raw": "bf32932a6aa339ea269ee8f370fd42246f71b24025dc12edc45ec3414025ff0e",
+      "bytes": 6926
+    },
+    "measure_controls.py": {
+      "sha256_raw": "8448a6cce54ea2c9c433be7afaf7c6978b59bb342e9ebd89373ab595c8c19e55",
+      "bytes": 13483
+    },
+    "measure_full.py": {
+      "sha256_raw": "5565d2ac7f68bdc30e6da29afdd12df39e386def79f3702ed3047b0cb7162c8d",
+      "bytes": 6725
+    },
+    "measure_harness.py": {
+      "sha256_raw": "f3778f12ad77427505ff4692dac918dda2049037423f051c5669499f4b9b360d",
+      "bytes": 17518
+    },
+    "prompt.md": {
+      "sha256_raw": "bcd74f9c65a077d5638b3132658fa28583a3c8ae4d845ef2567855de775e84c7",
+      "bytes": 7088
+    },
+    "reading.md": {
+      "sha256_raw": "f238c8dedb74d2e8055f086d317c033ccfb7e4e4db9e2ba4cea39baf4b81530f",
+      "bytes": 45975
+    },
+    "replay_output.txt": {
+      "sha256_raw": "35c6a40f2fb8d29f88b35aee59dd88f63a0c1ebc94991051c84849d9c2329927",
+      "bytes": 7528
+    },
+    "run-plan.md": {
+      "sha256_raw": "9bab8c9ff59e24c99aae27e1fc251128df3ee404b76bf50c87ce87ea18684893",
+      "bytes": 5821
+    },
+    "usability.md": {
+      "sha256_raw": "5747ac9a819d3245d151108ff4752b4d5baec5354ec4bbcae225f3fd85721046",
+      "bytes": 9842
+    }
+  },
+  "inputs_verified": true,
+  "author_source_exposed": false,
+  "trace_policy": "Access/tool metadata only; model response and private reasoning omitted. Original retained privately outside repository.",
+  "private_stream_sha256": "ef5d911905e57efb6499e6f47b18701a29194e9563c2de4d12fa1db9058e995b"
+}

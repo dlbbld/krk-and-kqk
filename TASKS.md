@@ -8,6 +8,14 @@ KQK half-board, KQK quarter-board and KQK Knight Push are
 are not open tasks. Add no task for them here until the article is submitted,
 unless Daniel names the method.
 
+## Manuscript coverage of the Lean proofs
+
+Update the manuscript's verification and limitations sections to include
+full-domain mate and repetition for KRK quarter-board and KQK Knight Follow.
+Distinguish the kernel-replayed Knight Follow 31-move witness from the
+compiler-trusted universal theorems. For KRK quarter-board the theorem
+states the upper bound of 36; the graph establishes attainment.
+
 ## KRK half-board revision after the 0.6.0 checkpoint
 
 Release 0.6.0 remains the reproducible 47-move core baseline. On 2026-11-01
@@ -23,13 +31,13 @@ The [integration record](decisions/krk-half-mate-trap-integration-2026-11-01.md)
 records source-equivalence and continuation checks against the retained
 experiment, focused Rust/Python checks and the three requested 37-move PGNs.
 
-- [ ] Obtain renewed instruction-first review of the exact candidate in
-  isolated workspaces after the approved 2026-11-16 refinements and removal
-  of the quarter-board king-building rule.
-  Freeze initial derivations, games and player-burden findings before code
-  comparison. Previous reviews do not cover this change. Daniel authorized
-  development integration before that review; publication readiness remains
-  gated. Keep 0.6.0 as the baseline rather than adding a seventh method.
+Gemini and Grok have each completed an instruction-first review of all three
+article methods. Daniel accepted the milestone on 2026-11-19; the
+[six-review reconciliation](decisions/two-independent-reviews-2026-11-19.md)
+records the exact packets, descriptive exit-state caveat and reviewer-specific
+qualifications. The current instructions and runtime sources are reconciled.
+A later method change needs a scoped assessment of its effect on that evidence.
+
 - [ ] At the final publication candidate, repeat whole-method verification on
   its exact committed sources. The 2026-11-16 development candidate has fresh
   exhaustive replay, model pairing and both-turn history checks; see the
@@ -40,7 +48,40 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   errors, nonzero-clock limits and axis-switch experiments distinct; no new
   recovery playing instruction has been adopted.
 
+## Knight Follow support mating square, 2026-11-23
+
+Daniel adopted one support mating square per corner for KQK Knight Follow;
+see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+
+- [ ] Independent AI review of the changed Knight Follow instructions.
+  Gemini's and Grok's completed reviews cover the finishing table before
+  this change. Daniel stated on 2026-11-23 that this review is still to come.
+  It also has to cover the merge of 3.4 Restore knight distance and 3.5
+  Follow into 3.4 Follow, decided by Daniel on 2026-11-24; see the
+  [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
+  It also has to cover the corner mate of phase zero, the changed valid
+  quarter cage and the new phase two, adopted by Daniel on 2026-11-25; see
+  the [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
+- [ ] Windows build of the Knight Follow method book PDF, if one is wanted:
+  the HTML was revised on 2026-11-25 on the iMac.
+
 ## Existing publication and method work
+
+- [ ] In the KRK half-board paper, distinguish two contributions. First,
+  describe how the familiar rook fence, king opposition and checking advance
+  become an explicit procedure covering every legal White-to-move start,
+  including blocked builds and corner stalemates. Compare earlier teaching
+  instructions before claiming that this degree of coverage is new. Second,
+  explain Daniel's check with mate trap and its measured improvement over
+  the fixed-direction 0.6.0 core, which could tighten directly and used
+  opposition for its checking advance. Across 175,168 starts with a zero
+  halfmove clock, the maximum fell from 47 White moves to 37 with the
+  depth-restricted mate-trap check. That saves ten moves in the worst case
+  and increases the margin to fifty from three moves to thirteen. Attribute
+  the figures to these specific procedures. Check historical sources for
+  precedents for the motif and for its use as a systematic playing rule.
+  [Controlled comparison](decisions/krk-half-edge-push-2026-11-01.md)
+  and [adopted-method verification](decisions/approved-method-refinements-2026-11-16.md).
 
 - [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
   quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since
@@ -48,9 +89,12 @@ experiment, focused Rust/Python checks and the three requested 37-move PGNs.
   fresh measured figures for these three methods, and the verification framework is in
   the same article. Its open items are listed there:
   author details, verified references and the novelty comparison, final
-  candidate figures and archive DOI, two qualifying independent reviews per
-  method, and the AI-assistance disclosure. The draft is not a submission
+  candidate figures and archive DOI, the per-method review citations with
+  reviewed-version reconciliation, and the AI-assistance disclosure. The draft is not a submission
   candidate.
+- [ ] A separate e-mail address for publishing is needed (recorded by Daniel
+  on 2026-11-24). Set it up before the author contact is entered in the
+  paper, an archival deposit or a submission.
 
 ## Remaining review wording
 
@@ -64,13 +108,12 @@ The [illustrated companions](docs/methods/illustrated/README.md) now provide
 visual overviews, phase/rule-labelled walkthroughs and exceptional entry cases
 for all six methods.
 The half-board walkthrough shows the changing king approach square and the
-waiting rook's inward step. These are explanatory materials, not practical
-usability trials.
-- [ ] Obtain renewed instruction-first review of KRK quarter-board's explicit
-  corner-mating task adopted on 2026-10-30. It replaces delegated tactical
-  solving while keeping the calls in rules 1.1 and 2.1 and forward-only phases.
-  Technical verification and illustrated examples accompany the implementation;
-  this does not establish practical usability or clear the publication gate.
+waiting rook's inward step. These materials explain the playing instructions.
+The renewed instruction-first reviews of KRK quarter-board's explicit
+corner-mating task are complete through
+[Gemini](decisions/gemini-krk-quarter-review-2026-11-18.md) and
+[Grok](decisions/grok-krk-quarter-review-2026-11-18.md). Final-candidate
+reconciliation remains part of the publication gate.
 
 ## Manuscript work preserved from the previous review exchange
 
