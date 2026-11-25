@@ -127,6 +127,7 @@ A cloud Linux machine with 4 cores and 16 GB of memory, Lean 4.36.0.
 | build | time | peak memory |
 | --- | --- | --- |
 | `lake build Theorem`, modules compiled first | 24 s | not measured |
+| `lake build Theorem`, without compiling the modules first | 1,310 s | 0.6 GB |
 | `lake build Kernel`, the count of 175,168 by the kernel alone | 121 s | 13.2 GB |
 
 The kernel-only run settles the open question of the earlier probe. The
@@ -147,7 +148,9 @@ kernel-only proof is out of reach. Other forms may exist; see below.
   (Ka1, Rc1 against Kb3). The theorem states only the upper bound.
 - **The other methods.** Only KRK half-board is covered.
 - **Windows.** The build compiles the Lean modules to a shared library
-  (`precompileModules`). This was run on Linux only.
+  (`precompileModules`). This was run on Linux only. If it fails elsewhere,
+  remove the `precompileModules` line from [lakefile.toml](lakefile.toml):
+  the same proof then builds in about 22 minutes, as measured above.
 
 ## How to run it
 
