@@ -1,5 +1,6 @@
 name = "proof"
-defaultTargets = ["Probe", "Native", "Theorem", "HistoryTheorem", "HalfWitness", "QuarterTheorem"]
+defaultTargets = ["Probe", "Native", "Theorem", "HistoryTheorem", "HalfWitness", "QuarterTheorem",
+  "KnightFollowTheorem", "KnightFollowHistoryTheorem", "KnightFollowWitness"]
 
 [[lean_lib]]
 name = "Probe"
@@ -12,7 +13,7 @@ name = "Kernel"
 
 [[lean_lib]]
 name = "Krk"
-roots = ["Chess", "Method", "Game", "Table", "History", "QuarterFinish"]
+roots = ["Chess", "Method", "Game", "Table", "History", "QuarterFinish", "KqkChess", "KnightFollow", "KnightFollowGame", "KnightFollowHistory"]
 precompileModules = true
 
 [[lean_lib]]
@@ -35,3 +36,21 @@ name = "Stats"
 
 [[lean_lib]]
 name = "Dump"
+
+[[lean_lib]]
+name = "KnightFollowStats"
+
+[[lean_lib]]
+name = "KnightFollowDump"
+
+[[lean_lib]]
+name = "KnightFollowTheorem"
+
+[[lean_lib]]
+name = "KnightFollowHistoryCertificate"
+
+[[lean_lib]]
+name = "KnightFollowHistoryTheorem"
+
+[[lean_lib]]
+name = "KnightFollowWitness"

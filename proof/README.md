@@ -1,9 +1,10 @@
-# Lean verification of the KRK methods
+# Lean verification of the KRK methods and KQK Knight Follow
 
 **Development draft, Lean 4.36.0.** The paper reports the half-board result
 at source commit `b23eb4f2`. The initial [review](#review) covered the
 earlier mating proof at `63c1ec4`. Quarter-board verification starts with
-the finishing phase.
+the finishing phase. The [Knight Follow proof](#kqk-knight-follow) was added
+on 2026-11-25 and has not been reviewed.
 
 Daniel asked whether the KRK half-board mating guarantee can also be proved
 in a proof system, as an independent backup to the exhaustive graph check.
@@ -81,6 +82,129 @@ A clean native Windows build of the pinned source passed with Lean 4.36.0.
 Two rejection checks used a disposable copy: replacing every history height
 by zero made the repetition certificate fail, and changing the witness's
 last move from g7h7 to g7g6 made the kernel reject the replay.
+
+## KQK Knight Follow
+
+Three theorems, for every legal position of king and queen against king
+with White to move. There are 144,508 such positions; the theorem
+`legal_start_count` states this number.
+
+- **Mate within 31.** `knight_follow_mates` in
+  [KnightFollowTheorem.lean](KnightFollowTheorem.lean): every game in which
+  White plays moves the instructions permit and Black plays any legal move
+  ends in checkmate within 31 White moves. `wins` has the same meaning as
+  for half-board, with the queen in place of the rook: a permitted move must
+  be legal, and must mate or leave Black unable to capture the queen and not
+  stalemated.
+- **No threefold repetition.** `knight_follow_no_threefold` in
+  [KnightFollowHistoryTheorem.lean](KnightFollowHistoryTheorem.lean): on one
+  game, three visits cannot all have the same pieces and side to move. The
+  technique is that of the half-board history proof. Here a game has two
+  stages: before the first knight-distance move of 2.1, and from then on.
+  Within one stage every half-move lowers a height that depends only on the
+  pieces, the side to move and the stage, so a position occurs at most once
+  per stage.
+- **31 is reached.** `knight_follow_attains_31` in
+  [KnightFollowWitness.lean](KnightFollowWitness.lean) replays all 61
+  half-moves of a game from Kb1/Qa1 against Kd2, ending with 31.Qb7#. The
+  kernel checks it without a native computation axiom.
+
+The first two theorems each depend on one `native_decide` axiom, as the
+half-board theorems do.
+
+| file | holds |
+| --- | --- |
+| [KqkChess.lean](KqkChess.lean) | the chess rules for king and queen against king |
+| [KnightFollow.lean](KnightFollow.lean) | the method, rules 0.1 to 4.2, as the list of permitted moves in each state |
+| [KnightFollowGame.lean](KnightFollowGame.lean) | `wins`, the numbering of states, `sound`, the table and its check |
+| [KnightFollowTheorem.lean](KnightFollowTheorem.lean) | the count of starts and the mating theorem |
+| [KnightFollowHistory.lean](KnightFollowHistory.lean), [KnightFollowHistoryCertificate.lean](KnightFollowHistoryCertificate.lean), [KnightFollowHistoryTheorem.lean](KnightFollowHistoryTheorem.lean) | the repetition certificate, its run, and the theorem |
+| [KnightFollowWitness.lean](KnightFollowWitness.lean) | the 31-move game |
+| [KnightFollowStats.lean](KnightFollowStats.lean), [KnightFollowDump.lean](KnightFollowDump.lean) | diagnostics: figures, a longest game, and files for the comparison |
+| [compare_reachable.py](compare_reachable.py) | comparison with the project's exported graph, by play and without state labels |
+
+### How the method was written down
+
+[KnightFollow.lean](KnightFollow.lean) was written from
+[the instructions](../docs/methods/kqk-knight-follow-method.md) as they
+stand at commit `ce12aaf`; the file was last changed in `6a5c90e`. The
+session that wrote it had not read the Rust controller for Knight Follow.
+
+A state is a position and one of eight memories: the start, and where the
+last rule said to continue (after 1.1, 1.2, 1.3, 2.1 and 2.2, at 3.1, at
+4.1). Proceeding to a phase checks its entry condition and otherwise goes on
+to the next phase, as the text says.
+
+Where the text leaves a case open, the Lean method supplies no move there,
+so the proved theorem shows these cases never arise:
+
+- A prescribed move that is not a legal chess move is not repaired.
+- A rule whose condition holds must supply its move; play does not fall
+  through to the next rule.
+- 2.1, 2.2, 3.4 and 3.5 need a valid quarter cage, and phase four needs a
+  target cage.
+- Resuming at 1.1 needs a position without a valid quarter cage.
+- 3.1 and the straight step of 4.1 are marked as allowing exactly one move.
+  They supply a move only when exactly one fits.
+- A move the text calls mate has no continuation.
+
+The Lean method was not adjusted after its first run. It proved the mating
+theorem as first written. The first stage split tried for the repetition
+certificate passed.
+
+### Comparison with the project's graph
+
+After the theorems were built, the Lean table and moves were compared with
+the graph exported by `kqk_daniel --knight-follow graph`, build identity
+`c2ae5cb5aed561e8`. These are readings from one run on 2026-11-25, not
+recorded measurements.
+
+[compare_reachable.py](compare_reachable.py) uses no state labels. It pairs
+each legal start of the graph with the Lean start on the same board. A pair
+must agree in its move count and its set of White moves and Black replies;
+the states after each move and reply form the next pairs.
+
+| | project graph | Lean |
+| --- | --- | --- |
+| legal starts | 144,508 | 144,508 |
+| longest line, White moves | 31 | 31 |
+| starts with the longest line | | 64 |
+| sum of longest lines over starts | 2,078,428 | 2,078,428 |
+| nodes, edges | 195,172 and 1,775,312 | |
+| pairs compared | | 288,744, with 2,086,912 edges |
+| graph nodes in a pair | | all 195,172 |
+| differences | | 0 |
+
+The script ends with negative controls: one move count lowered and one edge
+removed, for a start state and for a later state. All four alterations are
+reported. Run on the half-board files, the same script compares 313,336
+pairs without a difference, the number the label-based half-board script
+reports.
+
+### What it does not cover
+
+- Reading the Lean definitions against the instructions is a judgment, and
+  only the session that wrote them has done it. The graph comparison
+  supports them, but both sides could share a misreading.
+- The starred claims of 3.2, 3.3 and the first case of 4.1 are not checked
+  separately: those rules name a single destination by construction or by
+  the legality test.
+- The other three queen methods are not covered.
+
+## The quarter-board finish, checked again
+
+On 2026-11-25 the session that wrote the Knight Follow proof read
+[QuarterFinish.lean](QuarterFinish.lean) and
+[QuarterTheorem.lean](QuarterTheorem.lean) against the quarter-board
+definitions and phase five, and rebuilt them on Linux. It found nothing to
+correct. The quarter cage, the valid cage, the lock squares and the target
+cage match the text, and so do 5.R1, 5.R2, 5.F1 and 5.F2. The 16 targets are
+the two Black king squares for each of four corners and two directions, for
+example Kb3/Rc2 against Kb1 with the finish Rc3, Ka1, Rc1#.
+
+Two alterations in a scratch copy were rejected as they should be. With the
+waiting move sent to the other square on its line, 8 of the 16 targets fail.
+With the mating move taken along the other line, all 16 fail.
 
 ## The files for the original mating proof
 
@@ -184,6 +308,9 @@ A cloud Linux machine with 4 cores and 16 GB of memory, Lean 4.36.0.
 | `lake build Theorem`, modules compiled first | 24 s | not measured |
 | `lake build Theorem`, without compiling the modules first | 1,310 s | 0.6 GB |
 | `lake build Kernel`, the count of 175,168 by the kernel alone | 121 s | 13.2 GB |
+| `lake build KnightFollowTheorem`, modules compiled first | 58 s | not measured |
+| the Knight Follow repetition certificate | 56 s | not measured |
+| clean `lake build`, all default targets | 66 s | not measured |
 
 The kernel-only run settles the open question of the earlier probe. The
 kernel needed two minutes and 13 GB to evaluate one legality test on
@@ -200,8 +327,9 @@ kernel-only proof is out of reach. Other forms may exist; see below.
   clock of zero.
 - **Castling rights.** Starts in which White may still castle are outside
   the domain.
-- **The other methods.** The full-domain mating theorem covers half-board.
-  Quarter-board has a theorem for its target-cage finish.
+- **The other methods.** Full-domain mating theorems cover KRK half-board
+  and KQK Knight Follow. KRK quarter-board has a theorem for its target-cage
+  finish. The other three queen methods have none.
 
 The build compiles the Lean modules to a shared library
 (`precompileModules`). The earlier 22-minute fallback timing was for
@@ -250,7 +378,16 @@ lake build
 ```
 
 builds the count, mating, repetition, sharpness and quarter-board finishing
-theorems. It prints the axiom dependencies of the main results.
+theorems, and the three Knight Follow theorems. It prints the axiom
+dependencies of the main results.
+
+```
+lake build KnightFollowStats
+```
+
+prints the Knight Follow figures and a longest game.
+`lake build KnightFollowDump` writes the files for
+[compare_reachable.py](compare_reachable.py); the usage is at its top.
 
 ```
 lake build Stats
