@@ -8,14 +8,13 @@ KQK half-board, KQK quarter-board and KQK Knight Push are
 are not open tasks. Add no task for them here until the article is submitted,
 unless Daniel names the method.
 
-## KRK quarter-board Lean proof
+## Manuscript coverage of the Lean proofs
 
-Phase five is proved for all 16 legal target cages. Formalise the corner
-mating task and phases one through four from the written instructions,
-including the continuations after each manoeuvre. Connect them to the
-finishing theorem and check the mating bound and repetition from all
-175,168 legal White-to-move starts without castling rights. Compare the
-resulting reachable moves, replies and continuations with the Rust graph.
+Update the manuscript's verification and limitations sections to include
+full-domain mate and repetition for KRK quarter-board and KQK Knight Follow.
+Distinguish the kernel-replayed Knight Follow 31-move witness from the
+compiler-trusted universal theorems. For KRK quarter-board the theorem
+states the upper bound of 36; the graph establishes attainment.
 
 ## KRK half-board revision after the 0.6.0 checkpoint
 

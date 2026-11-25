@@ -171,8 +171,9 @@ existing measurement policy requires reproducible source identities and
 preservation of cited commits; see [Project DNA](../PROJECT_DNA.md).
 
 The graph checks are finite-domain computational verification. A separate
-[Lean formalisation](../proof/README.md) establishes the exact KRK half-board
-bound and excludes threefold repetition, trusting compiled evaluation for its
-exhaustive certificates. Its quarter-board theorem covers the target-cage
-finish. The reading of the natural-language instructions remains part of
-the justification for each model.
+[Lean formalisation](../proof/README.md) proves mating bounds of 37, 36
+and 31 White moves for KRK half-board, KRK quarter-board and KQK Knight
+Follow, respectively. For each method it excludes three occurrences of
+the same position on one permitted game. The exhaustive certificates trust
+compiled evaluation. The reading of the natural-language instructions remains
+part of the justification for each model.

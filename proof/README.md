@@ -2,9 +2,10 @@
 
 **Development draft, Lean 4.36.0.** The paper reports the half-board result
 at source commit `b23eb4f2`. The initial [review](#review) covered the
-earlier mating proof at `63c1ec4`. Quarter-board verification starts with
-the finishing phase. The [Knight Follow proof](#kqk-knight-follow) was added
-on 2026-11-25 and has not been reviewed.
+earlier mating proof at `63c1ec4`. All three article methods have a mating
+theorem and a theorem excluding threefold repetition over their full starting
+domains. The [Knight Follow proof](#kqk-knight-follow) at `9c0945cd` has
+also been read against its written instructions and independently rerun.
 
 Daniel asked whether the KRK half-board mating guarantee can also be proved
 in a proof system, as an independent backup to the exhaustive graph check.
@@ -75,13 +76,33 @@ through the waiting move. [QuarterTheorem.lean](QuarterTheorem.lean)
 counts 16 legal target-cage starts and proves mate in one or two White
 moves from every one. The certificate checks the waiting move's uniqueness
 and legality, rook safety, the existence of a Black reply and mate after
-every reply. Reaching a target cage or an earlier prescribed mate from
-other starts remains open for the quarter-board formalisation.
+every reply. The full quarter-board result below connects the earlier phases.
 
 A clean native Windows build of the pinned source passed with Lean 4.36.0.
 Two rejection checks used a disposable copy: replacing every history height
 by zero made the repetition certificate fail, and changing the witness's
 last move from g7h7 to g7g6 made the kernel reject the replay.
+
+## Full KRK quarter-board proof
+
+[QuarterMethod.lean](QuarterMethod.lean) implements phases one through five
+and the corner mating task. It retains the second step of the king-and-rook
+shrink and both lock squares through the corner and axis selected for phase
+four. The final phase uses the same mating and waiting moves as the
+target-cage theorem.
+
+[QuarterFullTheorem.lean](QuarterFullTheorem.lean) proves mate within
+36 White moves and excludes threefold repetition from all 175,168 legal
+starts. A repetition compares the board and the player to move, including
+the initial position. The certificate gives each such position two possible
+heights, one for the corner waiting step or prescribed final mate and one
+for other continuations. Each half-move strictly lowers the height. Three
+visits to the same position would give two visits with the same height.
+The mating proof separately checks legality, nonempty choices, safety of
+the rook, every Black reply and a decreasing White-move bound.
+
+Both theorems use the compiled certificate at source `b2720ccf`.
+See the [reproduction record](../decisions/krk-quarter-lean-full-2026-11-25.md).
 
 ## KQK Knight Follow
 
@@ -99,8 +120,9 @@ with White to move. There are 144,508 such positions; the theorem
 - **No threefold repetition.** `knight_follow_no_threefold` in
   [KnightFollowHistoryTheorem.lean](KnightFollowHistoryTheorem.lean): on one
   game, three visits cannot all have the same pieces and side to move. The
-  technique is that of the half-board history proof. Here a game has two
-  stages: before the first knight-distance move of 2.1, and from then on.
+  technique is that of the half-board history proof. The later stage begins
+  with a move carrying a continuation to phase three, within phase three
+  or in phase four. A game can skip 2.1 and enter that stage directly.
   Within one stage every half-move lowers a height that depends only on the
   pieces, the side to move and the stage, so a position occurs at most once
   per stage.
@@ -327,9 +349,8 @@ kernel-only proof is out of reach. Other forms may exist; see below.
   clock of zero.
 - **Castling rights.** Starts in which White may still castle are outside
   the domain.
-- **The other methods.** Full-domain mating theorems cover KRK half-board
-  and KQK Knight Follow. KRK quarter-board has a theorem for its target-cage
-  finish. The other three queen methods have none.
+- **The other methods.** The full-domain theorems cover the three article
+  methods. The three frozen queen variants are outside their scope.
 
 The build compiles the Lean modules to a shared library
 (`precompileModules`). The earlier 22-minute fallback timing was for
@@ -377,9 +398,9 @@ In this directory:
 lake build
 ```
 
-builds the count, mating, repetition, sharpness and quarter-board finishing
-theorems, and the three Knight Follow theorems. It prints the axiom
-dependencies of the main results.
+builds all three full-domain mating and repetition proofs, the half-board
+and Knight Follow sharpness witnesses, and the quarter-board target-cage
+theorem. It prints the axiom dependencies of the main results.
 
 ```
 lake build KnightFollowStats
