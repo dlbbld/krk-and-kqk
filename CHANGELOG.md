@@ -1,6 +1,39 @@
 # Changelog
 
-## Unreleased development work
+## 0.8.0 — Knight-follow and lean proofs — 2026-11-25
+
+This is a development release. It collects the revised KQK Knight Follow
+method, the Lean proofs for the three article methods, the reviews and
+teaching material written since 0.7.0, and the current paper draft. It is
+not cleared for scientific publication and creates no archival deposit.
+
+- KQK Knight Follow now begins with a corner mate as phase zero and brings
+  the queen to knight distance in phase two; it uses one support mating
+  square per corner and one rule, 3.4 Follow, for following. All 144,508
+  legal starts mate; the longest game is 31 White moves, one fewer than in
+  0.7.0. The entries below give each change and its adoption record.
+- Lean 4 proofs, in [proof/](proof/README.md), for KRK half-board, KRK
+  quarter-board and KQK Knight Follow. For each method and every legal
+  White-to-move start, every game played by the written rules ends in
+  checkmate within 37, 36 and 31 White moves respectively, and no game
+  reaches the same position three times. Games replayed by Lean's kernel
+  show that 37 and 31 are reached; for quarter-board, that 36 is reached is
+  a result of the program's graph. The theorems over all starts trust Lean's
+  compiler in addition to its kernel. The Lean rules were written from the
+  instructions and agree with the program's exported graph on every
+  reachable state: the same moves, replies, continuations and move counts.
+  The paper reports the half-board proof; its coverage of the other two is
+  an open task.
+- Both KRK methods state that the starting position has no castling rights.
+- The one-time instruction printout is retired; the paper's appendices carry
+  the instructions.
+- The generated-example inventory of KRK half-board no longer counts the two
+  method-book games, which `tests/test_krk_half_method_book.py` checks
+  against the book. The complete Python suite passes again.
+- Fresh candidate verification is recorded in
+  [the release record](decisions/release-0.8.0-verification.md).
+
+### Changes since 0.7.0
 
 - KQK Knight Follow, 2026-11-25: phase zero is back as the **corner mate**
   (0.1): with Black's king in a corner, the queen moves to the square

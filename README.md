@@ -53,7 +53,7 @@ whole written material without program or results and compares its result
 files with the author's graph; it is a development check, defined for KRK
 half-board so far.
 
-Current release: [0.7.0 — Three article methods, refined instructions](CHANGELOG.md#070--three-article-methods-refined-instructions--2026-11-16), a development release.
+Current release: [0.8.0 — Knight-follow and lean proofs](CHANGELOG.md#080--knight-follow-and-lean-proofs--2026-11-25), a development release.
 
 | Method | Playing instructions | Implementation |
 | --- | --- | --- |
@@ -178,11 +178,15 @@ published example game. It needs a clean, committed checkout and writes only
 to `target/live/`: each run uses a fresh directory under `target/live/runs/`,
 so it can be repeated. `--list` prints the check names that `--only` accepts.
 
-**Release 0.7.0 verification:** the
+**Release 0.8.0 verification:** the
+[release verification record](decisions/release-0.8.0-verification.md) records
+the fresh checks of the versioned candidate. This development release does
+not certify scientific publication readiness.
+
+**Historical release 0.7.0 verification:** the
 [release verification record](decisions/release-0.7.0-verification.md) records
 141 Rust tests, 131 Python tests, seven complete graph checks,
-2,800 sample games and 34 live checks passing for the versioned candidate. This development release does
-not certify scientific publication readiness.
+2,800 sample games and 34 live checks passing for the versioned candidate.
 
 **Historical release 0.6.0 verification:** the
 [release verification record](decisions/release-0.6.0-verification.md) pins the
