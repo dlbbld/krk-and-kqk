@@ -41,7 +41,7 @@ In the rank game both 9…Kf8 and 9…Kh8 leave four White moves. The main line 
 
 The construction lessons come before the teaching game. At the start of the game, the reader can see why White can go straight to rank play. From one starting position the reader sees a move to a king-free edge file followed by a direct build, a route through a corner, and a continuation in which the cage takes four White moves. Their rarity is the reason to give them space. A player who remembers only how to shrink a cage could otherwise be stranded before the familiar procedure begins. The corner-start lessons show why White first prepares the rook waiting move, then waits, and only then gives mate.
 
-The practice diagrams let the reader choose moves from unmarked boards before turning to the worked answers. The file-play appendix is deliberate. Transposing a rank position mentally is hard for some readers, including Daniel. The vertical fence, the instructions in file language and the complete transposed game let those readers practise the same procedure directly. [Annotated file game](../examples/krk-half-method-book-file-game.pgn)
+The practice diagrams let the reader choose moves from unmarked boards before turning to the worked answers. The file-play appendix is deliberate. Transposing a rank position mentally is hard for some readers. The vertical fence, the instructions in file language and the complete transposed game let those readers practise the same procedure directly. [Annotated file game](../examples/krk-half-method-book-file-game.pgn)
 
 ## The historical comparison
 

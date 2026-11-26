@@ -2,6 +2,16 @@
 
 ## Unreleased development work
 
+- Repository organisation, 2026-11-26: the README leads with the three
+  article methods, and a [research record index](decisions/README.md)
+  separates the evidence used in the paper from the development history.
+  The dated decision log moved from `PROJECT_DNA.md`, now a short summary, to
+  [decisions/development/project-decisions.md](decisions/development/project-decisions.md).
+  Processed correspondence in the review exchange, the records of the
+  retired protocol harness under `tests/` and three unused tools
+  (`atomic_publish.py`, `check_brief_claims.py` and
+  `build_playing_instructions_pdf.py`) were removed. No method, controller
+  or measurement changed.
 - Independent review, 2026-11-26: Grok 4.7 reviewed KQK Knight Follow
   instruction-first on the text changed between 2026-11-23 and 2026-11-26,
   from the request and the instructions alone. Its own program mates from
