@@ -83,5 +83,43 @@ fail, so the case Grok named no longer exists in the text.
   (before both changes: `14dca935…afc6`). The paper's appendix C was
   regenerated and the paper PDF rebuilt.
 
+## Companion
+
+Daniel asked on 2026-11-26 to update the illustrated companion for the
+review's findings. Grok had replayed all 13 annotated games of the packet
+without a wrong move or rule label and named two misleading items, two
+captions and four gaps in coverage. Changed:
+
+- The second overview caption began "No queen rule supplies a move", while
+  the picture shows the position after 4. Ke1 Kd4, where the queen can
+  follow. It now reads: "No queen rule supplied a move, so Ke1 waited outside
+  the cage. Black has replied, and the queen can follow again."
+- The legend promised rings once the queen is on its cage lock square, but
+  the corner-mate diagram of phase zero has none. The diagram stays as it
+  is; the legend now says that the diagram of a mating move has no target
+  rings, whether it shows the position before or after the move.
+- Game 1, move 7 adds: "An inversion may change the corner; a following move
+  of 3.4 keeps it."
+- The longest defence adds: "Where two choices both keep this length, the
+  game plays one of them."
+- Five short entry cases are added. Four use new annotated games; all moves
+  and rule labels are replayed against the controller.
+
+| Entry case | Start | Line |
+| --- | --- | --- |
+| 1.1: a building square next to both kings | White king c6, queen d2, Black king c8 | 1. Qd7+ Kb8 2. Qb7# |
+| 1.2: Black's reply completes the cage (existing game) | White king b1, queen d7, Black king c3 | 1. Qh3+ Kb4, then 2.1 |
+| 1.2: Black's reply leaves no cage | the same start | 1. Qh3+ Kd2 2. Qc8, 1.1; mate on move 10 |
+| 3.1: the corner finish where knight distance would stalemate | White king e4, queen e3, Black king g2 | 1. Qf4 Kh1 2. Qg4, 3.1; mate on move 4 |
+| 3.4: a following move can enlarge the cage | White king e8, queen c4, Black king b6 | 1. Qd5, from 15 to 16 squares; mate on move 5 |
+
+The companion still shows a selection. Rule 3.2 is not illustrated in it,
+and the remaining games of the checked collection are not shown.
+The review packet contains every annotated Knight Follow game of the
+collection, so the reviewer saw more games than the companion shows.
+
+The guides check replays 62 illustrated games with 546 White choices against
+the current controller.
+
 The frozen outputs of the review are on the iMac in
 `/Users/claudecode/review-high-level/kqk-knight-follow-2026-11-25/`.

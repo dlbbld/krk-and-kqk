@@ -1,0 +1,23 @@
+[Event "Knight Follow: 3.1 goes to the cage lock square where knight distance would stalemate"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.26"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4K3/4Q3/6k1/8 w - - 0 1"]
+[SetUp "1"]
+[Source "c2ae5cb5aed561e8"]
+[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[WhiteMoveCount "4"]
+[RulesCovered "3.4 3.1 4.1 4.2"]
+
+{ Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
+1. Qf4
+{ [%rule 3.4] [%phase 3] There is a valid quarter cage with corner h1, and the queen e3 is at knight distance from Black's king g2: phases one and two are skipped. Follow with Qf4, again at knight distance, keeping a valid quarter cage with corner h1. Black replies ...Kh1; Kg1 and Kh3 are also legal. }
+1... Kh1 2. Qg4
+{ [%rule 3.1] [%phase 3] Black's king is in the corner h1. The two squares at knight distance from it, f2 and g3, are a knight's move from the corner. A queen there would leave Black without a legal move: stalemate. Such a block is not a valid quarter cage, so no following move goes there. 3.1 is checked first and gives the move: the queen goes to a queen cage lock square of h1. From f4 it can reach g4. This creates the target cage; Black's only reply is Kh2. After it, continue with 4.1. }
+2... Kh2 3. Kf3
+{ [%rule 4.1] [%phase 4] The table row of g4 gives the support mating square f3 and the mating square g2. Our king e4 shares neither rank nor file with f3: step diagonally onto it. f3 is outside the quarter cage. }
+3... Kh1 4. Qg2#
+{ [%rule 4.2] [%phase 4] Our king is on the support mating square and guards g2. Move the queen to the mating square g2: checkmate. }
+1-0

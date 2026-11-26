@@ -13,6 +13,17 @@
   changes; the instruction excerpt and the paper's appendix C do. The
   document model and the Lean rules follow the shorter 4.1. See the
   [adoption record](decisions/kqk-knight-follow-wording-after-grok-2026-11-26.md).
+- KQK Knight Follow companion, 2026-11-26, after the same review, requested
+  by Daniel. The second overview caption describes the position shown, after
+  the king's waiting move and Black's reply. The legend says that the
+  diagram of a mating move has no rings, also when it shows the position
+  before the move. Game 1, move 7 says that an inversion may change the
+  corner and a 3.4 move keeps it; the longest defence says that it plays one
+  of the choices where two keep the length. Five short entry cases are
+  added, four with new games: a building move to a square next to both
+  kings, both replies to one 1.2 move, the corner finish 3.1 where knight
+  distance would stalemate, and a following move that enlarges the cage.
+  The guides check replays 62 illustrated games with 546 White choices.
 
 ## 0.8.0 — Knight-follow and lean proofs — 2026-11-25
 

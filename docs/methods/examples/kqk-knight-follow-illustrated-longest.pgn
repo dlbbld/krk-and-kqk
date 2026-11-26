@@ -12,7 +12,7 @@
 [RulesCovered "1.3 1.1 3.5 3.4 4.1 4.2"]
 
 1. Qh1
-{ [%rule 1.3] [%phase 1] Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 31, the longest game the method permits. }
+{ [%rule 1.3] [%phase 1] Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. Where two choices both keep this length, the game plays one of them. It ends on move 31, the longest game the method permits. }
 1... Kd3 2. Qg2
 { [%rule 1.1] [%phase 1] From the corner the queen can build. Qg2 makes a valid quarter cage with corner a8: files a to g and ranks 2 to 8, with Black inside and our king outside on the first rank. g2 is not attacked by Black's king. Qb1+, Qb7, Qc1, Qc6 and Qh2 are also permitted. }
 2... Ke3 3. Kb1

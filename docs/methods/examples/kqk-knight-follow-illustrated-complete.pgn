@@ -26,7 +26,7 @@
 5... Kc5 6. Qa4
 { [%rule 3.4] [%phase 3] Our queen b3 is at knight distance from Black's king c5. Follow with Qa4, keeping knight distance and a valid cage with corner h8. Black replies ...Kb6, leaving the queen at knight distance on the a-file. }
 6... Kb6 7. Qc4
-{ [%rule 3.3] [%phase 3] Invert from the edge file. Move the queen from a4 along its rank to c4, again at knight distance from Black's king b6. The valid cage changes corner from h8 to a8. Black replies ...Ka7. }
+{ [%rule 3.3] [%phase 3] Invert from the edge file. Move the queen from a4 along its rank to c4, again at knight distance from Black's king b6. The valid cage changes corner from h8 to a8. An inversion may change the corner; a following move of 3.4 keeps it. Black replies ...Ka7. }
 7... Ka7 8. Qc6
 { [%rule 3.4] [%phase 3] Black has moved out of knight distance. Follow with Qc6, back to knight distance, keeping a valid cage with corner a8. This does not yet make the target cage; Qb5 is also permitted and would make it at once. Black replies ...Kb8. }
 8... Kb8 9. Qd7

@@ -83,7 +83,8 @@ cage preparation, soft red rings mark both fixed cage lock squares. Retain
 them before the rook waiting move, showing both pieces on their lock squares;
 omit them in mating diagrams. All boards keep White at the
 bottom. In Knight Follow, the same soft red rings mark the occupied queen cage lock
-square and the king support mating square; mating diagrams omit both rings.
+square and the king support mating square; the diagram of a mating move omits
+both rings, whether it shows the position before or after the move.
 The captions always state Black's reply and distinguish a mating task
 from the ordinary phase rules.
 
@@ -130,8 +131,10 @@ essential king waiting move: no queen rule supplies a move. The queen then
 follows, inverts from the a-file on move 7, returns to knight distance on
 move 8 and follows to the target cage on move 9. The king's final route
 e1-d2-c3-c4-c5-c6 has two diagonal steps followed by three straight steps to
-the fixed support mating square. Two short entry examples show the corner
-mate of phase zero and rule 2.2; the other PGNs remain in the checked
+the fixed support mating square. Seven short entry examples show the corner
+mate of phase zero, a building move next to both kings, both outcomes of a
+1.2 move, rule 2.2, the corner finish that avoids stalemate, and a following
+move that enlarges the cage; the other PGNs remain in the checked
 collection. It ends with the longest defence of 31 White moves,
 shown like the quarter-board one. The KQK quarter-board guide has two main games and
 three entry cases: 1.4, the edge-opposition case of 3.5, and 4.4. The KQK

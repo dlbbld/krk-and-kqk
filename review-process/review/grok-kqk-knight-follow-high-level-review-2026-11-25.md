@@ -231,8 +231,31 @@ line carries no condition that could fail. No permitted move changes. See
 the
 [adoption record](../../decisions/kqk-knight-follow-wording-after-grok-2026-11-26.md).
 
-Open for Daniel: the two companion items, the two caption additions and the
-four coverage points.
+Daniel asked on the same day to update the companion for the findings, and
+it is done:
+
+- The second overview caption now reads: "No queen rule supplied a move, so
+  Ke1 waited outside the cage. Black has replied, and the queen can follow
+  again."
+- The corner-mate diagram stays without rings. The legend now says that the
+  diagram of a mating move has no target rings, whether it shows the
+  position before or after the move.
+- Game 1, move 7 and the longest defence carry the two added sentences, in
+  slightly shorter wording than Grok's.
+- Five short entry cases are added: a building move to a square next to both
+  kings (White king c6, queen d2, Black king c8: 1. Qd7+ Kb8 2. Qb7#); both
+  replies to 1. Qh3+ from White king b1, queen d7, Black king c3, the one
+  that completes the cage and the one that leaves none, each to mate; the
+  corner finish 3.1 with the two stalemating squares (White king e4, queen
+  e3, Black king g2: 1. Qf4 Kh1 2. Qg4); and a following move that enlarges
+  the cage (White king e8, queen c4, Black king b6: 1. Qd5, 15 to 16
+  squares). The lines differ from Grok's proposals where a shorter game
+  shows the same point.
+
+One thing the review made visible: the packet holds all 13 annotated games
+of the collection, while the companion showed four of them. Grok's coverage
+table therefore credited the companion with games a reader of the companion
+did not see, for example 3.1 and 3.2.
 
 ## Frozen outputs
 
