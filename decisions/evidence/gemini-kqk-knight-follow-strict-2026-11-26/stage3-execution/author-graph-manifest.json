@@ -1,0 +1,33 @@
+{
+  "author_candidate_git_commit": "a9ccdb84779222d86f982b91f2cdb988f308e7df",
+  "runtime_source_identity": "c2ae5cb5aed561e8",
+  "method": "KQK knight follow method",
+  "review_stage": "Only after freezing instruction-only reading and blind measurement",
+  "build_environment": "Windows release Cargo build, coordinator",
+  "build_command": "cargo build --release --bin kqk_daniel",
+  "export_command": "target/release/kqk_daniel.exe --knight-follow graph",
+  "author_executable_sha256_raw": "e2495d5c7108cefc5b94fdaf0adb3dc7fcfa56c43d475c503a04f1d253e6283f",
+  "author_graph_sha256_raw": "a58110db9ea7e06f35443825628a76ffb13b6eb6b5e2fc090c25da1a4e7ed761",
+  "author_graph_bytes": 122720949,
+  "source_archive_sha256_raw": "547ccc5c737aae72a5aee334c174c596d01f9f73ce78d9a6cb67ce2381bb9d5e",
+  "format": {
+    "node": [
+      "tag",
+      "state id",
+      "initial flag",
+      "failed flag",
+      "longest White moves",
+      "FEN",
+      "controller memory"
+    ],
+    "edge": [
+      "tag",
+      "state id",
+      "White choice index",
+      "White UCI",
+      "Black UCI or -",
+      "successor id or -",
+      "rule label"
+    ]
+  }
+}

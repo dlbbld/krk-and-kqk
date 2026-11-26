@@ -1,0 +1,32 @@
+Compared 50000 paired White states
+Compared 100000 paired White states
+Compared 150000 paired White states
+Compared 200000 paired White states
+Compared 250000 paired White states
+{
+  "runtime": "c2ae5cb5aed561e8",
+  "graph_sha256_raw": "a58110db9ea7e06f35443825628a76ffb13b6eb6b5e2fc090c25da1a4e7ed761",
+  "strict_selector_sha256_raw": "f185061ea51fb677ab5a44fbc80015cb6b58f41e3222290c89a5f381e2b6118e",
+  "checker_sha256_raw": "eac41adac5c4ae660e8ea95a02b5778757f6a5fd49e5ab9761d7ee76c0389e4d",
+  "reviewer_per_start_sha256_raw": "27f89e272caeb30dbf181bfc727118167043eb71c6bb5493042f3f303df125e9",
+  "counts": {
+    "root_longest_compared": 144508,
+    "white_pairs": 299216,
+    "black_pairs": 685360,
+    "black_replies_compared": 2114200,
+    "successor_pairs_compared": 2114200,
+    "terminal_pairs": 256
+  },
+  "mismatches_by_kind": {},
+  "author_initial_count": 144508,
+  "independent_initial_count": 144508,
+  "author_state_count": 195172,
+  "author_states_covered": 195172,
+  "independent_states_paired": 299216,
+  "queue_exhausted": true,
+  "stored_every_record": false,
+  "complete_equivalence": true,
+  "comparison_states_sha256_raw": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "reproduction_command": "/work/coordinator-paired.py --graph /input/author-graph.tsv --per-start /input/independent-per-start.tsv --runtime c2ae5cb5aed561e8 --output /work/comparison",
+  "full_trace_option": "--every-record"
+}
