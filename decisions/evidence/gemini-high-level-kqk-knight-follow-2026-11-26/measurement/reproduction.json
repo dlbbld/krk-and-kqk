@@ -1,0 +1,19 @@
+{
+  "candidate": "cd5a4965c298db770d35e1e5af50b940f49f0143",
+  "candidate_runtime_source": "c2ae5cb5aed561e8",
+  "frozen_reviewer_execution_commit": "2aa03cb57abbd864085fe861b6ac9aa094ad0c6a",
+  "frozen_coordinator_execution_commit": "e0b96693baede048a945675e4da22b2c2d67daee",
+  "author_graph_sha256": "a58110db9ea7e06f35443825628a76ffb13b6eb6b5e2fc090c25da1a4e7ed761",
+  "coordinator_repetition_helper": {
+    "commit": "cd5a4965c298db770d35e1e5af50b940f49f0143",
+    "path": "tools/checks/acyclic_board_history.py",
+    "sha256_lf": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38"
+  },
+  "exact_uncompressed_table_sha256": {
+    "per-start.tsv": "036d806ef9ee1bedda6d87f9570e14b1fc39a517174413948b9ec3e921afb6f0",
+    "reached.tsv": "5c4b04891f8d143da3a599679e958a0782735a713c9cd2d37086264f2496eb48"
+  },
+  "frozen_source_verified_before_after": true,
+  "reviewer_source_executed_by_coordinator": true,
+  "author_graph_only_accessed_by_coordinator": true
+}

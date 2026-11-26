@@ -1,0 +1,18 @@
+{
+  "author-comparison.json": "4413350cdc2eac43eaa5820480aa1b6ffcaef8814ce0d7d771d3bdfced97302e",
+  "coordinator-comparison.json": "4413350cdc2eac43eaa5820480aa1b6ffcaef8814ce0d7d771d3bdfced97302e",
+  "coordinator-controls.py": "231a2761767840660cbdfbc3d5d1602aac19247895a06ad6d4b65b88f1d7da6f",
+  "coordinator-setup.sh": "aa4ec0c8466da62cd3ff3f14dff37908765e765a9608935b67925e9befef98f0",
+  "coordinator-summary.json": "313f61a402682b6637927152993cc3bfc70be7be503d1c3962e143b8b22f10ba",
+  "exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "per-start.tsv.gz": "b27da9effe42b6b97a460cf58319545f1392ae5f4be9b03c25c823741878429f",
+  "reached.tsv.gz": "6b04df6cce83638fe1c0728b8c9cd88e5ca8737fd3a7fb62ab2cbf65c3c5b103",
+  "reproduction.json": "855ecd25bde75a8a1fec5cbda238398f7d25608cf64c2b99ead295332bb21235",
+  "run-frozen-measurement.sh": "57cc6e3b8699988db4f22e5e615e0419dfbda743510217f941da3fed4e30dfeb",
+  "run.log": "90f57b9e89ee1342da7f70af8b5fb634fd0b3a88abdaa96bf0bc8e6a008376a7",
+  "source-sha256.json": "d9db00e599e12a271c1416ff86068d2b2a32814f6ccf57b91996d8866a24e58e",
+  "summary.json": "8f5998fb47730a6229b4bd088a7ea0565fa62bc516121098e56f4ab20e8c7c9c",
+  "validate-report-witness.py": "853c1f07a242862ed28ec27fb855d614994cc610dc58759bc61dafda555fac05",
+  "verify-companion-details.py": "ac6baee08e097cb954a870a917106d4f759609b88e99866fb29f043f9562e4c3",
+  "verify-longest.py": "6d0b5bd8c325a51b23149284a7b75323926a47911f60850037e722fc3cb5abf5"
+}
