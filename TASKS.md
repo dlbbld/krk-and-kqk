@@ -66,6 +66,10 @@ see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.
   and the shorter first sentence of 4.1, both of 2026-11-26 after Grok's
   high-level review of 2026-11-25, a development check; see the
   [adoption record](decisions/kqk-knight-follow-wording-after-grok-2026-11-26.md).
+  Grok's instruction-first review of this text was completed on 2026-11-26;
+  see the [record](decisions/grok-kqk-knight-follow-review-2026-11-26.md).
+  The second independent review of this text is open, and so are Daniel's
+  decisions on the wording points of Grok's review.
 - [ ] Windows build of the Knight Follow method book PDF, if one is wanted:
   the HTML was revised on 2026-11-25 on the iMac.
 

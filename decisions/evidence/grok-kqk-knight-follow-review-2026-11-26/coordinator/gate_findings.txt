@@ -1,0 +1,25 @@
+states 285848
+   23448  2.2 decisions
+   23448  2.2 decisions with no candidate next to Black's king
+    3408  4.1 decisions with 1 move(s)
+    2600  4.1 diagonal step
+      64  4.1 diagonal step would enter the cage: 1 straight step(s) outside
+     744  4.1 step along a shared rank or file
+     192  phase 0 left by mate under 0.1
+ 1470272  phase 1 left after 1.1: exit state holds
+     256  phase 1 left after 1.2: exit state holds
+  252312  phase 2 left after 2.1: exit state holds
+   24112  phase 2 left after 2.2: exit state holds
+     832  phase 3 left after 3.1: exit state holds
+    4112  phase 3 left after 3.4: exit state holds
+      56  phase 4 left by mate under 4.2
+  110528  rule 2.1: decisions with 1 valid quarter cage(s)
+   23448  rule 2.2: decisions with 1 valid quarter cage(s)
+     832  rule 3.1: decisions with 1 valid quarter cage(s)
+    3408  rule 3.2: decisions with 1 valid quarter cage(s)
+    3408  rule 3.3: decisions with 1 valid quarter cage(s)
+   58288  rule 3.4: decisions with 1 valid quarter cage(s)
+    2960  rule 3.5: decisions with 1 valid quarter cage(s)
+    3408  rule 4.1: decisions with 1 valid quarter cage(s)
+      56  rule 4.2: decisions with 1 valid quarter cage(s)
+examples {'2.2 narrow': '6QK/8/8/1k6/8/8/8/8 w - - 0 1'}

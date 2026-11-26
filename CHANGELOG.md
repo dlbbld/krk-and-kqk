@@ -2,6 +2,15 @@
 
 ## Unreleased development work
 
+- Independent review, 2026-11-26: Grok 4.7 reviewed KQK Knight Follow
+  instruction-first on the text changed between 2026-11-23 and 2026-11-26,
+  from the request and the instructions alone. Its own program mates from
+  all 144,508 legal starts, with a longest line of 31 White moves and a mean
+  of 14.382788496, and matches the author's program on every reached state.
+  No instruction gap and no continuation mismatch. Its findings are wording
+  points that are not reached in play; nothing was changed. This is one of
+  the two independent reviews; the second on this text is open. See the
+  [record](decisions/grok-kqk-knight-follow-review-2026-11-26.md).
 - KQK Knight Follow, 2026-11-26: the definitions now include **Square
   attacked by Black's king**: a square next to Black's king, including
   diagonally. Rules 1.1, 1.2, 1.3 and 2.2 used the words without a

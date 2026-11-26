@@ -67,6 +67,14 @@ the valid quarter cage" from the first sentence of 4.1. No permitted move
 changes, but the instruction excerpt does. The next instruction-first review
 covers this text.
 
+Grok reviewed this text instruction-first on 2026-11-26
+([record](decisions/grok-kqk-knight-follow-review-2026-11-26.md)): its own
+program mates from all 144,508 legal starts, with a longest line of 31 White
+moves, and matches the author's program on every reached state. Its findings
+are wording points not reached in play and are open for Daniel's decision.
+The second independent review of this text is open; until it is recorded,
+the completed milestone does not cover the current Knight Follow excerpt.
+
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
 the basis for carrying their evidence forward. Grok's new KRK half-board

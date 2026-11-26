@@ -1,0 +1,7 @@
+legal_starts	144508
+converted	144508
+states	195172
+sum_L	2078428
+max_L	31
+failing_starts	0
+longest_start	8/8/8/8/8/7Q/2k5/K7 w - - 0 1

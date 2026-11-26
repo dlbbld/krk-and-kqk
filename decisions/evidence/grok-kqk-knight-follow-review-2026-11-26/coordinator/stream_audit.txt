@@ -1,0 +1,56 @@
+===== stage1
+events 14825 {'thought': 13822, 'text': 698, 'tool_call_update': 155, 'tool_call': 57, 'available_commands': 46, 'usage': 44, 'auto_compact_started': 1, 'auto_compact_completed': 1}
+short strings mentioning compaction: 54
+URLS
+PATHS
+   19 /Users/reviewer/.grok/sessions/…
+   4 /private/tmp/kqk-games-body.md
+   2 /tmp
+   1 /tmp/games-body.md
+   15 /tmp/games-preface.md
+   49 /tmp/kqk-games-body.md
+   10 /usr/bin/env
+   219 <workspace>
+===== stage2
+events 12796 {'thought': 9619, 'tool_call_update': 1897, 'text': 868, 'tool_call': 183, 'available_commands': 113, 'usage': 111, 'auto_compact_started': 2, 'auto_compact_completed': 2}
+short strings mentioning compaction: 135
+URLS
+   8 http://localhost:3000`
+   8 http://localhost:3000
+   8 https://github.com/xai-org/grok-build/pull/123
+PATHS
+   32 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/(stdlib)…
+   11 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/chess/…
+   6 /Users/reviewer/.grok/bundled/skills/long-running-background-tasks/SKILL.md
+   50 /Users/reviewer/.grok/sessions/…
+   2 /Users/reviewer/Library/Python/3.12/lib/python/site-packages/chess/__init__.py
+   10 /private/tmp/kqk_bench.py
+   20 /tmp
+   8 /tmp/kqk-controls2.log
+   5 /tmp/kqk-frozen-hashes.txt
+   18 /tmp/kqk-smoke-parts
+   10 /tmp/kqk-smoke-parts/part-00.json
+   10 /tmp/kqk-smoke-parts/part-01.json
+   33 /tmp/kqk-smoke-summary.json
+   84 /tmp/kqk_bench.py
+   2 /tmp/kqk_bench.py.
+   14 /tmp/measure_kqk-prehash.py
+   27 /usr/bin/env
+   4 /usr/local/bin/python3
+   2139 <workspace>
+===== stage3
+events 5465 {'thought': 4069, 'text': 947, 'tool_call_update': 250, 'tool_call': 92, 'available_commands': 53, 'usage': 51, 'auto_compact_started': 1, 'auto_compact_completed': 1}
+short strings mentioning compaction: 61
+URLS
+   4 http://localhost:3000`
+   4 http://localhost:3000
+   4 https://github.com/xai-org/grok-build/pull/123
+PATHS
+   8 /Users/reviewer/.cargo/…
+   3 /Users/reviewer/.grok/bundled/skills/long-running-background-tasks/SKILL.md
+   25 /Users/reviewer/.grok/sessions/…
+   2 /tmp
+   13 /tmp/kqk-compare-smoke.json
+   17 /tmp/kqk-compare-smoke.jsonl
+   10 /usr/bin/env
+   843 <workspace>

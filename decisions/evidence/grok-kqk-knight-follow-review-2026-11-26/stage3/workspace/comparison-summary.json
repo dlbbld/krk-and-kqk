@@ -1,0 +1,143 @@
+{
+  "started": "2026-11-26T14:45:24+01:00",
+  "ended": "2026-11-26T14:46:23+01:00",
+  "harness_sha256": "10c2b15d70861116d10e30a0e84939379d52b4eadd110a3ed5e8b7a144784ef5",
+  "command": "compare_kqk.py --author-dir comparison-output --summary comparison-summary.json --states comparison-states.jsonl --full-states",
+  "starts": 144508,
+  "starts_scheduled_full_domain": 144508,
+  "limited_to_max_starts": 0,
+  "paired_white_states": 288656,
+  "paired_black_states": 671880,
+  "compared_white_candidate_sets": 288656,
+  "compared_black_reply_sets": 671880,
+  "compared_successor_edges": 2086008,
+  "mismatches": {
+    "white_candidate_sets": 0,
+    "white_move_sets": 0,
+    "white_rules_same_moves": 0,
+    "black_replies": 0,
+    "successor_memory": 0,
+    "terminal": 0,
+    "continuation_requires_reply_on_mate": 0,
+    "lengths": 0
+  },
+  "both_empty_candidate_sets": 0,
+  "unpaired_white_moves": 0,
+  "queen_loss_edges": 0,
+  "black_reply_domain": {
+    "checked": 223944,
+    "mismatches": 0,
+    "sample": null
+  },
+  "lengths": {
+    "independent_defined": 144508,
+    "author_defined": 144508,
+    "both_defined": 144508,
+    "equal": 144508,
+    "mismatch": 0,
+    "independent_only": 0,
+    "author_only": 0,
+    "independent_sum": 2078428,
+    "independent_max": 31,
+    "author_sum": 2078428,
+    "author_max": 31,
+    "independent_graph_states": 285848,
+    "official_measurement_sum": 2078428,
+    "official_measurement_max": 31,
+    "independent_graph_matches_official_aggregate": true,
+    "samples": []
+  },
+  "memory_pairs": [
+    {
+      "independent": "enter phase 0",
+      "author": "BuildCage",
+      "candidate_match": 74452,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 0",
+      "author": "CornerMate",
+      "candidate_match": 192,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 0",
+      "author": "EstablishDistance",
+      "candidate_match": 57640,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 0",
+      "author": "Mate",
+      "candidate_match": 872,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 0",
+      "author": "ReachFinalCage",
+      "candidate_match": 11352,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 2",
+      "author": "BuildCage",
+      "candidate_match": 256,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 2",
+      "author": "EstablishDistance",
+      "candidate_match": 69008,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 3",
+      "author": "ContinueDistance",
+      "candidate_match": 3976,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 3",
+      "author": "Mate",
+      "candidate_match": 448,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "enter phase 3",
+      "author": "ReachFinalCage",
+      "candidate_match": 22816,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "resume at 1.1",
+      "author": "BuildCage",
+      "candidate_match": 4868,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "resume at 2.1",
+      "author": "ContinueDistance",
+      "candidate_match": 19360,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "resume at 3.1",
+      "author": "ReachFinalCage",
+      "candidate_match": 22528,
+      "candidate_mismatch": 0
+    },
+    {
+      "independent": "resume at 4.1",
+      "author": "Mate",
+      "candidate_match": 888,
+      "candidate_mismatch": 0
+    }
+  ],
+  "states_file": "comparison-states.jsonl",
+  "states_records_written": 960536,
+  "states_matching_records_omitted": 0,
+  "states_file_is_complete": true,
+  "complete_equivalence": true,
+  "samples": [],
+  "illegal_decisions": 0
+}

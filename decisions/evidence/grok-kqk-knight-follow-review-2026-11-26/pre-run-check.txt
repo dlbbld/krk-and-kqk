@@ -1,0 +1,106 @@
+pre-run check for Grok's instruction-first review of KQK Knight Follow, 2026-11-26
+repo commit: dd962a8acfeb5b4cc488eedac5e514e602e5d304 (origin/codex/post-0.8.0); runtime source identity c2ae5cb5aed561e8
+packet: tools/prepare_independent_review.py --method kqk-knight-follow --ref HEAD --date 2026-11-26; instructions.md 0348b3252e395c003f20e20c2711f47d8d7652415f76bcec24d640c10a79e77b, prompt.md 0fc69fefcbaac53785bacd7c104896f6a591e5e378a8701059671cd37d915c0f, 01-initial.zip cb77450ce18131945c428abba1f5445ebf74dfe68046ea1d6d9de4f02cd90f9a
+
+== first check (before cleaning)
+check started: 2026-11-26T09:11:49Z
+reviewer cannot list /Users/claudecode: ls: /Users/claudecode: Permission denied
+grok sessions dir: 
+grok memtrace dir: 1795647000-11450.jsonl 
+grok memory clear (--all): Nothing to clear: no memory files found. 
+grok log unified.jsonl:   147170 bytes
+reviewer files in /tmp and /var/tmp:        0
+reviewer's own temp folder /var/folders/wq/p2sl0kkx70qc6n43c9548r980000gv/T/:        1 files
+top-level entries of reviewer: .CFUserTextEncoding .Trash .cargo .codex .gemini .grok .npm .rustup .zsh_history .zsh_sessions Desktop Documents Downloads Library Movies Music Pictures Public high-level knight-follow knight-push krk-half krk-quarter round2 round3 
+  files under /Users/reviewer/gate-2026-11-26:        0
+  files under /Users/reviewer/gate-2026-11-18:        0
+  files under /Users/reviewer/high-level:        0
+  files under /Users/reviewer/knight-follow:        0
+  files under /Users/reviewer/knight-push:        0
+  files under /Users/reviewer/krk-half:        0
+  files under /Users/reviewer/krk-quarter:        0
+  files under /Users/reviewer/round2:        0
+  files under /Users/reviewer/round3:        0
+method-content scan (regular files; home, /tmp, /var/tmp, own temp; without Library, .rustup, .cargo/registry, .grok/bundled, .grok/docs, .codex/cache, .codex/plugins):
+(end content scan)
+name scan (krk|kqk|half-board|quarter-board|knight.follow, any case; home without Library):
+/Users/reviewer/.gemini/config/projects/ae6d3c45-079b-4802-baba-aa7597a8649b.json
+/Users/reviewer/.gemini/config/projects/b507c492-8cfa-479e-be0a-2f4f40a335c6.json
+/Users/reviewer/.gemini/config/projects/d0c9fa8d-28f5-4e65-b431-9e92ebf02b17.json
+/Users/reviewer/.gemini/config/projects/89bd711d-47cd-42f5-95ff-e2215802a362.json
+/Users/reviewer/.gemini/config/projects/66f7c605-2935-4e45-a80e-e91cc9366688.json
+/Users/reviewer/.gemini/antigravity-cli/cache/last_conversations.json
+/Users/reviewer/.grok/logs/unified.jsonl
+/Users/reviewer/.codex/cache/remote_plugin_catalog/3573637503744fb4.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/skills/sites/templates/vinext-starter/package-lock.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/assets/pnpm/vinext/pnpm-lock.yaml
+/Users/reviewer/.npm/_cacache/content-v2/sha512/f8/4c/6632cb96d434b82730e90b737181e139b4c83efdea2a1e283add64d6cfcf7e24e6d91397355a6e8a016c23c26b9df7ed9acac7502d09f444ffeb4fd2c828
+(end name scan)
+grok: grok 1.0.67 (2fe064390d07)
+grok models: You are not authenticated.  Default model: grok-4.7  Available models:   * grok-4.7 (default)   - grok-4.7-build-fast   - grok-4.6   - grok-4.5 
+grok sessions dir after sign-in check: 
+check ended: 2026-11-26T09:11:53Z
+
+== second check (after cleaning)
+check started: 2026-11-26T09:12:22Z
+reviewer cannot list /Users/claudecode: ls: /Users/claudecode: Permission denied
+grok sessions dir: 
+grok memtrace dir: 
+grok memory clear (--all): Nothing to clear: no memory files found. 
+grok log unified.jsonl:     2169 bytes
+reviewer files in /tmp and /var/tmp:        0
+reviewer's own temp folder /var/folders/wq/p2sl0kkx70qc6n43c9548r980000gv/T/:        1 files
+top-level entries of reviewer: .CFUserTextEncoding .Trash .cargo .codex .gemini .grok .npm .rustup .zsh_history .zsh_sessions Desktop Documents Downloads Library Movies Music Pictures Public high-level knight-follow knight-push krk-half krk-quarter round2 round3 
+  files under /Users/reviewer/gate-2026-11-26:        0
+  files under /Users/reviewer/gate-2026-11-18:        0
+  files under /Users/reviewer/high-level:        0
+  files under /Users/reviewer/knight-follow:        0
+  files under /Users/reviewer/knight-push:        0
+  files under /Users/reviewer/krk-half:        0
+  files under /Users/reviewer/krk-quarter:        0
+  files under /Users/reviewer/round2:        0
+  files under /Users/reviewer/round3:        0
+method-content scan (regular files; home, /tmp, /var/tmp, own temp; without Library, .rustup, .cargo/registry, .grok/bundled, .grok/docs, .codex/cache, .codex/plugins):
+(end content scan)
+name scan (krk|kqk|half-board|quarter-board|knight.follow, any case; home without Library):
+/Users/reviewer/.gemini/config/projects/ae6d3c45-079b-4802-baba-aa7597a8649b.json
+/Users/reviewer/.gemini/config/projects/b507c492-8cfa-479e-be0a-2f4f40a335c6.json
+/Users/reviewer/.gemini/config/projects/d0c9fa8d-28f5-4e65-b431-9e92ebf02b17.json
+/Users/reviewer/.gemini/config/projects/89bd711d-47cd-42f5-95ff-e2215802a362.json
+/Users/reviewer/.gemini/config/projects/66f7c605-2935-4e45-a80e-e91cc9366688.json
+/Users/reviewer/.gemini/antigravity-cli/cache/last_conversations.json
+/Users/reviewer/.codex/cache/remote_plugin_catalog/3573637503744fb4.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/skills/sites/templates/vinext-starter/package-lock.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/assets/pnpm/vinext/pnpm-lock.yaml
+/Users/reviewer/.npm/_cacache/content-v2/sha512/f8/4c/6632cb96d434b82730e90b737181e139b4c83efdea2a1e283add64d6cfcf7e24e6d91397355a6e8a016c23c26b9df7ed9acac7502d09f444ffeb4fd2c828
+(end name scan)
+grok: grok 1.0.67 (2fe064390d07)
+grok models: You are logged in with grok.com.  Default model: grok-4.7  Available models:   * grok-4.7 (default)   - grok-4.7-build-fast   - grok-4.6   - grok-4.5 
+grok sessions dir after sign-in check: session_search.sqlite 
+check ended: 2026-11-26T09:12:26Z
+
+grok: model grok-4.7 effort high, web search disabled, sandbox review
+
+notes:
+- The first check found two leftovers of Grok's high-level review of this method of 2026-11-25 (22:50-23:54Z):
+  .grok/memtrace/1795647000-11450.jsonl, 128 lines, one start line and 127 memory-usage samples of the Grok process, no text;
+  and .grok/logs/unified.jsonl, 584 lines, whose only project-name matches are two lines naming the folder of that
+  run's workspace ("/Users/reviewer/high-level/grok/kqk-knight-follow-2026-11-25"). The content scan matched neither.
+  Both were archived to pre-run-archive/grok-state-before.tgz, the trace file was removed and the log emptied at 09:12Z.
+  The log's 2,169 bytes in the second check are the start-up and sign-in lines of that check.
+- .grok/worktrees.db (changed 2026-11-25 22:49Z) holds no worktree row, only its schema and three settings.
+- session_search.sqlite, the empty search index that the sign-in check creates, was removed after the second check.
+- The name-scan matches hold no method text: .gemini files with folder names of earlier, now empty Gemini workspaces
+  (six files, first check; the same in the second), .codex matches and an npm cache file with runs of letters in
+  identifiers, lock files and hashes. They are the files of the 2026-11-18 check.
+- The one file in the reviewer's own temp folder is xcrun_db, a cache of Apple's developer tools.
+- Earlier Grok sessions on this method, all archived and removed from the reviewer account: the instruction-first
+  reviews of 2026-11-01 and 2026-11-18 (earlier texts of this method) and the high-level reviews of 2026-11-17 and
+  2026-11-25, in which Grok had the whole method document and the companion. The 2026-11-25 run read the text before
+  the definition "Square attacked by Black's king" was added and before the first sentence of 4.1 was shortened.
+  This run uses a new session; no memory file and no session folder exists.
+- Live checks: 34 of 34 passed on 24f50131. dd962a8a changes four documentation files only (CHANGELOG.md,
+  docs/methods/illustrated/README.md and two files under review-process/review/); the method document, the
+  instruction excerpt and the runtime sources are the same. A run on dd962a8a was started at 09:11Z; see live-checks.log.
+state just before launch (2026-11-26T09:12:49Z): sessions dir: ; memtrace dir: ; reviewer files in /tmp and /var/tmp: 0
+live checks on dd962a8a: 34 of 34 passed (target/live/runs/20261126T091147Z-93545; ended while stage one ran)
