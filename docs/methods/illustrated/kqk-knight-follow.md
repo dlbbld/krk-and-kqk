@@ -21,7 +21,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 These games use the adopted Knight Follow method. A quarter cage with the queen a knight's move from its corner or diagonally next to it is invalid; building and following use valid quarter cages. The overview checkpoints come from the complete game below.
 
-One complete game shows edge-file preparation, construction, the move to knight distance, the king waiting move on move 4, following, inversion from the a-file on move 7 and the return to knight distance on move 8. The king then approaches the support mating square with two diagonal steps followed by three straight steps. Seven short entry cases show the corner mate of phase zero, a building move next to both kings, both outcomes of a 1.2 move, rule 2.2, the corner finish and a following move that enlarges the cage. The longest-defence game follows.
+One complete game shows edge-file preparation, construction, the move to knight distance, the king waiting move on move 4, following, inversion from the a-file on move 7 and the return to knight distance on move 8. The king then approaches the support mating square with two diagonal steps followed by three straight steps. Eight short entry cases show the corner mate of phase zero, a building move next to both kings, both outcomes of a 1.2 move, two examples of rule 2.2, the corner finish and a following move that enlarges the cage. The longest-defence game follows.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
 
@@ -246,6 +246,18 @@ There is a valid quarter cage with corner h8: phase one is skipped. The queen d1
 **Complete line:** 1. Qf3 Kh8 2. Qg4 Kh7 3. Qg5 Kh8 4. Kb2 Kh7 5. Kc3 Kh8 6. Kd4 Kh7 7. Ke5 Kh8 8. Kf6 Kh7 9. Qg7# 1-0
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-adjacent-line.pgn)
+
+### 2.2: along the neighbouring file
+
+White king a1, queen g1; Black king h8. White to move.
+
+![2.2: along the neighbouring file; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-along-neighbouring-file-01.svg)
+
+Rule 2.1 supplies no move. Rule 2.2 can use an eligible square anywhere on the neighbouring rank or file. From g1, Qg5 and Qg2 both stay on the g-file next to Black's h-file. Qa7 uses the neighbouring seventh rank. All three keep a valid quarter cage with corner h8 and land outside the black king's attack.
+
+**Complete line:** 1. Qg5 Kh7 2. Kb2 Kh8 3. Kc3 Kh7 4. Kd4 Kh8 5. Ke5 Kh7 6. Kf6 Kh8 7. Qg7# 1-0
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-along-neighbouring-file.pgn)
 
 ### 3.1: the corner finish where knight distance would stalemate
 
