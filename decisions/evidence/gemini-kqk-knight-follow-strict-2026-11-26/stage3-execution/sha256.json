@@ -1,0 +1,11 @@
+{
+  "author-graph-manifest.json": "ab296387cd7aabce88879a2cb6dff1c84f839ab2b69320a4c2e3a2abc19a246d",
+  "boundary-check.log": "53be3fa1d8a0e81f7ee608132ebfe4b070d7bf83cf3e0484c2e31e8d6e1ad3f7",
+  "comparison-states.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "comparison-summary.json": "d24dc36a71d70f910c6878c58f7210c44c91c9314db305e94e8f4d44d4fa837f",
+  "coordinator-first-reading-claims.txt": "0d239cc47fe80d2ed95054f93f420b688b2beced83762ba4d7e5a352717145fe",
+  "ended-utc": "903c09677545641324bf9ad15502e7c4ccf726577d773b4a8a0dff329b30cf4d",
+  "exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "run.log": "c8f04defe03974cc23ee7a26535792cafddb551d1f945618b563edbe63f3a209",
+  "started-utc": "f6868b2ad6dca1625759c449cfff46f51d154f828dc686d7f5191d011833bea1"
+}

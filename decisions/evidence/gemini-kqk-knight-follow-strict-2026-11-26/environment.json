@@ -1,0 +1,26 @@
+{
+  "reviewer": "Gemini 4 Argon High",
+  "model_id": "gemini-4-argon-high",
+  "effort": "high",
+  "provider": "Google Antigravity",
+  "cli_version": "1.5.18",
+  "cli_sha256": "7c96ad8c944c1a8d195ca34d2041a3d74d5166c96662b52183b748a3c455d52f",
+  "workspace": "new isolated WSL profile and project, separate from all previous reviews",
+  "initial_profile": "only Google authentication carried forward; no memories, chats, settings, MCP or project files",
+  "network": "external URL, browser and MCP actions denied; terminal sandbox enabled; CLI has model-service transport",
+  "first_stage_inputs": {
+    "instructions.md": "0348b3252e395c003f20e20c2711f47d8d7652415f76bcec24d640c10a79e77b",
+    "prompt.md": "0fc69fefcbaac53785bacd7c104896f6a591e5e378a8701059671cd37d915c0f"
+  },
+  "mechanics_version": "python-chess (chess 1.11.2)",
+  "mechanics_sha256": {
+    "__init__.py": "1fde6a8e932508d14b31f6a584497b49c2969fc3c7cdc675347f819f0d667a5b",
+    "engine.py": "40a1407749ea43b4ed3174f0603e0316a9c971b8943113fbea5be47c82bde22b",
+    "gaviota.py": "2ba4d8ebceb5538e52ace325dfbd71358596c52b4799911c77fe666b79df164d",
+    "pgn.py": "0e280ee44cb3c27cde903c40fe166419df71a030b05793c63f3e0ffffd6ff0c4",
+    "polyglot.py": "8dc20733bdc1297a9e8993a76737ba4f328a99185ae94b311ddbb5342fce32fc",
+    "svg.py": "32840c66e33bf55ea2de49eadc856d45dc3cd661b87a0a1ea99d8b6c3b143b99",
+    "syzygy.py": "e10e74b0b8174e85428945a975dfc2d67f521c6c5d941e998bdfca26f9ebf754",
+    "variant.py": "fc0b384707fc9ffb9348c4683fc430ee4ed5b601d9cc40cf7fc5ecda2d9cc431"
+  }
+}

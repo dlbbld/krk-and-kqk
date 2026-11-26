@@ -9,7 +9,7 @@ For the current instructions and results, start with the [three article methods]
 | Which domains, continuations and endings are checked? | [Verification methodology](../docs/verification-methodology.md) and [release 0.8.0 verification](release-0.8.0-verification.md) |
 | What difference does the half-board check with mate trap make? | [Controlled comparison and per-start results](krk-half-edge-push-2026-11-01.md) and [integration into the method](krk-half-mate-trap-integration-2026-11-01.md) |
 | What was proved in Lean? | [Theorems, witnesses, trust assumptions and build commands](../proof/README.md) |
-| Which instructions did independent reviewers receive? | [Review procedure](../docs/instruction-litmus-test.md), [reconciliation of the six November reviews](two-independent-reviews-2026-11-19.md) and [Grok's review of the revised Knight Follow](grok-kqk-knight-follow-review-2026-11-26.md) |
+| Which instructions did independent reviewers receive? | [Review procedure](../docs/instruction-litmus-test.md), [reconciliation of the six November reviews](two-independent-reviews-2026-11-19.md) and the instruction-first reviews of the revised Knight Follow by [Grok](grok-kqk-knight-follow-review-2026-11-26.md) and [Gemini](gemini-kqk-knight-follow-strict-2026-11-26.md) |
 | Which reviews cover the publication candidate? | [Publication status](../publication-readiness.md). The [Gemini high-level Knight Follow report](gemini-high-level-kqk-knight-follow-2026-11-26.md) is a development review. |
 
 Measured data, frozen inputs and transcripts live in [evidence](evidence/). Records link to their own data and, where applicable, to a checker under [tools/checks](../tools/checks/). A measurement for an earlier version describes that version.

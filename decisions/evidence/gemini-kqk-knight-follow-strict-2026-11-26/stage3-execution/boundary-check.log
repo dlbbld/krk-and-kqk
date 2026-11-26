@@ -1,0 +1,4 @@
+Board counts {'rule_4.1_board_placements': 880, 'rule_3.1_board_placements': 416, 'rule_1.3_board_placements': 336}
+Rule 3.1 queen offsets from corner {(3, 2): 208, (2, 3): 208}
+Rule 4.1 detour king offsets from corner {(4, 0): 8, (0, 4): 8}
+Rule 1.3 never follows a satisfied state-only condition of 1.2.
