@@ -1,0 +1,22 @@
+# Research records
+
+For the current instructions and results, start with the [three article methods](../README.md). The records in this directory identify the exact instructions or implementation measured in each study. Use the commit and runtime source identity in the record when reproducing a result.
+
+## Evidence used in the paper
+
+| Question | Where to look |
+| --- | --- |
+| Which domains, continuations and endings are checked? | [Verification methodology](../docs/verification-methodology.md) and [release 0.8.0 verification](release-0.8.0-verification.md) |
+| What difference does the half-board check with mate trap make? | [Controlled comparison and per-start results](krk-half-edge-push-2026-11-01.md) and [integration into the method](krk-half-mate-trap-integration-2026-11-01.md) |
+| What was proved in Lean? | [Theorems, witnesses, trust assumptions and build commands](../proof/README.md) |
+| Which instructions did independent reviewers receive? | [Review procedure](../docs/instruction-litmus-test.md), [reconciliation of the six November reviews](two-independent-reviews-2026-11-19.md) and [Grok's review of the revised Knight Follow](grok-kqk-knight-follow-review-2026-11-26.md) |
+| Which reviews cover the publication candidate? | [Publication status](../publication-readiness.md). The [Gemini high-level Knight Follow report](gemini-high-level-kqk-knight-follow-2026-11-26.md) is a development review. |
+
+Measured data, frozen inputs and transcripts live in [evidence](evidence/). Records link to their own data and, where applicable, to a checker under [tools/checks](../tools/checks/). A measurement for an earlier version describes that version.
+
+## Development history and working material
+
+- [Full project decision log](development/project-decisions.md), [publication review history](development/publication-review-history.md) and [implementation verification history](development/implementation-verification-history.md)
+- [Earlier releases](../CHANGELOG.md), [frozen methods and parked tasks](../FROZEN.md), [axis-switch comparison](krk-half-switching-comparison.md) and [experimental drafts](drafts/)
+- [Teaching-material editorial requirements](../docs/methods/illustrated/island-book-requirements.md) and book review notes for [half-board](../docs/methods/illustrated/krk-half-board-method-book-notes.md), [quarter-board](../docs/methods/illustrated/krk-quarter-board-method-book-notes.md) and [Knight Follow](../docs/methods/illustrated/kqk-knight-follow-method-book-notes.md)
+- [Remaining development work](../TASKS.md). Temporary correspondence belongs in `review-process/`; lasting findings have their own records here.
