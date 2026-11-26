@@ -1,0 +1,16 @@
+{
+  "candidate": "Gemini's frozen instruction-only selector",
+  "gemini_measurement_source_commit": "95e2756d8f8e281cb1b2b0d7319209116497bd63",
+  "source_sha256_raw": {
+    "selector.py": "f185061ea51fb677ab5a44fbc80015cb6b58f41e3222290c89a5f381e2b6118e",
+    "measure_harness.py": "8e105815b6e572c3b081c0061964e520d8e35cca7cb4a41c234bb727adcdc33a",
+    "reading.md": "c402e178e9fea66918143a4ecf31937cc4c01c76596ceba4b613b450ead57778"
+  },
+  "per_start_sha256_raw": "27f89e272caeb30dbf181bfc727118167043eb71c6bb5493042f3f303df125e9",
+  "root_count": 144508,
+  "total_white_moves_in_longest_lines": 2078428,
+  "longest_values_and_initial_move_sets_agree_with_coordinator": true,
+  "coordinator_per_start_sha256_raw": "bec3102349d95ef24a9b4463985d027caf3ccdb3ffa71656543e97d2e060aa09",
+  "execution_host": "WSL offline, no profile or author files",
+  "command": "python3 /work/measure_harness.py --run-controls --full --tsv /work/per-start.tsv --summary /work/summary.json --witness /work/witness.md"
+}
