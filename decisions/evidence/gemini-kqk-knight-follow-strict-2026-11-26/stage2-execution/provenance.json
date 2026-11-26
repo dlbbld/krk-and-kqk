@@ -1,0 +1,20 @@
+{
+  "stage": "Blind measurement of Gemini's committed independent selector, executed by coordinator",
+  "selector_and_harness_commit": "f71689d52f1599da490687bcf2af834065c556ba",
+  "instructions_sha256_lf": "0348b3252e395c003f20e20c2711f47d8d7652415f76bcec24d640c10a79e77b",
+  "reading_sha256_raw": "c402e178e9fea66918143a4ecf31937cc4c01c76596ceba4b613b450ead57778",
+  "sources_sha256_raw": {
+    "selector.py": "f185061ea51fb677ab5a44fbc80015cb6b58f41e3222290c89a5f381e2b6118e",
+    "coordinator-strict-measure.py": "bd244d8e333fad54fa8ea8c3284bd80181cae05ace97b943e1b1cc4023754a90",
+    "acyclic_board_history.py": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38"
+  },
+  "generic_board_history_helper_commit": "a9ccdb84779222d86f982b91f2cdb988f308e7df",
+  "command_in_offline_workspace": "python3 /work/coordinator-strict-measure.py --output /work/full",
+  "scope": "The production controller and its graph were absent from this execution. The generic history helper has no method move logic.",
+  "tsv_sha256_uncompressed": {
+    "per-start.tsv": "bec3102349d95ef24a9b4463985d027caf3ccdb3ffa71656543e97d2e060aa09",
+    "reached.tsv": "5c4b04891f8d143da3a599679e958a0782735a713c9cd2d37086264f2496eb48"
+  },
+  "source_profile_mounted": false,
+  "network_isolated": true
+}
