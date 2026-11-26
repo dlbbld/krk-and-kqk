@@ -54,7 +54,7 @@ superseded first-round results after replacement results have been received
 and recorded; no permanent historical collection is required. Preserve current
 decisions, unresolved work and necessary current evidence, and update affected
 references. No deletion is requested now. Follow the iterative-review policy
-in [PROJECT_DNA.md](PROJECT_DNA.md) and
+in the [project decision log](decisions/development/project-decisions.md) and
 [publication-readiness.md](publication-readiness.md).
 
 For both independent AI reviews, first assess and derive the written method

@@ -1,6 +1,9 @@
-# Project DNA
+# Project decision log
 
-Standing direction from Daniel, recorded on 2026-10-07.
+Standing direction from Daniel, recorded on 2026-10-07. Until 2026-11-26 this
+log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
+detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
+now carries the standing summary.
 
 ## Knight Follow: "attacked by Black's king" defined, 4.1 shortened, 2026-11-26
 

@@ -168,7 +168,8 @@ For the paper, retain the instruction versions, committed production source,
 checker versions, commands, relevant outputs and scoped verification records.
 Distinguish a Git commit, runtime source identity and raw artifact hash. The
 existing measurement policy requires reproducible source identities and
-preservation of cited commits; see [Project DNA](../PROJECT_DNA.md).
+preservation of cited commits; see the
+[project decision log](../decisions/development/project-decisions.md).
 
 The graph checks are finite-domain computational verification. A separate
 [Lean formalisation](../proof/README.md) proves mating bounds of 37, 36
