@@ -242,12 +242,13 @@ it is done:
   position before or after the move.
 - Game 1, move 7 and the longest defence carry the two added sentences, in
   slightly shorter wording than Grok's.
-- Five short entry cases are added: a building move to a square next to both
-  kings (White king c6, queen d2, Black king c8: 1. Qd7+ Kb8 2. Qb7#); both
-  replies to 1. Qh3+ from White king b1, queen d7, Black king c3, the one
-  that completes the cage and the one that leaves none, each to mate; the
+- Five short entry cases are added. The first shows a building move to a square
+  next to both kings (White king c6, queen d2, Black king c8: 1. Qd7+ Kb8 2. Qb7#).
+  The next two show both cage outcomes after 1. Qh3+ from White king b1,
+  queen d7, Black king c3. Kb4, Kc4 and Kd4 each complete the cage. Kd2 leaves none.
+  The examples follow 1... Kb4 and 1... Kd2 to mate. The other cases show the
   corner finish 3.1 with the two stalemating squares (White king e4, queen
-  e3, Black king g2: 1. Qf4 Kh1 2. Qg4); and a following move that enlarges
+  e3, Black king g2: 1. Qf4 Kh1 2. Qg4) and a following move that enlarges
   the cage (White king e8, queen c4, Black king b6: 1. Qd5, 15 to 16
   squares). The lines differ from Grok's proposals where a shorter game
   shows the same point.

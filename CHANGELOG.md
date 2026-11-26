@@ -21,8 +21,9 @@
   corner and a 3.4 move keeps it; the longest defence says that it plays one
   of the choices where two keep the length. Five short entry cases are
   added, four with new games: a building move to a square next to both
-  kings, both replies to one 1.2 move, the corner finish 3.1 where knight
-  distance would stalemate, and a following move that enlarges the cage.
+  kings, both cage outcomes after 1. Qh3+ under rule 1.2, the corner finish
+  3.1 where knight distance would stalemate, and a following move that
+  enlarges the cage.
   The guides check replays 62 illustrated games with 546 White choices.
 
 ## 0.8.0 — Knight-follow and lean proofs — 2026-11-25

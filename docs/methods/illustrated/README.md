@@ -140,8 +140,8 @@ shown like the quarter-board one. The KQK quarter-board guide has two main games
 three entry cases: 1.4, the edge-opposition case of 3.5, and 4.4. The KQK
 half-board guide has one rank-play and one file-play game and five entry
 cases: 1.4, 2.R2, both diagonal checks 2.R3 and 2.F3, and the check push
-2.F5. Each short entry diagram shows
-only its first decision; the caption gives the complete line and links its
+2.F5. Each short entry diagram shows the decision described in its caption.
+The caption gives the complete line and links to the
 full PGN. This distinguishes an illustrated occurrence from a whole-game
 walkthrough. Parenthesized numbers identify steps within a manoeuvre, for
 example KRK quarter-board 3.2(2), 5.R2(2) and 5.F2(2). The three current
