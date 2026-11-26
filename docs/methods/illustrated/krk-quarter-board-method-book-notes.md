@@ -1,6 +1,6 @@
 # The KRK Quarter-Board Method Book — notes for Claude Code
 
-Review the standalone HTML at commit `dedd582195881d9818dec443cc2871ad04e20443` on `codex/post-0.7.0`. Daniel’s question is whether someone who knows the rules of chess can learn this whole method on an island, with only the HTML to hand. [Open the local book](krk-quarter-board-method-book.html) · [Exact edition on GitHub](https://github.com/dlbbld/krk-and-kqk/blob/dedd582195881d9818dec443cc2871ad04e20443/docs/methods/illustrated/krk-quarter-board-method-book.html)
+Review the standalone HTML at commit `fe3e240dd5ad5ba97a339faab4d0fdf01d90ad90` on `codex/post-0.8.0`. Daniel’s question is whether someone who knows the rules of chess can learn this whole method on an island, with only the HTML to hand. [Open the local book](krk-quarter-board-method-book.html) · [Exact edition on GitHub](https://github.com/dlbbld/krk-and-kqk/blob/fe3e240dd5ad5ba97a339faab4d0fdf01d90ad90/docs/methods/illustrated/krk-quarter-board-method-book.html)
 
 ## First reading — use just the book
 

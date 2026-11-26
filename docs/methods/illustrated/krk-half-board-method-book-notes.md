@@ -1,6 +1,6 @@
 # The KRK Half-Board Method Book — notes for Claude Code
 
-Review the standalone HTML at commit `6d10a0a7d5b4484980e1b23b910d92b5a63a8659` on `codex/post-0.7.0`. The PDF is frozen. [HTML for this review](https://github.com/dlbbld/krk-and-kqk/blob/6d10a0a7d5b4484980e1b23b910d92b5a63a8659/docs/methods/illustrated/krk-half-board-method-book.html) · [Open the local comparison](krk-half-board-method-book.html#why-keep-direction)
+Review the standalone HTML at commit `fe3e240dd5ad5ba97a339faab4d0fdf01d90ad90` on `codex/post-0.8.0`. The PDF is frozen. [HTML for this review](https://github.com/dlbbld/krk-and-kqk/blob/fe3e240dd5ad5ba97a339faab4d0fdf01d90ad90/docs/methods/illustrated/krk-half-board-method-book.html) · [Open the local comparison](krk-half-board-method-book.html#why-keep-direction)
 
 ## Review the 20-versus-10 comparison
 

@@ -1,6 +1,6 @@
 # The KQK Knight Follow Method Book — review notes for Claude Code
 
-Review the standalone HTML at commit `b25120761368bd2ff1fdb3daa19d79e1b526f1cd` on `codex/post-0.7.0`. Daniel’s question is whether a player who knows the rules of chess could take this book onto an island and learn to give mate from an unfamiliar position. [Book at the review commit](https://github.com/dlbbld/krk-and-kqk/blob/b25120761368bd2ff1fdb3daa19d79e1b526f1cd/docs/methods/illustrated/kqk-knight-follow-method-book.html) · [Open the local HTML](kqk-knight-follow-method-book.html)
+Review the standalone HTML at commit `fe3e240dd5ad5ba97a339faab4d0fdf01d90ad90` on `codex/post-0.8.0`. Daniel’s question is whether a player who knows the rules of chess could take this book onto an island and learn to give mate from an unfamiliar position. [Book at the review commit](https://github.com/dlbbld/krk-and-kqk/blob/fe3e240dd5ad5ba97a339faab4d0fdf01d90ad90/docs/methods/illustrated/kqk-knight-follow-method-book.html) · [Open the local HTML](kqk-knight-follow-method-book.html)
 
 Use the book alone to decide when to check for the opening corner mate and when to start following. Try both ways of reaching knight distance. For each, record what you would do after Black steps away and which instruction led you there. [Knight-distance lesson](kqk-knight-follow-method-book.html#approach) · [Playing guide](kqk-knight-follow-method-book.html#guide)
 
