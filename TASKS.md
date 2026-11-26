@@ -62,6 +62,10 @@ see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.
   It also has to cover the corner mate of phase zero, the changed valid
   quarter cage and the new phase two, adopted by Daniel on 2026-11-25; see
   the [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
+  It also has to cover the definition of a square attacked by Black's king,
+  added on 2026-11-26 after Grok's high-level review of 2026-11-25, a
+  development check; see the
+  [adoption record](decisions/kqk-knight-follow-attacked-square-definition-2026-11-26.md).
 - [ ] Windows build of the Knight Follow method book PDF, if one is wanted:
   the HTML was revised on 2026-11-25 on the iMac.
 

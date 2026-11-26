@@ -56,6 +56,21 @@
     "paragraphs": 1
   },
   {
+    "id": "attacked",
+    "depends": [],
+    "scope": "All positions in which the term is used.",
+    "branches": [],
+    "forms": [
+      "attacked by Black's king"
+    ],
+    "methods": [
+      "kqk-knight-follow"
+    ],
+    "name": "Square attacked by Black's king",
+    "paragraphs": 1,
+    "group": "kqk"
+  },
+  {
     "id": "available",
     "depends": [],
     "scope": "All positions in which the term is used.",

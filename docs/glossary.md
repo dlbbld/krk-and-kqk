@@ -26,6 +26,10 @@ Use the greater number; if they are equal, use that value.
 
 **Square guarded by our king.** A square next to our king, including diagonally.
 
+## Square attacked by Black's king
+
+**Square attacked by Black's king.** A square next to Black's king, including diagonally.
+
 ## Available square
 
 **Available square.** A square to which the named piece can legally move.

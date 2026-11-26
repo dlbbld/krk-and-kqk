@@ -58,6 +58,13 @@ permitted moves. Gemini's and Grok's Knight Follow reviews do not cover
 phase zero, the revised phase-one build and its exit, the changed cage
 definition or phase two. The next instruction-first review must cover them.
 
+On 2026-11-26 Daniel added the definition of a square attacked by Black's
+king to Knight Follow's definitions
+([record](decisions/kqk-knight-follow-attacked-square-definition-2026-11-26.md)), after Grok's
+high-level review of 2026-11-25 noted that rules 1.1, 1.2, 1.3 and 2.2 used
+the words undefined. No permitted move changes, but the instruction excerpt
+does. The next instruction-first review covers this text.
+
 Daniel accepts the later descriptive exit-state clarification as preserving
 the completed reviews (2026-11-18). Record the actual reviewed versions and
 the basis for carrying their evidence forward. Grok's new KRK half-board

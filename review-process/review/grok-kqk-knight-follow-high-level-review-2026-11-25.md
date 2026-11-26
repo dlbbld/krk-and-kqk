@@ -219,12 +219,17 @@ captions and marks its remarks as predictions about readers:
 ## Decisions after this review
 
 The review itself changed nothing. No finding shows a wrong, missing or
-undetermined move. Open for Daniel:
+undetermined move.
 
-- the definition of "attacked by Black's king" and the sentence for 4.1,
-  both wording proposals for the instructions;
-- the two companion items, the two caption additions and the four coverage
-  points.
+Daniel approved the definition on 2026-11-26, before the instruction-first
+review, and it is made: "**Square attacked by Black's king.** A square next
+to Black's king, including diagonally.", placed after "Square guarded by our
+king" and written in the same form. No permitted move changes. The sentence
+for 4.1 is not adopted. See the
+[adoption record](../../decisions/kqk-knight-follow-attacked-square-definition-2026-11-26.md).
+
+Open for Daniel: the two companion items, the two caption additions and the
+four coverage points.
 
 ## Frozen outputs
 

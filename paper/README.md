@@ -68,8 +68,9 @@ pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 from the paper sources (`main.tex`, `references.bib`,
 `generated/` and `figures/`). The current copy was built with Tectonic on
-2026-11-25; an earlier copy of the same day was built with pdfLaTeX and
-BibTeX. The 2026-11-25 copy identifies the edition of
+2026-11-26, with the definition of a square attacked by Black's king in
+appendix C; a copy of 2026-11-25 was built with pdfLaTeX and
+BibTeX. Since 2026-11-25 the copy identifies the edition of
 Knight Follow phase one used in the two instruction-first reviews. All three result rows are measured at source commit `b18c781`, runtime
 identity `c2ae5cb5aed561e8`: longest lines of 37, 36 and 31 White moves,
 means of 18.14, 24.91 and 14.38. The revision pass of 2026-11-24 added the per-method coverage table, the

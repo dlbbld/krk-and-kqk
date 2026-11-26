@@ -2,6 +2,17 @@
 
 Standing direction from Daniel, recorded on 2026-10-07.
 
+## Knight Follow: "attacked by Black's king" defined, 2026-11-26
+
+Grok's high-level review of 2026-11-25 noted that Knight Follow's rules use
+"attacked by Black's king" without a definition, while "square guarded by
+our king" has one. Daniel approved adding the definition before the
+instruction-first review: a square next to Black's king, including
+diagonally. No permitted move changes. Grok's second proposal, a sentence
+for the 4.1 step along the support mating square's rank or file, is not
+adopted; that step enters the cage in no position the method reaches. See
+the [adoption record](decisions/kqk-knight-follow-attacked-square-definition-2026-11-26.md).
+
 ## Castling rights and Lean verification for the rook methods, 2026-11-25
 
 Daniel requested that both article KRK methods state their existing starting

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased development work
+
+- KQK Knight Follow, 2026-11-26: the definitions now include **Square
+  attacked by Black's king**: a square next to Black's king, including
+  diagonally. Rules 1.1, 1.2, 1.3 and 2.2 used the words without a
+  definition, as Grok's high-level review of 2026-11-25 noted. Approved by
+  Daniel. No permitted move changes; the instruction excerpt and the paper's
+  appendix C do. See the
+  [adoption record](decisions/kqk-knight-follow-attacked-square-definition-2026-11-26.md).
+
 ## 0.8.0 — Knight-follow and lean proofs — 2026-11-25
 
 This is a development release. It collects the revised KQK Knight Follow
