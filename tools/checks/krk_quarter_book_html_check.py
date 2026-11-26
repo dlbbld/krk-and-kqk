@@ -9,7 +9,7 @@ and plum rings are compared with the squares the book's own text defines.
 
 Run from the repository root:
     target/release/krk_daniel --quarter graph > /tmp/q-graph.tsv
-    python3 review-process/review/krk_quarter_book_html_check.py \\
+    python3 tools/checks/krk_quarter_book_html_check.py \\
         docs/methods/illustrated/krk-quarter-board-method-book.html /tmp/q-graph.tsv
 """
 import collections, html, io, os, re, sys

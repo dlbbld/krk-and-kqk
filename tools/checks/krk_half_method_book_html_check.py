@@ -13,7 +13,7 @@ earlier method's own graph.
 
 Run from the repository root:
     target/release/krk_daniel --half graph > /tmp/half-graph.tsv
-    python3 review-process/review/krk_half_method_book_html_check.py \\
+    python3 tools/checks/krk_half_method_book_html_check.py \\
         docs/methods/illustrated/krk-half-board-method-book.html /tmp/half-graph.tsv [EARLIER.tsv]
 
 EARLIER.tsv is the same graph export from the earlier method: build commit

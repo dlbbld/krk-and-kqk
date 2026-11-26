@@ -10,8 +10,15 @@
   Processed correspondence in the review exchange, the records of the
   retired protocol harness under `tests/` and three unused tools
   (`atomic_publish.py`, `check_brief_claims.py` and
-  `build_playing_instructions_pdf.py`) were removed. No method, controller
-  or measurement changed.
+  `build_playing_instructions_pdf.py`) were removed. The rest of the
+  exchange was then extracted and the folder emptied: open findings are in
+  [TASKS.md](TASKS.md), the measurements that were not adopted in an
+  [experiments record](decisions/experiments-not-adopted-2026-11-23-to-25.md)
+  with their patches and scripts, the Grok high-level runs in a
+  [record of their own](decisions/grok-high-level-reviews-2026-11-15-to-17.md),
+  and the three checkers that compare the method books with the program's
+  graph in `tools/checks/`. The Knight Follow book checker was brought up to
+  the current edition. No method, controller or measurement changed.
 - Independent review, 2026-11-26: Grok 4.7 reviewed KQK Knight Follow
   instruction-first on the text changed between 2026-11-23 and 2026-11-26,
   from the request and the instructions alone. Its own program mates from
