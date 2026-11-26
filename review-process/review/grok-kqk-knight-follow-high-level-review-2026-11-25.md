@@ -224,9 +224,12 @@ undetermined move.
 Daniel approved the definition on 2026-11-26, before the instruction-first
 review, and it is made: "**Square attacked by Black's king.** A square next
 to Black's king, including diagonally.", placed after "Square guarded by our
-king" and written in the same form. No permitted move changes. The sentence
-for 4.1 is not adopted. See the
-[adoption record](../../decisions/kqk-knight-follow-attacked-square-definition-2026-11-26.md).
+king" and written in the same form. The sentence for 4.1 is not adopted.
+Instead Daniel removed the clause "staying outside the valid quarter cage"
+from the first sentence of 4.1 on the same day, so the step along the shared
+line carries no condition that could fail. No permitted move changes. See
+the
+[adoption record](../../decisions/kqk-knight-follow-wording-after-grok-2026-11-26.md).
 
 Open for Daniel: the two companion items, the two caption additions and the
 four coverage points.

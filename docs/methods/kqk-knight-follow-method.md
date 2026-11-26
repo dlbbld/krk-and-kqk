@@ -207,7 +207,7 @@ queen cage lock squares, and this move creates the target cage.
 
 Use the support mating square and mating square of the target cage.
 - **4.1 Reach the support mating square.** * If our king is not on the support
-  mating square, move it one square, staying outside the valid quarter cage.
+  mating square, move it one square.
 
   - If our king shares the support mating square's rank or file, step along
     that line towards it.

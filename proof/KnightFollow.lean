@@ -198,8 +198,7 @@ def phaseFour (p : Pos) : List Mv :=
     else
       let outside := fun t => !inBlock p.q c t
       let direct := stepTowards p.wk s
-      if fileOf p.wk == fileOf s || rankOf p.wk == rankOf s then
-        if outside direct then [kingTo p direct .four] else []
+      if fileOf p.wk == fileOf s || rankOf p.wk == rankOf s then [kingTo p direct .four]
       else if outside direct then [kingTo p direct .four]
       else
         let straight := [sq (fileOf direct) (rankOf p.wk), sq (fileOf p.wk) (rankOf direct)].filter outside

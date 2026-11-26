@@ -149,7 +149,8 @@ half-board theorems do.
 
 [KnightFollow.lean](KnightFollow.lean) was written from
 [the instructions](../docs/methods/kqk-knight-follow-method.md) as they
-stand at commit `ce12aaf`; the file was last changed in `6a5c90e`. The
+stand at commit `ce12aaf`; the file was last changed on 2026-11-26, for
+rule 4.1 as described below. The
 session that wrote it had not read the Rust controller for Knight Follow.
 
 A state is a position and one of eight memories: the start, and where the
@@ -173,6 +174,12 @@ so the proved theorem shows these cases never arise:
 The Lean method was not adjusted after its first run. It proved the mating
 theorem as first written. The first stage split tried for the repetition
 certificate passed.
+
+On 2026-11-26 the first sentence of rule 4.1 lost the clause "staying
+outside the valid quarter cage". The Lean rule follows: the step along the
+support mating square's rank or file is no longer tested against the cage.
+All theorems were rebuilt with this rule, and the comparison below was
+repeated with the same figures and no difference.
 
 ### Comparison with the project's graph
 
