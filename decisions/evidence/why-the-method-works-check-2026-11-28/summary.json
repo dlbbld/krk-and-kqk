@@ -1,0 +1,73 @@
+{
+  "runtime_source": "c2ae5cb5aed561e8",
+  "knight_follow": {
+    "legal_starts": 144508,
+    "change_of_cage_total": {
+      "3.1 from outside knight distance": {
+        "-1": 416
+      },
+      "3.2 from knight distance": {
+        "-3": 1444,
+        "-5": 960
+      },
+      "3.3 from knight distance": {
+        "-3": 1444,
+        "-5": 960
+      },
+      "3.4 from knight distance": {
+        "0": 19464
+      },
+      "3.4 from outside knight distance": {
+        "-1": 8248,
+        "-2": 12512
+      },
+      "3.5 from knight distance": {
+        "0": 7424
+      }
+    },
+    "cage_total_after_a_move": {
+      "minimum": 6,
+      "maximum": 14
+    },
+    "moves_onto_a_lock_square_all_with_total_six": 2472,
+    "black_replies_from_knight_distance": {
+      "diagonal step that keeps knight distance": 42304,
+      "diagonal step nearer the corner, out of knight distance": 33344,
+      "straight step nearer the corner, out of knight distance": 43496
+    },
+    "positions_by_number_of_replies": {
+      "1": 4064,
+      "3": 6304
+    },
+    "stretch_with_unchanged_total": {
+      "longest_in_white_moves": 10,
+      "most_king_waits": 1,
+      "follow, follow: same direction": 13304,
+      "follow, wait, follow: reversed": 4224
+    },
+    "positions_with_a_king_wait_by_reason": {
+      "our king would be inside the new cage": 1392,
+      "our king stands on the square the queen would follow to": 448
+    },
+    "positions_queen_on_edge_at_knight_distance_all_inverting": 4808,
+    "one_line_cage_replies_all_followed_with_total_falling_by_one": 8096,
+    "three_by_three_cage": {
+      "the follow locks": 848,
+      "one king wait, then the follow locks": 128
+    },
+    "whole_phase_three": {
+      "longest_in_white_moves": 23,
+      "most_king_waits": 3
+    },
+    "graph_sha256": "a58110db9ea7e06f35443825628a76ffb13b6eb6b5e2fc090c25da1a4e7ed761"
+  },
+  "half_board": {
+    "legal_starts": 175168,
+    "starts_needing_a_multi_step_build": 4908,
+    "by_reason": {
+      "the rook cannot reach a separating line in one move": 3080,
+      "the rook reaches a separating line, but only on a square Black attacks and our king does not guard": 1828
+    },
+    "graph_sha256": "4c4f1ed71d3f9723d5ff628a3673e1c3bb47cefa38103ecbbe8f74cb1321e1de"
+  }
+}

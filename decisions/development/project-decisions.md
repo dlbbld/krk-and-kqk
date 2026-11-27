@@ -5,6 +5,23 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+## Island books close with "Why the method works", 2026-11-27
+
+Daniel reversed the rule of 2026-11-24 below. Each island book now ends with
+a separate optional chapter **Why the method works**, on a pale yellow
+background, placed after "The longest defence". The two rook books give a
+short chess overview. The Knight Follow book gives the cage-total argument:
+count the files plus the ranks of the cage; no permitted move raises that
+total, Black can keep it only by running on along one diagonal, our king can
+turn such a run around once, and at the smallest total the queen locks the
+cage within two White moves. The chapter is a chess explanation for a
+player, not a mathematical proof, and it ends by separating the argument
+from the exhaustive check that gives the fifty-move bound. The
+[editorial requirements](../../docs/methods/illustrated/island-book-requirements.md)
+carry the rule. Every chess statement of the three chapters was compared
+with the program's graph on 2026-11-28; see the
+[check and its corrections](../island-books-why-the-method-works-check-2026-11-28.md).
+
 ## Knight Follow: "attacked by Black's king" defined, 4.1 shortened, 2026-11-26
 
 Grok's high-level review of 2026-11-25 noted that Knight Follow's rules use
@@ -85,9 +102,11 @@ Daniel's rule for the three island books: an explanation may be added to a
 single instruction, for example why a step is there or what goes wrong
 without it. No book is obliged to explain how its method works as a whole,
 that is, to give a proof of the whole method. Such a proof is not part of the
-island books. The
-[editorial requirements](../../docs/methods/illustrated/island-book-requirements.md)
-carry the rule.
+island books.
+
+Superseded on 2026-11-27: each book now closes with an optional chapter on
+why its method works. See
+[Island books close with "Why the method works"](#island-books-close-with-why-the-method-works-2026-11-27).
 
 ## The book to take to an island: Daniel's manifest, 2026-11-19
 

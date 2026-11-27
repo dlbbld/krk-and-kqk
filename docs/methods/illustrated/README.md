@@ -100,6 +100,12 @@ quarter-board method written down from the book alone, before the formal
 instructions were opened. The quarter-board checker uses its cage geometry.
 These checkers are not part of `tools/live_checks.py`.
 
+`tools/checks/why_the_method_works_counts.py` counts on the Knight Follow
+and half-board graphs what the closing chapters “Why the method works” say,
+for example that no Follow move raises the cage total. The
+[check of 2026-11-28](../../../decisions/island-books-why-the-method-works-check-2026-11-28.md)
+gives its results.
+
 ## Artwork credits
 
 Boards are generated with [python-chess](https://python-chess.readthedocs.io/en/latest/svg.html).

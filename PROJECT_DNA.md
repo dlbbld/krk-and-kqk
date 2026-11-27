@@ -10,7 +10,7 @@ proofs and publications are checked against those instructions.
 - Check every permitted White choice and every legal Black reply from the declared starting domain. Preserve the exact source, checker and input identities for reproducible results.
 - The author decides which changes to adopt. Follow the [project instructions](AGENTS.md) for proposed corrections, review delivery and the meaning of publishing to a development branch.
 - The [publication gate](publication-readiness.md) defines the independent-review and technical evidence required for the exact candidate. The [release procedure](RELEASING.md) distinguishes development releases from scientific publication. The [publication plan](docs/authorship-and-publication.md) records the author and archival requirements.
-- In KQK Knight Follow, either permitted Follow move remains available. Requiring the player to look for a second destination adds work. The diagonal move can take longer than the straight move from the same position, so the island book gives no preference between them.
+- In KQK Knight Follow, either permitted Follow move remains available. Requiring the player to look for a second destination adds work. From the same position either move can be the longer one, so the island book gives no preference between them.
 - End each island book with an optional explanation of why the method works. Keep the longest defence as the last game and give the verified fifty-move bound separately from the chess argument. See the [book requirements](docs/methods/illustrated/island-book-requirements.md).
 - The three [frozen methods](FROZEN.md) and experimental alternatives have separate scopes and results.
 
