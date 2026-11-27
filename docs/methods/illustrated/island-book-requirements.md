@@ -14,7 +14,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 - Use one name for a procedure in its heading, links and guide. Follow the structure of the particular method. Half-board chooses a cage direction. Quarter-board shrinks one rectangle towards its corner. The final edge determines the orientation of its finish.
 - Give rare starts their proper weight and illustrate them. Show the order of checks, what happens after Black replies, and when a second White move is already prescribed.
 - Use a light bulb for **How it works** and a bookmark for **To remember**. Give every **How it works** explanation a pale yellow background, including the diagrams and captions when the explanation spans a whole section. Explanations are optional. Keep required steps and reminders in the main reading order so a reader can skip every optional explanation and still play.
-- A **How it works** box may explain a single instruction: why the step is there, or what goes wrong without it. A book does not have to explain why its method as a whole always mates. A proof of a whole method is not part of an island book. The verification box says how the mating guarantee is known.
+- A **How it works** box may explain a single instruction: why the step is there, or what goes wrong without it. Close each book with a separate optional **Why the method works** chapter. Give a short chess overview for each rook method and the fuller cage-total argument for Knight Follow. End by distinguishing progress towards mate from the exhaustive verification of the fifty-move bound.
 
 ## Boards, games and exercises
 
@@ -25,7 +25,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 - In check and mate examples, show which squares are closed and which replies remain. Show the resulting mate on the board. In drills, leave the marks off when they would reveal the answer.
 - Identify the starting position, follow a clearly marked main line, and distinguish Black’s game move from a variation. Support longest-defence claims with the verified game data. Provide a copyable PGN. Use a reflected example when seeing the other orientation helps the reader.
 - Give the reader a friendly test with separate worked answers. For a move-choice exercise, illustrate the answer and explain why the move works. Give each question and its answer the same letter. A “Do you know why?” answer can use text alone.
-- Finish each book with **The longest defence**, after the exercises and any appendix. Keep the test, answers, diagrams and game scores usable in the standalone HTML. Check local links, pinned source links, moves, counts, heading order and narrow-screen layout before sharing a revision.
+- Place **The longest defence** after the exercises and any appendix as the last game, immediately before the optional closing chapter. Keep the test, answers, diagrams and game scores usable in the standalone HTML. Check local links, pinned source links, moves, counts, heading order and narrow-screen layout before sharing a revision.
 
 ## Editions and links
 

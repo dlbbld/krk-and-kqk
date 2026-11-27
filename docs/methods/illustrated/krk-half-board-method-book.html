@@ -94,6 +94,7 @@ pre {overflow-wrap:anywhere}
   #start,.chapter {margin:0;width:auto;break-before:page}
   a {text-decoration:none}
 }
+.chapter.explanation {background:#fff8dc}
 </style>
 </head><body>
 <section id="start"><header>Daniel Bächli · Development draft</header>
@@ -101,7 +102,7 @@ pre {overflow-wrap:anywhere}
 <p class="lead">Your goal is to checkmate a lone king with your king and rook.</p>
 <p>In the half-board method, the rook separates the kings along a single rank or file. That line is the fence. Together with the edges of the board, it forms a cage around Black’s king. Your king approaches, the rook makes the cage smaller, and at the edge they give mate.</p>
 <p>This book shows how to choose your move from any legal starting position with White to move. The diagrams also show why the moves work.</p>
-<p>This book assumes you know the rules of chess. The four diagrams below show separate examples. After the lessons, a <a href="#reference">playing guide</a> brings the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate.</p>
+<p>This book assumes you know the rules of chess. The four diagrams below show separate examples. After the lessons, a <a href="#reference">playing guide</a> brings the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate. The optional <a href="#why-the-method-works">final chapter</a> explains why the method works.</p>
 <p class="legend-title">Reading the diagrams</p>
 <p>Orange arrows show White’s moves. Blue arrows show Black’s replies. An orange cross marks a square where the rook could be captured. The shaded area is the cage. Where an amber line marks the fence, it shows the rank or file the rook controls.</p>
 <p>A light bulb marks an optional explanation. A bookmark marks something to remember during play.</p>
@@ -596,6 +597,15 @@ Ke7 26. Kd5 { Approach with the king } 26... Kf8 27. Ra6
 { Approach with the king } 36... Kb8 37. Rg8# { Mate in opposition } 1-0</pre></details>
 <small>Method and positions from the KRK and KQK project. Chess-piece artwork by Colin M. L. Burnett, via python-chess, available under the GFDL, BSD and GPL licences. This is a development draft.</small>
 </section>
+</article>
+<article class="chapter explanation" aria-labelledby="why-the-method-works">
+<h2 id="why-the-method-works">Why the method works</h2>
+<p><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><use href="#bulb"/></svg> <strong>Optional reading.</strong> This overview explains the idea behind the moves. You can play using the <a href="#reference">playing guide</a> alone.</p>
+<p>In the special corner start White can force mate straight away. In ordinary play White can always establish a fence. There is at least one rank or file between the kings. If our king blocks the rook’s direct route to a separating line, a king-free board edge and, when needed, a corner give the rook another way in.</p>
+<p>Picture a rank cage. Black cannot hold the same strip of board indefinitely. If Black backs away, the rook tightens the fence at once. If Black stays close, our king heads for the approach square to force the next retreat. When the kings face each other across the fence, a rook check takes away Black’s rank and our king covers the way forward. Black must retreat. The check with mate trap gives Black a similar choice earlier: retreat into a smaller cage, or come forward and allow the mating manoeuvre.</p>
+<p>Once Black is on the last rank and the rook holds the rank beside it, there is nowhere left to retreat. Our king approaches and, if needed, the rook waits to force Black into opposition. This time the check is mate. Turn the board a quarter turn and the same argument works on a file.</p>
+<h3>Mate within fifty moves</h3>
+<p>The argument above explains why White reaches mate. To establish the fifty-move guarantee we also need a bound on how long Black can hold out. From every legal starting position with White to move, no castling rights and the fifty-move count at zero, the exhaustive check followed every permitted White move and every legal Black reply. The longest game took <strong>37 White moves</strong>.</p>
 </article>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="mate-hatching" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#3d3d3d" stroke-opacity=".85" stroke-width="1.5"/></pattern><symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="#4a7576" stroke="#284d50" stroke-width="1.3"/></symbol><symbol id="bulb" viewBox="0 0 24 24"><path d="M12 2.2a6.8 6.8 0 0 0-3.9 12.4c.6.5.9 1 .9 1.7v.9h6v-.9c0-.7.3-1.2.9-1.7A6.8 6.8 0 0 0 12 2.2z" fill="#ffd84a" stroke="#7a5600" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.6 19.3h4.8M10.4 21.5h3.2" fill="none" stroke="#7a5600" stroke-width="1.4" stroke-linecap="round"/><path d="M10.2 16.6v-3.4l-1.5-2.3M13.8 16.6v-3.4l1.5-2.3" fill="none" stroke="#7a5600" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></symbol><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g>
 <g id="white-rook" class="white rook" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt" /><path d="M34 14l-3 3H14l-3-3" /><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" /><path d="M11 14h23" fill="none" stroke-linejoin="miter" /></g>
