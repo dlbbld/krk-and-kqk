@@ -1,0 +1,710 @@
+== p1: base f17b3a26, patch sha256 6378aaf71e7566cefe2ba004ab8f3c8c628c22f7c436e260b7e6a30693e0db98
+   kqk build-id 8fd74ae08c2842f9 krk build-id 8fd74ae08c2842f9
+p1-adopted.tsv: starts 144508 max 32 mean 14.7251 value-mismatch 0 | vs first: shorter 0 equal 144508 longer 0 best 0 worst 0 meandiff 0.0000
+p1-s1.tsv: starts 144508 max 31 mean 14.0477 value-mismatch 0 | vs first: shorter 99780 equal 42840 longer 1888 best 1 worst 1 meandiff 0.6774
+p1-s4.tsv: starts 144508 max 31 mean 14.0346 value-mismatch 0 | vs first: shorter 99780 equal 44728 longer 0 best 1 worst 0 meandiff 0.6905
+p1-s5.tsv: starts 144508 max 31 mean 14.0308 value-mismatch 0 | vs first: shorter 100324 equal 44184 longer 0 best 1 worst 0 meandiff 0.6942
+p1-l2.tsv: starts 144508 max 29 mean 14.4996 value-mismatch 0 | vs first: shorter 44480 equal 58264 longer 41764 best 9 worst 8 meandiff 0.2255
+p1-l3.tsv: starts 144508 max 29 mean 14.4996 value-mismatch 0 | vs first: shorter 44480 equal 58264 longer 41764 best 9 worst 8 meandiff 0.2255
+p1-l4.tsv: starts 144508 max 30 mean 14.0986 value-mismatch 0 | vs first: shorter 38988 equal 104232 longer 1288 best 9 worst 8 meandiff 0.6265
+p1-l2s1.tsv: starts 144508 max 28 mean 13.7940 value-mismatch 0 | vs first: shorter 80624 equal 35952 longer 27932 best 10 worst 7 meandiff 0.9311
+p1-l4s1.tsv: starts 144508 max 29 mean 13.3663 value-mismatch 0 | vs first: shorter 115572 equal 25768 longer 3168 best 9 worst 7 meandiff 1.3587
+   adopted source line: source	8fd74ae08c2842f9
+== p3: base f17b3a26, patch sha256 bf042bbc6b7f600d93e95301fb6fb01fdddd6ee8894c3c8edd82dffd1987833a
+   kqk build-id 8e0b12a03f07f1f7 krk build-id 8e0b12a03f07f1f7
+   no inversion: starts 144508 guaranteed mate 94016 not guaranteed 50492 longest 23 mean 10.747830156569094
+   support only: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.04766518116644
+   loop.py: starts 144508 White can force mate by good choices 120564
+8/8/1k6/8/Q7/8/3K4/8 node 26091 root True Queen(Play { phase: ReachFinalCage }) White can force: False
+    d2c1 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+    d2d1 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+    d2e1 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+    d2c2 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+    d2e2 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+    d2c3 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+    d2d3 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+    d2e3 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+8/8/1k6/8/Q7/8/3K4/8 node 151419 root False Queen(Play { phase: ShrinkCage }) White can force: False
+    d2c1 3.6 King waiting move ['b6b7', 'b6c5', 'b6c7']
+== p4: base f17b3a26, patch sha256 23cde2384004ecb4269f8151533f0b0b3a2341860a7abf9f25f2320fbf1dbe28
+   kqk build-id e76d697963a0a20e krk build-id e76d697963a0a20e
+   KF_CROSS=1: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 39 mean 17.02291914634484
+   KF_CROSS=2: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 39 mean 17.02291914634484
+   KF_CROSS=3: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 32 mean 14.908046613336285
+   KF_CROSS=4: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 32 mean 14.908046613336285
+   cross.py 1: adopted, every permitted choice longest 31 mean 14.0477 starts at longest 64
+adopted, best permitted choice longest 24 mean 10.2237 starts at longest 16
+experiment, every permitted choice longest 39 mean 17.0229 starts at longest 16
+experiment, best permitted choice longest 22 mean 9.978 starts at longest 64
+starts shorter 784 longer 80988 of 144508
+best choice: starts shorter 12852 longer 688
+shared states with a new move 7752 new moves 8080 states only in experiment 24
+('8/8/8/8/3k4/8/2Q5/K7 w - - 0 1', ['c2b3'], ['c2b3', 'c2c6', 'c2e2'], '3.5 Follow')
+('8/8/8/8/4k3/8/3Q4/K7 w - - 0 1', ['d2c3'], ['d2c3', 'd2d6'], '3.5 Follow')
+('8/8/8/8/5k2/8/4Q3/K7 w - - 0 1', ['e2d3'], ['e2d3', 'e2e6'], '3.5 Follow')
+('8/8/8/8/8/3k4/5Q2/K7 w - - 0 1', ['a1b1'], ['f2c5'], '3.5 Follow')
+('8/8/8/8/4k3/8/5Q2/K7 w - - 0 1', ['f2g3'], ['f2c5', 'f2d2', 'f2g3'], '3.5 Follow')
+('8/8/8/8/6k1/8/5Q2/K7 w - - 0 1', ['f2e3'], ['f2e3', 'f2f6'], '3.5 Follow')
+a start at the longest: ['8/8/8/8/8/8/5k2/2QK4 w - - 0 1', '5Q2/8/8/8/8/4k3/8/3K4 w - - 0 1', '8/8/8/8/8/8/2k5/4KQ2 w - - 0 1']
+   cross.py 3: adopted, every permitted choice longest 31 mean 14.0477 starts at longest 64
+adopted, best permitted choice longest 24 mean 10.2237 starts at longest 16
+experiment, every permitted choice longest 32 mean 14.908 starts at longest 24
+experiment, best permitted choice longest 29 mean 11.283 starts at longest 8
+starts shorter 18672 longer 57516 of 144508
+best choice: starts shorter 5584 longer 52696
+shared states with a new move 7728 new moves 8056 states only in experiment 24
+('8/8/8/8/3k4/8/2Q5/K7 w - - 0 1', ['c2b3'], ['c2c6', 'c2e2'], '3.5 Follow')
+('8/8/8/8/4k3/8/3Q4/K7 w - - 0 1', ['d2c3'], ['d2d6'], '3.5 Follow')
+('8/8/8/8/5k2/8/4Q3/K7 w - - 0 1', ['e2d3'], ['e2e6'], '3.5 Follow')
+('8/8/8/8/8/3k4/5Q2/K7 w - - 0 1', ['a1b1'], ['f2c5'], '3.5 Follow')
+('8/8/8/8/4k3/8/5Q2/K7 w - - 0 1', ['f2g3'], ['f2c5', 'f2d2'], '3.5 Follow')
+('8/8/8/8/6k1/8/5Q2/K7 w - - 0 1', ['f2e3'], ['f2f6'], '3.5 Follow')
+a start at the longest: ['8/8/8/8/8/7Q/2k5/K7 w - - 0 1', '2Q5/8/8/8/8/1k6/8/K7 w - - 0 1', '8/8/8/8/8/8/5k2/2QK4 w - - 0 1']
+== p5: base 70a9ac13, patch sha256 af0b1ce5c95b5652e2a707f57c6c1d4ee515927a0053a474620c5789b77eeb8b
+   kqk build-id 438ea4a5d5efde1e krk build-id 438ea4a5d5efde1e
+   unpatched-equivalent source line: source	438ea4a5d5efde1e; starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.04766518116644
+   KF_SKIP=1: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.063387494117972
+   KF_SKIP=2: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.077089157693692
+   KF_SKIP=3: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.077919561546766
+   KF_SKIP=4: starts 144508 guaranteed mate 105032 not guaranteed 39476 longest 30 mean 13.342866935790997
+   KF_SKIP=5: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.323553021286019
+   KF_SKIP=6: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 29 mean 13.572895618235668
+   KF_SKIP=7: starts 144508 guaranteed mate 127352 not guaranteed 17156 longest 31 mean 14.117061373201834
+   KF_SKIP=8: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.358983585683838
+   KF_SKIP=9: starts 144508 guaranteed mate 133348 not guaranteed 11160 longest 31 mean 14.168851426343103
+   KF_SKIP=10: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.393639106485454
+   KF_SKIP=11: starts 144508 guaranteed mate 58924 not guaranteed 85584 longest 29 mean 10.980042088113501
+   KF_SKIP=12: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.386497633349018
+   KF_SKIP=13: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.386829794890248
+   KF_SKIP=14: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.050709995294378
+   KF_SKIP=15: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.384947546156614
+   KF_SKIP=16: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 31 mean 14.384947546156614
+   opening verify: Legal starts, mate starts, only off-corner offset: 144508 2448 328
+Mating moves by family: {'opposition': 1920, 'offset away from corner': 440, 'guarded contact': 1032, 'offset at corner': 544}
+Guarded diagonal corner mate starts: 192
+Patched identity: 438ea4a5d5efde1e
+p5-k12.tsv max, mean: 31 14.308328950646331
+Early mating states reached directly from a continuing start: 72
+Patched identity: 438ea4a5d5efde1e
+p5-k15.tsv max, mean: 31 14.308328950646331
+Early mating states reached directly from a continuing start: 0
+Patched identity: 438ea4a5d5efde1e
+p5-k15.tsv max, mean: 31 14.382788496138621
+Early mating states reached directly from a continuing start: 0
+== p2: base 73554d8a, patch sha256 2782fcadd274db45ae93d6ed9321cc8264fc6c9934473d101e06236aa645489a
+   kqk build-id 83a3042e07599886 krk build-id 83a3042e07599886
+   KF_BUILD=1: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 32 mean 12.037091372103967
+   KF_RESTORE=1: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 25 mean 13.2060785562045
+   KF_WAIT=1: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 32 mean 14.262878179754754
+   KF_NOSHRINK=1: starts 144508 guaranteed mate 105032 not guaranteed 39476 longest 31 mean 14.003694112270546
+   KF_BUILD+KF_RESTORE: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 24 mean 11.179699393805187
+   +KF_SUPPORT: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 24 mean 10.81135992471005
+   +KF_WAIT: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 24 mean 10.683422371079802
+   KH_SIDE=1: starts 175168 guaranteed mate 175168 not guaranteed 0 longest 49 mean 22.523314760686883
+   KH_EVADE=1: starts 175168 guaranteed mate 111304 not guaranteed 63864 longest 36 mean 16.57730180406814
+   KH_EDGE=1: starts 175168 guaranteed mate 512 not guaranteed 174656 longest 3 mean 1.78125
+   KH_TIGHT=1: starts 175168 guaranteed mate 175168 not guaranteed 0 longest 37 mean 18.143610705151627
+   adopted kf: starts 144508 guaranteed mate 144508 not guaranteed 0 longest 32 mean 14.725080964375675
+   adopted half: starts 175168 guaranteed mate 175168 not guaranteed 0 longest 37 mean 18.143610705151627
+   adopted quarter: starts 175168 guaranteed mate 175168 not guaranteed 0 longest 36 mean 24.908864632809646
+--- kf_pref.py
+Knight Follow, adopted: mean 14.7251 longest 32
+rule 1.1, build (best possible pick: see first line)
+  1.1 best pick                                                  mean  11.6658 (saves  3.0593)  longest 31
+  1.1 smallest cage                                              mean  12.0371 (saves  2.6880)  longest 32
+  1.1 knight distance if possible                                mean  13.2857 (saves  1.4394)  longest 32
+  1.1 knight distance, then smallest                             mean  12.1407 (saves  2.5844)  longest 32
+  1.1 Black nearest to the cage corner                           mean  13.9425 (saves  0.7826)  longest 32
+  1.1 corner nearest our king                                    mean  14.3016 (saves  0.4235)  longest 32
+  1.1 corner nearest our king, then smallest                     mean  12.0846 (saves  2.6404)  longest 32
+  1.1 smallest, then corner nearest our king                     mean  12.0198 (saves  2.7053)  longest 32
+  1.1 inner square (c6 type) nearest our king                    mean  14.3016 (saves  0.4235)  longest 32
+  1.1 inner square nearest, then smallest                        mean  12.0846 (saves  2.6404)  longest 32
+  1.1 narrowest cage (shortest side)                             mean  12.5468 (saves  2.1782)  longest 32
+  1.1 narrowest, then smallest                                   mean  12.0090 (saves  2.7161)  longest 32
+  1.1 Black nearest corner, then corner nearest our king         mean  13.9399 (saves  0.7852)  longest 32
+  1.1 corner nearest our king, then Black nearest corner         mean  13.9488 (saves  0.7763)  longest 32
+rule 3.4, restore
+  3.4 best pick                                                  mean  13.1194 (saves  1.6057)  longest 25
+  3.4 smallest cage                                              mean  13.2061 (saves  1.5190)  longest 25
+  3.4 one-line cage if possible                                  mean  13.7984 (saves  0.9267)  longest 30
+  3.4 lock if possible                                           mean  14.7183 (saves  0.0068)  longest 32
+  3.4 lock, then one-line, then smallest                         mean  13.2061 (saves  1.5190)  longest 25
+  3.4 narrowest, then smallest                                   mean  13.2061 (saves  1.5190)  longest 25
+  3.4 largest cage                                               mean  14.7251 (saves  0.0000)  longest 32
+rule 3.6, king wait
+  3.6 best pick                                                  mean  14.1486 (saves  0.5765)  longest 32
+  3.6 nearest to the cage corner                                 mean  14.3850 (saves  0.3401)  longest 32
+  3.6 nearest to the inner square                                mean  14.3867 (saves  0.3384)  longest 32
+  3.6 nearest to Black                                           mean  14.4161 (saves  0.3090)  longest 32
+  3.6 nearest to the queen                                       mean  14.2629 (saves  0.4622)  longest 32
+  3.6 farthest from the queen                                    mean  14.7115 (saves  0.0136)  longest 32
+rule 2.1 and 1.2/1.3
+  2.1 best pick                                                  mean  14.6075 (saves  0.1176)  longest 32
+  2.1 knight distance if possible                                mean  14.6735 (saves  0.0516)  longest 32
+  all free choices best                                          mean  10.5551 (saves  4.1700)  longest 24
+--- kf_pref2.py
+Knight Follow, adopted: mean 14.7251 longest 32
+  3.4 smallest cage                                              mean  13.2061 (saves  1.5190)  longest 25
+  3.4 diagonal queen move if possible                            mean  13.2228 (saves  1.5023)  longest 25
+  3.4 straight queen move if possible                            mean  14.6410 (saves  0.0840)  longest 32
+  3.4 shortest queen move                                        mean  13.2228 (saves  1.5023)  longest 25
+  3.4 Black nearest the corner... (same corner, n/a)             mean  14.7251 (saves  0.0000)  longest 32
+  3.4 shortest side smallest                                     mean  13.2061 (saves  1.5190)  longest 25
+  3.4 longest side smallest                                      mean  14.7251 (saves  0.0000)  longest 32
+  1.1 smallest + 3.4 smallest                                    mean  11.1797 (saves  3.5454)  longest 24
+  1.1 smallest + 3.4 smallest + 3.6 nearest queen                mean  11.0637 (saves  3.6614)  longest 24
+  1.1 smallest,corner near king + 3.4 smallest + 3.6 nearest queen mean  11.0450 (saves  3.6801)  longest 24
+  1.1 best + 3.4 best + 3.6 best                                 mean  10.6524 (saves  4.0727)  longest 24
+[(('1.1', False), 61976), (('1.1', True), 5572), (('3.4', False), 5424), (('3.4', True), 792), (('3.6', False), 488), (('3.6', True), 784)]
+--- q_pref.py
+KRK quarter-board, adopted: mean 24.9089 longest 36
+rule 1.4, prepare the connection
+  1.4 best pick                                                  mean  22.2059 (saves  2.7029)  longest 35
+  1.4 nearest to our king                                        mean  24.6622 (saves  0.2467)  longest 36
+  1.4 nearest to our king (files+ranks)                          mean  23.7054 (saves  1.2034)  longest 36
+  1.4 farthest from Black                                        mean  24.7021 (saves  0.2068)  longest 36
+  1.4 nearest to Black                                           mean  23.9507 (saves  0.9582)  longest 36
+  1.4 a line between the kings                                   mean  24.0864 (saves  0.8225)  longest 36
+  1.4 between the kings, then nearest our king                   mean  23.9930 (saves  0.9159)  longest 36
+  1.4 rook separates the kings                                   mean  24.0864 (saves  0.8225)  longest 36
+  1.4 separates, then nearest our king                           mean  23.9930 (saves  0.9159)  longest 36
+  1.4 our king already outside the rectangle                     mean  24.0864 (saves  0.8225)  longest 36
+  1.4 king outside, then smallest rectangle                      mean  23.2439 (saves  1.6650)  longest 36
+  1.4 king outside, then nearest our king                        mean  23.8521 (saves  1.0568)  longest 36
+  1.4 smallest rectangle                                         mean  22.6891 (saves  2.2198)  longest 36
+  1.4 our king's own rank or file                                mean  23.8611 (saves  1.0478)  longest 35
+  1.4 a neighbouring rank or file                                mean  24.7667 (saves  0.1421)  longest 36
+  1.4 shortest rook move                                         mean  23.8139 (saves  1.0949)  longest 36
+  1.4 king outside, smallest rectangle, nearest king             mean  23.2401 (saves  1.6688)  longest 35
+rule 1.3, connect
+  1.3 best pick                                                  mean  24.1878 (saves  0.7211)  longest 35
+  1.3 farthest from Black                                        mean  24.9089 (saves  0.0000)  longest 36
+  1.3 nearest to Black                                           mean  24.9089 (saves  0.0000)  longest 36
+  1.3 separates the kings                                        mean  24.9089 (saves  0.0000)  longest 36
+  1.3 a line between the kings                                   mean  24.9089 (saves  0.0000)  longest 36
+  1.3 diagonal to our king                                       mean  24.6032 (saves  0.3057)  longest 35
+  1.3 beside our king (not diagonal)                             mean  24.9089 (saves  0.0000)  longest 36
+  1.3 smallest rectangle                                         mean  24.7355 (saves  0.1733)  longest 36
+  1.3 shortest rook move                                         mean  24.2167 (saves  0.6922)  longest 35
+rule 1.2 and 2.2, build
+  1.2 best pick                                                  mean  24.4666 (saves  0.4422)  longest 36
+  1.2 smallest cage                                              mean  24.4666 (saves  0.4422)  longest 36
+  1.2 and 2.2 smallest cage                                      mean  24.4623 (saves  0.4465)  longest 36
+  1.2 narrowest cage                                             mean  24.6222 (saves  0.2867)  longest 36
+  1.2 and 2.2 narrowest cage                                     mean  24.6179 (saves  0.2909)  longest 36
+  1.2 narrowest, then smallest                                   mean  24.4666 (saves  0.4422)  longest 36
+  1.2 and 2.2 narrowest, then smallest                           mean  24.4623 (saves  0.4465)  longest 36
+  1.2 largest cage                                               mean  24.9089 (saves  0.0000)  longest 36
+  1.2 and 2.2 largest cage                                       mean  24.9081 (saves  0.0007)  longest 36
+rule 2.3, step off the shared line
+  2.3 best pick                                                  mean  24.5551 (saves  0.3538)  longest 36
+  2.3 towards Black                                              mean  24.9089 (saves  0.0000)  longest 36
+  2.3 away from Black                                            mean  24.9089 (saves  0.0000)  longest 36
+  2.3 towards the board centre                                   mean  24.5559 (saves  0.3529)  longest 36
+rule 3.4, approach (king move)
+  3.4 best pick                                                  mean  24.4203 (saves  0.4886)  longest 36
+  3.4 nearer to Black                                            mean  24.9087 (saves  0.0002)  longest 36
+  3.4 farther from Black                                         mean  24.9074 (saves  0.0014)  longest 36
+  3.4 onto the rook's file                                       mean  24.7043 (saves  0.2046)  longest 36
+  3.4 onto the rook's rank                                       mean  24.7043 (saves  0.2046)  longest 36
+  3.4 on the short side of the cage                              mean  24.4430 (saves  0.4658)  longest 36
+  3.4 on the long side of the cage                               mean  24.9079 (saves  0.0010)  longest 36
+  all free choices best                                          mean  20.4927 (saves  4.4162)  longest 34
+--- q_pref2.py
+KRK quarter-board, adopted: mean 24.9089 longest 36
+  1.4 smallest rectangle, then nearest our king                  mean  22.6707 (saves  2.2382)  longest 36
+  1.4 smallest rectangle, then shortest move                     mean  22.6721 (saves  2.2368)  longest 36
+  1.4 nearest to Black (files+ranks)                             mean  23.5072 (saves  1.4016)  longest 36
+  1.4 Black off the rook lines, then nearest Black               mean  23.5257 (saves  1.3832)  longest 36
+  1.4 narrowest rectangle                                        mean  22.9098 (saves  1.9990)  longest 36
+  1.4 narrowest, then smallest rectangle                         mean  22.6275 (saves  2.2814)  longest 36
+  1.3 smallest rectangle then shortest                           mean  24.7355 (saves  0.1733)  longest 36
+  1.3 shortest then smallest rectangle                           mean  24.2167 (saves  0.6922)  longest 35
+  1.3 nearest Black files+ranks                                  mean  24.7280 (saves  0.1809)  longest 35
+  1.3 farthest Black files+ranks                                 mean  24.4899 (saves  0.4190)  longest 36
+  1.3 towards the board centre                                   mean  24.3145 (saves  0.5944)  longest 35
+  1.4 smallest rectangle + 1.2/2.2 smallest cage                 mean  21.8244 (saves  3.0845)  longest 36
+  ... + 1.3 shortest rook move                                   mean  21.5057 (saves  3.4032)  longest 35
+  ... + 2.3 towards the centre                                   mean  21.3665 (saves  3.5424)  longest 35
+  ... + 3.4 short side                                           mean  20.8421 (saves  4.0667)  longest 35
+--- h_pref.py
+KRK half-board, adopted: mean 18.1436 longest 37
+rule 1.1, half cage now
+  1.1 best pick                                                  mean  17.2417 (saves  0.9019)  longest 37
+  1.1 smaller depth of the two                                   mean  17.2702 (saves  0.8734)  longest 37
+  1.1 farthest from Black                                        mean  17.9312 (saves  0.2124)  longest 37
+  1.1 nearest to our king                                        mean  17.9544 (saves  0.1893)  longest 37
+  1.1 smaller depth, then farthest from Black                    mean  17.2482 (saves  0.8954)  longest 37
+  1.1 smaller depth, then nearest our king                       mean  17.2480 (saves  0.8956)  longest 37
+  1.1 a square that makes both cages                             mean  18.1436 (saves  0.0000)  longest 37
+  1.1 both cages, then smaller depth                             mean  17.2702 (saves  0.8734)  longest 37
+  1.1 our king nearest the rook line                             mean  17.9884 (saves  0.1552)  longest 37
+  1.1 smaller depth, then king nearest the line                  mean  17.2528 (saves  0.8908)  longest 37
+  1.1 king nearest the line, then smaller depth                  mean  17.7531 (saves  0.3905)  longest 37
+direction when both half cages exist
+  best direction                                                 mean  17.7033 (saves  0.4403)  longest 37
+  direction: always rank play                                    mean  17.9235 (saves  0.2201)  longest 37
+  direction: always file play                                    mean  17.9235 (saves  0.2201)  longest 37
+  direction: smaller depth (rank if equal)                       mean  17.7437 (saves  0.3999)  longest 37
+  direction: smaller depth (no preference if equal)              mean  17.7641 (saves  0.3795)  longest 37
+  direction: larger depth                                        mean  18.1237 (saves  0.0200)  longest 37
+  direction: our king nearer the rook line                       mean  18.0668 (saves  0.0768)  longest 37
+  direction: Black nearer its edge                               mean  17.7670 (saves  0.3766)  longest 37
+  direction: Black next to the rook line                         mean  17.9624 (saves  0.1812)  longest 37
+rule 1.2
+  1.2 best pick                                                  mean  18.0665 (saves  0.0771)  longest 37
+  1.2 a corner                                                   mean  18.1431 (saves  0.0005)  longest 37
+  1.2 farthest from Black                                        mean  18.1141 (saves  0.0295)  longest 37
+  1.2 nearest our king                                           mean  18.1074 (saves  0.0362)  longest 37
+  all free choices best                                          mean  16.7087 (saves  1.4349)  longest 37
+combined
+  1.1 smaller depth                                              mean  17.2702 (saves  0.8734)  longest 37  starts shorter 18456
+  direction: smaller depth                                       mean  17.7641 (saves  0.3795)  longest 37  starts shorter 8832
+  1.1 smaller depth + direction smaller depth                    mean  16.8906 (saves  1.2530)  longest 37  starts shorter 27288
+--- choice.py kf/quarter/half
+  1.1                          nodes with a choice   67548  best-choice saving  3.0593  longest 31
+  3.4                          nodes with a choice    6216  best-choice saving  1.6057  longest 25
+  3.6                          nodes with a choice    1272  best-choice saving  0.5765  longest 32
+  2.1                          nodes with a choice    3648  best-choice saving  0.1176  longest 32
+  1.2                          nodes with a choice     176  best-choice saving  0.0076  longest 32
+  1.3                          nodes with a choice     296  best-choice saving  0.0025  longest 32
+  1.4                          nodes with a choice   73240  best-choice saving  2.7029  longest 35
+  1.3                          nodes with a choice    6792  best-choice saving  0.7211  longest 35
+  3.4                          nodes with a choice    1600  best-choice saving  0.4886  longest 36
+  1.2                          nodes with a choice   22640  best-choice saving  0.4422  longest 36
+  2.3                          nodes with a choice    1080  best-choice saving  0.3538  longest 36
+  2.2                          nodes with a choice     904  best-choice saving  0.0058  longest 36
+  CHOICE 2.F6/2.R1             nodes with a choice    1680  best-choice saving  0.0613  longest 37
+  CHOICE 2.F1/2.R6             nodes with a choice    1680  best-choice saving  0.0613  longest 37
+  CHOICE 2.F6/2.R2             nodes with a choice    1260  best-choice saving  0.0491  longest 37
+  CHOICE 2.F2/2.R6             nodes with a choice    1260  best-choice saving  0.0491  longest 37
+  1.3                          nodes with a choice    1632  best-choice saving  0.0093  longest 37
+  1.4                          nodes with a choice      68  best-choice saving  0.0000  longest 37
+ALL DONE
+--- support-square-and-line-priority/values.py on the scan build's Knight Follow graphs (adopted first)
+p2-kf.tsv: starts 144508 max 32 mean 14.7251 value-mismatch 0 | vs first: shorter 0 equal 144508 longer 0 best 0 worst 0 meandiff 0.0000
+p2-KF_BUILD.tsv: starts 144508 max 32 mean 12.0371 value-mismatch 0 | vs first: shorter 59840 equal 84668 longer 0 best 22 worst 0 meandiff 2.6880
+p2-KF_RESTORE.tsv: starts 144508 max 25 mean 13.2061 value-mismatch 0 | vs first: shorter 72472 equal 72036 longer 0 best 13 worst 0 meandiff 1.5190
+p2-KF_WAIT.tsv: starts 144508 max 32 mean 14.2629 value-mismatch 0 | vs first: shorter 37080 equal 107428 longer 0 best 7 worst 0 meandiff 0.4622
+p2-br.tsv: starts 144508 max 24 mean 11.1797 value-mismatch 0 | vs first: shorter 87684 equal 56824 longer 0 best 22 worst 0 meandiff 3.5454
+p2-brs.tsv: starts 144508 max 24 mean 10.8114 value-mismatch 0 | vs first: shorter 118772 equal 24208 longer 1528 best 22 worst 1 meandiff 3.9137
+p2-brsw.tsv: starts 144508 max 24 mean 10.6834 value-mismatch 0 | vs first: shorter 121396 equal 21808 longer 1304 best 22 worst 1 meandiff 4.0417
+--- crossing/cross.py, adopted graph of 9e03d172 against each phase-two reading
+KF_SKIP=1:
+experiment, every permitted choice longest 31 mean 14.0634 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.2137 starts at longest 16
+starts shorter 1056 longer 2400 of 144508
+best choice: starts shorter 1776 longer 1728
+KF_SKIP=2:
+experiment, every permitted choice longest 31 mean 14.0771 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.2117 starts at longest 16
+starts shorter 2024 longer 5740 of 144508
+best choice: starts shorter 1596 longer 2040
+KF_SKIP=3:
+experiment, every permitted choice longest 31 mean 14.0779 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.207 starts at longest 16
+starts shorter 2216 longer 6236 of 144508
+best choice: starts shorter 1852 longer 2336
+KF_SKIP=5:
+experiment, every permitted choice longest 31 mean 14.3236 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.1917 starts at longest 16
+starts shorter 9776 longer 26400 of 144508
+best choice: starts shorter 6492 longer 6144
+KF_SKIP=6:
+experiment, every permitted choice longest 29 mean 13.5729 starts at longest 40
+experiment, best permitted choice longest 23 mean 10.1293 starts at longest 16
+starts shorter 47000 longer 18784 of 144508
+best choice: starts shorter 13092 longer 4280
+KF_SKIP=8:
+experiment, every permitted choice longest 31 mean 14.359 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.1527 starts at longest 16
+starts shorter 10088 longer 28696 of 144508
+best choice: starts shorter 10492 longer 6448
+KF_SKIP=10:
+experiment, every permitted choice longest 31 mean 14.3936 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.1612 starts at longest 16
+Traceback (most recent call last):
+  File "crossing/cross.py", line 35, in <module>
+KF_SKIP=12:
+experiment, every permitted choice longest 31 mean 14.3865 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.1513 starts at longest 16
+Traceback (most recent call last):
+  File "crossing/cross.py", line 35, in <module>
+KF_SKIP=15:
+experiment, every permitted choice longest 31 mean 14.3849 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.1527 starts at longest 16
+Traceback (most recent call last):
+  File "crossing/cross.py", line 35, in <module>
+KF_SKIP=16:
+experiment, every permitted choice longest 31 mean 14.3849 starts at longest 64
+experiment, best permitted choice longest 24 mean 10.1513 starts at longest 16
+Traceback (most recent call last):
+  File "crossing/cross.py", line 35, in <module>
+--- phase-two readings M and N: starts from which a permitted line ends in stalemate
+p5-k13.tsv starts 144508 with a stalemate line 8 ['8/8/8/8/8/8/2Q5/k1K5 w - - 0 1', '8/8/8/8/8/8/5Q2/5K1k w - - 0 1', '8/8/8/8/8/KQ6/8/k7 w - - 0 1', '8/8/8/8/8/6QK/8/7k w - - 0 1', 'k7/8/KQ6/8/8/8/8/8 w - - 0 1', '7k/8/6QK/8/8/8/8/8 w - - 0 1', 'k1K5/2Q5/8/8/8/8/8/8 w - - 0 1', '5K1k/5Q2/8/8/8/8/8/8 w - - 0 1']
+p5-k14.tsv starts 144508 with a stalemate line 8 ['8/8/8/8/8/8/2Q5/k1K5 w - - 0 1', '8/8/8/8/8/8/5Q2/5K1k w - - 0 1', '8/8/8/8/8/KQ6/8/k7 w - - 0 1', '8/8/8/8/8/6QK/8/7k w - - 0 1', 'k7/8/KQ6/8/8/8/8/8 w - - 0 1', '7k/8/6QK/8/8/8/8/8 w - - 0 1', 'k1K5/2Q5/8/8/8/8/8/8 w - - 0 1', '5K1k/5Q2/8/8/8/8/8/8 w - - 0 1']
+--- support-square-and-line-priority/values.py, adopted graph of 9e03d172 against readings J, L, O and P
+p5-base.tsv: starts 144508 max 31 mean 14.0477 value-mismatch 0 | vs first: shorter 0 equal 144508 longer 0 best 0 worst 0 meandiff 0.0000
+p5-k10.tsv: starts 144508 max 31 mean 14.3936 value-mismatch 0 | vs first: shorter 10088 equal 101404 longer 33016 best 10 worst 12 meandiff -0.3460
+p5-k12.tsv: starts 144508 max 31 mean 14.3865 value-mismatch 0 | vs first: shorter 10088 equal 101844 longer 32576 best 10 worst 12 meandiff -0.3388
+p5-k15.tsv: starts 144508 max 31 mean 14.3849 value-mismatch 0 | vs first: shorter 10152 equal 101780 longer 32576 best 10 worst 12 meandiff -0.3373
+p5-k16.tsv: starts 144508 max 31 mean 14.3849 value-mismatch 0 | vs first: shorter 10152 equal 101780 longer 32576 best 10 worst 12 meandiff -0.3373
+--- reading L against J
+p5-k12.tsv: starts 144508 max 31 mean 14.3865 value-mismatch 0 | vs first: shorter 520 equal 143988 longer 0 best 2 worst 0 meandiff 0.0071
+--- inversion/sums.py on the adopted graph of 9e03d172 (patched build of 70a9ac13, switch unset)
+1.1 {'no cage before': 349128, 'up': 5640, 'invalid before': 5664, 'down': 24}
+1.2 {'no cage before': 1056}
+1.3 {'no cage before': 632}
+2.1 {'down': 61296, 'same': 5280}
+3.1 {'down': 1400}
+3.2 {'down': 2172, 'corner changes': 2172}
+3.3 {'down': 2172, 'corner changes': 2172}
+3.4 {'down': 24056}
+3.5 {'same': 11816}
+3.6 {'same': 5264}
+4.1 {'same': 2520}
+4.2 {'no cage after': 24, 'down': 16}
+increase example 1.1 K a1 Q f2 k h1 f2c2 (3, 2) -> (6, 2)
+inversion files+ranks before->after: [((10, 7), 728), ((11, 6), 640), ((11, 8), 600), ((12, 7), 512), ((12, 9), 464), ((13, 8), 384), ((13, 10), 336), ((14, 9), 256), ((14, 11), 216), ((15, 10), 128), ((15, 12), 80)]
+inversion squares saved min/max: 6 35 sum drop min/max 3 5
+--- chase/chase.py
+after White move (rule, knight distance, lock):
+   ('3.1', '', 'lock') 1400
+   ('3.2', 'knight distance', '') 2172
+   ('3.3', 'knight distance', '') 2172
+   ('3.4', 'knight distance', '') 22288
+   ('3.4', 'knight distance', 'lock') 1768
+   ('3.5', 'knight distance', '') 11392
+   ('3.5', 'knight distance', 'lock') 424
+   ('3.6', 'knight distance', '') 5264
+cage total change per rule: {'3.1': {-1: 768, -2: 632}, '3.2': {-5: 960, -3: 1212}, '3.3': {-5: 960, -3: 1212}, '3.4': {-2: 14712, -1: 8200, -3: 1144}, '3.5': {0: 11816}, '3.6': {0: 5264}}
+cage total minus Black gap sum at knight distance: {5: 45480}
+cage total range in the chase: 6 15
+follow and restore shapes: {(1, 1): 11816, ('restore inside old cage', True): 24056}
+Black replies at knight distance (gap change, kind, step):
+   (-1, 'nearer', (0, 1)) 17220
+   (-1, 'nearer', (1, 0)) 17220
+   (-2, 'nearer', (1, 1)) 27616
+   (0, 'trade', (1, 1)) 36464
+longest run of follows and king waits, most waits in a run: 10 1
+consecutive follows: {'same direction': 21552, 'after a wait: reversed': 9888}
+longest chase in White moves: 23 e.g. K a1 Q g2 k e3
+--- chase/six.py
+{'total 6, middle square: next move 3.5 locks': 2496, 'total 6, middle square: king wait, then 3.5 locks': 192, 'total 6: on a lock square': 3592}
+cage total on a lock square: {6: 3592}
+corner finish (Black to corner offset, queen to corner offset): {((0, 0), (1, 3)): 1400}
+--- free-rule-choices/dtm.py: exact distance to mate
+Q positions 144508 won 144508 longest 10 mean 5.616657901292662
+R positions 175168 won 175168 longest 16 mean 9.864838326635002
+--- free-rule-choices/account.py, kf
+p2-kf.tsv: mean longest game 14.7251, mean exact distance 5.6167, slack 9.1084
+  rule        moves per start   moves lost per start  lost per move
+  3.5                   4.633                  3.181          0.687
+  3.4                   2.443                  2.694          1.103
+  3.6                   0.496                  1.303          2.626
+  4.1                   4.745                  0.749          0.158
+  1.1                   0.516                  0.642          1.245
+  2.1                   0.869                  0.516          0.594
+  3.2                   0.011                  0.009          0.817
+  3.3                   0.011                  0.008          0.793
+  1.3                   0.002                  0.005          1.836
+  1.2                   0.001                  0.003          2.165
+  4.2                   0.999                  0.000          0.000
+  3.1                   0.000                  0.000          0.000
+--- free-rule-choices/account.py, quarter
+p2-quarter.tsv: mean longest game 24.9089, mean exact distance 9.8648, slack 15.0440
+  rule        moves per start   moves lost per start  lost per move
+  3.2(2)                3.640                  7.355          2.021
+  3.1                   3.176                  3.609          1.136
+  3.4                   2.132                  1.493          0.700
+  3.3                   6.148                  0.849          0.138
+  1.4                   0.418                  0.625          1.494
+  1.2                   0.492                  0.592          1.201
+  1.3                   0.393                  0.575          1.463
+  2.3                   0.236                  0.560          2.370
+  2.2                   0.412                  0.412          1.001
+  4.F1                  0.063                  0.069          1.081
+  4.R1                  0.062                  0.067          1.077
+  4.F3                  0.003                  0.011          3.300
+  4.R3                  0.003                  0.010          3.423
+  4.R4                  0.526                  0.005          0.009
+  4.F4                  0.591                  0.005          0.008
+  5.F2(2)               0.520                  0.000          0.000
+  5.F2                  0.520                  0.000          0.000
+  4.F2                  0.530                  0.000          0.000
+  5.F1                  0.011                  0.000          0.000
+  5.R2(2)               0.455                  0.000          0.000
+  5.R2                  0.455                  0.000          0.000
+  4.R2                  0.466                  0.000          0.000
+  5.R1                  0.011                  0.000          0.000
+  2.1(3)                0.000                  0.000          0.000
+  2.1(2)                0.000                  0.000          0.000
+  2.1(1)                0.000                  0.000          0.000
+  1.1(3)                0.000                  0.000          0.000
+  1.1(2)                0.000                  0.000          0.000
+  1.1(1)                0.002                  0.000          0.000
+  3.2                   3.640                 -1.191         -0.327
+--- free-rule-choices/account.py, half
+p2-half.tsv: mean longest game 18.1436, mean exact distance 9.8648, slack 8.2788
+  rule        moves per start   moves lost per start  lost per move
+  2.R2                  0.487                  1.953          4.013
+  2.F2                  0.348                  1.257          3.607
+  2.F1                  0.616                  1.189          1.932
+  1.1                   0.498                  0.892          1.789
+  2.R1                  0.628                  0.847          1.349
+  2.R4                  0.989                  0.680          0.688
+  2.R3                  0.748                  0.678          0.905
+  2.F4                  0.966                  0.669          0.693
+  2.F3                  0.638                  0.655          1.027
+  2.R7                  1.356                  0.069          0.051
+  1.3                   0.017                  0.049          2.871
+  1.2                   0.016                  0.041          2.533
+  2.F7                  1.327                  0.017          0.012
+  1.4                   0.005                  0.013          2.791
+  2.R5                  0.005                  0.009          1.647
+  2.F5                  0.005                  0.008          1.797
+  0.2(3)                0.000                  0.000          0.000
+  0.2(2)                0.000                  0.000          0.000
+  0.2(1)                0.000                  0.000          0.000
+  0.1(3)                0.000                  0.000          0.000
+  0.1(2)                0.000                  0.000          0.000
+  0.1(1)                0.000                  0.000          0.000
+  2.F6                  4.804                 -0.185         -0.038
+  2.R6                  4.689                 -0.564         -0.120
+--- free-rule-choices/potential.py, kf
+p2-kf.tsv: mean 14.7251
+  if every mate in one were played: mean 13.9343 (saves 0.7908), longest 31
+  1.1                                      nodes   74012  potential saving  3.4230  longest 30
+  3.5                                      nodes   11816  potential saving  2.5099  longest 24
+  3.4                                      nodes   17840  potential saving  1.7566  longest 24
+  2.1                                      nodes   62928  potential saving  1.6103  longest 32
+  3.6                                      nodes    1344  potential saving  1.0527  longest 29
+  4.1                                      nodes    2528  potential saving  0.6942  longest 31
+--- free-rule-choices/potential.py, quarter
+p2-quarter.tsv: mean 24.9089
+  if every mate in one were played: mean 24.8059 (saves 0.1029), longest 36
+  1.4                                      nodes   73248  potential saving  3.1600  longest 35
+  1.3                                      nodes   21408  potential saving  1.3238  longest 35
+  1.2                                      nodes   60456  potential saving  1.2832  longest 36
+  3.3                                      nodes     480  potential saving  1.1975  longest 32
+  3.1                                      nodes    6720  potential saving  1.0227  longest 35
+  2.2                                      nodes    7160  potential saving  0.5693  longest 35
+--- free-rule-choices/potential.py, half
+p2-half.tsv: mean 18.1436
+  if every mate in one were played: mean 18.0968 (saves 0.0469), longest 37
+  1.1                                      nodes   82404  potential saving  1.4262  longest 37
+  2.R6                                     nodes   22212  potential saving  0.3587  longest 37
+  2.F6                                     nodes   22212  potential saving  0.3587  longest 37
+  1.2                                      nodes    2864  potential saving  0.1491  longest 37
+  1.3                                      nodes    1712  potential saving  0.0823  longest 37
+  2.R3                                     nodes    7084  potential saving  0.0797  longest 37
+--- krk-structure scripts on the current graphs, runtime source identity c2ae5cb5aed561e8
+## half_depth.py
+2.R1 {'falls': 140732}
+2.R2 {'same': 41844}
+2.R3 {'same': 35404}
+2.R4 {'falls': 2280, 'mate': 164}
+2.R5 {(7, None): 88, 'falls': 1080, (6, None): 88, (5, None): 88, (3, None): 88, (4, None): 88}
+2.R5(1) {(None, None): 120}
+2.R5(2) {'mate': 40}
+2.R6 {'same': 92764}
+2.R7 {'same': 3008}
+longest stretch at one depth: 12
+Ka1 Rc7 kd8 2.R3
+Ka1 Rh7 ke8 2.R6
+Kb2 Rh7 kf8 2.R6
+Kc3 Rh7 kg8 2.R3
+Kc3 Ra7 kf8 2.R6
+Kd4 Ra7 ke8 2.R6
+Kd5 Ra7 kd8 2.R6
+Ke6 Ra7 kc8 2.R6
+Kd6 Ra7 kb8 2.R3
+Kd6 Rh7 ka8 2.R6
+Kc6 Rh7 kb8 2.R7
+Kc6 Rg7 ka8 2.R6
+Kb6 Rg7 kb8 end ['2.R4']
+## half_facts.py
+rule by Black distance from the fence (0 = next to it):
+   2.R1 {1: 69900, 2: 70832}
+   2.R2 {1: 41844}
+   2.R3 {0: 35404}
+   2.R4 {0: 2444}
+   2.R5 {0: 1520}
+   2.R6 {0: 92764}
+   2.R7 {0: 3008}
+next White rule:
+   2.R1 {'2.R3': 72508, '2.R6': 198824, '2.R2': 43664, '2.R1': 202676}
+   2.R2 {'2.R4': 2280, '2.R6': 77540, '2.R1': 87004, '2.R7': 2760, '2.R5': 1020}
+   2.R3 {'2.R4': 1544, '2.R6': 60112, '2.R1': 70196, '2.R7': 2024, '2.R5': 640}
+   2.R4 {'2.R6': 8184, '2.R3': 1056}
+   2.R5 {'2.R5(1)': 440, '2.R6': 3608, '2.R3': 352}
+   2.R6 {'2.R3': 29260, '2.R6': 111772, '2.R2': 35408, '2.R1': 159528, '2.R7': 7672, '2.R4': 9360, '2.R5': 4872}
+   2.R7 {'2.R4': 2088, '2.R1': 6960, '2.R6': 2200}
+depth two: {('2.R3', 'no mate'): 4484, ('2.R6', 'no mate'): 12224, ('2.R4', 'mate'): 164, ('2.R7', 'no mate'): 288}
+king on the approach square, then Black reply kind and next White rule:
+   ('2.R2', 'away along the fence', '2.R5') 560
+   ('2.R2', 'away along the fence', '2.R6') 800
+   ('2.R2', 'away along the fence', '2.R7') 920
+   ('2.R2', 'back', '2.R1') 4696
+   ('2.R2', 'in front of our king', '2.R4') 840
+   ('2.R3', 'away along the fence', '2.R5') 240
+   ('2.R3', 'away along the fence', '2.R6') 860
+   ('2.R3', 'back', '2.R1') 3292
+   ('2.R3', 'in front of our king', '2.R4') 868
+   ('2.R7', 'away along the fence', '2.R6') 2200
+   ('2.R7', 'back', '2.R1') 6960
+   ('2.R7', 'in front of our king', '2.R4') 2088
+at one depth: most White moves 12 ; most slides and evades 3 ; most slides 2 ; most evades 3 ; most rook waits 1 ; most king steps 9 ; most king steps below the approach rank 5
+phase one longest 4 ; phase zero longest 3 ; whole game longest 37
+## half_table.py
+up=0: rows v, cols h -> longest remaining stretch
+0 [4, 8, 9, 9, 9, 11, 7]
+1 [8, 8, 9, 9, 9, 11, 7]
+2 [8, 8, 9, 9, 9, 11, 7]
+3 [9, 9, 9, 9, 9, 11, 7]
+4 [10, 10, 10, 10, 10, 11, 10]
+5 [12, 12, 12, 12, 12, 11, 11]
+6 ['-', '-', '-', '-', '-', '-', '-']
+up=1:
+0 [4, 7, 8, 8, 8, 7, 7]
+1 [6, 7, 8, 8, 8, 7, 7]
+2 [7, 7, 8, 8, 8, 7, 7]
+3 [8, 8, 8, 8, 8, 7, 7]
+4 [9, 9, 9, 9, 9, 9, 9]
+5 ['-', '-', '-', '-', '-', '-', '-']
+6 ['-', '-', '-', '-', '-', '-', '-']
+up=0 by D=max(v,h), rook attacked, Black distance to nearer edge file:
+0 {(False, 0): 1, (False, 1): 2, (False, 2): 3, (False, 3): 4, (True, 0): 1, (True, 1): 2, (True, 2): 3, (True, 3): 4}
+1 {(False, 0): 8, (False, 1): 7, (False, 2): 6, (False, 3): 6, (True, 0): 8, (True, 1): 7, (True, 2): 6, (True, 3): 7}
+2 {(False, 0): 8, (False, 1): 9, (False, 2): 8, (False, 3): 8, (True, 0): 8, (True, 1): 9, (True, 2): 8, (True, 3): 7}
+3 {(False, 0): 8, (False, 1): 9, (False, 2): 9, (False, 3): 9, (True, 0): 8, (True, 1): 9, (True, 2): 8, (True, 3): 9}
+4 {(False, 0): 10, (False, 1): 10, (False, 2): 10, (False, 3): 10, (True, 0): 10, (True, 1): 9, (True, 2): 10, (True, 3): 9}
+5 {(False, 0): 11, (False, 1): 11, (False, 2): 11, (False, 3): 11, (True, 0): 10, (True, 1): 11, (True, 2): 10, (True, 3): 12}
+6 {(False, 0): 11, (True, 0): 10}
+## quarter_phases.py
+3.1 {'smaller': 32080, 'one line after': 720}
+3.2 {'no cage after': 5280}
+3.2(2) {'no cage before': 6632, 'one line after': 88}
+3.3 {'same': 1440}
+3.4 {'same': 16800}
+4.R1 {'smaller': 224}
+4.R2 {'same': 8}
+4.R3 {'same': 20}
+4.R4 {'same': 380}
+4.F1 {'smaller': 224}
+4.F2 {'same': 8}
+4.F3 {'same': 20}
+4.F4 {'same': 380}
+next White rule after each rule:
+   3.1 {'3.4': 325760, '3.1': 7360, '3.2': 3880, '3.3': 600, '4.F4': 600, '4.R4': 600}
+   3.2 {'3.2(2)': 28368}
+   3.2(2) {'3.3': 1728, '3.2': 7200, '3.1': 14384, '4.F3': 20, '4.F1': 20, '5.F2': 4, '4.R3': 20, '4.R1': 20, '5.R2': 4}
+   3.3 {'3.2': 1248, '3.1': 3264}
+   3.4 {'3.1': 72240, '3.2': 9960, '3.3': 1800}
+   4.R1 {'4.R4': 328, '4.R1': 16, '4.R2': 8}
+   4.R2 {'5.R2': 4, '5.R1': 4}
+   4.R3 {'4.R1': 20}
+   4.R4 {'4.R4': 232, '4.R1': 308, '4.R2': 16}
+   4.F1 {'4.F4': 328, '4.F1': 16, '4.F2': 8}
+   4.F2 {'5.F2': 4, '5.F1': 4}
+   4.F3 {'4.F1': 20}
+   4.F4 {'4.F4': 232, '4.F1': 308, '4.F2': 16}
+phase three longest 30 from Ka1 Rb1 kc2
+phase four longest 12 from Kc2 Rb1 ka2
+phase three without a shrink longest 2 from Ka1 Rb2 kd3
+phase four king moves in a row longest 3 from Ka1 Rb2 kc1
+phase five longest 2 from Kc2 Rb3 ka2
+phases one and two longest 6 from Kc1 Re3 ka2
+## quarter_cycle.py
+3.3 {('Black diagonal to rook', True): 1440}
+3.4 {('king', (-1, -1)): 16800}
+two-move shrink: {('smaller', 'same corner', 'lines cut', 1): 28368}
+Black replies after the backward step: Counter({1: 40})
+most White moves in phase three before a rook cut: 3
+phase three cage shapes (longer side, shorter side): [(3, 3), (4, 3), (4, 4), (5, 3), (5, 4), (5, 5), (6, 3), (6, 4), (6, 5), (6, 6), (7, 3), (7, 4), (7, 5), (7, 6), (7, 7), (8, 3), (8, 4), (8, 5), (8, 6), (8, 7)]
+phase four cage shapes: [((3, 2), 64), ((4, 2), 120), ((5, 2), 160), ((6, 2), 200), ((7, 2), 240), ((8, 2), 112)]
+## quarter_squares.py
+king relative to the rook in phase three (corner at +,+): {(-1, 0): 2160, (0, -1): 2160, (-1, -1): 3200, (1, -1): 2160, (-1, 1): 2160}
+king step onto a target: {((0, 1), 'Black on the target line', 'lines beyond', 2): 240, ((0, 1), 'Black on the target line', 'lines beyond', 3): 480, ((1, 0), 'Black on the target line', 'lines beyond', 2): 240, ((1, 0), 'Black on the target line', 'lines beyond', 3): 480}
+rook cut distances: {('3.1', 1): 4320, ('3.1', 2): 2400, ('4.F1', 1): 104, ('4.F1', 2): 56, ('4.R1', 1): 104, ('4.R1', 2): 56}
+--- phase-two-readings/stalemate_lines.py, readings M and N
+p5-k13.tsv starts 144508 with a stalemate line 8 ['8/8/8/8/8/8/2Q5/k1K5 w - - 0 1', '8/8/8/8/8/8/5Q2/5K1k w - - 0 1', '8/8/8/8/8/KQ6/8/k7 w - - 0 1', '8/8/8/8/8/6QK/8/7k w - - 0 1', 'k7/8/KQ6/8/8/8/8/8 w - - 0 1', '7k/8/6QK/8/8/8/8/8 w - - 0 1', 'k1K5/2Q5/8/8/8/8/8/8 w - - 0 1', '5K1k/5Q2/8/8/8/8/8/8 w - - 0 1']
+p5-k14.tsv starts 144508 with a stalemate line 8 ['8/8/8/8/8/8/2Q5/k1K5 w - - 0 1', '8/8/8/8/8/8/5Q2/5K1k w - - 0 1', '8/8/8/8/8/KQ6/8/k7 w - - 0 1', '8/8/8/8/8/6QK/8/7k w - - 0 1', 'k7/8/KQ6/8/8/8/8/8 w - - 0 1', '7k/8/6QK/8/8/8/8/8 w - - 0 1', 'k1K5/2Q5/8/8/8/8/8/8 w - - 0 1', '5K1k/5Q2/8/8/8/8/8/8 w - - 0 1']
+--- crossing/look.py, White Ka1, Qc2 against Black Kd4: baseline, crossing allowed, crossing required
+8/8/8/8/3k4/8/2Q5/K7 w - - 0 1 value 20 {'c2b3': (20, '3.5 Follow')}
+8/8/8/8/3k4/8/2Q5/K7 w - - 0 1 value 34 {'c2e2': (32, '3.5 Follow'), 'c2b3': (34, '3.5 Follow'), 'c2c6': (29, '3.5 Follow')}
+8/8/8/8/3k4/8/2Q5/K7 w - - 0 1 value 27 {'c2e2': (27, '3.5 Follow'), 'c2c6': (23, '3.5 Follow')}
+--- phase-two-readings/diag.py, reading G
+positions meeting the entry condition with an adjacent-line move: 11136
+with diagonal and orthogonal moves: 10168  diagonal only: 16  orthogonal only: 952
+Q1 among positions with both: every diagonal smaller than every orthogonal: 1984 | smallest diagonal smaller: 3360 equal: 1304 larger: 5504
+   examples not all smaller: [('8/8/8/8/6k1/8/8/KQ6 w - - 0 1', ['b1d3'], [30], ['b1f1', 'b1b3'], [24, 42]), ('8/8/8/8/7k/8/8/KQ6 w - - 0 1', ['b1d3'], [30], ['b1g1', 'b1b3'], [16, 42]), ('8/8/8/7k/8/8/8/KQ6 w - - 0 1', ['b1e4'], [20], ['b1g1', 'b1b4'], [16, 35])]
+   examples smallest diagonal larger: [('8/8/8/8/6k1/8/8/KQ6 w - - 0 1', ['b1d3'], [30], ['b1f1', 'b1b3'], [24, 42]), ('8/8/8/8/7k/8/8/KQ6 w - - 0 1', ['b1d3'], [30], ['b1g1', 'b1b3'], [16, 42]), ('8/8/8/7k/8/8/8/KQ6 w - - 0 1', ['b1e4'], [20], ['b1g1', 'b1b4'], [16, 35])]
+diagonal moves that move one wall away from Black: 6176 [('8/8/8/8/7k/8/8/K1Q5 w - - 0 1', 'c1a3'), ('8/8/7k/8/8/8/8/K3Q3 w - - 0 1', 'e1a5'), ('7k/8/8/8/8/8/8/K5Q1 w - - 0 1', 'g1a7')]
+number of moves the diagonal-first rule permits: [(1, 7400), (2, 2312), (3, 984), (4, 352), (5, 88)]
+Q2 diagonal-first, next White move by move-and-reply pair:
+   1968 3.1 Corner finish
+   20088 3.4 Restore knight distance
+   3128 3.5 Follow
+   1880 4.1 Reach the support mating square
+   88 mate
+   768 no move (Black in corner, no lock square in reach)
+   positions with a failing reply: 768 [('8/6k1/8/8/8/8/8/K2Q4 w - - 0 1', 'd1f3', 'g7h8', 'no move (Black in corner, no lock square in reach)'), ('6k1/8/8/8/8/8/8/K2Q4 w - - 0 1', 'd1f3', 'g8h8', 'no move (Black in corner, no lock square in reach)'), ('8/k7/8/8/8/8/3Q4/K7 w - - 0 1', 'd2h6', 'a7a8', 'no move (Black in corner, no lock square in reach)'), ('8/7k/8/8/8/8/4Q3/K7 w - - 0 1', 'e2a6', 'h7h8', 'no move (Black in corner, no lock square in reach)')]
+for comparison, every adjacent-line move (reading G):
+   4928 3.1 Corner finish
+   128 3.2 Invert from edge rank
+   128 3.3 Invert from edge file
+   50480 3.4 Restore knight distance
+   6808 3.5 Follow
+   4712 4.1 Reach the support mating square
+   32 4.2 Mate
+   120 mate
+   2512 no move (Black in corner, no lock square in reach)
+orthogonal moves set aside by diagonal-first:
+   2960 3.1 Corner finish
+   128 3.2 Invert from edge rank
+   128 3.3 Invert from edge file
+   30392 3.4 Restore knight distance
+   3680 3.5 Follow
+   2832 4.1 Reach the support mating square
+   32 4.2 Mate
+   32 mate
+   1744 no move (Black in corner, no lock square in reach)
+entry positions with Black already in a corner: 6200
+positions where some adjacent-line move can fail: 1784  where every one can fail: 0 []
+positions where a smallest-cage adjacent-line move can fail: 0
+positions with a diagonal move: 10184  where a diagonal move gives the smallest cage of the adjacent-line moves: 4680
+starts in phase three without an adjacent-line move: {}
+--- phase-two-readings/shrinks.py, reading E
+most shrink moves on one line, by start: [(0, 64248), (1, 44660), (2, 34200), (3, 1400)]
+states where the shrink is played 7424 (queen at knight distance, Black in corner): {(False, False): 4936, (False, True): 1736, (True, False): 752}
+a start with the most shrinks: 8/8/8/8/8/4k3/8/Q2K4 w - - 0 1
+--- phase-two-readings/exits.py, reading J
+positions after a phase-two move and reply: 23336  phase two goes on: 2624  phase two is left: 20712
+   96 3.2 Invert from edge rank
+   96 3.3 Invert from edge file
+   16736 3.4 Restore knight distance
+   3336 3.5 Follow
+   440 4.1 Reach the support mating square
+   8 4.2 Mate
+most phase-two moves in one game, by start: [(0, 94836), (1, 29404), (2, 20268)]
+positions where a phase-two move is played: 11136  moves offered: [(1, 16), (2, 920), (3, 6104), (4, 2336), (5, 1728), (6, 32)]
+--- phase-two-readings/stuck.py, no phase two, G and K
+nodes 187868 nodes without a move 2440 flagged failed 2440
+  dead (True, '1', '7k/8/8/8/8/8/8/KQ6 w - - 0 1', 'Queen(Play { phase: ShrinkCage })')
+  dead (True, '1', '7k/8/8/8/8/8/8/K2Q4 w - - 0 1', 'Queen(Play { phase: ShrinkCage })')
+  dead (True, '1', '7k/8/8/8/8/8/8/K4Q2 w - - 0 1', 'Queen(Play { phase: ShrinkCage })')
+  dead (True, '1', '7k/8/8/8/8/8/Q7/K7 w - - 0 1', 'Queen(Play { phase: ShrinkCage })')
+  dead (True, '1', 'k7/8/8/8/8/8/2Q5/K7 w - - 0 1', 'Queen(Play { phase: ShrinkCage })')
+nodes 186028 nodes without a move 744 flagged failed 744
+  dead (False, '1', '7k/8/8/8/8/8/8/K4Q2 w - - 0 1', 'Queen(Play { phase: ReachFinalCage })')
+  dead (False, '1', '7k/8/2Q5/8/8/8/8/K7 w - - 0 1', 'Queen(Play { phase: ReachFinalCage })')
+  dead (False, '1', '7k/8/8/8/8/5Q2/8/K7 w - - 0 1', 'Queen(Play { phase: ReachFinalCage })')
+  dead (False, '1', '7k/8/Q7/8/8/8/8/K7 w - - 0 1', 'Queen(Play { phase: ReachFinalCage })')
+  dead (False, '1', '7k/8/8/8/8/8/5Q2/K7 w - - 0 1', 'Queen(Play { phase: ReachFinalCage })')
+nodes 188996 nodes without a move 0 flagged failed 0
+shortest cycle found, White moves: 2
+ start (True, '0', '8/8/8/8/4k3/8/8/K1Q5 w - - 0 1', 'Queen(Play { phase: ShrinkCage })')
+   8/8/8/8/4k3/8/8/K1Q5 w - - 0 1 c1a3 e4d5 2.1 Shrink as much as possible
+   8/8/8/3k4/8/Q7/8/K7 w - - 0 1 a3c1 d5e4 2.1 Shrink as much as possible

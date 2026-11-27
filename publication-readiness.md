@@ -31,7 +31,7 @@ The other publication requirements remain in force.
 The [dated review history](decisions/development/publication-review-history.md) identifies earlier Knight Follow versions and the changes that affected their coverage. Check the exact final candidate against the technical and authorship requirements below before recording a readiness decision.
 
 Since 2026-10-14, clearly labelled development releases are permitted without
-this evidence, as [PROJECT_DNA.md](PROJECT_DNA.md) records. Their technical
+this evidence, as the [project decision log](decisions/development/project-decisions.md) records. Their technical
 verification is not a readiness review, and a development release is never a
 certified candidate under this checklist.
 

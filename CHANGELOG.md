@@ -2,6 +2,31 @@
 
 ## Unreleased development work
 
+- KRK quarter-board method book, 2026-11-27: four editorial corrections
+  from the review of 2026-11-22. Two captions of “Wait beside the rook”
+  name the attacked target one king step away, e3 in the complete game and
+  c5 in the reflected game, instead of d2 and b4. “Step back in opposition”
+  says the king steps one square sideways onto the rook's line. The first
+  step of “Build the target cage” is headed “Shrink the cage”. The share of
+  starts that first connect the rook reads roughly 89%. No playing rule
+  changed; the book checker reports no difference from the program's graph.
+- Repository organisation, 2026-11-26: the README leads with the three
+  article methods, and a [research record index](decisions/README.md)
+  separates the evidence used in the paper from the development history.
+  The dated decision log moved from `PROJECT_DNA.md`, now a short summary, to
+  [decisions/development/project-decisions.md](decisions/development/project-decisions.md).
+  Processed correspondence in the review exchange, the records of the
+  retired protocol harness under `tests/` and three unused tools
+  (`atomic_publish.py`, `check_brief_claims.py` and
+  `build_playing_instructions_pdf.py`) were removed. The rest of the
+  exchange was then extracted and the folder emptied: open findings are in
+  [TASKS.md](TASKS.md), the measurements that were not adopted in an
+  [experiments record](decisions/experiments-not-adopted-2026-11-23-to-25.md)
+  with their patches and scripts, the Grok high-level runs in a
+  [record of their own](decisions/grok-high-level-reviews-2026-11-15-to-17.md),
+  and the three checkers that compare the method books with the program's
+  graph in `tools/checks/`. The Knight Follow book checker was brought up to
+  the current edition. No method, controller or measurement changed.
 - Independent review, 2026-11-26: Grok 4.7 reviewed KQK Knight Follow
   instruction-first on the text changed between 2026-11-23 and 2026-11-26,
   from the request and the instructions alone. Its own program mates from

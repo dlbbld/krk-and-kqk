@@ -72,6 +72,34 @@ python3 tools/doc_gates.py
 
 Use `--method krk-half-board` with the illustrated-games checker to replay only the half-board games. The checker verifies the recorded game sources against their pinned commits and writes its result under `target/`.
 
+## Check the method books against the current methods
+
+Three checkers read a book's HTML and compare it with the graph the program
+exports. Each compares every board that has White arrows with the complete
+set of moves the program permits there, the blue arrows with Black's legal
+replies, the game scores move by move, and the graph's counts with the
+book's. The Knight Follow checker reads the counts from the book; the two
+rook checkers hold the book's counts in their own text. They need
+python-chess. A run ends with the number of differences, which is zero for
+the current books.
+
+```text
+cargo build --release
+target/release/krk_daniel --half graph > target/krk-half-graph.tsv
+target/release/krk_daniel --quarter graph > target/krk-quarter-graph.tsv
+target/release/kqk_daniel --knight-follow graph > target/kqk-knight-follow-graph.tsv
+python3 tools/checks/krk_half_method_book_html_check.py docs/methods/illustrated/krk-half-board-method-book.html target/krk-half-graph.tsv
+python3 tools/checks/krk_quarter_book_html_check.py docs/methods/illustrated/krk-quarter-board-method-book.html target/krk-quarter-graph.tsv
+python3 tools/checks/kqk_knight_follow_book_html_check.py docs/methods/illustrated/kqk-knight-follow-method-book.html target/kqk-knight-follow-graph.tsv
+```
+
+The half-board checker takes the earlier method's graph as an optional third
+argument and then also checks the book's 47-move comparison; its header says
+how to export that graph. `tools/checks/krk_quarter_book_procedure.py` is the
+quarter-board method written down from the book alone, before the formal
+instructions were opened. The quarter-board checker uses its cage geometry.
+These checkers are not part of `tools/live_checks.py`.
+
 ## Artwork credits
 
 Boards are generated with [python-chess](https://python-chess.readthedocs.io/en/latest/svg.html).

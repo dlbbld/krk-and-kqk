@@ -1,7 +1,10 @@
 # Project instructions for AI assistants
 
-Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It records
-Daniel's standing decisions about the methods, their presentation and publication.
+Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It
+summarises Daniel's standing decisions about the methods, their presentation
+and publication. The dated decisions themselves are in the
+[project decision log](decisions/development/project-decisions.md); consult
+the entries for the area you work in.
 
 ## Take initiative; get agreement before adopting additional method changes
 
@@ -83,7 +86,8 @@ revised instructions in a further round. After replacement results are received
 and recorded, Daniel permits removing superseded first-round results rather
 than keeping a historical collection. Preserve information still needed for
 the current candidate and update affected references. No deletion is requested
-now. See the iterative-review policy in [PROJECT_DNA.md](PROJECT_DNA.md) and
+now. See the iterative-review policy in the
+[project decision log](decisions/development/project-decisions.md) and
 [Publication readiness](publication-readiness.md).
 
 Development branches, development pull requests, reviews and draft documents may
@@ -95,8 +99,9 @@ version tag and GitHub release, not yet cleared for scientific publication.
 Describe the methods and the scope of their computational verification. Prepare
 one only when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
 technical verification, not the readiness evidence. They must not create an
-archival deposit, and they do not pass the gate. [PROJECT_DNA.md](PROJECT_DNA.md)
-records the decision and what follows from it.
+archival deposit, and they do not pass the gate. The
+[project decision log](decisions/development/project-decisions.md) records the
+decision and what follows from it.
 
 Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.
@@ -120,7 +125,8 @@ pushed. Do not end at a launched background stage or wait for Daniel to ask
 for the next checkpoint. Investigate stalls, preserve partial artifacts/logs,
 and nudge or resume the isolated context when needed. Keep all isolation and
 verification gates. See [the review procedure](docs/instruction-litmus-test.md)
-and the 2026-11-18 standing decision in [PROJECT_DNA.md](PROJECT_DNA.md).
+and the 2026-11-18 standing decision in the
+[project decision log](decisions/development/project-decisions.md).
 
 `review-process/` is the correspondence between two assistants, and **nothing
 outside it may depend on a file inside it**. The reviewer writes this round's
@@ -147,7 +153,8 @@ Anything that must outlive the round is extracted **before the round is closed**
 - rules into the method documents under `docs/methods/`;
 - open work into [TASKS.md](TASKS.md), stated in full rather than as a link into
   the exchange folder;
-- standing decisions into [PROJECT_DNA.md](PROJECT_DNA.md);
+- standing decisions into [PROJECT_DNA.md](PROJECT_DNA.md), with their detailed
+  rationale in the [project decision log](decisions/development/project-decisions.md);
 - measured evidence into a record under `decisions/`, with its data under
   `decisions/evidence/` and its checker under `tools/checks/`.
 

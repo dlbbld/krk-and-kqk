@@ -18,5 +18,6 @@ Measured data, frozen inputs and transcripts live in [evidence](evidence/). Reco
 
 - [Full project decision log](development/project-decisions.md), [publication review history](development/publication-review-history.md) and [implementation verification history](development/implementation-verification-history.md)
 - [Earlier releases](../CHANGELOG.md), [frozen methods and parked tasks](../FROZEN.md), [axis-switch comparison](krk-half-switching-comparison.md) and [experimental drafts](drafts/)
+- [Experiments of 2026-11-23 to 2026-11-25 that were not adopted](experiments-not-adopted-2026-11-23-to-25.md), with the scan of free rule choices in all three methods, and the [Grok high-level reviews of 2026-11-15 and 2026-11-17](grok-high-level-reviews-2026-11-15-to-17.md)
 - [Teaching-material editorial requirements](../docs/methods/illustrated/island-book-requirements.md) and book review notes for [half-board](../docs/methods/illustrated/krk-half-board-method-book-notes.md), [quarter-board](../docs/methods/illustrated/krk-quarter-board-method-book-notes.md) and [Knight Follow](../docs/methods/illustrated/kqk-knight-follow-method-book-notes.md)
 - [Remaining development work](../TASKS.md). Temporary correspondence belongs in `review-process/`; lasting findings have their own records here.

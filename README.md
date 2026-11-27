@@ -47,4 +47,4 @@ Release verification also audits the retained variants with `krk_daniel --half-o
 
 ## Development records
 
-The [research record index](decisions/README.md) separates evidence for the paper from earlier experiments, frozen methods and editorial work. See the [changelog](CHANGELOG.md) for releases and the [active tasks](TASKS.md) for remaining work.
+The [research record index](decisions/README.md) separates evidence for the paper from earlier experiments, frozen methods and editorial work. Three further queen methods, KQK half-board, KQK quarter-board and KQK Knight Push, remain in the repository as [frozen methods](FROZEN.md) without a publication claim. See the [changelog](CHANGELOG.md) for releases and the [active tasks](TASKS.md) for remaining work.
