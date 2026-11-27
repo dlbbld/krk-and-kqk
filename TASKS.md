@@ -5,7 +5,7 @@
 - [ ] Decide the remaining wording points from the [Grok](decisions/grok-kqk-knight-follow-review-2026-11-26.md) and [Gemini](decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) Knight Follow reviews. Reconcile their exact inputs and continuation findings with the final candidate and identify which raw artifacts were checked locally.
 - [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md).
 - [ ] Finish the bibliography checks against the original publications, including the ICGA Journal page range. Check precedents before claiming historical priority for systematic use of the mate trap.
-- [ ] Finalise author details, publication contact email, arXiv category and AI-assistance disclosure. Record the final version tag, exact commit and version-specific archive DOI when available. Regenerate and inspect the paper and its three instruction appendices together. See the [manuscript notes](paper/README.md) and [publication plan](docs/authorship-and-publication.md).
+- [ ] Finalise author name and affiliation, arXiv category and AI-assistance disclosure. Record the final version tag, exact commit and version-specific archive DOI when available. Regenerate and inspect the paper and its three instruction appendices together. See the [manuscript notes](paper/README.md) and [publication plan](docs/authorship-and-publication.md).
 
 ## Method books and companions
 

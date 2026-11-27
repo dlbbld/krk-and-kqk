@@ -16,15 +16,22 @@ from svglib.svglib import svg2rlg
 
 ROOT = Path(__file__).resolve().parents[2]
 IMAGES = ROOT / 'docs/methods/illustrated/images'
-METHODS = ('krk-half-board', 'krk-quarter-board', 'kqk-knight-follow')
+OVERVIEW_DIAGRAMS = {
+    'krk-half-board': ('overview-1', 'krk-half-illustrated-complete-rank-06', 'overview-3'),
+    'krk-quarter-board': (
+        'overview-3', 'krk-quarter-illustrated-complete-rank-07',
+        'krk-quarter-illustrated-complete-rank-08',
+    ),
+    'kqk-knight-follow': ('overview-1', 'kqk-knight-follow-illustrated-complete-07', 'overview-3'),
+}
 WALKTHROUGH = ('06', '07', '08', '12')  # KRK half-board, rank game 2
 
 
 def figures():
     """(source SVG, figure name) for every figure of the paper."""
-    for method in METHODS:
-        for n in (1, 2, 3):
-            yield IMAGES / method / f'overview-{n}.svg', f'{method}-overview-{n}'
+    for method, diagrams in OVERVIEW_DIAGRAMS.items():
+        for n, diagram in enumerate(diagrams, start=1):
+            yield IMAGES / method / f'{diagram}.svg', f'{method}-overview-{n}'
     for n in WALKTHROUGH:
         yield IMAGES / 'krk-half-board' / f'krk-half-illustrated-rank-{n}.svg', f'krk-half-rank-{n}'
 

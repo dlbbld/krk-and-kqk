@@ -1,7 +1,6 @@
 # Lean verification of the KRK methods and KQK Knight Follow
 
-**Development draft, Lean 4.36.0.** The paper reports the half-board result
-at source commit `b23eb4f2`. The initial [review](#review) covered the
+**Development draft, Lean 4.36.0.** The initial [review](#review) covered the
 earlier mating proof at `63c1ec4`. All three article methods have a mating
 theorem and a theorem excluding threefold repetition over their full starting
 domains. The [Knight Follow proof](#kqk-knight-follow) at `9c0945cd` has
