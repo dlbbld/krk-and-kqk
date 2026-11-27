@@ -10,9 +10,11 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{enumitem}
 \usepackage{needspace}
 \usepackage{url}
+\usepackage[nocompress]{cite}
 \usepackage[hidelinks]{hyperref}
 
 \setlist{itemsep=2pt,topsep=4pt}
@@ -26,7 +28,7 @@
 \title{Human-Readable Mating Procedures for KRK and KQK\\
 with Instruction-Aware Exhaustive Verification}
 \author{Daniel B\"achli\thanks{\href{mailto:daniel.baechli.chess@gmail.com}{\nolinkurl{daniel.baechli.chess@gmail.com}}}}
-\date{Draft, not for submission}
+\date{}
 
 \begin{document}
 \maketitle
@@ -45,8 +47,8 @@ for KRK and 144{,}508 for KQK), we examine every White move the procedure
 permits and every legal Black reply. The longest games take 37 White moves
 for KRK half-board, 36 for KRK quarter-board and 31 for KQK Knight Follow.
 No position occurs three times. For all three procedures, formalisations
-in Lean also establish the respective mating bounds and exclude a third
-occurrence on either player's turn.
+in Lean also establish the respective mating bounds and exclude threefold
+repetition.
 \end{abstract}
 
 \section{Introduction}
@@ -129,13 +131,13 @@ positions~\cite{capablanca1921}. M\"uller and Lamprecht begin their queen
 example with a cut along the fifth rank and then bring up the king. For
 the rook they distinguish opposition play from confining Black to a
 rectangle~\cite[pp.~16--17]{mueller2001}. That distinction helps explain
-the choice of two rook methods here. Half-board uses the line between the
-kings. Quarter-board coordinates king and rook around a shrinking rectangle.
+the choice of two rook methods here. KRK half-board uses the line between the
+kings. KRK quarter-board coordinates king and rook around a shrinking rectangle.
 Seirawan illustrates how a rook and king narrow such a rectangle together,
 whereas a queen can drive the defending king to an edge before her own
 king approaches. His warning about stalemate at the edge identifies a
 specific problem for any queen procedure~\cite[pp.~1--5]{seirawan2003}.
-Knight Follow addresses it by restricting the admissible cages and
+KQK Knight Follow addresses it by restricting the admissible cages and
 specifying where the queen stops.
 
 \paragraph{Endgame tablebases.}
@@ -218,7 +220,7 @@ a specified line or square, or a prescribed sequence, so the player need
 not discover a mating combination to apply them.
 
 Consider White Kb6 and Rc1 against Black Ka8. White has
-\mbox{1.\,Rc8\#}. The first applicable half-board rule is 1.1, which
+\mbox{1.\,Rc8\#}. The first applicable KRK half-board rule is 1.1, which
 builds the smallest available rank cage with \mbox{1.\,Rc7}. The rook
 on the seventh rank confines Black to the eighth, and Black's only reply
 is \mbox{1\ldots Kb8}. In the method's terminology the cage has depth
@@ -227,9 +229,9 @@ in one, but can make the prescribed move just by locating the separating
 line.
 
 The methods give exceptional corner positions their own mating instructions
-where the player first needs them. Half-board recognises a particular
-corner opening in phase zero. Quarter-board can call its corner mating
-task while connecting the pieces or building the cage. Knight Follow
+where the player first needs them. KRK half-board recognises a particular
+corner opening in phase zero. KRK quarter-board can call its corner mating
+task while connecting the pieces or building the cage. KQK Knight Follow
 checks for a specified corner mate at the start. Handling each case
 there lets the later cage rules concentrate on their ordinary task,
 without asking the player to look for the same exception on every move.
@@ -283,28 +285,7 @@ rook manoeuvre. Ordinary play has two phases. Phase one builds a
 Phase two keeps the chosen direction and drives Black to the edge
 (Figure~\ref{fig:half}).
 
-The rook tightens its line whenever the rules allow. When Black's king
-stands next to the line and the king approach rule applies, White aims for
-the \emph{king approach square}, a knight's move from Black's king on the
-other side of the rook's line. Its location is determined afresh from
-Black's position. This gives the player a destination even when a rook
-check would make no progress. With the kings in opposition, a rook check
-pushes Black back or mates at the edge. Near the edge a separate
-\emph{check with mate trap} can advance the rook's line before the kings
-are in opposition. With White Kc3 and Rh4 against Black Ka5, for example,
-\mbox{1.\,Rh5+} offers Black a choice. Retreat to a6 or b6 gives up a rank.
-After \mbox{1\ldots Ka4}, White instead plays \mbox{2.\,Rg5}, forcing
-\mbox{2\ldots Ka3}, and mates with \mbox{3.\,Ra5\#}.
-
-Capablanca's second rook example ends with a check, a wait and mate.
-After \mbox{9.\,Ra4+ Kb1}, a waiting move along the a-file forces
-\mbox{10\ldots Kc1} and permits \mbox{11.\,Ra1\#}~\cite[ch.~I, Example~2]{capablanca1921}.
-The half-board rules specify when to offer this trap while Black can
-still retreat, which rook waiting move to play if Black declines the
-retreat, and how to continue if Black accepts it. Section~\ref{sec:results}
-measures the effect of including this rule.
-
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.31\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-board-overview-1}\\[2pt]
@@ -326,26 +307,49 @@ with a rook check on the edge (right).}
 \label{fig:half}
 \end{figure}
 
+The rook tightens its line whenever the rules allow. When Black's king
+stands next to the line and the king approach rule applies, White aims for
+the \emph{king approach square}, a knight's move from Black's king on the
+other side of the rook's line. Its location is determined afresh from
+Black's position. This gives the player a destination even when a rook
+check would make no progress. With the kings in opposition, a rook check
+pushes Black back or mates at the edge. Near the edge a separate
+\emph{check with mate trap} can advance the rook's line before the kings
+are in opposition. With White Kc3 and Rh4 against Black Ka5, for example,
+\mbox{1.\,Rh5+} offers Black a choice. Retreat to a6 or b6 gives up a rank.
+After \mbox{1\ldots Ka4}, White instead plays \mbox{2.\,Rg5}, forcing
+\mbox{2\ldots Ka3}, and mates with \mbox{3.\,Ra5\#}.
+
+Capablanca's second rook example ends with a check, a wait and mate.
+After \mbox{9.\,Ra4+ Kb1}, a waiting move along the a-file forces
+\mbox{10\ldots Kc1} and permits \mbox{11.\,Ra1\#}~\cite[ch.~I, Example~2]{capablanca1921}.
+The KRK half-board rules specify when to offer this trap while Black can
+still retreat, which rook waiting move to play if Black declines the
+retreat, and how to continue if Black accepts it. Section~\ref{sec:results}
+measures the effect of including this rule.
+
 \subsection{KRK quarter-board}
 
 The rook and two board edges confine Black to a rectangle. The first two
 phases connect the white pieces and establish a valid quarter cage. A
 cornered king in opposition can trigger the prescribed corner mating task
 during either phase. Otherwise White reduces the rectangle to a single
-rank or file (Figure~\ref{fig:quarter}).
+rank or file.
 
 The characteristic decision in phase three comes when the rook cannot
 shrink the cage directly on a guarded square. The \emph{king shrink
 targets} are the two squares next to the rook towards the cage corner,
-one on its rank and one on its file. If White's king can step onto a
+one on its rank and one on its file.
+
+% Keep the two-move example beside the three diagrams that illustrate it.
+\Needspace{0.40\textheight}
+If White's king can step onto a
 target, the player commits to a two-move manoeuvre. After Black replies,
 the rook moves one square towards Black's line, perpendicular to the line
 it shares with its own king. White thus obtains a smaller cage with the
-rook still guarded. Once the cage is one line wide, phase four brings
-rook and king to their respective lock squares. Phase five mates, using a
-king waiting move first if Black is not yet in the corner.
+rook still guarded (Figure~\ref{fig:quarter}).
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.31\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-quarter-board-overview-1}\\[2pt]
@@ -367,10 +371,39 @@ White's move and blue arrows show Black's reply.}
 \label{fig:quarter}
 \end{figure}
 
+Once the cage is one line wide, phase four brings
+rook and king to their respective lock squares. Phase five mates, using a
+king waiting move first if Black is not yet in the corner.
+
 \subsection{KQK Knight Follow}
 
-Knight Follow uses the queen to confine Black before bringing up the king
-(Figure~\ref{fig:follow}). At the start, phase zero checks for a corner
+KQK Knight Follow uses the queen to confine Black before bringing up the king
+(Figure~\ref{fig:follow}).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{kqk-knight-follow-overview-1}\\[2pt]
+\small Build, then knight distance
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{kqk-knight-follow-overview-2}\\[2pt]
+\small Invert from the edge
+\end{minipage}\hfill
+\begin{minipage}{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{kqk-knight-follow-overview-3}\\[2pt]
+\small Target cage
+\end{minipage}
+\caption{KQK Knight Follow. White has established knight distance with the
+queen on c2 and Black's king on e3 (left). In the centre diagram, the queen on a4
+and Black's king on b6 are a knight's move apart. The inversion
+\mbox{7.\,Qc4} keeps the same distance on the other side of Black's king
+and changes the cage corner from h8 to a8. Black replies \mbox{7\ldots Ka7}.
+At the lock square (right), the queen can wait for her king to approach.}
+\label{fig:follow}
+\end{figure}
+
+At the start, phase zero checks for a corner
 mate. If Black is in a corner and the queen can reach the diagonally
 adjacent square under her king's guard, she mates there. In ordinary
 play phase one builds a valid quarter cage, and phase two establishes
@@ -397,29 +430,6 @@ She can stay there while the king approaches the support mating square,
 two diagonal steps from that corner. The queen then mates on the square
 diagonally next to the corner. Only the opening corner rule (0.1) and
 this finishing rule (4.2) deliver mate.
-
-\begin{figure}[t]
-\centering
-\begin{minipage}{0.31\textwidth}\centering
-\includegraphics[width=\linewidth]{kqk-knight-follow-overview-1}\\[2pt]
-\small Build, then knight distance
-\end{minipage}\hfill
-\begin{minipage}{0.31\textwidth}\centering
-\includegraphics[width=\linewidth]{kqk-knight-follow-overview-2}\\[2pt]
-\small Invert from the edge
-\end{minipage}\hfill
-\begin{minipage}{0.31\textwidth}\centering
-\includegraphics[width=\linewidth]{kqk-knight-follow-overview-3}\\[2pt]
-\small Target cage
-\end{minipage}
-\caption{KQK Knight Follow. White has established knight distance with the
-queen on c2 and Black's king on e3 (left). In the centre diagram, the queen on a4
-and Black's king on b6 are a knight's move apart. The inversion
-\mbox{7.\,Qc4} keeps the same distance on the other side of Black's king
-and changes the cage corner from h8 to a8. Black replies \mbox{7\ldots Ka7}.
-At the lock square (right), the queen can wait for her king to approach.}
-\label{fig:follow}
-\end{figure}
 
 \section{Verification}
 \label{sec:verification}
@@ -519,7 +529,7 @@ Universal termination & A node succeeds only when all its permitted
 successors succeed; cycles cannot acquire a value. \\
 Instruction model pairing & A separately written model of the text is
 walked with the controller over all reached play, comparing rule names,
-candidate sets and continuations (Knight Follow, KRK quarter-board). \\
+candidate sets and continuations (KQK Knight Follow, KRK quarter-board). \\
 Rule priority & No earlier rule whose stated condition holds is passed
 over for lack of a move. \\
 Written continuations & ``Proceed to phase'' and ``continue with rule''
@@ -547,7 +557,7 @@ address.}
 The layers do not apply identically to every procedure
 (Table~\ref{tab:coverage}). KRK quarter-board and KQK Knight Follow have
 complete pairings with separately written document models in the testing
-framework. For half-board this framework uses focused rule tests and
+framework. For KRK half-board this framework uses focused rule tests and
 checks of priorities, continuations, phase exits and markers. The Lean
 formalisations provide a further check for all three
 (Section~\ref{sec:lean}).
@@ -555,9 +565,9 @@ formalisations provide a further check for all three
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lccc}
+\begin{tabular}{@{}p{0.30\linewidth}ccc@{}}
 \toprule
-Check on the complete graph & Half-board & Quarter-board & Knight Follow \\
+Check on the complete graph & KRK half-board & KRK quarter-board & KQK Knight Follow \\
 \midrule
 Independent chess replay, universal termination & yes & yes & yes \\
 Instruction model pairing & no & yes & yes \\
@@ -591,9 +601,9 @@ web access and memory are isolated from the project.
 Gemini (Google) and Grok (xAI) each reviewed all three methods from
 frozen instruction texts. The
 \href{https://github.com/dlbbld/krk-and-kqk/blob/dd962a8acfeb5b4cc488eedac5e514e602e5d304/decisions/two-independent-reviews-2026-11-19.md}{review records}
-identify the inputs and comparisons. One half-board comparison agreed on
+identify the inputs and comparisons. One KRK half-board comparison agreed on
 moves and continuations but assigned a different selecting rule in 23{,}056
-cases. For the precise Knight Follow text in Appendix~C,
+cases. For the precise KQK Knight Follow text in Appendix~C,
 \href{https://github.com/dlbbld/krk-and-kqk/blob/781f949fd03e83f6f545653e349d1961eee15071/decisions/grok-kqk-knight-follow-review-2026-11-26.md}{Grok's instruction-first review}
 found agreement on move sets, rule numbers, Black replies and successors
 at all 288{,}656 paired White-to-move states. Gemini's review of that
@@ -622,8 +632,8 @@ therefore require a repeated height despite the strict decrease.
 The exhaustive certificates use compiled evaluation
 (\texttt{native\_decide}) in Lean 4.36.0, so the proof trusts Lean's
 compiler and C toolchain as well as the kernel. The kernel separately
-replays a permitted 37-move half-board game and a 31-move Knight Follow
-game without compiled evaluation. For quarter-board the graph supplies
+replays a permitted 37-move KRK half-board game and a 31-move KQK Knight Follow
+game without compiled evaluation. For KRK quarter-board the graph supplies
 an attaining line from White Kb1 and Rh8 against Black Ke3, ending with
 36.\,Rf8\#. The sources
 and reproduction records are linked in Section~\ref{sec:availability}.
@@ -668,7 +678,7 @@ paired states. These are development-model comparisons, not blinded
 instruction-first reviews.
 
 \paragraph{Effect of the check with mate trap.}
-We compared two fixed-direction half-board policies on the same
+We compared two fixed-direction policies for KRK half-board on the same
 175{,}168 starts. The baseline (the core of release 0.6.0) could tighten
 the cage directly and check in opposition. The comparison policy added
 the check with mate trap in the specified edge configurations, before
@@ -681,6 +691,7 @@ at 136{,}848 starts and stayed the same at the other 38{,}320. The
 \href{https://github.com/dlbbld/krk-and-kqk/blob/781f949fd03e83f6f545653e349d1961eee15071/decisions/krk-half-edge-push-2026-11-01.md}{comparison record}
 identifies both measured policies and supplies the per-start results.
 
+\Needspace{0.45\textheight}
 \section{An illustrated game}
 \label{sec:example}
 
@@ -693,7 +704,7 @@ approach square, the rook waits one square inward (2.R7); the rook then
 tightens the cage (2.R1); and later, with the kings in opposition, the
 rook check on the edge is mate (2.R4).
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \begin{minipage}{0.23\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-rank-06}\\[2pt]
@@ -741,7 +752,7 @@ every rule label must match the rule the controller applies.
   the same numbers of White-to-move placements~\cite{hurd2005}. The KRK
   depths are also listed in the UCI endgame dataset~\cite{bain1994}.
   A separate retrograde analysis included with the paper reproduces both
-  maxima. The half-board example in Section~\ref{sec:related} shows one
+  maxima. The KRK half-board example in Section~\ref{sec:related} shows one
   reason a geometric procedure may take longer.
 \item \textbf{Verification.} All three Lean mating and repetition proofs
   concern formal move definitions. Their applicability to the published
@@ -754,19 +765,17 @@ every rule label must match the rule the controller applies.
 \section{Availability and reproducibility}
 \label{sec:availability}
 
+The project repository is \url{https://github.com/dlbbld/krk-and-kqk}.
+Version \texttt{1.0.0} is in preparation and follows the development
+releases through \texttt{0.8.0}. The software
+reference identifies the development snapshot used here~\cite{projectSnapshot}.
 Appendices A--C give the complete playing instructions. The accompanying
 Rust reference implementation accepts a board position, lists the moves
 the applicable rule permits, and can play a complete example game.
 The verification tools use the implementation to enumerate permitted
 games as a graph. The repository also supplies the exhaustive measurements,
 the three Lean formalisations and the independent reviewers' inputs,
-programs and comparison reports~\cite{projectSnapshot}.
-
-The citation for this draft identifies the repository by commit. The
-intended software citation for the final article is release \texttt{1.0.0},
-following the development releases through \texttt{0.8.0}. Its citation
-will give the release tag, the corresponding commit and the version-specific
-archive DOI.
+programs and comparison reports.
 
 The appendices are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
@@ -783,8 +792,7 @@ each other's work, and drafted parts of this text, including this draft.
 Both assistants contributed to the Lean formalisations and their checks.
 Grok (xAI) and Gemini (Google) were used as independent instruction-first
 reviewers. The author decided every adopted rule and takes responsibility
-for the content. AI systems are not authors. \todo{complete per the
-publication plan's disclosure requirements and the venue's policy.}
+for the content. AI systems are not authors.
 
 \bibliographystyle{plain}
 \bibliography{references}
