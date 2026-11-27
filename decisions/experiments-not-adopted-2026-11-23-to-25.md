@@ -1,4 +1,63 @@
-# Experiments of 2026-11-23 to 2026-11-25 that were not adopted
+# Potential improvements to the methods
+
+## Proposals examined on 27 November 2026
+
+### KQK Knight Follow 3.4 — prefer the diagonal when two Follow moves are available
+
+**Decision: keep either move.** The experiment changes only rule 3.4 when it offers two legal queen destinations at knight distance that keep a valid cage with the same corner. Exactly one move is diagonal. It can be a move back to knight distance after Black has stepped out of it. Phase two, edge inversions and single-choice Follow moves keep their ordinary rules.
+
+| Across 144,508 legal White-to-move starts | Current method | Always choose the diagonal at a 3.4 tie |
+| --- | ---: | ---: |
+| Maximum White moves to mate | 31 | 25 |
+| Mean of each start’s longest permitted game | 14.3828 | 13.1246 |
+
+The preference shortened the longest line from 66,204 starts. The other starts kept their original lengths. This comparison retains every legal Black reply. Removing a White choice can only lower or preserve a start’s worst case.
+
+A player choosing between two moves asks a different question: which of these moves leads to the shorter game **from this position**? Counting the current move and allowing every ordinary continuation thereafter, the diagonal had a shorter longest line in 2,856 choice positions, an equal one in 656 and a longer one in 2,744. With White Ka1/Qf7 against Kh4, Qg6 takes at most nine White moves and Qf5 takes twelve. With White Kd2/Qe4 against Kg1, Qe2 reaches the h1 lock immediately and takes at most four; the diagonal Qf3 takes five. Keeping either move lets a player use the first permitted destination they see. The diagonal preference is neither a playing requirement nor an island-book tip.
+
+### KRK quarter-board 2.3 — could stepping off the shared line introduce a two-step manoeuvre?
+
+**Retain for reference. Keep the current continuation.** Stepping the rook off the rank or file it shares with our king leaves the rook diagonally beside our king. After Black replies, White never needs a second 2.3 step. Across all 1,312 positions where 2.3 applies, the 2,392 permitted rook steps and their legal replies gave three outcomes:
+
+| Position after Black’s reply | Continuations | What White does |
+| --- | ---: | --- |
+| A valid cage already exists | 1,920 | Proceed to phase three, applying its entry condition. |
+| No valid cage; Black’s king is in a corner and the kings are in opposition | 8 | Rule 2.1 calls the corner mating task. |
+| No valid cage and no corner opposition | 8,992 | Rule 2.2 can build a valid cage immediately with a guarded rook move. |
+
+For the exceptional case, take White Kc1/Rd1 against Ka2. After **1.Rd2 Ka1** the kings are in corner opposition. An unconditional “then build the cage” would miss the mating task. A two-step presentation would have to include both the early exit and the 2.1 test before the build. The existing wording already does that by resuming at 2.1. [Current phase two](../docs/methods/krk-quarter-board-method.md#phase-two-build-the-quarter-cage)
+
+### Consistent valid-cage wording for KRK quarter-board
+
+**Wording proposal for a future revision.** Knight Follow already uses “build a valid quarter cage” and “there is no valid quarter cage” in its phase one. The parallel changes belong to the rook method.
+
+| Location in KRK quarter-board | Proposed wording |
+| --- | --- |
+| Phase two heading | **Phase two: build a valid quarter cage** |
+| Phase two entry | **Enter if:** there is no valid quarter cage. |
+| Rule 1.2 heading | **Build a valid quarter cage.** |
+| Rule 2.2 heading | **Build a valid quarter cage.** |
+
+The proposed entry covers both cases in the present text: no cage at all or an invalid cage. Keep the operative 1.2 condition that the rook moves to a square guarded by our king and leaves a valid cage. A cage may already exist before the move: in the companion’s **1.Rb5+ Kc2 2.Rb4**, the move connects the pieces and reduces an existing cage. The heading must not add a requirement that the cage be newly created. [KRK quarter-board instructions](../docs/methods/krk-quarter-board-method.md#playing-instructions) · [Knight Follow wording](../docs/methods/kqk-knight-follow-method.md#phase-one-build-a-valid-quarter-cage)
+
+### KRK quarter-board 1.4 — prepare only on an adjacent file or rank
+
+The related proposal would exclude preparations on our king’s own file or rank unless the destination also qualifies by the other coordinate. Whenever a retained preparation reaches 1.3 after Black replies, a diagonally adjacent connection is available (149,736 continuations). But in 12 of the 73,248 positions reaching 1.4 the proposed restriction leaves no move. With White Ka1/Rd3 against Kc2, Black attacks both b3 and d2. The current rule permits **1.Ra3 Kc1 2.Ra2**. A preference for an adjacent line would need a fallback to the present rule; this remains an experiment.
+
+### Reproducing the November 27 checks
+
+The [checker](../tools/checks/follow_and_rook_preparation.py) at commit `04f21cc2` reads two unmodified production graphs from source commit `bda70d2a`, runtime identity `c2ae5cb5aed561e8`. The variant is the checker’s edge filter. It recomputes longest continuations in increasing order of the original node values. The rook check follows every edge from 1.4 or 2.3 to the rule actually selected after Black’s reply. The [result file](evidence/follow-and-rook-preparation-2026-11-27/summary.json) includes both graph hashes and exact totals.
+
+From the repository root on Linux or WSL, using a separate build directory:
+
+```sh
+cargo build --locked --release --bins --target-dir target/wsl-tests
+target/wsl-tests/release/kqk_daniel --knight-follow graph > target/knight-follow.tsv
+target/wsl-tests/release/krk_daniel --quarter graph > target/krk-quarter.tsv
+python3 tools/checks/follow_and_rook_preparation.py target/knight-follow.tsv target/krk-quarter.tsv
+```
+
+## Earlier experiments, 23–25 November 2026
 
 Between 2026-11-23 and 2026-11-25 Daniel asked a series of design questions
 about the three article methods, most of them about KQK Knight Follow. Claude
@@ -170,9 +229,7 @@ avoid on purpose.
 ### Open
 
 Daniel has not decided whether the free rules of the two rook methods get a
-tie-break. For Knight Follow the question would need a new measurement,
-because rules 1.1 and 3.4 have changed since. [TASKS.md](../TASKS.md) holds
-the question.
+tie-break. [TASKS.md](../TASKS.md) tracks that decision. The November 27 check above resolves the diagonal Follow proposal on the revised Knight Follow rules. Other November 23 Knight Follow measurements apply to their recorded baseline.
 
 ## Support mating square and one-line priority, 2026-11-23
 
