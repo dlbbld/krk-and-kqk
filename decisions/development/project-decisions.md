@@ -21,8 +21,11 @@ edition lists the heading, is rebuilt. See the
 [checker](../../tools/checks/krk_quarter_valid_cage_wording.py) and its
 [result](../evidence/krk-quarter-rule-1-2-heading-2026-11-28/summary.json).
 
-The proposed phase-two heading and entry, the 2.2 heading and the two
-explanation sentences that say “creates” and “builds” are not decided.
+Daniel also adopted “build a valid quarter cage” for the phase-two heading
+and the 2.2 heading. The entry reads “there is no valid quarter cage”. The
+linked check found zero entry differences over 175,168 legal placements.
+All 8,072 moves under 2.2 build a valid quarter cage. The 1.2 explanation
+and its Rb4 example now distinguish connecting from building.
 
 ## KRK quarter-board step off the shared line, 2026-11-28
 

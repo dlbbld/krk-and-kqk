@@ -83,7 +83,7 @@ impl Rule {
             Self::C3 => "1.3 Connect",
             Self::C4 => "1.4 Prepare the connection",
             Self::B1 => "2.1 Stalemate prevention",
-            Self::B2 => "2.2 Build with the rook",
+            Self::B2 => "2.2 Build a valid quarter cage",
             Self::B4 => "2.3 Step the rook off the shared line",
             Self::R1 => "3.1 Shrink",
             Self::R2 => "3.2 King to shrink target",

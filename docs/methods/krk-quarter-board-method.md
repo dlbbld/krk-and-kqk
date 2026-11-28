@@ -156,14 +156,14 @@ says so in its exit state. It adds no check for the player.
   rank, to a square not attacked by Black's king - Then after any Black move,
   continue with 1.1.
 
-### Phase two: build the quarter cage
+### Phase two: build a valid quarter cage
 
-**Enter if:** there is no quarter cage or there is an invalid quarter cage.
+**Enter if:** there is no valid quarter cage.
 
 **Exit state:** a valid quarter cage, or checkmate.
 - **2.1 Stalemate prevention.** If Black's king is in a corner and the kings
   are in opposition, perform the corner mating task.
-- **2.2 Build with the rook.** If the rook can move to a square guarded by our king
+- **2.2 Build a valid quarter cage.** If the rook can move to a square guarded by our king
   which builds a valid quarter cage, do so - Then after any Black move, proceed to phase
   three.
 - **2.3 Step the rook off the shared line.** Move the rook to a square
@@ -401,8 +401,8 @@ No general mate-in-two or mate-in-three solving skill is assumed.
 the rook. 1.1 instead starts the separate corner mating task, which the rook
 performs.
 
-1.2 connects the pieces and creates a valid quarter cage, so play
-can proceed directly to phase three. 1.3 connects them without a valid quarter cage;
+After 1.2 our king guards the rook and there is a valid quarter cage,
+so play can proceed directly to phase three. 1.3 connects them without a valid quarter cage;
 proceed to phase two to build it.
 
 1.4 brings the rook onto a rank or file through or next to our king.
@@ -412,7 +412,8 @@ pieces. No guarded destination is chosen or remembered during 1.4.
 The companion starts one game with our king a3, rook c5 and Black's king b1.
 The rook cannot reach a square next to our king in one move. 1.4's
 **1. Rb5+** reaches the adjacent file; after the illustrated **1... Kc2**,
-**2. Rb4** connects the pieces and builds a valid quarter cage. The first move
+**2. Rb4** connects the pieces and shrinks the existing valid quarter cage
+from 35 squares to 28. The first move
 prepares a connection that was unavailable directly. Other Black replies
 must still be handled by the stated continuation.
 
@@ -420,7 +421,7 @@ After a 1.4 preparation, Black may enter the corner and create corner opposition
 The 1.1 check is still needed before attempting the connection. After 1.3,
 the pieces are connected and phase two's 2.1 supplies its own corner check.
 
-### Phase two: build the quarter cage
+### Phase two: build a valid quarter cage
 
 **Information:** This phase takes at most four White moves. Only the rook
 moves. 2.1 starts the separate corner mating task.

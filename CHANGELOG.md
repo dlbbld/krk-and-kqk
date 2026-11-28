@@ -2,6 +2,10 @@
 
 ## Unreleased development work
 
+- KRK quarter-board: phase two and rule 2.2 now say “build a valid quarter cage”.
+  The phase entry reads “there is no valid quarter cage”. The permitted moves
+  and the entry positions are unchanged.
+
 - KRK quarter-board, 2026-11-28: rule 1.2 has the heading “Connect with a
   valid quarter cage” in place of “Build the quarter cage”. A valid quarter
   cage already exists before 72,824 of the rule's 93,144 moves. The rule

@@ -55,7 +55,7 @@ Black replies **2... Ke2**.
 
 ### Game 1, move 3: Rc4
 
-**Phase 2 - 2.2: Build with the rook.**
+**Phase 2 - 2.2: Build a valid quarter cage.**
 
 ![KRK quarter-board, game 1, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-03.svg)
 
@@ -243,7 +243,7 @@ Black replies **2... Kb5**.
 
 ### Game 2, move 3: Rd3
 
-**Phase 2 - 2.2: Build with the rook.**
+**Phase 2 - 2.2: Build a valid quarter cage.**
 
 ![KRK quarter-board, game 2, move 3; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-03.svg)
 
