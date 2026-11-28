@@ -195,8 +195,8 @@ make a move.
 - **2.R1 Tighten the rank cage.** * If you can tighten the rank cage by moving
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.R1.
-- **2.R2 Tightening square attacked.** * If moving the rook one square along
-  its file towards Black's king would tighten the rank cage, but Black's king attacks that square,
+- **2.R2 Tightening square attacked.** * If Black's king is a knight's move
+  from the rook and there is one rank between them,
   move the rook along its rank to the edge file farthest from Black's
   king's file - Then after any Black move, continue with 2.R1.
 - **2.R3 Evade rook.** *  If Black's king attacks the rook (it does not matter
@@ -230,8 +230,8 @@ make a move.
 - **2.F1 Tighten the file cage.** * If you can tighten the file cage by moving
   the rook to a square Black's king does not attack, tighten as much as
   possible - Then after any Black move, continue with 2.F1.
-- **2.F2 Tightening square attacked.** * If moving the rook one square along
-  its rank towards Black's king would tighten the file cage, but Black's king attacks that square,
+- **2.F2 Tightening square attacked.** * If Black's king is a knight's move
+  from the rook and there is one file between them,
   move the rook along its file to the edge rank farthest from Black's
   king's rank - Then after any Black move, continue with 2.F1.
 - **2.F3 Evade rook.** *  If Black's king attacks the rook (it does not matter

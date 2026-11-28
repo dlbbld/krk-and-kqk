@@ -25,7 +25,7 @@ The other publication requirements remain in force.
 
 | Method | Instruction-first reviews covering the current text |
 | --- | --- |
-| KRK half-board | Gemini and Grok reviewed the earlier king-free edge-line wording. Both instruction-first reviews are due for rule 1.2 (“Reach the edge”). |
+| KRK half-board | Gemini and Grok reviewed the earlier tightening-square wording. Both instruction-first reviews are due for rule 1.2, “Reach the edge,” and the revised 2.R2 and 2.F2 conditions. |
 | KRK quarter-board | Gemini and Grok each reviewed this method. The [version reconciliation](decisions/two-independent-reviews-2026-11-19.md) identifies the reviewed excerpts, accepted clarifications and discrepancies for both rook methods. |
 | KQK Knight Follow | [Grok's review](decisions/grok-kqk-knight-follow-review-2026-11-26.md) covers the revised text and reproduces the 31-move maximum. Its wording findings await the author's decision. [Gemini's instruction-first review](decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) also reproduces the bound and reports agreement with the reference implementation across all reached states in the paired comparison. The [Gemini high-level review](decisions/gemini-high-level-kqk-knight-follow-2026-11-26.md) is a separate development check. |
 

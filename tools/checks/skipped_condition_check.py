@@ -73,11 +73,10 @@ def in_corner(s):
 # Rank-play facts; file play is evaluated on the transposed position.
 
 def half_fr2(wk, p, bk, queen):
-    """Moving the piece one square along its file towards Black would tighten
-    the cage, but that square is attacked. A rank cage does not exist
-    while Black's king is in a corner with the queen at knight distance."""
-    if queen and bk[0] in (0, 7) and bk[1] in (0, 7) and sorted(
-            (abs(p[0] - bk[0]), abs(p[1] - bk[1]))) == [1, 2]:
+    if not queen:
+        return knight_distance(p, bk) and abs(p[1] - bk[1]) == 2
+    # The frozen queen method tests the attacked tightening square.
+    if in_corner(bk) and knight_distance(p, bk):
         return False
     d = sign(bk[1] - p[1])
     s = (p[0], p[1] + d)
@@ -261,9 +260,9 @@ def knight_f2(wk, p, bk, group):
 def knight_f3(wk, p, bk, group):
     return p[0] in (0, 7) and knight_distance(p, bk)
 
+
 def rook_off_edge(wk, p, bk, group):
     return all(0 < coordinate < 7 for coordinate in p)
-
 
 
 def q_not_in_corner(wk, p, bk, group):

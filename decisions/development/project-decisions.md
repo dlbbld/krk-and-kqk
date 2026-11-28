@@ -5,6 +5,14 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+## KRK half-board tightening square, 2026-11-28
+
+Daniel approved describing 2.R2 and 2.F2 by the position of Black's king.
+It is a knight's move from the rook, with one rank between them in rank
+play or one file between them in file play. The rule headings retain the
+reason for the slide. The rook move and its continuation are the same as
+in the earlier instructions.
+
 ## Island books close with "Why the method works", 2026-11-27
 
 Daniel reversed the rule of 2026-11-24 below. Each island book now ends with
