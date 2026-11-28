@@ -1,150 +1,321 @@
-# R2-F2 — proposed condition for KRK half-board 2.R2 and 2.F2
+# KRK half-board rule 1.2 as adopted, and the proposed KRK quarter-board wording
 
-Answer by Claude Code, 28 November 2026, to the
-[request](krk-half-board-tightening-square.md).
+Review by Claude Code, 28 November 2026.
 
-Checked at commit `c35c876ddfa85431fe1dd38ab246a939a902f7e1`, runtime source
-identity `c2ae5cb5aed561e8`. The checker beside this file,
-[tightening_square_check.py](tightening_square_check.py), was written from
-the two sentences, not from the program. It ran on the exported half-board
-graph of that identity. This is a development check by an assistant that
-knows the code. It is not one of the two independent AI reviews of the
-publication gate.
+Checked at commit `2079f09144f3e7c3b83c1c6c9cf46e6a5e2cd0a7`, runtime source
+identity `e12c53eb938e0188`. Three checkers beside this file were written
+from the method documents, not from the program:
+[half_board_phase_one_check.py](half_board_phase_one_check.py),
+[tightening_square_check.py](tightening_square_check.py) and
+[quarter_valid_cage_check.py](quarter_valid_cage_check.py). This is a
+development check by an assistant that knows the code. It is not one of the
+two independent AI reviews of the publication gate.
+
+Two things were checked:
+
+- **KRK half-board:** the adopted rule 1.2 “Reach the edge” and the adopted
+  sentences of 2.R2 and 2.F2.
+- **KRK quarter-board:** the wording proposal in `TASKS.md`, phase-two
+  heading and entry and the headings of 1.2 and 2.2
+  ([candidate wording](../../decisions/experiments-not-adopted-2026-11-23-to-25.md#consistent-valid-cage-wording-for-krk-quarter-board)).
+  Nothing of it is adopted.
 
 ## Verdict
 
-**The two conditions are equivalent, without exception.** The proposed
-sentences select exactly the positions the present ones select, on every
-board and in the rule order. No playing rule changes.
+**KRK half-board.** Instructions, program and Lean model agree. Every figure
+of the [adoption record](../../decisions/krk-half-reach-edge-2026-11-28.md)
+was reproduced. No playing rule needs a correction. Five follow-ups are
+listed [below](#half-board-follow-ups); the first matters before readers are
+sent to the book.
 
-**The proposed sentences are clear in the rule order and easier to apply.**
-One point needs care: the two numbers must not be swapped. See
-[Readability](#readability).
+**KRK quarter-board.** Three of the four proposed changes are good. The
+heading proposed for 1.2, “Build a valid quarter cage”, is wrong for 78% of
+the moves of that rule: a valid quarter cage is already there. See
+[the counts](#rule-12-does-not-build).
 
-## Counts
+## KRK half-board: rule 1.2 “Reach the edge”
 
-Board placements, White to move, counted with python-chess as requested.
-There are 175,168 legal placements.
+> **1.2 Reach the edge.** If the rook is off the edge, move it to any edge
+> square that Black's king does not attack - Then after any Black move,
+> continue with 1.1.
 
-| | File cage (2.F2) | Rank cage (2.R2) |
-| --- | ---: | ---: |
-| Placements with the cage | 50,176 | 50,176 |
-| Present condition holds | 3,360 | 3,360 |
-| Proposed condition holds | 3,360 | 3,360 |
-| Disagreements | 0 | 0 |
+### The document against the program
 
-These are Codex's numbers. There is no counterexample.
+My model reads rules 1.1 to 1.4 in order. Compared at every position where
+the program is in phase one:
 
-Two further counts on the same placements show that the proposed condition
-stands on its own:
+| | |
+| --- | ---: |
+| Positions in phase one | 87,312 |
+| Rule and set of moves differ from the program | 0 |
+| 1.1 played | 82,404 |
+| 1.2 played | 2,504 |
+| 1.3 played | 2,072 |
+| 1.4 played | 332 |
+| A rule applies but supplies no move | 0 |
+| 1.1 moves with Black's reply: a half cage afterwards, play in phase two | 408,424 of 408,424 |
+| 1.2, 1.3, 1.4 moves with Black's reply: play resumes in phase one | 55,984 of 55,984 |
+| A phase-one position in which a half cage already exists | 0 |
+| Legal starts beginning in phase zero, one, two | 56, 87,312, 87,800 |
 
-| Where the proposed condition holds | File cage | Rank cage |
-| --- | ---: | ---: |
-| Rule 1 could tighten to a square Black does not attack | 0 | 0 |
-| Black's king attacks the rook (rule 3) | 0 | 0 |
+Phase one takes at most four White moves, as the explanation says: one move
+from 82,404 positions, two from 2,884, three from 1,520, four from 504.
 
-Read in the rule order, on the program's graph. A position is counted where
-the program chooses one of the rules 1 to 7 of the direction; the two fixed
-moves that complete 2.R5 or 2.F5 are not rule choices.
+### The rule always has a move
+
+Rule 1.2 says “if the rook is off the edge, move it”. It names no second
+condition, so an unattacked edge square must always be in reach. It is, on
+every legal placement and not only on reached ones:
+
+| Rook off the edge, of 175,168 legal placements | 98,760 |
+| --- | ---: |
+| Unattacked edge squares in reach: one | 176 |
+| two | 5,644 |
+| three | 39,832 |
+| four | 53,108 |
+| none | 0 |
+
+The program would pass on to 1.3 if there were none; the Lean model would
+not. The count shows the two cannot differ.
+
+### What changed in play
+
+The two rules were compared position by position, from the graph of commit
+`9070c02e` (identity `c2ae5cb5aed561e8`) and the present graph.
+
+| Phase-one positions | 87,312 |
+| --- | ---: |
+| Same rule and same moves | 86,500 |
+| Rook in the interior: earlier moves stay, destinations are added | 452 |
+| Rook on an edge line that holds a king: earlier 1.2, now 1.3 | 360 |
+
+One position of each kind, White to move, with the longest game counting
+the move:
+
+| White | Black | Earlier rule | Adopted rule |
+| --- | --- | --- | --- |
+| Ka1, Rd3 | Kc2 | 1.2: Rd8 (37), Rh3 (37) | 1.2: Ra3 (37), Rd8 (37), Rh3 (37) |
+| Ka1, Rc1 | Kb3 | 1.2: Rc8 (37), Rh1 (37) | 1.3: Rh1 (37) |
+
+In the 452 positions 480 destinations are added. None of them is shorter
+than every earlier move. In 56 positions an added move is longer than every
+earlier move; the document's own example is one: White Kc1, Rb3 against Ke2
+permits Ra3 (27), Rb8 (34), Rh3 (27) and now Rb1 (35). In the 360 positions
+one move each is no longer permitted, the one that was not a corner move.
+
+So the adopted rule is simpler to read and costs nothing in the guarantee.
+It does not make play faster.
+
+### Figures of the adoption record
+
+| Figure | Record | Reproduced |
+| --- | --- | --- |
+| Mating starts, longest game, starts at 37 | 175,168, 37, 60 | the same, both rules |
+| Sum of longest games | 3,178,180 | the same, both rules |
+| Starts with the same bound | 175,064 | 175,064 |
+| Shorter by 5, 2, 1 | 8, 8, 32 | 8, 8, 32 |
+| Longer by 1, 2 | 24, 32 | 24, 32 |
+| Ka1, Rc6 against Kb3: Ra6, Rc1, Rc8, Rh6 | 37, 37, 37, 36 | the same |
+| Lean states and edges compared, differences | 313,984, 1,405,240, 0 | the same; 4 of 4 negative controls reported |
+
+`lake build Theorem HistoryTheorem HalfWitness Dump` built here in 32
+seconds; the mating theorem, the repetition theorem and the 37-move witness
+compiled. Nine live checks passed in a clean worktree of the commit:
+continuations, rule forms, unused definitions, move-choice markers, the
+optional optimization, the example games, exit state, skipped condition and
+board history of KRK half-board. The document gate and the 142 tests pass.
+The half-board book checker reports 0 differences, also with the graph of
+the earlier 47-move method (commit `e17384b0`): the book's comparison game
+now starts from Ka1, Rc6 against Kb3 and is permitted play of 47 moves
+there.
+
+### Readability of the new rule
+
+1. **Shorter, and one term fewer.** The definition “King-free edge line”
+   and its note are gone. The reader no longer tests two kings against four
+   lines.
+2. **“Off the edge”, optional.** Rule 1.3 says “If the rook is not in a
+   corner”. In the same form 1.2 would read “If the rook is not on the
+   edge”. The explanation and the book say “in the interior”. “Off the
+   edge” can also be read as “away from the edge by some distance”. The
+   meaning is not in doubt; the parallel form is plainer.
+3. **A corner is not in reach.** From an interior square a rook move never
+   ends in a corner, so the dropped words “including a corner” are not
+   missed.
+4. **1.3 has more to do.** It now also starts from an edge line that holds a
+   king, for example the rook on b1 beside our king on c1. A corner that
+   Black does not attack is in reach in all 2,072 positions.
+
+## KRK half-board: 2.R2 and 2.F2 as adopted
+
+> **2.R2** … If Black's king is a knight's move from the rook and there is
+> one rank between them, …
+>
+> **2.F2** … If Black's king is a knight's move from the rook and there is
+> one file between them, …
+
+The checker now reads these sentences. The counts are those of my answer to
+the request, on the new graph:
 
 | | Rank play | File play |
 | --- | ---: | ---: |
-| Positions where a rule is chosen | 83,796 | 83,796 |
-| The cage of the playing direction exists | all | all |
+| Placements with the cage | 50,176 | 50,176 |
+| Earlier condition holds | 3,360 | 3,360 |
+| Adopted condition holds | 3,360 | 3,360 |
+| Disagreements | 0 | 0 |
+| Positions where a rule 1 to 7 is chosen | 83,796 | 83,796 |
 | Program plays rule 2 | 6,180 | 6,180 |
-| Proposed condition holds | 6,180 | 6,180 |
-| Proposed condition holds where the program plays rule 1, 3, 4, 5, 6 or 7 | 0 | 0 |
-| Differences | 0 | 0 |
+| Adopted condition holds | 6,180 | 6,180 |
+| Adopted condition holds under another rule | 0 | 0 |
 
-All 6,180 rule-2 moves of rank play go along the rook's rank to the edge
-file farthest from Black's king's file, as the unchanged second half of the
-sentence says.
+“One rank between them” has the form of the Opposition definition, “one
+square between them”. The sentence holds one number, so the swap of two
+numbers that the first proposal risked cannot happen.
 
-## The request's three examples
+## Half-board follow-ups
 
-White Ka1, Rb1, file play, White to move. The graph confirms all three.
+Nothing here was changed. In order of weight:
 
-| Black king | From the rook | Program plays |
-| --- | --- | --- |
-| c2 | one file, one rank | 2.F3, Rb8 |
-| d2 | two files, one rank | 2.F2, Rb8 |
-| c3 | one file, two ranks | 2.F6, Ka2 |
+1. **The book note names an edition with the earlier rule.**
+   [krk-half-board-method-book-notes.md](../../docs/methods/illustrated/krk-half-board-method-book-notes.md)
+   and the task “Arrange an HTML-only reading” in `TASKS.md` still name
+   commit `19ded626`. The half-board book changed three times since
+   (`8e8c9a92`, `06da6e21`, `2a8de45c`). A reader following the note gets
+   “king-free edge line” and the earlier 2.R2.
+2. **No changelog entry.** `CHANGELOG.md` mentions neither rule 1.2 nor the
+   new 2.R2 and 2.F2 sentences.
+3. **Damaged characters in a source comment.** `src/krk/half.rs`, line 4,
+   reads `B1â€“B4 and phase-two rules 1â€“7`; the dashes were damaged in
+   commit `9bce7c72`. Repairing them changes the runtime source identity,
+   so it belongs with the next change of that file.
+4. **An assertion of the earlier rule.**
+   `tools/krk_half_board_examples.py`, lines 149 and 150, still tests
+   “on a king-free edge line” for 1.3 and 1.4. It passes with the present
+   examples. The adopted rule would test “on the edge”.
+5. **Place of the decision entry.** “KRK half-board reaches the edge” is
+   the last section of the decision log, in another heading form. The
+   entries of the same day stand at the top.
 
-## Readability
+Two half-board games,
+`krk-half-illustrated-phase-zero-file.pgn` and
+`krk-half-illustrated-both-checks.pgn`, keep the pin of the earlier
+identity. Neither plays 1.2 or 1.3, and the example-game check accepts
+them.
 
-1. **One look instead of three steps.** The present sentence asks the player
-   to imagine a rook move, to test whether the cage would still exist and to
-   test whether Black attacks the square. The proposed sentence asks where
-   Black's king stands. 2.R5 already speaks this way: "Black's king is two
-   ranks from our king".
+## KRK quarter-board: the proposed wording
 
-2. **The rule no longer leans on its neighbours.** Where the proposed
-   condition holds, rule 1 cannot tighten and Black does not attack the
-   rook. A reader who tests rule 2 out of order still gets the right answer.
-   Gemini's reading, that an attacked destination is enough, cannot arise:
-   in each of those positions Black's king is one rank from the rook, not
-   two.
+| Location | Present | Proposed | Verdict |
+| --- | --- | --- | --- |
+| Phase two heading | build the quarter cage | build a valid quarter cage | Good. The plan of play already says “Build a valid quarter cage.” |
+| Phase two entry | there is no quarter cage or there is an invalid quarter cage | there is no valid quarter cage | Good. The same condition. |
+| Rule 2.2 heading | Build with the rook. | Build a valid quarter cage. | Good. True of every 2.2 move. |
+| Rule 1.2 heading | Build the quarter cage. | Build a valid quarter cage. | Not good. See below. |
 
-3. **The two numbers must not be swapped.** This is the one risk. The same
-   knight's move read the other way round is a frequent position, and there
-   the rook must not move. In rank play the graph has 7,604 positions with
-   Black one rank and two files from the rook, more than the 6,180 of rule
-   2. The program plays the king approach in 6,992 of them, 2.R4 in 284,
-   2.R7 in 248 and 2.R5 in 80.
+### The entry is the same condition
 
-   One position shows both readings. White Ka1, Rb2, White to move. Both
-   cages exist, so either direction may be chosen.
+A placement has at most one quarter cage: Black's king stands in one of the
+four blocks at most. Of the 175,168 legal placements 87,808 have one quarter
+cage and 87,360 have none. “No quarter cage or an invalid one” and “no valid
+quarter cage” therefore never differ. On the graph a phase-two rule is
+played in 8,504 positions: 8,484 without a quarter cage and 20 with an
+invalid one. Those are all connected placements without a valid cage.
 
-   | Black king | From the rook | Rank play | File play |
-   | --- | --- | --- | --- |
-   | c4 | two ranks, one file | 2.R2, Rh2 | 2.F6, Ka2 |
-   | d3 | two files, one rank | 2.R6, Kb1 | 2.F2, Rb8 |
+### Rule 2.2 builds
 
-   The proposed sentences guard against the swap by their order: the larger
-   number belongs to the playing direction, ranks in the rank instructions
-   and files in the file instructions. The heading guards too: in the
-   swapped position the rook has no tightening square at all.
+All 8,072 moves of 2.2 start without a valid quarter cage, 8,048 without any
+and 24 with an invalid one, and end with one.
 
-4. **The heading now carries the reason alone.** "Tightening square
-   attacked" stays, but the sentence under it no longer mentions tightening
-   or an attack, and "tightening square" is not a defined term. The
-   explanation of 2.R2 supplies it: "The rook's one-square advance would
-   tighten the rank cage, but Black's king attacks the destination." That
-   explanation and its example, Ka1, Rb2 against Kc4, stay true word for
-   word. So do the two sentences "2.R1 and 2.R2 cannot apply" after a
-   non-mating check: Black is then one rank from the rook.
+### Rule 1.2 does not build
 
-5. **Wording detail, optional.** The instructions say "two ranks from" in
-   2.R5 and "immediately next to" in the king approach definition; "away"
-   is new in this sense. A variant in those words, with the same meaning:
+Rule 1.2 connects the pieces so that there is a valid quarter cage. Before
+the move the rook is not guarded, but a quarter cage needs no guard.
 
-   > If Black's king is two ranks from the rook and on a file immediately
-   > next to the rook's file, …
+| Moves of rule 1.2 | 93,144 | |
+| --- | ---: | ---: |
+| From a position without a quarter cage | 20,128 | 21.6% |
+| From an invalid quarter cage | 192 | 0.2% |
+| From a valid quarter cage to a smaller one, same corner | 18,528 | 19.9% |
+| From a valid quarter cage to a larger one, same corner | 30,608 | 32.9% |
+| From a valid quarter cage to one with another corner | 23,688 | 25.4% |
 
-   It makes two separate statements, so the numbers cannot be swapped
-   unnoticed. It is six words longer. The proposed sentences are clear as
-   they stand; I would adopt them as written and keep this variant in
-   reserve in case a later reader stumbles over the swap.
+One position for each of the three last rows, White to move:
 
-## What follows if the wording is adopted
+| White | Black | Before | Move | After |
+| --- | --- | --- | --- | --- |
+| Ka1, Rc2 | Ka3 | valid, corner a8 | Rb2 | smaller, corner a8 |
+| Ka1, Rc1 | Kd2 | valid, corner h8, 48 squares | Rb1 | larger, corner h8, 56 squares |
+| Ka1, Rc2 | Kb3 | valid, corner a8 | Ra2 | valid, corner h8 |
 
-- `docs/methods/krk-half-board-method.md`: the two rule sentences. The
-  explanations can stay.
-- `paper/generated/instructions-krk-half.tex`: regenerate.
-- `tools/checks/skipped_condition_check.py`: its model of rule 2 is written
-  from the present sentence and would be rewritten from the new one.
-- The half-board method book and companion describe the move in their own
-  words, for example "If a one-square tightening would land under attack".
-  They stay true. Whether the book also shows where Black's king stands is a
-  separate decision.
-- The program does not change, so the runtime source identity and the pinned
-  example games stay.
-- The frozen Gemini and Grok half-board reviews cover the present wording.
-  As the request says, the new sentences need a fresh reviewer with the
-  revised packet alone.
+A heading that says “build” is wrong for 72,824 of the 93,144 moves, and in
+30,608 of them the cage grows. The present heading has the same fault. The
+candidate note says so itself: “The heading must not add a requirement that
+the cage be newly created.”
+
+What the rule does every time is connect. A heading in the words of its
+neighbours, for Daniel's decision:
+
+> - **1.2 Connect with a valid quarter cage.** …
+> - **1.3 Connect.** …
+> - **1.4 Prepare the connection.** …
+
+The companion already says it this way: “Rb4 can connect the pieces with a
+valid quarter cage.”
+
+### The 1.2 explanation and the 2.Rb4 example
+
+Two sentences of the explanations say “creates” and “builds”:
+
+- “1.2 connects the pieces and creates a valid quarter cage, so play can
+  proceed directly to phase three.”
+- “**2. Rb4** connects the pieces and builds a valid quarter cage.”
+
+With our king a3, rook b5 and Black's king c2 a valid quarter cage of 35
+squares with corner h1 exists before 2.Rb4. The move leaves one of 28
+squares. “Leaves” is true in both sentences: “connects the pieces and leaves
+a valid quarter cage”. The book's caption for the same position, “Connect
+and build in one move … Rb3 also builds a valid cage”, has the same wording;
+whether it follows is a separate decision.
+
+### What follows if the wording is adopted
+
+- **“Invalid quarter cage” becomes an unused definition.** The phase-two
+  entry is the only instruction that uses it. With the proposed entry the
+  live check `unused-definitions` fails for KRK quarter-board
+  (`invalid_rook_quarter`); tried in a scratch copy. The definition would
+  go, and its note and the explanation “Why two times two quarter cages are
+  invalid” would say “a quarter cage of two times two squares”. Knight
+  Follow already has only “Valid quarter cage”.
+- **The rule headings are also the program's labels.** `src/krk/quarter.rs`
+  holds “1.2 Build the quarter cage” and “2.2 Build with the rook”. New
+  headings change the runtime source identity of all three methods, so the
+  example games are pinned again and the companion is rebuilt. The phase
+  heading and the entry alone do not touch the program.
+- `paper/generated/instructions-krk-quarter.tex` is regenerated. The
+  explanations section repeats the phase-two heading. The companion prints
+  “Phase 2 - 2.2: Build with the rook.” twice.
+- The frozen Gemini and Grok quarter-board reviews cover the present
+  wording.
+
+## Reproduction
+
+```sh
+cargo build --release
+target/release/krk_daniel --half graph > target/krk-half-graph.tsv
+target/release/krk_daniel --quarter graph > target/krk-quarter-graph.tsv
+python3 review-process/review/half_board_phase_one_check.py target/krk-half-graph.tsv BEFORE.tsv
+python3 review-process/review/tightening_square_check.py target/krk-half-graph.tsv
+python3 review-process/review/quarter_valid_cage_check.py target/krk-quarter-graph.tsv
+```
+
+`BEFORE.tsv` is the half-board graph of commit `9070c02e`, built in a
+separate folder. Without it the comparison of the two rules is left out.
 
 ## Not checked
 
-Gemini's figures in the request, 359,096 candidate variants and 23,056 with
-another rule number, are taken as given; the frozen comparison records were
-not opened for this answer.
+- The two printable files `output/pdf/krk-half-board-illustrated.pdf` and
+  `output/pdf/paper-draft.pdf` were not opened.
+- The other live checks, for the quarter-board and the queen methods, were
+  not run; their source files did not change.
+- The remaining points of
+  [remaining-player-wording-findings.md](remaining-player-wording-findings.md)
+  are not part of this answer.

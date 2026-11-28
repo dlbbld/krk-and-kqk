@@ -1,15 +1,15 @@
-"""Check the proposed opening condition of KRK half-board rules 2.R2 and 2.F2.
+"""Check the opening condition of KRK half-board rules 2.R2 and 2.F2.
 
-Present condition: moving the rook one square towards Black's king would
+Earlier condition: moving the rook one square towards Black's king would
 tighten the cage, but Black's king attacks that square.
-Proposed condition: Black's king is two ranks and one file away from the rook
-(2.R2), or two files and one rank away (2.F2).
+Adopted condition (2026-11-28): Black's king is a knight's move from the rook
+and there is one rank between them (2.R2), or one file between them (2.F2).
+In the output "present" is the earlier condition and "proposed" the adopted one.
 
-Part one counts board placements, as the request asks, with python-chess for
-legality and attacks. Part two reads the proposed sentence in the rule order
-on the program's exported graph: at every position where a rank or file rule
-is chosen, the proposed condition must hold exactly where the program plays
-2.R2 or 2.F2.
+Part one counts board placements with python-chess for legality and attacks.
+Part two reads the adopted sentence in the rule order on the program's
+exported graph: at every position where a rank or file rule is chosen, the
+adopted condition must hold exactly where the program plays 2.R2 or 2.F2.
 
     python3 review-process/review/tightening_square_check.py target/krk-half-graph.tsv
 """
@@ -54,8 +54,10 @@ def geometry():
             destination = chess.square(coordinates['file'], coordinates['rank'])
             still_between = min(along(king), along(black)) < along(destination) < max(along(king), along(black))
             present = still_between and board.is_attacked_by(chess.BLACK, destination)
-            # Proposed wording.
-            proposed = abs(along(black) - along(rook)) == 2 and abs(across(black) - across(rook)) == 1
+            # Adopted wording: a knight's move, with one line of the cage direction between.
+            knight = sorted((abs(along(black) - along(rook)), abs(across(black) - across(rook)))) == [1, 2]
+            one_line_between = abs(along(black) - along(rook)) == 2
+            proposed = knight and one_line_between
             count['present condition'] += present
             count['proposed condition'] += proposed
             if present != proposed:
@@ -117,8 +119,8 @@ def graph(path):
             count['positions where a rule of this direction is chosen'] += 1
             assert min(king[cage_axis], black[cage_axis]) < rook[cage_axis] < max(king[cage_axis], black[cage_axis]), \
                 'no cage in the playing direction'
-            proposed = (abs(black[cage_axis] - rook[cage_axis]) == 2
-                        and abs(black[1 - cage_axis] - rook[1 - cage_axis]) == 1)
+            knight = sorted((abs(black[0] - rook[0]), abs(black[1] - rook[1]))) == [1, 2]
+            proposed = knight and abs(black[cage_axis] - rook[cage_axis]) == 2
             plays_rule_two = chosen == {f'2.{family}2'}
             assert len(chosen) == 1
             count['program plays rule 2'] += plays_rule_two
