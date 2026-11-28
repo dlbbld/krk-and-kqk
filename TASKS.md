@@ -12,7 +12,6 @@
 ## Method books and companions
 
 - [ ] Decide whether the worked answers are shown the same way in all three method books. The half-board and quarter-board books print them open below the questions; the Knight Follow book folds them behind “Worked answers”. A reader who wants to try the exercises first can do so only in the third.
-- [x] Decide the proposed KRK quarter-board phase-two entry and the headings of phase two and 2.2. Rule 1.2 has the heading “Connect with a valid quarter cage” since 2026-11-28. Align the 1.2 explanation and its 2.Rb4 example with the rule: the move connects the pieces and leaves a valid cage, which may already have existed. See the [candidate wording and example](decisions/experiments-not-adopted-2026-11-23-to-25.md#consistent-valid-cage-wording-for-krk-quarter-board).
 - [ ] Say in the legends of the half-board and quarter-board companions that the mated king's square is light orange in a mating diagram. The Knight Follow legend says so; the builder colours the square in every companion.
 - [ ] Arrange an HTML-only reading of the current three island books, including the new closing chapters. The requests are the book notes for [half-board](docs/methods/illustrated/krk-half-board-method-book-notes.md), [quarter-board](docs/methods/illustrated/krk-quarter-board-method-book-notes.md) and [Knight Follow](docs/methods/illustrated/kqk-knight-follow-method-book-notes.md). The notes name the editions at commit `19ded626`, which hold the closing chapters with their corrections of 2026-11-28.
 
