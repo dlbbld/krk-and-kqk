@@ -1,0 +1,124 @@
+{
+  "present method": {
+    "source": "e12c53eb938e0188",
+    "starts": 175168,
+    "starts that mate in every line": 175168,
+    "starts with a line that does not mate": 0,
+    "longest game": 36,
+    "sum over mating starts": 4363236,
+    "mean over mating starts": 24.9089,
+    "1.2 moves, afterwards valid quarter cage": 93144,
+    "1.3 moves, afterwards no quarter cage": 33600,
+    "positions where 1.2 is played": 60456,
+    "positions where 1.3 is played": 21408
+  },
+  "experiment A, Connect to any guarded square": {
+    "source": "e672f8b6b3d36462",
+    "starts": 175168,
+    "starts that mate in every line": 174776,
+    "starts with a line that does not mate": 392,
+    "longest game": 36,
+    "sum over mating starts": 4505748,
+    "mean over mating starts": 25.7801,
+    "stalemating moves of rule 1.3": 72,
+    "1.3 moves, afterwards invalid quarter cage": 72,
+    "1.3 moves, afterwards no quarter cage": 76664,
+    "1.3 moves, afterwards valid quarter cage": 93144,
+    "positions where 1.3 is played": 81864
+  },
+  "experiment B, Connect but not into an invalid cage": {
+    "source": "517df06e4e3aab9e",
+    "starts": 175168,
+    "starts that mate in every line": 175168,
+    "starts with a line that does not mate": 0,
+    "longest game": 36,
+    "sum over mating starts": 4514468,
+    "mean over mating starts": 25.7722,
+    "1.3 moves, afterwards no quarter cage": 76664,
+    "1.3 moves, afterwards valid quarter cage": 93144,
+    "positions where 1.3 is played": 81864
+  },
+  "B against the present method": {
+    "change of the longest game per start": {
+      "0": 129136,
+      "1": 16392,
+      "2": 7764,
+      "3": 13040,
+      "4": 2292,
+      "5": 416,
+      "6": 992,
+      "7": 232,
+      "8": 1120,
+      "9": 1120,
+      "10": 288,
+      "11": 40,
+      "12": 32,
+      "14": 112,
+      "15": 912,
+      "16": 96,
+      "17": 272,
+      "18": 352,
+      "19": 368,
+      "20": 144,
+      "21": 48
+    },
+    "starts with a longer longest game": 46032,
+    "starts with a shorter longest game": 0,
+    "positions where the present method plays 1.2": 60456,
+    "  of these, the experiment permits further connecting moves": 29656,
+    "  further connecting moves": 43064,
+    "  a further move is longer than every present move": 23264,
+    "  longest rise, White moves": 21,
+    "  a further move is shorter than every present move": 2640
+  },
+  "2.3 as a two-move manoeuvre (experiment B)": {
+    "after the reply: a valid quarter cage, phase three": 1920,
+    "after the reply: no valid cage and step 2 has no move": 8,
+    "after the reply: no valid cage, step 2 builds one": 8992,
+    "positions where 2.3 is played": 1312,
+    "step 1 moves": 2392,
+    "White moves in phase two, positions per length": {
+      "1": 7160,
+      "2": 1304,
+      "3": 32,
+      "4": 8
+    },
+    "continuations where step 2 has no move": {
+      "after the reply: no valid cage and step 2 has no move": [
+        "8/8/8/8/8/8/k7/2KR4 w - - 0 1 d1d2 a2a1",
+        "8/8/8/8/8/8/7k/4RK2 w - - 0 1 e1e2 h2h1",
+        "8/8/8/8/R7/K7/8/1k6 w - - 0 1 a4b4 b1a1",
+        "8/8/8/8/7R/7K/8/6k1 w - - 0 1 h4g4 g1h1",
+        "1k6/8/K7/R7/8/8/8/8 w - - 0 1 a5b5 b8a8",
+        "6k1/8/7K/7R/8/8/8/8 w - - 0 1 h5g5 g8h8",
+        "2KR4/k7/8/8/8/8/8/8 w - - 0 1 d8d7 a7a8",
+        "4RK2/7k/8/8/8/8/8/8 w - - 0 1 e8e7 h7h8"
+      ]
+    }
+  },
+  "2.3 as a two-move manoeuvre (present method)": {
+    "after the reply: a valid quarter cage, phase three": 1920,
+    "after the reply: no valid cage and step 2 has no move": 8,
+    "after the reply: no valid cage, step 2 builds one": 8992,
+    "positions where 2.3 is played": 1312,
+    "step 1 moves": 2392,
+    "White moves in phase two, positions per length": {
+      "1": 7160,
+      "2": 1304,
+      "3": 32,
+      "4": 8
+    },
+    "continuations where step 2 has no move": {
+      "after the reply: no valid cage and step 2 has no move": [
+        "8/8/8/8/8/8/k7/2KR4 w - - 0 1 d1d2 a2a1",
+        "8/8/8/8/8/8/7k/4RK2 w - - 0 1 e1e2 h2h1",
+        "8/8/8/8/R7/K7/8/1k6 w - - 0 1 a4b4 b1a1",
+        "8/8/8/8/7R/7K/8/6k1 w - - 0 1 h4g4 g1h1",
+        "1k6/8/K7/R7/8/8/8/8 w - - 0 1 a5b5 b8a8",
+        "6k1/8/7K/7R/8/8/8/8 w - - 0 1 h5g5 g8h8",
+        "2KR4/k7/8/8/8/8/8/8 w - - 0 1 d8d7 a7a8",
+        "4RK2/7k/8/8/8/8/8/8 w - - 0 1 e8e7 h7h8"
+      ]
+    }
+  }
+}

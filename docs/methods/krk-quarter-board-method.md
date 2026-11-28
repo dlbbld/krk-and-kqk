@@ -166,11 +166,12 @@ says so in its exit state. It adds no check for the player.
 - **2.2 Build with the rook.** If the rook can move to a square guarded by our king
   which builds a valid quarter cage, do so - Then after any Black move, proceed to phase
   three.
-- **2.3 Step the rook off the shared line.** If the rook is on our king's
-  rank, move it one square along its file, in either direction. Otherwise the
-  rook is on our king's file: move it one square along its rank, in either
-  direction - Then after Black's move, if there is a valid quarter cage, proceed
-  to phase three. Otherwise, continue with 2.1.
+- **2.3 Step the rook off the shared line.** Move the rook to a square
+  diagonally next to our king - Then after Black's move, if there is a valid
+  quarter cage, proceed to phase three. Otherwise, continue with 2.1.
+
+**Note:** 2.3 is played at most once. After Black's reply there is a valid
+quarter cage, or 2.1 or 2.2 supplies the move.
 
 ### Phase three: reduce the quarter cage to one line
 

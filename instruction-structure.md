@@ -86,15 +86,11 @@ does not start with “If”. KRK quarter-board 5.R2/5.F2 give only their two ro
 moves; they do not restate Black's position. Optional switch rules are conditional
 extensions, not final rules of a phase.
 
-Daniel allowed one exception on 2026-11-13. The template exists to avoid an
-unnecessary “If”. KRK quarter-board 2.3 has a necessary one: the player must
-see whether the rook is on our king's rank or on our king's file, and avoiding
-“If” there would not read naturally. Its wording is “If the rook is on our
-king's rank, move it one square along its file, in either direction. Otherwise
-the rook is on our king's file: move it one square along its rank, in either
-direction”. The sentence after “Otherwise” names the only remaining case; it
-is not a second check. The rule still always supplies a move, so reading in
-order stops there.
+Daniel allowed one exception on 2026-11-13, for KRK quarter-board 2.3. Its
+wording then asked whether the rook is on our king's rank or on our king's
+file. On 2026-11-28 he adopted “Move the rook to a square diagonally next to
+our king”, which permits the same moves without “If”. No rule uses the
+exception now.
 
 Do not disguise a condition the player must check as a fact before a colon or
 as a separate sentence, as in “The queen is not in a corner: move it to a

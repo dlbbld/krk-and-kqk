@@ -2,6 +2,14 @@
 
 ## Unreleased development work
 
+- KRK quarter-board, 2026-11-28: rule 2.3 reads “Move the rook to a square
+  diagonally next to our king” in place of the two sentences that
+  distinguished the rook on our king's rank from the rook on our king's
+  file. The permitted moves are the same in all 1,312 positions where the
+  rule is played. A note says that 2.3 is played at most once. The program
+  and the runtime source identity are unchanged. An experiment of the same
+  day, a phase one without rule 1.2 and 2.3 as a two-move manoeuvre, was
+  measured and not adopted.
 - Island books, 2026-11-27 and 2026-11-28: each of the three method books
   ends with an optional chapter “Why the method works” after “The longest
   defence”: a short chess overview in the two rook books and the cage-total

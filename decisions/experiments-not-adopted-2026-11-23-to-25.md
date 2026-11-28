@@ -1,5 +1,60 @@
 # Potential improvements to the methods
 
+## Proposals examined on 28 November 2026
+
+### KRK quarter-board — phase one without 1.2, and 2.3 as a two-move manoeuvre
+
+**Decision: keep rule 1.2 and the continuation of 2.3.** Daniel's idea was a
+phase one that only connects king and rook, with the cage left to phase two,
+and a 2.3 laid out as two moves: step the rook to a square diagonally next
+to our king; after Black's reply proceed to phase three if there is a valid
+quarter cage, otherwise build one with a guarded rook move.
+
+| Across 175,168 legal starts | Present method | A: Connect to any guarded square | B: A, but not into an invalid cage |
+| --- | ---: | ---: | ---: |
+| Starts that mate in every line | 175,168 | 174,776 | 175,168 |
+| Starts with a line that does not mate | 0 | 392 | 0 |
+| Longest game | 36 | 36 | 36 |
+| Mean of each start's longest game | 24.9089 | 25.7801 | 25.7722 |
+
+Without 1.2, “Connect” can stalemate. In 72 positions a guarded square puts
+the rook diagonally next to a cornered Black king. With White Kc2/Rb4
+against Ka1, Rb1+, Rb2 and Rb3 are all guarded; Rb2 is stalemate. The
+present 1.2 permits only Rb3. Wherever the stalemating square is in reach, a
+square that leaves a valid cage is in reach too, so 1.2 excludes the
+stalemate without naming it. Experiment B names it.
+
+With the exclusion every start mates and the longest game stays at 36, but
+46,032 starts get a longer longest game and none a shorter one: 37,196 by
+one to three moves, 6,460 by four to ten and 2,376 by eleven to twenty-one.
+With White Ka1/Rc2 against Ka3 the present method plays Rb2, mate within 14;
+the experiment also permits Ra2+, mate within 34. The cage test is not
+saved: after a connection without a valid cage, 2.2 asks for the same
+guarded cage-building square one move later.
+
+Read as a two-move manoeuvre, 2.3 lacks a second move in eight continuations
+of its 9,920. They are one position in its eight board symmetries. After
+White Kc1/Rd1 against Ka2, **1.Rd2 Ka1**, no guarded rook move builds a
+valid cage: Rb2 and Rc2 stalemate. The present continuation resumes at 2.1
+and mates by **2.Rd3 Ka2 3.Re3 Ka1 4.Ra3#**. A manoeuvre would need that
+corner test between its steps, and would then say what “Otherwise, continue
+with 2.1” says.
+
+Two parts of the idea were adopted on the same day: the open wording of the
+step, and a note that 2.3 is played at most once. See the
+[project decision](development/project-decisions.md#krk-quarter-board-step-off-the-shared-line-2026-11-28).
+
+The [checker](../tools/checks/krk_quarter_connect_experiment.py) reads the
+present graph and the two experiment graphs. The patches
+[A](evidence/krk-quarter-connect-experiment-2026-11-28/experiment-a.patch)
+and
+[B](evidence/krk-quarter-connect-experiment-2026-11-28/experiment-b.patch)
+apply to commit `2079f091`, runtime identity `e12c53eb938e0188`; the builds
+have identities `e672f8b6b3d36462` and `517df06e4e3aab9e`. The
+[result file](evidence/krk-quarter-connect-experiment-2026-11-28/summary.json)
+holds the totals. Repetition of positions and the continuation and
+exit-state checks were not run for the experiment builds.
+
 ## Proposals examined on 27 November 2026
 
 ### KQK Knight Follow 3.4 — prefer the diagonal when two Follow moves are available

@@ -5,6 +5,24 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+## KRK quarter-board step off the shared line, 2026-11-28
+
+Daniel adopted the open wording of 2.3: “Move the rook to a square
+diagonally next to our king”. It replaces the two sentences that asked
+whether the rook is on our king's rank or on our king's file. At all 1,312
+positions where 2.3 is played the wording permits exactly the earlier moves,
+2,392 in all, each one square long. A note under the rule says that 2.3 is
+played at most once: after Black's reply there is a valid quarter cage in
+1,920 continuations, 2.2 supplies the move in 8,992 and 2.1 in 8. The
+program did not change. See the
+[checker](../../tools/checks/krk_quarter_step_off_shared_line.py) and its
+[result](../evidence/krk-quarter-step-wording-2026-11-28/summary.json).
+
+Rule 1.2 and the continuation of 2.3 stay. Daniel's experiment of the same
+day, a phase one that only connects and 2.3 as a two-move manoeuvre, was
+measured and not adopted; see the
+[record](../experiments-not-adopted-2026-11-23-to-25.md#krk-quarter-board--phase-one-without-12-and-23-as-a-two-move-manoeuvre).
+
 ## KRK half-board tightening square, 2026-11-28
 
 Daniel approved describing 2.R2 and 2.F2 by the position of Black's king.

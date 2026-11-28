@@ -7,8 +7,12 @@ Not adopted. The graphs come from throw-away builds:
   B  as A, but "Connect" never moves to a square that makes an invalid
      (two times two) quarter cage.
 
-    python3 review-process/review/quarter_connect_experiment_check.py \
+    python3 tools/checks/krk_quarter_connect_experiment.py \
         target/krk-quarter-graph.tsv A.tsv B.tsv
+
+The patches are in decisions/evidence/krk-quarter-connect-experiment-2026-11-28/.
+Apply each to a separate copy of commit 2079f091, build krk_daniel there and
+export `--quarter graph`.
 
 The cage and the manoeuvre are read from the method document and from
 Daniel's description of the experiment, not from the program.
@@ -20,9 +24,46 @@ import sys
 
 import chess
 
-from quarter_valid_cage_check import connected, describe, squares
-
 CORNERS = {chess.A1, chess.H1, chess.A8, chess.H8}
+
+
+def cages(king, rook, black):
+    """All quarter cages of a placement as (corner, files, ranks)."""
+    found = []
+    rf, rr = chess.square_file(rook), chess.square_rank(rook)
+    for cf, cr in ((0, 0), (0, 7), (7, 0), (7, 7)):
+        files = range(min(rf, cf), max(rf, cf) + 1)
+        ranks = range(min(rr, cr), max(rr, cr) + 1)
+
+        def inside(square):
+            return chess.square_file(square) in files and chess.square_rank(square) in ranks
+        # Black's king on a square of the block that is not on the rook's rank
+        # or file; our king outside the whole block.
+        if inside(black) and chess.square_file(black) != rf and chess.square_rank(black) != rr \
+                and not inside(king):
+            found.append((chess.square(cf, cr), len(files), len(ranks)))
+    return found
+
+
+def describe(king, rook, black):
+    found = cages(king, rook, black)
+    assert len(found) <= 1
+    if not found:
+        return 'no quarter cage', None
+    corner, files, ranks = found[0]
+    if files == 2 and ranks == 2:
+        return 'invalid quarter cage', (corner, 4)
+    return 'valid quarter cage', (corner, files * ranks)
+
+
+def connected(king, rook):
+    return chess.square_distance(king, rook) == 1
+
+
+def squares(fen):
+    board = chess.Board(fen)
+    rook, = board.pieces(chess.ROOK, chess.WHITE)
+    return board.king(chess.WHITE), rook, board.king(chess.BLACK)
 
 
 def read(path):

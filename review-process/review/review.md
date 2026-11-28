@@ -301,8 +301,11 @@ whether it follows is a separate decision.
 
 ## Experiment: phase one without 1.2, and 2.3 as a two-move manoeuvre
 
-Daniel's idea of 28 November 2026, measured in throw-away builds. Nothing is
-adopted. The reading:
+Daniel's idea of 28 November 2026, measured in throw-away builds. Afterwards
+Daniel kept rule 1.2 and the continuation of 2.3, and adopted the open
+wording of the step and the note; see the
+[project decision](../../decisions/development/project-decisions.md#krk-quarter-board-step-off-the-shared-line-2026-11-28).
+The reading:
 
 - **Phase one** only connects: 1.1 stalemate prevention, then “Connect”, the
   rook to any square guarded by our king, then “Prepare the connection”. The
@@ -314,12 +317,12 @@ adopted. The reading:
   guarded rook move, then phase three.
 
 Experiment A is the first point as stated
-([patch](quarter-connect-experiment-a.patch), identity
+([patch](../../decisions/evidence/krk-quarter-connect-experiment-2026-11-28/experiment-a.patch), identity
 `e672f8b6b3d36462`). Experiment B adds one exclusion that A turned out to
-need ([patch](quarter-connect-experiment-b.patch), identity
+need ([patch](../../decisions/evidence/krk-quarter-connect-experiment-2026-11-28/experiment-b.patch), identity
 `517df06e4e3aab9e`). Phase two is the same program in both; the manoeuvre
 was read on the graph by
-[quarter_connect_experiment_check.py](quarter_connect_experiment_check.py).
+[krk_quarter_connect_experiment.py](../../tools/checks/krk_quarter_connect_experiment.py).
 
 ### Result
 
@@ -446,7 +449,7 @@ build `krk_daniel` there and export `--quarter graph` as `A.tsv` and
 `B.tsv`:
 
 ```sh
-python3 review-process/review/quarter_connect_experiment_check.py target/krk-quarter-graph.tsv A.tsv B.tsv
+python3 tools/checks/krk_quarter_connect_experiment.py target/krk-quarter-graph.tsv A.tsv B.tsv
 ```
 
 ## Not checked

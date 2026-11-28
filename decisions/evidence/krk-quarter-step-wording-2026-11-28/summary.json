@@ -1,0 +1,11 @@
+{
+  "source": "e12c53eb938e0188",
+  "graph sha256": "9aee8a9914e584b0307d5e782253f6cbb9e777706a00fc3c8726631c2ef8a54b",
+  "2.3 moves": 2392,
+  "after the reply: a valid quarter cage": 1920,
+  "after the reply: no valid quarter cage, 2.1 supplies the move": 8,
+  "after the reply: no valid quarter cage, 2.2 supplies the move": 8992,
+  "positions where 2.3 is played": 1312,
+  "positions with 1 such squares": 232,
+  "positions with 2 such squares": 1080
+}
