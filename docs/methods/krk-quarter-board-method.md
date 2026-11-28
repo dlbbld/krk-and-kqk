@@ -220,7 +220,7 @@ rook's current square.
 Before deciding whether to enter phase four, identify the rook cage lock
 square and the king cage lock square for the current one-line quarter cage.
 These two squares define the target cage. If you enter phase four, use the
-same two squares throughout, so the target cage you are building stays fixed.
+same two lock squares and the target cage they define throughout the phase.
 
 **Note:** They do not change while the one-line quarter cage keeps its corner.
 
