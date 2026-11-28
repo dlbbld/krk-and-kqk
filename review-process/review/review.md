@@ -7,7 +7,7 @@ identity `e12c53eb938e0188`. Three checkers beside this file were written
 from the method documents, not from the program:
 [half_board_phase_one_check.py](half_board_phase_one_check.py),
 [tightening_square_check.py](tightening_square_check.py) and
-[quarter_valid_cage_check.py](quarter_valid_cage_check.py). This is a
+[krk_quarter_valid_cage_wording.py](../../tools/checks/krk_quarter_valid_cage_wording.py). This is a
 development check by an assistant that knows the code. It is not one of the
 two independent AI reviews of the publication gate.
 
@@ -27,7 +27,7 @@ Two things were checked:
 
 **KRK half-board.** Instructions, program and Lean model agree. Every figure
 of the [adoption record](../../decisions/krk-half-reach-edge-2026-11-28.md)
-was reproduced. No playing rule needs a correction. Five follow-ups are
+was reproduced. No playing rule needs a correction. Six follow-ups are
 listed [below](#half-board-follow-ups); the first matters before readers are
 sent to the book.
 
@@ -199,6 +199,14 @@ Nothing here was changed. In order of weight:
    the last section of the decision log, in another heading form. The
    entries of the same day stand at the top.
 
+6. **The pinned-games check fails since the adoption** (found later the
+   same day). `tools/checks/illustrated_guides_check.py`, the check
+   described in `docs/methods/illustrated/README.md`, stops at
+   `AssertionError: src/krk/half.rs` from commit `9bce7c72` on. Games pinned
+   to earlier commits are compared with the present `half.rs`, and the new
+   rule 1.2 has no approved entry there. It is not one of the live checks.
+   With that file set aside, all 63 games replay with matching labels.
+
 Two half-board games,
 `krk-half-illustrated-phase-zero-file.pgn` and
 `krk-half-illustrated-both-checks.pgn`, keep the pin of the earlier
@@ -255,7 +263,7 @@ candidate note says so itself: “The heading must not add a requirement that
 the cage be newly created.”
 
 What the rule does every time is connect. A heading in the words of its
-neighbours, for Daniel's decision:
+neighbours, which Daniel adopted for 1.2 later the same day:
 
 > - **1.2 Connect with a valid quarter cage.** …
 > - **1.3 Connect.** …
@@ -438,7 +446,7 @@ target/release/krk_daniel --half graph > target/krk-half-graph.tsv
 target/release/krk_daniel --quarter graph > target/krk-quarter-graph.tsv
 python3 review-process/review/half_board_phase_one_check.py target/krk-half-graph.tsv BEFORE.tsv
 python3 review-process/review/tightening_square_check.py target/krk-half-graph.tsv
-python3 review-process/review/quarter_valid_cage_check.py target/krk-quarter-graph.tsv
+python3 tools/checks/krk_quarter_valid_cage_wording.py target/krk-quarter-graph.tsv
 ```
 
 `BEFORE.tsv` is the half-board graph of commit `9070c02e`, built in a

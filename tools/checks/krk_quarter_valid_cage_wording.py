@@ -1,15 +1,17 @@
-"""KRK quarter-board: the proposed "valid quarter cage" wording, read from the document.
+"""KRK quarter-board: what rules 1.2, 1.3 and 2.2 do to the quarter cage.
 
-Proposal (TASKS.md, decisions/experiments-not-adopted-2026-11-23-to-25.md):
-phase two heading "build a valid quarter cage", phase two entry "there is no
-valid quarter cage", and the heading "Build a valid quarter cage." for rules
-1.2 and 2.2.
+Written for the wording proposal in
+decisions/experiments-not-adopted-2026-11-23-to-25.md: phase two heading
+"build a valid quarter cage", phase two entry "there is no valid quarter
+cage", and the heading "Build a valid quarter cage." for rules 1.2 and 2.2.
+On 2026-11-28 rule 1.2 received the heading "Connect with a valid quarter
+cage" instead: before most of its moves a valid quarter cage already exists.
 
 The cage below is written from the definitions in the method document. It is
 evaluated on every legal placement and on every position of the program's
 exported graph where rule 1.2, 1.3, 2.2 or 2.3 is played.
 
-    python3 review-process/review/quarter_valid_cage_check.py target/krk-quarter-graph.tsv
+    python3 tools/checks/krk_quarter_valid_cage_wording.py target/krk-quarter-graph.tsv
 """
 
 from collections import Counter, defaultdict

@@ -145,7 +145,7 @@ says so in its exit state. It adds no check for the player.
 **Exit state:** our king and rook connected, or checkmate.
 - **1.1 Stalemate prevention.** If Black's king is in a corner and the kings
   are in opposition, perform the corner mating task.
-- **1.2 Build the quarter cage.** If the rook can move to a square guarded by
+- **1.2 Connect with a valid quarter cage.** If the rook can move to a square guarded by
   our king so that there is a valid quarter cage, do so - Then after any Black
   move, proceed to phase three.
 - **1.3 Connect.** If the

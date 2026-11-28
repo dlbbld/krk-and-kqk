@@ -93,6 +93,8 @@ For the exceptional case, take White Kc1/Rd1 against Ka2. After **1.Rd2 Ka1** th
 | Rule 1.2 heading | **Build a valid quarter cage.** |
 | Rule 2.2 heading | **Build a valid quarter cage.** |
 
+On 2026-11-28 Daniel gave rule 1.2 the heading “Connect with a valid quarter cage” instead; see the [project decision](development/project-decisions.md#krk-quarter-board-rule-12-connects-2026-11-28). The other three rows are not decided.
+
 The proposed entry covers both cases in the present text: no cage at all or an invalid cage. Keep the operative 1.2 condition that the rook moves to a square guarded by our king and leaves a valid cage. A cage may already exist before the move: in the companion’s **1.Rb5+ Kc2 2.Rb4**, the move connects the pieces and reduces an existing cage. The heading must not add a requirement that the cage be newly created. [KRK quarter-board instructions](../docs/methods/krk-quarter-board-method.md#playing-instructions) · [Knight Follow wording](../docs/methods/kqk-knight-follow-method.md#phase-one-build-a-valid-quarter-cage)
 
 ### KRK quarter-board 1.4 — prepare only on an adjacent file or rank

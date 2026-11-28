@@ -79,7 +79,7 @@ impl Rule {
     pub fn label(self) -> &'static str {
         match self {
             Self::C1 => "1.1 Stalemate prevention",
-            Self::C2 => "1.2 Build the quarter cage",
+            Self::C2 => "1.2 Connect with a valid quarter cage",
             Self::C3 => "1.3 Connect",
             Self::C4 => "1.4 Prepare the connection",
             Self::B1 => "2.1 Stalemate prevention",

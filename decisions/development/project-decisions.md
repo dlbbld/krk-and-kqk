@@ -5,6 +5,24 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+## KRK quarter-board rule 1.2 connects, 2026-11-28
+
+Daniel gave rule 1.2 the heading “Connect with a valid quarter cage”. The
+earlier heading, “Build the quarter cage”, described one move in five. Of the
+93,144 moves of the rule, 20,320 start without a valid quarter cage. In
+72,824 a valid cage already exists while the rook is still unguarded: the
+move makes it smaller in 18,528, larger in 30,608 and changes its corner in
+23,688. With White Ka3/Rb5 against Kc2 the cage has 35 squares before
+**Rb4** and 28 after it. The rule text and the moves are unchanged. The
+heading is also the program's label, so the runtime source identity is now
+`188249e2f85ea5e6`; the example games keep their pins, and the game check
+accepts the renamed label. See the
+[checker](../../tools/checks/krk_quarter_valid_cage_wording.py) and its
+[result](../evidence/krk-quarter-rule-1-2-heading-2026-11-28/summary.json).
+
+The proposed phase-two heading and entry, the 2.2 heading and the two
+explanation sentences that say “creates” and “builds” are not decided.
+
 ## KRK quarter-board step off the shared line, 2026-11-28
 
 Daniel adopted the open wording of 2.3: “Move the rook to a square

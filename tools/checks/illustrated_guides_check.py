@@ -85,6 +85,8 @@ def approved_runtime_match(name, original, current):
             '2.F5(2) Refusal mate': '2.F5(2) Rank mate',
         },
         'src/krk/quarter.rs': {
+            # Approved 2026-11-28: the heading of 1.2; no move changed.
+            '1.2 Build the quarter cage': '1.2 Connect with a valid quarter cage',
             '1.1(1) Prepare corner push': '1.1(1) Prepare rook waiting move',
             '2.1(1) Prepare corner push': '2.1(1) Prepare rook waiting move',
             '1.1(2) Corner push': '1.1(2) Rook waiting move',
