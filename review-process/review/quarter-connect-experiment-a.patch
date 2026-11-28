@@ -1,0 +1,23 @@
+diff --git a/src/krk/quarter.rs b/src/krk/quarter.rs
+index 2f39c234..0ec7c665 100644
+--- a/src/krk/quarter.rs
++++ b/src/krk/quarter.rs
+@@ -308,16 +308,8 @@ fn connect_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<Rule>
+         .filter(|&(next_king, next_rook)| next_king == king && adjacent(king, next_rook))
+         .collect();
+     if !guarded.is_empty() {
+-        let cages: Vec<_> = guarded
+-            .iter()
+-            .copied()
+-            .filter(|&(next_king, next_rook)| cage_size(next_king, next_rook, black).is_some())
+-            .collect();
+-        return if cages.is_empty() {
+-            result(Rule::C3, guarded)
+-        } else {
+-            result(Rule::C2, cages)
+-        };
++        // EXPERIMENT 2026-11-28: no preference for a square that leaves a valid cage.
++        return result(Rule::C3, guarded);
+     }
+     result(
+         Rule::C4,

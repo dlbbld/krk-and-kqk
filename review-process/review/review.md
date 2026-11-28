@@ -19,6 +19,9 @@ Two things were checked:
   heading and entry and the headings of 1.2 and 2.2
   ([candidate wording](../../decisions/experiments-not-adopted-2026-11-23-to-25.md#consistent-valid-cage-wording-for-krk-quarter-board)).
   Nothing of it is adopted.
+- **Added later the same day:** Daniel's experiment of a phase one without
+  rule 1.2 and of 2.3 as a two-move manoeuvre, in
+  [its own section](#experiment-phase-one-without-12-and-23-as-a-two-move-manoeuvre).
 
 ## Verdict
 
@@ -296,6 +299,134 @@ whether it follows is a separate decision.
 - The frozen Gemini and Grok quarter-board reviews cover the present
   wording.
 
+## Experiment: phase one without 1.2, and 2.3 as a two-move manoeuvre
+
+Daniel's idea of 28 November 2026, measured in throw-away builds. Nothing is
+adopted. The reading:
+
+- **Phase one** only connects: 1.1 stalemate prevention, then “Connect”, the
+  rook to any square guarded by our king, then “Prepare the connection”. The
+  present 1.2 is removed. After Black's reply the entry of phase two decides.
+- **Phase two** is entered if there is no valid quarter cage. 2.1 and 2.2
+  stay. 2.3 becomes a two-move manoeuvre: step 1 moves the rook to a square
+  diagonally next to our king; after Black's reply a valid quarter cage
+  means phase three, otherwise step 2 builds a valid quarter cage with a
+  guarded rook move, then phase three.
+
+Experiment A is the first point as stated
+([patch](quarter-connect-experiment-a.patch), identity
+`e672f8b6b3d36462`). Experiment B adds one exclusion that A turned out to
+need ([patch](quarter-connect-experiment-b.patch), identity
+`517df06e4e3aab9e`). Phase two is the same program in both; the manoeuvre
+was read on the graph by
+[quarter_connect_experiment_check.py](quarter_connect_experiment_check.py).
+
+### Result
+
+| Across 175,168 legal starts | Present method | A: Connect to any guarded square | B: A, but not into an invalid cage |
+| --- | ---: | ---: | ---: |
+| Starts that mate in every line | 175,168 | 174,776 | 175,168 |
+| Starts with a line that does not mate | 0 | 392 | 0 |
+| Longest game | 36 | 36 | 36 |
+| Mean of each start's longest game | 24.9089 | 25.7801 | 25.7722 |
+
+Two cases of the idea as stated have no sound move. Each would need a
+correction; neither is adopted.
+
+**1. “Connect” can stalemate.** In 72 positions a guarded square makes an
+invalid quarter cage: Black's king is in the corner, and the rook lands
+diagonally next to it. From 392 starts play can reach such a move. White
+Kc2, Rb4 against Ka1, White to move, phase one:
+
+| Move | Present method | Experiment A |
+| --- | --- | --- |
+| Rb1+ | not permitted | permitted, mate within 14 |
+| Rb2 | not permitted | permitted: stalemate, draw |
+| Rb3 | 1.2, mate within 3 | permitted, mate within 3 |
+
+The present 1.2 excludes Rb2 without naming it: wherever the stalemating
+square is in reach, a square that leaves a valid cage is in reach too.
+Experiment B excludes it in words, “to a square guarded by our king that
+does not make an invalid quarter cage”, and mates from every start.
+
+**2. Step 2 of the manoeuvre can have no move.** After step 1 and Black's
+reply:
+
+| | Continuations |
+| --- | ---: |
+| A valid quarter cage exists, phase three | 1,920 |
+| No valid cage, step 2 builds one | 8,992 |
+| No valid cage, and no guarded rook move builds one | 8 |
+| 2.3 is needed a second time | 0 |
+
+The eight are one position in its eight board symmetries. White Kc1, Rd1
+against Ka2, White to move, phase two:
+
+| Move | White | Black |
+| --- | --- | --- |
+| 1 | Rd2, step 1 | Ka1 |
+| 2 | no building move: Rb2 and Rc2 stalemate, Rd1 leaves no cage | |
+
+The present text continues with 2.1 here and mates by the corner mating
+task: 2.Rd3 Ka2 3.Re3 Ka1 4.Ra3#. A manoeuvre would need that test between
+its two steps.
+
+### What the observation gets right
+
+- **2.3 is played at most once.** After the step and Black's reply it is
+  never needed again, in all 9,920 continuations of its 1,312 positions.
+  Phase two takes one White move from 7,160 positions, two from 1,304, three
+  from 32 and four from 8; three and four occur only with the corner mating
+  task.
+- **The open wording of the step is the same rule.** “Move the rook to a
+  square diagonally next to our king” permits exactly the present moves in
+  all 1,312 positions, 2,392 moves, each one square long. It replaces the
+  two sentences that distinguish rank and file.
+
+### What removing 1.2 costs
+
+The guarantee holds in experiment B, and the longest game stays at 36. The
+games get longer:
+
+| Longest game of a start, B against the present method | Starts |
+| --- | ---: |
+| The same | 129,136 |
+| Longer by 1 to 3 | 37,196 |
+| Longer by 4 to 10 | 6,460 |
+| Longer by 11 to 21 | 2,376 |
+| Shorter | 0 |
+
+In 29,656 of the 60,456 positions where the present method plays 1.2 the
+experiment permits further connecting moves, 43,064 in all. In 23,264 of
+those positions a further move is longer than every present move. White Ka1,
+Rc2 against Ka3, White to move, phase one:
+
+| Move | Present method | Experiment B |
+| --- | --- | --- |
+| Ra2+ | not permitted | permitted, mate within 34 |
+| Rb2 | 1.2, mate within 14 | permitted, mate within 14 |
+
+The test that 1.2 asks for is not saved either. After a connection without
+a valid cage, 2.2 asks the same question one move later: is there a guarded
+square that builds a valid quarter cage?
+
+### Assessment
+
+1. **Removing 1.2:** not recommended. It needs a stalemate exclusion in
+   “Connect”, so the rule is not free of thought; it lengthens 46,032 starts
+   and shortens none; and the cage test only moves to the next turn.
+2. **2.3 as a manoeuvre:** not recommended as stated. It needs the corner
+   test between the steps. With that test it says what “Otherwise, continue
+   with 2.1” says now.
+3. **The open wording of the step:** sound, and independent of 1 and 2.
+4. **“At most once”:** true, and can be shown without changing a rule, as a
+   note under 2.3, for example: “**Note:** 2.3 is played at most once. After
+   Black's reply there is a valid quarter cage, or 2.1 or 2.2 supplies the
+   move.”
+
+Not measured for the experiments: repetition of positions, and the
+continuation and exit-state checks.
+
 ## Reproduction
 
 ```sh
@@ -309,6 +440,14 @@ python3 review-process/review/quarter_valid_cage_check.py target/krk-quarter-gra
 
 `BEFORE.tsv` is the half-board graph of commit `9070c02e`, built in a
 separate folder. Without it the comparison of the two rules is left out.
+
+For the experiment, apply each patch to a separate copy of this commit,
+build `krk_daniel` there and export `--quarter graph` as `A.tsv` and
+`B.tsv`:
+
+```sh
+python3 review-process/review/quarter_connect_experiment_check.py target/krk-quarter-graph.tsv A.tsv B.tsv
+```
 
 ## Not checked
 
