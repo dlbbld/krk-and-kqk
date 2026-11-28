@@ -87,12 +87,9 @@ def oppositionOnRank (p : Pos) : Bool :=
 
 def opposition (p : Pos) : Bool := oppositionOnFile p || oppositionOnRank p
 
-/-- `s` is on an outer line on which neither king stands. -/
-def onKingFreeEdge (p : Pos) (s : Nat) : Bool :=
-  (rankOf s == 0 && rankOf p.wk != 0 && rankOf p.bk != 0) ||
-  (rankOf s == 7 && rankOf p.wk != 7 && rankOf p.bk != 7) ||
-  (fileOf s == 0 && fileOf p.wk != 0 && fileOf p.bk != 0) ||
-  (fileOf s == 7 && fileOf p.wk != 7 && fileOf p.bk != 7)
+/-- The outer ranks and files, including their corners. -/
+def isBoardEdge (s : Nat) : Bool :=
+  rankOf s == 0 || rankOf s == 7 || fileOf s == 0 || fileOf s == 7
 
 /-- The edge file farthest from Black's king's file. -/
 def farFile (p : Pos) : Nat := if fileOf p.bk ≤ 3 then 7 else 0
@@ -146,9 +143,9 @@ def phaseOne (p : Pos) : List Mv :=
   let made := rankMade ++ fileMade
   if !made.isEmpty then made.map fun t => rookTo p t .select
   else
-    -- 1.2 Reach a king-free edge line.
-    let edge := targets.filter fun t => onKingFreeEdge p t && !adjacent p.bk t
-    if !onKingFreeEdge p p.r && !edge.isEmpty then edge.map fun t => rookTo p t .one
+    -- 1.2 Reach the edge.
+    let edge := targets.filter fun t => isBoardEdge t && !adjacent p.bk t
+    if !isBoardEdge p.r then edge.map fun t => rookTo p t .one
     else
       -- 1.3 Go to a corner; 1.4 Go to another corner.
       (targets.filter fun t => corner t && !adjacent p.bk t).map fun t => rookTo p t .one
