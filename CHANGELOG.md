@@ -6,7 +6,11 @@
   valid quarter cage” in place of “Build the quarter cage”. A valid quarter
   cage already exists before 72,824 of the rule's 93,144 moves. The rule
   text and the moves are unchanged. The heading is the program's label, so
-  the runtime source identity changes to `188249e2f85ea5e6`.
+  the runtime source identity changes to `188249e2f85ea5e6`. The 25 example
+  games of the two previous identities are pinned to the new source and the
+  quarter-board companion is rebuilt. The pinned-games check, which had
+  stopped at the half-board source since rule 1.2 “Reach the edge”, accepts
+  that file again.
 - KRK quarter-board, 2026-11-28: rule 2.3 reads “Move the rook to a square
   diagonally next to our king” in place of the two sentences that
   distinguished the rook on our king's rank from the rook on our king's

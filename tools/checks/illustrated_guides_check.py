@@ -249,6 +249,17 @@ APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
 })
 
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
+# 2026-11-28: KRK half-board 1.2 Reach the edge (9bce7c7). The three
+# half-board games whose moves changed are re-pinned to that commit. Every
+# other game keeps its original pin, and each of its moves is still replayed
+# below. Accept this exact file.
+APPROVED_FILES.setdefault('src/krk/half.rs', set()).update({
+    ('c2973861118e10462b950bb976a69f620c04ef671f8f4b2196baee3f41aaf3ab',
+     '54f42c2de3fecef453f246237b5386f930646d828db790b097201612d683ce02'),
+    ('e1be93b32a96bfd3a1910df8d44d3c129f3fd43ea0bdde7873f9633ad68ef5e4',
+     '54f42c2de3fecef453f246237b5386f930646d828db790b097201612d683ce02'),
+})
+
 APPROVED_BODIES = {
     'src/kqk/quarter.rs': ('fn reduction_moves(', '\n/// Finishing row',
                            'c66195c8ba92dd6201fdbc35f63afb06595b88133f3312a4b060fce618a9ac07',

@@ -206,6 +206,11 @@ Nothing here was changed. In order of weight:
    to earlier commits are compared with the present `half.rs`, and the new
    rule 1.2 has no approved entry there. It is not one of the live checks.
    With that file set aside, all 63 games replay with matching labels.
+   Repaired on Daniel's request the same day: the check has an approved
+   entry for the adopted `half.rs`, and the 25 games of the two previous
+   identities are pinned to commit `0bee98b3`, identity `188249e2f85ea5e6`,
+   because four feature checks of the README list require the current
+   identity for the main games.
 
 Two half-board games,
 `krk-half-illustrated-phase-zero-file.pgn` and

@@ -15,8 +15,9 @@ move makes it smaller in 18,528, larger in 30,608 and changes its corner in
 23,688. With White Ka3/Rb5 against Kc2 the cage has 35 squares before
 **Rb4** and 28 after it. The rule text and the moves are unchanged. The
 heading is also the program's label, so the runtime source identity is now
-`188249e2f85ea5e6`; the example games keep their pins, and the game check
-accepts the renamed label. See the
+`188249e2f85ea5e6`. The 25 example games of the two previous identities are
+pinned to this source, and the quarter-board companion, whose printable
+edition lists the heading, is rebuilt. See the
 [checker](../../tools/checks/krk_quarter_valid_cage_wording.py) and its
 [result](../evidence/krk-quarter-rule-1-2-heading-2026-11-28/summary.json).
 
