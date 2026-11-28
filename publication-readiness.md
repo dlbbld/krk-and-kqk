@@ -21,11 +21,12 @@ with the appropriate evidence.
 
 The other publication requirements remain in force.
 
-## Review coverage on 26 November 2026
+## Review coverage on 28 November 2026
 
 | Method | Instruction-first reviews covering the current text |
 | --- | --- |
-| KRK half-board and KRK quarter-board | Gemini and Grok each reviewed both methods. The [version reconciliation](decisions/two-independent-reviews-2026-11-19.md) identifies the reviewed excerpts, accepted clarifications and discrepancies. |
+| KRK half-board | Gemini and Grok reviewed the earlier king-free edge-line wording. Both instruction-first reviews are due for rule 1.2 (“Reach the edge”). |
+| KRK quarter-board | Gemini and Grok each reviewed this method. The [version reconciliation](decisions/two-independent-reviews-2026-11-19.md) identifies the reviewed excerpts, accepted clarifications and discrepancies for both rook methods. |
 | KQK Knight Follow | [Grok's review](decisions/grok-kqk-knight-follow-review-2026-11-26.md) covers the revised text and reproduces the 31-move maximum. Its wording findings await the author's decision. [Gemini's instruction-first review](decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) also reproduces the bound and reports agreement with the reference implementation across all reached states in the paired comparison. The [Gemini high-level review](decisions/gemini-high-level-kqk-knight-follow-2026-11-26.md) is a separate development check. |
 
 The [dated review history](decisions/development/publication-review-history.md) identifies earlier Knight Follow versions and the changes that affected their coverage. Check the exact final candidate against the technical and authorship requirements below before recording a readiness decision.

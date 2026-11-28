@@ -57,8 +57,8 @@ def specifications():
         example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
         example('b1-file', 'B1: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', note='This is the other permitted B1 choice from the preceding starting position. B1 does not require comparing the two depths to choose the smaller axis.'),
         example('b1-protected', 'B1: an attacked but guarded half cage square', '8/8/8/8/8/8/3k4/1K5R', first='h1c1', note='The rook arrives on a square attacked by the black king, but our king guards it. B1 permits this because the rook cannot be captured.'),
-        example('b2', 'B2: reach a king-free edge line', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is not yet on a king-free edge line. The first move illustrates one of the permitted choices.'),
-        example('b3-edge', 'B3: from a king-free edge line to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on a king-free edge line, but it cannot make a cage. Choose a reachable corner where the black king does not attack the rook.'),
+        example('b2', 'B2: reach the edge', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is still in the interior. The first move illustrates one of the permitted choices.'),
+        example('b3-edge', 'B3: from the edge to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on the edge, but it cannot make a cage. Choose a reachable corner where the black king does not attack the rook.'),
         example('b4-corner', 'B4: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
     ]
     rank = [

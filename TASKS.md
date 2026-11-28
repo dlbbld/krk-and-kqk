@@ -2,6 +2,7 @@
 
 ## Article candidate
 
+- [ ] Repeat the two instruction-first reviews of KRK half-board using the adopted 1.2 “Reach the edge”. The earlier reviewers received the king-free edge-line wording.
 - [ ] Decide the remaining wording points from the [Grok](decisions/grok-kqk-knight-follow-review-2026-11-26.md) and [Gemini](decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) Knight Follow reviews. Reconcile their exact inputs and continuation findings with the final candidate and identify which raw artifacts were checked locally.
 - [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md).
 - [ ] Finish the bibliography checks against the original publications, including the ICGA Journal page range. Check precedents before claiming historical priority for systematic use of the mate trap.

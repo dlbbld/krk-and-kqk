@@ -261,6 +261,10 @@ def knight_f2(wk, p, bk, group):
 def knight_f3(wk, p, bk, group):
     return p[0] in (0, 7) and knight_distance(p, bk)
 
+def rook_off_edge(wk, p, bk, group):
+    return all(0 < coordinate < 7 for coordinate in p)
+
+
 
 def q_not_in_corner(wk, p, bk, group):
     return not in_corner(p)
@@ -303,7 +307,7 @@ def push_knight_fr4(wk, p, bk, group):
 
 METHODS = {
     "krk-half": {
-        "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
+        "B": [("B1", AV), ("B2", rook_off_edge), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, False)), ("FR3", half_fact(krk_fr3, False)),
                ("FR4", half_fact(fr4, False)), ("FR5", half_fact(fr5, False)), ("FR6", NONE)],
     },

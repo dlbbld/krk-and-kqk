@@ -1,0 +1,25 @@
+{
+  "current": {
+    "starts": 175168,
+    "sum_white_moves": 3178180,
+    "mean_white_moves": 18.143610705151627,
+    "maximum": 37,
+    "starts_at_maximum": 60
+  },
+  "proposed": {
+    "starts": 175168,
+    "sum_white_moves": 3178180,
+    "mean_white_moves": 18.143610705151627,
+    "maximum": 37,
+    "starts_at_maximum": 60
+  },
+  "change_in_longest_line_by_start": {
+    "-5": 8,
+    "-2": 8,
+    "-1": 32,
+    "0": 175064,
+    "1": 24,
+    "2": 32
+  },
+  "proposed_phase_one_states_checked": 87312
+}

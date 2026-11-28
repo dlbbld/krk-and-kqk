@@ -51,15 +51,6 @@ A smaller half cage has a smaller depth.
 
 **Tightening.** Reducing the depth of a half cage.
 
-### Edges
-
-**King-free edge line.** One of the four outer lines - rank 1, rank 8, the
-a-file or the h-file - with neither king standing on it. Each line includes
-its two corner squares.
-
-**Note:** A king elsewhere on the other edge line through a corner does not
-affect whether the chosen line is king-free.
-
 ### King approach
 
 **King approach square.** For rank play, this square is defined only when
@@ -173,10 +164,9 @@ or the kings share a rank and the rook stands on the neighbouring rank.
   rank cage or the smallest file cage such a move can make. If both can be
   made, either may be chosen, even when their depths differ - Then after any
   Black move, proceed to phase two.
-- **1.2 Reach a king-free edge line.** If the rook is not on a king-free edge
-  line and can move to a king-free edge line where Black's king does not
-  attack it, move it to any such square, including a corner - Then after any
-  Black move, continue with 1.1.
+- **1.2 Reach the edge.** If the rook is off the edge, move it to any edge
+  square that Black's king does not attack - Then after any Black move,
+  continue with 1.1.
 - **1.3 Go to a corner.** If the rook is not in a corner, move it to a corner
   where Black's king does not attack it - Then after any Black move,
   continue with 1.1.
@@ -309,7 +299,7 @@ phase one's entry condition. 1.1's successful construction then proceeds to
 phase two after Black's reply.
 
 When a safe half cage-making move exists, 1.1 makes a half cage immediately.
-Otherwise, 1.2 places the rook on a king-free edge line and 1.3 uses a corner to
+Otherwise, 1.2 brings an interior rook to the edge and 1.3 uses a corner to
 prepare access to a half cage-making line. These are preparation moves, not
 king-approach moves.
 
@@ -546,31 +536,31 @@ White king B1, White rook H1, Black king D2.
 
 White plays **Rc1**.
 
-#### 1.2 — reach a king-free edge line
+#### 1.2 — reach the edge
 
-1.2 is reached when the rook cannot make a half cage now. A king-free edge line has
-neither king on it. It need not be empty of the rook. Choose among the reachable
-squares on such lines where Black's king does not attack the rook.
+When the rook is in the interior and cannot build a half cage immediately,
+choose any reachable square on rank 1, rank 8, the a-file or the h-file that
+Black's king does not attack. The edge line may contain a king.
 
-**Example — 1.2: reach a king-free edge line**
+**Example — 1.2: reach the edge**
 
-Neither a half cage nor a half cage-making move is available. The rook is not
-yet on a king-free edge line. All permitted choices are listed below.
+Neither a half cage nor a half cage-making move is available. The rook is still
+in the interior. All permitted choices are listed below.
 
 White king C1, White rook B3, Black king E2.
 
 [FEN "8/8/8/8/8/1R6/4k3/2K5 w - - 0 1"].
 
-White may play **Ra3**, **Rb8**, or **Rh3**.
+White may play **Ra3**, **Rb1**, **Rb8**, or **Rh3**.
 
 #### 1.3 — go to a corner
 
 This is still preparation: the rook cannot make a half cage now, and it already
-stands on a king-free edge line, but not in a corner.
+stands on the edge, outside a corner.
 
-**Example — 1.3: from a king-free edge line to a corner**
+**Example — 1.3: from the edge to a corner**
 
-The rook already stands on a king-free edge line, but it cannot make a half cage.
+The rook already stands on the edge, but it cannot make a half cage.
 Choose a reachable corner where Black's king does not attack the rook.
 
 White king D3, White rook D1, Black king C8.

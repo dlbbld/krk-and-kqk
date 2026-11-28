@@ -57,7 +57,7 @@ SPECS = [
          extras=[],
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
          overview_game=1,
-         overview=[(3, 'Build the fence', 'First reach a king-free edge line, then a corner. Move 3 builds the depth-five cage.'),
+         overview=[(3, 'Build the fence', 'First reach the edge, then a corner. Move 3 builds the depth-five cage.'),
                    (5, 'The early mate trap', 'Refusal leads to mate on move 7. Retreat leaves a depth-four cage and a longer game.'),
                    (15, 'Check at the edge', 'After Black retreats from the trap, further shrinking and king play lead to mate on move 15.')],
          scope='Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.',

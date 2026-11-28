@@ -294,12 +294,11 @@ as first written.
 
 ## Comparison with the project's graph
 
-After the proof was built, the Lean table and moves were compared with the
-graph exported by the project's program (`krk_daniel --half graph`). These
-are readings from runs on 2026-11-25, not recorded measurements. The first
-run used build identity `b803a5c998ab9804`. The run after the review used
-`c2ae5cb5aed561e8`, whose source differs only in Knight Follow; its
-half-board graph is the same apart from the identity line.
+On 2026-11-28 the Lean table and moves for the adopted rule 1.2 were
+compared with the graph exported by `krk_daniel --half graph` from
+commit `9bce7c72`, runtime identity `e12c53eb938e0188`. The
+[adoption record](../decisions/krk-half-reach-edge-2026-11-28.md)
+identifies the Lean source and gives the reproduction steps.
 
 A graph node that is a legal start and is also reached during play has two
 Lean states: one for starting there, one for arriving there. Both are
@@ -312,9 +311,9 @@ of such nodes; the review found this.
 | longest line, White moves | 37 | 37 |
 | starts with the longest line | | 60 |
 | sum of longest lines over starts | mean 18.143610705 | 3,178,180, the same mean |
-| nodes, edges | 242,840 and 1,100,296 | |
-| nodes with two Lean states | | 70,496 |
-| Lean states compared | | 313,336, with 1,401,624 edges |
+| nodes, edges | 242,840 and 1,100,320 | |
+| nodes with two Lean states | | 71,144 |
+| Lean states compared | | 313,984, with 1,405,240 edges |
 | states with a different move count | | 0 |
 | states with different moves, replies or next states | | 0 |
 

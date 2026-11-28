@@ -3475,3 +3475,7 @@ record; a DOI or timestamp alone does not establish who first invented an idea.
 The [authorship and publication plan](../../docs/authorship-and-publication.md) records
 the initial arXiv/Zenodo research. Do not upload or submit the paper merely to
 obtain a date before the publication gate is satisfied.
+
+## 2026-11-28 — KRK half-board reaches the edge
+
+Daniel adopted 1.2 “Reach the edge”. When 1.1 cannot build the cage and the rook is off the edge, move it to any edge square that Black's king does not attack. After Black's reply, resume at 1.1. See the [full-game comparison and adoption record](../krk-half-reach-edge-2026-11-28.md).

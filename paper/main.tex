@@ -282,6 +282,9 @@ of a manoeuvre are numbered within their rule, as in 3.2(2).
 Phase zero handles one exceptional corner configuration with a prescribed
 rook manoeuvre. Ordinary play has two phases. Phase one builds a
 \emph{half cage} by placing the rook on a rank or file between the kings.
+If a direct build is unavailable, an interior rook first moves to any edge
+square unattacked by Black's king. White tries the build again after each
+reply, using a corner for further preparation if needed.
 Phase two keeps the chosen direction and drives Black to the edge
 (Figure~\ref{fig:half}).
 
@@ -603,7 +606,7 @@ frozen instruction texts. The
 \href{https://github.com/dlbbld/krk-and-kqk/blob/dd962a8acfeb5b4cc488eedac5e514e602e5d304/decisions/two-independent-reviews-2026-11-19.md}{review records}
 identify the inputs and comparisons. One KRK half-board comparison agreed on
 moves and continuations but assigned a different selecting rule in 23{,}056
-cases. For the precise KQK Knight Follow text in Appendix~C,
+cases. Both half-board reviews predate the revised rule 1.2 (Reach the edge) in Appendix~A. For the precise KQK Knight Follow text in Appendix~C,
 \href{https://github.com/dlbbld/krk-and-kqk/blob/781f949fd03e83f6f545653e349d1961eee15071/decisions/grok-kqk-knight-follow-review-2026-11-26.md}{Grok's instruction-first review}
 found agreement on move sets, rule numbers, Black replies and successors
 at all 288{,}656 paired White-to-move states. Gemini's review of that
@@ -658,8 +661,8 @@ KQK Knight Follow & 144{,}508 / 144{,}508 & 195{,}172 & 31 & 14.38 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results. Lengths count White moves, including the
-mating move. Graph nodes are position-and-memory states. The measurements use source
-commit \texttt{b18c781} and runtime identity \texttt{c2ae5cb5aed561e8}.}
+mating move. Graph nodes are position-and-memory states. The KRK half-board measurement uses commit \texttt{9bce7c72}.
+The KRK quarter-board and KQK Knight Follow measurements use commit \texttt{b18c781}.}
 \label{tab:results}
 \end{table}
 
@@ -671,7 +674,7 @@ position. The elapsed moves and earlier occurrences still count in the
 actual game, so recovery has no fixed allowance of mistakes. In uninterrupted play, the board-history check excludes a third occurrence
 of any position with the same side to move.
 
-At the same source, the KRK quarter-board instruction-model pairing found
+At \texttt{b18c781}, the KRK quarter-board instruction-model pairing found
 no difference in rule, candidate set or continuation over 289{,}888
 paired states, and the KQK Knight Follow pairing none over 288{,}744
 paired states. These are development-model comparisons, not blinded

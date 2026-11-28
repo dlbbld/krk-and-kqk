@@ -945,7 +945,6 @@
       "King-free edge line"
     ],
     "methods": [
-      "krk-half",
       "kqk-knight-follow"
     ],
     "name": "King-free edge line",

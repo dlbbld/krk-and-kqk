@@ -15,7 +15,7 @@ Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 b
 | Build the fence | The early mate trap | Check at the edge |
 | --- | --- | --- |
 | ![Build the fence](images/krk-half-board/overview-1.svg) | ![The early mate trap](images/krk-half-board/overview-2.svg) | ![Check at the edge](images/krk-half-board/overview-3.svg) |
-| First reach a king-free edge line, then a corner. Move 3 builds the depth-five cage. | Refusal leads to mate on move 7. Retreat leaves a depth-four cage and a longer game. | After Black retreats from the trap, further shrinking and king play lead to mate on move 15. |
+| First reach the edge, then a corner. Move 3 builds the depth-five cage. | Refusal leads to mate on move 7. Retreat leaves a depth-four cage and a longer game. | After Black retreats from the trap, further shrinking and king play lead to mate on move 15. |
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. In a mating diagram Black's king stands on the rook's rank or file, so there is no half cage; any pale squares are that rank or file. A green ring marks the king approach square when the illustrated rule uses it.
 
@@ -111,11 +111,11 @@ This complete game takes 15 White moves in the main line.
 
 ### Game 1, move 1: Rc1
 
-**Phase 1 - 1.2: Reach a king-free edge line.**
+**Phase 1 - 1.2: Reach the edge.**
 
 ![KRK half-board, game 1, move 1; White to move](images/krk-half-board/krk-half-illustrated-complete-rank-01.svg)
 
-No half cage exists. Our king c3 blocks the rook from reaching c4 to separate the kings; they share a file, so no file cage can be built. Reach the king-free edge line with Rc1.
+No half cage exists. Our king c3 blocks the rook from reaching c4 to separate the kings; they share a file, so no file cage can be built. Reach the edge with Rc1.
 
 Black replies **1... Kc6**.
 
@@ -125,7 +125,7 @@ Black replies **1... Kc6**.
 
 ![KRK half-board, game 1, move 2; White to move](images/krk-half-board/krk-half-illustrated-complete-rank-02.svg)
 
-After ...Kc6, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the king-free edge line to the corner a1.
+After ...Kc6, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the edge to the corner a1.
 
 Black replies **2... Kc5**.
 
@@ -289,11 +289,11 @@ This complete game takes 15 White moves in the main line.
 
 ### Game 2, move 1: Ra3
 
-**Phase 1 - 1.2: Reach a king-free edge line.**
+**Phase 1 - 1.2: Reach the edge.**
 
 ![KRK half-board, game 2, move 1; White to move](images/krk-half-board/krk-half-illustrated-complete-file-01.svg)
 
-No half cage exists. Our king c3 blocks the rook from reaching d3 to separate the kings; they share a rank, so no rank cage can be built. Reach the king-free edge line with Ra3.
+No half cage exists. Our king c3 blocks the rook from reaching d3 to separate the kings; they share a rank, so no rank cage can be built. Reach the edge with Ra3.
 
 Black replies **1... Kf3**.
 
@@ -303,7 +303,7 @@ Black replies **1... Kf3**.
 
 ![KRK half-board, game 2, move 2; White to move](images/krk-half-board/krk-half-illustrated-complete-file-02.svg)
 
-After ...Kf3, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the king-free edge line to the corner a1.
+After ...Kf3, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the edge to the corner a1.
 
 Black replies **2... Ke3**.
 
@@ -463,7 +463,7 @@ White king a1, rook c1; Black king b3. White to move.
 
 ![The longest defence: 37 White moves; White to move](images/krk-half-board/krk-half-illustrated-longest-01.svg)
 
-Rc2 would build a rank cage, but Black's king could capture the rook there. Rh1 reaches a king-free edge file. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered.
+Rc2 would build a rank cage, but Black's king could capture the rook there. The rook is already on the edge. Rh1 takes it to an unattacked corner. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered.
 
 **Copyable PGN, including the starting position:**
 
@@ -480,7 +480,7 @@ The rule for each White move is a comment in curly braces. Copy the complete blo
 [FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
 [SetUp "1"]
 
-1. Rh1 { 1.2 } 1... Kc2 2. Rb1 { 1.1 } 2... Kd2 3. Rb8 { 2.F2 } 3... Kc3 4. Ka2
+1. Rh1 { 1.3 } 1... Kc2 2. Rb1 { 1.1 } 2... Kd2 3. Rb8 { 2.F2 } 3... Kc3 4. Ka2
 { 2.F6 } 4... Kc4 5. Ka3 { 2.F6 } 5... Kc5 6. Ka4 { 2.F6 } 6... Kc6 7. Ka5 { 2.F6 }
 7... Kc7 8. Rb1 { 2.F3 } 8... Kc6 9. Rb2 { 2.F7 } 9... Kc5 10. Rc2+ { 2.F4 } 10... Kd4
 11. Kb5 { 2.F6 } 11... Kd3 12. Rc8 { 2.F3 } 12... Kd2 13. Kb4 { 2.F6 } 13... Kd3 14.
