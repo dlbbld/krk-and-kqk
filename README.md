@@ -2,6 +2,10 @@
 
 This repository gives three step-by-step mating procedures for human play. The written instructions specify every permitted White move, including what to do after Black replies. A Rust reference implementation, exhaustive checks and Lean proofs accompany the [research paper (PDF)](output/pdf/paper-draft.pdf).
 
+**Author’s foreword**
+
+I began with familiar ideas for mating with king and rook or king and queen. I wanted to work out the details far enough that a player could choose a move even when the usual plan could not be carried out immediately. I also wanted a mathematical foundation for those instructions: a proof that every choice they allow leads to mate against every legal defence.
+
 | Method | Playing instructions | Learn with diagrams | Longest game |
 | --- | --- | --- | ---: |
 | KRK half-board | [Rules](docs/methods/krk-half-board-method.md) | [Method book](docs/methods/illustrated/krk-half-board-method-book.html) · [Illustrated games](docs/methods/illustrated/krk-half-board.md) | 37 White moves |

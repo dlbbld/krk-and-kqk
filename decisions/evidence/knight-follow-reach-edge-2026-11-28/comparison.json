@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "legal_starts": 144508,
+    "maximum": 31,
+    "starts_at_maximum": 64,
+    "sum": 2078428,
+    "mean": 14.382788496138621,
+    "maximum_phase_one_moves": 3,
+    "phase_one_states": 74452,
+    "rule_1_3_states_by_queen_origin": {
+      "other": 312,
+      "corner": 24
+    },
+    "phase_one_mating_edges": {},
+    "nonterminal_phase_one_exit_states_checked": 69264,
+    "rule_1_3_move_reply_pairs_all_followed_by_1_1": 2288,
+    "corner_start_phase_one_first_rules": {
+      "1.1": 9372,
+      "1.3": 24
+    }
+  },
+  "trial": {
+    "legal_starts": 144508,
+    "maximum": 31,
+    "starts_at_maximum": 56,
+    "sum": 2078284,
+    "mean": 14.381792011514934,
+    "maximum_phase_one_moves": 3,
+    "phase_one_states": 74452,
+    "rule_1_3_states_by_queen_origin": {
+      "other": 352,
+      "corner": 24
+    },
+    "phase_one_mating_edges": {
+      "1.2": 8
+    },
+    "nonterminal_phase_one_exit_states_checked": 69240,
+    "rule_1_3_move_reply_pairs_all_followed_by_1_1": 2464,
+    "corner_start_phase_one_first_rules": {
+      "1.1": 9372,
+      "1.3": 24
+    }
+  },
+  "per_start_delta": {
+    "-7": 8,
+    "-5": 8,
+    "-4": 8,
+    "-2": 8,
+    "0": 144476
+  }
+}

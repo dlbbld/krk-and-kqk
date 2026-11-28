@@ -2,6 +2,29 @@
 
 ## Proposals examined on 28 November 2026
 
+### KQK Knight Follow 1.3 — allowing any unattacked edge square
+
+**Decision: keep 1.3 “Go to a corner”.** When 1.3 applies, the queen is
+already on an edge and 1.1 cannot build a valid quarter cage. Moving to any
+permitted corner guarantees that 1.1 can build the cage after every legal
+Black reply. The proposal would also allow the queen to move to another
+unattacked edge square, then resume at 1.1.
+
+The idea arose in a practice game with White Kc8/Qb8 against Ke7.
+**1.Qh2** works there: after every legal Black reply, **2.Qd2** builds a
+valid quarter cage. Two other legal starts show why this cannot be a general
+permission.
+
+- **Stalemate.** White Kc3/Qa4 against Kb1, White to move
+  (`8/8/8/8/Q7/2K5/8/1k6 w - - 0 1`). The proposed **1.Qa3** lands on
+  an unattacked edge square. Black has no legal reply and is not in check.
+- **Repetition.** White Ka1/Qh3 against Kc2, White to move
+  (`8/8/8/8/8/7Q/2k5/K7 w - - 0 1`). After **1.Qc8 Kb3**, rule 1.1
+  still has no cage-building move. The proposal permits **2.Qh3 Kc2**,
+  restoring the starting position with White to move. Repeating the line
+  gives a third occurrence. Both queen moves change edge lines, so even
+  requiring a different edge line would permit this repetition.
+
 ### KRK quarter-board — phase one without 1.2, and 2.3 as a two-move manoeuvre
 
 **Decision: keep rule 1.2 and the continuation of 2.3.** Daniel's idea was a

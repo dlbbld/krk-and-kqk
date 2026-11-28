@@ -47,6 +47,7 @@
     "chess_source": "https://handbook.fide.com/chapter/E012023",
     "relation": "King-only qualification of the ordinary notion of a defended square; not defence by any friendly piece.",
     "methods": [
+      "krk-half",
       "krk-quarter",
       "kqk-quarter",
       "kqk-knight-follow",
@@ -935,20 +936,6 @@
     "paragraphs": 2,
     "group": "kqk",
     "heading": "Invalid half cage (KQK)"
-  },
-  {
-    "id": "king_free_edge",
-    "depends": [],
-    "scope": "The four outer board lines, including their corners.",
-    "branches": [],
-    "forms": [
-      "King-free edge line"
-    ],
-    "methods": [
-      "kqk-knight-follow"
-    ],
-    "name": "King-free edge line",
-    "paragraphs": 2
   },
   {
     "id": "queen_locks",

@@ -31,18 +31,21 @@ Playing instructions.
 
 **Opposition.** The kings share a rank or file with one square between them.
 
+**Square guarded by our king.** A square next to our king, including
+diagonally.
+
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 
 ### Half cages
 
-**Rank cage.** When Black's king and our king are on opposite sides of the
-rook's rank, we call the ranks on Black's king's side, including the rook's
-rank, the rank cage.
+**Rank cage.** A rank cage exists when the kings are on opposite sides of
+the rook's rank. It consists of all ranks from the rook's rank to the edge
+rank on Black's king's side (rank 1 or 8), including both.
 
-**File cage.** When Black's king and our king are on opposite sides of the
-rook's file, we call the files on Black's king's side, including the rook's
-file, the file cage.
+**File cage.** A file cage exists when the kings are on opposite sides of
+the rook's file. It consists of all files from the rook's file to the edge
+file on Black's king's side (the a-file or h-file), including both.
 
 **Half cage.** A rank cage or a file cage.
 
@@ -175,7 +178,7 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 
 ### Phase two: shrink the half cage and mate
 
-**Enter if:** there is a half cage.
+**Enter this phase whenever you reach it.**
 
 **Exit state:** checkmate.
 

@@ -184,10 +184,9 @@ rook's current square.
 
 - **3.1 Shrink.** * If the rook can move to a square guarded by our king which
   creates a smaller valid quarter cage with the same quarter cage corner, play the move
-  creating the smallest such valid quarter cage - Then if after White's move
-  there is a one-rank quarter cage or a one-file quarter cage, after any Black
-  move, proceed to phase four. Otherwise, after any Black move, continue with
-  3.1.
+  creating the smallest such valid quarter cage. Immediately after moving the
+  rook, check whether there is a one-line quarter cage. If so, proceed to phase
+  four after Black's reply. Otherwise, continue with 3.1 after Black's reply.
 - **3.2 Shrink with king and rook.** If our king can move to a king shrink
   target, perform this two-move manoeuvre:
 
@@ -196,9 +195,9 @@ rook's current square.
      one square along its file towards Black's king's rank. Otherwise move
      the rook one square along its rank towards Black's king's file. *
 
-  If after the rook move there is a one-rank quarter cage or a one-file
-  quarter cage, then after Black's reply proceed to phase four. Otherwise,
-  after Black's reply continue with 3.1.
+  Immediately after moving the rook, check whether there is a one-line quarter
+  cage. If so, proceed to phase four after Black's reply. Otherwise, continue
+  with 3.1 after Black's reply.
 - **3.3 King waiting move.** * If our king is at king distance one from a king shrink
   target but cannot move onto it because Black's king attacks it:
 
@@ -218,9 +217,10 @@ rook's current square.
 
 ### Phase four: build the target cage
 
-On entering this phase, determine the rook cage lock square and the king
-cage lock square. Together they define the target cage. Use these same
-squares throughout the phase without recalculating them.
+Before deciding whether to enter phase four, identify the rook cage lock
+square and the king cage lock square for the current one-line quarter cage.
+These two squares define the target cage. If you enter phase four, use the
+same two squares throughout, so the target cage you are building stays fixed.
 
 **Note:** They do not change while the one-line quarter cage keeps its corner.
 
@@ -270,7 +270,7 @@ squares throughout the phase without recalculating them.
 
 ### Phase five: mate
 
-**Enter if:** there is the target cage.
+**Enter this phase whenever you reach it.**
 
 **Exit state:** checkmate.
 

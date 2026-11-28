@@ -51,15 +51,15 @@ the queen is at knight distance from Black.
 
 ## Rank cage (KRK)
 
-**Rank cage.** When Black's king and our king are on opposite sides of the
-rook's rank, we call the ranks on Black's king's side, including the rook's
-rank, the rank cage.
+**Rank cage.** A rank cage exists when the kings are on opposite sides of
+the rook's rank. It consists of all ranks from the rook's rank to the edge
+rank on Black's king's side (rank 1 or 8), including both.
 
 ## File cage (KRK)
 
-**File cage.** When Black's king and our king are on opposite sides of the
-rook's file, we call the files on Black's king's side, including the rook's
-file, the file cage.
+**File cage.** A file cage exists when the kings are on opposite sides of
+the rook's file. It consists of all files from the rook's file to the edge
+file on Black's king's side (the a-file or h-file), including both.
 
 ## Half cage (KRK)
 
@@ -297,15 +297,6 @@ the queen is at knight distance from Black.
 
 Note: Black has no legal move in this configuration. The same validity
 condition applies to rank cages and file cages.
-
-## King-free edge line
-
-**King-free edge line.** One of the four outer lines - rank 1, rank 8, the
-a-file or the h-file - with neither king standing on it. Each line includes
-its two corner squares.
-
-**Note:** A king elsewhere on the other edge line through a corner does not
-affect whether the chosen line is king-free.
 
 ## Knight distance (kqk-knight-follow)
 
