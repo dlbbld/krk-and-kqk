@@ -1,7 +1,7 @@
 //! Half-board method: `docs/methods/krk-half-board-method.md#playing-instructions`.
 //!
 //! `Play` remembers the phase, the chosen axis and the step of the phase-zero mate.
-//! `allowed_moves` implements phase-one B1–B4 and phase-two rules 1–7.
+//! `allowed_moves` implements phase-one B1â€“B4 and phase-two rules 1â€“7.
 //! FR0/FF0 are the experimental rank/file switch, not part of the written instructions.
 //! Core play remembers the edge-push reply and the pending refusal mate.
 //! Phase two selects the axis before its first rank/file move on the same turn.
@@ -15,7 +15,7 @@ use crate::core::{
 pub type Move = (u8, u8);
 
 pub use crate::board::Axis;
-use crate::board::{empty_edge_line as empty_edge, is_corner};
+use crate::board::is_corner;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
@@ -61,7 +61,7 @@ impl Rule {
             Self::TrapWaitF => "0.1(2) Rook waiting move",
             Self::TrapMateF => "0.1(3) Rank mate",
             Self::B1 => "1.1 Half cage now",
-            Self::B2 => "1.2 Reach a king-free edge line",
+            Self::B2 => "1.2 Reach the edge",
             Self::B3 => "1.3 Go to a corner",
             Self::B4 => "1.4 Go to another corner",
             Self::FR0 => "2.R0 Switch to file play",
@@ -413,14 +413,13 @@ fn prepare(king: u8, rook: u8, black: u8) -> Vec<Action> {
     if !cages.is_empty() {
         return actions(cages, Rule::B1, None);
     }
-    // B2 requires an available unattacked move to an empty edge line.
-    if !empty_edge(rook, king, black) {
+    // B2: from the interior, reach any unattacked edge square.
+    let on_edge = |sq| matches!(file_of(sq), 0 | 7) || matches!(rank_of(sq), 0 | 7);
+    if !on_edge(rook) {
         let edge_moves: Vec<_> = rook_moves
             .iter()
             .copied()
-            .filter(|&(_, next_rook)| {
-                empty_edge(next_rook, king, black) && !adjacent(next_rook, black)
-            })
+            .filter(|&(_, next_rook)| on_edge(next_rook) && !adjacent(next_rook, black))
             .collect();
         if !edge_moves.is_empty() {
             return actions(edge_moves, Rule::B2, None);
