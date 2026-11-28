@@ -30,7 +30,7 @@ from the 144,508 legal starts.
 | From knight distance Black has three replies: a straight step and a diagonal step nearer the corner, which leave knight distance, and a diagonal step that keeps it. | 43,496, 33,344 and 42,304 replies; no other reply. |
 | An edge can take replies away; our king cannot. | In all 10,368 positions with Black to move at knight distance, Black's replies are exactly those of the three squares that are on the board: three in 6,304 positions, one in 4,064. |
 | Two Follow moves in a row at the same total go in the same diagonal direction. | 13,304 pairs, no exception. |
-| After a king waiting move the next Follow move goes in the reversed direction. | 4,224 sequences, no exception. |
+| If the cage total stays the same through a Follow move, a king waiting move and a second Follow move, the second Follow reverses the direction of the first. | 4,224 such sequences, no exception. |
 | While the total stays the same there is at most one king waiting move. | No stretch has two. The longest stretch has 10 White moves. |
 | The king waits because it is in the queen's way. | In 448 positions it stands on the square the queen would follow to, in 1,392 it would be inside the new cage. No other cause. |
 | A queen on an edge at knight distance, Black not in the corner, inverts. | All 4,808 positions. |
