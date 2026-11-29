@@ -139,7 +139,7 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 - **0.1 Kings sharing a file.** If the kings share a file,
   perform this three-move manoeuvre:
 
-  1. **Prepare rook waiting move.** Move the rook along its rank to file c if
+  1. **Prepare rook waiting move.** Move the rook to file c if
      the kings are on file a, or to file f if the kings are on file h. *
   2. **Rook waiting move.** After Black's reply, move the rook one square along its
      file farther from Black's king's rank. If that would leave the board,
@@ -149,7 +149,7 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 - **0.2 Kings sharing a rank.** Perform
   this three-move manoeuvre:
 
-  1. **Prepare rook waiting move.** Move the rook along its file to rank 3 if
+  1. **Prepare rook waiting move.** Move the rook to rank 3 if
      the kings are on rank 1, or to rank 6 if the kings are on rank 8. *
   2. **Rook waiting move.** After Black's reply, move the rook one square along its
      rank farther from Black's king's file. If that would leave the board,
@@ -200,10 +200,10 @@ make a move.
   possible - Then after any Black move, continue with 2.R1.
 - **2.R2 Tightening square attacked.** * If Black's king is a knight's move
   from the rook and there is one rank between them,
-  move the rook along its rank to the edge file farthest from Black's
+  move the rook to the edge file farthest from Black's
   king's file - Then after any Black move, continue with 2.R1.
 - **2.R3 Evade rook.** *  If Black's king attacks the rook (it does not matter
-  whether our own king guards it or not), move the rook along its rank to the
+  whether our own king guards it or not), move the rook to the
   edge file farthest from Black's king's file - Then after any Black move,
   continue with 2.R1.
 - **2.R4 Check in king opposition.** * If the kings stand in opposition, move
@@ -220,7 +220,7 @@ make a move.
 - **2.R6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.R1.
-- **2.R7 Rook waiting move.** * Move the rook along its rank to the edge file farthest from
+- **2.R7 Rook waiting move.** * Move the rook to the edge file farthest from
   Black's king's file. If it is already on that file, move it one square
   inward instead - Then after any Black move, continue with 2.R1.
 
@@ -230,10 +230,10 @@ make a move.
   possible - Then after any Black move, continue with 2.F1.
 - **2.F2 Tightening square attacked.** * If Black's king is a knight's move
   from the rook and there is one file between them,
-  move the rook along its file to the edge rank farthest from Black's
+  move the rook to the edge rank farthest from Black's
   king's rank - Then after any Black move, continue with 2.F1.
 - **2.F3 Evade rook.** *  If Black's king attacks the rook (it does not matter
-  whether our own king guards it or not), move the rook along its file to the
+  whether our own king guards it or not), move the rook to the
   edge rank farthest from Black's king's rank - Then after any Black move,
   continue with 2.F1.
 - **2.F4 Check in king opposition.** * If the kings stand in opposition, move
@@ -250,7 +250,7 @@ make a move.
 - **2.F6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.F1.
-- **2.F7 Rook waiting move.** * Move the rook along its file to the edge rank farthest from
+- **2.F7 Rook waiting move.** * Move the rook to the edge rank farthest from
   Black's king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with 2.F1.
 
@@ -262,7 +262,7 @@ Follow the steps for your playing direction.
 
 Perform this two-move manoeuvre:
 
-1. **Rook waiting move.** Move the rook along its rank to the edge file farthest
+1. **Rook waiting move.** Move the rook to the edge file farthest
    from Black's king's file. If it is already on that file, move it one
    square inward instead. *
 2. **File mate.** After Black's reply, move the rook onto
@@ -272,7 +272,7 @@ Perform this two-move manoeuvre:
 
 Perform this two-move manoeuvre:
 
-1. **Rook waiting move.** Move the rook along its file to the edge rank farthest
+1. **Rook waiting move.** Move the rook to the edge rank farthest
    from Black's king's rank. If it is already on that rank, move it one
    square inward instead. *
 2. **Rank mate.** After Black's reply, move the rook onto

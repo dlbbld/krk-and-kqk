@@ -295,7 +295,7 @@ Follow A if the kings share a file; follow B if the kings share a rank.
 If the rook is on the kings' file or an adjacent file, perform this
 three-move manoeuvre:
 
-1. **Prepare rook waiting move.** Move the rook along its rank to file c if
+1. **Prepare rook waiting move.** Move the rook to file c if
    the kings are on file a, or to file f if the kings are on file h. *
 2. **Rook waiting move.** After Black's reply, move the rook one square along its
    file farther from Black's king's rank. If that would leave the board, move
@@ -313,7 +313,7 @@ Otherwise:
 If the rook is on the kings' rank or an adjacent rank, perform this
 three-move manoeuvre:
 
-1. **Prepare rook waiting move.** Move the rook along its file to rank 3 if
+1. **Prepare rook waiting move.** Move the rook to rank 3 if
    the kings are on rank 1, or to rank 6 if the kings are on rank 8. *
 2. **Rook waiting move.** After Black's reply, move the rook one square along its
    rank farther from Black's king's file. If that would leave the board, move
