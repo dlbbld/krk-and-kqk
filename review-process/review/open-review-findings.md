@@ -8,29 +8,23 @@ Working document, started 2026-11-29. It lists the weighty findings of the last 
 
 Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](../../decisions/gemini-krk-half-review-2026-11-18.md) · [instructions](../../docs/methods/krk-half-board-method.md)
 
-### King approach square (2.R6 and 2.F6)
-
-- **Finding.** Both reviewers found the king approach square hard to construct. It is built in two steps and determined anew on every turn.
-- **Daniel, 2026-11-29.** He agrees that it is difficult to play. From far the exact square may not matter yet. His idea: from far, move our king towards Black's king's file, and step diagonally only when it enters the rank next to the rook's rank. That would be two rules in place of one. The king approach is a core element of the method, and the method book should give it much more weight; that task is in the task list.
-- **Example (rank play).** From `8/5k2/R7/8/8/8/8/1K6 w - - 0 1` the method plays the line below. The program plays the same moves.
-
-  | White | Black | King approach square after Black's move |
-  | --- | --- | --- |
-  | Start: Kb1, Ra6 against Kf7 | | e5 |
-  | 1.Kc2 | Ke7 | d5 |
-  | 2.Kd3 | Kd7 | e5 |
-  | 3.Ke4 | Kc7 | d5 |
-  | 4.Kd5 | | reached |
-
-  The square changes sides each time Black's king crosses between files d and e. In this game the zigzag costs no move: Kc2, Kd3, Kd4, Kd5 also takes four.
-- **Not measured.** Daniel's idea.
-
 ### Check with mate trap (2.R5 and 2.F5)
 
 - **Finding.** Gemini counted four conditions to check at once, with fixed file letters. Both reviewers predicted mistakes around the check and its second move.
 - **Daniel, 2026-11-29.** The rule stays. The wording is complicated, but the rule is easier to play than it reads.
 - **Recorded figures.** Without the rule the longest game is 47 White moves in place of 37, and the mean is 21.98 in place of 18.14.
-- **Open.** Whether the wording can be made simpler.
+- **Daniel, 2026-11-30.** The wording can be improved. “Black's king is two ranks from our king with the rook on the rank between them” is complicated. In rank play the three pieces simply stand on three neighbouring ranks. And when 2.R5 is reached, Black's king must already be on the rank next to the rook, because otherwise an earlier rule applies; so the rule could say only that our king is on the rank next to the rook.
+- **Measured, 2026-11-30.** Daniel's statement holds. Counted per state and playing direction, rules 2.R5 to 2.R7 are reached in 52,800 cases, and Black's king is on the rank next to the rook's rank in all of them. File play gives the same figures.
+
+  | Condition of 2.R5 | Cases where 2.R5 is played | Cases wrongly included |
+  | --- | ---: | ---: |
+  | As written | 880 | 0 |
+  | Depth greater than two, our king on the rank next to the rook's rank, the file condition | 880 | 0 |
+  | The same without “depth greater than two” | 880 | 168 |
+  | Depth greater than two and the file condition only | 880 | 2,080 |
+
+  Because Black's king is on the rank next to the rook, “depth greater than two” says the same as “Black's king is not on the edge rank”.
+- **Open.** Which wording to adopt.
 
 ### Finding the smallest half cage (1.1)
 
@@ -38,14 +32,6 @@ Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](
 - **Daniel, 2026-11-29.** A human finds the smallest cage easily by looking at the board.
 - **Fact.** At most one rook move makes the smallest rank cage and at most one makes the smallest file cage. The instructions say so only in the explanations.
 - **Open.** Whether the rule or a note should help the player find the move.
-
-### Load of phase two
-
-- **Finding.** Gemini rated the load of phase two “Very High to Overwhelming”, Grok “High”.
-- **Daniel, 2026-11-29.** He agrees. Can phase two be divided into two phases? He does not know yet.
-- **Done.** The sentence about an average club player is removed from the introductions of all three article methods.
-- **Done, 2026-11-30.** Daniel: the two-move manoeuvre after the check with mate trap is played only once, so it should not stand among the rules that are read again and again. It now has its own section “Trap mate” after phase two, with the steps for rank play and for file play; 2.R5 and 2.F5 end with “Otherwise perform the trap mate.” No move changes. Daniel chose the name: the check sets the trap, and the trap mate follows once Black's king is in it.
-- **Open.** Whether phase two can be divided further.
 
 ## KRK quarter-board
 
