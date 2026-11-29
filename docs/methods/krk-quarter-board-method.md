@@ -26,7 +26,7 @@ Playing instructions.
 4. Build the target cage and mate.
 
 **Note:** Once our king and rook are connected, they stay connected, except
-during the rare corner start mating manoeuvre and on the mating move of phase five.
+during the rare corner start mate and on the mating move of phase five.
 
 ## Definitions
 
@@ -103,7 +103,7 @@ its purpose. The headings add no instruction.
 
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
-The numbered steps in 3.2, 5.R2, 5.F2 and the rare corner start mating manoeuvre are the
+The numbered steps in 3.2, 5.R2, 5.F2 and the rare corner start mate are the
 moves of a manoeuvre.
 
 Start with the first phase. Enter it only if its entry condition holds;
@@ -145,7 +145,7 @@ says so in its exit state. It adds no check for the player.
 
 **Exit state:** our king and rook connected, or checkmate.
 - **1.1 Rare corner start.** If Black's king is in a corner and the kings
-  are in opposition, perform the rare corner start mating manoeuvre.
+  are in opposition, perform the rare corner start mate.
 - **1.2 Connect with a valid quarter cage.** If the rook can move to a square guarded by
   our king so that there is a valid quarter cage, do so - Then after any Black
   move, proceed to phase three.
@@ -163,7 +163,7 @@ says so in its exit state. It adds no check for the player.
 
 **Exit state:** a valid quarter cage, or checkmate.
 - **2.1 Rare corner start.** If Black's king is in a corner and the kings
-  are in opposition, perform the rare corner start mating manoeuvre.
+  are in opposition, perform the rare corner start mate.
 - **2.2 Build a valid quarter cage.** If the rook can move to a square guarded by our king
   which builds a valid quarter cage, do so - Then after any Black move, proceed to phase
   three.
@@ -286,7 +286,7 @@ same two lock squares and the target cage they define throughout the phase.
   2. **File mate.** After Black's reply, move the rook along its rank onto Black's
      king's file. That is mate. *
 
-### Rare corner start mating manoeuvre
+### Rare corner start mate
 
 Follow A if the kings share a file; follow B if the kings share a rank.
 
@@ -357,14 +357,14 @@ is one square next to our king, so the rook stays guarded.
 A quarter cage of two times two squares is invalid and does not qualify as
 an ordinary one-line quarter cage. With our king a3, rook b2 and Black's king
 a1, the pieces are connected but their quarter cage is invalid. Phase two's
-2.1 starts the rare corner start mating manoeuvre. Moving our king to b3 instead would stalemate Black.
+2.1 starts the rare corner start mate. Moving our king to b3 instead would stalemate Black.
 
-An invalid quarter cage does not itself trigger the rare corner start mating manoeuvre: 1.1 and 2.1 still use
+An invalid quarter cage does not itself trigger the rare corner start mate: 1.1 and 2.1 still use
 their stated corner-opposition condition. With our king b3, rook b2 and Black's
 king a1, that condition does not hold. 2.2 permits Rc2, building the target
 cage; after ...Kb1, 5.R2 finishes with Rc3 Ka1 Rc1#.
 
-### The rare corner start mating manoeuvre
+### The rare corner start mate
 
 Rules 1.1 and 2.1 recognize corner opposition and call the same explicit
 rook-move procedure. This is not a phase, so phases still go forward only.
@@ -390,7 +390,7 @@ No general mate-in-two or mate-in-three solving skill is assumed.
 ### Phase one: connect king and rook
 
 **Information:** Ordinary connection takes at most two White moves, using
-the rook. 1.1 instead starts the separate rare corner start mating manoeuvre, which the rook
+the rook. 1.1 instead starts the separate rare corner start mate, which the rook
 performs.
 
 After 1.2 our king guards the rook and there is a valid quarter cage,
@@ -416,7 +416,7 @@ the pieces are connected and phase two's 2.1 supplies its own corner check.
 ### Phase two: build a valid quarter cage
 
 **Information:** This phase takes at most four White moves. Only the rook
-moves. 2.1 starts the separate rare corner start mating manoeuvre.
+moves. 2.1 starts the separate rare corner start mate.
 
 When 2.3 is reached, our king and rook share a rank or file. Black's reply can
 complete a valid quarter cage: with our king b1 and rook a1 against Black d2,
@@ -513,7 +513,7 @@ before mating.
 
 White king c1, rook d1, Black king a2. 2.3 permits the rook to step to d2.
 After Black enters a1, 2.1 applies: our king is c1 and Black's king is a1.
-Perform the rare corner start mating manoeuvre.
+Perform the rare corner start mate.
 
 [FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
 
@@ -521,7 +521,7 @@ Perform the rare corner start mating manoeuvre.
 
 White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
 still unconnected after this 1.4 move, but our king is now in corner opposition.
-1.1 applies: perform the rare corner start mating manoeuvre. Skipping 1.1 would permit **2. Rb2**, which
+1.1 applies: perform the rare corner start mate. Skipping 1.1 would permit **2. Rb2**, which
 stalemates Black; this is why 1.4 continues with 1.1.
 
 ### 3.4 when Black guards the king shrink target
@@ -581,7 +581,7 @@ permitted White choice and legal Black reply. They are not optimal-mate
 lengths or measurements of human play.
 
 The [verification methodology](../verification-methodology.md) describes the
-quarter-board checks of complete candidate sets, the rare corner start mating manoeuvre's remembered
+quarter-board checks of complete candidate sets, the rare corner start mate's remembered
 sequence step, 3.2's pending rook step, phase exits and the direct mate after a waiting
 move. This explanation gives the plan and crucial cases, not a separate
 formal proof. The companion's examples illustrate the procedure.

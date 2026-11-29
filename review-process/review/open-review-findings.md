@@ -139,13 +139,13 @@ Each further restart can cost three moves: 42, 45, 48, then 51 with four restart
 | What was forgotten | States | Result |
 | --- | ---: | --- |
 | The rook step of 3.2 | 1,392 | same move |
-| The rare corner start mating manoeuvre, same move | 48 | same move |
-| The rare corner start mating manoeuvre, other move | 56 | longer by up to 22: Kf8, Rd6 against Kh7, 2 moves, 24 after a fresh reading |
+| The rare corner start mate, same move | 48 | same move |
+| The rare corner start mate, other move | 56 | longer by up to 22: Kf8, Rd6 against Kh7, 2 moves, 24 after a fresh reading |
 | The mating move of 5.R2 or 5.F2 | 8 | longer by 2 |
 
-Each restart can cost two moves: 38, 40, 42, up to 50 with seven restarts and 52 with eight. Example of the repetition: Kf8, Rb8 against Kh8. **1.Rb6** (rare corner start mating manoeuvre, step 1) **Kh7**, and a fresh reading permits **2.Rb8** (1.4 Prepare the connection) **Kh8**, the starting position.
+Each restart can cost two moves: 38, 40, 42, up to 50 with seven restarts and 52 with eight. Example of the repetition: Kf8, Rb8 against Kh8. **1.Rb6** (rare corner start mate, step 1) **Kh7**, and a fresh reading permits **2.Rb8** (1.4 Prepare the connection) **Kh8**, the starting position.
 
-**In the books since 2026-11-29.** Each island book closes with “If you lose your place”: go back to any earlier part of the playing guide or read it from the top, but never in the middle of a manoeuvre, and in the half-board method keep the cage direction. The quarter-board instructions and book now say “rare corner start mating manoeuvre” where they said “corner mating task” and “rare corner start”, and rules 1.1 and 2.1 are named “Rare corner start”; in the half-board instructions phase zero is “rare corner start” and rules 0.1 and 0.2 are “Kings sharing a file” and “Kings sharing a rank”. The program, the paper, the proof notes, the companions, the example games and the checkers that read these names still use the earlier ones. The figures in those tips are the ones above. They are not recorded as evidence, and the Knight Follow figures come from the program with the earlier phase-one rules, while its book already describes the new ones.
+**In the books since 2026-11-29.** Each island book closes with “If you lose your place”: go back to any earlier part of the playing guide or read it from the top, but never in the middle of a manoeuvre, and in the half-board method keep the cage direction. The quarter-board instructions and book now say “rare corner start mate” where they said “corner mating task” and “rare corner start”, and rules 1.1 and 2.1 are named “Rare corner start”; in the half-board instructions phase zero is “rare corner start” and rules 0.1 and 0.2 are “Kings sharing a file” and “Kings sharing a rank”. The program, the paper, the proof notes, the companions, the example games and the checkers that read these names still use the earlier ones. The figures in those tips are the ones above. They are not recorded as evidence, and the Knight Follow figures come from the program with the earlier phase-one rules, while its book already describes the new ones.
 
 ## Not yet discussed with Daniel
 
