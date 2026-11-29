@@ -78,7 +78,7 @@ Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemin
 
 From Claude's reading of the reviews at commit `cb89e6af`. Not rechecked against later changes to the instructions.
 
-- **KRK quarter-board.** The counting in step 1 of the corner mating task. “Attacked by Black's king” is not defined, while the explanations also say that Black guards a square.
+- **KRK quarter-board.** “Attacked by Black's king” is not defined, while the explanations also say that Black guards a square.
 - **KQK Knight Follow.** The search that precedes rule 1.2. The remembered point at which play resumes. “Build” is not defined. The exit state of phase two has a second “in which”.
 - **KQK Knight Follow, two measurements by Claude.** Both are isolated experiments, not adopted and not recorded.
 

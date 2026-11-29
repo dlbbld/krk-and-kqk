@@ -292,8 +292,8 @@ Follow A if the kings share a file; follow B if the kings share a rank.
 If the rook is on the kings' file or an adjacent file, perform this
 three-move manoeuvre:
 
-1. **Prepare rook waiting move.** Move the rook along its rank to the file two
-   files away from the kings' edge file. *
+1. **Prepare rook waiting move.** Move the rook along its rank to file c if
+   the kings are on file a, or to file f if the kings are on file h. *
 2. **Rook waiting move.** After Black's reply, move the rook one square along its
    file farther from Black's king's rank. If that would leave the board, move
    it one square the other way instead. *
@@ -310,8 +310,8 @@ Otherwise:
 If the rook is on the kings' rank or an adjacent rank, perform this
 three-move manoeuvre:
 
-1. **Prepare rook waiting move.** Move the rook along its file to the rank two
-   ranks away from the kings' edge rank. *
+1. **Prepare rook waiting move.** Move the rook along its file to rank 3 if
+   the kings are on rank 1, or to rank 6 if the kings are on rank 8. *
 2. **Rook waiting move.** After Black's reply, move the rook one square along its
    rank farther from Black's king's file. If that would leave the board, move
    it one square the other way instead. *
@@ -368,9 +368,9 @@ rook-move procedure. This is not a phase, so phases still go forward only.
 The task ends the game; it never returns to valid quarter cage building.
 
 Our king remains fixed. If the rook is on or next to the kings' edge line,
-the first move puts it two lines away from that edge line, the second is a
-waiting move and
-the third mates. Black has only one reply after each of the first two moves:
+the first move puts it on file c or f, or on rank 3 or 6, two lines away from
+that edge line. The second is a waiting move and the third mates. Black has
+only one reply after each of the first two moves:
 leave the corner, then return to it. If the rook already stands farther
 away, it mates immediately by moving onto Black's king's edge rank or file.
 
