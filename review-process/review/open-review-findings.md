@@ -44,7 +44,7 @@ Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](
 - **Finding.** Gemini rated the load of phase two “Very High to Overwhelming”, Grok “High”.
 - **Daniel, 2026-11-29.** He agrees. Can phase two be divided into two phases? He does not know yet.
 - **Done.** The sentence about an average club player is removed from the introductions of all three article methods.
-- **Done, 2026-11-30.** Daniel: the two-move manoeuvre after the check with mate trap is played only once, so it should not stand among the rules that are read again and again. It now has its own section “Mate trap” after phase two, with the steps for rank play and for file play; 2.R5 and 2.F5 end with “Otherwise perform the mate trap.” No move changes. The section name is Claude's choice and not yet confirmed by Daniel.
+- **Done, 2026-11-30.** Daniel: the two-move manoeuvre after the check with mate trap is played only once, so it should not stand among the rules that are read again and again. It now has its own section “Trap mate” after phase two, with the steps for rank play and for file play; 2.R5 and 2.F5 end with “Otherwise perform the trap mate.” No move changes. Daniel chose the name: the check sets the trap, and the trap mate follows once Black's king is in it.
 - **Open.** Whether phase two can be divided further.
 
 ## KRK quarter-board
