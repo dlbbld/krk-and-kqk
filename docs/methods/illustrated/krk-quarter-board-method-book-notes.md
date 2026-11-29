@@ -14,7 +14,7 @@ Open the HTML locally in a browser. Read the main lessons and bookmarks, leaving
 
 | Decision | Question to test at the board |
 | --- | --- |
-| Starting from loose pieces | Could you distinguish connecting the rook from building a valid cage? Can you tell when the very rare corner start takes priority, including after Black replies to a preparation move? |
+| Starting from loose pieces | Could you distinguish connecting the rook from building a valid cage? Can you tell when the rare corner mating manoeuvre takes priority, including after Black replies to a preparation move? |
 | Shrinking the rectangle | Can you count the walls in its size and find the smallest guarded direct shrink? When the king can step onto a target, can you explain why it may enter the old cage, what rook move is then due and why that move works after each legal reply? |
 | When the cage cannot shrink yet | Can you distinguish the king’s wait beside an attacked target from an approach when neither target is reachable? Do the solid and dashed green rings help you see the choices the text permits? |
 | Reaching one line | Can you recognize the transition from reduction to preparing the finish? Can you find both plum lock squares and choose which piece to move when a tempting step would leave the rook unguarded? Try this on an edge rank and on an edge file. Both belong to the same method. |

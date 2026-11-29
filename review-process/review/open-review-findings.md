@@ -120,6 +120,7 @@ Daniel asked on 2026-11-29 what a player loses who forgets the place and reads t
 | Restarts at the worst moments that still stay within 50 moves | any number | 3 (48 moves) | 7 (50 moves) |
 | Reading from the top on every move | mates, longest 31 | can repeat a position | can repeat a position |
 | Reading from the top at any moment and any number of times, but never inside a manoeuvre | mates, longest 31 | mates, longest 40 | mates, longest 36 |
+| Going back to any earlier phase at any moment and any number of times, never inside a manoeuvre, half-board direction kept in mind | mates, longest 31 | mates, longest 37, same moves | mates, longest 36, same moves |
 
 **KRK half-board, where a restart costs moves.**
 
@@ -138,13 +139,13 @@ Each further restart can cost three moves: 42, 45, 48, then 51 with four restart
 | What was forgotten | States | Result |
 | --- | ---: | --- |
 | The rook step of 3.2 | 1,392 | same move |
-| The corner mating task, same move | 48 | same move |
-| The corner mating task, other move | 56 | longer by up to 22: Kf8, Rd6 against Kh7, 2 moves, 24 after a fresh reading |
+| The corner mating manoeuvre, same move | 48 | same move |
+| The corner mating manoeuvre, other move | 56 | longer by up to 22: Kf8, Rd6 against Kh7, 2 moves, 24 after a fresh reading |
 | The mating move of 5.R2 or 5.F2 | 8 | longer by 2 |
 
-Each restart can cost two moves: 38, 40, 42, up to 50 with seven restarts and 52 with eight. Example of the repetition: Kf8, Rb8 against Kh8. **1.Rb6** (corner mating task, step 1) **Kh7**, and a fresh reading permits **2.Rb8** (1.4 Prepare the connection) **Kh8**, the starting position.
+Each restart can cost two moves: 38, 40, 42, up to 50 with seven restarts and 52 with eight. Example of the repetition: Kf8, Rb8 against Kh8. **1.Rb6** (corner mating manoeuvre, step 1) **Kh7**, and a fresh reading permits **2.Rb8** (1.4 Prepare the connection) **Kh8**, the starting position.
 
-**In the books since 2026-11-29.** Each island book closes with “If you lose your place”: read the playing guide from the top, but never in the middle of a manoeuvre. The figures in those tips are the ones above. They are not recorded as evidence, and the Knight Follow figures come from the program with the earlier phase-one rules, while its book already describes the new ones.
+**In the books since 2026-11-29.** Each island book closes with “If you lose your place”: go back to any earlier part of the playing guide or read it from the top, but never in the middle of a manoeuvre, and in the half-board method keep the cage direction. The quarter-board instructions and book now say “corner mating manoeuvre” where they said “corner mating task” and “rare corner start”; the program, the paper, the proof notes, the companion builder and the checkers that read the heading still use the earlier name. The figures in those tips are the ones above. They are not recorded as evidence, and the Knight Follow figures come from the program with the earlier phase-one rules, while its book already describes the new ones.
 
 ## Not yet discussed with Daniel
 
