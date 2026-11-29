@@ -33,9 +33,24 @@ Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemin
   | Largest difference | 26 moves | 15 moves |
 
   Largest difference in 1.4: Kc2, Re4 against Ka3, where Rc4 mates within 5 moves and Re1 can take 31. In 2.3: Kb2, Rb1 against Ka4, where Rc1 mates within 17 moves and Ra1+ can take 32.
-- **Measured hints for 2.3.** “The square that gives no check” picks the worse move in 368 positions and the better one in 352. “Towards the centre” decides 456 of the 1,080 two-move positions and is right in 448 of them.
+- **Measured hints, 2026-11-30.** “Loss” is the longest game after the worst move the hint still permits, minus the longest game after the best permitted move, averaged over all states where the rule is played. “Right” and “wrong” count the states where the choice matters: the hint keeps only best moves, or only worst ones.
+
+  | Rule and hint | Mean loss | Largest loss | Right | Wrong |
+  | --- | ---: | ---: | ---: | ---: |
+  | 2.3, no hint | 5.93 | 15 | | |
+  | 2.3, the square nearer the middle of the board | 0.01 | 1 | 1,072 of 1,080 | 8 |
+  | 2.3, the square that gives no check | 3.54 | 15 | 352 | 368 |
+  | 1.4, no hint | 6.46 | 26 | | |
+  | 1.4, the smallest block between the rook's new square and Black's corner | 1.16 | 19 | 44,356 of 64,588 | 4,856 |
+  | 1.4, the same block by files plus ranks | 1.42 | 21 | 41,972 | 4,368 |
+  | 1.4, the rook nearest to Black's king, not on its rank or file | 3.16 | 23 | 21,756 | 2,900 |
+  | 1.4, the shortest rook move | 3.85 | 23 | 16,380 | 14,560 |
+
+  In 2.3 the two squares lie on either side of the line our king and rook share. “Nearer the middle” compares them along the direction of the step: with Kb2 and Rb1 the squares are a1 and c1, and c1 is nearer the middle. The eight exceptions cost one move each, for example Kd3, Rd4 against Kc1: Rc4+ mates within 10, Re4 within 11. An earlier note here said “towards the centre” decides only 456 positions; that measured the distance to the centre in both directions at once and is superseded.
+
+  In 1.4 a square on Black's king's rank or file counts as the largest block. The block ignores where our king stands. No tested hint is right throughout: with Kc1 and Ra3 against Ke1 the smallest block is Rd3, which can take 29 moves, while Ra2 mates within 10.
 - **Recorded.** The [potential improvements record](../../decisions/experiments-not-adopted-2026-11-23-to-25.md) holds the measured tie-breaks. For 1.4, preferring the smallest rectangle brings the mean from 24.91 to 22.69.
-- **Claude's view.** 2.3 should stay free. In 1.4 the rule should stay free too; the question is whether a non-binding note tells the player which square is usually better.
+- **Claude's view, 2026-11-30.** For 2.3 there is a general rule: the square nearer the middle of the board. For 1.4 there is none; the smallest block is the best simple hint and still fails in about one state in thirteen.
 
 ### Smallest valid quarter cage in 3.1
 
