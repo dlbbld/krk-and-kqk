@@ -4,17 +4,6 @@ Working document, started 2026-11-29. It lists the weighty findings of the last 
 
 "Measured" means a one-off calculation on the program's exported graph, runtime source identity `188249e2f85ea5e6`. These figures are not recorded as evidence.
 
-## KRK half-board
-
-Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](../../decisions/gemini-krk-half-review-2026-11-18.md) · [instructions](../../docs/methods/krk-half-board-method.md)
-
-### Finding the smallest half cage (1.1)
-
-- **Finding.** Gemini rated the search “Moderate to High”: up to 14 rook squares, each checked for attack or guard and for the depth it leaves. Grok called the depth comparison “a real calculation”.
-- **Daniel, 2026-11-29.** A human finds the smallest cage easily by looking at the board.
-- **Fact.** At most one rook move makes the smallest rank cage and at most one makes the smallest file cage. The instructions say so only in the explanations.
-- **Open.** Whether the rule or a note should help the player find the move.
-
 ## KQK Knight Follow
 
 Reviews: [Grok](../../decisions/grok-kqk-knight-follow-review-2026-11-26.md) · [Gemini](../../decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) · [instructions](../../docs/methods/kqk-knight-follow-method.md)
