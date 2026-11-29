@@ -177,7 +177,7 @@ quarter cage, or 2.1 or 2.2 supplies the move.
 
 **Exit state:** a one-line quarter cage.
 
-Before checking rules 3.2-3.4, determine the king shrink targets from the
+Before checking rules 3.2 and 3.3, determine the king shrink targets from the
 rook's current square.
 
 - **3.1 Shrink.** * If the rook can move to a square guarded by our king which
@@ -196,22 +196,13 @@ rook's current square.
   Immediately after moving the rook, check whether there is a one-line quarter
   cage. If so, proceed to phase four after Black's reply. Otherwise, continue
   with 3.1 after Black's reply.
-- **3.3 King waiting move.** * If our king is at king distance one from a king shrink
-  target but cannot move onto it because Black's king attacks it:
-
-  - If our king is on the rook's file, move our king along its rank onto
-    Black's king's file.
-  - Otherwise, if the kings share a file, move our king along its rank onto
-    the rook's file, guarding the rook.
-  - Otherwise, if our king is on the rook's rank, move our king along its
-    file onto Black's king's rank.
-  - Otherwise, move our king along its file onto the rook's rank, guarding
-    the rook.
-
-  Then after any Black move, continue with 3.1.
-- **3.4 Approach.** Move our king along its rank onto the rook's file, or along
+- **3.3 Approach.** If our king is at king distance two from both king shrink
+  targets, move our king along its rank onto the rook's file, or along
   its file onto the rook's rank. Either move may be chosen. Then after any
   Black move, continue with 3.1.
+- **3.4 King waiting move.** * If the kings are in opposition, move our king
+  out of opposition to the square next to the rook. Otherwise, move our king
+  into opposition. Then after any Black move, continue with 3.1.
 
 ### Phase four: build the target cage
 
@@ -453,13 +444,19 @@ do not restart phase two. Across Black's reply, the only thing to remember is
 that this rook step is still to be played; its direction is read from the
 current position.
 
-If Black attacks the nearby target, 3.3 moves our king aside while guarding
-the rook. Otherwise 3.4 moves our king orthogonally. In 3.4, both king shrink
-targets are two king moves away; either of the two guarded orthogonal
-steps brings our king closer to one of them.
+In 3.3, both king shrink targets are two king moves away. Our king is then
+diagonally next to the rook, and either of the two guarded orthogonal steps
+brings it next to one of them.
 
-In phases three to five, each White turn offers exactly one move except 3.4,
-which offers two. Either 3.4 move may be chosen.
+3.4 is reached when our king is next to a king shrink target that Black's
+king attacks. Black's king is then diagonally next to the rook. If the kings
+are in opposition, that target lies between them, and our king steps aside
+while guarding the rook. Only one such square exists: the other square next
+to the rook within reach is the attacked target. If the kings are not in
+opposition, exactly one king move takes the opposition.
+
+In phases three to five, each White turn offers exactly one move except 3.3,
+which offers two. Either 3.3 move may be chosen.
 
 ### Phase four: build the target cage
 
@@ -524,17 +521,23 @@ still unconnected after this 1.4 move, but our king is now in corner opposition.
 1.1 applies: perform the corner mating task. Skipping 1.1 would permit **2. Rb2**, which
 stalemates Black; this is why 1.4 continues with 1.1.
 
-### 3.3 when Black guards the king shrink target
+### 3.4 when Black guards the king shrink target
 
 White king e5, rook d4, Black king e3. The nearer king shrink target, e4, lies
-between the kings. Black guards it, so our king cannot move there. Play
-**1.Kd5**, keeping the rook guarded and remaining at king distance one from e4.
+between the kings. Black guards it, so our king cannot move there. The kings
+are in opposition. Play **1.Kd5**, out of opposition to the square next to the
+rook. Our king keeps the rook guarded and remains at king distance one from e4.
 
 - **1...Ke2 2.Ke4 Kf2 3.Rd3:** 3.2's king step reaches the king shrink target;
   its rook step restores the smaller valid quarter cage.
 - **1...Kf3 2.Re4:** 3.1 can shrink the valid quarter cage with the rook instead.
 
 [FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].
+
+With our king on d5 instead, the kings are not in opposition. 3.4 plays
+**1.Ke5**, the only move into opposition.
+
+[FEN "8/8/8/3K4/3R4/4k3/8/8 w - - 0 1"].
 
 ### Finishing a one-rank quarter cage at a1
 
