@@ -74,12 +74,40 @@ Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemin
 - **Measured.** Daniel's statement holds. 3.1 is played at 6,720 positions. It always permits exactly one move. The rook moves one square in 4,320 positions and two squares in 2,400, always to a square our king guards.
 - **In the explanations now.** A shrink that keeps the same corner is possible along one line only; move as far as possible along it; a guarded square may be one or two squares away.
 
+## KQK Knight Follow
+
+Reviews: [Grok](../../decisions/grok-kqk-knight-follow-review-2026-11-26.md) · [Gemini](../../decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) · [instructions](../../docs/methods/kqk-knight-follow-method.md)
+
+### Remembering where to resume
+
+- **Finding.** Grok: the only fact to remember between moves is one pointer, enter a phase or resume at a rule. A player who forgets it and starts again at phase zero will sometimes play another rule. Gemini: “continue with” resumes at a rule, “proceed to” checks a phase's entry condition.
+- **Daniel, 2026-11-29.** The instructions say often enough that phases go forward only. What does a player lose who starts again at an earlier phase? Measure it.
+- **Measured, isolated experiment.** On the program as it is, which still follows the phase-one and phase-four rules from before 2026-11-28. Play reaches 195,172 combinations of position and remembered place. In 144,508 of them a fresh reading from phase zero gives the same place. The other 50,664:
+
+  | A fresh reading from phase zero | States | |
+  | --- | ---: | --- |
+  | permits the same moves | 50,120 | in 14,504 of them under another rule name, 2.1 where the method says 3.4 Follow |
+  | permits other moves, same longest game | 8 | |
+  | is one move longer | 408 | Black's king has stepped into a corner in phase three: the method plays 3.1 Corner finish, the fresh reading plays 2.2 |
+  | is shorter, by up to 4 moves | 128 | the fresh reading finds the 0.1 corner mate |
+  | loses the mate | 0 | |
+
+  Example of the one move: Ka1, Qe3 against Kh1. The method plays Qe2 under 3.1 and mates within 7 moves. A fresh reading permits Qd2, Qe2 or Qg5 under 2.2 and can take 8.
+- **Measured, whole games.** The longest game stays 31 in every case below, and no start loses the mate.
+
+  | Player | Longest | Mean | Starts longer | Starts shorter |
+  | --- | ---: | ---: | ---: | ---: |
+  | follows the method | 31 | 14.382788496 | | |
+  | starts again once, at any moment, from phase zero, one, two or three | 31 | | | |
+  | reads from phase zero on every move | 31 | 14.370277078 | 0 | 1,280 |
+  | follows or reads from phase zero, the worse of the two on every move | 31 | 14.382788496 | 0 | 0 |
+
 ## Not yet discussed with Daniel
 
 From Claude's reading of the reviews at commit `cb89e6af`. Not rechecked against later changes to the instructions.
 
 - **KRK quarter-board.** The explanations say twice that Black “guards” a king shrink target, where the instructions otherwise say that Black's king attacks a square.
-- **KQK Knight Follow.** The search that precedes rule 1.2. The remembered point at which play resumes. “Build” is not defined. The exit state of phase two has a second “in which”.
+- **KQK Knight Follow.** The search that precedes rule 1.2. “Build” is not defined. The exit state of phase two has a second “in which”.
 - **KQK Knight Follow, two measurements by Claude.** Both are isolated experiments, not adopted and not recorded.
 
   | Experiment | Longest | Mean | Starts that get shorter |
