@@ -40,6 +40,9 @@ Use the greater number; if they are equal, use that value.
 **Square guarded by our king.** A square next to our king, including
 diagonally.
 
+**Square attacked by Black's king.** A square next to Black's king, including
+diagonally.
+
 **Connected.** Our rook is on a square guarded by our king.
 
 ### Quarter cages

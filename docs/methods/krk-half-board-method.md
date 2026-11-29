@@ -529,7 +529,7 @@ White may play **Rb1** or **Rd5**.
 
 **Example — 1.1: an attacked but guarded half cage square**
 
-The rook arrives on a square attacked by Black's king, but our king guards
+The rook arrives on a square that Black's king attacks, but our king guards
 it. 1.1 permits this because the rook cannot be captured.
 
 White king B1, White rook H1, Black king D2.

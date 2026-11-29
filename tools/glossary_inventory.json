@@ -65,11 +65,11 @@
       "attacked by Black's king"
     ],
     "methods": [
+      "krk-quarter",
       "kqk-knight-follow"
     ],
     "name": "Square attacked by Black's king",
-    "paragraphs": 1,
-    "group": "kqk"
+    "paragraphs": 1
   },
   {
     "id": "available",
