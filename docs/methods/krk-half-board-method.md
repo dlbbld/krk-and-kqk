@@ -210,12 +210,13 @@ make a move.
   the rook along its file onto Black's king's rank to check. A check on rank
   1 or rank 8 is mate. If the check is on another rank, then after any Black
   move, continue with 2.R1.
-- **2.R5 Check with mate trap.** * If the rank cage has depth greater than two,
-  Black's king is two ranks from our king with the rook on the rank between
-  them, and either our king is on file c with Black's king on file a or b, or our
-  king is on file f with Black's king on file g or h, move the rook along its file
-  onto Black's king's rank to check - Then after Black's reply, if we still have a rank
-  cage, continue with 2.R1. Otherwise perform the trap mate.
+- **2.R5 Check with mate trap.** * If our king, the rook and Black's king
+  stand on three neighbouring ranks with the rook on the middle one, the rank
+  cage has depth greater than two, and either our king is on file c with
+  Black's king on file a or b, or our king is on file f with Black's king on
+  file g or h, move the rook onto Black's king's rank to check - Then after
+  Black's reply, if we still have a rank cage, continue with 2.R1. Otherwise
+  perform the trap mate.
 - **2.R6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.R1.
@@ -239,12 +240,13 @@ make a move.
   the rook along its rank onto Black's king's file to check. A check on the
   a-file or h-file is mate. If the check is on another file, then after any
   Black move, continue with 2.F1.
-- **2.F5 Check with mate trap.** * If the file cage has depth greater than two,
-  Black's king is two files from our king with the rook on the file between
-  them, and either our king is on rank 3 with Black's king on rank 1 or 2, or our
-  king is on rank 6 with Black's king on rank 7 or 8, move the rook along its rank
-  onto Black's king's file to check - Then after Black's reply, if we still have a file
-  cage, continue with 2.F1. Otherwise perform the trap mate.
+- **2.F5 Check with mate trap.** * If our king, the rook and Black's king
+  stand on three neighbouring files with the rook on the middle one, the file
+  cage has depth greater than two, and either our king is on rank 3 with
+  Black's king on rank 1 or 2, or our king is on rank 6 with Black's king on
+  rank 7 or 8, move the rook onto Black's king's file to check - Then after
+  Black's reply, if we still have a file cage, continue with 2.F1. Otherwise
+  perform the trap mate.
 - **2.F6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.F1.
@@ -705,10 +707,11 @@ White plays **Ra8#**.
 
 #### 2.R5 — check with mate trap
 
-2.R5 applies when the rank cage has depth greater than two, Black's king is
-two ranks from our king with the rook's rank between them, and our king is on
-file c with Black's king on file a or b, or on file f with Black's king on file g or h. The
-rook checks on Black's king's rank.
+2.R5 applies when our king, the rook and Black's king stand on three
+neighbouring ranks with the rook on the middle one, the rank cage has depth
+greater than two, and our king is on file c with Black's king on file a or b,
+or on file f with Black's king on file g or h. The rook checks on Black's
+king's rank.
 
 With Kc3/Rh4 against Ka5, 2.R5 plays Rh5+. If Black retreats to rank 6, the
 rank cage has shrunk from depth five to four; resume with 2.R1. If Black
@@ -915,10 +918,11 @@ White plays **Rh1#**.
 
 #### 2.F5 — check with mate trap
 
-2.F5 applies when the file cage has depth greater than two, Black's king is
-two files from our king with the rook's file between them, and our king is on
-rank 3 with Black's king on rank 1 or 2, or on rank 6 with Black's king on rank 7 or 8. The
-rook checks on Black's king's file.
+2.F5 applies when our king, the rook and Black's king stand on three
+neighbouring files with the rook on the middle one, the file cage has depth
+greater than two, and our king is on rank 3 with Black's king on rank 1 or 2,
+or on rank 6 with Black's king on rank 7 or 8. The rook checks on Black's
+king's file.
 
 With Kc3/Rd8 against Ke1, 2.F5 plays Re8+. If Black retreats to file f, the
 file cage has shrunk from depth five to four; resume with 2.F1. If Black

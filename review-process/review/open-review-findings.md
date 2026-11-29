@@ -14,7 +14,7 @@ Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](
 - **Daniel, 2026-11-29.** The rule stays. The wording is complicated, but the rule is easier to play than it reads.
 - **Recorded figures.** Without the rule the longest game is 47 White moves in place of 37, and the mean is 21.98 in place of 18.14.
 - **Daniel, 2026-11-30.** The wording can be improved. “Black's king is two ranks from our king with the rook on the rank between them” is complicated. In rank play the three pieces simply stand on three neighbouring ranks. And when 2.R5 is reached, Black's king must already be on the rank next to the rook, because otherwise an earlier rule applies; so the rule could say only that our king is on the rank next to the rook.
-- **Measured, 2026-11-30.** Daniel's statement holds. Counted per state and playing direction, rules 2.R5 to 2.R7 are reached in 52,800 cases, and Black's king is on the rank next to the rook's rank in all of them. File play gives the same figures.
+- **Measured, 2026-11-30.** Daniel's statement holds. Counted per state and playing direction, rank and file play together, rules 2.R5 to 2.R7 and 2.F5 to 2.F7 are reached in 52,800 cases, 26,400 in each direction, and Black's king is on the rank (file) next to the rook's in all of them. The table counts both directions together; each has half.
 
   | Condition of 2.R5 | Cases where 2.R5 is played | Cases wrongly included |
   | --- | ---: | ---: |
@@ -24,7 +24,8 @@ Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](
   | Depth greater than two and the file condition only | 880 | 2,080 |
 
   Because Black's king is on the rank next to the rook, “depth greater than two” says the same as “Black's king is not on the edge rank”.
-- **Open.** Which wording to adopt.
+- **Done, 2026-11-30.** 2.R5 and 2.F5 now open with the picture: our king, the rook and Black's king stand on three neighbouring ranks (files) with the rook on the middle one. The move reads “move the rook onto Black's king's rank (file) to check”; the rook can reach that line only one way. No move changes.
+- **Open.** Whether “depth greater than two” should become “Black's king is not on the edge rank”. Rules 2.R4 and 2.F4 still say “along its file” and “along its rank” for the same kind of check.
 
 ### Finding the smallest half cage (1.1)
 
