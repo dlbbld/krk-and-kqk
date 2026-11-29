@@ -8,28 +8,6 @@ Working document, started 2026-11-29. It lists the weighty findings of the last 
 
 Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](../../decisions/gemini-krk-half-review-2026-11-18.md) · [instructions](../../docs/methods/krk-half-board-method.md)
 
-### Check with mate trap (2.R5 and 2.F5)
-
-- **Finding.** Gemini counted four conditions to check at once, with fixed file letters. Both reviewers predicted mistakes around the check and its second move.
-- **Daniel, 2026-11-29.** The rule stays. The wording is complicated, but the rule is easier to play than it reads.
-- **Recorded figures.** Without the rule the longest game is 47 White moves in place of 37, and the mean is 21.98 in place of 18.14.
-- **Daniel, 2026-11-30.** The wording can be improved. “Black's king is two ranks from our king with the rook on the rank between them” is complicated. In rank play the three pieces simply stand on three neighbouring ranks. And when 2.R5 is reached, Black's king must already be on the rank next to the rook, because otherwise an earlier rule applies; so the rule could say only that our king is on the rank next to the rook.
-- **Measured, 2026-11-30.** Daniel's statement holds. Counted per state and playing direction, rank and file play together, rules 2.R5 to 2.R7 and 2.F5 to 2.F7 are reached in 52,800 cases, 26,400 in each direction, and Black's king is on the rank (file) next to the rook's in all of them. The table counts both directions together; each has half.
-
-  | Condition of 2.R5 | Cases where 2.R5 is played | Cases wrongly included |
-  | --- | ---: | ---: |
-  | As written | 880 | 0 |
-  | Depth greater than two, our king on the rank next to the rook's rank, the file condition | 880 | 0 |
-  | The same without “depth greater than two” | 880 | 168 |
-  | Depth greater than two and the file condition only | 880 | 2,080 |
-
-  Because Black's king is on the rank next to the rook, “depth greater than two” says the same as “Black's king is not on the edge rank”.
-- **Done, 2026-11-30.** 2.R5 and 2.F5 now open with the picture: our king, the rook and Black's king stand on three neighbouring ranks (files) with the rook on the middle one. The move reads “move the rook onto Black's king's rank (file) to check”; the rook can reach that line only one way. No move changes.
-- **Done, 2026-11-30.** “The rank cage has depth greater than two” is now “Black's king is not on rank 1 or rank 8” (file play: “not on file a or file h”). Rules 2.R4 and 2.F4 use the short move as well. Measured per direction: rules 5 to 7 are reached in 26,400 cases, the new condition holds in exactly the 440 where rule 5 is played, and at rules 4 and 5 exactly one rook move reaches the line (1,004 and 440 cases).
-- **Done, 2026-11-30.** The twelve mating moves of the same kind use the short form too: the mating steps of half-board rules 0.1 and 0.2 and of the trap mate, quarter-board rules 5.R1 and 5.F1, the mating steps of 5.R2 and 5.F2, and the four mating moves of the rare corner start mate. In every state where one of them is played, exactly one rook move reaches the line, the program plays it, and it is mate.
-- **Done, 2026-11-30, on Codex's feedback.** Rook moves to a named file or rank no longer name the direction: “move the rook to file c”, “move the rook to the edge file farthest from Black's king's file”. Twelve places: step 1 of half-board rules 0.1 and 0.2, rules 2.R2, 2.R3, 2.R7, 2.F2, 2.F3 and 2.F7, step 1 of the trap mate in both directions, and step 1 of the quarter-board rare corner start mate in A and B. “If it is already on that file” stays. The direction stays where it selects the destination: every rook move of one square, and all king and queen moves. Checked in 31,968 half-board and 96 quarter-board states: exactly one rook move reaches the named line, and the program plays it.
-- **Open.** Nothing further; the entry can go once Daniel has seen the rule.
-
 ### Finding the smallest half cage (1.1)
 
 - **Finding.** Gemini rated the search “Moderate to High”: up to 14 rook squares, each checked for attack or guard and for the depth it leaves. Grok called the depth comparison “a real calculation”.
