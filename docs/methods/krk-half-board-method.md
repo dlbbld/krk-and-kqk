@@ -11,8 +11,6 @@ and however Black replies.
 
 The instructions are written in detail to minimize ambiguity. Their length
 gives little indication of how difficult the individual steps are to play.
-In my informal judgment, the steps are generally straightforward for an
-average club player.
 
 Text introduced by **Note** provides explanation outside the playing
 instructions.
