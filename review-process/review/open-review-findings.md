@@ -119,6 +119,7 @@ Daniel asked on 2026-11-29 what a player loses who forgets the place and reads t
 | Longest game with one restart at the worst moment | 31 | 42 | 38 |
 | Restarts at the worst moments that still stay within 50 moves | any number | 3 (48 moves) | 7 (50 moves) |
 | Reading from the top on every move | mates, longest 31 | can repeat a position | can repeat a position |
+| Reading from the top at any moment and any number of times, but never inside a manoeuvre | mates, longest 31 | mates, longest 40 | mates, longest 36 |
 
 **KRK half-board, where a restart costs moves.**
 
@@ -142,6 +143,8 @@ Each further restart can cost three moves: 42, 45, 48, then 51 with four restart
 | The mating move of 5.R2 or 5.F2 | 8 | longer by 2 |
 
 Each restart can cost two moves: 38, 40, 42, up to 50 with seven restarts and 52 with eight. Example of the repetition: Kf8, Rb8 against Kh8. **1.Rb6** (corner mating task, step 1) **Kh7**, and a fresh reading permits **2.Rb8** (1.4 Prepare the connection) **Kh8**, the starting position.
+
+**In the books since 2026-11-29.** Each island book closes with “If you lose your place”: read the playing guide from the top, but never in the middle of a manoeuvre. The figures in those tips are the ones above. They are not recorded as evidence, and the Knight Follow figures come from the program with the earlier phase-one rules, while its book already describes the new ones.
 
 ## Not yet discussed with Daniel
 
