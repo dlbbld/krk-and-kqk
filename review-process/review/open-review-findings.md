@@ -40,6 +40,7 @@ Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemin
   | 3.4 King waiting move | 960 | 0 |
 
   Inside phase three the proposition holds: a two-square shrink follows only the rook step of 3.2, never 3.1, 3.3 or 3.4. But it is also possible as the first move of phase three, after connecting or building or from a starting position; example: Kb1, Ra2 against Kd4, where 3.1 plays Rc2. A two-square shrink always takes the rook from one square diagonally next to our king to the other one on the same rank or file.
+- **Done, 2026-11-30.** On Daniel's wish, phase three of the instructions now carries the note “When 3.1 applies, the rook moves at most two squares.” It holds in all 6,720 states where 3.1 is played.
 - **In the explanations now.** A shrink that keeps the same corner is possible along one line only; move as far as possible along it; a guarded square may be one or two squares away.
 
 ## KQK Knight Follow

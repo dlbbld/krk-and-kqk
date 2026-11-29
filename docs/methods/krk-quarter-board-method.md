@@ -207,6 +207,8 @@ rook's current square.
   out of opposition to the square next to the rook. Otherwise, move our king
   into opposition. Then after any Black move, continue with 3.1.
 
+**Note:** When 3.1 applies, the rook moves at most two squares.
+
 ### Phase four: build the target cage
 
 Before deciding whether to enter phase four, identify the rook cage lock
