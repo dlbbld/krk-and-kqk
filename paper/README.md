@@ -70,7 +70,7 @@ from the paper sources (`main.tex`, `references.bib`,
 37, 36 and 31 White moves and means of 18.14, 24.91 and 14.38.
 The software reference cites snapshot `781f949f`, which includes the
 instructions, Rust reference implementation, Lean sources and Grok's review
-of the current Knight Follow text. For the final citation, use release
+of the Knight Follow text reproduced in Appendix C. For the final citation, use release
 `1.0.0`, its exact commit and the version-specific archive DOI. Recompile after
 changing the manuscript or regenerating the appendices.
 
@@ -86,8 +86,10 @@ distinguishes those reviews from coverage of the exact Knight Follow text.
 ## Open items before the gate
 
 - Confirm the author name and affiliation with Daniel.
-- Gemini's instruction-first review of the current Knight Follow instructions.
-  [Grok's review](../decisions/grok-kqk-knight-follow-review-2026-11-26.md) is complete.
+- Obtain instruction-first comparisons of the revised Knight Follow instructions.
+  [Gemini](../decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) and
+  [Grok](../decisions/grok-kqk-knight-follow-review-2026-11-26.md) both
+  completed their comparisons of the frozen text reproduced in Appendix C.
 - Finish the bibliographic checks noted in `references.bib`, including the
   ICGA Journal page range. The related-work section now cites teaching
   examples and research on programmed strategies and verified tablebases.

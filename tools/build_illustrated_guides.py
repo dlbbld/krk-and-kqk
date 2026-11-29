@@ -136,7 +136,8 @@ SPECS = [
          overview=[(3, 'Build, then knight distance', 'After reaching the a-file, the queen builds the cage, then moves to knight distance.'),
                    (4, 'Wait with the king', 'No queen rule supplied a move, so Ke1 waited outside the cage. Black has replied, and the queen can follow again.'),
                    (9, 'Reach the target cage', 'After following, inversion and a return to knight distance, the queen reaches its cage lock square. King support and mate follow.')],
-         scope='These games use the adopted Knight Follow method. A quarter cage with the queen a knight\'s move from its corner or diagonally next to it is invalid; building and following use valid quarter cages. The overview checkpoints come from the complete game below.',
+         edition_note='The annotated games below use the earlier Knight Follow instructions. From Kf1 and Qg1 against Kd2, the current rule 1.3 gives **1.Qh1**. Follow the [current island book walkthrough and diagrams](kqk-knight-follow-method-book.html#game), or [download its complete 14-move PGN](../examples/kqk-knight-follow-island-book.pgn).',
+         scope='These games illustrate the version recorded in their PGN headers. A quarter cage with the queen a knight\'s move from its corner or diagonally next to it is invalid; building and following use valid quarter cages. The overview checkpoints come from the complete game below.',
          rule_note='One complete game shows edge-file preparation, construction, the move to knight distance, the king waiting move on move 4, following, inversion from the a-file on move 7 and the return to knight distance on move 8. The king then approaches the support mating square with two diagonal steps followed by three straight steps. Eight short entry cases show the corner mate of phase zero, a building move next to both kings, both outcomes of a 1.2 move, two examples of rule 2.2, the corner finish and a following move that enlarges the cage. The longest-defence game follows.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 0 mates at once when Black\'s king is in a corner and the queen can move to the square diagonally next to it, guarded by our king; phase 1 builds the quarter cage; phase 2 brings the queen to knight distance; in phase 3, our queen follows Black\'s king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.'),
@@ -660,7 +661,7 @@ def build(spec):
     rel='images/'+spec['key']+'/'
     lines=[f'# {spec["title"]}: an illustrated companion','',spec['subtitle'],'',
            f'[Printable PDF](../../../output/pdf/{spec["key"]}-illustrated.pdf) | [Exact playing instructions](../{spec["instruction"]})','',
-           'Development companion. These examples explain the existing instructions and add no playing rule.','',
+           spec.get('edition_note', 'Development companion. These examples explain the existing instructions and add no playing rule.'),'',
            '## See the plan','',spec['idea'],'',spec['phases'],'',
            '| '+ ' | '.join(x[1] for x in overview)+' |','| --- | --- | --- |',
            '| '+' | '.join(f'![{x[1]}]({rel+x[0]})' for x in overview)+' |',

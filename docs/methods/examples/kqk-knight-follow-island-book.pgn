@@ -1,0 +1,16 @@
+[Event "Knight Follow island book teaching game"]
+[Site "?"]
+[Date "2026.11.29"]
+[Round "?"]
+[White "KQK Knight Follow"]
+[Black "Illustrative defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/3k4/5KQ1 w - - 0 1"]
+[SetUp "1"]
+
+1. Qh1 { Go to a corner. } 1... Kd3 2. Qg2 { Build the cage. } 2... Ke3 3. Ke1
+{ Keep the queen in place. } 3... Kd4 4. Qe2 { Restore knight distance. } 4...
+Kc5 5. Qd3 { Follow towards the edge. } 5... Kb6 6. Qc4
+{ Keep the same corner. } 6... Ka7 7. Qc6 { Choose how to follow. } 7... Kb8 8.
+Qd7 { Reach the lock. } 8... Ka8 9. Kd2 Kb8 10. Kc3 Ka8 11. Kc4 Kb8 12. Kc5 Ka8
+13. Kc6 Kb8 14. Qb7# 1-0

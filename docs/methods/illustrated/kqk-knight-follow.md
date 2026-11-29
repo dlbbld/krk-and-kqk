@@ -4,7 +4,7 @@ Build a cage. Follow at knight distance. Finish.
 
 [Printable PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) | [Exact playing instructions](../kqk-knight-follow-method.md)
 
-Development companion. These examples explain the existing instructions and add no playing rule.
+The annotated games below use the earlier Knight Follow instructions. From Kf1 and Qg1 against Kd2, the current rule 1.3 gives **1.Qh1**. Follow the [current island book walkthrough and diagrams](kqk-knight-follow-method-book.html#game), or [download its complete 14-move PGN](../examples/kqk-knight-follow-island-book.pgn).
 
 ## See the plan
 
@@ -19,7 +19,7 @@ Phase 0 mates at once when Black's king is in a corner and the queen can move to
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. In a mating diagram the mated king's square is light orange instead. Once the queen reaches its cage lock square, soft red rings mark that square and the king support mating square. The diagram of a mating move has no target rings, whether it shows the position before or after the move.
 
-These games use the adopted Knight Follow method. A quarter cage with the queen a knight's move from its corner or diagonally next to it is invalid; building and following use valid quarter cages. The overview checkpoints come from the complete game below.
+These games illustrate the version recorded in their PGN headers. A quarter cage with the queen a knight's move from its corner or diagonally next to it is invalid; building and following use valid quarter cages. The overview checkpoints come from the complete game below.
 
 One complete game shows edge-file preparation, construction, the move to knight distance, the king waiting move on move 4, following, inversion from the a-file on move 7 and the return to knight distance on move 8. The king then approaches the support mating square with two diagonal steps followed by three straight steps. Eight short entry cases show the corner mate of phase zero, a building move next to both kings, both outcomes of a 1.2 move, two examples of rule 2.2, the corner finish and a following move that enlarges the cage. The longest-defence game follows.
 
