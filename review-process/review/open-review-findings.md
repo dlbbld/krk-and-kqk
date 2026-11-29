@@ -15,34 +15,6 @@ Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](
 - **Fact.** At most one rook move makes the smallest rank cage and at most one makes the smallest file cage. The instructions say so only in the explanations.
 - **Open.** Whether the rule or a note should help the player find the move.
 
-## KRK quarter-board
-
-Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemini](../../decisions/gemini-krk-quarter-review-2026-11-18.md) · [instructions](../../docs/methods/krk-quarter-board-method.md)
-
-### Smallest valid quarter cage in 3.1
-
-- **Finding.** Grok called phase three the heaviest calculation, including “the size of the cage for each guarded rook move”. Gemini read 3.1 as picking the smallest area among the guarded rook moves.
-- **Daniel, 2026-11-29.** “The smallest such valid quarter cage” puts quite a burden on the player. But the shrink always takes one or two files, or one or two ranks. Can that be worked into the rule?
-- **Measured.** Daniel's statement holds. 3.1 is played at 6,720 positions. It always permits exactly one move. The rook moves one square in 4,320 positions and two squares in 2,400, always to a square our king guards.
-- **Daniel's proposition, 2026-11-30.** The rook moves two squares only directly after the shrink with king and rook (3.2). His example: Kd3, Rd4 against Ke5, 1.Ke3 Ke6 2.Ke4 Kf6 3.Rd5 Kg6 4.Rf5.
-- **Measured, 2026-11-30.** Not as stated. White's previous move before a 3.1 shrink, counted over the states where 3.1 is played (a state can be reached in several ways):
-
-  | White's previous move | Before a one-square shrink | Before a two-square shrink |
-  | --- | ---: | ---: |
-  | None: 3.1 is the first move from a starting position | 4,320 | 2,400 |
-  | 1.2 Connect with a valid quarter cage | 4,320 | 2,400 |
-  | 1.3 Connect | 1,040 | 600 |
-  | 2.2 Build a valid quarter cage | 960 | 2,400 |
-  | 2.3 Step the rook off the shared line | 200 | 600 |
-  | 3.1 Shrink | 800 | 0 |
-  | 3.2 Shrink with king and rook, the rook step | 672 | 560 |
-  | 3.3 Approach | 2,400 | 0 |
-  | 3.4 King waiting move | 960 | 0 |
-
-  Inside phase three the proposition holds: a two-square shrink follows only the rook step of 3.2, never 3.1, 3.3 or 3.4. But it is also possible as the first move of phase three, after connecting or building or from a starting position; example: Kb1, Ra2 against Kd4, where 3.1 plays Rc2. A two-square shrink always takes the rook from one square diagonally next to our king to the other one on the same rank or file.
-- **Done, 2026-11-30.** On Daniel's wish, phase three of the instructions now carries the note “When 3.1 applies, the rook moves at most two squares.” It holds in all 6,720 states where 3.1 is played.
-- **In the explanations now.** A shrink that keeps the same corner is possible along one line only; move as far as possible along it; a guarded square may be one or two squares away.
-
 ## KQK Knight Follow
 
 Reviews: [Grok](../../decisions/grok-kqk-knight-follow-review-2026-11-26.md) · [Gemini](../../decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) · [instructions](../../docs/methods/kqk-knight-follow-method.md)
