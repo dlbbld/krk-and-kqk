@@ -19,44 +19,27 @@ Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](
 
 Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemini](../../decisions/gemini-krk-quarter-review-2026-11-18.md) · [instructions](../../docs/methods/krk-quarter-board-method.md)
 
-### Free choices in 1.4 and 2.3
-
-- **Finding.** Gemini, RA-F5: permitted moves lead to different game lengths. Its example: Kc7, Rd7 against Ka8, where 1.Rd6 mates by move 3 and 1.Rd8+ can take 14 moves.
-- **Daniel, 2026-11-29.** A free choice is good for the player.
-- **Measured.** “Difference” is the longest game after the worst permitted move minus the longest game after the best one.
-
-  | | 1.4 Prepare the connection | 2.3 Step the rook off the shared line |
-  | --- | ---: | ---: |
-  | Positions where the rule is played | 73,248 | 1,312 |
-  | Moves permitted | 2 to 6 in all but 8 positions | 1 or 2 |
-  | Mean difference | 6.5 moves | 5.9 moves |
-  | Largest difference | 26 moves | 15 moves |
-
-  Largest difference in 1.4: Kc2, Re4 against Ka3, where Rc4 mates within 5 moves and Re1 can take 31. In 2.3: Kb2, Rb1 against Ka4, where Rc1 mates within 17 moves and Ra1+ can take 32.
-- **Measured hints, 2026-11-30.** “Loss” is the longest game after the worst move the hint still permits, minus the longest game after the best permitted move, averaged over all states where the rule is played. “Right” and “wrong” count the states where the choice matters: the hint keeps only best moves, or only worst ones.
-
-  | Rule and hint | Mean loss | Largest loss | Right | Wrong |
-  | --- | ---: | ---: | ---: | ---: |
-  | 2.3, no hint | 5.93 | 15 | | |
-  | 2.3, the square nearer the middle of the board | 0.01 | 1 | 1,072 of 1,080 | 8 |
-  | 2.3, the square that gives no check | 3.54 | 15 | 352 | 368 |
-  | 1.4, no hint | 6.46 | 26 | | |
-  | 1.4, the smallest block between the rook's new square and Black's corner | 1.16 | 19 | 44,356 of 64,588 | 4,856 |
-  | 1.4, the same block by files plus ranks | 1.42 | 21 | 41,972 | 4,368 |
-  | 1.4, the rook nearest to Black's king, not on its rank or file | 3.16 | 23 | 21,756 | 2,900 |
-  | 1.4, the shortest rook move | 3.85 | 23 | 16,380 | 14,560 |
-
-  In 2.3 the two squares lie on either side of the line our king and rook share. “Nearer the middle” compares them along the direction of the step: with Kb2 and Rb1 the squares are a1 and c1, and c1 is nearer the middle. The eight exceptions cost one move each, for example Kd3, Rd4 against Kc1: Rc4+ mates within 10, Re4 within 11. An earlier note here said “towards the centre” decides only 456 positions; that measured the distance to the centre in both directions at once and is superseded.
-
-  In 1.4 a square on Black's king's rank or file counts as the largest block. The block ignores where our king stands. No tested hint is right throughout: with Kc1 and Ra3 against Ke1 the smallest block is Rd3, which can take 29 moves, while Ra2 mates within 10.
-- **Recorded.** The [potential improvements record](../../decisions/experiments-not-adopted-2026-11-23-to-25.md) holds the measured tie-breaks. For 1.4, preferring the smallest rectangle brings the mean from 24.91 to 22.69.
-- **Claude's view, 2026-11-30.** For 2.3 there is a general rule: the square nearer the middle of the board. For 1.4 there is none; the smallest block is the best simple hint and still fails in about one state in thirteen.
-
 ### Smallest valid quarter cage in 3.1
 
 - **Finding.** Grok called phase three the heaviest calculation, including “the size of the cage for each guarded rook move”. Gemini read 3.1 as picking the smallest area among the guarded rook moves.
 - **Daniel, 2026-11-29.** “The smallest such valid quarter cage” puts quite a burden on the player. But the shrink always takes one or two files, or one or two ranks. Can that be worked into the rule?
 - **Measured.** Daniel's statement holds. 3.1 is played at 6,720 positions. It always permits exactly one move. The rook moves one square in 4,320 positions and two squares in 2,400, always to a square our king guards.
+- **Daniel's proposition, 2026-11-30.** The rook moves two squares only directly after the shrink with king and rook (3.2). His example: Kd3, Rd4 against Ke5, 1.Ke3 Ke6 2.Ke4 Kf6 3.Rd5 Kg6 4.Rf5.
+- **Measured, 2026-11-30.** Not as stated. White's previous move before a 3.1 shrink, counted over the states where 3.1 is played (a state can be reached in several ways):
+
+  | White's previous move | Before a one-square shrink | Before a two-square shrink |
+  | --- | ---: | ---: |
+  | None: 3.1 is the first move from a starting position | 4,320 | 2,400 |
+  | 1.2 Connect with a valid quarter cage | 4,320 | 2,400 |
+  | 1.3 Connect | 1,040 | 600 |
+  | 2.2 Build a valid quarter cage | 960 | 2,400 |
+  | 2.3 Step the rook off the shared line | 200 | 600 |
+  | 3.1 Shrink | 800 | 0 |
+  | 3.2 Shrink with king and rook, the rook step | 672 | 560 |
+  | 3.3 Approach | 2,400 | 0 |
+  | 3.4 King waiting move | 960 | 0 |
+
+  Inside phase three the proposition holds: a two-square shrink follows only the rook step of 3.2, never 3.1, 3.3 or 3.4. But it is also possible as the first move of phase three, after connecting or building or from a starting position; example: Kb1, Ra2 against Kd4, where 3.1 plays Rc2. A two-square shrink always takes the rook from one square diagonally next to our king to the other one on the same rank or file.
 - **In the explanations now.** A shrink that keeps the same corner is possible along one line only; move as far as possible along it; a guarded square may be one or two squares away.
 
 ## KQK Knight Follow
