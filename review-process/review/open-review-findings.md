@@ -79,7 +79,6 @@ Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemin
 From Claude's reading of the reviews at commit `cb89e6af`. Not rechecked against later changes to the instructions.
 
 - **KRK quarter-board.** The explanations say twice that Black “guards” a king shrink target, where the instructions otherwise say that Black's king attacks a square.
-- **KRK half-board.** The rules speak of squares that Black's king does or does not attack. The instructions have no definition for it; the quarter-board and Knight Follow instructions define “Square attacked by Black's king”.
 - **KQK Knight Follow.** The search that precedes rule 1.2. The remembered point at which play resumes. “Build” is not defined. The exit state of phase two has a second “in which”.
 - **KQK Knight Follow, two measurements by Claude.** Both are isolated experiments, not adopted and not recorded.
 

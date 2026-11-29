@@ -32,6 +32,9 @@ Playing instructions.
 **Square guarded by our king.** A square next to our king, including
 diagonally.
 
+**Square attacked by Black's king.** A square next to Black's king, including
+diagonally.
+
 **Inward.** Away from the specified board edge or edges, towards the board's
 interior.
 

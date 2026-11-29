@@ -65,6 +65,7 @@
       "attacked by Black's king"
     ],
     "methods": [
+      "krk-half",
       "krk-quarter",
       "kqk-knight-follow"
     ],
