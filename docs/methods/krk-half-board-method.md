@@ -144,7 +144,7 @@ or the kings share a rank and the rook stands on the neighbouring rank.
   2. **Rook waiting move.** After Black's reply, move the rook one square along its
      file farther from Black's king's rank. If that would leave the board,
      move it one square the other way instead. *
-  3. **Rank mate.** After Black's reply, move the rook along its file onto
+  3. **Rank mate.** After Black's reply, move the rook onto
      Black's king's rank: mate. *
 - **0.2 Kings sharing a rank.** Perform
   this three-move manoeuvre:
@@ -154,7 +154,7 @@ or the kings share a rank and the rook stands on the neighbouring rank.
   2. **Rook waiting move.** After Black's reply, move the rook one square along its
      rank farther from Black's king's file. If that would leave the board,
      move it one square the other way instead. *
-  3. **File mate.** After Black's reply, move the rook along its rank onto
+  3. **File mate.** After Black's reply, move the rook onto
      Black's king's file: mate. *
 
 ### Phase one: build a half cage
@@ -265,7 +265,7 @@ Perform this two-move manoeuvre:
 1. **Rook waiting move.** Move the rook along its rank to the edge file farthest
    from Black's king's file. If it is already on that file, move it one
    square inward instead. *
-2. **File mate.** After Black's reply, move the rook along its rank onto
+2. **File mate.** After Black's reply, move the rook onto
    Black's king's file: mate. *
 
 #### File play
@@ -275,7 +275,7 @@ Perform this two-move manoeuvre:
 1. **Rook waiting move.** Move the rook along its file to the edge rank farthest
    from Black's king's rank. If it is already on that rank, move it one
    square inward instead. *
-2. **Rank mate.** After Black's reply, move the rook along its file onto
+2. **Rank mate.** After Black's reply, move the rook onto
    Black's king's rank: mate. *
 
 ## Explanations

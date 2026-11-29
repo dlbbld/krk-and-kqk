@@ -26,7 +26,8 @@ Reviews: [Grok](../../decisions/grok-krk-half-review-2026-11-18.md) · [Gemini](
   Because Black's king is on the rank next to the rook, “depth greater than two” says the same as “Black's king is not on the edge rank”.
 - **Done, 2026-11-30.** 2.R5 and 2.F5 now open with the picture: our king, the rook and Black's king stand on three neighbouring ranks (files) with the rook on the middle one. The move reads “move the rook onto Black's king's rank (file) to check”; the rook can reach that line only one way. No move changes.
 - **Done, 2026-11-30.** “The rank cage has depth greater than two” is now “Black's king is not on rank 1 or rank 8” (file play: “not on file a or file h”). Rules 2.R4 and 2.F4 use the short move as well. Measured per direction: rules 5 to 7 are reached in 26,400 cases, the new condition holds in exactly the 440 where rule 5 is played, and at rules 4 and 5 exactly one rook move reaches the line (1,004 and 440 cases).
-- **Open.** The same kind of move still names its direction in twelve places: the mating steps of half-board rules 0.1 and 0.2 and of the trap mate, quarter-board rules 5.R1 and 5.F1, the mating steps of 5.R2 and 5.F2, and the four mating moves of the rare corner start mate.
+- **Done, 2026-11-30.** The twelve mating moves of the same kind use the short form too: the mating steps of half-board rules 0.1 and 0.2 and of the trap mate, quarter-board rules 5.R1 and 5.F1, the mating steps of 5.R2 and 5.F2, and the four mating moves of the rare corner start mate. In every state where one of them is played, exactly one rook move reaches the line, the program plays it, and it is mate.
+- **Open.** Nothing further; the entry can go once Daniel has seen the rule.
 
 ### Finding the smallest half cage (1.1)
 
