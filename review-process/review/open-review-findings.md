@@ -74,11 +74,28 @@ Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemin
 - **Measured.** Daniel's statement holds. 3.1 is played at 6,720 positions. It always permits exactly one move. The rook moves one square in 4,320 positions and two squares in 2,400, always to a square our king guards.
 - **In the explanations now.** A shrink that keeps the same corner is possible along one line only; move as far as possible along it; a guarded square may be one or two squares away.
 
+### The four cases of 3.3 King waiting move
+
+- **Finding.** Grok called the four cases of 3.3 the hardest text of the method.
+- **Daniel, 2026-11-29.** He agrees. The rule is the core of how our king gets onto a king shrink target. Two ideas. First, exchange 3.3 and 3.4, so that the approach comes first with its own condition: our king is diagonally next to the rook. Second, divide the four cases into four rules: king waiting move to Black's king's file, away from Black's king's file, to Black's king's rank, away from Black's king's rank. He asks whether that is better or worse.
+- **Measured.** Seen from the rook, with the quarter cage's corner ahead:
+
+  | Rule | Positions | Our king | Black's king |
+  | --- | ---: | --- | --- |
+  | 3.2 | 1,440 | next to one king shrink target | does not attack that target |
+  | 3.3 | 480 | next to one king shrink target | diagonally next to the rook, attacking both targets |
+  | 3.4 | 1,600 | diagonally next to the rook, on the side away from the cage; next to neither target | |
+
+  So 3.4 is played exactly when our king is next to neither king shrink target, and the two rules can be exchanged without changing a move.
+- **Measured, 3.3.** The four cases are one movement. Our king stands on one of the two squares outside the cage that are next to both the rook and the target, and steps to the other one. The sentence “move our king one square along its rank or file, so that it is again next to the rook and next to that king shrink target” names exactly one square at all 480 positions, and it is the move the program plays.
+- **Example.** Kb1, Ra2 against Kb3. The king shrink targets are b2 and a3. Our king is next to b2, which Black's king attacks. The present rule: the kings share a file, so our king moves along its rank onto the rook's file, **Ka1**. The one-sentence reading: a1 is the other square next to both the rook on a2 and the target b2. From Ka1, Ra2 against Kb3 both readings give **Kb1**.
+- **Claude's view.** The exchange is sound. Four rules would bring phase three from four rules to seven, each with the same entry condition, and the names need working out. One sentence without cases says the same.
+
 ## Not yet discussed with Daniel
 
 From Claude's reading of the reviews at commit `cb89e6af`. Not rechecked against later changes to the instructions.
 
-- **KRK quarter-board.** The four cases of 3.3, which Grok called the hardest text of the method. The counting in step 1 of the corner mating task. “Attacked by Black's king” is not defined, while the explanations also say that Black guards a square.
+- **KRK quarter-board.** The counting in step 1 of the corner mating task. “Attacked by Black's king” is not defined, while the explanations also say that Black guards a square.
 - **KQK Knight Follow.** The search that precedes rule 1.2. The remembered point at which play resumes. “Build” is not defined. The exit state of phase two has a second “in which”.
 - **KQK Knight Follow, two measurements by Claude.** Both are isolated experiments, not adopted and not recorded.
 
