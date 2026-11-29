@@ -94,8 +94,7 @@ its purpose. The headings add no instruction.
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
 **0.1** and **0.2** are the rules of phase zero.
-The numbered steps in 0.1, 0.2, 2.R5 and 2.F5 are the moves of a manoeuvre
-within their rule.
+The numbered steps in 0.1, 0.2 and the mate trap are the moves of a manoeuvre.
 
 Start with the first phase. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
@@ -216,13 +215,7 @@ make a move.
   them, and either our king is on file c with Black's king on file a or b, or our
   king is on file f with Black's king on file g or h, move the rook along its file
   onto Black's king's rank to check - Then after Black's reply, if we still have a rank
-  cage, continue with 2.R1. Otherwise continue with this two-move manoeuvre:
-
-  1. **Rook waiting move.** Move the rook along its rank to the edge file farthest
-     from Black's king's file. If it is already on that file, move it one
-     square inward instead. *
-  2. **File mate.** After Black's reply, move the rook along its rank onto
-     Black's king's file: mate. *
+  cage, continue with 2.R1. Otherwise perform the mate trap.
 - **2.R6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.R1.
@@ -251,19 +244,37 @@ make a move.
   them, and either our king is on rank 3 with Black's king on rank 1 or 2, or our
   king is on rank 6 with Black's king on rank 7 or 8, move the rook along its rank
   onto Black's king's file to check - Then after Black's reply, if we still have a file
-  cage, continue with 2.F1. Otherwise continue with this two-move manoeuvre:
-
-  1. **Rook waiting move.** Move the rook along its file to the edge rank farthest
-     from Black's king's rank. If it is already on that rank, move it one
-     square inward instead. *
-  2. **Rank mate.** After Black's reply, move the rook along its file onto
-     Black's king's rank: mate. *
+  cage, continue with 2.F1. Otherwise perform the mate trap.
 - **2.F6 King approach.** * Determine the king approach square anew from
   Black's king's current position. If our king is not on it, move it towards that
   square - Then after any Black move, continue with 2.F1.
 - **2.F7 Rook waiting move.** * Move the rook along its file to the edge rank farthest from
   Black's king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with 2.F1.
+
+### Mate trap
+
+Follow the steps for your playing direction.
+
+#### Rank play
+
+Perform this two-move manoeuvre:
+
+1. **Rook waiting move.** Move the rook along its rank to the edge file farthest
+   from Black's king's file. If it is already on that file, move it one
+   square inward instead. *
+2. **File mate.** After Black's reply, move the rook along its rank onto
+   Black's king's file: mate. *
+
+#### File play
+
+Perform this two-move manoeuvre:
+
+1. **Rook waiting move.** Move the rook along its file to the edge rank farthest
+   from Black's king's rank. If it is already on that rank, move it one
+   square inward instead. *
+2. **Rank mate.** After Black's reply, move the rook along its file onto
+   Black's king's rank: mate. *
 
 ## Explanations
 
@@ -352,7 +363,7 @@ The new 2.R5/2.F5 check applies only while the active half cage has depth greate
 rank 6, shrinking the rank cage from depth five to four, or allows ...Ka4.
 In the latter case, keep our king on c3: Rg5 forces ...Ka3, then Ra5 is mate.
 During this refusal finish there is temporarily no rank cage. Complete the
-two-move manoeuvre directly instead of applying ordinary half-cage rules. The file
+mate trap directly instead of applying ordinary half-cage rules. The file
 instructions give the corresponding finish after exchanging ranks and files.
 
 With a depth-two half cage, use the existing approach, wait and edge-check finish.
@@ -702,7 +713,7 @@ rook checks on Black's king's rank.
 With Kc3/Rh4 against Ka5, 2.R5 plays Rh5+. If Black retreats to rank 6, the
 rank cage has shrunk from depth five to four; resume with 2.R1. If Black
 steps to a4, on our king's side of the rook's rank, there is no rank cage for
-the moment and the two-move manoeuvre follows. The rook is already on file h,
+the moment and the mate trap follows. The rook is already on file h,
 the edge file farthest from Black's king's file, so it moves one square inward: Rg5.
 After the forced ...Ka3, Ra5 is mate. Our king on c3 covers b2, b3 and b4, so
 Black's king is held on the a-file.
@@ -912,7 +923,7 @@ rook checks on Black's king's file.
 With Kc3/Rd8 against Ke1, 2.F5 plays Re8+. If Black retreats to file f, the
 file cage has shrunk from depth five to four; resume with 2.F1. If Black
 steps to d1, on our king's side of the rook's file, there is no file cage for
-the moment and the two-move manoeuvre follows. The rook is already on rank 8,
+the moment and the mate trap follows. The rook is already on rank 8,
 the edge rank farthest from Black's king's rank, so it moves one square inward: Re7.
 After the forced ...Kc1, Re1 is mate. Our king on c3 covers b2, c2 and d2, so
 Black's king is held on rank 1.
@@ -1022,8 +1033,8 @@ White plays **Rb2**.
 ### Implementation and verification
 
 The code follows the short instructions through one complete stateful method.
-The chosen playing direction is remembered, and so is the current move of the 0.1, 0.2,
-2.R5 or 2.F5 manoeuvre.
+The chosen playing direction is remembered, and so is the current move of the 0.1 or 0.2
+manoeuvre or of the mate trap.
 Every permitted ordinary move is returned with its deciding rule and next playing direction.
 
 The [1.0 adoption
