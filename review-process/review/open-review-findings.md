@@ -89,7 +89,17 @@ Reviews: [Grok](../../decisions/grok-krk-quarter-review-2026-11-18.md) · [Gemin
   So 3.4 is played exactly when our king is next to neither king shrink target, and the two rules can be exchanged without changing a move.
 - **Measured, 3.3.** The four cases are one movement. Our king stands on one of the two squares outside the cage that are next to both the rook and the target, and steps to the other one. The sentence “move our king one square along its rank or file, so that it is again next to the rook and next to that king shrink target” names exactly one square at all 480 positions, and it is the move the program plays.
 - **Example.** Kb1, Ra2 against Kb3. The king shrink targets are b2 and a3. Our king is next to b2, which Black's king attacks. The present rule: the kings share a file, so our king moves along its rank onto the rook's file, **Ka1**. The one-sentence reading: a1 is the other square next to both the rook on a2 and the target b2. From Ka1, Ra2 against Kb3 both readings give **Kb1**.
-- **Claude's view.** The exchange is sound. Four rules would bring phase three from four rules to seven, each with the same entry condition, and the names need working out. One sentence without cases says the same.
+- **Daniel's second idea, 2026-11-29.** Describe the play by the opposition, in two parts. If the kings are in opposition, move our king out of opposition to the square guarded by the rook outside the cage. Otherwise, move our king into opposition.
+- **Measured for it.** “Opposition” is already a defined word of the quarter-board instructions.
+
+  | At the 480 positions of 3.3 | Positions | Reading | Result |
+  | --- | ---: | --- | --- |
+  | Kings not in opposition | 240 | move our king into opposition | exactly one legal move, the program's move |
+  | Kings in opposition | 240 | move our king to a square next to the rook | exactly one legal move, the program's move |
+  | Kings in opposition | 240 | move our king onto the rook's file or rank (“guarded by the rook”) | two legal moves in 192 positions |
+
+  So the second part needs “next to the rook”. Example: Kc2, Rb3 against Kc4, kings in opposition on the c-file. Kb2 and Kb1 both stand on the rook's file; only Kb2 is next to the rook, and the program plays **Kb2**. From Kb2, Rb3 against Kc4 the kings are not in opposition, and **Kc2** is the only move into opposition.
+- **Claude's view.** The exchange of 3.3 and 3.4 is sound. Four rules would bring phase three from four rules to seven, each with the same entry condition, and the names need working out. Daniel's opposition reading is the best of the three wordings: two short parts, a word the instructions already define, and a pattern a chess player sees at once. The one sentence above also works, but it describes squares where the opposition reading describes the idea.
 
 ## Not yet discussed with Daniel
 
