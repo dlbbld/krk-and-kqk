@@ -130,14 +130,14 @@ says so in its exit state. It adds no check for the player.
 
 ## Playing instructions
 
-### Phase zero: stalemate prevention
+### Phase zero: rare corner start
 
 **Enter if:** Black's king is in a corner, the kings are in opposition, and
 either the kings share a file and the rook stands on the neighbouring file,
 or the kings share a rank and the rook stands on the neighbouring rank.
 
 **Exit state:** checkmate.
-- **0.1 Stalemate prevention - sharing a file.** If the kings share a file,
+- **0.1 Kings sharing a file.** If the kings share a file,
   perform this three-move manoeuvre:
 
   1. **Prepare rook waiting move.** Move the rook along its rank to file c if
@@ -147,7 +147,7 @@ or the kings share a rank and the rook stands on the neighbouring rank.
      move it one square the other way instead. *
   3. **Rank mate.** After Black's reply, move the rook along its file onto
      Black's king's rank: mate. *
-- **0.2 Stalemate prevention - sharing a rank.** Perform
+- **0.2 Kings sharing a rank.** Perform
   this three-move manoeuvre:
 
   1. **Prepare rook waiting move.** Move the rook along its file to rank 3 if
@@ -282,7 +282,7 @@ For example, with the rook on rank 7 and Black's king on rank 8, the rank
 cage has depth two. With the rook on file b and Black's king on file a,
 the file cage has depth two. The rook's own rank or file is included.
 
-### Phase zero: stalemate prevention
+### Phase zero: rare corner start
 
 In this shape Black's king has only one square left besides the corner, and
 taking it away with the rook is stalemate. Phase zero mates with three rook
@@ -457,9 +457,9 @@ remembered, and a test compares them with this section.
 The rank and file cases are written out separately below so the reader need not
 mentally rotate a position to follow the explanation.
 
-### Phase zero: stalemate prevention
+### Phase zero: rare corner start
 
-#### 0.1 and 0.2 — stalemate prevention
+#### 0.1 and 0.2 — kings sharing a file or a rank
 
 0.2, the kings share a rank: with Kc1/Rf2 against Ka1, the first move of the
 manoeuvre plays Rf3. After the forced ...Ka2, the second move takes the rook
@@ -471,7 +471,7 @@ The first move of the manoeuvre plays Rc5. After the forced ...Kb1, the second
 move takes the rook one square along the c-file farther from Black's king's
 rank, to c6. After the forced ...Ka1, the third move plays Rc1 mate.
 
-**Example — 0.2: stalemate prevention with kings sharing a rank**
+**Example — 0.2: kings sharing a rank**
 
 The kings are on rank 1, so step 1 moves the rook along its file to rank 3.
 
@@ -481,7 +481,7 @@ White king C1, White rook F2, Black king A1.
 
 White plays **Rf3**.
 
-**Example — 0.1: stalemate prevention with kings sharing a file**
+**Example — 0.1: kings sharing a file**
 
 The kings are on file a, so step 1 moves the rook along its rank to file c.
 
