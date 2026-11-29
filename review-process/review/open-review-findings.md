@@ -82,7 +82,6 @@ Each restart can cost two moves: 38, 40, 42, up to 50 with seven restarts and 52
 From Claude's reading of the reviews at commit `cb89e6af`. Not rechecked against later changes to the instructions.
 
 - **KRK quarter-board.** The explanations say twice that Black “guards” a king shrink target, where the instructions otherwise say that Black's king attacks a square.
-- **KQK Knight Follow.** The search that precedes rule 1.2. “Build” is not defined. The exit state of phase two has a second “in which”.
 - **KQK Knight Follow, two measurements by Claude.** Both are isolated experiments, not adopted and not recorded.
 
   | Experiment | Longest | Mean | Starts that get shorter |
