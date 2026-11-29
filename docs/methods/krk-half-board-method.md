@@ -137,8 +137,8 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 - **0.1 Stalemate prevention - sharing a file.** If the kings share a file,
   perform this three-move manoeuvre:
 
-  1. **Prepare rook waiting move.** Move the rook along its rank one square further
-     from the kings' file. *
+  1. **Prepare rook waiting move.** Move the rook along its rank to file c if
+     the kings are on file a, or to file f if the kings are on file h. *
   2. **Rook waiting move.** After Black's reply, move the rook one square along its
      file farther from Black's king's rank. If that would leave the board,
      move it one square the other way instead. *
@@ -147,8 +147,8 @@ or the kings share a rank and the rook stands on the neighbouring rank.
 - **0.2 Stalemate prevention - sharing a rank.** Perform
   this three-move manoeuvre:
 
-  1. **Prepare rook waiting move.** Move the rook along its file one square further
-     from the kings' rank. *
+  1. **Prepare rook waiting move.** Move the rook along its file to rank 3 if
+     the kings are on rank 1, or to rank 6 if the kings are on rank 8. *
   2. **Rook waiting move.** After Black's reply, move the rook one square along its
      rank farther from Black's king's file. If that would leave the board,
      move it one square the other way instead. *
@@ -284,9 +284,10 @@ the file cage has depth two. The rook's own rank or file is included.
 In this shape Black's king has only one square left besides the corner, and
 taking it away with the rook is stalemate. Phase zero mates with three rook
 moves while our king stays where it is. Step 1 moves the rook one line
-further from the corner; Black's king has exactly one move, out of the
-corner. Step 2 is a waiting move along the rook's new line; Black's king has
-exactly one move, back into the corner. Step 3 mates on the edge line.
+further from the corner, onto file c or f or onto rank 3 or 6; Black's king
+has exactly one move, out of the corner. Step 2 is a waiting move along the
+rook's new line; Black's king has exactly one move, back into the corner.
+Step 3 mates on the edge line.
 
 The phase comes first, so it is also played when the rook stands next to
 Black's king and a half cage already exists. It applies to **56** of the
@@ -469,7 +470,7 @@ rank, to c6. After the forced ...Ka1, the third move plays Rc1 mate.
 
 **Example — 0.2: stalemate prevention with kings sharing a rank**
 
-Step 1 moves the rook along its file, one square further from the kings' rank.
+The kings are on rank 1, so step 1 moves the rook along its file to rank 3.
 
 White king C1, White rook F2, Black king A1.
 
@@ -479,7 +480,7 @@ White plays **Rf3**.
 
 **Example — 0.1: stalemate prevention with kings sharing a file**
 
-Step 1 moves the rook along its rank, one square further from the kings' file.
+The kings are on file a, so step 1 moves the rook along its rank to file c.
 
 White king A3, White rook B6, Black king A1.
 
