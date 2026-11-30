@@ -264,13 +264,9 @@ B begins. Remember it throughout that phase.
 
 **Valid quarter cage.** A quarter cage that does not consist of two times two squares.
 
-## Invalid quarter cage (KRK)
-
-**Invalid quarter cage.** A quarter cage consisting of two times two squares.
-
-**Note:** With our king guarding the rook, Black's king in the corner of an
-invalid quarter cage and Black to move, Black has no legal move. The ordinary building and shrinking rules
-therefore require a valid quarter cage.
+**Note:** If our king guards the rook in a quarter cage of two times two squares
+and Black's king is in the corner, Black has no legal move when it is Black's
+turn. This is stalemate.
 
 ## Valid quarter cage (KQK)
 

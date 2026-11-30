@@ -826,28 +826,9 @@
       "krk-quarter"
     ],
     "name": "Valid quarter cage",
-    "paragraphs": 1,
-    "group": "krk",
-    "heading": "Valid quarter cage (KRK)"
-  },
-  {
-    "id": "invalid_rook_quarter",
-    "depends": [
-      "rook_quarter_cage",
-      "valid_rook_quarter"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Invalid quarter cage"
-    ],
-    "methods": [
-      "krk-quarter"
-    ],
-    "name": "Invalid quarter cage",
     "paragraphs": 2,
     "group": "krk",
-    "heading": "Invalid quarter cage (KRK)"
+    "heading": "Valid quarter cage (KRK)"
   },
   {
     "id": "valid_queen_quarter",

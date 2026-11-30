@@ -33,7 +33,6 @@ class Packet:
     companion: str            # docs/methods/illustrated/<companion>.md and its image folder
     games: str                # file-name prefix of the companion's games
     removed_sections: tuple   # headings whose whole section reports measurements or code
-    removed_spans: tuple      # (first words, last words) of a passage to remove
     hide_numbers: tuple       # measured whole numbers of earlier or other variants
     hide_decimals: tuple      # first digits of their measured means
     longest: str = ''         # the companion's longest-defence game, if it shows one
@@ -42,16 +41,15 @@ class Packet:
 
 PACKETS = (
     Packet('krk-half', 'krk-half-board', 'krk-half-illustrated-',
-           ('### Measurements and source status', '### Implementation and verification'),
-           (('The current core, measured on', 'No independent review of this revised text is claimed.'),),
+           ('### Measurements and source status',),
            ('47', '31'), ('18.146', '16.77'),
            'krk-half-illustrated-longest.pgn'),
     Packet('krk-quarter', 'krk-quarter-board', 'krk-quarter-illustrated-',
-           ('### Verification and scope',), (),
+           ('### Verification and scope',),
            ('33',), ('24.95', '25.03', '25.04', '24.26', '24.07'),
            'krk-quarter-illustrated-longest.pgn'),
     Packet('kqk-knight-follow', 'kqk-knight-follow', 'kqk-knight-follow-illustrated-',
-           (), (('It applies to **192**', 'of the legal starting\npositions.'),),
+           ('### Verification and scope',),
            ('33',), ('15.15',), 'kqk-knight-follow-illustrated-longest.pgn',
            hidden_counts=('192',)),
 )
@@ -71,12 +69,6 @@ def remove_section(text, heading):
             end = i
             break
     return ''.join(lines[:hits[0]] + lines[end:])
-
-
-def remove_span(text, first, last):
-    if text.count(first) != 1 or text.count(last) != 1 or text.index(first) > text.index(last):
-        raise ValueError(f'passage to remove not found exactly once: {first!r} ... {last!r}')
-    return text[:text.index(first)].rstrip(' ') + text[text.index(last) + len(last):]
 
 
 def rewrite_links(text, targets):
@@ -136,8 +128,6 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
     text = method_source.replace('\r\n', '\n')
     for heading in packet.removed_sections:
         text = remove_section(text, heading)
-    for first, last in packet.removed_spans:
-        text = remove_span(text, first, last)
     text = rewrite_links(text, {f'illustrated/{packet.companion}.md': 'companion/companion.md'})
     image_links = {target for image, _, target in LINK.findall(companion_source) if image}
     images = {name: data for name, data in images.items()

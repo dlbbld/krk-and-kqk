@@ -5,6 +5,26 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+## KRK quarter-board glossary, 2026-11-30
+
+The playing rules use “valid quarter cage”. Its definition excludes the
+two-by-two rectangle. Daniel removed the separate term “invalid quarter cage”
+from the rook method and kept the stalemate note with the valid definition.
+
+## Method explanations and island books, 2026-11-30
+
+The playing instructions define every permitted move and continuation. Use
+the explanations below them as a reference for questions about a particular
+rule. A short position earns its place when it distinguishes two choices,
+shows when a condition is tested or illustrates a pending manoeuvre. Keep
+the checked half-board FEN examples available by rule and link measurements
+to their evidence.
+
+The island books teach the methods through diagrams, complete games and
+practice, and close with the optional argument for why each method works.
+A position can serve both documents when the method text resolves a specific
+rule question and the book uses it to teach the play.
+
 ## KRK quarter-board rule 1.2 connects, 2026-11-28
 
 Daniel gave rule 1.2 the heading “Connect with a valid quarter cage”. The

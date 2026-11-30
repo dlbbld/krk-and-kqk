@@ -55,12 +55,9 @@ whole block. The block's board corner is the quarter cage's corner.
 
 **Valid quarter cage.** A quarter cage that does not consist of two times two squares.
 
-**Invalid quarter cage.** A quarter cage consisting of two times two squares.
-
-**Note:** With our king guarding the rook, Black's king in the corner of an
-invalid quarter cage and Black to move, Black has no legal move. The ordinary
-building and shrinking rules
-therefore require a valid quarter cage.
+**Note:** If our king guards the rook in a quarter cage of two times two squares
+and Black's king is in the corner, Black has no legal move when it is Black's
+turn. This is stalemate.
 
 **Quarter cage size.** The number of squares in the quarter cage. A
 smaller quarter cage has fewer squares.
@@ -333,257 +330,62 @@ the first move and exactly one after the second. No mating search is required.
 
 ## Explanations
 
-These explanations add no playing rule. The [illustrated
-companion](illustrated/krk-quarter-board.md) introduces the visual plan,
-follows complete rank- and file-finish games, and shows the special entry
-cases. The definitions and instructions above remain authoritative.
-
-### Remember the five goals
-
-Bring the rook beside our king, build a valid quarter cage, reduce it to one
-line, prepare the finishing position, then finish with the rook. Think of our
-king as the rook's bodyguard and the rook's rank and file as the valid quarter
-cage walls.
-
-A starting position may let you begin with a later phase. During play, each
-rule's continuation says where to go next.
-
-The quarter cage definition describes geometry. Guarding is required by the
-individual building, shrinking and restoration instructions. A
-quarter cage can exist with an unguarded rook; phase one still
-connects the pieces before ordinary valid quarter cage play. 3.2's rook step
-is one square next to our king, so the rook stays guarded.
-
-### Why two times two quarter cages are invalid
-
-A quarter cage of two times two squares is invalid and does not qualify as
-an ordinary one-line quarter cage. With our king a3, rook b2 and Black's king
-a1, the pieces are connected but their quarter cage is invalid. Phase two's
-2.1 starts the rare corner start mate. Moving our king to b3 instead would stalemate Black.
-
-An invalid quarter cage does not itself trigger the rare corner start mate: 1.1 and 2.1 still use
-their stated corner-opposition condition. With our king b3, rook b2 and Black's
-king a1, that condition does not hold. 2.2 permits Rc2, building the target
-cage; after ...Kb1, 5.R2 finishes with Rc3 Ka1 Rc1#.
-
-### The rare corner start mate
-
-Rules 1.1 and 2.1 recognize corner opposition and call the same explicit
-rook-move procedure. This is not a phase, so phases still go forward only.
-The manoeuvre ends the game; it never returns to valid quarter cage building.
-
-Our king remains fixed. If the rook is on or next to the kings' edge line,
-the first move puts it on file c or f, or on rank 3 or 6, two lines away from
-that edge line. The second is a waiting move and the third mates. Black has
-only one reply after each of the first two moves:
-leave the corner, then return to it. If the rook already stands farther
-away, it mates immediately by moving onto Black's king's edge rank or file.
-
-For example, with our king a3, rook b2 and Black's king a1, play
-**1. Rc2 Kb1 2. Rc3 Ka1 3. Rc1#**. With the rook initially on b8, play
-**1. Rc8 Kb1 2. Rc7 Ka1 3. Rc1#** instead. With our king a3, rook d5 and
-Black's king a1, **Rd1#** mates immediately.
-
-The checks in 1.1 and 2.1 remain necessary because Black can enter the trap
-after a preparation move. A manoeuvre in progress remembers its next prescribed
-rook step, rather than looking for another mating line or rechecking entry.
-No general mate-in-two or mate-in-three solving skill is assumed.
+The [island book](illustrated/krk-quarter-board-method-book.html) and
+[illustrated companion](illustrated/krk-quarter-board.md) show the method
+in complete games. The positions below illustrate where the order of the
+rules or the continuation determines the move.
 
 ### Phase one: connect king and rook
 
-**Information:** Ordinary connection takes at most two White moves, using
-the rook. 1.1 instead starts the separate rare corner start mate, which the rook
-performs.
+Ordinary connection takes at most two White moves. Rule 1.1 can instead
+start the separate corner mate.
 
-After 1.2 our king guards the rook and there is a valid quarter cage,
-so play can proceed directly to phase three. 1.3 connects them without a valid quarter cage;
-proceed to phase two to build it.
-
-1.4 brings the rook onto a rank or file through or next to our king.
-After Black replies, 1.1 is checked first; otherwise 1.2 or 1.3 connects the
-pieces. No guarded destination is chosen or remembered during 1.4.
-
-The companion starts one game with our king a3, rook c5 and Black's king b1.
-The rook cannot reach a square next to our king in one move. 1.4's
-**1. Rb5+** reaches the adjacent file; after the illustrated **1... Kc2**,
-**2. Rb4** connects the pieces and shrinks the existing valid quarter cage
-from 35 squares to 28. The first move
-prepares a connection that was unavailable directly. Other Black replies
-must still be handled by the stated continuation.
-
-After a 1.4 preparation, Black may enter the corner and create corner opposition.
-The 1.1 check is still needed before attempting the connection. After 1.3,
-the pieces are connected and phase two's 2.1 supplies its own corner check.
+With our king on c1 and rook on e3 against Black's king on a2, 1.4 permits
+**1.Re2+ Ka1**. The pieces are still unconnected, but the kings are now in
+corner opposition. Returning to 1.1 finds the rare corner start mate.
+Moving **2.Rb2** to connect instead would stalemate Black.
 
 ### Phase two: build a valid quarter cage
 
-**Information:** This phase takes at most four White moves. Only the rook
-moves. 2.1 starts the separate rare corner start mate.
-
-When 2.3 is reached, our king and rook share a rank or file. Black's reply can
-complete a valid quarter cage: with our king b1 and rook a1 against Black d2,
-2.3's Ra2 and Black's Kc3 do so. 2.3's continuation then proceeds to phase three.
+This phase takes at most four White moves. With our king on c1 and
+rook on d1 against Black's king on a2, 2.3 permits **1.Rd2+**. After
+**1...Ka1**, 2.1 finds the corner opposition before 2.2 tries to build a valid quarter cage.
 
 ### Phase three: reduce the quarter cage to one line
 
-**Information:** This phase takes at most 30 White moves. Either piece
-may move.
+Either piece may move. This phase takes at most 30 White moves.
 
-In 3.1, a shrink keeping the same valid quarter cage corner is possible along only
-one axis. Move as far as possible along it while keeping the valid quarter cage;
-this creates the smallest available valid quarter cage. A guarded destination may
-be one or two squares away.
+In 3.2 our king reaches a shrink target on a quarter cage wall. The valid quarter
+cage temporarily disappears. After Black replies, the pending rook step
+completes the manoeuvre and restores a smaller valid quarter cage.
 
-When the rook cannot shrink, 3.2 performs a two-move manoeuvre. Our king first
-reaches a king shrink target and stands on a valid quarter cage wall, so the
-valid quarter cage is lost. After Black's reply, complete the manoeuvre with
-the rook step: one square across the line our king shares with the rook,
-towards Black's king. It restores the valid quarter cage with the same quarter cage corner
-and always makes it smaller. A restored one-rank quarter cage or one-file
-quarter cage completes phase three; after Black's reply proceed to phase four.
-Otherwise, after Black's reply continue with 3.1.
-
-The temporary loss of the valid quarter cage during 3.2 is part of that
-manoeuvre. After its king step, continue with the prescribed rook step;
-do not restart phase two. Across Black's reply, the only thing to remember is
-that this rook step is still to be played; its direction is read from the
-current position.
-
-In 3.3, both king shrink targets are two king moves away. Our king is then
-diagonally next to the rook, and either of the two guarded orthogonal steps
-brings it next to one of them.
-
-3.4 is reached when our king is next to a king shrink target that Black's
-king attacks. Black's king is then diagonally next to the rook. If the kings
-are in opposition, that target lies between them, and our king steps aside
-while guarding the rook. Only one such square exists: the other square next
-to the rook within reach is the attacked target. If the kings are not in
-opposition, exactly one king move takes the opposition.
-
-In phases three to five, each White turn offers exactly one move except 3.3,
-which offers two. Either 3.3 move may be chosen.
+In 3.4, compare two positions with the same rook on d4 and Black's king on
+e3. With our king on **e5**, the kings are in opposition and Black attacks
+e4 between them. White plays **Kd5**, keeping the rook guarded. With our king
+on **d5** instead, the same rule plays **Ke5**, taking the opposition.
 
 ### Phase four: build the target cage
 
-**Information:** This phase takes at most 12 White moves. Either piece
-may move.
+Either piece may move. This phase takes at most 12 White moves.
 
-Our king steps onto its target only with the
-rook already on its own: 4.R2 or 4.F2 then completes the target cage, and its
-continuation goes directly to 5.R1 or 5.F1 in phase five. The target cage
-persists after Black's reply, so its entry condition needs no further check.
-4.R3, 4.R4, 4.F3 and 4.F4 never complete it.
-
-4.R3 and 4.F3 handle the positions where our king must step away from its
-target. With our king c3 and rook d2 against Black c1, the quarter cage's corner is a1:
-the rook cage lock square is c2 and the king cage lock square b3. The rook cannot reach
-c2, because Black stands on the c-file. Kb3 is legal, but from b3 our king
-would no longer guard the rook, so 4.R2 does not apply. The kings share the
-c-file with c2 between them, and 4.R3 plays Kd3 onto the rook's file.
-
-With the rook on b2 instead, Black stands on the other side of the rook, so
-the quarter cage's corner is h1, with rook and king cage lock squares f2 and g3. Rd2 would make
-the valid quarter cage smaller, but it crosses Black's c-file and changes the
-valid quarter cage's corner to a1. 4.R1 keeps the same quarter cage corner, so this move is
-excluded. 4.R3 plays Kb3. 4.R3 covers exactly these positions: every other
-approach move keeps or reduces the distance to the king cage lock square.
-
-When the kings share the edge rank instead, as with our king a1 and rook b2
-against Black c1, 4.R3 does not apply. 4.R4 plays Ka2.
-
-Rules 4.R4 and 4.F4 distinguish the line through the king cage lock square,
-the line through the rook and the remaining edge line. Their prescribed
-steps keep our king outside the valid quarter cage and guard the rook.
+With our king on c3 and rook on d2 against Black's king on c1, the quarter cage
+corner is a1. The rook's lock square is c2 and our king's is b3. **Rc2+**
+is legal and our king guards c2, but Black would stand on the rook's file.
+The move therefore fails to build the smaller valid quarter cage required
+by 4.R1. Rule 4.R2 also requires the rook already to be on c2. With the rook
+still on d2, 4.R3 plays **Kd3**.
 
 ### Phase five: mate
 
-**Information:** This phase takes at most two White moves. Only the rook moves.
-
-Think of the waiting rook move as opening the corner for Black while our king
-covers the exits away from the edge. Keep our king on the king cage lock square and complete
-the rook's waiting-and-mating sequence.
-
-The waiting rook move may temporarily remove the valid quarter cage geometry.
-For example, after Rc3 in the a1 rank-finish example below, our king b3 and
-rook c3 share a rank. 5.R2's second step still follows directly after Black's
-reply. It does not restart phase two or require a new valid quarter cage
-before mating.
-
-## Details and examples
-
-### Corner opposition during quarter cage building
-
-White king c1, rook d1, Black king a2. 2.3 permits the rook to step to d2.
-After Black enters a1, 2.1 applies: our king is c1 and Black's king is a1.
-Perform the rare corner start mate.
-
-[FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"].
-
-### Corner opposition after preparing the connection
-
-White king c1, rook e3, Black king a2 permits **1. Re2+ Ka1**. The pieces are
-still unconnected after this 1.4 move, but our king is now in corner opposition.
-1.1 applies: perform the rare corner start mate. Skipping 1.1 would permit **2. Rb2**, which
-stalemates Black; this is why 1.4 continues with 1.1.
-
-### 3.4 when Black's king attacks the king shrink target
-
-White king e5, rook d4, Black king e3. The nearer king shrink target, e4, lies
-between the kings. Black's king attacks it, so our king cannot move there. The kings
-are in opposition. Play **1.Kd5**, out of opposition to the square next to the
-rook. Our king keeps the rook guarded and remains at king distance one from e4.
-
-- **1...Ke2 2.Ke4 Kf2 3.Rd3:** 3.2's king step reaches the king shrink target;
-  its rook step restores the smaller valid quarter cage.
-- **1...Kf3 2.Re4:** 3.1 can shrink the valid quarter cage with the rook instead.
-
-[FEN "8/8/8/4K3/3R4/4k3/8/8 w - - 0 1"].
-
-With our king on d5 instead, the kings are not in opposition. 3.4 plays
-**1.Ke5**, the only move into opposition.
-
-[FEN "8/8/8/3K4/3R4/4k3/8/8 w - - 0 1"].
-
-### Finishing a one-rank quarter cage at a1
-
-These examples illustrate positions within ordinary play.
-
-With our rook on c2 and king on b3, Black is confined to a1 and b1.
-This is the target cage:
-
-- Black king on a1: **Rc1#** (5.R1).
-- Black king on b1: **Rc3 Ka1 Rc1#** (5.R2).
-
-If the rook has reached c2 but our king has not reached b3, the target cage
-is not yet ready. 4.R2 steps onto b3 when our king can; otherwise 4.R3 or 4.R4
-moves our king.
-
-### Finishing a one-file quarter cage at a1
-
-With our rook on b3 and king on c2, Black is confined to a1 and a2.
-This is the target cage:
-
-- Black king on a1: **Ra3#** (5.F1).
-- Black king on a2: **Rc3 Ka1 Ra3#** (5.F2).
-
-If our king has not reached c2, the target cage is not yet ready. 4.F2 steps onto
-c2 when our king can; otherwise 4.F3 or 4.F4 moves our king.
+Only the rook moves. Once the rook is on c2 and our king on b3, Black's square determines the
+finish. Against **Ka1**, 5.R1 plays **Rc1#**. Against **Kb1**, 5.R2 plays
+**Rc3 Ka1 Rc1#**. After the waiting move Rc3 our king and rook share a rank.
+The pending mating move still follows directly.
 
 ### Verification and scope
 
-The [phase-zero removal
-record](../../decisions/krk-quarter-no-phase-zero-2026-10-27.md) records the
-adopted exclusion. The [explicit corner-mate
-verification](../../decisions/krk-quarter-explicit-corner-mate-2026-10-30.md)
-checked the corner mating sequence. Fresh
-[2026-11-16 verification](../../decisions/approved-method-refinements-2026-11-16.md)
-after removal of the king-building rule confirms a maximum of 36 White moves
-from all 175,168 legal starting positions, with mean longest line 24.908864633. The recorded bounds cover every
-permitted White choice and legal Black reply. They are not optimal-mate
-lengths or measurements of human play.
-
-The [verification methodology](../verification-methodology.md) describes the
-quarter-board checks of complete candidate sets, the rare corner start mate's remembered
-sequence step, 3.2's pending rook step, phase exits and the direct mate after a waiting
-move. This explanation gives the plan and crucial cases, not a separate
-formal proof. The companion's examples illustrate the procedure.
+The [recorded quarter-board verification](../../decisions/approved-method-refinements-2026-11-16.md)
+gives a maximum of **36 White moves** across **175,168** legal starting
+positions and a mean longest line of **24.908864633 White moves**.
+The [verification methodology](../verification-methodology.md) describes
+how pending manoeuvre steps and all permitted choices are checked.

@@ -145,7 +145,7 @@ class KrkHalfPacket(unittest.TestCase):
                         '175,168', 'cargo', '18.14', 'decisions/'):
             self.assertNotIn(removed, text)
         self.assertIn('### The rules in detail, with examples', text)
-        self.assertIn('### Why the method works', text)
+        self.assertIn('The direction for phase two is chosen', text)
 
     def test_a_measured_figure_anywhere_is_refused(self):
         for figure in ('175,168', '175168', '37', '18.1436', '47', '31', '16.7705'):
@@ -174,7 +174,7 @@ class KrkHalfPacket(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.build(method=self.method.replace('### Measurements and source status', '### Measurements'))
         with self.assertRaises(ValueError):
-            self.build(method=self.method.replace('No independent review of this revised text is claimed.', ''))
+            self.build(method=self.method + '\n### Measurements and source status\n')
 
     def test_every_link_stays_inside_the_packet(self):
         files = self.build()

@@ -7,6 +7,7 @@ proofs and publications are checked against those instructions.
 ## Standing decisions
 
 - Write rules a player can follow on the board. Define the squares, rule order, allowed choices and continuations. Preserve the difference between a playing instruction and its explanation.
+- In each method document, use explanations for rule interpretation. Keep worked games, diagrams, practice and the argument for why the method works in its island book. See the [decision on explanations and island books](decisions/development/project-decisions.md#method-explanations-and-island-books-2026-11-30).
 - Check every permitted White choice and every legal Black reply from the declared starting domain. Preserve the exact source, checker and input identities for reproducible results.
 - The author decides which changes to adopt. Follow the [project instructions](AGENTS.md) for proposed corrections, review delivery and the meaning of publishing to a development branch.
 - The [publication gate](publication-readiness.md) defines the independent-review and technical evidence required for the exact candidate. The [release procedure](RELEASING.md) distinguishes development releases from scientific publication. The [publication plan](docs/authorship-and-publication.md) records the author and archival requirements.
