@@ -228,6 +228,28 @@ class LongestDefenceAllowance(unittest.TestCase):
             with self.assertRaises(ValueError, msg=key):
                 prepare.packet_files(**source)
 
+    def test_provenance_fields_may_contain_the_digits_of_a_hidden_figure(self):
+        # A commit hash or source identity is not a move count. On 2026-11-30
+        # and 2026-12-01 real values with 33 and 36 between hex letters were
+        # refused in the quarter-board companion's source line.
+        for key, measured in self.MEASURED.items():
+            digits = str(measured['maximum'])
+            commit = 'a' * 18 + digits + 'b' * 20
+            identity = 'd' * 7 + digits + 'c' * 7
+            line = (f'\nProduction source commit: `{commit}`. '
+                    f'Runtime source identity: `{identity}`.\n')
+            source = self.sources(key)
+            source['companion_source'] += line
+            files = prepare.packet_files(**source)
+            self.assertIn(line.encode(), files['companion/companion.md'], key)
+            # The same text outside the two fields is still refused.
+            for prose in (f'\nSee `{commit}`.\n', f'\nSource identity: `{identity}`.\n',
+                          f'\nProduction source commit: `{digits}`. It took {digits} moves.\n'):
+                source = self.sources(key)
+                source['companion_source'] += prose
+                with self.assertRaises(ValueError, msg=(key, prose)):
+                    prepare.packet_files(**source)
+
     def test_knight_follow_hides_the_corner_count_and_omits_retired_images(self):
         source = self.sources('kqk-knight-follow')
         source['images']['retired.svg'] = b'<svg/>'

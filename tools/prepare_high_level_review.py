@@ -124,6 +124,12 @@ def hidden_patterns(measured, packet, longest=False):
             + [re.compile(r'(?<![\d.])' + re.escape(item)) for item in decimals])
 
 
+# The companion builder's source line: `Production source commit: `<hash>`.
+# Runtime source identity: `<identity>`.`
+COMPANION_PROVENANCE = re.compile(
+    r'(Production source commit: |Runtime source identity: )`[0-9a-f]+`')
+
+
 def packet_files(packet, method_source, companion_source, images, games, prompt, measured):
     """Pure builder: every file the reviewer receives, by packet path."""
     method = next(m for m in METHODS if m.key == packet.key)
@@ -151,8 +157,13 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
         content = data.decode('utf-8')
         # Provenance hashes are not measured move counts. Keep their bytes in
         # the packet, but do not mistake a hex substring (e.g. df37af) for 37.
-        audit_content = re.sub(r'(?m)^\[(?:Source|SourceCommit) "[0-9a-f]+"\]\r?$',
-                               '', content) if name.endswith('.pgn') else content
+        # This covers the two PGN headers and the two fields of the companion's
+        # source line, nothing else: the same hex text in prose is still scanned.
+        audit_content = content
+        if name.endswith('.pgn'):
+            audit_content = re.sub(r'(?m)^\[(?:Source|SourceCommit) "[0-9a-f]+"\]\r?$', '', content)
+        elif name == 'companion/companion.md':
+            audit_content = COMPANION_PROVENANCE.sub(r'\1``', content)
         ordinary, longest = split_longest(packet, name, audit_content)
         for part, in_longest in ((ordinary, False), (longest, True)):
             for pattern in hidden_patterns(measured, packet, in_longest):
