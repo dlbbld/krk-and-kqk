@@ -182,8 +182,8 @@ is closely related to their retrograde analysis. Our work differs in four
 respects. First, the object is the complete natural-language text,
 printed in full, with defined terms, phases and continuations; the
 verification addresses whether the program follows that text. Second, our
-rules supply explicit moves for the corner-mating task as well as ordinary
-play; they require no general mate search or stalemate test. Move selection
+rules supply explicit moves for the exceptional corner positions as well as
+ordinary play; they require no general mate search or stalemate test. Move selection
 uses defined geometry, conditions on whether a destination square is attacked
 by Black's king or guarded by ours, and prescribed continuations. Stalemate
 is avoided by explicit cage-validity conditions, rule priority, these local conditions
@@ -233,8 +233,8 @@ line.
 
 The methods give exceptional corner positions their own mating instructions
 where the player first needs them. KRK half-board recognises a particular
-corner opening in phase zero. KRK quarter-board can call its corner mating
-task while connecting the pieces or building the cage. KQK Knight Follow
+corner opening in phase zero. KRK quarter-board can call its rare corner
+start mate while connecting the pieces or building the cage. KQK Knight Follow
 checks for a specified corner mate at the start. Handling each case
 there lets the later cage rules concentrate on their ordinary task,
 without asking the player to look for the same exception on every move.
@@ -275,7 +275,7 @@ All three procedures share one structure, stated at the start of each text
 
 Rules are numbered by phase: 1.2 is the second rule of phase one; R and F
 mark the rank- and file-play branches of a phase (2.R1, 2.F1). The moves
-of a manoeuvre are numbered within their rule, as in 3.2(2).
+of a manoeuvre are numbered, as in 3.2(2).
 
 \section{The procedures}
 \label{sec:methods}
@@ -324,7 +324,8 @@ pushes Black back or mates at the edge. Near the edge a separate
 are in opposition. With White Kc3 and Rh4 against Black Ka5, for example,
 \mbox{1.\,Rh5+} offers Black a choice. Retreat to a6 or b6 gives up a rank.
 After \mbox{1\ldots Ka4}, White instead plays \mbox{2.\,Rg5}, forcing
-\mbox{2\ldots Ka3}, and mates with \mbox{3.\,Ra5\#}.
+\mbox{2\ldots Ka3}, and mates with \mbox{3.\,Ra5\#}. The instructions
+call this two-move finish the \emph{trap mate}.
 
 Capablanca's second rook example ends with a check, a wait and mate.
 After \mbox{9.\,Ra4+ Kb1}, a waiting move along the a-file forces
@@ -338,8 +339,8 @@ measures the effect of including this rule.
 
 The rook and two board edges confine Black to a rectangle. The first two
 phases connect the white pieces and establish a valid quarter cage. A
-cornered king in opposition can trigger the prescribed corner mating task
-during either phase. Otherwise White reduces the rectangle to a single
+cornered king in opposition can trigger the prescribed rare corner start
+mate during either phase. Otherwise White reduces the rectangle to a single
 rank or file.
 
 The characteristic decision in phase three comes when the rook cannot
@@ -379,7 +380,7 @@ White's move and blue arrows show Black's reply.}
 
 Once the cage is one line wide, phase four brings
 rook and king to their respective lock squares. Phase five mates, using a
-king waiting move first if Black is not yet in the corner.
+rook waiting move first if Black is not yet in the corner.
 
 \subsection{KQK Knight Follow}
 
@@ -434,8 +435,9 @@ reaches a \emph{target cage}. The queen then occupies one of the two lock
 squares for its corner and confines Black to two adjacent edge squares.
 She can stay there while the king approaches the support mating square,
 two diagonal steps from that corner. The queen then mates on the square
-diagonally next to the corner. Only the opening corner rule (0.1) and
-this finishing rule (4.2) deliver mate.
+diagonally next to the corner. Mate is delivered by the opening corner
+rule (0.1) and by this finishing rule (4.1). The one exception is a queen
+move to the edge under rule 1.2 that happens to be checkmate.
 
 \section{Verification}
 \label{sec:verification}
@@ -446,9 +448,9 @@ For each procedure we build a finite directed graph. A node is a position
 with White to move together with the method's remembered state. The
 remembered state is small and differs by procedure. KRK half-board
 remembers the phase, the held rank or file direction, the step reached in
-the three-move stalemate-prevention manoeuvre of phase zero, and the pending steps after a
-check with mate trap. KRK quarter-board remembers whether the corner-mating
-task is running and how many of its moves remain, and whether the second
+the three-move manoeuvre of phase zero, and the pending steps of the trap
+mate after a check with mate trap. KRK quarter-board remembers whether the
+rare corner start mate is running and how many of its moves remain, and whether the second
 move of a two-move manoeuvre is pending. KQK Knight Follow tracks where to resume in its rules. Its
 cage corner and finishing squares can be read from the board. Two nodes
 with the same board but different memory are distinct, because the
@@ -610,8 +612,14 @@ frozen instruction texts. The
 identify the inputs and comparisons. One KRK half-board comparison agreed on
 moves and continuations but assigned a different selecting rule in 23{,}056
 cases. Both half-board reviews predate rule 1.2 (Reach the edge)
-and the knight's-move wording of rules 2.R2 and 2.F2 in Appendix~A. Both quarter-board reviews predate the present
+and the knight's-move wording of rules 2.R2 and 2.F2 in Appendix~A. They
+also predate the present wording of rules 2.R5 and 2.F5, the separate trap
+mate section, the names of phase zero and its rules, and the rook moves
+described by their destination line alone. Both quarter-board reviews predate the present
 wording of rule 2.3 and the revised phase-two heading and entry, as well as the headings of rules 1.2 and 2.2 in Appendix~B.
+They also predate the present order and wording of rules 3.3 and 3.4, the
+name and first step of the rare corner start mate, and the note on rule 3.1.
+None of these later changes alters a permitted move.
 
 For KQK Knight Follow, both reviewers independently derived the rules from
 the same frozen text, reproduced in Appendix~C. The comparisons found
