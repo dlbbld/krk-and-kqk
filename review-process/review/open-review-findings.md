@@ -77,6 +77,17 @@ Each restart can cost two moves: 38, 40, 42, up to 50 with seven restarts and 52
 
 **In the books since 2026-11-29.** Each island book closes with “If you lose your place”: go back to any earlier part of the playing guide or read it from the top, but never in the middle of a manoeuvre, and in the half-board method keep the cage direction. The quarter-board instructions and book now say “rare corner start mate” where they said “corner mating task” and “rare corner start”, and rules 1.1 and 2.1 are named “Rare corner start”; in the half-board instructions phase zero is “rare corner start” and rules 0.1 and 0.2 are “Kings sharing a file” and “Kings sharing a rank”. Since 2026-11-30 the program, the paper, the proof notes, the companions, the example games and the checkers use these names too. The figures in those tips are the ones above. They are not recorded as evidence, and the Knight Follow figures come from the program with the earlier phase-one and phase-four rules; the program has followed the new rules since 2026-11-30 (runtime source identity `893b5879864c4c90`, 195,148 states, mean 14.381792012), and the figures were not measured again.
 
+## KRK quarter-board
+
+[instructions](../../docs/methods/krk-quarter-board-method.md)
+
+### “Invalid quarter cage” is defined but no playing rule uses it
+
+- **Finding, 2026-11-30, for Codex.** The live check `unused-definitions` (`tools/checks/unused_definition_check.py`) fails for this method only: `krk-quarter: unused ['invalid_rook_quarter']`. It is the one failing check of the 34 live checks at commit `8a985591`.
+- **Cause.** Until 2026-11-28 the entry condition of phase two read “there is no quarter cage or there is an invalid quarter cage”. Since commit `4b565ccd` it reads “there is no valid quarter cage”. No playing rule names the term any more.
+- **Where the term still stands.** Its definition, the note directly below it (“Black's king in the corner of an invalid quarter cage”) and one sentence of the explanations (“An invalid quarter cage does not itself trigger the rare corner start mate”). The check counts only the playing instructions and the definitions of terms they use, by Daniel's rule of 2026-10-27 that a method defines only the words its playing rules use.
+- **Not changed by Claude.** The instructions are Codex's file. Two ways to settle it, neither adopted: remove the definition and say “a quarter cage of two times two squares” in the note and in the explanation, or keep the term and decide that the check accepts it.
+
 ## Not yet discussed with Daniel
 
 From Claude's reading of the reviews at commit `cb89e6af`. Not rechecked against later changes to the instructions.
