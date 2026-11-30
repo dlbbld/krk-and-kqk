@@ -501,7 +501,7 @@ White king a1, rook c1; Black king b3. White to move.
 
 ![The longest defence: 37 White moves; White to move](images/krk-half-board/krk-half-illustrated-longest-01.svg)
 
-Rc2 would separate the kings, but Black’s king on b3 attacks c2 and our king on a1 cannot guard it. The rook is already on the edge. Rh1 takes it to an unattacked corner. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered.
+Rc2 would separate the kings, but Black’s king on b3 attacks c2 and our king on a1 cannot guard it. The rook is already on the edge. Rh1 takes it to an unattacked corner. After 1... Kc2, Rb1 builds the file cage; only a file cage exists after Black's reply, so use file play for the rest of the game. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered.
 
 **Copyable PGN, including the starting position:**
 

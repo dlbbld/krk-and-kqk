@@ -14,7 +14,7 @@
 [RulesCovered "2.R4 2.R6"]
 
 1. Ra7+
-{ [%rule 2.R4] [%phase 2] Only a rank cage exists, so select rank play. The kings are in opposition. Ra7+ checks on an interior rank: it does not mate. Black must retreat to rank 8; the selected reply is ...Kc8. Continue with 2.R1 after the reply. }
+{ [%rule 2.R4] [%phase 2] Only a rank cage exists, so select rank play. The kings are in opposition. Ra7+ checks on an interior rank: it does not mate. Black must retreat to rank 8; the selected reply is ...Kc8. After Black's reply, check the rank-play rules again starting at 2.R1. Here 2.R6 is the first rule that supplies a move. }
 1... Kc8 2. Kd6
 { [%rule 2.R6] [%phase 2] No earlier rule applies. The king approach square is d6. Move our king diagonally to it; Black replies ...Kd8, bringing the kings into opposition. }
 2... Kd8 3. Ra8#

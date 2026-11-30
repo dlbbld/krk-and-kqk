@@ -261,9 +261,10 @@ With our king on f1 and queen on a2 against Black's king on c3, both **Qe2**
 and **Qd5** would reach knight distance. Rule 3.3 takes priority and plays the
 inversion **Qe2**.
 
-When 3.4 does offer two moves, their continuations can differ. With our king
-on a1 and queen on c4 against Black's king on a7, **Qb5** builds the target
-cage. **Qc6** also follows at knight distance and keeps play in phase three.
+When 3.4 does offer two moves, their continuations can differ. Start with
+our king on a1 and queen on a4 against Black's king on b6. Rule 3.3 gives
+**1.Qc4**. After **1...Ka7**, resume at 3.1. Rule 3.4 now offers two moves:
+**2.Qb5** builds the target cage, while **2.Qc6** keeps play in phase three.
 
 When 3.5 is reached, the queen is already at knight distance. Our king either
 occupies the intended diagonal follow square or would stand elsewhere in

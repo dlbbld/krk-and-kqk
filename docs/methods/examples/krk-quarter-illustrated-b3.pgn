@@ -21,17 +21,17 @@
 3... Ka4 4. Rb3
 { [%rule 4.F1] [%phase 4] The rook cage lock square is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
 4... Ka5 5. Kc3
-{ [%rule 4.F4] [%phase 4] Our king approaches the king cage lock square, c7, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.F4] [%phase 4] Our king already shares the c-file with the king cage lock square, c7. It takes one step towards c7, to c3. }
 5... Ka4 6. Kc4
-{ [%rule 4.F4] [%phase 4] Our king approaches the king cage lock square, c7, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.F4] [%phase 4] Our king already shares the c-file with the king cage lock square, c7. It takes one step towards c7, to c4. }
 6... Ka5 7. Rb4
 { [%rule 4.F1] [%phase 4] The rook cage lock square is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
 7... Ka6 8. Rb5
 { [%rule 4.F1] [%phase 4] The rook cage lock square is b6. The rook cannot reach it on a guarded square yet: shrink the quarter cage as far as a guarded square allows, keeping the same corner. }
 8... Ka7 9. Kc5
-{ [%rule 4.F4] [%phase 4] Our king approaches the king cage lock square, c7, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.F4] [%phase 4] Our king already shares the c-file with the king cage lock square, c7. It takes one step towards c7, to c5. }
 9... Ka6 10. Kc6
-{ [%rule 4.F4] [%phase 4] Our king approaches the king cage lock square, c7, while staying outside the valid quarter cage and next to the rook. }
+{ [%rule 4.F4] [%phase 4] Our king already shares the c-file with the king cage lock square, c7. It takes one step towards c7, to c6. }
 10... Ka7 11. Rb6
 { [%rule 4.F1] [%phase 4] The rook can now reach the rook cage lock square, b6, on a guarded square. This is the smallest valid quarter cage with the same corner. }
 11... Ka8 12. Kc7

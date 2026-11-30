@@ -28,9 +28,21 @@ host; the recorded isolation checks describe those sessions.
 
 For the author's decision, the first editorial priority is GQ1. Nine
 quarter-board game comments should explain the branch that selects the
-king move. Next is GK1. Giving the preceding moves `1.Qc4 Ka7` from
-Kd3, Qa4 against Kb6 explains why the displayed position continues under
-3.4. For the half-board captions, GH4 and GH5 would help readers distinguish
+king move. Next is GK1. The companion plays `1.Qc4 Ka7` with the white
+king on d3. The method example has the king on a1. For the half-board
+captions, GH4 and GH5 would help readers distinguish
 a forced direction from a choice and a restart at 2.R1 from a move under
 2.R1. The five proposed additions to the playing rules describe cases
 outside their reached positions. I recommend retaining the playing rules.
+
+## Author decision and follow-up
+
+Daniel retained the playing instructions and approved GQ1, GK1, GH4 and
+GH5 as editorial changes. The nine quarter-board comments now explain the
+straight step along the lock square's rank or file, or, for `3.Kd2`,
+the step onto the rook's rank. In the Knight Follow explanation, White
+starts with Ka1 and Qa4 against Kb6. The controller confirms `1.Qc4` under
+3.3 and, after `1...Ka7`, both `2.Qb5` and `2.Qc6` under 3.4.
+The half-board corner and longest games identify file play as forced.
+The interior-check game explains that after `1.Ra7+ Kc8` the player
+checks again from 2.R1 and finds `2.Kd6` under 2.R6.
