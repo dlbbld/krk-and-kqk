@@ -5,6 +5,15 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+## Knight Follow corner finish and edge step, 2026-11-30
+
+Daniel adopted both Knight Follow wording suggestions from the
+[Gemini review](../gemini-high-level-three-methods-2026-11-30.md).
+Rule 3.1 names “the reachable queen cage lock square of that corner”.
+On reaching this rule the queen can move to exactly one of the two lock
+squares. Rule 4.3 directs our king to move “one square orthogonally off
+that edge”. Both edits describe the moves already permitted.
+
 ## KRK half-board trap mate by playing direction, 2026-11-30
 
 Keep the trap-mate manoeuvres after phase two. Players return to the phase-two

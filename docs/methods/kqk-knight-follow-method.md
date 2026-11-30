@@ -180,7 +180,7 @@ phase three and proceed to phase four.
 **Enter if:** there is no target cage.
 
 **Exit state:** the target cage.
-- **3.1 Corner finish.** * If Black's king is in a corner, move the queen to a queen cage lock square of that corner - Then after any Black move, continue with 4.1.
+- **3.1 Corner finish.** * If Black's king is in a corner, move the queen to the reachable queen cage lock square of that corner - Then after any Black move, continue with 4.1.
 
 **Note:** In positions reached here, the queen can reach exactly one of the two
 queen cage lock squares, and this move creates the target cage.
@@ -211,7 +211,7 @@ Use the support mating square and mating square of the target cage.
   mating square's rank or file, move our king one square along that line
   towards the support mating square.
 - **4.3 Walk around the queen.** * If our king is on the edge of the board
-  and diagonally next to our queen, move our king one square straight off
+  and diagonally next to our queen, move our king one square orthogonally off
   that edge.
 - **4.4 Approach diagonally.** * Move our king one square diagonally, closer
   to both the support mating square's rank and its file.

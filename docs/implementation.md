@@ -199,7 +199,7 @@ historical records.
 4.1 moves the queen to the fixed mating square once our king stands on
 the support mating square. There is no global mate search or override.
 In phase three, 3.1 Corner finish applies
-when Black is in a corner and moves the queen to a queen cage lock square of that
+when Black is in a corner and moves the queen to the reachable queen cage lock square of that
 corner, without a target-cage search or a line-crossing test.
 The move establishes the target cage in every reachable phase-three corner
 position. 3.2 applies on an edge rank and moves the queen along its file;
@@ -217,7 +217,7 @@ the distance to Black. The quarter cage's walls remain excluded.
 Phase four keeps the queen on the cage lock square. With our king on the
 support mating square, 4.1 mates. Otherwise 4.2 steps along a rank or file
 shared with the support mating square; 4.3 applies when our king is on the
-edge and diagonally next to the queen, and steps straight off that edge; 4.4
+edge and diagonally next to the queen, and steps orthogonally off that edge; 4.4
 steps diagonally towards the square. For White Ke8/Qd7 against Ka8, the
 target is c6 and 4.3 supplies Ke7. The controller keeps `Mate` throughout the
 approach. It keeps the identifiers `M2` for 4.1 and `M1`, `M3`, `M4` for 4.2
