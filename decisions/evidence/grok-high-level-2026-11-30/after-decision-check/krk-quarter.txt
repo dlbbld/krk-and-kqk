@@ -1,0 +1,14 @@
+krk-quarter-illustrated-rank.pgn: 19 White moves, labels not in graph: 0, ends in mate: True
+    14.Ke3 4.R4: Kd3 Re2 lock g3; rule branch 1; comment: branch 1 wording; named destination ok; graph permits d3e3:4.R4
+    15.Kf3 4.R4: Ke3 Re2 lock g3; rule branch 1; comment: branch 1 wording; named destination ok; graph permits e3f3:4.R4
+krk-quarter-illustrated-file.pgn: 17 White moves, labels not in graph: 0, ends in mate: True
+    12.Kc5 4.F4: Kc4 Rb5 lock c7; rule branch 1; comment: branch 1 wording; named destination ok; graph permits c4c5:4.F4
+    13.Kc6 4.F4: Kc5 Rb5 lock c7; rule branch 1; comment: branch 1 wording; named destination ok; graph permits c5c6:4.F4
+krk-quarter-illustrated-b3.pgn: 14 White moves, labels not in graph: 0, ends in mate: True
+    5.Kc3 4.F4: Kc2 Rb3 lock c7; rule branch 1; comment: branch 1 wording; named destination ok; graph permits c2c3:4.F4
+    6.Kc4 4.F4: Kc3 Rb3 lock c7; rule branch 1; comment: branch 1 wording; named destination ok; graph permits c3c4:4.F4
+    9.Kc5 4.F4: Kc4 Rb5 lock c7; rule branch 1; comment: branch 1 wording; named destination ok; graph permits c4c5:4.F4
+    10.Kc6 4.F4: Kc5 Rb5 lock c7; rule branch 1; comment: branch 1 wording; named destination ok; graph permits c5c6:4.F4
+krk-quarter-illustrated-b4.pgn: 6 White moves, labels not in graph: 0, ends in mate: True
+    3.Kd2 4.R4: Kd1 Rc2 lock b3; rule branch 3; comment: branch 3 wording; named destination ok; graph permits d1d2:4.R4
+    4.Kc3 4.R4: Kd2 Rc2 lock b3; rule branch 2; comment: branch 2 wording; named destination ok; graph permits d2c3:4.R4

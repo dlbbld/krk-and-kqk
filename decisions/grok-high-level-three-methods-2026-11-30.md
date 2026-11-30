@@ -74,6 +74,23 @@ No position required an added playing instruction. Grok's wording proposals are 
 | KQK Knight Follow | Playing instructions, 4.3 (GK2) | Add: “If the king is on a corner, this rule does not apply.” |
 | KQK Knight Follow | Explanation of phase three (GK1) | “When play has already resumed at 3.1, with the king on a1, the queen on c4 and Black's king on a7, 3.4 offers Qb5 and Qc6.” |
 
+## Author's decision, 2026-11-30
+
+Daniel retained the playing instructions of all three methods. The five proposed additions to the playing instructions (GH1, GH2, GQ2, GQ3 and GK2) are not adopted. Grok's sentence for GK1 is not adopted either; the example in the explanation was rewritten instead.
+
+Daniel approved four editorial changes, made in commit `a5b62ebe`. The method files of the two rook methods are identical to the reviewed commit. The Knight Follow file differs only in that example in its “Explanations” part.
+
+| Finding | Change | Coordinator check on the author graph |
+| --- | --- | --- |
+| GQ1 | Nine comments in the supporting games `rank`, `file`, `b3` and `b4` explain the straight king step. | Eight moves are the first branch of 4.R4 or 4.F4, for example Kd3, Re2 against Kg1, `14.Ke3` towards g3. `3.Kd2` with Kd1, Rc2 and lock square b3 is the third branch. `4.Kc3` in `b4` keeps the diagonal wording and is the second branch. |
+| GK1 | The example starts with Ka1, Qa4 against Kb6. | The graph permits only `1.Qc4`, under 3.3. After `1...Ka7` it permits `2.Qb5` and `2.Qc6` under 3.4. After `2.Qb5 Ka8` play continues under 4.4; after `2.Qc6 Kb8` it continues under 3.4. |
+| GH4 | The corner game and the longest game say that only a file cage exists. | Corner game, Ke1, Rc8 against Kb1 after `2.Rc8`: after `Ka1`, `Ka2` and `Kb2` only a file cage exists and the next move is a file-play rule. Longest game, Ka1, Rb1 against Kc2 after `2.Rb1`: the same after `Kc3`, `Kd2` and `Kd3`. |
+| GH5 | The interior-check game says to check the rank-play rules again from 2.R1. | Kc5, Ra7 against Kc8 after `1.Ra7+ Kc8`: the graph permits only `2.Kd6`, under 2.R6. |
+
+All seven edited games replay on the author graph with every rule label and end in mate. [Checker](evidence/grok-high-level-2026-11-30/after-decision-check/check_fixes.py) · [half-board](evidence/grok-high-level-2026-11-30/after-decision-check/krk-half.txt) · [quarter-board](evidence/grok-high-level-2026-11-30/after-decision-check/krk-quarter.txt) · [Knight Follow](evidence/grok-high-level-2026-11-30/after-decision-check/kqk-knight-follow.txt)
+
+GH3, GH6, GQ4, GK3 and the coverage requests were not part of this decision; those texts are unchanged.
+
 ## Isolation, freeze and reproduction
 
 The coordinator directories named in the request were not on the review host. The coordinator checked out `4f65f0f4` in a separate worktree, built the two release binaries, exported the three graphs and rebuilt each packet with the committed builder. The graph checksums equal those recorded for the Gemini review of the same source identity. The Knight Follow packet was rebuilt at `c976816b`; only `method.md` differs from the packet at `4f65f0f4`. No comparison with the packets prepared elsewhere was possible. [Graph, packet and session provenance](evidence/grok-high-level-2026-11-30/author-provenance.json)
