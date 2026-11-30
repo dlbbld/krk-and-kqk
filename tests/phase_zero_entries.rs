@@ -33,7 +33,7 @@ fn rook_half_entry(k: u8, r: u8, b: u8) -> bool {
         }
 }
 
-/// 0.1/0.2 Stalemate prevention: one prescribed move at every step.
+/// 0.1/0.2 of the rare corner start: one prescribed move at every step.
 /// Compute the waiting square directly, without the controller's corner frame.
 fn trap_step(k: u8, r: u8, b: u8, start_black: u8, step: usize) -> Vec<u8> {
     let ((kx, ky), (rx, ry), (sx, sy)) = (xy(k), xy(r), xy(start_black));

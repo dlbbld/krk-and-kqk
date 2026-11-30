@@ -9,6 +9,9 @@ They were dropped from the instructions on 2026-11-12 and now label only the
 experimental switching variant of the controller. KRK half-board **0.1** and
 **0.2** are the rules of phase zero, stalemate prevention with the kings sharing
 a file or a rank (order revised on 2026-11-16; split on 2026-11-14; named Stalemate prevention on 2026-11-16); phase zero replaced **1.0** on 2026-11-12.
+Since 2026-11-29 the phase is named **rare corner start** and the rules are
+**0.1 Kings sharing a file** and **0.2 Kings sharing a rank**; the step names
+and numbers are unchanged.
 
 KRK quarter-board **3.2(2)** means **rule 3.2, step 2**, the committed rook
 continuation. It is not a new independently selected rule.
@@ -23,6 +26,8 @@ the task: **Prepare rook waiting move**, **Rook waiting move**, then **Rank mate
 themselves. Until then the program labelled the first move **1.1** or **2.1
 Stalemate prevention** and the later moves **Quick mating task**; checkers
 written before keep **C1**, **B1** and **Quick** as internal identifiers.
+Since 2026-11-29 rules 1.1 and 2.1 are named **Rare corner start** and the
+task is the **rare corner start mate**; the step labels are unchanged.
 
 Quarter-board **3.2**, **5.R2** and **5.F2** retain the existing shorthand
 number for their first move. Their move labels now name step 1: **King to
@@ -80,7 +85,11 @@ PushR / PushF in Rust), and the two moves of its manoeuvre are 2.R5(1), 2.R5(2)
 Until then the three moves were steps 2.R5(1)–2.R5(3) / 2.F5(1)–2.F5(3)
 (FR7.1–FR7.3 / FF7.1–FF7.3). Historical evidence retains its old labels.
 On 2026-11-12 the rule title changed from Mate trap check to **Check with mate
-trap**; the numbers are unchanged.
+trap**; the numbers are unchanged. Since 2026-11-30 the two moves stand in
+their own section of the instructions, the **trap mate**, after phase two. The
+program still labels them 2.R5(1), 2.R5(2) / 2.F5(1), 2.F5(2), after the rule
+that leads to them, as it labels the moves of the quarter-board rare corner
+start mate after 1.1 or 2.1.
 
 The 2026-11-12 phase zero removes B0, formerly **1.0**. Since 2026-11-14 it has
 two rules, each a three-move manoeuvre. On 2026-11-16 Daniel put the file case
@@ -104,8 +113,8 @@ numbering. Before the split, one rule 0.1 covered both cases.
 | B4 | 2.3 (2.4 until 2026-11-16) |
 | R1 | 3.1 |
 | R2 | 3.2 |
-| R3 | 3.3 |
-| R4 | 3.4 |
+| R3 | 3.4 (3.3 until 2026-11-29) |
+| R4 | 3.3 (3.4 until 2026-11-29) |
 | R2.2 | 3.2(2) |
 | C1.1, C1.2, C1.3 | 1.1(1), 1.1(2), 1.1(3) |
 | B1.1, B1.2, B1.3 | 2.1(1), 2.1(2), 2.1(3) |
@@ -129,6 +138,11 @@ worded like 3.1. The controller keeps the variants FR1 and FR2 (FF1 and FF2);
 both carry the label 4.R1 (4.F1), and checkers read it as FR1 (FF1). The
 former 4.R3–4.R5 / 4.F3–4.F5 are now 4.R2–4.R4 / 4.F2–4.F4. Historical
 evidence retains the earlier numbers.
+
+On 2026-11-29 the two king rules of phase three changed places in the
+instructions: **3.3 Approach** (R4) is checked first, with its own condition,
+and **3.4 King waiting move** (R3) follows, worded by the opposition. The
+program followed on 2026-11-30; no move changed.
 
 ### kqk-half
 
@@ -180,7 +194,12 @@ while their current public numbers are 3.4/3.5.
 ### kqk-knight-follow
 
 Since 2026-11-25 Z1 is the corner mate of phase zero, and phase two has the
-two rules A1 and A2 in place of the one shrink rule.
+two rules A1 and A2 in place of the one shrink rule. Since 2026-11-28 phase
+one has **1.2 Reach the edge**, **1.3 Go to a corner** and **1.4 Go to another
+corner** (C2, C3 and the new C4), and phase four has **4.1 Mate** (M2) and the
+king's walk **4.2 Approach along a rank or file**, **4.3 Walk around the
+queen** and **4.4 Approach diagonally** (M1 and the new M3 and M4). Rule 3.5
+is named **Keep the queen in place**. The program followed on 2026-11-30.
 
 | Former identifier | Current number |
 | --- | --- |
@@ -188,6 +207,7 @@ two rules A1 and A2 in place of the one shrink rule.
 | C1 | 1.1 |
 | C2 | 1.2 |
 | C3 | 1.3 |
+| C4 | 1.4 |
 | A1 | 2.1 |
 | A2 | 2.2 |
 | F1 | 3.1 |
@@ -195,8 +215,10 @@ two rules A1 and A2 in place of the one shrink rule.
 | F3 | 3.3 |
 | F4 | 3.4 |
 | F5 | 3.5 |
-| M1 | 4.1 |
-| M2 | 4.2 |
+| M2 | 4.1 (4.2 until 2026-11-28) |
+| M1 | 4.2 (4.1 until 2026-11-28) |
+| M3 | 4.3 |
+| M4 | 4.4 |
 
 ### kqk-knight-push
 

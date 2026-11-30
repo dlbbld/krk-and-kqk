@@ -24,16 +24,18 @@ from method_tools import artifact_identity, command, source_digest
 
 LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
-# KRK half-board 2.R5/2.F5 Check with mate trap (FR7/FF7 internally): since
-# 2026-11-14 the check is the rule's own move, marked on the title, followed
-# by a two-move manoeuvre whose moves (FR7.2, FR7.3) end with the mark.
+# KRK half-board 2.R5/2.F5 Check with mate trap (FR7/FF7 internally): the
+# check is the rule's own move, marked on the title. Since 2026-11-30 the two
+# moves that follow a refusal (FR7.2, FR7.3) stand in the section "Trap mate"
+# after phase two, for rank play and for file play; each ends with the mark.
 STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"   # the former "1. * Move" form; now unused
 TRAP_STEPS = {"krk-half-board-method.md": ("FR7", "FF7")}
+TRAP_MATE_MARKERS = 4
 # KRK half-board 0.1 and 0.2 Stalemate trap (Z1/Z2 internally, 2026-11-14) are
 # three-move manoeuvres. The controller labels the moves Z1.1-Z1.3 and
 # Z2.1-Z2.3; a move ends with the mark exactly when it always allows one move.
 CASE_STEPS = {"krk-half-board-method.md": ("Z1", "Z2")}
-# KRK quarter-board 1.1 and 2.1 (C1/B1) start the explicit mating task, whose
+# KRK quarter-board 1.1 and 2.1 (C1/B1) start the rare corner start mate, whose
 # later moves the controller labels Quick. Every task move is a single
 # prescribed move. 1.1/2.1 carry no (*); since 2026-11-14 (Daniel) each of the
 # task's eight numbered steps ends with one.
@@ -91,7 +93,12 @@ def verify_markers(results):
         assert " ".join(instructions.split()).count(legend) == 1, filename
         assert "This rule allows exactly one move per White turn." not in instructions
         # The mating task follows the last rule; its marks are counted apart.
-        rule_text = re.split(r"(?m)^#{3,4} Corner mating task", instructions, maxsplit=1)[0] if task else instructions
+        rule_text = re.split(r"(?m)^#{3,4} Rare corner start mate", instructions, maxsplit=1)[0] if task else instructions
+        # So are the marks of the half-board's trap mate.
+        trap_mate = bool(TRAP_STEPS.get(filename))
+        if trap_mate:
+            rule_text, trap_section = re.split(r"(?m)^### Trap mate\n", rule_text, maxsplit=1)
+            verify_trap_mate(trap_section)
         rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", rule_text, re.M))
         found = set()
         markers = 0
@@ -105,9 +112,6 @@ def verify_markers(results):
             steps = (2 if filename == "krk-quarter-board-method.md" and label in ("R2", "MR2", "MF2")
                      or filename == "kqk-quarter-board-method.md" and label == "R5"
                      else 0)
-            trap = label in TRAP_STEPS.get(filename, ())
-            if trap:
-                steps = 2
             if label in case_rules:
                 assert not on_title, (filename, label)
                 numbered = list(re.finditer(
@@ -118,17 +122,16 @@ def verify_markers(results):
                 assert len(re.findall(MARKERS, block)) == len(case_marked[label])
                 markers += len(case_marked[label])
                 continue
-            # A trap rule carries the mark on its title and on both manoeuvre moves.
-            wanted = steps + 1 if trap else steps or 1
+            wanted = steps or 1
             actual = len(re.findall(MARKERS, block))
             if label not in expected:
                 assert actual == 0, (filename, label, actual)
                 if task and label in MATING_TASK:
-                    assert block.rstrip().endswith("perform the corner mating task."), (filename, label)
+                    assert block.rstrip().endswith("perform the rare corner start mate."), (filename, label)
                 continue
             assert actual == wanted, (filename, label, actual, wanted)
             if steps:
-                assert on_title == trap, (filename, label)
+                assert not on_title, (filename, label)
                 numbered = list(re.finditer(
                     r"^  ([123])\. [^\n]*(?:\n     [^\n]*)*", block, re.M))
                 assert [int(step.group(1)) for step in numbered] == list(range(1, steps+1))
@@ -140,6 +143,8 @@ def verify_markers(results):
         assert found == expected, (filename, found, expected)
         if task:
             markers += TASK_MARKERS
+        if trap_mate:
+            markers += TRAP_MATE_MARKERS
         assert (len(re.findall(MARKERS, instructions))
                 + len(re.findall(STEP_MARKERS, instructions))) == markers, filename
         assert r"\*" not in instructions, filename
@@ -147,10 +152,25 @@ def verify_markers(results):
     return counts
 
 
+def verify_trap_mate(section):
+    """Rank play and file play: a numbered two-move manoeuvre each, every
+    move a single prescribed move ending with the mark."""
+    parts = re.split(r"^#### ", section, flags=re.M)[1:]
+    assert [p.split("\n", 1)[0] for p in parts] == ["Rank play", "File play"], parts
+    for part in parts:
+        assert "Perform this two-move manoeuvre:" in part, part
+        steps = re.findall(r"(?m)^(\d)\. [^\n]*(?:\n   [^\n]*)*", part)
+        assert [int(n) for n in re.findall(r"(?m)^(\d)\. ", part)] == [1, 2], part
+        assert part.count(": mate. *") == 1, part
+    steps = re.findall(r"(?m)^\d\. [^\n]*(?:\n   [^\n]*)*", section)
+    assert len(steps) == TRAP_MATE_MARKERS and all(step.endswith(" *") for step in steps), steps
+    assert len(re.findall(MARKERS, section)) == TRAP_MATE_MARKERS
+
+
 def verify_mating_task(instructions):
     """The task text prescribes each move: per orientation a numbered
     three-move sequence and a numbered one-move alternative, no search."""
-    section = re.split(r"(?m)^#{3,4} Corner mating task", instructions, maxsplit=1)[1]
+    section = re.split(r"(?m)^#{3,4} Rare corner start mate", instructions, maxsplit=1)[1]
     parts = re.split(r"^#{4,5} ", section, flags=re.M)[1:]
     assert [p.split("\n", 1)[0] for p in parts] == [
         "A: kings sharing a file", "B: kings sharing a rank"], parts

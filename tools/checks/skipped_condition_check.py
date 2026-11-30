@@ -145,11 +145,11 @@ def krk_corner_opposition(wk, p, bk, group):
     return (wk[0] == bk[0] and abs(wk[1] - bk[1]) == 2) or (wk[1] == bk[1] and abs(wk[0] - bk[0]) == 2)
 
 
-def krk_r4(wk, p, bk, group):
-    """Our king is at king distance one from a king shrink target but cannot step
-    onto it because Black attacks it."""
+def krk_approach(wk, p, bk, group):
+    """3.3 Approach (R4): our king is at king distance two from both king
+    shrink targets."""
     targets = [(p[0], p[1] + sign(bk[1] - p[1])), (p[0] + sign(bk[0] - p[0]), p[1])]
-    return any(t != p and cheb(wk, t) == 1 and cheb(bk, t) == 1 for t in targets)
+    return all(cheb(wk, t) == 2 for t in targets)
 
 
 def krk_fr4(wk, p, bk, group):
@@ -178,11 +178,26 @@ def not_on_support(wk, p, bk, group):
     return wk != sq(s)
 
 
-def not_on_knight_follow_support(wk, p, bk, group):
+def on_knight_follow_support(wk, p, bk, group):
+    """4.1 Mate (M2): our king is on the support mating square."""
     s = KNIGHT_FOLLOW_SUPPORT.get(nm(p))
     if s is None:
         return None
-    return wk != sq(s)
+    return wk == sq(s)
+
+
+def knight_follow_shared_line(wk, p, bk, group):
+    """4.2 (M1): our king shares the support mating square's rank or file."""
+    s = KNIGHT_FOLLOW_SUPPORT.get(nm(p))
+    if s is None:
+        return None
+    return wk[0] == sq(s)[0] or wk[1] == sq(s)[1]
+
+
+def knight_follow_beside_queen_on_edge(wk, p, bk, group):
+    """4.3 (M3): our king is on the edge of the board and diagonally next to
+    our queen."""
+    return (wk[0] in (0, 7) or wk[1] in (0, 7)) and abs(wk[0] - p[0]) == 1 and abs(wk[1] - p[1]) == 1
 
 
 def not_on_line_support(wk, p, bk, group):
@@ -234,10 +249,8 @@ def empty_edge_lines(wk, bk):
 
 
 def knight_c2(wk, p, bk, group):
-    """The queen is neither in a corner nor on an empty edge line."""
-    on_empty = any((k == "rank" and p[1] == v) or (k == "file" and p[0] == v)
-                   for k, v in empty_edge_lines(wk, bk))
-    return not in_corner(p) and not on_empty
+    """1.2 Reach the edge: the queen is off the edge."""
+    return all(0 < coordinate < 7 for coordinate in p)
 
 
 def knight_k2(wk, p, bk, group):
@@ -319,8 +332,9 @@ METHODS = {
     "krk-quarter": {
         "C": [("C1", krk_corner_opposition), ("C2", AV), ("C3", AV), ("C4", NONE)],
         "B": [("B1", krk_corner_opposition), ("B2", AV), ("B3", AV), ("B4", NONE)],
-        # Renumbered in 18be36b: R2 shrink with king and rook, R3 move aside, R4 approach.
-        "R": [("R1", AV), ("R2", AV), ("R3", krk_r4), ("R4", NONE)],
+        # Document order since 2026-11-29: 3.3 Approach (R4) with its own
+        # condition, then 3.4 King waiting move (R3) without one.
+        "R": [("R1", AV), ("R2", AV), ("R4", krk_approach), ("R3", NONE)],
         "FR": [("FR1", AV), ("FR2", AV), ("FR3", AV), ("FR4", krk_fr4), ("FR5", NONE)],
     },
     "kqk-quarter": {
@@ -330,13 +344,17 @@ METHODS = {
         "M": [("M1", not_on_support), ("M2", NONE)],
     },
     "kqk-knight-follow": {
-        "C": [("C1", AV), ("C2", knight_c2), ("C3", NONE)],
+        # Since 2026-11-28: 1.2 off the edge, 1.3 not in a corner, 1.4 without
+        # condition; phase four in document order 4.1 (M2), 4.2 (M1), 4.3 (M3)
+        # and 4.4 (M4), the last without condition.
+        "C": [("C1", AV), ("C2", knight_c2), ("C3", q_not_in_corner), ("C4", NONE)],
         # Since 2026-11-25: 0.1 alone in phase zero; 2.1 states its own move
         # ("If you can move the queen ..."), 2.2 has no condition.
         "Z": [("Z1", NONE)],
         "A": [("A1", AV), ("A2", NONE)],
         "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],
-        "M": [("M1", not_on_knight_follow_support), ("M2", NONE)],
+        "M": [("M2", on_knight_follow_support), ("M1", knight_follow_shared_line),
+              ("M3", knight_follow_beside_queen_on_edge), ("M4", NONE)],
     },
     'kqk-knight-push': {
         "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],

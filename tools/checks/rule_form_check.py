@@ -69,6 +69,8 @@ FINAL_STATEMENTS = {
 # the rule applies; it always supplies a move (Daniel, 2026-11-13).
 FINAL_CONDITIONALS = {
     ("KRK quarter-board", "B4"): "If the rook is on our king's rank, ",
+    # 3.4 King waiting move since 2026-11-29: out of opposition, otherwise into it.
+    ("KRK quarter-board", "R3"): "If the kings are in opposition, ",
 }
 
 # Switches are conditional extensions, not phase-ending instructions. They left

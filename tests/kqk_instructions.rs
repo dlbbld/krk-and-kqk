@@ -14,7 +14,7 @@ fn example(king: &str, queen: &str, black: &str, rule: Rule, moves: &[(&str, &st
     // phase the same board would have as a start.
     let phase = match rule {
         Rule::F1 | Rule::F2 | Rule::F3 | Rule::F4 | Rule::F5 => Some(Phase::ReachFinalCage),
-        Rule::M1 | Rule::M2 => Some(Phase::Mate),
+        Rule::M1 | Rule::M2 | Rule::M3 | Rule::M4 => Some(Phase::Mate),
         _ => None,
     };
     let (actual_rule, actual) = if let Some(phase) = phase {
@@ -188,12 +188,18 @@ fn c1_can_cross_black_lines_when_building_the_first_cage() {
 }
 
 #[test]
-fn support_approach_uses_diagonals_shared_lines_and_the_needed_detour() {
-    example("b1", "b5", "a8", Rule::M1, &[("c2", "b5")]);
+fn support_approach_uses_diagonals_shared_lines_and_the_walk_around_the_queen() {
+    // 4.4 Approach diagonally.
+    example("b1", "b5", "a8", Rule::M4, &[("c2", "b5")]);
+    example("e3", "b5", "a8", Rule::M4, &[("d4", "b5")]);
+    example("e4", "b4", "a2", Rule::M4, &[("d3", "b4")]);
+    example("a1", "e2", "g1", Rule::M4, &[("b2", "e2")]);
+    // 4.2 Approach along a rank or file.
     example("c2", "b5", "a7", Rule::M1, &[("c3", "b5")]);
-    example("e3", "b5", "a8", Rule::M1, &[("d4", "b5")]);
-    example("e4", "b4", "a2", Rule::M1, &[("d3", "b4")]);
-    example("e8", "d7", "a8", Rule::M1, &[("e7", "d7")]);
+    example("c1", "b4", "a2", Rule::M1, &[("c2", "b4")]);
+    // 4.3 Walk around the queen: straight off the edge.
+    example("e8", "d7", "a8", Rule::M3, &[("e7", "d7")]);
+    example("d1", "e2", "g1", Rule::M3, &[("d2", "e2")]);
 }
 #[test]
 fn corner_finish_steps_towards_the_nearest_edge_in_either_direction() {
@@ -434,7 +440,7 @@ fn merged_mating_phase_approaches_before_moving_the_queen() {
     assert_eq!(play.phase, Phase::Mate);
     let actions = play.moves(sq("d5"), sq("b5"), sq("a8"));
     assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0].rule, Rule::M1);
+    assert_eq!(actions[0].rule, Rule::M4);
     assert_eq!(actions[0].movement, (sq("c6"), sq("b5")));
     play.advance(actions[0]);
     assert_eq!(play.phase, Phase::Mate);
@@ -540,7 +546,7 @@ fn c1_still_bars_the_knight_posts_when_black_is_on_the_corner() {
 }
 
 #[test]
-fn cage_preparation_uses_empty_edges_then_safe_corners() {
+fn cage_preparation_uses_the_edge_then_safe_corners() {
     example(
         "e6",
         "e2",
@@ -556,7 +562,25 @@ fn cage_preparation_uses_empty_edges_then_safe_corners() {
             ("e6", "a6"),
         ],
     );
+    // 1.2 takes any unattacked edge square, also on a line that holds a king.
+    example(
+        "d3",
+        "b5",
+        "c1",
+        Rule::C2,
+        &[
+            ("d3", "a4"),
+            ("d3", "a5"),
+            ("d3", "a6"),
+            ("d3", "b8"),
+            ("d3", "e8"),
+            ("d3", "h5"),
+        ],
+    );
     example("a1", "h3", "c2", Rule::C3, &[("a1", "h1"), ("a1", "h8")]);
+    example("c1", "b1", "e2", Rule::C3, &[("c1", "a1")]);
+    // 1.4: the queen is already in a corner.
+    example("b1", "a1", "d2", Rule::C4, &[("b1", "a8"), ("b1", "h8")]);
 }
 
 #[test]

@@ -41,6 +41,14 @@ USAGE = {
                   "its cage lock square"],
 }
 
+# Verb forms of the two square definitions, as the KRK half-board rules have
+# used them since 2026-11-28. They apply to the current documents only, so the
+# pinned control keeps its findings.
+CURRENT_USAGE = {
+    "attacked": ["Black's king does not attack", "Black's king attacks"],
+    "guarded": ["our king guards", "our own king guards"],
+}
+
 CONTROL = "d59b26d"  # before the 2026-10-27 removal of unused definitions
 # Preserve the old vocabulary for the unchanged historical negative controls.
 CONTROL_INVENTORY = "34954ed806558311fb56ea91695701f6a25d3ba5"
@@ -75,11 +83,12 @@ def definitions(words, by_name):
     return result
 
 
-def unused(text, method, inventory):
+def unused(text, method, inventory, current=False):
     group = "krk" if method.piece == "rook" else "kqk"
     inventory = [e for e in inventory if e.get("group", group) == group]
     by_name = {e["name"]: e["id"] for e in inventory}
-    forms = {e["id"]: e["forms"] + USAGE.get(e["id"], []) for e in inventory}
+    forms = {e["id"]: e["forms"] + USAGE.get(e["id"], [])
+             + (CURRENT_USAGE.get(e["id"], []) if current else []) for e in inventory}
     words, play = sections(text)
     defined = definitions(words, by_name)
 
@@ -109,7 +118,7 @@ def main():
     ok, report = True, {}
     for method in METHODS:
         now = unused((ROOT / "docs/methods" / method.source).read_text(encoding="utf-8"),
-                     method, inventory)
+                     method, inventory, current=True)
         if method.key not in CONTROL_FINDINGS:
             ok &= not now
             report[method.key] = {"unused": now, "control": "method introduced after the pinned control"}

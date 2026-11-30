@@ -221,12 +221,13 @@ RESULTS = {
         "4": ("the final cage", lambda e, w, p: kqk_final(p)),
         "5": ("checkmate", MATE),
     },
-    # Since 2026-11-25: phase zero mates; phases one and two cannot mate, and
-    # phase two is left with the queen at knight distance, either after Black's
-    # move or by the queen's own last move.
+    # Since 2026-11-25: phase zero mates; phase two cannot mate and is left
+    # with the queen at knight distance, either after Black's move or by the
+    # queen's own last move. Since 2026-11-28 phase one can end in checkmate by
+    # 1.2 Reach the edge (C2), and its exit state says so.
     "kqk-knight-follow": {
         "0": ("checkmate", MATE),
-        "1": ("a valid quarter cage", lambda e, w, p: knight_follow_valid_cage(p)),
+        "1": ("a valid quarter cage, or checkmate by 1.2", lambda e, w, p: knight_follow_valid_cage(p)),
         "2": ("a valid quarter cage with the queen at knight distance after Black's move, "
               "or reached by the queen's last move",
               lambda e, w, p: knight_follow_valid_cage(p) and (knight_distance(p) or knight_distance(w))),
@@ -243,8 +244,11 @@ RESULTS = {
     },
 }
 
-OR_MATE = {("krk-quarter", "1"), ("krk-quarter", "2"), ("kqk-half", "1")} | {
+OR_MATE = {("krk-quarter", "1"), ("krk-quarter", "2"), ("kqk-half", "1"),
+           ("kqk-knight-follow", "1")} | {
     (m, ph) for m in ("kqk-quarter", "kqk-knight-push") for ph in "12"}
+# An exit state that names the mating rule: a mate by another rule fails.
+MATE_ONLY_BY = {("kqk-knight-follow", "1"): {"C2"}}
 
 # Extra facts reported for phases whose written result fails.
 PROBES = {
@@ -299,7 +303,8 @@ def main():
                 examples[phase].append(("no mate", fens[parent], white))
                 continue
             st["exits at mate"] += 1
-            if pred is not MATE and (method, phase) not in OR_MATE:
+            if pred is not MATE and ((method, phase) not in OR_MATE
+                                     or rule not in MATE_ONLY_BY.get((method, phase), {rule})):
                 st["mate exits where the exit state omits checkmate"] += 1
                 if len(examples[phase]) < 3:
                     examples[phase].append(("mate, not in exit state", fens[parent], white))
