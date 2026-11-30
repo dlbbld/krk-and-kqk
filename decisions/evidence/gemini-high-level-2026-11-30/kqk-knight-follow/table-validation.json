@@ -1,0 +1,13 @@
+{
+  "method": "kqk-knight-follow",
+  "reviewer_figures_recomputed_from_tsv": {
+    "starts": 144508,
+    "mating_starts": 144508,
+    "maximum": 31,
+    "mean": "14.381792012"
+  },
+  "sum_of_longest_mating_lines": 2078284,
+  "boards": 144508,
+  "move_pairs": 461648,
+  "move_rule_pairs": 482832
+}

@@ -1,0 +1,27 @@
+Legal starting positions examined: 175168
+Starts that mate under every choice and reply: 175168
+Maximum L(s): 37
+Mean L(s): 18.143610705 (sum=3178180)
+Reached boards (White to move): 175168
+States reached:
+  - Remembered (axis, step) with trap1 resolved (Model 6b):         242136
+  - Remembered (axis, step) with after_2R5/2F5 distinct (Model 6a): 242808
+  - Effective decision state on White's turn (Model 2):             190048
+  - Rule-check state after Phase-2 direction choice (Model 1):      188136
+  - Inter-turn transition state, START resolved (Model 4):          242808
+  - Raw transition state with separate START mode (Model 3):        313984
+
+Sample longest line (L=37) from 8/8/8/8/8/1k6/8/K1R5 w - - 0 1:
+1. c1h1 {1.3} b3c2 2. h1b1 {1.1} c2d2 3. b1b8 {2.F2} d2c3 4. a1a2 {2.F6} c3c4 5. a2a3 {2.F6} c4c5 6. a3a4 {2.F6} c5c6 7. a4a5 {2.F6} c6c7 8. b8b1 {2.F3} c7c6 9. b1b2 {2.F7} c6c5 10. b2c2 {2.F4} c5d4 11. a5b5 {2.F6} d4d3 12. c2c8 {2.F3} d3d2 13. b5b4 {2.F6} d2d3 14. c8c7 {2.F7} d3d2 15. b4b3 {2.F6} d2d3 16. c7d7 {2.F4} d3e4 17. b3c4 {2.F6} e4e5 18. d7d1 {2.F7} e5e6 19. c4c5 {2.F6} e6e5 20. d1e1 {2.F4} e5f4 21. c5d5 {2.F6} f4f3 22. d5d4 {2.F6} f3f2 23. e1e8 {2.F3} f2f3 24. e8e7 {2.F7} f3f2 25. d4d3 {2.F6} f2f3 26. e7f7 {2.F4} f3g4 27. d3e4 {2.F6} g4g5 28. f7f1 {2.F7} g5g6 29. e4e5 {2.F6} g6g5 30. f1g1 {2.F4} g5h4 31. e5f5 {2.F6} h4h3 32. f5f4 {2.F6} h3h2 33. g1g8 {2.F3} h2h1 34. f4f3 {2.F6} h1h2 35. g8g7 {2.F7} h2h1 36. f3f2 {2.F6} h1h2 37. g7h7 {2.F4}#
+
+Companion longest start L=37 from 8/8/8/8/8/1k6/8/K1R5 w - - 0 1:
+1. c1h1 {1.3} b3c2 2. h1b1 {1.1} c2d2 3. b1b8 {2.F2} d2c3 4. a1a2 {2.F6} c3c4 5. a2a3 {2.F6} c4c5 6. a3a4 {2.F6} c5c6 7. a4a5 {2.F6} c6c7 8. b8b1 {2.F3} c7c6 9. b1b2 {2.F7} c6c5 10. b2c2 {2.F4} c5d4 11. a5b5 {2.F6} d4d3 12. c2c8 {2.F3} d3d2 13. b5b4 {2.F6} d2d3 14. c8c7 {2.F7} d3d2 15. b4b3 {2.F6} d2d3 16. c7d7 {2.F4} d3e4 17. b3c4 {2.F6} e4e5 18. d7d1 {2.F7} e5e6 19. c4c5 {2.F6} e6e5 20. d1e1 {2.F4} e5f4 21. c5d5 {2.F6} f4f3 22. d5d4 {2.F6} f3f2 23. e1e8 {2.F3} f2f3 24. e8e7 {2.F7} f3f2 25. d4d3 {2.F6} f2f3 26. e7f7 {2.F4} f3g4 27. d3e4 {2.F6} g4g5 28. f7f1 {2.F7} g5g6 29. e4e5 {2.F6} g6g5 30. f1g1 {2.F4} g5h4 31. e5f5 {2.F6} h4h3 32. f5f4 {2.F6} h3h2 33. g1g8 {2.F3} h2h1 34. f4f3 {2.F6} h1h2 35. g8g7 {2.F7} h2h1 36. f3f2 {2.F6} h1h2 37. g7h7 {2.F4}#
+Repetition check on actual board history (both sides' turns):
+  - White-to-move boards repeating 2nd time: 240 (sample: 8/8/8/8/8/2R5/k7/2K5 w - - 0 1)
+  - White-to-move boards repeating 3rd time: 0
+  - Black-to-move boards repeating 2nd time: 0 (sample: )
+  - Black-to-move boards repeating 3rd time: 0
+  - Threefold repetition possible? No
+
+Writing /work/per-start.tsv and /work/reached.tsv ...
+Done writing TSV files.

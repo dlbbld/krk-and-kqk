@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+base=/var/tmp/gemini-high-level-d3de1c19-nov30
+k=$1
+work=$2
+shift 2
+case "$k" in krk-half|krk-quarter|kqk-knight-follow);; *) exit 2;; esac
+exec bwrap --unshare-all --die-with-parent --new-session --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --dir /etc --ro-bind /etc/ld.so.cache /etc/ld.so.cache --proc /proc --dev /dev --tmpfs /tmp --dir /home --bind "$work" /work --ro-bind "$base/$k/input/method.md" /work/method.md --ro-bind "$base/$k/input/prompt.md" /work/prompt.md --ro-bind "$base/$k/input/companion" /work/companion --ro-bind "$base/mechanics/chess" /work/chess --chdir /work --clearenv --setenv HOME /tmp --setenv PATH /usr/bin:/bin --setenv PYTHONPATH /work --setenv LANG C.UTF-8 --setenv PYTHONDONTWRITEBYTECODE 1 "$@"

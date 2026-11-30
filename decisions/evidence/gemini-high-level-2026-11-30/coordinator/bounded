@@ -1,0 +1,5 @@
+set -eu
+base=/var/tmp/gemini-high-level-d3de1c19-nov30
+co="$base/coordinator"
+k=$1; stage=$2
+exec systemd-run --scope --quiet --unit="gemini-nov30-$k-$stage" --property=MemoryMax=1536M --property=MemorySwapMax=64M bash "$co/run" "$@"
