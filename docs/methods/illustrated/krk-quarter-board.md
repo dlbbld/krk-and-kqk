@@ -411,7 +411,7 @@ White king c1, rook h2; Black king a1. White to move.
 
 ![1.1: the rare corner start mate before connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-01.svg)
 
-The kings share a rank. The rook is on the adjacent rank: move it along its file to the rank two ranks away from the kings' edge rank. Black has only one reply.
+The kings share a rank. The rook is on the adjacent rank: the kings are on rank 1, so move it to rank 3. Black has only one reply.
 
 **Complete line:** 1. Rh3 Ka2 2. Rg3 Ka1 3. Ra3# 1-0
 
@@ -423,7 +423,7 @@ White king a3, rook d5; Black king a1. White to move.
 
 ![1.1: the rare corner start mate's single mating move; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-mate-01.svg)
 
-Black's king is in the corner and the kings are in opposition on the a-file. The rook is not on the a-file or the b-file, so the three-move manoeuvre is not needed: move the rook along its file onto Black's rank. That is checkmate.
+Black's king is in the corner and the kings are in opposition on the a-file. The rook is not on the a-file or the b-file, so the three-move manoeuvre is not needed: move the rook onto Black's rank. That is checkmate.
 
 **Complete line:** 1. Rd1# 1-0
 
@@ -435,7 +435,7 @@ White king a3, rook b2; Black king a1. White to move.
 
 ![2.1: the rare corner start mate after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
 
-The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it along its rank to the file two files away from the kings' edge file.
+The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: the kings are on file a, so move it to file c.
 
 **Complete line:** 1. Rc2 Kb1 2. Rc3 Ka1 3. Rc1# 1-0
 
@@ -471,7 +471,7 @@ White king b3, rook c2; Black king a1. White to move.
 
 ![5.R1: mate at once, one-rank quarter cage; White to move](images/krk-quarter-board/krk-quarter-illustrated-mr1-01.svg)
 
-The start is already the target cage: our rook is on the rook cage lock square, c2, and our king on the king cage lock square, b3. Black is in the quarter cage's corner. Move the rook along its file onto the black king's edge rank: checkmate.
+The start is already the target cage: our rook is on the rook cage lock square, c2, and our king on the king cage lock square, b3. Black is in the quarter cage's corner. Move the rook onto Black's king's rank: checkmate.
 
 **Complete line:** 1. Rc1# 1-0
 
@@ -483,7 +483,7 @@ White king c2, rook b3; Black king a1. White to move.
 
 ![5.F1: mate at once, one-file quarter cage; White to move](images/krk-quarter-board/krk-quarter-illustrated-mf1-01.svg)
 
-The start is already the target cage: our rook is on the rook cage lock square, b3, and our king on the king cage lock square, c2. Black is in the quarter cage's corner. Move the rook along its rank onto the black king's edge file: checkmate.
+The start is already the target cage: our rook is on the rook cage lock square, b3, and our king on the king cage lock square, c2. Black is in the quarter cage's corner. Move the rook onto Black's king's file: checkmate.
 
 **Complete line:** 1. Ra3# 1-0
 
@@ -533,4 +533,4 @@ Kc4 { 3.3 } 18... Ke5 19. Kc5 { 3.4 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `da3bf72e696d5ac60dd17000f4bf0badb518a508`. Runtime source identity: `ad9d4dbf55afb18b`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `2db6041f4b1908c7cd7ac045b1ad6c0fdab53fe8`. Runtime source identity: `893b5879864c4c90`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

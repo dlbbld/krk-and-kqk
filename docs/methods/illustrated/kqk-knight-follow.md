@@ -163,7 +163,7 @@ White king c6, queen d7; Black king a8. White to move.
 
 ![0.1: the corner mate comes first; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-corner-mate-01.svg)
 
-The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase zero is still checked first, and its entry condition holds: Black's king is in a corner, our king guards b7, the square diagonally next to that corner, and the queen can move there. 0.1 plays Qb7: checkmate. Phase zero is checked at the start only; when the same position arises later in a game, phase four's 4.2 plays the same move.
+The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase zero is still checked first, and its entry condition holds: Black's king is in a corner, our king guards b7, the square diagonally next to that corner, and the queen can move there. 0.1 plays Qb7: checkmate. Phase zero is checked at the start only; when the same position arises later in a game, phase four's 4.1 plays the same move.
 
 **Complete line:** 1. Qb7# 1-0
 

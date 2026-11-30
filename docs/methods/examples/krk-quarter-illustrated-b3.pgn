@@ -39,5 +39,5 @@
 12... Ka7 13. Rc6
 { [%rule 5.F2] [%phase 5] Black's king is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its rank to c6, the square guarded by our king. Black's only reply is into the corner. }
 13... Ka8 14. Ra6#
-{ [%rule 5.F2(2)] [%phase 5] Complete 5.F2: move the rook along its rank onto Black's king's file. Checkmate. }
+{ [%rule 5.F2(2)] [%phase 5] Complete 5.F2: move the rook onto Black's king's file. Checkmate. }
 1-0

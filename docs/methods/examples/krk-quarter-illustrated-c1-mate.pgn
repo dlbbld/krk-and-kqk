@@ -12,5 +12,5 @@
 [RulesCovered "1.1(1)"]
 
 1. Rd1#
-{ [%rule 1.1(1)] [%phase 1] Black's king is in the corner and the kings are in opposition on the a-file. The rook is not on the a-file or the b-file, so the three-move manoeuvre is not needed: move the rook along its file onto Black's rank. That is checkmate. }
+{ [%rule 1.1(1)] [%phase 1] Black's king is in the corner and the kings are in opposition on the a-file. The rook is not on the a-file or the b-file, so the three-move manoeuvre is not needed: move the rook onto Black's rank. That is checkmate. }
 1-0
