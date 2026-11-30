@@ -88,11 +88,13 @@ def inspect():
     assert branches[FILES['half']]['complete_lines'] == 2
 
     follow = list(games['knight-follow'].mainline())[::2]
-    approach = [n for n in follow if rule(n) == '4.1']
+    # The king's walk since 2026-11-28: 4.4 diagonally, then 4.2 along the file.
+    approach = [n for n in follow if rule(n) in ('4.2', '4.3', '4.4')]
+    assert [rule(n) for n in approach] == ['4.4', '4.2', '4.2']
     assert [n.move.uci() for n in approach] == ['d3c4', 'c4c5', 'c5c6']
     assert [diagonal(n.move) for n in approach] == [True, False, False]
     assert all(n.parent.board().piece_at(chess.D7) == chess.Piece(chess.QUEEN, chess.WHITE) for n in approach)
-    assert follow[-1].move.uci() == 'd7b7' and rule(follow[-1]) == '4.2'
+    assert follow[-1].move.uci() == 'd7b7' and rule(follow[-1]) == '4.1'
     return lines, {'runtime_source_identity': source_digest(), 'games': branches,
                    'half_diagonal_then_straight': True,
                    'opposition_check_forces_one_rank_retreat': True,

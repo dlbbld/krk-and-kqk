@@ -8,9 +8,9 @@ Development companion. These examples explain the existing instructions and add 
 
 ## See the plan
 
-A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it. Both checking techniques can shrink the cage. A check in king opposition forces Black to retreat into a smaller cage; at the edge, it is mate. A check with mate trap either makes Black retreat into a smaller cage or, if Black refuses, allows the prescribed two-move finish: a rook waiting move, then mate. The mate-trap check itself is not the mating move. The games show how to build the fence, approach with the king, shrink the cage and complete the mate. Tightening, evading and waiting prepare the checks.
+A rook fence (the rook's rank or file, which bounds the half cage) separates the kings. Our king approaches behind it. Both checking techniques can shrink the cage. A check in king opposition forces Black to retreat into a smaller cage; at the edge, it is mate. A check with mate trap either makes Black retreat into a smaller cage or, if Black refuses, allows the trap mate: a rook waiting move, then mate. The mate-trap check itself is not the mating move. The games show how to build the fence, approach with the king, shrink the cage and complete the mate. Tightening, evading and waiting prepare the checks.
 
-Phase 0 prevents the corner stalemate and mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
+Phase 0, the rare corner start, mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.
 
 | Build the fence | The early mate trap | Check at the edge |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Read each move with its phase and rule label. The reason describes that move; th
 
 Check phase zero before building or shrinking a cage. When its entry condition holds, follow the three rook moves to mate. The second example is the exact rank/file transpose of the first.
 
-### 0.1 Stalemate prevention - sharing a file
+### 0.1 Kings sharing a file
 
 White king a3, rook b6; Black king a1. White to move.
 
@@ -39,9 +39,9 @@ White king a3, rook b6; Black king a1. White to move.
 
 White plays **Rc6**.
 
-![0.1 Stalemate prevention - sharing a file, step 1; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
+![0.1 Kings sharing a file, step 1; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
 
-The kings share the a-file. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its rank one square further from the kings' file. Black has one reply.
+The kings share the a-file. Rb2 would be stalemate. The kings are on file a, so the first move of the manoeuvre takes the rook to file c. Black has one reply.
 
 Black replies **1... Kb1**.
 
@@ -49,7 +49,7 @@ Black replies **1... Kb1**.
 
 White plays **Rc7**.
 
-![0.1 Stalemate prevention - sharing a file, step 2; White to move](images/krk-half-board/krk-half-illustrated-trap-02.svg)
+![0.1 Kings sharing a file, step 2; White to move](images/krk-half-board/krk-half-illustrated-trap-02.svg)
 
 The second move takes the rook one square along its file farther from Black's king's rank: Rc7. Black has one reply, back into the corner.
 
@@ -59,13 +59,13 @@ Black replies **2... Ka1**.
 
 White plays **Rc1#**.
 
-![0.1 Stalemate prevention - sharing a file, step 3; after checkmate](images/krk-half-board/krk-half-illustrated-trap-03.svg)
+![0.1 Kings sharing a file, step 3; after checkmate](images/krk-half-board/krk-half-illustrated-trap-03.svg)
 
-The third move takes the rook along its file onto Black's rank: mate.
+The third move takes the rook onto Black's rank: mate.
 
 **Checkmate.**
 
-### 0.2 Stalemate prevention - sharing a rank
+### 0.2 Kings sharing a rank
 
 White king c1, rook f2; Black king a1. White to move.
 
@@ -75,9 +75,9 @@ White king c1, rook f2; Black king a1. White to move.
 
 White plays **Rf3**.
 
-![0.2 Stalemate prevention - sharing a rank, step 1; White to move](images/krk-half-board/krk-half-illustrated-phase-zero-file-01.svg)
+![0.2 Kings sharing a rank, step 1; White to move](images/krk-half-board/krk-half-illustrated-phase-zero-file-01.svg)
 
-The kings share the first rank. Rb2 would be stalemate. Move the rook one square along its file, farther from the kings' rank: Rf3. Black has only ...Ka2.
+The kings share the first rank. Rb2 would be stalemate. The kings are on rank 1, so move the rook to rank 3: Rf3. Black has only ...Ka2.
 
 Black replies **1... Ka2**.
 
@@ -85,7 +85,7 @@ Black replies **1... Ka2**.
 
 White plays **Rg3**.
 
-![0.2 Stalemate prevention - sharing a rank, step 2; White to move](images/krk-half-board/krk-half-illustrated-phase-zero-file-02.svg)
+![0.2 Kings sharing a rank, step 2; White to move](images/krk-half-board/krk-half-illustrated-phase-zero-file-02.svg)
 
 Move the rook one square along its rank, farther from Black's file: Rg3. Black has only ...Ka1, returning to the corner.
 
@@ -95,9 +95,9 @@ Black replies **2... Ka1**.
 
 White plays **Ra3#**.
 
-![0.2 Stalemate prevention - sharing a rank, step 3; after checkmate](images/krk-half-board/krk-half-illustrated-phase-zero-file-03.svg)
+![0.2 Kings sharing a rank, step 3; after checkmate](images/krk-half-board/krk-half-illustrated-phase-zero-file-03.svg)
 
-Move the rook along its rank onto Black's file: Ra3 is mate. Our king c1 covers b1 and b2.
+Move the rook onto Black's file: Ra3 is mate. Our king c1 covers b1 and b2.
 
 **Checkmate.**
 
@@ -165,7 +165,7 @@ Black replies **5... Kc6**.
 
 ![KRK half-board, game 1, move 6; White to move](images/krk-half-board/krk-half-illustrated-complete-rank-variation-5-1-06.svg)
 
-After 5...Ka4, complete the refusal manoeuvre. The rook is already on the far edge h5, so move it one square inward to g5. Black has only ...Ka3.
+After 5...Ka4 there is no rank cage: perform the trap mate. The rook is already on the far edge h5, so move it one square inward to g5. Black has only ...Ka3.
 
 Black replies **6... Ka3**.
 
@@ -343,7 +343,7 @@ Black replies **5... Kf3**.
 
 ![KRK half-board, game 2, move 6; White to move](images/krk-half-board/krk-half-illustrated-complete-file-variation-5-1-06.svg)
 
-After 5...Kd1, complete the refusal manoeuvre. The rook is already on the far edge e8, so move it one square inward to e7. Black has only ...Kc1.
+After 5...Kd1 there is no file cage: perform the trap mate. The rook is already on the far edge e8, so move it one square inward to e7. Black has only ...Kc1.
 
 Black replies **6... Kc1**.
 

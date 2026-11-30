@@ -19,7 +19,7 @@ Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it
 
 The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. A green ring marks the king shrink target when the rule uses it. Soft red rings mark both fixed cage lock squares during one-line cage preparation and before the rook waiting move, when both pieces occupy them. Mating diagrams have no target rings.
 
-1.1 and 2.1 start the mating task: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.
+1.1 and 2.1 start the rare corner start mate: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.
 
 Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Seven short entry diagrams cover alternative entries and finishes.
 
@@ -65,11 +65,11 @@ Black replies **3... Kd3**.
 
 ### Game 1, move 4: Kc5
 
-**Phase 3 - 3.3: King waiting move.**
+**Phase 3 - 3.4: King waiting move.**
 
 ![KRK quarter-board, game 1, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-04.svg)
 
-The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. Make the prescribed king waiting move to c5, still guarding the rook. Black retreats to e3.
+The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. The kings are in opposition: make the king waiting move out of opposition to c5, the square next to the rook. Black retreats to e3.
 
 Black replies **4... Ke3**.
 
@@ -85,11 +85,11 @@ Black replies **5... Ke2**.
 
 ### Game 1, move 6: Kd5
 
-**Phase 3 - 3.4: Approach.**
+**Phase 3 - 3.3: Approach.**
 
 ![KRK quarter-board, game 1, move 6; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-06.svg)
 
-Neither shrink nor the earlier king rules apply. Move our king along its rank to d5, onto the rook's file. The rook stays guarded.
+The rook cannot shrink, and our king is two king steps from both king shrink targets, e4 and d3. Approach: move our king along its rank to d5, onto the rook's file. Kc4, along its file onto the rook's rank, is also permitted. The rook stays guarded.
 
 Black replies **6... Ke1**.
 
@@ -253,11 +253,11 @@ Black replies **3... Kc4**.
 
 ### Game 2, move 4: Ke3
 
-**Phase 3 - 3.3: King waiting move.**
+**Phase 3 - 3.4: King waiting move.**
 
 ![KRK quarter-board, game 2, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-04.svg)
 
-The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. Make the prescribed king waiting move to e3, still guarding the rook. Black retreats to c5.
+The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. The kings are in opposition: make the king waiting move out of opposition to e3, the square next to the rook. Black retreats to c5.
 
 Black replies **4... Kc5**.
 
@@ -273,11 +273,11 @@ Black replies **5... Kb5**.
 
 ### Game 2, move 6: Ke4
 
-**Phase 3 - 3.4: Approach.**
+**Phase 3 - 3.3: Approach.**
 
 ![KRK quarter-board, game 2, move 6; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-06.svg)
 
-Neither shrink nor the earlier king rules apply. Move our king along its file to e4, onto the rook's rank. The rook stays guarded.
+The rook cannot shrink, and our king is two king steps from both king shrink targets, c4 and d5. Approach: move our king along its file to e4, onto the rook's rank. Kd3, along its rank onto the rook's file, is also permitted. The rook stays guarded.
 
 Black replies **6... Ka5**.
 
@@ -405,11 +405,11 @@ Complete the manoeuvre by moving the rook onto Black's file. Ra6 is mate; our ki
 
 These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision, or a later one where the case says so; the linked PGN contains the complete continuation to mate.
 
-### 1.1: the corner mating task before connection
+### 1.1: the rare corner start mate before connection
 
 White king c1, rook h2; Black king a1. White to move.
 
-![1.1: the corner mating task before connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-01.svg)
+![1.1: the rare corner start mate before connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-01.svg)
 
 The kings share a rank. The rook is on the adjacent rank: move it along its file to the rank two ranks away from the kings' edge rank. Black has only one reply.
 
@@ -417,11 +417,11 @@ The kings share a rank. The rook is on the adjacent rank: move it along its file
 
 [Annotated PGN](../examples/krk-quarter-illustrated-c1.pgn)
 
-### 1.1: the corner mating task's single mating move
+### 1.1: the rare corner start mate's single mating move
 
 White king a3, rook d5; Black king a1. White to move.
 
-![1.1: the corner mating task's single mating move; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-mate-01.svg)
+![1.1: the rare corner start mate's single mating move; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-mate-01.svg)
 
 Black's king is in the corner and the kings are in opposition on the a-file. The rook is not on the a-file or the b-file, so the three-move manoeuvre is not needed: move the rook along its file onto Black's rank. That is checkmate.
 
@@ -429,11 +429,11 @@ Black's king is in the corner and the kings are in opposition on the a-file. The
 
 [Annotated PGN](../examples/krk-quarter-illustrated-c1-mate.pgn)
 
-### 2.1: the corner mating task after connection
+### 2.1: the rare corner start mate after connection
 
 White king a3, rook b2; Black king a1. White to move.
 
-![2.1: the corner mating task after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
+![2.1: the rare corner start mate after connection; White to move](images/krk-quarter-board/krk-quarter-illustrated-b1-01.svg)
 
 The quarter cage of two times two squares is invalid. The kings share a file and the rook is on its adjacent file: move it along its rank to the file two files away from the kings' edge file.
 
@@ -512,16 +512,16 @@ The rule for each White move is a comment in curly braces. Copy the complete blo
 [FEN "7R/8/8/8/8/4k3/8/1K6 w - - 0 1"]
 [SetUp "1"]
 
-1. Ra8 { 1.4 } 1... Kd2 2. Ra1 { 1.3 } 2... Kc3 3. Ra2 { 2.2 } 3... Kb3 4. Ka1 { 3.3 }
-4... Kc4 5. Rb2 { 3.1 } 5... Kd4 6. Ka2 { 3.4 } 6... Kc3 7. Ka3 { 3.3 } 7... Kd3 8. Kb3
-{ 3.2 } 8... Ke4 9. Rc2 { 3.2(2) } 9... Kd3 10. Kb2 { 3.3 } 10... Ke4 11. Rc3 { 3.1 }
-11... Ke5 12. Kb3 { 3.4 } 12... Kd4 13. Kb4 { 3.3 } 13... Ke4 14. Kc4 { 3.2 } 14... Kf5
-15. Rd3 { 3.2(2) } 15... Ke4 16. Kc3 { 3.3 } 16... Kf5 17. Rd4 { 3.1 } 17... Kf6 18.
-Kc4 { 3.4 } 18... Ke5 19. Kc5 { 3.3 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re4
-{ 3.2(2) } 21... Kf5 22. Kd4 { 3.3 } 22... Kg6 23. Re5 { 3.1 } 23... Kg7 24. Kd5
-{ 3.4 } 24... Kf6 25. Kd6 { 3.3 } 25... Kg6 26. Ke6 { 3.2 } 26... Kh7 27. Rf5
-{ 3.2(2) } 27... Kg6 28. Ke5 { 3.3 } 28... Kh7 29. Rf6 { 3.1 } 29... Kh8 30. Ke6
-{ 3.4 } 30... Kg7 31. Ke7 { 3.3 } 31... Kh8 32. Rf7 { 3.1 } 32... Kg8 33. Kf6 { 4.R4 }
+1. Ra8 { 1.4 } 1... Kd2 2. Ra1 { 1.3 } 2... Kc3 3. Ra2 { 2.2 } 3... Kb3 4. Ka1 { 3.4 }
+4... Kc4 5. Rb2 { 3.1 } 5... Kd4 6. Ka2 { 3.3 } 6... Kc3 7. Ka3 { 3.4 } 7... Kd3 8. Kb3
+{ 3.2 } 8... Ke4 9. Rc2 { 3.2(2) } 9... Kd3 10. Kb2 { 3.4 } 10... Ke4 11. Rc3 { 3.1 }
+11... Ke5 12. Kb3 { 3.3 } 12... Kd4 13. Kb4 { 3.4 } 13... Ke4 14. Kc4 { 3.2 } 14... Kf5
+15. Rd3 { 3.2(2) } 15... Ke4 16. Kc3 { 3.4 } 16... Kf5 17. Rd4 { 3.1 } 17... Kf6 18.
+Kc4 { 3.3 } 18... Ke5 19. Kc5 { 3.4 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re4
+{ 3.2(2) } 21... Kf5 22. Kd4 { 3.4 } 22... Kg6 23. Re5 { 3.1 } 23... Kg7 24. Kd5
+{ 3.3 } 24... Kf6 25. Kd6 { 3.4 } 25... Kg6 26. Ke6 { 3.2 } 26... Kh7 27. Rf5
+{ 3.2(2) } 27... Kg6 28. Ke5 { 3.4 } 28... Kh7 29. Rf6 { 3.1 } 29... Kh8 30. Ke6
+{ 3.3 } 30... Kg7 31. Ke7 { 3.4 } 31... Kh8 32. Rf7 { 3.1 } 32... Kg8 33. Kf6 { 4.R4 }
 33... Kh8 34. Kg6 { 4.R2 } 34... Kg8 35. Rf6 { 5.R2 } 35... Kh8 36. Rf8# { 5.R2(2) }
 1-0
 ```
@@ -533,4 +533,4 @@ Kc4 { 3.4 } 18... Ke5 19. Kc5 { 3.3 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `0bee98b3e8caa20de28838e489cf82b66259c358`. Runtime source identity: `188249e2f85ea5e6`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `da3bf72e696d5ac60dd17000f4bf0badb518a508`. Runtime source identity: `ad9d4dbf55afb18b`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

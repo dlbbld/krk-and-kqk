@@ -8,15 +8,15 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"]
 [StartingAxis "not chosen"]
-[Source "188249e2f85ea5e6"]
-[SourceCommit "0bee98b3e8caa20de28838e489cf82b66259c358"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "3"]
 [RulesCovered "0.2(1) 0.2(2) 0.2(3)"]
 
 1. Rf3
-{ [%rule 0.2(1)] [%phase 0] The kings share the first rank. Rb2 would be stalemate. Move the rook one square along its file, farther from the kings' rank: Rf3. Black has only ...Ka2. }
+{ [%rule 0.2(1)] [%phase 0] The kings share the first rank. Rb2 would be stalemate. The kings are on rank 1, so move the rook to rank 3: Rf3. Black has only ...Ka2. }
 1... Ka2 2. Rg3
 { [%rule 0.2(2)] [%phase 0] Move the rook one square along its rank, farther from Black's file: Rg3. Black has only ...Ka1, returning to the corner. }
 2... Ka1 3. Ra3#
-{ [%rule 0.2(3)] [%phase 0] Move the rook along its rank onto Black's file: Ra3 is mate. Our king c1 covers b1 and b2. }
+{ [%rule 0.2(3)] [%phase 0] Move the rook onto Black's file: Ra3 is mate. Our king c1 covers b1 and b2. }
 1-0

@@ -7,12 +7,12 @@
 [Result "1-0"]
 [FEN "8/8/1k6/3R4/8/8/K7/8 w - - 0 1"]
 [SetUp "1"]
-[Source "188249e2f85ea5e6"]
-[SourceCommit "0bee98b3e8caa20de28838e489cf82b66259c358"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "7"]
 [RulesCovered "2.R4 2.R5 2.R5(1) 2.R5(2) 2.R6"]
 
-{ A rank cage already exists, so phase one is skipped and rank play is selected. The main line combines diagonal-then-straight king approach, an interior opposition check that forces a retreat, and the mate-trap refusal finish. The variation at move 5 shows Black accepting the smaller cage instead. }
+{ A rank cage already exists, so phase one is skipped and rank play is selected. The main line combines diagonal-then-straight king approach, an interior opposition check that forces a retreat, and the trap mate after Black refuses the mate-trap retreat. The variation at move 5 shows Black accepting the smaller cage instead. }
 1. Kb3
 { [%rule 2.R6] [%phase 2] Black's king is on b6, so the current king approach square is c4, behind the rook's fifth-rank fence. From a2 our king shares neither rank nor file with c4: take the diagonal step to b3. }
 1... Ka6 2. Kb4
@@ -29,7 +29,7 @@
 6... Kb8 7. Rd8#
 { [%rule 2.R4] [%phase 2] Opposition on the edge: check on Black's rank and mate. })
 6. Rh7
-{ [%rule 2.R5(1)] [%phase 2] Continue the mate-trap manoeuvre directly. Move the rook along its rank to h7, the edge file farthest from Black's a-file. Our king excludes the b-file escapes; Black can only reply ...Ka5. }
+{ [%rule 2.R5(1)] [%phase 2] Perform the trap mate. Move the rook to h7, on the edge file farthest from Black's a-file. Our king excludes the b-file escapes; Black can only reply ...Ka5. }
 6... Ka5 7. Ra7#
-{ [%rule 2.R5(2)] [%phase 2] Complete the manoeuvre: move the rook along its rank onto Black's a-file. Our king c5 covers b4, b5 and b6. This is file mate, reached in the same game as the earlier opposition-check shrink. }
+{ [%rule 2.R5(2)] [%phase 2] Complete the trap mate: move the rook onto Black's a-file. Our king c5 covers b4, b5 and b6. This is file mate, reached in the same game as the earlier opposition-check shrink. }
 1-0

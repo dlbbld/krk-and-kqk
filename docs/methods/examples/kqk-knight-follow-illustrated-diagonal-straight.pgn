@@ -7,10 +7,10 @@
 [Result "1-0"]
 [FEN "1k6/8/8/8/8/3K1Q2/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "188249e2f85ea5e6"]
-[SourceCommit "0bee98b3e8caa20de28838e489cf82b66259c358"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "7"]
-[RulesCovered "1.1 2.1 3.4 4.1 4.2"]
+[RulesCovered "1.1 2.1 3.4 4.4 4.2 4.1"]
 
 { Complete game from cage construction to mate. The finishing king route is d3-c4-c5-c6: first diagonal, then two steps straight along the c-file to the fixed support mating square. Black's replies illustrate the instructions rather than longest defence. }
 1. Qe4
@@ -20,11 +20,11 @@
 2... Kb8 3. Qd7
 { [%rule 3.4] [%phase 3] The queen c6 is at knight distance from Black's king b8. Follow to d7, keeping a valid quarter cage. d7 is the queen cage lock square, so the target cage is now present. The table gives the support mating square c6 and mating square b7. }
 3... Ka8 4. Kc4
-{ [%rule 4.1] [%phase 4] The queen stays on d7 and the support mating square stays c6. Our king d3 shares neither rank nor file with c6: step diagonally towards it, to c4, outside the quarter cage. }
+{ [%rule 4.4] [%phase 4] The queen stays on d7 and the support mating square stays c6. Our king d3 shares neither rank nor file with c6: step diagonally towards it, to c4, outside the quarter cage. }
 4... Kb8 5. Kc5
-{ [%rule 4.1] [%phase 4] Our king is now on the same file as c6. Follow the shared-file instruction and step straight to c5. The route has changed from diagonal to straight; the target remains c6. }
+{ [%rule 4.2] [%phase 4] Our king is now on the same file as c6. Follow the shared-file instruction and step straight to c5. The route has changed from diagonal to straight; the target remains c6. }
 5... Ka8 6. Kc6
-{ [%rule 4.1] [%phase 4] Take the second straight step along the c-file and reach the support mating square c6. The complete king route is d3-c4-c5-c6. From c6 our king guards the mating square b7. }
+{ [%rule 4.2] [%phase 4] Take the second straight step along the c-file and reach the support mating square c6. The complete king route is d3-c4-c5-c6. From c6 our king guards the mating square b7. }
 6... Kb8 7. Qb7#
-{ [%rule 4.2] [%phase 4] Our king has reached the support mating square. Move the queen to the table's mating square b7: checkmate. }
+{ [%rule 4.1] [%phase 4] Our king has reached the support mating square. Move the queen to the table's mating square b7: checkmate. }
 1-0

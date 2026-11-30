@@ -27,7 +27,7 @@ EXPECTED = {
         | {f'B{i}' for i in range(1, 5)}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 8)}
         | {f'F{axis}7.{step}' for axis in 'RF' for step in (2, 3)},
-    # Every move under 1.1 or 2.1 is a step of the corner mating task
+    # Every move under 1.1 or 2.1 is a step of the rare corner start mate
     # (C1.1-C1.3, B1.1-B1.3); 1.1 and 2.1 themselves label no move.
     'quarter': {f'C{i}' for i in range(2, 5)} | {'B2', 'B4'}
         | {f'{rule}.{step}' for rule in ('C1', 'B1') for step in (1, 2, 3)}
@@ -38,7 +38,9 @@ EXPECTED = {
     'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
         | {f'L{i}' for i in range(1, 5)},
-    'knight-follow': {'Z1', 'C1', 'C2', 'C3', 'A1', 'A2', 'M1', 'M2'} | {f'F{i}' for i in range(1, 6)},
+    # Since 2026-11-28: 1.4 (C4) and the king's walk 4.2-4.4 (M1, M3, M4); 4.1 is M2.
+    'knight-follow': {'Z1', 'C1', 'C2', 'C3', 'C4', 'A1', 'A2', 'M1', 'M2', 'M3', 'M4'}
+        | {f'F{i}' for i in range(1, 6)},
     'queen-quarter': {f'B{i}' for i in range(1, 5)} | {'A1', 'R1', 'R2', 'R3', 'R4', 'R5', 'R5.2', 'M1', 'M2'}
         | {f'L{i}' for i in range(1, 5)},
     'queen-half': {f'B{i}' for i in range(1, 5)}
@@ -259,6 +261,22 @@ APPROVED_FILES.setdefault('src/krk/half.rs', set()).update({
      '54f42c2de3fecef453f246237b5386f930646d828db790b097201612d683ce02'),
     ('e1be93b32a96bfd3a1910df8d44d3c129f3fd43ea0bdde7873f9633ad68ef5e4',
      '54f42c2de3fecef453f246237b5386f930646d828db790b097201612d683ce02'),
+})
+
+# 2026-11-30: the programs follow the fixed instructions (da3bf72). KRK
+# quarter-board has new labels for 1.1, 2.1, 3.3 and 3.4 and reads its two
+# king rules of phase three in document order; no move changed. Knight Follow
+# has the phase-one rules 1.2 to 1.4 and the phase-four rules 4.1 to 4.4. All
+# KRK and Knight Follow games are re-pinned to that commit. The games of the
+# frozen methods keep their pins and call neither file; accept these exact
+# files.
+APPROVED_FILES.setdefault('src/krk/quarter.rs', set()).update({
+    ('1f9a4ecb356e63021ef0c8e072d5f6088ca3240ded463a29c147bf0f55e4f0c9',
+     '3f64a6756c12baf7d089a1f423558d1afb33757e74d667b13cbb0565d9566193'),
+})
+APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
+    ('06102cfb206685573e3e5a7361a8ac55ca65b020c4c1d6ca28f57386cff8ccaf',
+     '669cc65bcf37ca055f551fe2b0749b0f30df1d323a70bf09e2c8e3d64e3c9514'),
 })
 
 APPROVED_BODIES = {

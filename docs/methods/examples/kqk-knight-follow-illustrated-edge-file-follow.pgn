@@ -6,10 +6,10 @@
 [Result "1-0"]
 [FEN "8/8/1k6/8/Q7/3K4/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "188249e2f85ea5e6"]
-[SourceCommit "0bee98b3e8caa20de28838e489cf82b66259c358"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "7"]
-[RulesCovered "3.3 3.4 4.1 4.2"]
+[RulesCovered "3.3 3.4 4.4 4.2 4.1"]
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qc4
@@ -19,11 +19,11 @@
 2... Kb8 3. Qd7
 { [%rule 3.4] [%phase 3] Knight distance: c6 and b8. Follow to d7, the one other knight-distance square the queen can reach that keeps a valid quarter cage with corner a8. d7 is a queen cage lock square of a8, so this move creates the target cage. After Black's reply, continue with 4.1. }
 3... Ka8 4. Kc4
-{ [%rule 4.1] [%phase 4] The table row of d7 gives the support mating square c6. Our king steps diagonally towards it, outside the quarter cage. }
+{ [%rule 4.4] [%phase 4] The table row of d7 gives the support mating square c6. Our king steps diagonally towards it, outside the quarter cage. }
 4... Kb8 5. Kc5
-{ [%rule 4.1] [%phase 4] Our king shares the c-file with c6: step along that file. }
+{ [%rule 4.2] [%phase 4] Our king shares the c-file with c6: step along that file. }
 5... Ka8 6. Kc6
-{ [%rule 4.1] [%phase 4] Continue along the c-file onto the support mating square c6. }
+{ [%rule 4.2] [%phase 4] Continue along the c-file onto the support mating square c6. }
 6... Kb8 7. Qb7#
-{ [%rule 4.2] [%phase 4] Move the queen to the mating square b7: checkmate. }
+{ [%rule 4.1] [%phase 4] Move the queen to the mating square b7: checkmate. }
 1-0

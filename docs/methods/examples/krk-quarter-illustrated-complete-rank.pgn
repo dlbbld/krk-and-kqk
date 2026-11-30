@@ -7,10 +7,10 @@
 [Result "1-0"]
 [FEN "8/8/5R2/3K4/8/4k3/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "188249e2f85ea5e6"]
-[SourceCommit "0bee98b3e8caa20de28838e489cf82b66259c358"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "18"]
-[RulesCovered "1.3 2.3 2.2 3.3 3.1 3.4 3.2 3.2(2) 4.R3 4.R1 4.R4 4.R2 5.R2 5.R2(2)"]
+[RulesCovered "1.3 2.3 2.2 3.4 3.1 3.3 3.2 3.2(2) 4.R3 4.R1 4.R4 4.R2 5.R2 5.R2(2)"]
 
 { No quarter cage exists initially or immediately after connection. Build the first cage on move three. Both direct rook shrinking and the king-and-rook manoeuvre are illustrated. }
 1. Rd6
@@ -20,11 +20,11 @@
 2... Ke2 3. Rc4
 { [%rule 2.2] [%phase 2] Now build with the rook: Rc4 is guarded by our king d5 and creates a valid quarter cage with corner h1. Its four ranks and six files contain 24 squares, including the rook boundaries. }
 3... Kd3 4. Kc5
-{ [%rule 3.3] [%phase 3] The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. Make the prescribed king waiting move to c5, still guarding the rook. Black retreats to e3. }
+{ [%rule 3.4] [%phase 3] The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. The kings are in opposition: make the king waiting move out of opposition to c5, the square next to the rook. Black retreats to e3. }
 4... Ke3 5. Rd4
 { [%rule 3.1] [%phase 3] Black has moved away from d3 to e3. Shrink directly with Rd4: our king stays on c5 and guards the rook. The same-corner valid cage shrinks from 24 to 20 squares. No king-to-target manoeuvre is needed. }
 5... Ke2 6. Kd5
-{ [%rule 3.4] [%phase 3] Neither shrink nor the earlier king rules apply. Move our king along its rank to d5, onto the rook's file. The rook stays guarded. }
+{ [%rule 3.3] [%phase 3] The rook cannot shrink, and our king is two king steps from both king shrink targets, e4 and d3. Approach: move our king along its rank to d5, onto the rook's file. Kc4, along its file onto the rook's rank, is also permitted. The rook stays guarded. }
 6... Ke1 7. Ke4
 { [%rule 3.2] [%phase 3] Begin the two-move shrinking manoeuvre. Move our king to the shrink target e4. After Black replies, complete the rook step before checking other rules. }
 7... Ke2 8. Rd3

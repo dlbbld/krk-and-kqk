@@ -7,15 +7,15 @@
 [Result "1-0"]
 [FEN "8/8/8/k7/7R/2K5/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "3"]
 [RulesCovered "2.R5 2.R5(1) 2.R5(2)"]
 
 1. Rh5+
-{ [%rule 2.R5] [%phase 2] The rank cage has depth five. Black's king is two ranks from ours with the rook's rank between them, and our king is on the c-file with Black on the a-file: Check with mate trap. Rh5+ checks on Black's rank. Here Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now: continue with the two-move manoeuvre. The other replies, Ka6 and Kb6, are on the far side: see game 4. }
+{ [%rule 2.R5] [%phase 2] The rank cage has depth five. Our king, the rook and Black's king stand on three neighbouring ranks with the rook on the middle one, Black's king is not on rank 1 or rank 8, and our king is on file c with Black's king on file a: Check with mate trap. Rh5+ checks on Black's rank. Here Black steps to a4, on our king's side of the rook's rank, so there is no rank cage now: perform the trap mate. The other replies, Ka6 and Kb6, are on the far side: see game 4. }
 1... Ka4 2. Rg5
 { [%rule 2.R5(1)] [%phase 2] The rook is already on the h-file, the edge file farthest from Black's file, so it moves one square inward: Rg5. Black has just one reply. }
 2... Ka3 3. Ra5#
-{ [%rule 2.R5(2)] [%phase 2] Move the rook along its rank onto Black's file: Ra5 mate. Our king on c3 covers b2, b3 and b4. }
+{ [%rule 2.R5(2)] [%phase 2] Move the rook onto Black's file: Ra5 mate. Our king on c3 covers b2, b3 and b4. }
 1-0

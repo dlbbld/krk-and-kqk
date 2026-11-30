@@ -7,8 +7,8 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/1RK1k3/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "188249e2f85ea5e6"]
-[SourceCommit "0bee98b3e8caa20de28838e489cf82b66259c358"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "15"]
 [RulesCovered "1.1 1.2 1.3 2.F1 2.F2 2.F3 2.F4 2.F5 2.F6 2.F7"]
 
@@ -24,7 +24,7 @@
 4... Ke2 5. Re8+
 { [%rule 2.F5] [%phase 2] Check with the mate trap while the file cage still has depth five. If Black refuses to retreat with 5...Kd1, the variation ends in mate on move 7. In the main line, 5...Kf3 retreats into a depth-four cage; further shrinking and king play are needed, and mate comes on move 15. }
 5... Kf3 ( 5... Kd1 6. Re7
-{ [%rule 2.F5(1)] [%phase 2] After 5...Kd1, complete the refusal manoeuvre. The rook is already on the far edge e8, so move it one square inward to e7. Black has only ...Kc1. }
+{ [%rule 2.F5(1)] [%phase 2] After 5...Kd1 there is no file cage: perform the trap mate. The rook is already on the far edge e8, so move it one square inward to e7. Black has only ...Kc1. }
 6... Kc1 7. Re1#
 { [%rule 2.F5(2)] [%phase 2] Move the rook onto Black's rank: Re1 is mate. Our king c3 covers b2, c2 and d2. Refusing the retreat ended the game on move 7. Return to 5...Kf3 for the much longer main line. }
 ) 6. Kd4

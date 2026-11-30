@@ -6,14 +6,14 @@
 [Result "1-0"]
 [FEN "8/3Q4/8/8/8/2k5/8/1K6 w - - 0 1"]
 [SetUp "1"]
-[Source "188249e2f85ea5e6"]
-[SourceCommit "0bee98b3e8caa20de28838e489cf82b66259c358"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "10"]
-[RulesCovered "1.2 1.1 2.1 3.4 4.1 4.2"]
+[RulesCovered "1.2 1.1 2.1 3.4 4.4 4.2 4.1"]
 
 { Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
 1. Qh3+
-{ [%rule 1.2] [%phase 1] There is no quarter cage: our king b1 is inside the block between the queen and the corner a1. No queen move builds a valid one. The queen is on no edge line, so it moves to a king-free one: Qh3+; Qa4, Qa7, Qc8+, Qd8, Qe8 and Qh7 are also permitted. Black's reply decides how to continue. After 1... Kb4 there would be a valid quarter cage with corner a8, and phase two would follow. This game takes 1... Kd2, which leaves none. }
+{ [%rule 1.2] [%phase 1] No quarter cage: our king b1 is in the block between the queen and corner a1. No queen move builds one. The queen is off the edge: move it to an edge square Black's king does not attack. Qh3+; Qa4, Qa7, Qc8+, Qd1, Qd8, Qe8 and Qh7 are also permitted. After 1... Kb4 there would be a valid quarter cage with corner a8, and phase two would follow. This game takes 1... Kd2, which leaves none. }
 1... Kd2 2. Qc8
 { [%rule 1.1] [%phase 1] Black's reply left no valid quarter cage: our king b1 still stands inside the block between the queen h3 and the corner a1. So 1.2 continues with 1.1. Qc8 builds a valid quarter cage with corner h1: files c to h and all eight ranks, with Black's king inside and our king outside on the b-file. c8 is not attacked by Black's king. It is the only move 1.1 permits here. After Black's reply, proceed to phase two. }
 2... Ke1 3. Qc2
@@ -23,13 +23,13 @@
 4... Kg1 5. Qe2
 { [%rule 3.4] [%phase 3] Follow again: Qe2 is at knight distance from g1. e2 is a queen cage lock square of h1, so this move creates the target cage. Black's only reply is Kh1. After it, continue with 4.1. }
 5... Kh1 6. Kc2
-{ [%rule 4.1] [%phase 4] The table row of e2 gives the support mating square f3 and the mating square g2. Our king b1 shares neither rank nor file with f3: step diagonally towards it to c2, outside the quarter cage. }
+{ [%rule 4.4] [%phase 4] The table row of e2 gives the support mating square f3 and the mating square g2. Our king b1 shares neither rank nor file with f3: step diagonally towards it to c2, outside the quarter cage. }
 6... Kg1 7. Kd3
-{ [%rule 4.1] [%phase 4] Another diagonal step, to d3. }
+{ [%rule 4.4] [%phase 4] Another diagonal step, to d3. }
 7... Kh1 8. Ke3
-{ [%rule 4.1] [%phase 4] Our king now shares the third rank with f3: step along that rank to e3. }
+{ [%rule 4.2] [%phase 4] Our king now shares the third rank with f3: step along that rank to e3. }
 8... Kg1 9. Kf3
-{ [%rule 4.1] [%phase 4] One more step along the rank reaches the support mating square f3. From there our king guards the mating square g2. }
+{ [%rule 4.2] [%phase 4] One more step along the rank reaches the support mating square f3. From there our king guards the mating square g2. }
 9... Kh1 10. Qg2#
-{ [%rule 4.2] [%phase 4] Our king is on the support mating square. Move the queen to the mating square g2: checkmate. }
+{ [%rule 4.1] [%phase 4] Our king is on the support mating square. Move the queen to the mating square g2: checkmate. }
 1-0

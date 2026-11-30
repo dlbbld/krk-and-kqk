@@ -65,7 +65,8 @@ def main():
         assert initial and initial[0] == 24
         shrink = white[4]
         before, after = shrink.parent.board(), shrink.board()
-        assert rule(white[3]) == '3.3' and rule(shrink) == '3.1'
+        # Move 4 is the king waiting move, rule 3.4 since 2026-11-29.
+        assert rule(white[3]) == '3.4' and rule(shrink) == '3.1'
         assert cage(before) == initial and cage(after) == (20, initial[1])
         assert before.king(chess.WHITE) == after.king(chess.WHITE)
         for node in nodes:

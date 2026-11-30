@@ -8,15 +8,15 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/8/1R6/k1K5 w - - 0 1"]
 [StartingAxis "not chosen"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[Source "ad9d4dbf55afb18b"]
+[SourceCommit "da3bf72e696d5ac60dd17000f4bf0badb518a508"]
 [WhiteMoveCount "3"]
 [RulesCovered "0.2(1) 0.2(2) 0.2(3)"]
 
 1. Rb3
-{ [%rule 0.2(1)] [%phase 0] A file cage already exists: the rook's b-file separates the kings. Phase zero is checked first, and its entry condition holds: Black's king is in a corner, the kings are in opposition on the first rank, and the rook is on the second. Phase zero ends in mate, so phases one and two are not entered. The first move takes the rook along its file one square further from the kings' rank. Black has one reply. }
+{ [%rule 0.2(1)] [%phase 0] A file cage already exists: the rook's b-file separates the kings. Phase zero is checked first, and its entry condition holds: Black's king is in a corner, the kings are in opposition on the first rank, and the rook is on the second. Phase zero ends in mate, so phases one and two are not entered. The kings are on rank 1, so the first move takes the rook to rank 3. Black has one reply. }
 1... Ka2 2. Rc3
 { [%rule 0.2(2)] [%phase 0] The second move takes the rook one square along its rank farther from Black's king's file: Rc3. Black has one reply, back into the corner. }
 2... Ka1 3. Ra3#
-{ [%rule 0.2(3)] [%phase 0] The third move takes the rook along its rank onto Black's file: mate. }
+{ [%rule 0.2(3)] [%phase 0] The third move takes the rook onto Black's file: mate. }
 1-0
