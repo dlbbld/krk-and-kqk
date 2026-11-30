@@ -2,6 +2,18 @@
 
 ## Unreleased development work
 
+- Follow-up to the review of the repository cleanup, 2026-12-01: `krk_daniel`
+  and `kqk_daniel` refuse an unknown option before or after the command. Until
+  then a retired selector after the command was ignored, so
+  `kqk_daniel audit --knight-push` reported the Knight Follow result. The
+  queen validator no longer offers the rook selectors. The stage-three driver
+  reads exactly the four current graphs and records success only after
+  reading them. The graph fingerprint names the methods it compared, and the
+  review packet export says three tests. Table 3 of the paper cites commit
+  `2db6041f` for the Knight Follow row; its figures were already those of
+  that program. The runtime source identity is `d3244f69d707d36c`; the exported graphs
+  are unchanged apart from the header, and the 50 illustrated games are
+  pinned to the new source.
 - Repository scope, 2026-11-30: KQK half-board, KQK quarter-board and KQK
   Knight Push are removed, so that the repository covers the three methods of
   the paper. They had been frozen since 2026-11-15 and carried no publication

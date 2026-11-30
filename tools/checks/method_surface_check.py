@@ -231,9 +231,9 @@ def main():
     bundle = package_files(sources, 'Read {{METHOD_NAME}}.', 'Measure {{METHOD_NAME}}.', commit)
     heading = bundle['README.md'].decode().splitlines()[0]
     result['packet_readme_heading'] = heading
-    if heading != '# Six-method instruction litmus test':
+    if heading != '# Three-method instruction litmus test':
         result['issues'].append(dict(kind='packet metadata', file='tools/make_instruction_litmus.py',
-                                     actual=heading, expected='# Six-method instruction litmus test'))
+                                     actual=heading, expected='# Three-method instruction litmus test'))
     converter = runpy.run_path(str(ROOT/'paper/tools/instructions_to_tex.py'))
     appendices = {}
     for method in METHODS:

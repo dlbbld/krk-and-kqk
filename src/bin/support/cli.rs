@@ -25,11 +25,21 @@ pub fn run(mut method: Method) -> Result<(), String> {
             _ => None,
         };
         if let Some(selection) = selection {
-            if (queen_program && !selection.is_queen()) || selected {
+            if queen_program && !selection.is_queen() {
+                return Err(format!(
+                    "unknown option {argument:?}; use help for the current methods"
+                ));
+            }
+            if selected {
                 return Err("select one method".into());
             }
             method = selection;
             selected = true;
+        } else if argument.starts_with("--") && argument != "--help" {
+            // An unknown selector must not fall through to the default method.
+            return Err(format!(
+                "unknown option {argument:?}; use help for the current methods"
+            ));
         } else {
             args.push(argument);
         }

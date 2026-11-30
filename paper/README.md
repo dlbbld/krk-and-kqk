@@ -65,8 +65,9 @@ pdfLaTeX before submission. The source is ASCII-only, which keeps the two
 engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
 from the paper sources (`main.tex`, `references.bib`,
 `generated/` and `figures/`). The reading copy uses Tectonic. The KRK half-board measurement at `9bce7c72` (runtime identity
-`e12c53eb938e0188`) and the other two measurements at `b18c781`
-(runtime identity `c2ae5cb5aed561e8`) give longest lines of
+`e12c53eb938e0188`), the KRK quarter-board measurement at `b18c781`
+(runtime identity `c2ae5cb5aed561e8`) and the KQK Knight Follow measurement
+at `2db6041f` (runtime identity `893b5879864c4c90`) give longest lines of
 37, 36 and 31 White moves and means of 18.14, 24.91 and 14.38.
 The software reference cites snapshot `781f949f`, which includes the
 instructions, Rust reference implementation, Lean sources and Grok's review

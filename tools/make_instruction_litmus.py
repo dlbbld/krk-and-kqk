@@ -126,9 +126,9 @@ def package_files(sources, implementation_prompt, measurement_prompt, commit):
     files['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode('utf-8')
     rows = '\n'.join(f'| {m.name} | [{m.key}/01-initial.zip]({m.key}/01-initial.zip) | '
                      f'[{m.key}/02-measure.md]({m.key}/02-measure.md) |' for m in METHODS)
-    files['README.md'] = ("""# Six-method instruction litmus test
+    files['README.md'] = ("""# Three-method instruction litmus test
 
-This package prepares six independent tests. No AI review or measurement has
+This package prepares three independent tests. No AI review or measurement has
 been run. Use a fresh AI context and a separate workspace for each method,
 outside the author's repository, with access restricted to the supplied files.
 
@@ -209,7 +209,7 @@ def main():
         bundle = export(args.output.resolve(), args.ref)
     except (ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f'{exc}\n')
-    print(f'Created six instruction-only test packets: {bundle}')
+    print(f'Created three instruction-only test packets: {bundle}')
     print('No AI runs or method measurements have been performed.')
 
 
