@@ -309,6 +309,8 @@ KRK_HALF.update({
                   "black", FF, {"FF7.2"}),
     "FR7.2": {"FR7.3"}, "FF7.2": {"FF7.3"},
 })
+
+
 class Ends:
     """A rule without continuation: it ends play, or performs a stated task."""
 
