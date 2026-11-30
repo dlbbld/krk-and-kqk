@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
-from make_instruction_litmus import METHODS, instruction_excerpt  # noqa: E402
+from make_instruction_litmus import METHODS, heading_anchor, instruction_excerpt  # noqa: E402
 
 PAPER_METHODS = ('krk-half', 'krk-quarter', 'kqk-knight-follow')
 OUT = ROOT / 'paper' / 'generated'
@@ -25,6 +25,7 @@ SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r
 def escape(text):
     text = ''.join(SPECIAL.get(c, c) for c in text)
     text = text.replace('–', '--').replace('—', '---')
+    text = re.sub(r'\[([^\]]+)\]\(\\#([a-z0-9-]+)\)', r'\\hyperref[app:\2]{\1}', text)
     # Keep a closing (*) mark on the line of the text it belongs to.
     text = re.sub(r' \*$', '~*', text)
     return re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', text)
@@ -42,6 +43,7 @@ def table(rows):
 
 def convert(markdown):
     out, stack, para, rows = [], [], [], []
+    linked = set(re.findall(r'\]\(#([a-z0-9-]+)\)', markdown))
     blank = False
 
     def flush_para():
@@ -81,6 +83,9 @@ def convert(markdown):
             if level == 1:
                 continue  # the appendix section title replaces the method name
             out.append(r'\%s{%s}' % (LEVELS[level], escape(heading.group(2))))
+            anchor = heading_anchor(heading.group(2))
+            if anchor in linked:
+                out[-1] += rf'\label{{app:{anchor}}}'
             continue
         if line.startswith('|'):
             flush_para()

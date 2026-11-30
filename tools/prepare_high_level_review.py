@@ -21,7 +21,7 @@ import re
 import subprocess
 
 from high_level_review_compare import author_tables, figures
-from make_instruction_litmus import METHODS, ROOT, archive_bytes, sha256
+from make_instruction_litmus import METHODS, ROOT, archive_bytes, heading_targets, sha256
 from method_tools import SOURCE_FILES
 
 LINK = re.compile(r'(!?)\[([^\]]*)\]\(([^)\s]*)\)')
@@ -75,6 +75,8 @@ def rewrite_links(text, targets):
     """Point links at packet files; keep only the words of every other link."""
     def replace(match):
         image, words, target = match.groups()
+        if not image and target.startswith('#'):
+            return match[0]  # The finished packet checks the destination below.
         if target in targets:
             return f'{image}[{words}]({targets[target]})'
         if image:
@@ -161,7 +163,10 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
                     text = part[start:end if end >= 0 else None].strip()[:120]
                     where = ' (longest defence)' if in_longest else ''
                     raise ValueError(f'measured figure {found.group()!r} remains in {name}{where}: {text!r}')
+        headings = heading_targets(content)
         for match in LINK.finditer(content):
+            if not match.group(1) and match.group(3) in headings:
+                continue
             target = (Path(name).parent / match.group(3)).as_posix()
             parts = []
             for part in target.split('/'):

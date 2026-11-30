@@ -188,7 +188,7 @@ rook's current square.
 - **3.2 Shrink with king and rook.** If our king can move to a king shrink
   target, perform this two-move manoeuvre:
 
-  1. **King to shrink target.** Move our king to the king shrink target. *
+  1. **King to shrink target.** Move our king to that king shrink target. *
   2. **Shrink with rook.** After Black's reply, if our king is on the rook's rank, move the rook
      one square along its file towards Black's king's rank. Otherwise move
      the rook one square along its rank towards Black's king's file. *

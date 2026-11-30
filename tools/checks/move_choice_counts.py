@@ -26,7 +26,7 @@ LEGEND = "(*) When this instruction applies, it allows exactly one move."
 MARKERS = r"(?m)(?<=\*\*) \*(?= |$)| \*$"
 # KRK half-board 2.R5/2.F5 Check with mate trap (FR7/FF7 internally): the
 # check is the rule's own move, marked on the title. Since 2026-11-30 the two
-# moves that follow a refusal (FR7.2, FR7.3) stand in the section "Trap mate"
+# moves that follow a refusal (FR7.2, FR7.3) stand in separate sections
 # after phase two, for rank play and for file play; each ends with the mark.
 STEP_MARKERS = r"(?m)^  [123]\. \*(?= )"   # the former "1. * Move" form; now unused
 TRAP_STEPS = {"krk-half-board-method.md": ("FR7", "FF7")}
@@ -97,7 +97,7 @@ def verify_markers(results):
         # So are the marks of the half-board's trap mate.
         trap_mate = bool(TRAP_STEPS.get(filename))
         if trap_mate:
-            rule_text, trap_section = re.split(r"(?m)^### Trap mate\n", rule_text, maxsplit=1)
+            rule_text, trap_section = re.split(r"(?m)(?=^### Trap mate in rank play )", rule_text, maxsplit=1)
             verify_trap_mate(trap_section)
         rules = list(re.finditer(r"^- \*\*([A-Z]+\d+)\b", rule_text, re.M))
         found = set()
@@ -155,8 +155,8 @@ def verify_markers(results):
 def verify_trap_mate(section):
     """Rank play and file play: a numbered two-move manoeuvre each, every
     move a single prescribed move ending with the mark."""
-    parts = re.split(r"^#### ", section, flags=re.M)[1:]
-    assert [p.split("\n", 1)[0] for p in parts] == ["Rank play", "File play"], parts
+    parts = re.split(r"^### Trap mate in ", section, flags=re.M)[1:]
+    assert [p.split("\n", 1)[0] for p in parts] == ["rank play (FR7)", "file play (FF7)"], parts
     for part in parts:
         assert "Perform this two-move manoeuvre:" in part, part
         steps = re.findall(r"(?m)^(\d)\. [^\n]*(?:\n   [^\n]*)*", part)

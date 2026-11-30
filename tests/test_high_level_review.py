@@ -183,6 +183,8 @@ class KrkHalfPacket(unittest.TestCase):
             self.build(images={})
         with self.assertRaises(ValueError):
             self.build(companion=self.companion + '\n![Elsewhere](../other/board.svg)\n')
+        with self.assertRaises(ValueError):
+            self.build(method=self.method.replace('](#trap-mate-in-rank-play-2r5)', '](#missing)', 1))
 
 
 class LongestDefenceAllowance(unittest.TestCase):

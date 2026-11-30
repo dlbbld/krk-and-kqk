@@ -334,18 +334,18 @@ two steps.
 
 1. Find the square on Black's king's file, on the rank immediately next to
    the rook's rank on the opposite side from Black's king.
-2. The king approach square is the neighbouring square on that rank towards
+2. From that square, count one square along the same rank towards
    file h if Black's king is on files a-d, or towards file a if Black's king
-   is on files e-h.
+   is on files e-h. This is the king approach square.
 
 For file play, this square is defined only when Black's king is on a file
 immediately next to the rook's file. Locate it in two steps.
 
 1. Find the square on Black's king's rank, on the file immediately next to
    the rook's file on the opposite side from Black's king.
-2. The king approach square is the neighbouring square on that file towards
+2. From that square, count one square along the same file towards
    rank 8 if Black's king is on ranks 1-4, or towards rank 1 if Black's king
-   is on ranks 5-8.
+   is on ranks 5-8. This is the king approach square.
 
 **Note:** The king approach square is a knight's move from Black's king.
 

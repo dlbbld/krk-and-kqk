@@ -63,18 +63,18 @@ two steps.
 
 1. Find the square on Black's king's file, on the rank immediately next to
    the rook's rank on the opposite side from Black's king.
-2. The king approach square is the neighbouring square on that rank towards
+2. From that square, count one square along the same rank towards
    file h if Black's king is on files a-d, or towards file a if Black's king
-   is on files e-h.
+   is on files e-h. This is the king approach square.
 
 For file play, this square is defined only when Black's king is on a file
 immediately next to the rook's file. Locate it in two steps.
 
 1. Find the square on Black's king's rank, on the file immediately next to
    the rook's file on the opposite side from Black's king.
-2. The king approach square is the neighbouring square on that file towards
+2. From that square, count one square along the same file towards
    rank 8 if Black's king is on ranks 1-4, or towards rank 1 if Black's king
-   is on ranks 5-8.
+   is on ranks 5-8. This is the king approach square.
 
 **Note:** The king approach square is a knight's move from Black's king.
 
@@ -94,7 +94,8 @@ its purpose. The headings add no instruction.
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **R** and **F**, where present, identify rank and file play.
 **0.1** and **0.2** are the rules of phase zero.
-The numbered steps in 0.1, 0.2 and the trap mate are the moves of a manoeuvre.
+The numbered steps in 0.1, 0.2 and the trap-mate manoeuvres for 2.R5 and
+2.F5 are the moves of a manoeuvre.
 
 Start with the first phase. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
@@ -216,9 +217,9 @@ make a move.
   Black's king on file a or b, or our king is on file f with Black's king on
   file g or h, move the rook onto Black's king's rank to check - Then after
   Black's reply, if we still have a rank cage, continue with 2.R1. Otherwise
-  perform the trap mate.
+  perform the [trap mate in rank play](#trap-mate-in-rank-play-2r5).
 - **2.R6 King approach.** * Determine the king approach square anew from
-  Black's king's current position. If our king is not on it, move it towards that
+  Black's king's current position. If our king is elsewhere, move it towards that
   square - Then after any Black move, continue with 2.R1.
 - **2.R7 Rook waiting move.** * Move the rook to the edge file farthest from
   Black's king's file. If it is already on that file, move it one square
@@ -246,19 +247,15 @@ make a move.
   Black's king on rank 1 or 2, or our king is on rank 6 with Black's king on
   rank 7 or 8, move the rook onto Black's king's file to check - Then after
   Black's reply, if we still have a file cage, continue with 2.F1. Otherwise
-  perform the trap mate.
+  perform the [trap mate in file play](#trap-mate-in-file-play-2f5).
 - **2.F6 King approach.** * Determine the king approach square anew from
-  Black's king's current position. If our king is not on it, move it towards that
+  Black's king's current position. If our king is elsewhere, move it towards that
   square - Then after any Black move, continue with 2.F1.
 - **2.F7 Rook waiting move.** * Move the rook to the edge rank farthest from
   Black's king's rank. If it is already on that rank, move it one square
   inward instead - Then after any Black move, continue with 2.F1.
 
-### Trap mate
-
-Follow the steps for your playing direction.
-
-#### Rank play
+### Trap mate in rank play (2.R5)
 
 Perform this two-move manoeuvre:
 
@@ -268,7 +265,7 @@ Perform this two-move manoeuvre:
 2. **File mate.** After Black's reply, move the rook onto
    Black's king's file: mate. *
 
-#### File play
+### Trap mate in file play (2.F5)
 
 Perform this two-move manoeuvre:
 

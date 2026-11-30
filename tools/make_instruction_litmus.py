@@ -47,6 +47,14 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def heading_anchor(heading):
+    return re.sub(r'[^\w -]', '', heading.lower()).replace(' ', '-')
+
+
+def heading_targets(markdown):
+    return {'#' + heading_anchor(h) for h in re.findall(r'^#{1,6} (.+)$', markdown, re.M)}
+
+
 def instruction_excerpt(source, method):
     """Keep the exact definitions/rules and their stated starting domain.
 
@@ -74,7 +82,10 @@ def instruction_excerpt(source, method):
         raise ValueError(f'{method.key}: missing playing-instruction section')
     if not re.search(r'^#{3,4} Phase (?:zero|one)\b', body, re.M):
         raise ValueError(f'{method.key}: missing first phase')
-    if re.search(r'\]\([^)]*\)|https?://', body):
+    targets = heading_targets(body)
+    checked = re.sub(r'(?<!!)\[([^\]\n]+)\]\((#[a-z0-9-]+)\)',
+                     lambda m: m[1] if m[2] in targets else m[0], body)
+    if re.search(r'\]\([^)]*\)|https?://', checked):
         raise ValueError(f'{method.key}: external input dependency; inspect before exporting')
     return f'# {method.name}\n\n{body}'.encode('utf-8')
 

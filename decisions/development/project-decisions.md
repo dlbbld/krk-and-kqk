@@ -5,6 +5,24 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+## KRK half-board trap mate by playing direction, 2026-11-30
+
+Keep the trap-mate manoeuvres after phase two. Players return to the phase-two
+rules during play, while the trap-mate manoeuvre ends the game. Daniel
+approved linking each checking rule directly to the manoeuvre for its playing
+direction. The rank heading carries 2.R5 and the file heading carries 2.F5,
+so the heading identifies the parent rule for both numbered steps.
+
+## KRK quarter-board rule 3.2 refers back to its target, 2026-11-30
+
+Daniel adopted “Move our king to that king shrink target” for step 1.
+“That” refers to the target our king can reach in the rule's opening condition.
+Daniel asked for the same precision in the three method documents where a
+square has already been identified. In the half-board definition, count from
+the square found in step 1 to locate the king approach square. Rules 2.R6
+and 2.F6 refer back to that approach square. In Knight Follow 0.1, the
+queen goes to the guarded square identified by the phase-zero entry condition.
+
 ## KRK quarter-board glossary, 2026-11-30
 
 The playing rules use “valid quarter cage”. Its definition excludes the

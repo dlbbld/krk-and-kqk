@@ -132,8 +132,8 @@ says so in its exit state. It adds no check for the player.
 diagonally next to that corner, and the queen can move to that square.
 
 **Exit state:** checkmate.
-- **0.1 Corner mate.** * Move the queen to the square diagonally next to the
-  corner of Black's king. This is mate.
+- **0.1 Corner mate.** * Move the queen to that guarded square diagonally
+  next to Black's king. This is mate.
 
 ### Phase one: build a valid quarter cage
 

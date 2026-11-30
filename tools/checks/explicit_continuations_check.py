@@ -553,7 +553,7 @@ for direction, line in (("R", "rank"), ("F", "file")):
     # The trap mate's two moves stand in their own section since 2026-11-30.
     TEXT["KRK half-board"]["F" + direction + "7"] = (
         "Then after Black's reply, if we still have a " + line + " cage, continue with F"
-        + direction + "1. Otherwise perform the trap mate.")
+        + direction + f"1. Otherwise perform the trap mate in {line} play.")
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KRK half-board": "krk-half-board-method.md",
@@ -594,6 +594,7 @@ def rule_bullets(markdown):
     """Rule label -> whitespace-normalised body, from the instructions only."""
     import re
     markdown = legacy_document(markdown)
+    markdown = re.sub(r"\[([^\]]+)\]\(#[a-z0-9-]+\)", r"\1", markdown)
     instructions = re.split(r"^##+ Explanations", markdown, flags=re.M)[0]
     # Uniqueness markers are explanatory typography, not continuation text.
     instructions = instructions.replace(r"\*", "")
@@ -1007,22 +1008,23 @@ def maneuver_text_problems(name, markdown):
                     for rule, required in (("Z1", rank), ("Z2", file)) if bodies.get(rule, "") != required]
         # The trap mate after 2.R5/2.F5, in its own section after phase two.
         import re
-        section = re.search(r"^### Trap mate\n(.*?)(?=^## )", markdown, re.S | re.M)
-        trap = " ".join(section[1].replace(" *\n", "\n").split()) if section else ""
-        play = ("#### Rank play Perform this two-move manoeuvre: "
+        play = ("Perform this two-move manoeuvre: "
                 "1. **Rook waiting move.** Move the rook to the edge file farthest from Black's king's file. "
                 "If it is already on that file, move it one square inward instead. "
                 "2. **File mate.** After Black's reply, move the rook onto Black's king's file: mate.")
-        required = ("Follow the steps for your playing direction. " + play + " "
-                    + mirrored(play).replace("Rank play", "File play", 1))
-        if trap != required:
-            problems.append("trap mate: two-move manoeuvre steps differ")
+        legacy = legacy_document(markdown, "krk-half")
+        for axis, parent, required in (("rank", "FR7", play), ("file", "FF7", mirrored(play))):
+            heading = f"### Trap mate in {axis} play ({parent})"
+            section = re.search(r"^" + re.escape(heading) + r"\n(.*?)(?=^#|\Z)", legacy, re.S | re.M)
+            trap = " ".join(section[1].replace(" *\n", "\n").split()) if section else ""
+            if trap != required:
+                problems.append(f"trap mate in {axis} play: two-move manoeuvre steps differ")
         return problems
     if name != "KRK quarter-board":
         return []
     # Rook step worded from the king's line and Black's side (Daniel, 2026-11-14),
     # replacing the corner lookup of 2026-10-26; still read from the current board.
-    required = ("perform this two-move manoeuvre: 1. **King to shrink target.** Move our king to the king shrink target. "
+    required = ("perform this two-move manoeuvre: 1. **King to shrink target.** Move our king to that king shrink target. "
                 "2. **Shrink with rook.** After Black's reply, if our king is on the rook's rank, move the rook "
                 "one square along its file towards Black's king's rank. Otherwise move "
                 "the rook one square along its rank towards Black's king's file.")

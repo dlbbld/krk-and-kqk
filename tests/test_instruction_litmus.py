@@ -69,12 +69,13 @@ class InstructionLitmus(unittest.TestCase):
             with self.assertRaises(ValueError):
                 litmus.instruction_excerpt(changed, method)
 
-    def test_an_external_dependency_in_the_input_is_not_silently_exported(self):
+    def test_links_must_resolve_inside_the_exported_instructions(self):
         method = litmus.METHODS[0]
         original = self.sources[method.key]
-        changed = original.replace(method.start, method.start + '\n[lookup](../../src/krk/half.rs)', 1)
-        with self.assertRaises(ValueError):
-            litmus.instruction_excerpt(changed, method)
+        for target in ('../../src/krk/half.rs', '#explanations', '#missing'):
+            changed = original.replace(method.start, method.start + f'\n[lookup]({target})', 1)
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                litmus.instruction_excerpt(changed, method)
 
     def test_definition_tables_remain_in_both_queen_methods(self):
         methods = {m.key: m for m in litmus.METHODS}
