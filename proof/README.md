@@ -5,6 +5,9 @@ earlier mating proof at `63c1ec4`. All three article methods have a mating
 theorem and a theorem excluding threefold repetition over their full starting
 domains. The [Knight Follow proof](#kqk-knight-follow) at `9c0945cd` has
 also been read against its written instructions and independently rerun.
+On 2026-11-30 all three Lean methods were brought into line with the
+playing instructions as fixed that day and rebuilt; that reading and rerun
+have not been repeated for the changed files.
 
 Daniel asked whether the KRK half-board mating guarantee can also be proved
 in a proof system, as an independent backup to the exhaustive graph check.
@@ -158,7 +161,7 @@ half-board theorems do.
 | file | holds |
 | --- | --- |
 | [KqkChess.lean](KqkChess.lean) | the chess rules for king and queen against king |
-| [KnightFollow.lean](KnightFollow.lean) | the method, rules 0.1 to 4.2, as the list of permitted moves in each state |
+| [KnightFollow.lean](KnightFollow.lean) | the method, rules 0.1 to 4.4, as the list of permitted moves in each state |
 | [KnightFollowGame.lean](KnightFollowGame.lean) | `wins`, the numbering of states, `sound`, the table and its check |
 | [KnightFollowTheorem.lean](KnightFollowTheorem.lean) | the count of starts and the mating theorem |
 | [KnightFollowHistory.lean](KnightFollowHistory.lean), [KnightFollowHistoryCertificate.lean](KnightFollowHistoryCertificate.lean), [KnightFollowHistoryTheorem.lean](KnightFollowHistoryTheorem.lean) | the repetition certificate, its run, and the theorem |
@@ -175,8 +178,8 @@ rule 4.1 as described below. The
 session that wrote it had not read the Rust controller for Knight Follow.
 
 A state is a position and one of eight memories: the start, and where the
-last rule said to continue (after 1.1, 1.2, 1.3, 2.1 and 2.2, at 3.1, at
-4.1). Proceeding to a phase checks its entry condition and otherwise goes on
+last rule said to continue (after 1.1, after 1.2, after 1.3 or 1.4, after 2.1
+and 2.2, at 3.1, at 4.1). Proceeding to a phase checks its entry condition and otherwise goes on
 to the next phase, as the text says.
 
 Where the text leaves a case open, the Lean method supplies no move there,
@@ -188,8 +191,9 @@ so the proved theorem shows these cases never arise:
 - 2.1, 2.2, 3.4 and 3.5 need a valid quarter cage, and phase four needs a
   target cage.
 - Resuming at 1.1 needs a position without a valid quarter cage.
-- 3.1 and the straight step of 4.1 are marked as allowing exactly one move.
-  They supply a move only when exactly one fits.
+- 3.1 and 4.3 are marked as allowing exactly one move. They supply a move
+  only when exactly one fits: 3.1 when the queen can reach exactly one queen
+  cage lock square, 4.3 when our king stands on exactly one edge line.
 - A move the text calls mate has no continuation.
 
 The Lean method was not adjusted after its first run. It proved the mating
@@ -202,7 +206,35 @@ support mating square's rank or file is no longer tested against the cage.
 All theorems were rebuilt with this rule, and the comparison below was
 repeated with the same figures and no difference.
 
+On 2026-11-30 the Lean method took over the playing instructions as fixed
+at commit `428b727e`. Unlike the two rook methods, this changes permitted
+moves:
+
+- **1.2 Reach the edge:** a queen off the edge moves to any edge square
+  that Black's king does not attack. The earlier rule used the king-free
+  edge lines.
+- **1.3 Go to a corner** and **1.4 Go to another corner** replace the
+  earlier 1.3. Both permit any free corner not attacked by Black's king.
+- **Phase two** is entered when there is no target cage and the queen is
+  not at knight distance. The entry condition no longer names the valid
+  quarter cage; 2.1 and 2.2 still need one.
+- **Phase four** is 4.1 Mate, 4.2 Approach along a rank or file, 4.3 Walk
+  around the queen and 4.4 Approach diagonally. 4.3 replaces the earlier
+  test against the valid quarter cage.
+
+The three theorems were rebuilt with this method and hold as stated: mate
+within 31, no threefold repetition with the same stage split, and the same
+31-move game. The figures changed slightly: the sum of longest lines over
+the 144,508 starts is 2,078,284, and 56 starts have the longest line. These
+are readings from one run on an iMac, not recorded measurements.
+
 ### Comparison with the project's graph
+
+This comparison belongs to the method as it stood until 2026-11-26. The
+program still follows those phase-one and phase-four rules. Against the
+Lean method of 2026-11-30 its graph, runtime identity `db1eaa23ea7883df`,
+differs in 96 of 287,568 compared pairs and gives the sum 2,078,428. The
+comparison can be repeated for the new rules once the program follows them.
 
 After the theorems were built, the Lean table and moves were compared with
 the graph exported by `kqk_daniel --knight-follow graph`, build identity
@@ -236,9 +268,10 @@ reports.
 - Reading the Lean definitions against the instructions is a judgment, and
   only the session that wrote them has done it. The graph comparison
   supports them, but both sides could share a misreading.
-- The starred claims of 3.2, 3.3 and the first case of 4.1 are not checked
+- The starred claims of 3.2, 3.3, 4.1, 4.2 and 4.4 are not checked
   separately: those rules name a single destination by construction or by
   the legality test.
+- The note that 1.3 and 1.4 are played at most once in total is not checked.
 - The other three queen methods are not covered.
 
 ## The quarter-board finish, checked again

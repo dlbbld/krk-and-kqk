@@ -1,7 +1,7 @@
 import KqkChess
 
 /-! The KQK Knight Follow method (experiment, not project evidence), written
-from `docs/methods/kqk-knight-follow-method.md`, rules 0.1 to 4.2.
+from `docs/methods/kqk-knight-follow-method.md`, rules 0.1 to 4.4.
 
 Reading used where the text leaves a case open: such a case supplies no move.
 The theorem then fails for any start that can reach it, so a proved theorem
@@ -13,8 +13,9 @@ shows that these cases never arise.
 - 2.1, 2.2, 3.4 and 3.5 need a valid quarter cage, and phase four needs a
   target cage.
 - Resuming at 1.1 needs a position without a valid quarter cage.
-- 3.1 and the straight step of 4.1 are marked as allowing exactly one move.
-  They supply a move only when exactly one fits.
+- 3.1 and 4.3 are marked as allowing exactly one move. They supply a move
+  only when exactly one fits: 3.1 when the queen can reach exactly one queen
+  cage lock square, 4.3 when our king stands on exactly one edge line.
 - A move the text calls mate has no continuation. -/
 namespace Kqk.KnightFollow
 
@@ -23,7 +24,7 @@ inductive Mode where
   | start    -- nothing played yet: start with the first phase
   | toTwo    -- after 1.1: proceed to phase two
   | after12  -- after 1.2: phase two if there is a valid quarter cage, else 1.1
-  | one      -- after 1.3: continue with 1.1
+  | one      -- after 1.3 or 1.4: continue with 1.1
   | toThree  -- after 2.1: proceed to phase three
   | after22  -- after 2.2: phase three at knight distance, else 2.1
   | three    -- continue with 3.1
@@ -104,12 +105,9 @@ def targetCorners (p : Pos) : List Nat := corners.filter (target p)
 
 def hasTarget (p : Pos) : Bool := !(targetCorners p).isEmpty
 
-/-- `s` is on an outer line on which neither king stands. -/
-def onKingFreeEdge (p : Pos) (s : Nat) : Bool :=
-  (rankOf s == 0 && rankOf p.wk != 0 && rankOf p.bk != 0) ||
-  (rankOf s == 7 && rankOf p.wk != 7 && rankOf p.bk != 7) ||
-  (fileOf s == 0 && fileOf p.wk != 0 && fileOf p.bk != 0) ||
-  (fileOf s == 7 && fileOf p.wk != 7 && fileOf p.bk != 7)
+/-- `s` is on the edge of the board: rank 1, rank 8, the a-file or the h-file. -/
+def isEdge (s : Nat) : Bool :=
+  rankOf s == 0 || rankOf s == 7 || fileOf s == 0 || fileOf s == 7
 
 /-- A square guarded by our king or not attacked by Black's king. -/
 def safe (p : Pos) (t : Nat) : Bool := adjacent p.wk t || !adjacent p.bk t
@@ -138,11 +136,13 @@ def phaseOne (p : Pos) : List Mv :=
   -- 1.1 Build a valid quarter cage.
   let build := targets.filter fun t => safe p t && hasValid { p with q := t }
   if !build.isEmpty then build.map fun t => queenTo p t .toTwo
-  -- 1.2 Reach a king-free edge line.
-  else if !isCorner p.q && !onKingFreeEdge p p.q then
-    (targets.filter fun t => onKingFreeEdge p t && !adjacent p.bk t).map fun t =>
-      queenTo p t .after12
-  -- 1.3 Reach a corner.
+  -- 1.2 Reach the edge. A mating move ends the game; `wins` accepts mate
+  -- after any permitted move.
+  else if !isEdge p.q then
+    (targets.filter fun t => isEdge t && !adjacent p.bk t).map fun t => queenTo p t .after12
+  -- 1.3 Go to a corner (the queen is not in a corner) and 1.4 Go to another
+  -- corner (it is): any free corner not attacked by Black's king. The
+  -- queen's own square is never among its targets.
   else (targets.filter fun t => isCorner t && !adjacent p.bk t).map fun t => queenTo p t .one
 
 /-! ### Phase two -/
@@ -182,7 +182,7 @@ def phaseThree (p : Pos) : List Mv :=
       let follow := targets.filter fun t => knightApart t p.bk && validCage { p with q := t } c
       if !follow.isEmpty then follow.map fun t =>
         queenTo p t (if hasTarget { p with q := t } then .four else .three)
-      -- 3.5 King waiting move.
+      -- 3.5 Keep the queen in place.
       else ((kingTargets p).filter fun t => !inBlock p.q c t).map fun t => kingTo p t .three
     | _ => []
 
@@ -192,17 +192,22 @@ def phaseFour (p : Pos) : List Mv :=
   match targetCorners p with
   | [c] =>
     let s := supportSquare c
-    -- 4.2 Mate.
+    -- 4.1 Mate.
     if p.wk == s then [queenTo p (matingSquare c) .four true]
-    -- 4.1 Reach the support mating square.
-    else
-      let outside := fun t => !inBlock p.q c t
-      let direct := stepTowards p.wk s
-      if fileOf p.wk == fileOf s || rankOf p.wk == rankOf s then [kingTo p direct .four]
-      else if outside direct then [kingTo p direct .four]
-      else
-        let straight := [sq (fileOf direct) (rankOf p.wk), sq (fileOf p.wk) (rankOf direct)].filter outside
-        if straight.length == 1 then straight.map fun t => kingTo p t .four else []
+    -- 4.2 Approach along a rank or file.
+    else if fileOf p.wk == fileOf s || rankOf p.wk == rankOf s then
+      [kingTo p (stepTowards p.wk s) .four]
+    -- 4.3 Walk around the queen: one square straight off the edge our king
+    -- stands on.
+    else if isEdge p.wk && diagonallyNext p.wk p.q then
+      let f := fileOf p.wk
+      let r := rankOf p.wk
+      let off := (if r == 0 then [sq f 1] else []) ++ (if r == 7 then [sq f 6] else []) ++
+        (if f == 0 then [sq 1 r] else []) ++ (if f == 7 then [sq 6 r] else [])
+      if off.length == 1 then off.map fun t => kingTo p t .four else []
+    -- 4.4 Approach diagonally: closer to both the support mating square's
+    -- rank and its file.
+    else [kingTo p (stepTowards p.wk s) .four]
   | _ => []
 
 /-! ### The whole method
@@ -213,7 +218,7 @@ the next phase. -/
 def fromThree (p : Pos) : List Mv := if !hasTarget p then phaseThree p else phaseFour p
 
 def fromTwo (p : Pos) : List Mv :=
-  if hasValid p && !hasTarget p && !knightDistance p then phaseTwo p else fromThree p
+  if !hasTarget p && !knightDistance p then phaseTwo p else fromThree p
 
 def fromOne (p : Pos) : List Mv := if !hasValid p then phaseOne p else fromTwo p
 
