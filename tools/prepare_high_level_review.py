@@ -220,7 +220,7 @@ def build(key, ref, date, graph):
         'sources_sha256_lf': {name: sha256(blob(path).replace(b'\r\n', b'\n')) for name, path in sources.items()},
         'source_paths': sources, 'image_folder': image_folder, 'games': sorted(games),
         'removed_sections': list(packet.removed_sections),
-        'removed_passages': [list(span) for span in packet.removed_spans],
+        'removed_passages': [],  # Schema v1 also records any cuts within a section.
         'graph_headers': headers,
         'hidden_figures_checked': [pattern.pattern for pattern in hidden_patterns(measured, packet)],
         'longest_defence_in_packet': packet.longest or None,
