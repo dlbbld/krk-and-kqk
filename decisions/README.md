@@ -12,6 +12,7 @@ For the current instructions and results, start with the [three article methods]
 | Which instructions did independent reviewers receive? | [Review procedure](../docs/instruction-litmus-test.md), [reconciliation of the six November reviews](two-independent-reviews-2026-11-19.md) and the instruction-first reviews of the revised Knight Follow by [Grok](grok-kqk-knight-follow-review-2026-11-26.md) and [Gemini](gemini-kqk-knight-follow-strict-2026-11-26.md) |
 | Which reviews cover the publication candidate? | [Publication status](../publication-readiness.md). The [Gemini high-level Knight Follow report](gemini-high-level-kqk-knight-follow-2026-11-26.md) is a development review. |
 | Did Gemini independently reproduce the three November 30 methods and check their companions? | [Three-method high-level review, with frozen evidence and positional corrections](gemini-high-level-three-methods-2026-11-30.md) |
+| Did Grok independently reproduce the three methods after the November 30 companion corrections? | [Three-method high-level review, with frozen evidence, checked positions and wording proposals](grok-high-level-three-methods-2026-11-30.md) |
 
 Measured data, frozen inputs and transcripts live in [evidence](evidence/). Records link to their own data and, where applicable, to a checker under [tools/checks](../tools/checks/). A measurement for an earlier version describes that version.
 

@@ -1,0 +1,10 @@
+# Lines from Grok's companion-review.md (coverage gaps 1-4) and measurement.md (longest line)
+tied 1.1, Rb1 | 8/8/k7/8/2K5/8/8/3R4 w - - 0 1 | d1b1:1.1 a6a5 b1b2:2.F7 a5a4 b2a2:2.F4
+tied 1.1, Rd5 | 8/8/k7/8/2K5/8/8/3R4 w - - 0 1 | d1d5:1.1 a6b6 d5d6:2.R5 b6a5 d6h6:2.R5 a5a4 h6a6:2.R5
+either direction, rank play | 8/k7/8/2R5/8/4K3/8/8 w - - 0 1 | c5c6:2.R1 a7b7 c6h6:2.R3 b7a7 e3d4:2.R6 a7b7 d4c5:2.R6 b7a7 h6h7:2.R5 a7a6 h7g7:2.R5 a6a5 g7a7:2.R5
+either direction, file play | 8/k7/8/2R5/8/4K3/8/8 w - - 0 1 | c5b5:2.F1 a7a6 b5b1:2.F3 a6a5 e3d4:2.F6 a5a4 d4c5:2.F6 a4a3 c5c4:2.F6 a3a2 b1b8:2.F3 a2a1 c4c3:2.F6 a1a2 b8b7:2.F7 a2a1 c3c2:2.F6 a1a2 b7a7:2.F4
+Game 1 start with Ra2 | 8/8/8/2k5/8/2K5/2R5/8 w - - 0 1 | c2a2:1.2 c5b5 a2a1:1.3 b5c5 a1a4:1.1 c5b5 a4h4:2.R3 b5a5 h4h5:2.R5 a5a4 h5g5:2.R5 a4a3 g5a5:2.R5
+reversed phase-zero waiting step | 1R6/8/8/8/8/K7/8/k7 w - - 0 1 | b8c8:0.1 a1b1 c8c7:0.1 b1a1 c7c1:0.1
+stalemate position, 0.2 | 8/8/8/8/8/8/1R6/k1K5 w - - 0 1 | b2b3:0.2 a1a2 b3c3:0.2 a2a1 c3a3:0.2
+guarded 1.1 square | 8/8/8/8/8/8/3k4/1K5R w - - 0 1 | h1c1:1.1 d2e2 c1c8:2.F2 e2d1 c8d8:2.F4 d1e1 b1c2:2.F6 e1f1 d8e8:2.F1 f1g1 e8f8:2.F1 g1h1 f8g8:2.F1 h1h2 c2d3:2.F6 h2h1 d3e2:2.F6 h1h2 e2f3:2.F6 h2h1 f3f2:2.F6 h1h2 g8h8:2.F4
+longest line in measurement.md | 8/8/8/8/8/R7/2k5/K7 w - - 0 1 | a3a8:1.3 c2b3 a8a2:1.1 b3b4 a2h2:2.R2 b4c3 a1b1:2.R6 c3d3 b1c1:2.R6 d3e3 c1d1:2.R6 e3f3 d1e1:2.R6 f3g3 h2a2:2.R3 g3f3 a2b2:2.R7 f3e3 b2b3:2.R4 e3d4 e1e2:2.R6 d4c4 b3h3:2.R3 c4b4 e2d2:2.R6 b4c4 h3g3:2.R7 c4b4 d2c2:2.R6 b4c4 g3g4:2.R4 c4d5 c2d3:2.R6 d5e5 g4a4:2.R7 e5f5 d3e3:2.R6 f5e5 a4a5:2.R4 e5d6 e3e4:2.R6 d6c6 e4d4:2.R6 c6b6 a5h5:2.R3 b6c6 h5g5:2.R7 c6b6 d4c4:2.R6 b6c6 g5g6:2.R4 c6d7 c4d5:2.R6 d7e7 g6a6:2.R7 e7f7 d5e5:2.R6 f7e7 a6a7:2.R4 e7d8 e5e6:2.R6 d8c8 e6d6:2.R6 c8b8 a7h7:2.R3 b8a8 d6c6:2.R6 a8b8 h7g7:2.R7 b8a8 c6b6:2.R6 a8b8 g7g8:2.R4

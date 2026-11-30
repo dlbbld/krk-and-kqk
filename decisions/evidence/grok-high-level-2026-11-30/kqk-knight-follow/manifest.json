@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "high-level review packet",
+  "date": "2026-11-30",
+  "method": "KQK knight follow",
+  "purpose": "Complete written material without program or measured figures; no AI run performed.",
+  "source_commit": "c976816b8bce702b234332226852a700ba48b98d",
+  "sources_sha256_lf": {
+    "method": "d1aab3c5ec6c0dc3b1a018d89c464d9cfba76e48528abf47b75cd817614de6d4",
+    "companion": "5cb2b52edd273273d348d8a4fb5a411a57a266b927d903f6c02f6b7d7947d23c",
+    "prompt": "3f207aaeb73b8291d4505c2436ebecd642c698439563d774bdc24165faf0cc56"
+  },
+  "source_paths": {
+    "method": "docs/methods/kqk-knight-follow-method.md",
+    "companion": "docs/methods/illustrated/kqk-knight-follow.md",
+    "prompt": "docs/litmus/high-level.md"
+  },
+  "image_folder": "docs/methods/illustrated/images/kqk-knight-follow",
+  "games": [
+    "kqk-knight-follow-illustrated-adjacent-line.pgn",
+    "kqk-knight-follow-illustrated-along-neighbouring-file.pgn",
+    "kqk-knight-follow-illustrated-another-corner.pgn",
+    "kqk-knight-follow-illustrated-complete.pgn",
+    "kqk-knight-follow-illustrated-corner-finish.pgn",
+    "kqk-knight-follow-illustrated-corner-mate.pgn",
+    "kqk-knight-follow-illustrated-diagonal-straight.pgn",
+    "kqk-knight-follow-illustrated-edge-file-follow.pgn",
+    "kqk-knight-follow-illustrated-edge-file.pgn",
+    "kqk-knight-follow-illustrated-edge-line-cage.pgn",
+    "kqk-knight-follow-illustrated-edge-line-no-cage.pgn",
+    "kqk-knight-follow-illustrated-edge-mate.pgn",
+    "kqk-knight-follow-illustrated-edge-rank.pgn",
+    "kqk-knight-follow-illustrated-follow-enlarges.pgn",
+    "kqk-knight-follow-illustrated-follow.pgn",
+    "kqk-knight-follow-illustrated-guarded-build.pgn",
+    "kqk-knight-follow-illustrated-interior.pgn",
+    "kqk-knight-follow-illustrated-king-detour.pgn",
+    "kqk-knight-follow-illustrated-longest.pgn",
+    "kqk-knight-follow-illustrated-reply-knight-distance.pgn",
+    "kqk-knight-follow-illustrated-two-squares.pgn"
+  ],
+  "removed_sections": [
+    "### Verification and scope"
+  ],
+  "removed_passages": [],
+  "graph_headers": [
+    [
+      "source",
+      "893b5879864c4c90"
+    ],
+    [
+      "method",
+      "KQK knight follow method"
+    ]
+  ],
+  "hidden_figures_checked": [
+    "(?<![\\d.,])144,508(?![\\d,])",
+    "(?<![\\d.,])144508(?![\\d,])",
+    "(?<![\\d.,])192(?![\\d,])",
+    "(?<![\\d.,])31(?![\\d,])",
+    "(?<![\\d.,])33(?![\\d,])",
+    "(?<![\\d.])14\\.38",
+    "(?<![\\d.])15\\.15"
+  ],
+  "longest_defence_in_packet": "kqk-knight-follow-illustrated-longest.pgn",
+  "hidden_figures_checked_in_longest_defence": [
+    "(?<![\\d.,])144,508(?![\\d,])",
+    "(?<![\\d.,])144508(?![\\d,])",
+    "(?<![\\d.,])192(?![\\d,])",
+    "(?<![\\d.])14\\.38",
+    "(?<![\\d.])15\\.15"
+  ],
+  "packet_sha256": {
+    "companion/companion.md": "6523b5061ab81e8e88f39bf00aaf0330a62b6e03f479ed115dfa19663a27416d",
+    "companion/games/kqk-knight-follow-illustrated-adjacent-line.pgn": "da7ce087ca0ebb3322c9830034acc21dd4ea418cab872cf151b8ee8671eb1f34",
+    "companion/games/kqk-knight-follow-illustrated-along-neighbouring-file.pgn": "feff0b42e146ceba822923e15c47996f4058ea2a7d683447128fef2ade9ac290",
+    "companion/games/kqk-knight-follow-illustrated-another-corner.pgn": "29cff7483ca9cb6f0239ae759075781aea9b255a476ac9013dd5129581533b15",
+    "companion/games/kqk-knight-follow-illustrated-complete.pgn": "24685b64e890063402baf1080bd72c6bd9bcc5f5ffe14f7943562ce1f4303ffa",
+    "companion/games/kqk-knight-follow-illustrated-corner-finish.pgn": "221aa6efa5b2c6b71b428dc5a10a93c0c4591bf456f1b3129c7a4cf79f7711d1",
+    "companion/games/kqk-knight-follow-illustrated-corner-mate.pgn": "0f843322023b4e799e359b3c8c2d67aa3dbb11ec0c863d6e0442bf7937b3dd99",
+    "companion/games/kqk-knight-follow-illustrated-diagonal-straight.pgn": "7d86d28bb36e6734a48ddaff626bf00663c614c7b80882cca87b74e9c58c9801",
+    "companion/games/kqk-knight-follow-illustrated-edge-file-follow.pgn": "d4af0d03ba4e46272cbc8fd1efcfb72159fa7d4c10880dd1e6ad920b1521572b",
+    "companion/games/kqk-knight-follow-illustrated-edge-file.pgn": "b61bc2305f453b90ca54dc9fa9e392ff0e91fd5feeb326e723b1fb329b53619e",
+    "companion/games/kqk-knight-follow-illustrated-edge-line-cage.pgn": "ab1abd8d46701bbe6461a7c98be07ea7ca51506bf11abf28883611de3d282917",
+    "companion/games/kqk-knight-follow-illustrated-edge-line-no-cage.pgn": "8f11ff4b78ccf72aefcf935b5c6215a660c68e6246787f9651297aa87e5f89a7",
+    "companion/games/kqk-knight-follow-illustrated-edge-mate.pgn": "bf3e838cb5362cf6ea0b5b9fdbafdc2db78cd8489043d398943b11c5c1c58f84",
+    "companion/games/kqk-knight-follow-illustrated-edge-rank.pgn": "170086c2d8fcf30b0f9d77e09187cedf11e32d10f972d166aff0efe0f59480a5",
+    "companion/games/kqk-knight-follow-illustrated-follow-enlarges.pgn": "5d53985edcecbc89ed6ff20044badfab5341f924eef48adebc09c966cdc33fc2",
+    "companion/games/kqk-knight-follow-illustrated-follow.pgn": "acd5289a43b53ce5ceb367568599ff18a383d24d060785a93bb5b1941bcdd749",
+    "companion/games/kqk-knight-follow-illustrated-guarded-build.pgn": "37bd2c04c980b2ebce23e427b55b227590454c50ea59a2295408142415219443",
+    "companion/games/kqk-knight-follow-illustrated-interior.pgn": "963f5584bbbef850455f94661c54073283d2de98c74e688dc55e05d5210275af",
+    "companion/games/kqk-knight-follow-illustrated-king-detour.pgn": "205f9a7d17691441f4fa28a6a6113cb0793eac878c42df9292bac17f2f2dd851",
+    "companion/games/kqk-knight-follow-illustrated-longest.pgn": "77c360a7df1d7dca9157ed273cb862251b672a416cb1cf7cf398464842b29235",
+    "companion/games/kqk-knight-follow-illustrated-reply-knight-distance.pgn": "0326de8832729d10867a4880884ef14884a9905db81cf1916e5142ecf914430a",
+    "companion/games/kqk-knight-follow-illustrated-two-squares.pgn": "d1f76b7e1a1d55a0ee373546569e7fc2e2b5105fb73b388bcb5abe1a6036faad",
+    "companion/images/kqk-knight-follow-illustrated-adjacent-line-01.svg": "7696e96e19b454468d28c74e0bf53ed1cfccdbcb9a154f297bc1bfb3c109f259",
+    "companion/images/kqk-knight-follow-illustrated-along-neighbouring-file-01.svg": "27f77487407f712d4d110dd2f5a2b0f17f5d64f2163dcd6712a48c702ac87cea",
+    "companion/images/kqk-knight-follow-illustrated-another-corner-01.svg": "e7b7d9b0e7c8d8074632d83953dbc39ccbc58e102138a961ee7b280029595de9",
+    "companion/images/kqk-knight-follow-illustrated-complete-01.svg": "ea29aece84bce9c0b12cbb97c8796326fe1f243f8fdd80dff4466bb942703bcd",
+    "companion/images/kqk-knight-follow-illustrated-complete-02.svg": "a2a18d5472e6ec184b0b5c86df9ba0e0dd46ac8effca07f7b66ed98faaaad9b2",
+    "companion/images/kqk-knight-follow-illustrated-complete-03.svg": "0cd78fb7b0331ffad16823789a8eaf6e449d4c8cb8c0467ce857d76178bee0fa",
+    "companion/images/kqk-knight-follow-illustrated-complete-04.svg": "bea479aa9ddeca2df64e8ee0ef20028b62cd3fb1ce16a812c6f62cd4860804fd",
+    "companion/images/kqk-knight-follow-illustrated-complete-05.svg": "22294459a25ff4938356eb31f2502bc448d089038d4f12b5d94012be8f0ad71f",
+    "companion/images/kqk-knight-follow-illustrated-complete-06.svg": "1f6c15f7f0a6b0808f95d009d1b4a4dff0b42b4682540209e7696b99b3f10fc9",
+    "companion/images/kqk-knight-follow-illustrated-complete-07.svg": "dcb8580bb20e7d9d1c96e3af3cbcb3e70881dc36258730296b342729c7811329",
+    "companion/images/kqk-knight-follow-illustrated-complete-08.svg": "966327f524796d2fcb3db5b88728d097f343bb92a21e1ca5e371309886f68ed2",
+    "companion/images/kqk-knight-follow-illustrated-complete-09.svg": "51326d7bbe9eb3747dca8c847cef735b133e545a284d59f6989b3dcfdb7cc967",
+    "companion/images/kqk-knight-follow-illustrated-complete-10.svg": "d84ffb8979d4bba56975dd1aeced3d07c13341f5c56dc0d4de463ef8d6f99c25",
+    "companion/images/kqk-knight-follow-illustrated-complete-11.svg": "8f7e6abb195d02e7ef1fe427d909ce84b9cd69d1e9bb14d001ebea2e5908d24a",
+    "companion/images/kqk-knight-follow-illustrated-complete-12.svg": "b59ca9e34d83ba15682567e3752a9f05a89fb20fd58360ec7a42ef716abb41a9",
+    "companion/images/kqk-knight-follow-illustrated-corner-finish-02.svg": "bcac23c1c7cabf358fae596ae64a3b1a6db8ac0250214218ef401f26a8e08ad8",
+    "companion/images/kqk-knight-follow-illustrated-corner-mate-01.svg": "fb9569f9ac8c7f96d77759f084c32b8764cd56fee8cd0e5016ec7e16c715bb6b",
+    "companion/images/kqk-knight-follow-illustrated-edge-file-01.svg": "b9a6bb983e6e6031c25ed21d2bda978b201ba2b8d81a6be411ec0fc5039af421",
+    "companion/images/kqk-knight-follow-illustrated-edge-line-cage-01.svg": "36e008a048a2f9d21a59b6054b89ba6caf1e11598fe59b02ea925027e46aa146",
+    "companion/images/kqk-knight-follow-illustrated-edge-line-no-cage-02.svg": "f5a0125ca230a42e6189da3b35674b1ba3bcdf9974082e4d885efbdc0e20386c",
+    "companion/images/kqk-knight-follow-illustrated-edge-mate-01.svg": "00063b2a9c92119f25a59330a96c17a3d87cd63c587b900d524de24afcafdce6",
+    "companion/images/kqk-knight-follow-illustrated-follow-enlarges-01.svg": "f80aa0a31017b33305f661bb10b73fc124c39e790314fb7a33a864f3d573728a",
+    "companion/images/kqk-knight-follow-illustrated-guarded-build-01.svg": "864fb5fec41a92db75291e1c60a264f010918246bfd1cd38a38d0cf37425da79",
+    "companion/images/kqk-knight-follow-illustrated-king-detour-01.svg": "85588906ed5e3b2db910f8d2b17d45866bbe64aa17d63c77d3c98b1b75fb1978",
+    "companion/images/kqk-knight-follow-illustrated-longest-01.svg": "56a88919603b2bf784e63c2ebfcfd4c50261e1b5e129addaf57317efd3843cf3",
+    "companion/images/overview-1.svg": "7f01c7169c0ad5b2de052e4e65d8db97b0d047a3fe25a53b907a3e7289942387",
+    "companion/images/overview-2.svg": "dacebe7e26d3be235acec63c0c345d67e327cafeccdb9f4e854cab75093809c1",
+    "companion/images/overview-3.svg": "9f2947ed7cf28914c264848e2d0dd7f10441c71b16e661b66e24c71f387aacb1",
+    "method.md": "dee77e6bdd9360aec711b7e2baed78356bebe982e03814f77eafef855a5787c2",
+    "prompt.md": "e682e189913718573e66d64c1bdb3de75c0e0be938bac4b08db25542c8b28982"
+  },
+  "packet_zip_sha256": "b9711570c47daf2f4780b1232a156f244e1b7ca0cdf8b38f698d869a38e854a1",
+  "builder_sha256_lf": {
+    "tools/prepare_high_level_review.py": "64c3bfeee7f556d7444440e4deb2cad689bbaa1562ad278a42e297914b4b6e3f",
+    "tools/high_level_review_compare.py": "674763c52d649d6779b4892af435787fa647e34c36d8991b4270ef33b4d0679e"
+  }
+}
