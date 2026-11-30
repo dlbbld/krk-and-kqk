@@ -55,8 +55,9 @@ pub const RULES: [Rule; 28] = [
     Rule::R1,
     Rule::R2,
     Rule::R2Rook,
-    Rule::R3,
+    // Document order: 3.3 Approach (R4), then 3.4 King waiting move (R3).
     Rule::R4,
+    Rule::R3,
     Rule::FR1,
     Rule::FR2,
     Rule::FR3,

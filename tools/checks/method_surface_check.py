@@ -41,7 +41,11 @@ STEP_ONLY = {'krk-half': {'0.1', '0.2'}, 'krk-quarter': {'1.1', '2.1'}}
 # single mating move Rank mate or File mate.
 SHARED = {'krk-quarter': {'4.R1': 2, '4.F1': 2, '1.1(1)': 3, '1.1(3)': 2, '2.1(3)': 2}}
 # Rules whose numbered steps are written in a section of their own.
-TASK_SECTION = {'krk-quarter': ('### Corner mating task', {'1.1', '2.1'})}
+TASK_SECTION = {'krk-quarter': ('### Rare corner start mate', {'1.1', '2.1'})}
+# KRK half-board since 2026-11-30: the two moves after 2.R5/2.F5 stand in the
+# section "Trap mate", under "Rank play" and "File play". The program labels
+# them 2.R5(1), 2.R5(2) and 2.F5(1), 2.F5(2).
+TRAP_SECTION = {'krk-half': ('### Trap mate', {'2.R5': '#### Rank play', '2.F5': '#### File play'})}
 BULLET = re.compile(r'^- \*\*([\w.()]+) ([^*]+)\*\*', re.M)
 
 
@@ -109,6 +113,13 @@ def compare_labels(method, document, output):
                 problems.append(f'{parent}: the task section does not number and name its steps 1-3 and 1, twice')
             continue
         written = numbered_steps(body)
+        trap_heading, trap_parts = TRAP_SECTION.get(method, ('', {}))
+        if parent in trap_parts:
+            section = play.split(trap_heading, 1)[1] if trap_heading in play else ''
+            part = section.split(trap_parts[parent], 1)[1].split('#### ', 1)[0] if trap_parts[parent] in section else ''
+            if written or not body.rstrip().endswith('perform the trap mate.'):
+                problems.append(f'{parent}: the rule does not end by performing the trap mate')
+            written = [int(n) for n in re.findall(r'^(\d+)\. \*\*', part, re.M)]
         if written != list(range(1, last.get(parent, 0)+1)):
             problems.append(f'{parent}: numbered steps {written} differ from step labels up to ({last.get(parent, 0)})')
     # These first moves keep the parent number but print their step name.
