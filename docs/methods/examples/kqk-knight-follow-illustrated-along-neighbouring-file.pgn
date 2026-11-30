@@ -12,7 +12,7 @@
 [RulesCovered "2.2 4.4 4.1"]
 
 1. Qg5
-{ [%rule 2.2] [%phase 2] Rule 2.1 supplies no move. Rule 2.2 can use an eligible square anywhere on the neighbouring rank or file. From g1, Qg5 and Qg2 both stay on the g-file next to Black's h-file. Qa7 uses the neighbouring seventh rank. All three keep a valid quarter cage with corner h8 and land outside the black king's attack. }
+{ [%rule 2.2] [%phase 2] Rule 2.1 supplies no move. Rule 2.2 can use an eligible square anywhere on the neighbouring rank or file. Qg2, Qg3, Qg4 and Qg5 stay on the g-file. Qa7 uses the seventh rank. All five preserve a valid cage at h8. Qg5 builds the target cage. }
 1... Kh7 2. Kb2
 { [%rule 4.4] [%phase 4] Black's reply puts the queen at knight distance. The queen on g5 already forms the target cage, so phase three is skipped. Our king steps towards the support mating square f6. }
 2... Kh8 3. Kc3

@@ -212,7 +212,7 @@ make a move.
   1 or rank 8 is mate. If the check is on another rank, then after any Black
   move, continue with 2.R1.
 - **2.R5 Check with mate trap.** * If our king, the rook and Black's king
-  stand on three neighbouring ranks with the rook on the middle one, Black's
+  stand on three consecutive ranks with the rook on the middle one, Black's
   king is not on rank 1 or rank 8, and either our king is on file c with
   Black's king on file a or b, or our king is on file f with Black's king on
   file g or h, move the rook onto Black's king's rank to check - Then after
@@ -242,7 +242,7 @@ make a move.
   a-file or h-file is mate. If the check is on another file, then after any
   Black move, continue with 2.F1.
 - **2.F5 Check with mate trap.** * If our king, the rook and Black's king
-  stand on three neighbouring files with the rook on the middle one, Black's
+  stand on three consecutive files with the rook on the middle one, Black's
   king is not on file a or file h, and either our king is on rank 3 with
   Black's king on rank 1 or 2, or our king is on rank 6 with Black's king on
   rank 7 or 8, move the rook onto Black's king's file to check - Then after

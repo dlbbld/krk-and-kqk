@@ -21,7 +21,7 @@ The overview pictures are checkpoints after Black's reply (or at mate). Each wal
 
 These games illustrate the version recorded in their PGN headers. A quarter cage with the queen a knight's move from its corner or diagonally next to it is invalid; building and following use valid quarter cages. The overview checkpoints come from the complete game below.
 
-One complete game shows the corner move of 1.3, construction, the move to knight distance, following, inversion from the first rank on move 5, the king move of 3.5 on move 6 and the return to knight distance on move 8. The king then approaches the support mating square with one diagonal step followed by two straight steps. Eleven short entry cases show the corner mate of phase zero, a building move next to both kings, both outcomes of a 1.2 move, the corner move of 1.4, two examples of rule 2.2, the corner finish, an inversion from an edge file, a following move that enlarges the cage and the walk around the queen of 4.3. The longest-defence game follows.
+One complete game shows the corner move of 1.3, construction, the move to knight distance, following, inversion from the first rank on move 5, the king move of 3.5 on move 6 and the return to knight distance on move 8. The king then approaches the support mating square with one diagonal step followed by two straight steps. The short entry cases show the corner mate of phase zero, a building move next to both kings, mate on the edge and both continuations after a reply to 1.2, the corner move of 1.4, two examples of rule 2.2, the corner finish, an inversion from an edge file, a following move that enlarges the cage and the walk around the queen of 4.3. The longest-defence game follows.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
 
@@ -79,7 +79,7 @@ Black replies **4... Kc2**.
 
 ![KQK Knight Follow, game 1, move 5; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-complete-05.svg)
 
-Invert from the edge rank. Move the queen from e1 along its file to e3, again at knight distance from Black's king c2. The valid cage changes corner from a8 to a1. An inversion may change the corner; a following move of 3.4 keeps it. Black replies ...Kd1.
+Invert from the edge rank. Move the queen from e1 along its file to e3, again at knight distance from Black's king c2. The valid cage changes corner from a8 to a1. An inversion crosses Black’s line and changes the cage corner. A Follow move under 3.4 keeps the corner. Black replies ...Kd1.
 
 Black replies **5... Kd1**.
 
@@ -163,11 +163,23 @@ White king c6, queen d7; Black king a8. White to move.
 
 ![0.1: the corner mate comes first; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-corner-mate-01.svg)
 
-The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase zero is still checked first, and its entry condition holds: Black's king is in a corner, our king guards b7, the square diagonally next to that corner, and the queen can move there. 0.1 plays Qb7: checkmate. Phase zero is checked at the start only; when the same position arises later in a game, phase four's 4.1 plays the same move.
+The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase zero is still checked first, and its entry condition holds: Black's king is in a corner, our king guards b7, the square diagonally next to that corner, and the queen can move there. 0.1 plays Qb7: checkmate. On this particular board our king already occupies c6, the support mating square. Reaching this board in phase four gives Qb7# under 4.1.
 
 **Complete line:** 1. Qb7# 1-0
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-corner-mate.pgn)
+
+### 1.2: the edge move gives mate
+
+White king c2, queen d2; Black king a3. White to move.
+
+![1.2: the edge move gives mate; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-edge-mate-01.svg)
+
+The queen reaches the a-file and gives check. Our king covers b2 and b3, and the queen covers b4. Black has no escape.
+
+**Complete line:** 1. Qa5# 1-0
+
+[Annotated PGN](../examples/kqk-knight-follow-illustrated-edge-mate.pgn)
 
 ### 1.1: a building square next to both kings
 
@@ -235,7 +247,7 @@ White king a1, queen g1; Black king h8. White to move.
 
 ![2.2: along the neighbouring file; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-along-neighbouring-file-01.svg)
 
-Rule 2.1 supplies no move. Rule 2.2 can use an eligible square anywhere on the neighbouring rank or file. From g1, Qg5 and Qg2 both stay on the g-file next to Black's h-file. Qa7 uses the neighbouring seventh rank. All three keep a valid quarter cage with corner h8 and land outside the black king's attack.
+Rule 2.1 supplies no move. Rule 2.2 can use an eligible square anywhere on the neighbouring rank or file. Qg2, Qg3, Qg4 and Qg5 stay on the g-file. Qa7 uses the seventh rank. All five preserve a valid cage at h8. Qg5 builds the target cage.
 
 **Complete line:** 1. Qg5 Kh7 2. Kb2 Kh8 3. Kc3 Kh7 4. Kd4 Kh8 5. Ke5 Kh7 6. Kf6 Kh8 7. Qg7# 1-0
 
@@ -247,7 +259,7 @@ White king e4, queen e3; Black king g2. White to move. The diagram shows the pos
 
 ![3.1: the corner finish where knight distance would stalemate; White to move](images/kqk-knight-follow/kqk-knight-follow-illustrated-corner-finish-02.svg)
 
-Black's king is in the corner h1. The two squares at knight distance from it, f2 and g3, are a knight's move from the corner. A queen there would leave Black without a legal move: stalemate. Such a block is not a valid quarter cage, so no following move goes there. 3.1 is checked first and gives the move: the queen goes to a queen cage lock square of h1. From f4 it can reach g4. This creates the target cage; Black's only reply is Kh2. After it, continue with 4.1.
+Black's king is in the corner h1. The two squares at knight distance from it, f2 and g3, are a knight's move from the corner. A queen there would leave Black without a legal move: stalemate. Neither square gives the valid cage required by 3.4. Rule 3.1 takes the queen to a lock square of h1. From f4 it can reach g4. This creates the target cage; Black's only reply is Kh2. After it, continue with 4.1.
 
 **Complete line:** 1. Qf4 Kh1 2. Qg4 Kh2 3. Kf3 Kh1 4. Qg2# 1-0
 
@@ -288,6 +300,28 @@ The target cage is ready and the support mating square is c6. Our king e8 shares
 **Complete line:** 1. Ke7 Kb8 2. Kd6 Ka8 3. Kc6 Kb8 4. Qb7# 1-0
 
 [Annotated PGN](../examples/kqk-knight-follow-illustrated-king-detour.pgn)
+
+## Positions to compare
+
+**An edge move can mate.** With Kc2/Qd2 against Ka3, 1.Qa5# is one of the edge moves allowed by 1.2.
+
+**Black’s reply establishes knight distance.** With Ka1/Qb1 against Kg4, 1.Qd3 under 2.2 puts the queen on the rank next to Black. After 1...Kf4 the queen is at knight distance. Phase three begins with 2.Qe2 under 3.4.
+
+**Two Follow moves, two continuations.** With Kd3/Qa4 against Kb6, play 1.Qc4 Ka7. Under 3.4, 2.Qb5 builds the target cage and play continues at 4.1 after Black replies. Choosing 2.Qc6 keeps play in phase three. After 2...Kb8 play 3.Qd7.
+
+**Same pieces, different phase.** With Kc3/Qg3 against Ka2, 1.Qb8 Ka1 leads to 2.2. Its five moves are Qb4, Qb5, Qb6, Qb7 and Qh2. Set up Kc3/Qb8 against Ka1 as a fresh start and 0.1 instead plays Qb2#. Compare Kc6/Qc1 against Ka8: our king guards b7 but the queen cannot reach it, so phase zero is skipped.
+
+**Preparing a cage in three moves.** In the interior-queen game, with Kd4/Qb6 against Kc2, 1.Qd8 Kc1 2.Qa8 Kc2 3.Qa3 uses 1.2, 1.3 and 1.1 in succession.
+
+### More annotated games
+
+- [diagonal approach, then two straight king steps](../examples/kqk-knight-follow-illustrated-diagonal-straight.pgn)
+- [3.4 restore knight distance and continue phase three](../examples/kqk-knight-follow-illustrated-edge-file-follow.pgn)
+- [3.2 invert from an edge rank](../examples/kqk-knight-follow-illustrated-edge-rank.pgn)
+- [build, move to knight distance and follow to the target cage](../examples/kqk-knight-follow-illustrated-follow.pgn)
+- [an interior queen, a waiting move and the corner finish](../examples/kqk-knight-follow-illustrated-interior.pgn)
+- [Black’s reply establishes knight distance](../examples/kqk-knight-follow-illustrated-reply-knight-distance.pgn)
+- [2.1 two moves reach knight distance](../examples/kqk-knight-follow-illustrated-two-squares.pgn)
 
 ## The longest defence: 31 White moves
 

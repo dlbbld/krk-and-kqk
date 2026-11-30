@@ -200,8 +200,8 @@ rook's current square.
   targets, move our king along its rank onto the rook's file, or along
   its file onto the rook's rank. Either move may be chosen. Then after any
   Black move, continue with 3.1.
-- **3.4 King waiting move.** * If the kings are in opposition, move our king
-  out of opposition to the square next to the rook. Otherwise, move our king
+- **3.4 King waiting move.** * If the kings are in opposition, make the only king move
+  that breaks opposition and keeps the rook guarded. Otherwise, move our king
   into opposition. Then after any Black move, continue with 3.1.
 
 **Note:** When 3.1 applies, the rook moves at most two squares.

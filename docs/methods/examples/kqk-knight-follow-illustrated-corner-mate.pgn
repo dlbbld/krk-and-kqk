@@ -12,5 +12,5 @@
 [RulesCovered "0.1"]
 
 1. Qb7#
-{ [%rule 0.1] [%phase 0] The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase zero is still checked first, and its entry condition holds: Black's king is in a corner, our king guards b7, the square diagonally next to that corner, and the queen can move there. 0.1 plays Qb7: checkmate. Phase zero is checked at the start only; when the same position arises later in a game, phase four's 4.1 plays the same move. }
+{ [%rule 0.1] [%phase 0] The target cage is already on the board: the queen stands on d7, a queen cage lock square of a8. Phase zero is still checked first, and its entry condition holds: Black's king is in a corner, our king guards b7, the square diagonally next to that corner, and the queen can move there. 0.1 plays Qb7: checkmate. On this particular board our king already occupies c6, the support mating square. Reaching this board in phase four gives Qb7# under 4.1. }
 1-0

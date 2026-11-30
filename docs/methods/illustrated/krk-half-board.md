@@ -17,17 +17,17 @@ Phase 0, the rare corner start, mates with three rook moves. Phase 1 builds the 
 | ![Build the fence](images/krk-half-board/overview-1.svg) | ![The early mate trap](images/krk-half-board/overview-2.svg) | ![Check at the edge](images/krk-half-board/overview-3.svg) |
 | First reach the edge, then a corner. Move 3 builds the depth-five cage. | Refusal leads to mate on move 7. Retreat leaves a depth-four cage and a longer game. | After Black retreats from the trap, further shrinking and king play lead to mate on move 15. |
 
-The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. In a mating diagram Black's king stands on the rook's rank or file, so there is no half cage; any pale squares are that rank or file. A green ring marks the king approach square when the illustrated rule uses it.
+The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. Pale shading marks the current cage. In a mating diagram Black's king stands on the rook's rank or file, so there is no half cage. Pale squares show the mating line where marked. Black’s king is highlighted in orange. A green ring marks the king approach square. On a rook waiting move it shows why the preceding king approach was skipped: our king is already there.
 
 Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.
 
-First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The two ordinary games then reach an edge line and a corner before building the cage on move 3. The mate-trap check comes early, on move 5: refusal ends in mate on move 7, while retreat leaves a depth-four cage and the main line continues to move 15. Follow the refusal variation first, then resume the retreating main line. The opposition check comes later, and all seven rules occur. The first two king approach moves are diagonal, then straight.
+First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The file-mate example is named for the mating line; the kings start on the same rank. The two ordinary games then reach an edge line and a corner before building the cage on move 3. The mate-trap check comes early, on move 5: refusal ends in mate on move 7, while retreat leaves a depth-four cage and the main line continues to move 15. Follow the refusal variation first, then resume the retreating main line. The opposition check comes later, and all seven rules occur. The first two king approach moves are diagonal, then straight.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
 
 ## Phase zero examples
 
-Check phase zero before building or shrinking a cage. When its entry condition holds, follow the three rook moves to mate. The second example is the exact rank/file transpose of the first.
+Check phase zero before building or shrinking a cage. When its entry condition holds, follow the three rook moves to mate. The second example exchanges ranks and files. Its filename refers to the mating file. A PGN’s StartingAxis header records the playing direction at the start.
 
 ### 0.1 Kings sharing a file
 
@@ -41,7 +41,7 @@ White plays **Rc6**.
 
 ![0.1 Kings sharing a file, step 1; White to move](images/krk-half-board/krk-half-illustrated-trap-01.svg)
 
-The kings share the a-file. Rb2 would be stalemate. The kings are on file a, so the first move of the manoeuvre takes the rook to file c. Black has one reply.
+The kings share the a-file. The kings are on file a, so the first move of the manoeuvre takes the rook to file c. Black has one reply.
 
 Black replies **1... Kb1**.
 
@@ -77,7 +77,7 @@ White plays **Rf3**.
 
 ![0.2 Kings sharing a rank, step 1; White to move](images/krk-half-board/krk-half-illustrated-phase-zero-file-01.svg)
 
-The kings share the first rank. Rb2 would be stalemate. The kings are on rank 1, so move the rook to rank 3: Rf3. Black has only ...Ka2.
+The kings share the first rank. The kings are on rank 1, so move the rook to rank 3: Rf3. Black has only ...Ka2.
 
 Black replies **1... Ka2**.
 
@@ -115,7 +115,7 @@ This complete game takes 15 White moves in the main line.
 
 ![KRK half-board, game 1, move 1; White to move](images/krk-half-board/krk-half-illustrated-complete-rank-01.svg)
 
-No half cage exists. Our king c3 blocks the rook from reaching c4 to separate the kings; they share a file, so no file cage can be built. Reach the edge with Rc1.
+No half cage exists. Our king c3 blocks the rook from reaching c4 to separate the kings; they share a file, so no file cage can be built. Rc1, Ra2 and Rh2 reach the edge. Here White plays Rc1.
 
 Black replies **1... Kc6**.
 
@@ -125,7 +125,7 @@ Black replies **1... Kc6**.
 
 ![KRK half-board, game 1, move 2; White to move](images/krk-half-board/krk-half-illustrated-complete-rank-02.svg)
 
-After ...Kc6, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the edge to the corner a1.
+After ...Kc6, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. White chooses Ra1. Rh1 also reaches a safe corner.
 
 Black replies **2... Kc5**.
 
@@ -135,7 +135,7 @@ Black replies **2... Kc5**.
 
 ![KRK half-board, game 1, move 3; White to move](images/krk-half-board/krk-half-illustrated-complete-rank-03.svg)
 
-From the corner, the rook can reach a4 without crossing our king. Build the first rank cage on move three. After Black replies, choose rank play; the cage has depth five.
+From the corner, the rook can reach a4 without crossing our king. Build the first rank cage on move three. After Black replies, only the rank cage exists. Use rank play; the cage has depth five.
 
 Black replies **3... Kb6**.
 
@@ -293,7 +293,7 @@ This complete game takes 15 White moves in the main line.
 
 ![KRK half-board, game 2, move 1; White to move](images/krk-half-board/krk-half-illustrated-complete-file-01.svg)
 
-No half cage exists. Our king c3 blocks the rook from reaching d3 to separate the kings; they share a rank, so no rank cage can be built. Reach the edge with Ra3.
+No half cage exists. Our king c3 blocks the rook from reaching d3 to separate the kings; they share a rank, so no rank cage can be built. Ra3, Rb1 and Rb8 reach the edge. Here White plays Ra3.
 
 Black replies **1... Kf3**.
 
@@ -303,7 +303,7 @@ Black replies **1... Kf3**.
 
 ![KRK half-board, game 2, move 2; White to move](images/krk-half-board/krk-half-illustrated-complete-file-02.svg)
 
-After ...Kf3, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. Move along the edge to the corner a1.
+After ...Kf3, our king still blocks the rook's route along the line shared by the kings. No cage can be built yet. White chooses Ra1. Ra8 also reaches a safe corner.
 
 Black replies **2... Ke3**.
 
@@ -313,7 +313,7 @@ Black replies **2... Ke3**.
 
 ![KRK half-board, game 2, move 3; White to move](images/krk-half-board/krk-half-illustrated-complete-file-03.svg)
 
-From the corner, the rook can reach d1 without crossing our king. Build the first file cage on move three. After Black replies, choose file play; the cage has depth five.
+From the corner, the rook can reach d1 without crossing our king. Build the first file cage on move three. After Black replies, only the file cage exists. Use file play; the cage has depth five.
 
 Black replies **3... Kf2**.
 
@@ -457,13 +457,51 @@ The kings on f6 and h6 are in opposition. Move the rook from g2 to h2 to check o
 
 **After White's move: checkmate.**
 
+## Short entry cases
+
+These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision; the linked PGN contains the complete continuation to mate. A parenthesized number such as 0.1(1) denotes a numbered step of the manoeuvre in that rule. 2.R5(1) and 2.R5(2), like 2.F5(1) and 2.F5(2), denote the two moves of the trap mate that follows rule 2.R5 or 2.F5.
+
+### 1.4: leave an occupied corner for another corner
+
+White king e1, rook h1; Black king c1. White to move.
+
+![1.4: leave an occupied corner for another corner; White to move](images/krk-half-board/krk-half-illustrated-corner-01.svg)
+
+The rook is already in a corner. Move to another safe corner, then resume at 1.1.
+
+**Complete line:** 1. Rh8 Kb1 2. Rc8 Ka1 3. Rb8 Ka2 4. Kd2 Ka1 5. Kc2 Ka2 6. Ra8# 1-0
+
+[Annotated PGN](../examples/krk-half-illustrated-corner.pgn)
+
+## Positions to compare
+
+**Two independent choices.** With Kc4/Rd1 against Ka6, 1.1 allows Rb1 or Rd5, the smallest file and rank cages respectively. With Ke3/Rc5 against Ka7 both cages already exist. Choose rank play with Rc6 or file play with Rb5 and keep that direction.
+
+**An attacked rook square.** With Kb1/Rh1 against Kd2, 1.1 permits Rc1 because our king guards c1. With Kc5/Rb6 against Ka7 in rank play, our king guards the attacked rook, yet 2.R3 still plays Rh6.
+
+**A corner start on the last rank.** With Ka3/Rb8 against Ka1, 1.Rc8 Kb1 puts the rook on rank 8. Its waiting step goes back one square to c7. After 2...Ka1, 3.Rc1 is mate. The file-mate game starting with Kc1/Rb2 against Ka1 also shows phase zero taking priority over an existing file cage.
+
+**How far the rook moves.** With Kb2/Rc3 against Ka7 in rank play, 2.R1 tightens three ranks at once with Rc6. With Kd1/Rb2 against Ke3, 2.R7 waits by moving to the far edge with Ra2. In the game combining both checks, 5.Rd7+ Ka6 6.Rh7 takes the rook to the far edge for the trap mate.
+
+### More annotated games
+
+- [king approach, opposition check and mate trap in one game](../examples/krk-half-illustrated-both-checks.pgn)
+- [file mate trap, refusal](../examples/krk-half-illustrated-file-refusal.pgn)
+- [file mate trap, retreat](../examples/krk-half-illustrated-file-retreat.pgn)
+- [the same plan in file play](../examples/krk-half-illustrated-file.pgn)
+- [an interior opposition check](../examples/krk-half-illustrated-interior-check.pgn)
+- [rank mate trap, refusal](../examples/krk-half-illustrated-rank-refusal.pgn)
+- [rank mate trap, retreat](../examples/krk-half-illustrated-rank-retreat.pgn)
+- [build the fence, then mate](../examples/krk-half-illustrated-rank.pgn)
+- [0.2 stalemate prevention first, although a file cage exists](../examples/krk-half-illustrated-trap-rank.pgn)
+
 ## The longest defence: 37 White moves
 
 White king a1, rook c1; Black king b3. White to move.
 
 ![The longest defence: 37 White moves; White to move](images/krk-half-board/krk-half-illustrated-longest-01.svg)
 
-Rc2 would build a rank cage, but Black's king could capture the rook there. The rook is already on the edge. Rh1 takes it to an unattacked corner. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered.
+Rc2 would separate the kings, but Black’s king on b3 attacks c2 and our king on a1 cannot guard it. The rook is already on the edge. Rh1 takes it to an unattacked corner. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered.
 
 **Copyable PGN, including the starting position:**
 

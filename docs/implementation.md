@@ -140,9 +140,9 @@ step after Black replies, without another condition or phase-entry check.
 The CLI labels that second step 3.2(2) (rule 3.2, step 2); it is not a separately selectable rule.
 3.3 Approach applies when our king is at king distance two from both king
 shrink targets and keeps both steps, along its rank onto the rook's file and
-along its file onto the rook's rank. 3.4 King waiting move then moves our king
-out of opposition to the square next to the rook, or otherwise into
-opposition. Both restart 3.1. The controller keeps the identifiers `R4` for
+along its file onto the rook's rank. 3.4 King waiting move then selects the only king move
+that breaks opposition and keeps the rook guarded if the kings are in
+opposition. Otherwise it moves our king into opposition. Both restart 3.1. The controller keeps the identifiers `R4` for
 3.3 and `R3` for 3.4.
 The two targets are the squares next to the rook
 towards Black, one on its rank and one on its file.

@@ -13,9 +13,9 @@
 [RulesCovered "1.1 1.2 1.3 2.F1 2.F2 2.F3 2.F4 2.F6 2.F7"]
 
 1. Rh3
-{ [%rule 1.2] [%phase 1] Our king d3 blocks Rc3, the only file fence between the kings. Their adjacent ranks leave no rank fence. Rh3 begins the edge preparation. }
+{ [%rule 1.2] [%phase 1] Our king d3 blocks Rc3, the only file fence between the kings. Their adjacent ranks leave no rank fence. Rh3 begins the edge preparation. Re1 and Re8 are also permitted. }
 1... Ka3 2. Rh8
-{ [%rule 1.3] [%phase 1] After ...Ka3, our king d3 still blocks the rook's route left. Rh8 changes to an unobstructed rank; after the reply the rook can reach c8. }
+{ [%rule 1.3] [%phase 1] After ...Ka3, our king d3 still blocks the rook's route left. Rh8 changes to an unobstructed rank; after the reply the rook can reach c8. Rh1 is also permitted. }
 2... Kb4 3. Rc8
 { [%rule 1.1] [%phase 1] From h8 the rook can cross past our king. Rc8 separates our king d3 from Black's king b4. After ...Kb5, choose file play. }
 3... Kb5 4. Kd4
@@ -23,7 +23,7 @@
 4... Kb6 5. Kd5
 { [%rule 2.F6] [%phase 2] Recompute the king approach square from the current position: d5. Step towards it while the rook holds its fence. }
 5... Ka7 6. Rc1
-{ [%rule 2.F2] [%phase 2] The one-square tightening destination is attacked. Move along the fence to the edge farthest from Black; do not tighten yet. }
+{ [%rule 2.F2] [%phase 2] Black’s king is a knight’s move from the rook with one file between them. It attacks the tightening square. Move along the fence to the edge farthest from Black; do not tighten yet. }
 6... Kb6 7. Rc2
 { [%rule 2.F7] [%phase 2] Our king is already on its approach square. The rook is at the far end, so move it one square inward along the fence. }
 7... Ka5 8. Rb2

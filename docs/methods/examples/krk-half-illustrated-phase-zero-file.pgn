@@ -14,7 +14,7 @@
 [RulesCovered "0.2(1) 0.2(2) 0.2(3)"]
 
 1. Rf3
-{ [%rule 0.2(1)] [%phase 0] The kings share the first rank. Rb2 would be stalemate. The kings are on rank 1, so move the rook to rank 3: Rf3. Black has only ...Ka2. }
+{ [%rule 0.2(1)] [%phase 0] The kings share the first rank. The kings are on rank 1, so move the rook to rank 3: Rf3. Black has only ...Ka2. }
 1... Ka2 2. Rg3
 { [%rule 0.2(2)] [%phase 0] Move the rook one square along its rank, farther from Black's file: Rg3. Black has only ...Ka1, returning to the corner. }
 2... Ka1 3. Ra3#

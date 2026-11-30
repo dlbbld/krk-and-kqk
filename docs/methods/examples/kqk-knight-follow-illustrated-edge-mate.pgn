@@ -1,0 +1,17 @@
+[Event "An edge move delivers mate"]
+[Site "Illustrated companion"]
+[Date "2026.11.30"]
+[Round "?"]
+[White "KQK Knight Follow"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/k7/2KQ4/8 w - - 0 1"]
+[SetUp "1"]
+[Source "893b5879864c4c90"]
+[SourceCommit "d3de1c1993860e82c3d9f09019481f18ebd8e2f2"]
+[WhiteMoveCount "1"]
+[RulesCovered "1.2"]
+
+1. Qa5#
+{ [%rule 1.2] [%phase 1] The queen reaches the a-file and gives check. Our king covers b2 and b3, and the queen covers b4. Black has no escape. }
+1-0

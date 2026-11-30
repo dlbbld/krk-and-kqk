@@ -15,7 +15,7 @@
 1. Qf4
 { [%rule 3.4] [%phase 3] There is a valid quarter cage with corner h1, and the queen e3 is at knight distance from Black's king g2: phases one and two are skipped. Follow with Qf4, again at knight distance, keeping a valid quarter cage with corner h1. Black replies ...Kh1; Kg1 and Kh3 are also legal. }
 1... Kh1 2. Qg4
-{ [%rule 3.1] [%phase 3] Black's king is in the corner h1. The two squares at knight distance from it, f2 and g3, are a knight's move from the corner. A queen there would leave Black without a legal move: stalemate. Such a block is not a valid quarter cage, so no following move goes there. 3.1 is checked first and gives the move: the queen goes to a queen cage lock square of h1. From f4 it can reach g4. This creates the target cage; Black's only reply is Kh2. After it, continue with 4.1. }
+{ [%rule 3.1] [%phase 3] Black's king is in the corner h1. The two squares at knight distance from it, f2 and g3, are a knight's move from the corner. A queen there would leave Black without a legal move: stalemate. Neither square gives the valid cage required by 3.4. Rule 3.1 takes the queen to a lock square of h1. From f4 it can reach g4. This creates the target cage; Black's only reply is Kh2. After it, continue with 4.1. }
 2... Kh2 3. Kf3
 { [%rule 4.4] [%phase 4] The table row of g4 gives the support mating square f3 and the mating square g2. Our king e4 shares neither rank nor file with f3: step diagonally onto it. f3 is outside the quarter cage. }
 3... Kh1 4. Qg2#

@@ -13,7 +13,7 @@
 [RulesCovered "2.F5 2.F5(1) 2.F5(2)"]
 
 1. Re8+
-{ [%rule 2.F5] [%phase 2] The file cage has depth five. Our king, the rook and Black's king stand on three neighbouring files with the rook on the middle one, Black's king is not on file a or file h, and our king is on rank 3 with Black's king on rank 1: Check with mate trap. Re8+ checks on Black's file. Here Black steps to d1, on our king's side of the rook's file, so there is no file cage now: perform the trap mate. The other replies, Kf1 and Kf2, are on the far side: see game 6. }
+{ [%rule 2.F5] [%phase 2] The file cage has depth five. Our king, the rook and Black's king stand on three consecutive files with the rook on the middle one, Black's king is not on file a or file h, and our king is on rank 3 with Black's king on rank 1: Check with mate trap. Re8+ checks on Black's file. Here Black steps to d1, on our king's side of the rook's file, so there is no file cage now: perform the trap mate. The other replies, Kf1 and Kf2, are on the far side. The file-retreat example illustrates that type of reply from a different position. }
 1... Kd1 2. Re7
 { [%rule 2.F5(1)] [%phase 2] The rook is already on rank 8, the edge rank farthest from Black's rank, so it moves one square inward: Re7. Black has just one reply. }
 2... Kc1 3. Re1#

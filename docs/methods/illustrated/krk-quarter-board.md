@@ -8,20 +8,20 @@ Development companion. These examples explain the existing instructions and add 
 
 ## See the plan
 
-First connect the king and rook: our king guards the rook. This guard is the central feature of the cage play. Keep the rook guarded while building and reducing the cage and preparing the final mate. The rook and two board edges confine Black to a rectangle. The rectangle is reduced to one line. The pieces then reach their cage lock squares, leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.
+First connect the king and rook: our king guards the rook. This guard is the central feature of the cage play. Once connected, the pieces stay connected except during the rare corner start mate and on the mating move of phase five. The rook and two board edges confine Black to a rectangle. The rectangle is reduced to one line. The pieces then reach their cage lock squares, leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.
 
 Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.
 
 | Connect first | Build the first cage | Shrink with the rook |
 | --- | --- | --- |
 | ![Connect first](images/krk-quarter-board/overview-1.svg) | ![Build the first cage](images/krk-quarter-board/overview-2.svg) | ![Shrink with the rook](images/krk-quarter-board/overview-3.svg) |
-| The king now guards the rook, but there is still no quarter cage. | After stepping the rook off the shared line, build a valid cage of 24 squares. | Black moves away. The rook shrinks the valid cage from 24 to 20 squares while our king stays put. |
+| The king now guards the rook, but there is still no quarter cage. | After 2.Rc6 Ke2 there is still no cage. Then 3.Rc4 Kd3 leaves a valid cage of 24 squares. | Black moves away. The rook shrinks the valid cage from 24 to 20 squares while our king stays put. |
 
-The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. A green ring marks the king shrink target when the rule uses it. Soft red rings mark both fixed cage lock squares during one-line cage preparation and before the rook waiting move, when both pieces occupy them. Mating diagrams have no target rings.
+The overview pictures are checkpoints after Black's reply (or at mate). Each walkthrough diagram is before White's decision: the orange arrow shows White's move, and the smaller blue arrow shows Black's following reply. These are successive moves. A mating diagram shows the result after White's move, with no reply arrow. A one-move entry case shows the position before the mating move. Pale shading marks the current cage. The mated king’s square is light orange. A green ring marks the shrink target our king reaches under 3.2 or the attacked target that explains why 3.2 was skipped before 3.4. Soft red rings mark both fixed cage lock squares during one-line cage preparation and before the rook waiting move. Mating diagrams have no target rings.
 
 1.1 and 2.1 start the rare corner start mate: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.
 
-Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Seven short entry diagrams cover alternative entries and finishes.
+Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Short entry diagrams cover alternative entries and finishes.
 
 Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims. The longest defence is shown last.
 
@@ -39,7 +39,7 @@ This complete game takes 18 White moves in the main line.
 
 ![KRK quarter-board, game 1, move 1; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-01.svg)
 
-The pieces are not connected and there is no quarter cage. No guarded rook move builds one. Rd6 connects our king and rook; after ...Kd3 there is still no cage. Phase two is needed.
+The pieces are not connected and there is no quarter cage. No guarded rook move builds one. Rd6 connects our king and rook; after ...Kd3 there is still no cage. Rc6 and Re6+ also connect.
 
 Black replies **1... Kd3**.
 
@@ -49,7 +49,7 @@ Black replies **1... Kd3**.
 
 ![KRK quarter-board, game 1, move 2; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-02.svg)
 
-No guarded rook move yet builds a valid cage. The rook shares our king's file: step it off that line to c6, keeping it guarded. After ...Ke2 there is still no quarter cage.
+No guarded rook move yet builds a valid cage. The rook shares our king's file: step it off that line to c6, keeping it guarded. Re6 is also possible. After ...Ke2 there is still no quarter cage.
 
 Black replies **2... Ke2**.
 
@@ -69,7 +69,7 @@ Black replies **3... Kd3**.
 
 ![KRK quarter-board, game 1, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-04.svg)
 
-The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. The kings are in opposition: make the king waiting move out of opposition to c5, the square next to the rook. Black retreats to e3.
+The king shrink targets are c3 and d4. Black attacks d4, so 3.2 supplies no move. The kings are in opposition: make the king waiting move out of opposition to c5, keeping the rook guarded. Black retreats to e3.
 
 Black replies **4... Ke3**.
 
@@ -99,7 +99,7 @@ Black replies **6... Ke1**.
 
 ![KRK quarter-board, game 1, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-07.svg)
 
-Begin the two-move shrinking manoeuvre. Move our king to the shrink target e4. After Black replies, complete the rook step before checking other rules.
+Begin the two-move shrinking manoeuvre. Move our king to the shrink target e4. The king now stands on the cage wall. The cage disappears until the rook completes the manoeuvre after Black replies.
 
 Black replies **7... Ke2**.
 
@@ -119,7 +119,7 @@ Black replies **8... Ke1**.
 
 ![KRK quarter-board, game 1, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-09.svg)
 
-Begin another two-move manoeuvre by moving our king to the shrink target e3. Continue with the prescribed rook step after Black replies.
+Begin another two-move manoeuvre by moving our king to the shrink target e3. The cage disappears again. Complete the rook step after Black replies.
 
 Black replies **9... Kf1**.
 
@@ -149,7 +149,7 @@ Black replies **11... Kf1**.
 
 ![KRK quarter-board, game 1, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-12.svg)
 
-The rook cannot yet reach its cage lock square f2 while guarded. Move it to e2, the furthest guarded square that shrinks the cage towards that lock square.
+The rook cannot yet reach its cage lock square f2 while guarded. Move it to e2, the guarded destination that makes the smallest valid cage with the same corner.
 
 Black replies **12... Kg1**.
 
@@ -159,7 +159,7 @@ Black replies **12... Kg1**.
 
 ![KRK quarter-board, game 1, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-13.svg)
 
-Approach the fixed king cage lock square g3. From d3, step along the rank to e3, onto the rook's file. Keep guarding the rook.
+Our king on d3 already shares the rank of the lock square g3. Step along that rank to e3.
 
 Black replies **13... Kh1**.
 
@@ -179,7 +179,7 @@ Black replies **14... Kg1**.
 
 ![KRK quarter-board, game 1, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-15.svg)
 
-The king cage lock square is g3. From e3, step along the rank to f3, onto the rook's file, keeping the rook guarded.
+Our king on e3 already shares the rank of the lock square g3. Step along that rank to f3.
 
 Black replies **15... Kh1**.
 
@@ -227,7 +227,7 @@ This complete game takes 18 White moves in the main line.
 
 ![KRK quarter-board, game 2, move 1; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-01.svg)
 
-The pieces are not connected and there is no quarter cage. No guarded rook move builds one. Rf4 connects our king and rook; after ...Kc4 there is still no cage. Phase two is needed.
+The pieces are not connected and there is no quarter cage. No guarded rook move builds one. Rf4 connects our king and rook; after ...Kc4 there is still no cage. Rf3 and Rf5+ also connect.
 
 Black replies **1... Kc4**.
 
@@ -237,7 +237,7 @@ Black replies **1... Kc4**.
 
 ![KRK quarter-board, game 2, move 2; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-02.svg)
 
-No guarded rook move yet builds a valid cage. The rook shares our king's rank: step it off that line to f3, keeping it guarded. After ...Kb5 there is still no quarter cage.
+No guarded rook move yet builds a valid cage. The rook shares our king's rank: step it off that line to f3, keeping it guarded. Rf5 is also possible. After ...Kb5 there is still no quarter cage.
 
 Black replies **2... Kb5**.
 
@@ -257,7 +257,7 @@ Black replies **3... Kc4**.
 
 ![KRK quarter-board, game 2, move 4; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-04.svg)
 
-The king shrink targets are c3 and d4. Black attacks d4, so our king cannot step onto it. The kings are in opposition: make the king waiting move out of opposition to e3, the square next to the rook. Black retreats to c5.
+The king shrink targets are c3 and d4. Black attacks d4, so 3.2 supplies no move. The kings are in opposition: make the king waiting move out of opposition to e3, keeping the rook guarded. Black retreats to c5.
 
 Black replies **4... Kc5**.
 
@@ -287,7 +287,7 @@ Black replies **6... Ka5**.
 
 ![KRK quarter-board, game 2, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-07.svg)
 
-Begin the two-move shrinking manoeuvre. Move our king to the shrink target d5. After Black replies, complete the rook step before checking other rules.
+Begin the two-move shrinking manoeuvre. Move our king to the shrink target d5. The king now stands on the cage wall. The cage disappears until the rook completes the manoeuvre after Black replies.
 
 Black replies **7... Kb5**.
 
@@ -307,7 +307,7 @@ Black replies **8... Ka5**.
 
 ![KRK quarter-board, game 2, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-09.svg)
 
-Begin another two-move manoeuvre by moving our king to the shrink target c5. Continue with the prescribed rook step after Black replies.
+Begin another two-move manoeuvre by moving our king to the shrink target c5. The cage disappears again. Complete the rook step after Black replies.
 
 Black replies **9... Ka6**.
 
@@ -337,7 +337,7 @@ Black replies **11... Ka6**.
 
 ![KRK quarter-board, game 2, move 12; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-12.svg)
 
-The rook cannot yet reach its cage lock square b6 while guarded. Move it to b5, the furthest guarded square that shrinks the cage towards that lock square.
+The rook cannot yet reach its cage lock square b6 while guarded. Move it to b5, the guarded destination that makes the smallest valid cage with the same corner.
 
 Black replies **12... Ka7**.
 
@@ -347,7 +347,7 @@ Black replies **12... Ka7**.
 
 ![KRK quarter-board, game 2, move 13; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-13.svg)
 
-Approach the fixed king cage lock square c7. From c4, step along the file to c5, onto the rook's rank. Keep guarding the rook.
+Our king on c4 already shares the file of the lock square c7. Step along that file to c5.
 
 Black replies **13... Ka8**.
 
@@ -367,7 +367,7 @@ Black replies **14... Ka7**.
 
 ![KRK quarter-board, game 2, move 15; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-15.svg)
 
-The king cage lock square is c7. From c5, step along the file to c6, onto the rook's rank, keeping the rook guarded.
+Our king on c5 already shares the file of the lock square c7. Step along that file to c6.
 
 Black replies **15... Ka8**.
 
@@ -403,7 +403,7 @@ Complete the manoeuvre by moving the rook onto Black's file. Ra6 is mate; our ki
 
 ## Short entry cases
 
-These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision, or a later one where the case says so; the linked PGN contains the complete continuation to mate.
+These cases explain entries that cannot all occur in the same ordinary game. Each diagram shows the first decision, or a later one where the case says so; the linked PGN contains the complete continuation to mate. A number in parentheses identifies the step within its manoeuvre. For example, 3.2(2) is the rook move after the king reaches a shrink target.
 
 ### 1.1: the rare corner start mate before connection
 
@@ -441,6 +441,18 @@ The quarter cage of two times two squares is invalid. The kings share a file and
 
 [Annotated PGN](../examples/krk-quarter-illustrated-b1.pgn)
 
+### 2.3: two replies lead to different phases
+
+White king c1, rook d1; Black king a2. White to move.
+
+![2.3: two replies lead to different phases; White to move](images/krk-quarter-board/krk-quarter-illustrated-two-replies-01.svg)
+
+After Ka1 the kings are in corner opposition. After Kb3 there is a valid cage. The variation follows that cage to mate.
+
+**Complete line:** 1. Rd2+ Ka1 2. Rd3 Ka2 3. Re3 Ka1 4. Ra3# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-two-replies.pgn)
+
 ### 1.4: prepare the connection
 
 White king a3, rook c5; Black king b1. White to move.
@@ -453,13 +465,13 @@ No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the ad
 
 [Annotated PGN](../examples/krk-quarter-illustrated-rank.pgn)
 
-### 1.2: build a guarded cage directly
+### 1.2: connect with a valid quarter cage
 
 White king a3, rook c5; Black king b1. White to move. The diagram shows the position after 1. Rb5+ Kc2.
 
-![1.2: build a guarded cage directly; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-02.svg)
+![1.2: connect with a valid quarter cage; White to move](images/krk-quarter-board/krk-quarter-illustrated-rank-02.svg)
 
-Move the rook to a square guarded by our king so that there is a valid quarter cage; Rb3 is also permitted. After Black replies, proceed directly to reduction in phase three.
+The rook on b5 already bounds a 35-square valid cage at h1. Rb4 connects it to our king on a3 and preserves a valid cage. Rb3 also connects. After Black replies, proceed directly to reduction in phase three.
 
 **Complete line:** 1. Rb5+ Kc2 2. Rb4 Kd3 3. Kb3 Kd2 4. Rc4 Ke3 5. Kc3 Ke2 6. Rd4 Ke3 7. Kc4 Ke2 8. Rd3 Kf1 9. Kd4 Ke1 10. Ke3 Kf1 11. Rd2 Ke1 12. Kd3 Kf1 13. Re2 Kg1 14. Ke3 Kf1 15. Kf3 Kg1 16. Rf2 Kh1 17. Kg3 Kg1 18. Rf3 Kh1 19. Rf1# 1-0
 
@@ -489,13 +501,30 @@ The start is already the target cage: our rook is on the rook cage lock square, 
 
 [Annotated PGN](../examples/krk-quarter-illustrated-mf1.pgn)
 
+## Positions to compare
+
+**Two replies to the same rook move.** With Kc1/Rd1 against Ka2, play 1.Rd2+ under 2.3. After 1...Ka1, 2.1 starts the corner mate with 2.Rd3 Ka2 3.Re3 Ka1 4.Ra3#. After 1...Kb3 there is already a valid cage, so 2.Rc2 shrinks it under 3.1. In the complete variation, 12.Rc7 finishes a shrink in the target cage and play passes directly to phase five.
+
+**Corner opposition after preparation.** With Kc1/Re3 against Ka2, 1.Re2+ Ka1 brings play back to 1.1. Play 2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#. Trying to connect instead with 2.Rb2 would stalemate Black.
+
+**A phase whose work is already done.** With Kc2/Re3 against Ka1, 1.Rb3 connects the pieces and builds the target cage. After 1...Ka2, phases three and four are skipped. Under 5.F2, play 2.Rc3 Ka1 3.Ra3#. With Ka1/Rc2 against Kd1, 1.Rb2 Kc1 gives a one-line cage but the pieces still need their lock squares. Phase four begins with 2.Ka2.
+
+**Shrinking by two squares.** With Kb1/Ra2 against Kd3, both b2 and c2 are guarded. Rule 3.1 plays Rc2 because it makes the smaller cage. With Kb3/Ra2 against Kd1 Black is already confined to rank 1. Here 4.R1 also plays Rc2, passing over b2.
+
+### More annotated games
+
+- [2.3 with a choice of direction](../examples/krk-quarter-illustrated-b3.pgn)
+- [2.3 cage building](../examples/krk-quarter-illustrated-b4.pgn)
+- [Connect directly into the target cage](../examples/krk-quarter-illustrated-connect-target.pgn)
+- [connection first, then file play](../examples/krk-quarter-illustrated-file.pgn)
+
 ## The longest defence: 36 White moves
 
 White king b1, rook h8; Black king e3. White to move.
 
 ![The longest defence: 36 White moves; White to move](images/krk-quarter-board/krk-quarter-illustrated-longest-01.svg)
 
-No rook move from h8 can reach a square next to our king b1. Ra8 reaches the adjacent a-file; Rb8, Rc8, Rh1 and Rh2 are also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 36, the longest game the method permits.
+No rook move from h8 can reach a square next to our king b1. Ra8 reaches the adjacent a-file; Rb8, Rc8, Rh1 and Rh2 are also permitted. From here on, this game takes at every turn a permitted White move and a Black reply that preserve the longest line. It ends on move 36, the longest game the method permits.
 
 **Copyable PGN, including the starting position:**
 

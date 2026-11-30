@@ -15,7 +15,7 @@
 1. Rb5+
 { [%rule 1.4] [%phase 1] No rook move from c5 can reach a square next to our king a3. Rb5+ reaches the adjacent b-file; Ra5, Rc4 and Rc3 are also permitted. After the illustrated ...Kc2, Rb4 can connect the pieces with a valid quarter cage. }
 1... Kc2 2. Rb4
-{ [%rule 1.2] [%phase 1] Move the rook to a square guarded by our king so that there is a valid quarter cage; Rb3 is also permitted. After Black replies, proceed directly to reduction in phase three. }
+{ [%rule 1.2] [%phase 1] The rook on b5 already bounds a 35-square valid cage at h1. Rb4 connects it to our king on a3 and preserves a valid cage. Rb3 also connects. After Black replies, proceed directly to reduction in phase three. }
 2... Kd3 3. Kb3
 { [%rule 3.2] [%phase 3] Begin the two-move manoeuvre: our king reaches a king shrink target. Across Black's reply, remember only that the second move of 3.2 is still to be played. After Black replies, complete the prescribed rook step; its direction is read from the position then. }
 3... Kd2 4. Rc4
@@ -25,7 +25,7 @@
 5... Ke2 6. Rd4
 { [%rule 3.2(2)] [%phase 3] Complete 3.2: our king is on the rook's file, so the rook moves one square along its rank towards Black's king's file. This restores a smaller valid quarter cage. Do not restart 3.1 before this step. }
 6... Ke3 7. Kc4
-{ [%rule 3.4] [%phase 3] Black attacks the king shrink target next to our king. The kings are in opposition: step our king out of opposition to c4, the square next to the rook. }
+{ [%rule 3.4] [%phase 3] Black attacks the king shrink target next to our king. The kings are in opposition: step our king out of opposition to c4, keeping the rook guarded. }
 7... Ke2 8. Rd3
 { [%rule 3.1] [%phase 3] The rook remains guarded and keeps the same corner. This is the smallest available shrink: the rectangular block falls from 20 to 15 squares, including its boundaries. }
 8... Kf1 9. Kd4

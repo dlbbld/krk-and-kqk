@@ -13,7 +13,7 @@
 [RulesCovered "1.3 1.1 2.F2 2.F6 2.F3 2.F7 2.F4"]
 
 1. Rh1
-{ [%rule 1.3] [%phase 1] Rc2 would build a rank cage, but Black's king could capture the rook there. The rook is already on the edge. Rh1 takes it to an unattacked corner. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered. }
+{ [%rule 1.3] [%phase 1] Rc2 would separate the kings, but Black’s king on b3 attacks c2 and our king on a1 cannot guard it. The rook is already on the edge. Rh1 takes it to an unattacked corner. After 1... Kc2, Rb1 builds the file cage; after Black's reply, choose and keep file play. This complete line ends on White move 37, the longest game the method permits when all permitted White choices and legal Black replies are considered. }
 1... Kc2 2. Rb1 { [%rule 1.1] [%phase 1] Half cage now. } 2... Kd2 3. Rb8
 { [%rule 2.F2] [%phase 2] Tightening square attacked. } 3... Kc3 4. Ka2
 { [%rule 2.F6] [%phase 2] King approach. } 4... Kc4 5. Ka3

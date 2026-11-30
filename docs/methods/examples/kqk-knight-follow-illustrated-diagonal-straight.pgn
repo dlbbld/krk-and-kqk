@@ -14,7 +14,7 @@
 
 { Complete game from cage construction to mate. The finishing king route is d3-c4-c5-c6: first diagonal, then two steps straight along the c-file to the fixed support mating square. Black's replies illustrate the instructions rather than longest defence. }
 1. Qe4
-{ [%rule 1.1] [%phase 1] Our king d3 is inside the block between queen f3 and corner a8, so there is no quarter cage yet. Qe4 builds a valid quarter cage with corner a8 and leaves our king outside it. After Black's reply, proceed to phase two. }
+{ [%rule 1.1] [%phase 1] Our king d3 is inside the block between queen f3 and corner a8, so there is no quarter cage yet. Qc6, Qd5, Qf4+, Qf5, Qf6, Qf7, Qg4 and Qh5 also qualify. Qe4 builds a valid quarter cage with corner a8 and leaves our king outside it. After Black's reply, proceed to phase two. }
 1... Ka7 2. Qc6
 { [%rule 2.1] [%phase 2] The queen e4 is not at knight distance from Black's king a7. Move it to knight distance with Qc6, keeping a valid quarter cage with the same corner a8. Qc6 confines Black to the nine-square block on files a-c and ranks 6-8; our king remains outside. After the reply, proceed to phase three. }
 2... Kb8 3. Qd7

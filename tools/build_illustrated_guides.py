@@ -54,15 +54,21 @@ SPECS = [
          show_variations=True,
          phase_zero=[('krk-half-illustrated-trap', '0.1 Kings sharing a file'),
                      ('krk-half-illustrated-phase-zero-file', '0.2 Kings sharing a rank')],
-         extras=[],
+         extras=[('krk-half-illustrated-corner', '1.4: leave an occupied corner for another corner')],
+         positions=[
+             ('Two independent choices', 'With Kc4/Rd1 against Ka6, 1.1 allows Rb1 or Rd5, the smallest file and rank cages respectively. With Ke3/Rc5 against Ka7 both cages already exist. Choose rank play with Rc6 or file play with Rb5 and keep that direction.'),
+             ('An attacked rook square', 'With Kb1/Rh1 against Kd2, 1.1 permits Rc1 because our king guards c1. With Kc5/Rb6 against Ka7 in rank play, our king guards the attacked rook, yet 2.R3 still plays Rh6.'),
+             ('A corner start on the last rank', 'With Ka3/Rb8 against Ka1, 1.Rc8 Kb1 puts the rook on rank 8. Its waiting step goes back one square to c7. After 2...Ka1, 3.Rc1 is mate. The file-mate game starting with Kc1/Rb2 against Ka1 also shows phase zero taking priority over an existing file cage.'),
+             ('How far the rook moves', 'With Kb2/Rc3 against Ka7 in rank play, 2.R1 tightens three ranks at once with Rc6. With Kd1/Rb2 against Ke3, 2.R7 waits by moving to the far edge with Ra2. In the game combining both checks, 5.Rd7+ Ka6 6.Rh7 takes the rook to the far edge for the trap mate.'),
+         ],
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
          overview_game=1,
          overview=[(3, 'Build the fence', 'First reach the edge, then a corner. Move 3 builds the depth-five cage.'),
                    (5, 'The early mate trap', 'Refusal leads to mate on move 7. Retreat leaves a depth-four cage and a longer game.'),
                    (15, 'Check at the edge', 'After Black retreats from the trap, further shrinking and king play lead to mate on move 15.')],
          scope='Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.',
-         mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage; any pale squares are that rank or file.',
-         rule_note='First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The two ordinary games then reach an edge line and a corner before building the cage on move 3. The mate-trap check comes early, on move 5: refusal ends in mate on move 7, while retreat leaves a depth-four cage and the main line continues to move 15. Follow the refusal variation first, then resume the retreating main line. The opposition check comes later, and all seven rules occur. The first two king approach moves are diagonal, then straight.',
+         mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage. Pale squares show the mating line where marked. Black’s king is highlighted in orange.',
+         rule_note='First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The file-mate example is named for the mating line; the kings start on the same rank. The two ordinary games then reach an edge line and a corner before building the cage on move 3. The mate-trap check comes early, on move 5: refusal ends in mate on move 7, while retreat leaves a depth-four cage and the main line continues to move 15. Follow the refusal variation first, then resume the retreating main line. The opposition check comes later, and all seven rules occur. The first two king approach moves are diagonal, then straight.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='A parenthesized number such as 0.1(1) denotes a numbered step of the manoeuvre in that rule. 2.R5(1) and 2.R5(2), like 2.F5(1) and 2.F5(2), denote the two moves of the trap mate that follows rule 2.R5 or 2.F5.',
          phases='Phase 0, the rare corner start, mates with three rook moves. Phase 1 builds the half cage. Phase 2 selects and keeps rank or file play, shrinks the cage and mates.'),
@@ -70,7 +76,7 @@ SPECS = [
          subtitle='Connect the pieces. Reduce the rectangle. Prepare mate.',
          instruction='krk-quarter-board-method.md',
          idea='First connect the king and rook: our king guards the rook. This guard is the central feature of the cage play. '
-              'Keep the rook guarded while building and reducing the cage and preparing the final mate. '
+              'Once connected, the pieces stay connected except during the rare corner start mate and on the mating move of phase five. '
               'The rook and two board edges confine Black to a rectangle. '
               'The rectangle is reduced to one line. The pieces then reach their cage lock squares, '
               'leaving Black two neighbouring edge squares. A waiting move forces the corner when necessary; then the rook mates.',
@@ -79,17 +85,26 @@ SPECS = [
          extras=[('krk-quarter-illustrated-c1', 'C1: the rare corner start mate before connection'),
                  ('krk-quarter-illustrated-c1-mate', 'C1: the rare corner start mate\'s single mating move'),
                  ('krk-quarter-illustrated-b1', 'B1: the rare corner start mate after connection'),
+                 ('krk-quarter-illustrated-two-replies', '2.3: two replies lead to different phases'),
                  ('krk-quarter-illustrated-rank', 'C4: prepare the connection'),
-                 ('krk-quarter-illustrated-rank', 'C2: build a guarded cage directly', 2),
+                 ('krk-quarter-illustrated-rank', 'C2: connect with a valid quarter cage', 2),
                  ('krk-quarter-illustrated-mr1', 'MR1: mate at once, one-rank quarter cage'),
                  ('krk-quarter-illustrated-mf1', 'MF1: mate at once, one-file quarter cage')],
          longest=('krk-quarter-illustrated-longest', 'The longest defence: 36 White moves'),
+         mate_note='The mated king’s square is light orange.',
          rule_map_note='Every core rule has an illustrated occurrence below. 3.2(2) identifies step 2 inside quarter-board rule 3.2. For the rare corner start mate, the diagram shows the first move and the complete line shows all three.',
          overview=[(1, 'Connect first', 'The king now guards the rook, but there is still no quarter cage.'),
-                   (3, 'Build the first cage', 'After stepping the rook off the shared line, build a valid cage of 24 squares.'),
+                   (3, 'Build the first cage', 'After 2.Rc6 Ke2 there is still no cage. Then 3.Rc4 Kd3 leaves a valid cage of 24 squares.'),
                    (5, 'Shrink with the rook', 'Black moves away. The rook shrinks the valid cage from 24 to 20 squares while our king stays put.')],
          scope='C1 and B1 start the rare corner start mate: a three-move rook manoeuvre, or a single mating move. No tactical mate search is required. A quarter cage of two times two squares is invalid; ordinary building and shrinking require valid quarter cages.',
-         rule_note='Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Seven short entry diagrams cover alternative entries and finishes.',
+         positions=[
+             ('Two replies to the same rook move', 'With Kc1/Rd1 against Ka2, play 1.Rd2+ under 2.3. After 1...Ka1, 2.1 starts the corner mate with 2.Rd3 Ka2 3.Re3 Ka1 4.Ra3#. After 1...Kb3 there is already a valid cage, so 2.Rc2 shrinks it under 3.1. In the complete variation, 12.Rc7 finishes a shrink in the target cage and play passes directly to phase five.'),
+             ('Corner opposition after preparation', 'With Kc1/Re3 against Ka2, 1.Re2+ Ka1 brings play back to 1.1. Play 2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#. Trying to connect instead with 2.Rb2 would stalemate Black.'),
+             ('A phase whose work is already done', 'With Kc2/Re3 against Ka1, 1.Rb3 connects the pieces and builds the target cage. After 1...Ka2, phases three and four are skipped. Under 5.F2, play 2.Rc3 Ka1 3.Ra3#. With Ka1/Rc2 against Kd1, 1.Rb2 Kc1 gives a one-line cage but the pieces still need their lock squares. Phase four begins with 2.Ka2.'),
+             ('Shrinking by two squares', 'With Kb1/Ra2 against Kd3, both b2 and c2 are guarded. Rule 3.1 plays Rc2 because it makes the smaller cage. With Kb3/Ra2 against Kd1 Black is already confined to rank 1. Here 4.R1 also plays Rc2, passing over b2.'),
+         ],
+         step_notation_note='A number in parentheses identifies the step within its manoeuvre. For example, 3.2(2) is the rook move after the king reaches a shrink target.',
+         rule_note='Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Short entry diagrams cover alternative entries and finishes.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
     dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',
          subtitle='Build and shrink the cage. Give the queen room. Finish.',
@@ -122,7 +137,15 @@ SPECS = [
               'Following, together with the edge and corner moves, reaches the target cage, where Black is confined to two neighbouring edge squares. '
               'Our king then walks towards the support mating square, and the queen mates.',
          main=[('kqk-knight-follow-illustrated-complete', 'Go to a corner, build, follow, invert and mate')],
+         positions=[
+             ('An edge move can mate', 'With Kc2/Qd2 against Ka3, 1.Qa5# is one of the edge moves allowed by 1.2.'),
+             ('Black’s reply establishes knight distance', 'With Ka1/Qb1 against Kg4, 1.Qd3 under 2.2 puts the queen on the rank next to Black. After 1...Kf4 the queen is at knight distance. Phase three begins with 2.Qe2 under 3.4.'),
+             ('Two Follow moves, two continuations', 'With Kd3/Qa4 against Kb6, play 1.Qc4 Ka7. Under 3.4, 2.Qb5 builds the target cage and play continues at 4.1 after Black replies. Choosing 2.Qc6 keeps play in phase three. After 2...Kb8 play 3.Qd7.'),
+             ('Same pieces, different phase', 'With Kc3/Qg3 against Ka2, 1.Qb8 Ka1 leads to 2.2. Its five moves are Qb4, Qb5, Qb6, Qb7 and Qh2. Set up Kc3/Qb8 against Ka1 as a fresh start and 0.1 instead plays Qb2#. Compare Kc6/Qc1 against Ka8: our king guards b7 but the queen cannot reach it, so phase zero is skipped.'),
+             ('Preparing a cage in three moves', 'In the interior-queen game, with Kd4/Qb6 against Kc2, 1.Qd8 Kc1 2.Qa8 Kc2 3.Qa3 uses 1.2, 1.3 and 1.1 in succession.'),
+         ],
          extras=[('kqk-knight-follow-illustrated-corner-mate', '0.1: the corner mate comes first'),
+                 ('kqk-knight-follow-illustrated-edge-mate', '1.2: the edge move gives mate'),
                  ('kqk-knight-follow-illustrated-guarded-build', '1.1: a building square next to both kings'),
                  ('kqk-knight-follow-illustrated-edge-line-cage', '1.2: Black\'s reply completes the cage'),
                  ('kqk-knight-follow-illustrated-edge-line-no-cage', '1.2: Black\'s reply leaves no cage', 2),
@@ -140,7 +163,7 @@ SPECS = [
                    (6, 'Keep the queen in place', 'No queen rule supplied a move, so the queen stayed on e3 and Kf2 moved outside the cage. Black has replied, and the queen can follow again.'),
                    (8, 'Reach the target cage', 'After following, inversion from the first rank and a return to knight distance, the queen reaches its cage lock square. King support and mate follow.')],
          scope='These games illustrate the version recorded in their PGN headers. A quarter cage with the queen a knight\'s move from its corner or diagonally next to it is invalid; building and following use valid quarter cages. The overview checkpoints come from the complete game below.',
-         rule_note='One complete game shows the corner move of 1.3, construction, the move to knight distance, following, inversion from the first rank on move 5, the king move of 3.5 on move 6 and the return to knight distance on move 8. The king then approaches the support mating square with one diagonal step followed by two straight steps. Eleven short entry cases show the corner mate of phase zero, a building move next to both kings, both outcomes of a 1.2 move, the corner move of 1.4, two examples of rule 2.2, the corner finish, an inversion from an edge file, a following move that enlarges the cage and the walk around the queen of 4.3. The longest-defence game follows.',
+         rule_note='One complete game shows the corner move of 1.3, construction, the move to knight distance, following, inversion from the first rank on move 5, the king move of 3.5 on move 6 and the return to knight distance on move 8. The king then approaches the support mating square with one diagonal step followed by two straight steps. The short entry cases show the corner mate of phase zero, a building move next to both kings, mate on the edge and both continuations after a reply to 1.2, the corner move of 1.4, two examples of rule 2.2, the corner finish, an inversion from an edge file, a following move that enlarges the cage and the walk around the queen of 4.3. The longest-defence game follows.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 0 mates at once when Black\'s king is in a corner and the queen can move to the square diagonally next to it, guarded by our king; phase 1 builds the quarter cage; phase 2 brings the queen to knight distance; in phase 3, our queen follows Black\'s king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.'),
     dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
@@ -305,6 +328,8 @@ def marked_target(board, method, rule, move=None):
         if 0<=x<8 and 0<=y<8:return chess.square(x,y)
     if method == 'quarter':
         block=quarter_block(board)
+        if rule == 'R2' and move is not None:
+            return move.to_square
         # FR1/FF1 (4.R1/4.F1): the rook cage lock square; FR5/FF5: the king cage lock square.
         if block and rule in ('FR1','FF1','FR5','FF5'):
             _,corner=block;cx,cy=coordinate(corner)
@@ -628,9 +653,10 @@ def build(spec):
     # A one-move entry case is drawn before its mating move (see above).
     one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
     # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
-    ring_note=(('A green ring marks the king shrink target when the rule uses it. Soft red rings mark both fixed cage lock squares during one-line cage preparation and before the rook waiting move, when both pieces occupy them. Mating diagrams have no target rings.',)*2 if spec['method'] == 'quarter' else
+    ring_note=(('A green ring marks the shrink target our king reaches under 3.2 or the attacked target that explains why 3.2 was skipped before 3.4. Soft red rings mark both fixed cage lock squares during one-line cage preparation and before the rook waiting move. Mating diagrams have no target rings.',)*2 if spec['method'] == 'quarter' else
                ('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] == 'queen-quarter' else
-               ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] in ('half','queen-half') else
+               ('A green ring marks the king approach square. On a rook waiting move it shows why the preceding king approach was skipped: our king is already there.',)*2 if spec['method'] == 'half' else
+               ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] == 'queen-half' else
                ('Once the queen reaches its cage lock square, soft red rings mark that square and the king support mating square. The diagram of a mating move has no target rings, whether it shows the position before or after the move.',)*2 if spec['method'] == 'knight-follow' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
@@ -673,7 +699,7 @@ def build(spec):
            'Read each move with its phase and rule label. The reason describes that move; the linked instruction document supplies the full priority order and all permitted choices. The Black replies are selected illustrations, not longest-defence claims.'+(' The longest defence is shown last.' if longest else ''),'']
     if phase_zero:
         lines += ['## Phase zero examples','',
-                  'Check phase zero before building or shrinking a cage. When its entry condition holds, follow the three rook moves to mate. The second example is the exact rank/file transpose of the first.','']
+                  'Check phase zero before building or shrinking a cage. When its entry condition holds, follow the three rook moves to mate. The second example exchanges ranks and files. Its filename refers to the mating file. A PGN’s StartingAxis header records the playing direction at the start.','']
         for g,stem,label,cards in phase_zero:
             lines += ['### '+label,'',start_text(g.board()),'',f'[Complete annotated PGN](../examples/{stem}.pgn)','']
             for card in cards:
@@ -712,6 +738,18 @@ def build(spec):
             lines += ['### '+label,'',start_text(load_game(stem).board())+shown,'',
                 f'![{label}; White to move]({rel+card["image"]})','',card['why'],'',
                 '**Complete line:** '+card['line'],'',f'[Annotated PGN](../examples/{stem}.pgn)','']
+    if spec.get('positions'):
+        lines += ['## Positions to compare', '']
+        for title, text in spec['positions']:
+            lines += [f'**{title}.** {text}', '']
+        linked = {row['file'] for row in metadata}
+        prefix = spec['main'][0][0].split('-illustrated-')[0]
+        lines += ['### More annotated games', '']
+        for path in sorted(PGNS.glob(prefix + '-illustrated-*.pgn')):
+            if path.name not in linked:
+                event = load_game(path.stem).headers['Event'].split(': ', 1)[-1]
+                lines.append(f'- [{event}](../examples/{path.name})')
+        lines.append('')
     if longest:
         g,stem,label,first,line=longest
         lines += ['## '+label,'',start_text(g.board()),'',
@@ -807,6 +845,17 @@ def build(spec):
                 display=dict(card,heading=f"{card['rule']}: "+(f"{card['number']}. " if card['before'] else '')+card['san'])
                 tallest=max(tallest,draw_card(c,display,x,row_top,card_width,image_dir,rule_titles,True))
             c.showPage()
+    if spec.get('positions'):
+        page_no += 1
+        page(c, spec, 'Positions to compare', page_no)
+        y = h - 62
+        y -= paragraph(c, 'Positions to compare', 36, y, w-72, 21, 25, bold=True) + 20
+        for title, text in spec['positions']:
+            y -= paragraph(c, escape(title), 36, y, w-72, 12, 15, bold=True) + 4
+            y -= paragraph(c, escape(text), 36, y, w-72, 10.5, 15) + 18
+        if y < 50:
+            raise ValueError(('comparison positions exceed page', spec['key']))
+        c.showPage()
     if longest:
         g,stem,label,first,line=longest
         page_no+=1;page(c,spec,'The longest defence',page_no)

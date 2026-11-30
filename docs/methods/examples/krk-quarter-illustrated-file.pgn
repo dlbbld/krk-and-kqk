@@ -21,7 +21,7 @@
 3... Kb5 4. Rd4
 { [%rule 3.2(2)] [%phase 3] Complete 3.2: our king is on the rook's rank, so the rook moves one square along its file towards Black's king's rank. This restores a smaller valid quarter cage. Do not restart 3.1 before this step. }
 4... Kc5 5. Kd3
-{ [%rule 3.4] [%phase 3] Black attacks the king shrink target next to our king. The kings are in opposition: step our king out of opposition to d3, the square next to the rook. }
+{ [%rule 3.4] [%phase 3] Black attacks the king shrink target next to our king. The kings are in opposition: step our king out of opposition to d3, keeping the rook guarded. }
 5... Kb5 6. Rc4
 { [%rule 3.1] [%phase 3] The rook remains guarded and keeps the same corner. This is the smallest available shrink: the rectangular block falls from 20 to 15 squares, including its boundaries. }
 6... Ka6 7. Kd4

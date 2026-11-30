@@ -22,7 +22,7 @@
 3... Kd3 4. Qe1
 { [%rule 3.4] [%phase 3] Our queen f2 is at knight distance from Black's king d3. Follow with Qe1, keeping knight distance and a valid cage with corner a8. Black replies ...Kc2, leaving the queen at knight distance on the first rank. }
 4... Kc2 5. Qe3
-{ [%rule 3.2] [%phase 3] Invert from the edge rank. Move the queen from e1 along its file to e3, again at knight distance from Black's king c2. The valid cage changes corner from a8 to a1. An inversion may change the corner; a following move of 3.4 keeps it. Black replies ...Kd1. }
+{ [%rule 3.2] [%phase 3] Invert from the edge rank. Move the queen from e1 along its file to e3, again at knight distance from Black's king c2. The valid cage changes corner from a8 to a1. An inversion crosses Black’s line and changes the cage corner. A Follow move under 3.4 keeps the corner. Black replies ...Kd1. }
 5... Kd1 6. Kf2
 { [%rule 3.5] [%phase 3] No queen rule supplies a move: no move to knight distance keeps a valid cage with the same corner a1. Keep the queen in place and move our king to a square outside the cage: Kf2. Kg1 and Kg2 are also permitted. The queen stays on e3. After ...Kc2 it can follow again. }
 6... Kc2 7. Qd4

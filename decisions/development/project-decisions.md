@@ -12,6 +12,8 @@ rules during play, while the trap-mate manoeuvre ends the game. Daniel
 approved linking each checking rule directly to the manoeuvre for its playing
 direction. The rank heading carries 2.R5 and the file heading carries 2.F5,
 so the heading identifies the parent rule for both numbered steps.
+Daniel also chose “three consecutive ranks” and “three consecutive files”
+to describe the trap position, with the rook on the middle line.
 
 ## KRK quarter-board rule 3.2 refers back to its target, 2026-11-30
 
@@ -22,6 +24,17 @@ square has already been identified. In the half-board definition, count from
 the square found in step 1 to locate the king approach square. Rules 2.R6
 and 2.F6 refer back to that approach square. In Knight Follow 0.1, the
 queen goes to the guarded square identified by the phase-zero entry condition.
+
+## KRK quarter-board king waiting move and companion examples, 2026-11-30
+
+Daniel approved “If the kings are in opposition, make the only king move
+that breaks opposition and keeps the rook guarded.” The other branch still
+moves our king into opposition. With Ke5/Rd4 against Ke3, Kd5 is the only
+move that both breaks opposition and keeps d4 guarded.
+
+Daniel also approved the companion feedback from the three-method Gemini
+review. The walkthroughs give the reason for the move on the displayed
+board, show alternative continuations and link the corresponding games.
 
 ## KRK quarter-board glossary, 2026-11-30
 

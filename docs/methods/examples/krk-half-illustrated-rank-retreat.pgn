@@ -13,7 +13,7 @@
 [RulesCovered "2.R5 2.R6 2.R4"]
 
 1. Rh7+
-{ [%rule 2.R5] [%phase 2] The rank cage has depth three. Our king, the rook and Black's king stand on three neighbouring ranks with the rook on the middle one, Black's king is not on rank 1 or rank 8, and our king is on file c with Black's king on file a: Check with mate trap. Rh7+ checks on Black's rank. Here Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth two: resume with 2.R1. The other replies are Kb8, where the same holds, and Ka6, on our king's side: see game 5. }
+{ [%rule 2.R5] [%phase 2] The rank cage has depth three. Our king, the rook and Black's king stand on three consecutive ranks with the rook on the middle one, Black's king is not on rank 1 or rank 8, and our king is on file c with Black's king on file a: Check with mate trap. Rh7+ checks on Black's rank. Here Black retreats to a8, on the far side of the rook's rank, leaving a rank cage of depth two: resume with 2.R1. The other replies are Kb8, where the same holds, and Ka6, on our king's side. The rank-refusal example illustrates that type of reply from a different position. }
 1... Ka8 2. Kb6
 { [%rule 2.R6] [%phase 2] The earlier rules supply no move. Recompute the king approach square (b6) and move our king there while the rook holds the rank cage. }
 2... Kb8 3. Rh8#
