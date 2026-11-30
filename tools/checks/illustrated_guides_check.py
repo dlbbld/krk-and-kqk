@@ -263,16 +263,16 @@ APPROVED_FILES.setdefault('src/krk/half.rs', set()).update({
      '54f42c2de3fecef453f246237b5386f930646d828db790b097201612d683ce02'),
 })
 
-# 2026-11-30: the programs follow the fixed instructions (da3bf72). KRK
-# quarter-board has new labels for 1.1, 2.1, 3.3 and 3.4 and reads its two
-# king rules of phase three in document order; no move changed. Knight Follow
-# has the phase-one rules 1.2 to 1.4 and the phase-four rules 4.1 to 4.4. All
-# KRK and Knight Follow games are re-pinned to that commit. The games of the
-# frozen methods keep their pins and call neither file; accept these exact
-# files.
+# 2026-11-30: the programs follow the fixed instructions (da3bf72, and
+# 2db6041 for the order of the quarter-board rule listing). KRK quarter-board
+# has new labels for 1.1, 2.1, 3.3 and 3.4 and reads and lists its two king
+# rules of phase three in document order; no move changed. Knight Follow has
+# the phase-one rules 1.2 to 1.4 and the phase-four rules 4.1 to 4.4. All KRK
+# and Knight Follow games are re-pinned to 2db6041. The games of the frozen
+# methods keep their pins and call neither file; accept these exact files.
 APPROVED_FILES.setdefault('src/krk/quarter.rs', set()).update({
     ('1f9a4ecb356e63021ef0c8e072d5f6088ca3240ded463a29c147bf0f55e4f0c9',
-     '3f64a6756c12baf7d089a1f423558d1afb33757e74d667b13cbb0565d9566193'),
+     'bcc44826c5644628af47709201b05c4446849e4378e4f9f28bcf9a4b2a3007d1'),
 })
 APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
     ('06102cfb206685573e3e5a7361a8ac55ca65b020c4c1d6ca28f57386cff8ccaf',

@@ -126,7 +126,10 @@ against the graph exported by `krk_daniel --quarter graph`, runtime identity
 `db1eaa23ea7883df`: 289,888 pairs with 3,410,808 edges, all 176,672 graph
 nodes in a pair, longest line 36, sum of longest lines 4,363,236, no
 difference, and all four negative controls reported. These are readings from
-one run on an iMac, not recorded measurements.
+one run on an iMac, not recorded measurements. Later that day the program
+took over the instructions' labels and the order of rules 3.3 and 3.4,
+runtime identity `893b5879864c4c90`; its graph differs only in those labels,
+and the comparison by play gives the same figures with no difference.
 
 ## KQK Knight Follow
 
@@ -230,16 +233,15 @@ are readings from one run on an iMac, not recorded measurements.
 
 ### Comparison with the project's graph
 
-This comparison belongs to the method as it stood until 2026-11-26. The
-program still follows those phase-one and phase-four rules. Against the
-Lean method of 2026-11-30 its graph, runtime identity `db1eaa23ea7883df`,
-differs in 96 of 287,568 compared pairs and gives the sum 2,078,428. The
-comparison can be repeated for the new rules once the program follows them.
-
-After the theorems were built, the Lean table and moves were compared with
-the graph exported by `kqk_daniel --knight-follow graph`, build identity
-`c2ae5cb5aed561e8`. These are readings from one run on 2026-11-25, not
-recorded measurements.
+The Lean table and moves are compared with the graph exported by
+`kqk_daniel --knight-follow graph`. The program has followed the phase-one
+and phase-four rules of 2026-11-28 since 2026-11-30, build identity
+`893b5879864c4c90`. Until then it played the earlier rules, and its graph
+differed from the Lean method of 2026-11-30 in 96 of 287,568 compared pairs.
+The figures below are readings from one run on 2026-11-30, not recorded
+measurements. The earlier method and program agreed in the same way on
+2026-11-25, build identity `c2ae5cb5aed561e8`: 288,744 pairs, sum 2,078,428,
+195,172 graph nodes.
 
 [compare_reachable.py](compare_reachable.py) uses no state labels. It pairs
 each legal start of the graph with the Lean start on the same board. A pair
@@ -250,11 +252,11 @@ the states after each move and reply form the next pairs.
 | --- | --- | --- |
 | legal starts | 144,508 | 144,508 |
 | longest line, White moves | 31 | 31 |
-| starts with the longest line | | 64 |
-| sum of longest lines over starts | 2,078,428 | 2,078,428 |
-| nodes, edges | 195,172 and 1,775,312 | |
-| pairs compared | | 288,744, with 2,086,912 edges |
-| graph nodes in a pair | | all 195,172 |
+| starts with the longest line | | 56 |
+| sum of longest lines over starts | 2,078,284 | 2,078,284 |
+| nodes, edges | 195,148 and 1,774,864 | |
+| pairs compared | | 288,336, with 2,082,784 edges |
+| graph nodes in a pair | | all 195,148 |
 | differences | | 0 |
 
 The script ends with negative controls: one move count lowered and one edge
@@ -401,7 +403,9 @@ On 2026-11-30 the comparison was repeated for the Lean method as reworded
 that day, against the graph of runtime identity `db1eaa23ea7883df`. Every
 figure in the table is the same, by labels and by play, with no difference
 and all negative controls reported. This is a reading from one run on an
-iMac, not a recorded measurement.
+iMac, not a recorded measurement. Later that day the program took over
+the instructions' labels, runtime identity `893b5879864c4c90`; the half-board
+graph is unchanged, and the comparison by play again shows no difference.
 
 The comparison ends with negative controls. At node 14 (Ka1, Rb1 against
 Kc4; Lean states 5760 and 2102912) it lowers one move count and removes one

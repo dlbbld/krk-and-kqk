@@ -190,7 +190,7 @@ class LongestDefenceAllowance(unittest.TestCase):
     MEASURED = {'krk-half': {'starts': 175168, 'mating_starts': 175168, 'maximum': 37,
                              'mean': '18.143610705'},
                 'kqk-knight-follow': {'starts': 144508, 'mating_starts': 144508, 'maximum': 31,
-                                      'mean': '14.382788496'},
+                                      'mean': '14.381792012'},
                 'krk-quarter': {'starts': 175168, 'mating_starts': 175168, 'maximum': 36,
                                 'mean': '24.908864633'}}
 

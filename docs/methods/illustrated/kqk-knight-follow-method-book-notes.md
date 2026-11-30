@@ -16,7 +16,7 @@ Open the HTML locally in a browser. Use the main lessons and bookmarks first, le
 
 | Part of the game | What to look for |
 | --- | --- |
-| Building the cage | Can the reader identify which rectangle belongs to Black, include the queen’s walls in it, and rule out the six-square stalemate shape and the two-by-two mating square? Can they distinguish a direct build, a move to a king-free edge and a corner preparation? Try a Black reply that itself completes the cage. |
+| Building the cage | Can the reader identify which rectangle belongs to Black, include the queen’s walls in it, and rule out the six-square stalemate shape and the two-by-two mating square? Can they distinguish a direct build, a move to the edge and a corner preparation? Try a Black reply that itself completes the cage. |
 | Corner mate and knight distance | Can the reader tell when to look for the corner mate, and that the look is made once, before the first move? Can they find a queen move to knight distance that keeps the cage, and choose a rank or file next to the black king’s when there is none? Do they see when that step is repeated and when the chase begins? |
 | Following | Can the reader distinguish knight distance to the black king from knight distance to the cage corner? Check the priority when Black enters a corner, the change of corner from either kind of edge, restoring distance after a reply, following when already at knight distance, and the king wait. Can the player tell when a larger cage is allowed and what to reconsider after waiting? |
 | Finishing | Can the reader recognize a lock reached during ordinary following, use the correct row of the table on either edge, walk around the queen, and give the guarded mate against either remaining black square? |

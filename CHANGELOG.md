@@ -2,6 +2,25 @@
 
 ## Unreleased development work
 
+- Programs and companions, 2026-11-30: the KRK quarter-board and Knight
+  Follow programs follow the playing instructions as fixed that day; the
+  runtime source identity is `893b5879864c4c90`. Quarter-board: rules 1.1 and
+  2.1 are labelled “Rare corner start”, 3.3 is the approach and 3.4 the king
+  waiting move, read from the opposition; the exported graph differs only in
+  these labels, and the rule listing prints 3.3 before 3.4. Knight Follow: phase one has 1.2 Reach the edge, 1.3 Go to a
+  corner and 1.4 Go to another corner, phase four has 4.1 Mate and the king's
+  walk 4.2 to 4.4, and 3.5 is named “Keep the queen in place”. All 144,508
+  starts mate; the longest line stays 31 White moves, the mean is
+  14.381792012 (14.382788496 before) and there are 195,148 reachable states
+  (195,172 before). The Knight Follow graph equals the Lean method by play in
+  288,336 compared pairs. The half-board program is unchanged; the two moves
+  of the trap mate keep the labels 2.R5(1), 2.R5(2) and 2.F5(1), 2.F5(2).
+  The 46 companion games of the three methods are pinned to the new source,
+  and the three companions are rebuilt. The Knight Follow companion has a new
+  12-move main game from the same start, a short game for 1.4, and entry
+  cases for 4.3 and the inversion from an edge file; the note that its games
+  followed earlier instructions is gone. The checkers that hold their own
+  reading of the rules follow the fixed text.
 - KRK quarter-board: phase two and rule 2.2 now say “build a valid quarter cage”.
   The phase entry reads “there is no valid quarter cage”. The permitted moves
   and the entry positions are unchanged.
