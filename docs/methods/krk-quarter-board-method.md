@@ -526,10 +526,10 @@ still unconnected after this 1.4 move, but our king is now in corner opposition.
 1.1 applies: perform the rare corner start mate. Skipping 1.1 would permit **2. Rb2**, which
 stalemates Black; this is why 1.4 continues with 1.1.
 
-### 3.4 when Black guards the king shrink target
+### 3.4 when Black's king attacks the king shrink target
 
 White king e5, rook d4, Black king e3. The nearer king shrink target, e4, lies
-between the kings. Black guards it, so our king cannot move there. The kings
+between the kings. Black's king attacks it, so our king cannot move there. The kings
 are in opposition. Play **1.Kd5**, out of opposition to the square next to the
 rook. Our king keeps the rook guarded and remains at king distance one from e4.
 
