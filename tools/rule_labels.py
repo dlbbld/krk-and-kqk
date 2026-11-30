@@ -1,4 +1,4 @@
-"""Public phase/rule numbers and stable internal identifiers for all six methods.
+"""Public phase/rule numbers and stable internal identifiers for the three methods.
 
 Controllers keep their enum variants; older evidence keeps its original labels.
 Current readers can translate at their input boundary without changing their
@@ -39,11 +39,6 @@ MAPS = {
                     'FF1': '4.F1', 'FF3': '4.F2', 'FF4': '4.F3', 'FF5': '4.F4',
                     **series('MR', 5, 2, 'R'), **series('MF', 5, 2, 'F'),
                     'MR2.2': '5.R2(2)', 'MF2.2': '5.F2(2)'},
-    'kqk-half': {**series('B', 1, 4),
-                 **series('FR', 2, 8, 'R'), **series('FF', 2, 8, 'F')},
-    'kqk-quarter': {**series('B', 1, 4), 'A1': '2.1', **series('R', 3, 2),
-                    'R5': '3.3', 'R5.2': '3.3(2)', 'R3': '3.4', 'R4': '3.5',
-                    **series('L', 4, 4), **series('M', 5, 2)},
     # 2026-11-25: phase zero 0.1 (Z1) returned as the corner mate; phase two
     # has 2.1 (A1) and 2.2 (A2) in place of the one shrink rule.
     # 2026-11-28: 1.2 Reach the edge, 1.3 and 1.4 for the corners (C2-C4);
@@ -51,21 +46,15 @@ MAPS = {
     'kqk-knight-follow': {'Z1': '0.1', **series('C', 1, 4), **series('A', 2, 2),
                             **series('F', 3, 5),
                             'M2': '4.1', 'M1': '4.2', 'M3': '4.3', 'M4': '4.4'},
-    'kqk-knight-push': {**series('C', 1, 3), 'A1': '2.1',
-                        **series('FR', 3, 5, 'R'), **series('FF', 3, 5, 'F'),
-                        **series('L', 4, 4), **series('M', 5, 2)},
 }
 RUNTIME_FILES = {
     'src/krk/half.rs': 'krk-half', 'src/krk/quarter.rs': 'krk-quarter',
-    'src/kqk/half.rs': 'kqk-half', 'src/kqk/quarter.rs': 'kqk-quarter',
     'src/kqk/knight_follow.rs': 'kqk-knight-follow',
-    'src/kqk/knight_push.rs': 'kqk-knight-push',
 }
 ALIASES = {
     'half': 'krk-half', 'half-optimized': 'krk-half', 'krk-half-optimized': 'krk-half',
-    'quarter': 'krk-quarter', 'queen-half': 'kqk-half', 'queen-quarter': 'kqk-quarter',
-    'queen': 'kqk-knight-follow', 'queen-push': 'kqk-knight-push',
-    'knight-push': 'kqk-knight-push', 'knight-follow': 'kqk-knight-follow',
+    'quarter': 'krk-quarter',
+    'queen': 'kqk-knight-follow', 'knight-follow': 'kqk-knight-follow',
 }
 
 

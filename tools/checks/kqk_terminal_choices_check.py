@@ -1,4 +1,4 @@
-"""Audit every checking White choice in all three KQK controllers.
+"""Audit every checking White choice in the Knight Follow controller.
 
 Scan all reached graph states and choices. A geometric queen-attack test
 identifies every possible checkmate; independently replay those choices and
@@ -65,32 +65,14 @@ def cage_size(king, queen, black):
     return (abs(cf - queen % 8) + 1) * (abs(cr - queen // 8) + 1)
 
 
-def verify_half_wait_endings(markdown):
-    """Authorize check-push and wait-rule mates only while their adopted
-    ending is written. Since 2026-11-01 check push is FR5/FF5; since
-    2026-11-02 the wait is FR8/FF8."""
-    from explicit_continuations_check import rule_bullets
-    bodies = rule_bullets(markdown)
-    for rule, restart in (('FR5', 'FR1'), ('FF5', 'FF1'), ('FR8', 'FR1'), ('FF8', 'FF1')):
-        ending = ('Then if this move produces mate, we are finished. Otherwise, '
-                  f'after any Black move, continue with {restart}.')
-        assert ending in bodies.get(rule, ''), ('missing adopted wait-mate ending', rule)
-    return True
-
-
 def audit(method):
     source, binary = artifact_identity(method)
-    if method == 'queen-half':
-        verify_half_wait_endings((ROOT/'docs/methods/kqk-half-board-method.md').read_text(encoding='utf-8'))
     explicit_mating_rules = {
         # Knight Follow since 2026-11-25: the corner mate 0.1 (Z1) and the
         # mating rule of phase four (M2, numbered 4.1 since 2026-11-28) may
         # mate; 1.1 and phase two cannot. Since 2026-11-28 the text of 1.2
         # Reach the edge (C2) says its move can be checkmate.
         'queen': {'Z1', 'C2', 'M2'},
-        'queen-push': {'C1', 'A1', 'L1', 'M2'},
-        'queen-half': {'B1', 'FR4', 'FF4', 'FR5', 'FF5', 'FR8', 'FF8'},
-        'queen-quarter': {'B1', 'A1', 'M2'},
     }[method]
     mates, sizes, examples = Counter(), {}, {}
     states = choices = checking = 0
@@ -177,10 +159,9 @@ def witnesses():
     assert 'c7b7 | 0.1 Corner mate' in selected
     fen = 'k7/8/2K5/8/8/8/1Q6/8 w - - 0 1'
     knight = subprocess.check_output(command('queen', 'moves') + [fen], text=True)
-    quarter = subprocess.check_output(command('queen-quarter', 'moves') + [fen], text=True)
-    assert 'b2b7 | 0.1' in knight and 'b2b7 | 2.1' in quarter
+    assert 'b2b7 | 0.1' in knight
     return dict(z2_four_square_mate=dict(fen=c1_fen, move='c7b7', selected=selected.splitlines()),
-                method_difference=dict(fen=fen, knight=knight.splitlines(), quarter=quarter.splitlines()))
+                distant_corner_mate=dict(fen=fen, knight=knight.splitlines()))
 
 
 def main():
@@ -191,7 +172,7 @@ def main():
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     checker = Path(__file__).relative_to(ROOT).as_posix()
     dependencies = (*SOURCE_FILES, checker, 'tools/method_tools.py', 'tools/rule_labels.py',
-                    'tools/checks/explicit_continuations_check.py', 'docs/methods/kqk-half-board-method.md')
+                    'tools/checks/explicit_continuations_check.py')
     for name in dependencies:
         blob = subprocess.check_output(['git', 'show', f'{commit}:{name}'], cwd=ROOT)
         assert blob.replace(b'\r\n', b'\n') == (ROOT / name).read_bytes().replace(b'\r\n', b'\n'), name
@@ -200,7 +181,7 @@ def main():
                   dependency_sha256_lf={name: hashlib.sha256((ROOT/name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
                                         for name in dependencies},
                   methods={})
-    for method in ('queen', 'queen-push', 'queen-half', 'queen-quarter'):
+    for method in ('queen',):
         result['methods'][method] = audit(method)
         print(method, result['methods'][method]['mate_choices_by_rule'], flush=True)
     result['witnesses'] = witnesses()

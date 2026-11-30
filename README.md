@@ -47,8 +47,10 @@ python tools/doc_gates.py
 python tools/live_checks.py
 ```
 
-Release verification also audits the retained variants with `krk_daniel --half-optimized audit` and `kqk_daniel` with `--half audit`, `--quarter audit` and `--knight-push audit`. The [0.8.0 verification record](decisions/release-0.8.0-verification.md) gives the results for that release. The [paper sources](paper/README.md) include instructions for rebuilding the PDF.
+Release verification also audits the retained variant with `krk_daniel --half-optimized audit`. The [0.8.0 verification record](decisions/release-0.8.0-verification.md) gives the results for that release. The [paper sources](paper/README.md) include instructions for rebuilding the PDF.
 
 ## Development records
 
-The [research record index](decisions/README.md) separates evidence for the paper from earlier experiments, frozen methods and editorial work. Three further queen methods, KQK half-board, KQK quarter-board and KQK Knight Push, remain in the repository as [frozen methods](FROZEN.md) without a publication claim. See the [changelog](CHANGELOG.md) for releases and the [active tasks](TASKS.md) for remaining work.
+The [research record index](decisions/README.md) separates evidence for the paper from earlier experiments and editorial work. See the [changelog](CHANGELOG.md) for releases and the [active tasks](TASKS.md) for remaining work.
+
+Three further queen methods, KQK half-board, KQK quarter-board and KQK Knight Push, were developed here without a publication claim. They were frozen on 2026-11-15 and removed on 2026-11-30, so that the repository covers the methods of the paper. Their last complete version is [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0), with their instructions, programs, tests, companions and research records; `FROZEN.md` there describes their state. None of the removed files changed between that release and commit `f25e5488`, the last one before the removal.

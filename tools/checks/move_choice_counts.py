@@ -45,9 +45,6 @@ DOCUMENTS = {
     "krk-half-board-method.md": ("half",),
     "krk-quarter-board-method.md": ("quarter",),
     "kqk-knight-follow-method.md": ("queen",),
-    "kqk-knight-push-method.md": ("queen-push",),
-    "kqk-half-board-method.md": ("queen-half",),
-    "kqk-quarter-board-method.md": ("queen-quarter",),
 }
 
 
@@ -109,9 +106,7 @@ def verify_markers(results):
             title = re.match(r"- \*\*.*?\*\*", block, re.S)
             assert title, (filename, label)
             on_title = block[title.end():].startswith(" *")
-            steps = (2 if filename == "krk-quarter-board-method.md" and label in ("R2", "MR2", "MF2")
-                     or filename == "kqk-quarter-board-method.md" and label == "R5"
-                     else 0)
+            steps = 2 if filename == "krk-quarter-board-method.md" and label in ("R2", "MR2", "MF2") else 0
             if label in case_rules:
                 assert not on_title, (filename, label)
                 numbered = list(re.finditer(
@@ -263,8 +258,7 @@ def main():
     results = {"checker_sha256_lf": hashlib.sha256(
         Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
         "methods": {}}
-    for method in ("half", "half-optimized", "quarter", "queen", "queen-half",
-                   "queen-quarter", "queen-push"):
+    for method in ("half", "half-optimized", "quarter", "queen"):
         result = count_method(method)
         results["methods"][method] = result
         print(method, result["states"], "states; one-move rules:",

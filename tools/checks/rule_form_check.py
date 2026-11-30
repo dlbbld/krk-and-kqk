@@ -8,8 +8,7 @@ supplies a move, so it must be the last rule reached by reading in order:
 the last rule of its group (a phase, subsection or rank/file block), or a
 rule whose next rule is reached only by a continuation that names it.
 The last rule of a phase/direction does not start with "If". A condition the
-player must check must not be disguised as a statement. R4 and Knight Push's
-FR5/FF5 have explicitly approved statements of their guaranteed reached positions.
+player must check must not be disguised as a statement.
 KRK quarter-board 2.4 (B4) is the approved final rule with a necessary "If":
 the player must see whether the rook is on our king's rank or file
 (Daniel, 2026-11-13).
@@ -40,30 +39,17 @@ DOCUMENTS = {
     "KRK half-board": "krk-half-board-method.md",
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KQK knight follow": "kqk-knight-follow-method.md",
-    "KQK knight push": "kqk-knight-push-method.md",
-    "KQK half-board": "kqk-half-board-method.md",
-    "KQK quarter-board": "kqk-quarter-board-method.md",
 }
 
 # Approved preparatory steps before the "If" condition (PROJECT_DNA.md).
 PREPARATORY = {
-    ("KQK half-board", "B1"): "First exclude ",
     ("KRK half-board", "FR5"): "Determine the king approach square anew",
     ("KRK half-board", "FF5"): "Determine the king approach square anew",
     # 3.2 first determines the king shrink targets (Daniel, 2026-11-14).
     ("KRK quarter-board", "R2"): "Determine the king shrink targets from the rook's current square. ",
-    # 3.3 does the same for the queen shrink targets (Daniel, 2026-11-14).
-    ("KQK quarter-board", "R5"): "Determine the queen shrink targets from the queen's current square. ",
-    # 4.2 first names the line from the cage type (Daniel, 2026-10-31).
-    ("KQK knight push", "L2"): "With a one-rank quarter cage, the line is the queen's rank; ",
-    ("KQK quarter-board", "L2"): "With a one-rank quarter cage, the line is the queen's rank; ",
 }
 
-FINAL_STATEMENTS = {
-    ("KQK knight push", "FR5"): "Our king is on the waiting move target. Move our king ",
-    ("KQK knight push", "FF5"): "Our king is on the waiting move target. Move our king ",
-    ("KQK quarter-board", "R4"): "Our king is at king distance one from a queen shrink target. Move our king ",
-}
+FINAL_STATEMENTS = {}
 
 # A final rule whose "If" is a necessary case distinction, not a test of whether
 # the rule applies; it always supplies a move (Daniel, 2026-11-13).
@@ -87,8 +73,6 @@ CONTROL_FINDINGS = {
     "KRK half-board": ["B3", "FF3", "FR3", "Z2"],
     "KRK quarter-board": ["MF1", "MF2", "MR1", "MR2"],
     "KQK knight follow": ["K3"],
-    "KQK half-board": ["B3", "FF2", "FR2"],
-    "KQK quarter-board": ["B3", "R4", "ZB2"],
 }
 
 

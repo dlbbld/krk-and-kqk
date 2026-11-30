@@ -15,9 +15,6 @@ COMPARISON = {
     'krk-half': ('src/krk/half.rs', 'krk_daniel --half'),
     'krk-quarter': ('src/krk/quarter.rs', 'krk_daniel --quarter'),
     'kqk-knight-follow': ('src/kqk/knight_follow.rs', 'kqk_daniel'),
-    'kqk-knight-push': ('src/kqk/knight_push.rs', 'kqk_daniel --knight-push'),
-    'kqk-half': ('src/kqk/half.rs', 'kqk_daniel --half'),
-    'kqk-quarter': ('src/kqk/quarter.rs', 'kqk_daniel --quarter'),
 }
 
 
@@ -107,9 +104,8 @@ Coordinator guide. Give each reviewer only 01-initial.zip, or its two files,
 prompt.md and instructions.md. Do not give this entire directory to a reviewer
 at the initial stage. No AI review or measurement has been run by this export.
 
-Review order for every round: KRK half-board, KRK quarter-board, KQK knight
-approach, KQK half-board, KQK quarter-board. Do not change the method
-instructions during a round.
+Review order for every round: KRK half-board, KRK quarter-board, KQK Knight
+Follow. Do not change the method instructions during a round.
 
 1. Use separate fresh Gemini and Grok contexts and workspaces. Copy the two
    files into a new, empty folder outside every repository and away from

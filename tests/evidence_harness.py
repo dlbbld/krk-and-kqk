@@ -21,7 +21,7 @@ def main():
     # Discover the complete suite so new checker controls are not silently
     # omitted from the documented verification command.
     run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py'])
-    for program, flags in [('krk', ['--half']), ('krk', ['--half-optimized']), ('krk', ['--quarter']), ('kqk', []), ('kqk', ['--half']), ('kqk', ['--quarter']), ('kqk_knight_push', [])]:
+    for program, flags in [('krk', ['--half']), ('krk', ['--half-optimized']), ('krk', ['--quarter']), ('kqk', [])]:
         run([sys.executable, f'tools/{program}_validate.py', *flags, '--graph', '--n', '400'])
     print('Current source checks, rejection controls, full graph replay and sample games passed.')
 

@@ -106,28 +106,6 @@ SPECS = [
          step_notation_note='A number in parentheses identifies the step within its manoeuvre. For example, 3.2(2) is the rook move after the king reaches a shrink target.',
          rule_note='Both main games start unconnected and without a quarter cage. Connect on move 1, step the rook off the shared line on move 2, and build a 24-square cage on move 3. Move 5 shows a direct rook shrink after Black moves away; later moves show the king-and-rook manoeuvre and every other reduction and finishing rule. Game 2 exchanges ranks and files in Game 1. Short entry diagrams cover alternative entries and finishes.',
          phases='Phase 1 connects the pieces; phase 2 builds a cage if needed; phase 3 reduces it to one line; phase 4 builds the target cage; phase 5 mates.'),
-    dict(key='kqk-knight-push', method='knight-push', title='KQK Knight Push',
-         subtitle='Build and shrink the cage. Give the queen room. Finish.',
-         instruction='kqk-knight-push-method.md',
-         opening=('kqk-knight-push-illustrated-interior','An interior queen: why edge and corner preparation are needed'),
-         opening_reason='White starts with Kd4 and Qf6 against Ke2. No safe C1 construction is available: '
-              'Qc3 is blocked by our king on d4, while Qf3 would allow ...Kxf3. The selected line routes the queen '
-              'to an empty edge and then a corner before it can build the first cage.',
-         idea='First the queen and two board edges confine Black. One maximum shrink makes that cage smaller. '
-              'Choose rank or file play from its dimensions and keep the choice. The queen reaches knight distance, or makes the one-line cage by one step; '
-              'our king waits outside the cage when no earlier queen rule supplies a move. Once the cage is one-line, phase four brings the queen to the cage lock square. '
-              'At the final cage, our king approaches the support mating square.',
-         main=[('kqk-knight-push-illustrated-rank', 'Rank play: build the final cage'),
-               ('kqk-knight-push-illustrated-file', 'File play: the reflected construction'),
-               ('kqk-knight-push-illustrated-rank-phase-four', 'Rank play: a one-rank cage, then phase four'),
-               ('kqk-knight-push-illustrated-file-phase-four', 'File play: a one-file cage, then phase four')],
-         extras=[('kqk-knight-push-illustrated-leave-support', '4.4: temporarily leave the support mating square')],
-         overview=[(2, 'Build a cage', 'Black is in the quarter cage; our king is outside.'),
-                   (3, 'Shrink once', 'A1 makes the smallest safe same-corner cage available on this turn.'),
-                   (8, 'Reach the final cage', 'The queen occupies a cage lock square. King support and mate follow.')],
-         scope='These games use the adopted Knight Push method. No experimental waiting-square variation is included. A quarter cage with the queen a knight\'s move from its corner is invalid; ordinary construction uses valid quarter cages.',
-         rule_note='The four main games and the short entry case together illustrate all five phases and all twenty rules.',
-         phases='Phase 1 builds the cage; phase 2 shrinks once; phase 3 selects a direction and creates the one-line cage; phase 4 reaches the final cage; phase 5 brings king support and mates.'),
     dict(key='kqk-knight-follow', method='knight-follow', title='KQK Knight Follow',
          subtitle='Build a cage. Follow at knight distance. Finish.',
          instruction='kqk-knight-follow-method.md',
@@ -166,49 +144,9 @@ SPECS = [
          rule_note='One complete game shows the corner move of 1.3, construction, the move to knight distance, following, inversion from the first rank on move 5, the king move of 3.5 on move 6 and the return to knight distance on move 8. The king then approaches the support mating square with one diagonal step followed by two straight steps. The short entry cases show the corner mate of phase zero, a building move next to both kings, mate on the edge and both continuations after a reply to 1.2, the corner move of 1.4, two examples of rule 2.2, the corner finish, an inversion from an edge file, a following move that enlarges the cage and the walk around the queen of 4.3. The longest-defence game follows.',
          rule_map_note='Every rule has an illustrated occurrence below.',
          phases='Phase 0 mates at once when Black\'s king is in a corner and the queen can move to the square diagonally next to it, guarded by our king; phase 1 builds the quarter cage; phase 2 brings the queen to knight distance; in phase 3, our queen follows Black\'s king at knight distance until the target cage; in phase 4, our king walks towards the support mating square and the queen mates.'),
-    dict(key='kqk-quarter-board', method='queen-quarter', title='KQK quarter-board',
-         subtitle='Build a cage. Shrink it to one line. Lock it and mate.',
-         instruction='kqk-quarter-board-method.md',
-         idea='The queen and two board edges confine Black to a valid quarter cage; our king stays outside it. One queen move shrinks the cage as far as possible. '
-              'Then the queen steps closer one square at a time. When it has no safe step, our king approaches a queen shrink target and steps onto it, and the queen restores a smaller cage on its next move. '
-              'Once the cage is one-line, the queen goes to its cage lock square: that is the final cage, in which Black has two neighbouring edge squares. '
-              'Our king walks to the support mating square and the queen mates on the mating square.',
-         main=[('kqk-quarter-illustrated-shrink', 'Build, shrink and the king-and-queen manoeuvre'),
-               ('kqk-quarter-illustrated-edge', 'Edge and corner preparation, then phase four')],
-         extras=[('kqk-quarter-illustrated-another-corner', '1.4: the queen already stands in a corner'),
-                 ('kqk-quarter-illustrated-keep-support', '3.5: stepping onto the target would stalemate'),
-                 ('kqk-quarter-illustrated-leave-support', '4.4: step off the support mating square for one move')],
-         overview=[(2, 'Build and shrink', 'Black is in the quarter cage; our king is outside it.'),
-                   (7, 'Reach the final cage', 'The queen is on a cage lock square. Black has two squares.'),
-                   (9, 'Support and mate', 'Our king is on the support mating square; the queen mates.')],
-         scope='These games use the KQK quarter-board method as written. A quarter cage with the queen a knight\'s move from its corner is invalid; building and shrinking use valid quarter cages.',
-         rule_note='The two main games show thirteen of the sixteen rules and the second step of 3.3. The short entry cases add 1.4, 3.5 and 4.4.',
-         rule_map_note='Every rule has an illustrated occurrence below. 3.3(2) identifies step 2 of rule 3.3.',
-         phases='Phase 1 builds the quarter cage; phase 2 shrinks it once, as far as possible; phase 3 reduces it to one line; phase 4 reaches the final cage; phase 5 brings king support and mates.'),
-    dict(key='kqk-half-board', method='queen-half', title='KQK half-board',
-         subtitle='Separate the kings. Tighten the cage. Mate at the edge.',
-         instruction='kqk-half-board-method.md',
-         idea='The queen\'s rank or file separates the kings: Black\'s side of it is the half cage. Choose rank play or file play once and keep it. '
-              'The queen tightens the cage whenever it safely can. When Black stands on the line next to the queen\'s line, the queen goes to knight distance from Black\'s king '
-              'and our king walks to the king approach square behind the queen\'s line. A check push or a waiting move then makes Black give way. '
-              'At the edge, a queen check with the kings in opposition is mate.',
-         main=[('kqk-half-illustrated-rank', 'Rank play: push Black back rank by rank'),
-               ('kqk-half-illustrated-file', 'File play: edge and corner preparation first')],
-         extras=[('kqk-half-illustrated-another-corner', '1.4: the queen already stands in a corner'),
-                 ('kqk-half-illustrated-crossing', '2.R2: the tightening square is attacked'),
-                 ('kqk-half-illustrated-diagonal-rank', '2.R3: diagonal check next to a corner'),
-                 ('kqk-half-illustrated-diagonal-file', '2.F3: the same diagonal check in file play'),
-                 ('kqk-half-illustrated-check-push-file', '2.F5: check push in file play')],
-         overview=[(1, 'Build the half cage', 'The queen\'s rank separates the kings. Only a rank cage exists: rank play.'),
-                   (6, 'Tighten the cage', 'Black is confined to one rank behind the queen.'),
-                   (8, 'Mate at the edge', 'Opposition plus the queen check ends the game.')],
-         scope='These games use the KQK half-board method as written and keep the chosen direction. A half cage with Black\'s king in a corner and the queen at knight distance is invalid: Black would have no move.',
-         rule_note='The two main games show phase one\'s first three rules and six of the eight rules in each direction. The short entry cases add 1.4, 2.R2, 2.R3, 2.F3 and 2.F5.',
-         rule_map_note='Every rule has an illustrated occurrence below.',
-         phases='Phase 1 builds a valid half cage. Phase 2 selects and keeps rank or file play, shrinks the half cage and mates.'),
 ]
-QUEEN_METHODS = ('knight-push', 'knight-follow', 'queen-quarter')
-HALF_METHODS = ('half', 'queen-half')
+QUEEN_METHODS = ('knight-follow',)
+HALF_METHODS = ('half',)
 
 
 def load_game(stem):
@@ -265,12 +203,6 @@ def shading(board, method, rule):
             or method == 'half' and get(s) == get(piece)}
 
 
-# Knight Push finishing table: corner -> (cage lock square, support mating square).
-KNIGHT_PUSH_TABLE = {
-    'a8': (('d7', 'b6'), ('b5', 'c7')), 'h8': (('e7', 'g6'), ('g5', 'f7')),
-    'a1': (('d2', 'b3'), ('b4', 'c2')), 'h1': (('e2', 'g3'), ('g4', 'f2')),
-}
-
 # Knight Follow finishing table since 2026-11-23: one support mating square per
 # corner, two diagonal steps from it, for both queen cage lock squares.
 KNIGHT_FOLLOW_TABLE = {
@@ -282,50 +214,19 @@ KNIGHT_FOLLOW_TABLE = {
 def marked_target(board, method, rule, move=None):
     rule = legacy(method, rule)
     king, piece, black = pieces(board)
-    # KRK half-board 2.R6/2.R7 (FR5/FR6) and KQK half-board 2.R7 (FR7): the king approach square.
-    if method == 'half' and rule.endswith(('5','6')) or method == 'queen-half' and rule in ('FR7','FF7'):
+    # KRK half-board 2.R6/2.R7 (FR5/FR6): the king approach square.
+    if method == 'half' and rule.endswith(('5','6')):
         rank=rule.startswith('FR'); along=chess.square_rank if rank else chess.square_file
         cross=chess.square_file if rank else chess.square_rank
         d=1 if along(black)>along(piece) else -1
         a=along(piece)-d;b=cross(black)+(1 if cross(black)<=3 else -1)
         return chess.square(b,a) if rank else chess.square(a,b)
-    if method in ('knight-push','queen-quarter') and rule in ('L3','L4','M1'):
-        # The support mating square of the one-line cage's finishing-table row:
-        # the row whose cage lock square is on the queen's rank (one-rank cage)
-        # or file (one-file cage). The queen's lock square is not marked.
-        block=quarter_block(board,True)
-        if block:
-            squares,corner=block
-            one_rank=len({chess.square_rank(s) for s in squares})==2
-            same=chess.square_rank if one_rank else chess.square_file
-            for lock,support in KNIGHT_PUSH_TABLE[chess.square_name(corner)]:
-                if same(chess.parse_square(lock))==same(piece):
-                    return chess.parse_square(support)
-    if method == 'queen-quarter' and rule in ('R3','R4','R5') and move is not None:
-        # 3.4, 3.5 and 3.3: the queen shrink target our king approaches, keeps
-        # guarding or steps onto. The targets come from the definition.
-        block=quarter_block(board,True)
-        if block:
-            squares,corner=block
-            px,py=coordinate(piece);cx,cy=coordinate(corner)
-            targets=[]
-            if abs(px-cx)>1:targets.append(chess.square(px+(1 if cx>px else -1),py))
-            if abs(py-cy)>1:targets.append(chess.square(px,py+(1 if cy>py else -1)))
-            if rule=='R5':targets=[t for t in targets if t==move.to_square]
-            if rule=='R4':targets=[t for t in targets if chess.square_distance(king,t)==1
-                                   and chess.square_distance(move.to_square,t)==1]
-            if targets:return min(targets,key=lambda t:chess.square_distance(move.to_square,t))
     if method == 'knight-follow' and rule in ('M1', 'M3', 'M4'):
         # Target cage: the queen stands on a queen cage lock square. Mark the
         # support mating square of that row of Knight Follow's own table.
         for rows in KNIGHT_FOLLOW_TABLE.values():
             for lock,support in rows:
                 if chess.parse_square(lock)==piece:return chess.parse_square(support)
-    if method == 'knight-push' and rule in ('FR4','FR5','FF4','FF5'):
-        _,corner=quarter_block(board,True)
-        px,py=coordinate(piece);cx,cy=coordinate(corner)
-        x=px+(1 if px>cx else -1);y=py+(1 if py>cy else -1)
-        if 0<=x<8 and 0<=y<8:return chess.square(x,y)
     if method == 'quarter':
         block=quarter_block(board)
         if rule == 'R2' and move is not None:
@@ -433,9 +334,6 @@ def start_text(board):
 def titles(spec):
     text=(ROOT/'docs/methods'/spec['instruction']).read_text(encoding='utf-8')
     result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
-    if spec['method'] == 'queen-quarter':
-        # Step 2 of the king-and-queen manoeuvre; the controller's title for it.
-        result['3.3(2)'] = 'Restore the quarter cage'
     if spec['method'] == 'quarter':
         # The instructions name each manoeuvre step (2026-11-17).
         result.update({'3.2':'King to shrink target','3.2(2)':'Shrink with rook',
@@ -600,7 +498,7 @@ def draw_card(c,card,x,top,width,image_dir,rule_titles,special=False):
 def build(spec):
     spec = dict(spec)
     show_rule_map = spec['method'] not in ('half', 'quarter', 'knight-follow')
-    for field in ('idea', 'scope', 'rule_note', 'opening_reason'):
+    for field in ('idea', 'scope', 'rule_note'):
         if field in spec: spec[field] = translate(spec[field], spec['method'])
     spec['extras'] = [(stem, translate(label, spec['method']), *shown) for stem, label, *shown in spec['extras']]
     spec['overview'] = [(turn, label, translate(caption, spec['method'])) for turn, label, caption in spec['overview']]
@@ -654,29 +552,11 @@ def build(spec):
     one_move_note=' A one-move entry case shows the position before the mating move.' if any(card['mate'] for card in extras) else ''
     # The quarter-board ring also marks the rook target (4.R1, 4.F1); (Markdown, PDF) wording.
     ring_note=(('A green ring marks the shrink target our king reaches under 3.2 or the attacked target that explains why 3.2 was skipped before 3.4. Soft red rings mark both fixed cage lock squares during one-line cage preparation and before the rook waiting move. Mating diagrams have no target rings.',)*2 if spec['method'] == 'quarter' else
-               ('A green ring marks the target square of the illustrated rule only when that rule names one.',)*2 if spec['method'] == 'queen-quarter' else
                ('A green ring marks the king approach square. On a rook waiting move it shows why the preceding king approach was skipped: our king is already there.',)*2 if spec['method'] == 'half' else
-               ('A green ring marks the king approach square when the illustrated rule uses it.',)*2 if spec['method'] == 'queen-half' else
                ('Once the queen reaches its cage lock square, soft red rings mark that square and the king support mating square. The diagram of a mating move has no target rings, whether it shows the position before or after the move.',)*2 if spec['method'] == 'knight-follow' else
                ('A green ring marks the approach or waiting target only when that rule uses it.',
                 'A green ring marks the king\'s current approach or waiting target when the selected rule uses it.'))
     mate_note=spec['mate_note']+' ' if spec.get('mate_note') else ''
-    opening=None
-    if spec.get('opening'):
-        stem,label=spec['opening'];g=load_game(stem)
-        cards=cards_for(g,stem,spec['method'],rule_titles)[:3]
-        for card in cards:
-            (image_dir/card['image']).write_text(svg_image(card['board'],spec['method'],card['rule'],card['move'],black_reply=card['black_move']),encoding='utf-8')
-        checkpoint=dict(rule='1.1',phase='1',why='The first valid quarter cage now exists at h1. Our king d4 is outside it. The preparation has solved the obstruction; the full PGN continues through the final cage to mate.',
-            san='Qa3+',number=3,board=after_turn(g,3),move=None,mate=False,black=None,
-            image=stem+'-cage.svg',heading='The first cage is built',
-            rule_label='Checkpoint - phase one is complete',position_note='After 3... Kc2; White to move.')
-        (image_dir/checkpoint['image']).write_text(svg_image(checkpoint['board'],spec['method']),encoding='utf-8')
-        opening=(g,stem,label,cards,checkpoint)
-        first=OrderedDict(((card['rule'],card['title']),f'Opening problem, move {card["number"]}') for card in cards)
-        first.update((r,where) for r,where in coverage.items() if r not in first);coverage=first
-        metadata.insert(0,{'file':stem+'.pgn','white_moves':int(g.headers['WhiteMoveCount']),
-            'role':'opening problem; first three moves and resulting cage illustrated'})
     overview=[]
     overview_source=main[spec.get('overview_game',1)-1]
     for i,(turn,label,caption) in enumerate(spec['overview'],1):
@@ -706,18 +586,6 @@ def build(spec):
                 lines += ['#### '+card['heading'],'',f"White plays **{card['san']}**.",'',
                           f"![{label}, step {card['number']}; "+('after checkmate' if card['mate'] else 'White to move')+f"]({rel+card['image']})",'',
                           card['why'],'',('**Checkmate.**' if card['mate'] else f"Black replies **{card['number']}... {card['black']}**."),'']
-    if opening:
-        g,stem,label,cards,checkpoint=opening
-        lines += ['## The opening problem: an interior queen','',spec['opening_reason'],'',
-            'The following three decisions show 1.2, 1.3 and 1.1 in order. The corner move is needed after the selected 1...Kd1 reply; other permitted choices and replies can allow earlier construction. This is not a claim that every 1.2 start must take three moves.','',
-            f'[Download the complete eight-White-move game](../examples/{stem}.pgn)','']
-        for card in cards:
-            lines += [f'### Opening move {card["number"]}: {card["san"]} ({card["rule"]})','',
-                f'![Opening move {card["number"]}; White to move]({rel+card["image"]})','',card['why'],'',
-                f'Black replies **{card["number"]}... {card["black"]}**.','']
-        lines += ['### The resulting first cage','',f'![After 3... Kc2: the first cage]({rel+checkpoint["image"]})','',
-            checkpoint['why'],'',
-            'The important distinction is between a geometric rectangle, a safe construction and a route the queen can actually take. Our own king can obstruct that route. The main games below then illustrate the full rank and file rule lists.','']
     for i,(g,stem,label,cards) in enumerate(main,1):
         lines += [f'## Game {i}: {label}','',start_text(g.board()),'',f'[Download the complete annotated PGN](../examples/{stem}.pgn)','',
                   f'This complete game takes {g.headers["WhiteMoveCount"]} White moves in the main line.','']
@@ -807,15 +675,6 @@ def build(spec):
             x=36+(j%2)*(card_width+22);top=h-125-(j//2)*337
             draw_card(c,card,x,top,card_width,image_dir,rule_titles)
         c.showPage()
-    if opening:
-        g,stem,label,cards,checkpoint=opening
-        page_no+=1;page(c,spec,'The opening problem',page_no)
-        paragraph(c,'An interior queen: the blocked construction',36,h-54,w-72,16,20,bold=True)
-        paragraph(c,'White Kd4, Qf6; Black Ke2. Follow the three decisions, then inspect the resulting cage. The linked PGN continues to mate.',36,h-82,w-72,9.3,12,color=MUTED)
-        for j,card in enumerate([*cards,checkpoint]):
-            x=36+(j%2)*(card_width+22);top=h-119-(j//2)*337
-            draw_card(c,card,x,top,card_width,image_dir,rule_titles)
-        c.showPage()
     for game_no,(g,stem,label,cards) in enumerate(main,1):
         for offset in range(0,len(cards),4):
             group=cards[offset:offset+4]
@@ -892,7 +751,7 @@ def build(spec):
         paragraph(c,'Diagrams: python-chess. Piece artwork: Colin M. L. Burnett; see the artwork credits in docs/methods/illustrated/README.md.',36,y,w-72,8,11,color=MUTED)
         if y<70:raise ValueError(('rule map too tall',spec['key'],y))
     c.save()
-    return {'method':spec['key'],'pdf_pages':page_no,'illustrated_decisions':sum(len(x[3]) for x in main+phase_zero)+len(extras)+(3 if opening else 0),
+    return {'method':spec['key'],'pdf_pages':page_no,'illustrated_decisions':sum(len(x[3]) for x in main+phase_zero)+len(extras),
             'illustrated_rules':[f'{rule} {title}' for rule,title in coverage],'games':metadata,'pdf':pdf_path.relative_to(ROOT).as_posix()}
 
 

@@ -30,7 +30,8 @@ optimal chess distance or average human play.
 | KQK Knight Push | 144,508 / 144,508 | 293,968 | 30 | 13.021673541 |
 
 Only the KQK Knight Follow row differs from release 0.7.0. The three
-non-article queen methods remain [frozen](../FROZEN.md).
+non-article queen methods remain frozen; `FROZEN.md` of this release holds
+their state. They were removed from the repository on 2026-11-30.
 
 ## Fresh technical verification
 

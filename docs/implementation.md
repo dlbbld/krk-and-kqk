@@ -21,8 +21,7 @@ continuation; the rook's temporary cage loss during its two-move manoeuvre
 and waiting-and-mating continuation remains intentional.
 
 The three article methods are KRK half-board, KRK quarter-board and KQK
-Knight Follow. The same library retains the [frozen methods](../FROZEN.md)
-for replay and comparison. The [glossary](glossary.md) records shared terms.
+Knight Follow. The [glossary](glossary.md) records shared terms.
 Each rule's result contains all allowed moves; sorting only gives a stable
 presentation order.
 
@@ -31,9 +30,6 @@ presentation order.
 | [Half-board](methods/krk-half-board-method.md) | [`krk::half::Play`](../src/krk/half.rs) | phase-zero step; phase-one or phase-two continuation; held axis; pending edge-check reply and refusal mate | phase-zero 0.1 and 0.2 with moves 0.1(1)–0.1(3) / 0.2(1)–0.2(3); phase-one 1.1–1.4; phase-two 2.R1–2.R7 / 2.F1–2.F7 (the two moves of the trap mate after 2.R5/2.F5 are labelled 2.R5(1), 2.R5(2) / 2.F5(1), 2.F5(2)) |
 | [Quarter-board](methods/krk-quarter-board-method.md) | [`krk::quarter::Play`](../src/krk/quarter.rs) | mating-task step; pending rook step of 3.2; pending second step of 5.R2/5.F2 | 1.1–1.4, 2.1–2.3, 3.1–3.4 (including step 3.2(2)), 4.R1–4.R4 / 4.F1–4.F4, 5.R1–5.R2 / 5.F1–5.F2 (including steps 5.R2(2) / 5.F2(2)) |
 | [KQK Knight Follow](methods/kqk-knight-follow-method.md) | [`kqk::knight_follow::Play`](../src/kqk/knight_follow.rs) | phase entry; corner mate at the start; knight distance before phase three | 0.1, 1.1–1.4, 2.1–2.2, 3.1–3.5, 4.1–4.4 |
-| [KQK Knight Push (frozen)](methods/kqk-knight-push-method.md) | [`kqk::knight_push::Play`](../src/kqk/knight_push.rs) | phase entry; one-shot shrink; kept rank or file play; 1.1 and 3.R1/3.F1 branches resolved after Black's reply | 1.1–1.3, 2.1, 3.R1–3.R5 / 3.F1–3.F5, 4.1–4.4, 5.1–5.2 |
-| [KQK half-board (frozen)](methods/kqk-half-board-method.md) | [`kqk::half::Play`](../src/kqk/half.rs) | held axis; 1.1 continuation; phase one entered for the knight-square trap | 1.1–1.4, 2.R1–2.R6 / 2.F1–2.F6 |
-| [KQK quarter-board (frozen)](methods/kqk-quarter-board-method.md) | [`kqk::quarter::Play`](../src/kqk/quarter.rs), all phases | Each rule's written continuation; pending queen step of 3.3 | 1.1–1.4, 2.1, 3.1–3.5 (including step 3.3(2)), 4.1–4.4, 5.1–5.2 |
 
 Squares are numbered a1 = 0 through h8 = 63. A move result is the new White
 king square and new rook/queen square. Black's square is unchanged until the
@@ -160,7 +156,7 @@ Black reply, without rechecking phase-three entry.
 
 ## KQK Knight Follow
 
-The queen controllers share rectangle geometry in `kqk::geometry`. Knight Follow uses its own support mating square, two diagonal steps from the corner. The frozen queen methods retain their own finishing tables.
+The queen controller takes its rectangle geometry from `kqk::geometry` and KQK legality from `kqk::position`. Knight Follow uses its own support mating square, two diagonal steps from the corner.
 
 For Knight Follow, initialise `Play::new` once, obtain `play.moves(king, queen, black)`,
 choose an action and call `play.advance(action)` before Black replies.
@@ -243,98 +239,12 @@ rule labels, state memory and measured values as tab-separated records.
 checks the legal starting population and reply completeness, then recomputes
 the maximum fixpoint. Rule fixtures separately check instructed move sets and
 memory. The graph checker verifies the exported choices; instruction alignment
-also depends on those fixtures and review of the six method modules.
+also depends on those fixtures and review of the three method modules.
 
 All executables publish one complete-implementation source identity, covering
 the runtime files listed in `lib.rs`. Python recomputes it from source
 before accepting a producer. Executable SHA-256 headers are observations, not
 proofs of provenance. Theoretical method lengths ignore move-clock draw rules.
-
-## Frozen queen controllers
-
-The queen half-board controller has its own `Play`, `Action` and rule
-selection. It uses KQK legality from `kqk::position`. Geometric axis, separating
-line depth, edge-line tests and rank/file frames live in `board` and are shared
-with the rook controller; neither controller calls the other. The knight follow
-controller also uses the shared corner and empty-edge tests.
-
-Initial axis selection and 1.1's deferred choice follow the same API pattern as
-the rook half-board. 1.1, 2.R1 and 2.F1 exclude knight-distance destinations
-when Black is in a corner, before minimizing depth. 2.R3/2.F3 supply a
-diagonal check only in opposition with Black next to a corner on the board
-edge and the queen two squares diagonally inward from that corner. The
-existing half cage and opposition geometry already forces that distance.
-2.R4/2.F4 supply the straight check; 2.R5/2.F5 approach the king square and
-2.R6/2.F6 wait. No general stalemate or king-move
-exclusion is used. Phase zero was removed on 2026-10-27
-([record](../decisions/kqk-no-phase-zero-2026-10-27.md)); when the queen is a knight's move from a corner with Black's
-king in or next to it, `Play::new` starts in phase one (`Phase::Build`) even
-if a half cage exists. 1.1 also excludes knight-distance destinations relative
-to any corner one square from Black, including diagonal neighbours, before
-minimising depth. 1.1 explicitly ends a mating move; otherwise it proceeds to phase two after Black's reply.
-`Play::ordinary` and
-`allowed_moves` inspect ordinary rules directly and therefore assume an
-ordinary continuation; use `Play::new` for legal starts and preserve its state.
-
-Knight-distance and corner-opposition geometry live in `board`; immediate
-mate enumeration lives in `kqk::position`. Both queen controllers use these
-mechanics directly and keep their own priorities and continuations.
-The former evade rules are removed. Rank and file rules are numbered
-consecutively from 1 to 6. The CLI selector is
-`kqk_daniel --half`; the knight follow default is preserved. `kqk_validate.py --half`
-and `kqk_pgn.py --half` select the same new method in the Python tools.
-
-The queen quarter-board controller, `kqk::quarter::Play`, implements
-every phase since 2026-10-17 and is selected by `kqk_daniel --quarter`;
-`kqk_validate.py --quarter` and `kqk_pgn.py --quarter` select it in the
-Python tools. It
-remembers each rule's written continuation: proceed to a phase with entry
-checks, 1.2's conditional quarter cage exit, continue with 1.1, 3.1, 4.1 or 5.1,
-and 3.1's final-cage exit after Black's reply. Where the text supplies no move
-it supplies none. Phase zero B was removed on 2026-10-27; with the queen a
-knight's move from Black's corner and no corner opposition, phase one builds
-the quarter cage.
-`tools/checks/kqk_quarter_document_model.py` models the text independently
-and compares every state; see the [complete verification](../decisions/kqk-quarter-complete.md).
-The earlier [full written-method test](../decisions/kqk-quarter-full-method.md)
-checks the complete sequence independently, including threefold repetition
-on either turn. Its scoped Rust comparison preceded the complete controller.
-The module's phase functions implement 2.1's maximum queen shrink and
-merged phase three's 3.1–3.5. 3.1 creates the smallest one-line quarter cage available
-with one queen step along its rank, file or diagonal;
-3.2, 3.4 and 3.5 return to 3.1 after Black's reply. Rule 3.3 first moves
-our king onto a queen shrink target, except into opposition with Black on an
-edge, and remembers the compulsory guarded rank/file queen restoration. Its
-second step is labelled 3.3(2). The restoring queen move determines whether
-to proceed to phase four or restart 3.1 after Black replies; there is no
-intervening cage or phase-entry check. Queen shrink targets include dimensions
-of two, and 3.5 keeps support for the same target when the manoeuvre is
-unavailable. 3.4 uses ordinary king distance to the nearest target, with legal
-outside king moves checked separately. Phase three has both queen shrink targets, so this gives the same
-nearest distance as the former calculation of a route outside the quarter cage. The exporter in
-`examples/kqk_quarter_reduction.rs` and independent checker
-`tools/checks/kqk_quarter_merged_check.py` compare every permitted choice and
-Black reply, including all tied diagonal 2.1 moves. They check termination
-separately from move availability. The reduction-check entry point delegates
-to this current checker; its older selector remains a historical research model.
-Output under `target/` is provisional working-tree data, not permanent evidence
-for a committed adopted build. The old F-phase checker and removal experiment
-retain the superseded model for research; they do not validate the current rules.
-Phases four and five are implemented and exported by
-`examples/kqk_quarter_finish.rs`. The current instruction comparison uses
-`tools/checks/kqk_quarter_document_model.py`; the older
-`tools/checks/kqk_quarter_finish_check.py` retains historical boundary wording
-and mating labels and does not validate the current instructions.
-The scope is every legal one-line quarter cage, including all eight finishing rows
-and all tied king destinations. Blocks with the queen a knight's move from
-their corner are not quarter cages; at startup, phase one handles them. 4.1/4.2
-retain the one-line quarter cage with the same corner. The controller's coordinate
-boundary checks express this condition on reached play. 4.3
-uses the closest available outside destination and retains its step-away
-case when our king already occupies the support mating square.
-The instructions remove the king-queen connection requirement. The obsolete
-connected-piece controller, its
-method-specific checkers and tests have been removed. Queen `--quarter` selects the complete unconnected method.
 
 ## Verification history
 

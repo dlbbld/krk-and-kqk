@@ -1,7 +1,0 @@
-{
-  "result_sha256_raw": "da92edb00c6c8684f6384af3f8c641a5f0bca49337631176d56daf27290b502e",
-  "result_bytes": 2134,
-  "checker_sha256_raw": "bb704193a11db90a9a8422c0f0455c66fc44d8a4ae403292e782a5bdaf53d40e",
-  "claim": "Sample chess-mechanics replay only, not method completeness or exhaustive measurement",
-  "prior_helper_failures": "v1/v2 source retained; original failed command output was returned by the tool but not saved as standalone stdout/stderr; do not claim a reconstructed original log"
-}

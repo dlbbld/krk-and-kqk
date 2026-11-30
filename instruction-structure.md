@@ -17,7 +17,7 @@ The king shrink targets are determined at phase level before checking 3.2-3.4.
 
 ## Rule identifiers
 
-Since 2026-10-30, all six methods use phase.rule numbers, with R/F for
+Since 2026-10-30, the methods use phase.rule numbers, with R/F for
 rank/file branches. Descriptive titles carry the meaning; the number locates
 the rule. Existing zero rules retain zero. A committed second step is a step
 of its parent rule, not a new rule. See the [convention and former-label
@@ -72,10 +72,10 @@ forms:
   must check.
 - **Unconditional:** the rule gives the move: “Move the queen to another
   corner …”. A final rule may first state the guaranteed position when that
-  identifies its target: Knight Push 3.R5/3.F5 state “Our king is on the waiting move target”;
-  KQK quarter-board 3.5 states “Our king is at king distance one from a queen
-  shrink target”. These are statements, not conditions for the player to
-  check. Such a rule always supplies a move, so reading in order stops there.
+  identifies its target. That is a statement, not a condition for the player
+  to check. No rule of the three methods uses it at present; the rules that
+  did belonged to queen methods removed on 2026-11-30. An unconditional rule
+  always supplies a move, so reading in order stops there.
 
 An unconditional rule must be the last rule that can be reached by reading
 in order. That is the last rule of a phase or of a selected direction, or a
@@ -94,12 +94,11 @@ exception now.
 
 Do not disguise a condition the player must check as a fact before a colon or
 as a separate sentence, as in “The queen is not in a corner: move it to a
-corner”. The final-rule statements approved above describe a position already
+corner”. A final-rule statement describes a position already
 guaranteed by reaching that rule. A preparatory step that the condition
-needs may come first, as in KQK half-board 1.1's exclusion, KRK half-board
-2.R6's “Determine the king approach square anew” or KQK
-quarter-board 3.3's “Determine the queen shrink targets from the queen's
-current square”; the condition that follows still starts with “If”.
+needs may come first, as in KRK half-board
+2.R6's “Determine the king approach square anew”; the condition that
+follows still starts with “If”.
 
 ## Examples: KRK quarter-board
 

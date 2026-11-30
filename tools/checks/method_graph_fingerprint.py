@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import METHODS, SOURCE_FILES, artifact_identity, command
 
-METHOD_KEYS = ('half', 'half-optimized', 'quarter', 'queen', 'queen-half', 'queen-quarter')
+METHOD_KEYS = ('half', 'half-optimized', 'quarter', 'queen')
 
 
 def fingerprint(method, label_renames):

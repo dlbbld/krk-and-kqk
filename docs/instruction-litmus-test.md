@@ -70,7 +70,7 @@ Bound reusable caches if needed; verify eviction leaves outcomes and flags
 unchanged. Coordinator execution or metadata completion must be labelled as
 such, separately from the reviewer's assessment.
 
-## Prepare the six packets
+## Prepare the three packets
 
 Run from the repository root, using a new output directory:
 
@@ -81,16 +81,13 @@ python -X utf8 tools/make_instruction_litmus.py --output target/instruction-litm
 The exporter takes an exact committed version, defaulting to HEAD. It refuses
 uncommitted instruction changes and existing output directories. `--ref` can
 select a retained older commit for a separate run. It produces one convenient
-`six-method-litmus.zip`, a coordinator manifest and six pairs of files:
+`three-method-litmus.zip`, a coordinator manifest and three pairs of files:
 
 | Method | Initial packet | Later request |
 | --- | --- | --- |
 | KRK half-board | `krk-half/01-initial.zip` | `krk-half/02-measure.md` |
 | KRK quarter-board | `krk-quarter/01-initial.zip` | `krk-quarter/02-measure.md` |
 | KQK knight follow | `kqk-knight-follow/01-initial.zip` | `kqk-knight-follow/02-measure.md` |
-| KQK half-board | `kqk-half/01-initial.zip` | `kqk-half/02-measure.md` |
-| KQK quarter-board | `kqk-quarter/01-initial.zip` | `kqk-quarter/02-measure.md` |
-| KQK knight push (development) | `kqk-knight-push/01-initial.zip` | `kqk-knight-push/02-measure.md` |
 
 The comparison stage must also save `comparison-states.jsonl` and
 `comparison-summary.json`, so an equivalence verdict can be checked from
@@ -100,15 +97,13 @@ claimed complete equivalence from per-start line lengths alone. KRK
 half-board's comparison stage ran before the change.
 
 Review the methods in this order, which Daniel set on 2026-10-23 for every
-round: KRK half-board, KRK quarter-board, KQK knight follow, KQK
-half-board, KQK quarter-board. Do not change the method instructions
-while a round is running.
+round: KRK half-board, KRK quarter-board, KQK knight follow. Do not change
+the method instructions while a round is running.
 
-Knight Push is a development method outside that ordered round. Review it
-on its own, as a standalone review that adds nothing to the round's method
-list or order. Build its staged packet from a committed version with
-`python tools/prepare_independent_review.py --method kqk-knight-push --date YYYY-MM-DD --output <new directory>`,
-or use its pair from the six-method export.
+To review one method on its own, build its staged packet from a committed
+version with
+`python tools/prepare_independent_review.py --method kqk-knight-follow --date YYYY-MM-DD --output <new directory>`,
+or use its pair from the three-method export.
 
 Only give the chosen initial packet to the reviewer. It contains the
 [implementation request](litmus/01-implement.md) and definitions plus playing
@@ -175,7 +170,7 @@ figures must be labelled with their denominator. Report overlapping failure
 categories separately. Draw checks include actual board-history repetition
 and the fifty-move limit, starting with half-move clock zero.
 
-The generated `comparison.md` starts with six pending rows. Fill it only
+The generated `comparison.md` starts with three pending rows. Fill it only
 from independent reports, never from existing project measurements. Retain
 lasting inputs, code, reports and transcripts under `decisions/evidence/`
 with a dated record under `decisions/`, naming the model, access scope and

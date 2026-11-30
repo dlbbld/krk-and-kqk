@@ -1,9 +1,0 @@
-cargo 1.96.1 (356927216 2026-06-26)
-   Compiling krk-and-kqk v0.3.0 (C:\temp\agy-kqk-half-board\author-workspace)
-    Finished `release` profile [optimized] target(s) in 24.27s
-cb118d80c3a47924
-KQK half-board: 144508/144508 legal starting positions mate under every allowed choice and reply
-reachable position-and-method states: 202836
-mean longest line over mating starts: 19.258144878 White moves
-longest line: 47 White moves; failing starts: 0
-longest start: 8/8/8/8/8/7Q/2k5/K7 w - - 0 1

@@ -56,10 +56,6 @@ CONTROL_FINDINGS = {
     "krk-half": ["available", "guarded", "king_distance"],
     "krk-quarter": ["available", "empty_edge"],
     "kqk-knight-follow": ["size"],
-    # Depth counts as unused in the old text only because its old "Tightening a
-    # half cage" definition no longer matches the renamed glossary entry.
-    "kqk-half": ["depth", "guarded"],
-    "kqk-quarter": [],
 }
 
 

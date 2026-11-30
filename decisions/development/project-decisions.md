@@ -5,6 +5,12 @@ log was the file `PROJECT_DNA.md`; records that name `PROJECT_DNA.md` for a
 detailed decision mean this log. The short [project direction](../../PROJECT_DNA.md)
 now carries the standing summary.
 
+KQK half-board, KQK quarter-board and KQK Knight Push were removed from the
+repository on 2026-11-30. Their decisions stay in this log as history. The
+records those entries cite were removed with the methods and are named here
+without a link; they are kept in
+[release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
+
 ## Knight Follow corner finish and edge step, 2026-11-30
 
 Daniel adopted both Knight Follow wording suggestions from the
@@ -680,7 +686,7 @@ mate-ending finding for KQK half-board 2.R6/2.F6. Daniel subsequently gave
 explicit agreement on 2026-11-01: if the waiting move produces mate, we are
 finished; otherwise continue with 2.R1 (2.F1 in file play) after Black replies.
 This adopts the written ending and changes no permitted move or controller.
-The [adoption follow-up](../kqk-half-wait-mate-ending-2026-11-01.md)
+The adoption follow-up
 records the successful terminal and continuation reruns and closes C1. All three
 technical preparation stages are complete. The independent AI review remains
 a later step.
@@ -805,7 +811,7 @@ On 2026-11-15 Daniel froze KQK half-board, KQK quarter-board and KQK Knight
 Push, the three methods outside the article scope, so that his time goes to
 the three article methods. He first had each brought to a complete state:
 a companion for every method, and anything else that was missing, such as
-tests. The [freeze record](../../FROZEN.md) holds that state, the meaning of
+tests. The freeze record holds that state, the meaning of
 frozen and the parked tasks.
 
 Until the article is submitted, start no new task, review or wording work
@@ -1130,7 +1136,7 @@ restrict the first rule to the held playing direction's cage orientation.
 Other rules, priorities and continuations are unchanged. The former generic
 one-line rule sometimes chose the opposite orientation, so this is a requested
 restriction of permitted moves, rather than a vocabulary-only equivalence.
-The [verification record](../knight-push-specific-orientation-2026-10-28.md)
+The verification record
 confirms all 144,508 starts still mate, maximum 30 White moves, with mean
 longest game 12.989869073, document alignment and no third board visit.
 
@@ -1194,7 +1200,7 @@ On 2026-10-17 Daniel asked for the controller to cover every phase and for
 any other missing code. `kqk::quarter::Play` now implements phases zero to
 five with each rule's written continuation; where the text supplies no move it
 supplies none. The complete method mates from every legal start within 36
-White moves; see the [complete verification](../kqk-quarter-complete.md).
+White moves; see the complete verification.
 Simplifications measured there (dropping Z2 or phase two, an explicit B2
 exit, the forbidden-cage wording) are proposals for Daniel's decision.
 
@@ -1220,7 +1226,7 @@ Black's reply; otherwise restart 3.1. The former approach and same-target
 support rules are now 3.4 and 3.5 and remain the fallbacks. Keep queen shrink
 target as the adopted term. Do not add a separate corner-pattern or general
 stalemate check. All permitted choices and replies were measured in the
-[research and adoption record](../kqk-quarter-king-target-2026-10-31.md).
+research and adoption record.
 The tested maximum is 30 White moves; record the adopted build's verification
 against its exact committed source before treating that bound as new evidence.
 
@@ -1286,7 +1292,7 @@ and change the cage's corner.
 ## KQK Knight Push: one-line cages continue in a new phase four
 
 On 2026-10-30 Daniel adopted the Knight Push change in
-[the specification](../kqk-knight-push-phase-four-specification-2026-10-30.md):
+the specification:
 1.1 proceeds to phase four with a queen one-line quarter cage, otherwise to
 phase two; phase three ("create the queen one-line quarter cage") is entered
 only without one; 3.R1/3.F1 reach knight distance and, when not final, send a
@@ -1314,7 +1320,7 @@ proceed to phase four if there is a queen one-line quarter cage; otherwise
 proceed to phase two as before. The one-line cage is the goal, so reaching it
 switches directly to the one-line instructions. All starts still mate within
 37 White moves; see
-[the decision record](../kqk-quarter-1-1-one-line-2026-10-30.md).
+the decision record.
 The same idea for KQK Knight Push (a new phase four, mate becoming phase
 five) is a separate, not yet adopted step.
 
@@ -1359,7 +1365,7 @@ dimensions, so this gives the largest one-square shrink without asking the
 player to compare cage sizes. He explicitly declined wording it as "make the
 smallest valid quarter cage". This supersedes, for 3.2 only, the
 orthogonal-shrink statements above; 2.1 and 3.1 already allowed diagonals.
-See the [adoption record](../kqk-quarter-diagonal-priority-2026-10-31.md).
+See the adoption record.
 
 Daniel also approved two phase-five corrections on 2026-10-17. L1 and L2
 must not move the queen past Black's rank or file. Landing on that line
@@ -1405,7 +1411,7 @@ continuation remain. No separate no-crossing condition is needed: a one-square
 move cannot cross Black's rank or file without landing on it, which would not
 create a cage. The earlier experiment remains a historical measurement of
 the proposal before adoption.
-The [adopted-version verification](../kqk-quarter-one-step-r1-adopted.md)
+The adopted-version verification
 passes all 144,508 legal starts, maximum 37 White moves, including a separate
 threefold-history check. This supersedes the earlier 36-move bound for the
 unrestricted R1 version.
@@ -1472,14 +1478,14 @@ into the KQK half-board method itself, replacing the earlier method instead of
 keeping both, step by step. Step one adopts **2.R5/2.F5 Check push** with the
 1.1 corner exclusion; king approach and wait become 2.R6/2.F6 and 2.R7/2.F7.
 All starts mate, maximum 31 White moves. See the
-[record](../kqk-half-check-push-2026-11-01.md). On 2026-11-02 Daniel
+record. On 2026-11-02 Daniel
 approved step two: 2.R1/2.F1 prefer knight distance from Black among squares
 that tighten equally far (maximum 31, mean 13.755;
-[record](../kqk-half-knight-tightening-2026-11-02.md)). The same day
+record). The same day
 he approved step three: new 2.R6/2.F6 move the queen along its line to knight
 distance from Black under the board pattern, before king approach (now
 2.R7/2.F7) and the wait (now 2.R8/2.F8); maximum 26, mean 11.771
-([record](../kqk-half-knight-queen-move-2026-11-02.md)). The experiment
+(record). The experiment
 file `src/kqk/half_check.rs` remains for comparison.
 
 ## KQK half-board: crossing tightening and close wait
@@ -1491,7 +1497,7 @@ on our king's side when one king's line lies between the queen and the other
 king. He approved the corner exclusion from 1.1 for the new wait after the
 measurement showed stalemates without it. He intends to change the method
 further, because he does not want the queen to run away in the remaining
-ordinary waits. See the [record](../kqk-half-crossing-close-wait-2026-10-31.md).
+ordinary waits. See the record.
 The same day he replaced the edge wait after the corner exclusion with a move
 one file (rank) further, when the queen is not already there (Kc6/Qe7 against
 Kb8: Qd7, not Qh7).
@@ -1885,7 +1891,7 @@ ZB5 "Create the final cage after the king step", then ZB6 "Reach the
 support mating square" and ZB7 "Mate". ZB1, ZB3 and ZB5 continue with ZB6.
 This removes the backward ZB4 → ZB3 continuation. Play is unchanged: the
 graph is identical apart from labels. See
-[the change record](../kqk-half-zb-forward-2026-10-27.md).
+the change record.
 
 On 2026-10-27 Daniel split KQK quarter-board L3 into L3 (king not on the
 support mating square) and L4 (king on it), and added "even if it is not
@@ -1946,7 +1952,7 @@ distance one from it." All 144,508 starts mate; the longest line stays 47.
 448 starts take 1 to 13 more White moves (at most 19). Without the new entry,
 368 starts would not mate. The method no longer uses queen quarter cages or
 the finishing table. See
-[the change record](../kqk-half-no-zero-b-2026-10-27.md).
+the change record.
 
 On 2026-10-27 Daniel removed phase zero B from the KQK quarter-board method.
 Phase zero A (corner opposition) remains. With the queen a knight's move from
@@ -1955,7 +1961,7 @@ Black's corner, there is no queen quarter cage, so phase one builds one. All
 former phase-zero-B starts take 1 to 5 more White moves (at most 12). B1 can
 now mate (for example Kc2/Qb3 against Ka1, Qb2#); on Daniel's agreement it
 ends with "Then if this move produces mate, we are finished." See
-[the change record](../kqk-quarter-no-zero-b-2026-10-27.md).
+the change record.
 
 On 2026-10-23 Daniel approved splitting KQK half-board and quarter-board
 startup into phase zero A, "corner opposition", followed by phase zero B,
@@ -2018,7 +2024,7 @@ The shared instruction-reading paragraph is location-neutral so named
 rules can also belong to a procedure: continue at the named rule without
 rechecking a phase entry, and scan forward as before. Keep this same wording
 in all five methods. The adoption and evidence are in
-[the external corner-finish record](../kqk-half-external-corner-finish.md).
+the external corner-finish record.
 
 On 2026-10-23 Daniel accepted Claude Code's D1–D3 and W1–W15 review
 findings after the common phase-zero form was adopted. The rook quarter-board
@@ -2551,13 +2557,13 @@ on an unattacked square. There is no king-step preparation rule in this
 half-board proposal. Check every permitted choice and Black reply, including
 whether B3 is necessary and whether exceptional starts remain. This specifies
 the current phase-one investigation, not adoption of a complete queen method.
-The [B1--B3 check](../kqk-half-build.md) verifies that this phase reaches
+The B1--B3 check verifies that this phase reaches
 a safe cage or checkmate from every uncaged start within three White moves,
 with every permitted choice and Black reply retained. Deleting B3 or replacing
 it with unrestricted repeated edge-line moves loses that guarantee. This result
 does not yet settle phase zero or any play after the cage is built.
 
-At Daniel's subsequent request, the [phase-zero investigation](../kqk-half-no-quick.md)
+At Daniel's subsequent request, the phase-zero investigation
 checks the ordinary queen draft without a startup override. All 48 queen
 positions matching the rook's startup shapes, and all 376 corner-opposition
 starts, mate under every permitted continuation within nine White moves.
@@ -2576,7 +2582,7 @@ new fallback rule or general mate search. In particular, if king approach has
 no nonstalemating candidate, test the existing waiting rule next. Keep this
 experimental global exclusion distinct from the earlier B1-only investigation,
 and defer the final human-facing treatment of stalemate until later discussion.
-The [global-exclusion check](../kqk-half-no-stalemate.md) finds no move
+The global-exclusion check finds no move
 gaps in all 153,804 position-and-axis states. Every one of the 144,508 legal
 starts mates under every permitted choice and reply, with maximum 47 White
 moves. Filtering must precede depth minimization and rule selection: FR1/FF1
@@ -2600,7 +2606,7 @@ two rules, preserve the remaining rule numbers, and count every remaining
 playing rule and the S1--S3 axis selections over the complete legal-start graph.
 Verify that permitted choices and continuations are unchanged. The earlier
 retention decision describes the baseline, not the current instructions.
-The [removal check](../kqk-half-remove-evade.md) records an identical
+The removal check records an identical
 complete graph after removal and positive use counts for every remaining rule.
 
 On 2026-10-14 Daniel directed that both the KQK half-board and quarter-board
@@ -2641,7 +2647,7 @@ corner/knight-distance startup finish. Test a one-square queen shift along the
 near-edge rank or file (Qc7-d7 or Qb6-b5 against Ka8), followed by the king
 approach and queen mate. This is research, not authorization to remove the
 implemented restrictions before a complete replacement is checked. The
-[corner-finish investigation](../kqk-half-corner-finish.md) finds 448 of
+corner-finish investigation finds 448 of
 472 startup entries immediately suitable for the existing finish, but also
 occupied destinations, stalemating shifts and king-on-wall entries. Ordinary
 play can reach the same corner pattern after Black replies, so a startup-only
@@ -2662,7 +2668,7 @@ the earlier illegal/stalemating queen shifts and later-phase entry routes.
 
 Daniel next proposed avoiding a corner-knight queen post when giving the
 opposition check on a penultimate rank/file. The
-[checking-post follow-up](../kqk-half-corner-finish.md#follow-up-avoid-the-knight-post-when-giving-the-opposition-check)
+checking-post follow-up
 verifies availability within the half-board FR4/FF4 conditions: if the ordinary
 checking post is knight-distant from a corner, the diagonal checking square
 one step farther from Black is always legal, unattacked and not knight-distant
@@ -2686,7 +2692,7 @@ king steps outside the corner rectangle. The production controller remains
 independent of the cage-knight controller; extract shared corner-opposition
 and mate enumeration mechanics and regression-check every affected method.
 
-The [complete local-corner verification](../kqk-half-local-corner-finish.md)
+The complete local-corner verification
 finds that this replacement mates from all 144,508 legal starts under every
 allowed choice and reply, with maximum 47 White moves. Initial opposition
 starts mate in one, ordinary shifts within nine White moves, and blocked
@@ -2746,9 +2752,9 @@ destinations at knight distance from a corner when Black is one square from
 that corner along a rank, file or diagonal. Apply exclusions before choosing
 each axis's smallest cage. B1 always proceeds to phase two after Black's
 reply; remove its return to phase zero. Phase zero is used only at startup.
-The [isolated experiments](../kqk-half-forward-b1.md) retain the
+The isolated experiments retain the
 edge-only failure and the approved all-neighbours variant before adoption.
-The [adopted-version verification](../kqk-half-forward-b1-adopted.md)
+The adopted-version verification
 records the exact committed instructions and implementation.
 
 On 2026-10-24, after round-two review, Daniel approved rewording KRK
@@ -3035,7 +3041,7 @@ general check either, for example "at each turn, look at what is already
 achieved". The queen quarter-board proposal's general stalemate prohibition
 remains scheduled for replacement. For the queen half-board, Daniel authorized
 the single corner-specific geometric condition recorded above on 2026-10-15;
-the [adoption record](../kqk-half-corner-condition.md) gives its evidence.
+the adoption record gives its evidence.
 Verify every continuation against the complete graph with
 `tools/checks/explicit_continuations_check.py` after any rule change. The
 [explicit-continuations record](../explicit-continuations.md) lists the

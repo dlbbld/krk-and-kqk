@@ -2,16 +2,12 @@
 """Run every current method checker against the built controllers.
 
 Part of the release verification commands in README.md. Build first with
-`cargo build --release --bins`. The script exports all seven complete graphs
+`cargo build --release --bins`. The script exports all four complete graphs
 into target/live/graphs/, then runs:
 
-- the document models and pairings: KQK knight follow, KQK quarter-board
-  and KRK quarter-board;
+- the document model and pairing: KQK knight follow and KRK quarter-board;
 - continuation texts, rule forms (If-conditions), move-choice markers,
-  finishing tables, Knight Push's own finishing detector on every legal start
-  with its geometry and board-symmetry audit, queen terminal
-  choices, the KQK quarter-board L1 replay and the KQK half-board corner
-  alignment;
+  the finishing table and queen terminal choices;
 - the optional KRK half-board optimization replay and all example games;
 - per method: exit states, skipped conditions, and third-occurrence board
   history for both turns.
@@ -49,10 +45,7 @@ METHODS = {  # name: (binary, selector); names follow exit_state_check.py
     "krk-half": ("krk_daniel", "--half"),
     "krk-half-optimized": ("krk_daniel", "--half-optimized"),
     "krk-quarter": ("krk_daniel", "--quarter"),
-    "kqk-half": ("kqk_daniel", "--half"),
-    "kqk-quarter": ("kqk_daniel", "--quarter"),
     "kqk-knight-follow": ("kqk_daniel", "--knight-follow"),
-    "kqk-knight-push": ("kqk_daniel", "--knight-push"),
 }
 DOCUMENTED = [m for m in METHODS if m != "krk-half-optimized"]  # exit-state scope
 
@@ -62,22 +55,13 @@ def checker_commands(run_dir):
     out = lambda name: str(run_dir / f"{name}.json")
     commands = [
         ("knight-document-model", [PY, c + "kqk_knight_document_model.py", "--binary-dir", str(BIN), "--output", out("knight-document-model")]),
-        ("knight-push-document-model", [PY, c + "kqk_knight_push_document_model.py", "--binary-dir", str(BIN), "--output", out("knight-push-document-model")]),
-        ("kqk-quarter-document-model", [PY, c + "kqk_quarter_document_model.py", "--binary-dir", str(BIN), "--output", out("kqk-quarter-document-model")]),
-        ("kqk-half-document-model", [PY, c + "kqk_half_document_model.py", "--graph", str(GRAPHS / "kqk-half.tsv"),
-                                     "--output", out("kqk-half-document-model")]),
         ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
         ("continuations", [PY, c + "explicit_continuations_check.py", "--binary-dir", str(BIN)]),
         ("rule-forms", [PY, c + "rule_form_check.py", "--output", out("rule-forms")]),
         ("unused-definitions", [PY, c + "unused_definition_check.py", "--output", out("unused-definitions")]),
         ("move-choice-markers", [PY, c + "move_choice_counts.py", "--output", out("move-choice-markers")]),
         ("finishing-tables", [PY, c + "kqk_final_cage_table_check.py", "--output", out("finishing-tables")]),
-        ("knight-push-finishing-and-symmetry", [PY, c + "knight_push_review_check.py",
-                                                "--graph", str(GRAPHS / "kqk-knight-push.tsv"),
-                                                "--binary-dir", str(BIN),
-                                                "--output", out("knight-push-finishing-and-symmetry")]),
         ("queen-terminal-choices", [PY, c + "kqk_terminal_choices_check.py", "--output", out("queen-terminal-choices")]),
-        ("kqk-quarter-l1-replay", [PY, c + "kqk_quarter_l1_check.py", "--output", out("kqk-quarter-l1-replay")]),
         ("krk-half-optional-optimization", [PY, c + "krk_half_optional_optimization_check.py", "--output", out("krk-half-optional-optimization")]),
         ("example-games", [PY, c + "example_games_check.py", "--binary-dir", str(BIN), "--output", out("example-games")]),
     ]

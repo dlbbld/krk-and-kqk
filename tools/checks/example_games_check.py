@@ -5,8 +5,8 @@ Each PGN in docs/methods/examples must start at a legal start of its method,
 every White move must be a move the method permits in the reached state
 (method memory included), every Black reply must be legal, and the game must
 end in the method's own mate. Illustrated games' rule tags must match the
-selecting rule, too. The method is taken from the file name: krk-quarter, kqk-half,
-kqk-quarter, kqk-knight-push and kqk-knight-follow games use those methods; fr0/ff0 games with the optional KRK
+selecting rule, too. The method is taken from the file name: krk-quarter and
+kqk-knight-follow games use those methods; fr0/ff0 games with the optional KRK
 half-board optimization, except "decline" games that show the core method;
 all other games use KRK half-board.
 
@@ -29,9 +29,6 @@ SELECTORS = {
     "krk-half": ("krk_daniel", ["--half"]),
     "krk-half-optimized": ("krk_daniel", ["--half-optimized"]),
     "krk-quarter": ("krk_daniel", ["--quarter"]),
-    "kqk-half": ("kqk_daniel", ["--half"]),
-    "kqk-quarter": ("kqk_daniel", ["--quarter"]),
-    "kqk-knight-push": ("kqk_daniel", ["--knight-push"]),
     "kqk-knight-follow": ("kqk_daniel", ["--knight-follow"]),
 }
 
@@ -39,12 +36,6 @@ SELECTORS = {
 def method_of(name):
     if name.startswith("krk-quarter"):
         return "krk-quarter"
-    if name.startswith("kqk-half"):
-        return "kqk-half"
-    if name.startswith("kqk-quarter"):
-        return "kqk-quarter"
-    if name.startswith("kqk-knight-push"):
-        return "kqk-knight-push"
     if name.startswith("kqk-knight-follow"):
         return "kqk-knight-follow"
     if name.startswith(("fr0", "ff0")) and "decline" not in name:

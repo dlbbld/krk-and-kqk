@@ -11,7 +11,7 @@ from method_tools import artifact_identity, build_game, checked_run, command, po
 def starts(method, count):
     randomizer = random.Random(0)
     seen = set()
-    piece = chess.QUEEN if method in ('queen', 'queen-push', 'queen-half', 'queen-quarter') else chess.ROOK
+    piece = chess.QUEEN if method == 'queen' else chess.ROOK
     while len(seen) < count:
         king, queen, black = randomizer.sample(range(64), 3)
         board = chess.Board(None)
@@ -34,15 +34,11 @@ def run(default):
     parser.add_argument('--n', type=int, default=400)
     parser.add_argument('--graph', action='store_true', help='check every exported state, choice and reply')
     args = parser.parse_args()
-    if default == 'queen-push' and any((args.half, args.half_optimized, args.quarter)):
-        parser.error('the Knight Push validator selects only Knight Push')
     if args.n < 1 or args.n > 144508:
         parser.error('--n must be between 1 and 144508')
-    if default == 'queen' and args.half_optimized:
+    if default == 'queen' and any((args.half, args.half_optimized, args.quarter)):
         parser.error('use krk_validate.py to choose a KRK method')
-    method = ('queen-half' if default == 'queen' and args.half else
-              'queen-quarter' if default == 'queen' and args.quarter else
-              'quarter' if args.quarter else 'half-optimized' if args.half_optimized else default)
+    method = 'quarter' if args.quarter else 'half-optimized' if args.half_optimized else default
     artifact_identity(method)
     if args.graph:
         from method_graph import verify

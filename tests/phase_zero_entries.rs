@@ -144,21 +144,10 @@ fn krk_half_phase_zero_entry_matches_and_every_other_start_has_a_move() {
                 }
                 if kqk::position::legal_wtm(k, piece, b) {
                     domains[1] += 1;
-                    // The KQK half-board and quarter-board methods have no phase zero
-                    // since 2026-10-27. Knight Follow's corner mate (2026-11-25) is
-                    // covered in kqk_instructions.rs.
+                    // Knight Follow's corner mate (2026-11-25) is covered in
+                    // kqk_instructions.rs.
                     assert!(
                         !kqk::knight_follow::Play::new(k, piece, b)
-                            .moves(k, piece, b)
-                            .is_empty()
-                    );
-                    assert!(
-                        !kqk::half::Play::new(k, piece, b)
-                            .moves(k, piece, b)
-                            .is_empty()
-                    );
-                    assert!(
-                        !kqk::quarter::Play::new(k, piece, b)
                             .moves(k, piece, b)
                             .is_empty()
                     );

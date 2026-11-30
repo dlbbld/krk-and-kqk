@@ -1,4 +1,4 @@
-"""Export instruction-only, two-stage AI litmus packets for all six methods.
+"""Export instruction-only, two-stage AI litmus packets for the three methods.
 
 No controller, project checker, review or measured result is exported. Read
 definitions and core playing instructions from an exact Git commit. The
@@ -34,12 +34,6 @@ METHODS = (
            '## Definitions', '## Explanations'),
     Method('kqk-knight-follow', 'KQK knight follow', 'queen', 'kqk-knight-follow-method.md',
            '## Definitions', '## Explanations'),
-    Method('kqk-half', 'KQK half-board', 'queen', 'kqk-half-board-method.md',
-           '## The words', '## Explanations'),
-    Method('kqk-quarter', 'KQK quarter-board', 'queen', 'kqk-quarter-board-method.md',
-           '## The words', '## Explanation'),
-    Method('kqk-knight-push', 'KQK knight push', 'queen', 'kqk-knight-push-method.md',
-           '## The words', '## Explanations'),
 )
 
 
@@ -201,7 +195,7 @@ def export(destination, ref='HEAD'):
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    bundle = destination / 'six-method-litmus.zip'
+    bundle = destination / 'three-method-litmus.zip'
     bundle.write_bytes(archive_bytes(files))
     return bundle
 

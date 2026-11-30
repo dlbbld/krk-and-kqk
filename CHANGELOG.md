@@ -2,6 +2,22 @@
 
 ## Unreleased development work
 
+- Repository scope, 2026-11-30: KQK half-board, KQK quarter-board and KQK
+  Knight Push are removed, so that the repository covers the three methods of
+  the paper. They had been frozen since 2026-11-15 and carried no publication
+  claim. Removed with them: their instructions, controllers and command-line
+  modes, tests, checkers, example games, companions, research records and
+  evidence, the freeze record `FROZEN.md`, and the glossary terms only they
+  used. [Release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0)
+  holds their last complete version; none of the removed files changed after
+  it. Earlier entries of this changelog, the project decision log and records
+  that cover several methods keep their history and name the removed files
+  without a link. The programs of KRK half-board, KRK quarter-board and KQK
+  Knight Follow play as before: their exported graphs are identical apart from
+  the identity header. The source list is shorter, so the runtime source
+  identity is `1d9629b48765fa64`; the 50 illustrated games are pinned to the
+  new source and the three companions are rebuilt. `kqk_daniel` keeps
+  `--knight-follow` as its only method.
 - Programs and companions, 2026-11-30: the KRK quarter-board and Knight
   Follow programs follow the playing instructions as fixed that day; the
   runtime source identity is `893b5879864c4c90`. Quarter-board: rules 1.1 and
@@ -351,7 +367,8 @@ It is not cleared for scientific publication and creates no archival deposit.
   were forced. Moves, rule labels and diagrams are unchanged.
 - Frozen methods, 2026-11-15: Daniel froze KQK half-board, KQK quarter-board
   and KQK Knight Push, the methods outside the article. The
-  [freeze record](FROZEN.md) holds their state, the meaning of frozen and the
+  freeze record `FROZEN.md` (removed on 2026-11-30, kept in release 0.8.0)
+  holds their state, the meaning of frozen and the
   parked tasks; each method document carries a status line. No playing
   instruction changed.
 - Completed before the freeze, 2026-11-15: illustrated companions for KQK

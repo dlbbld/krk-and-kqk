@@ -440,8 +440,8 @@ kernel-only proof is out of reach. Other forms may exist; see below.
   clock of zero.
 - **Castling rights.** Starts in which White may still castle are outside
   the domain.
-- **The other methods.** The full-domain theorems cover the three article
-  methods. The three frozen queen variants are outside their scope.
+- **Other variants.** The full-domain theorems cover the three article
+  methods. Experimental variants in the program are outside their scope.
 
 The build compiles the Lean modules to a shared library
 (`precompileModules`). The earlier 22-minute fallback timing was for

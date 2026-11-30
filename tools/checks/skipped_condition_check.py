@@ -73,17 +73,7 @@ def in_corner(s):
 # Rank-play facts; file play is evaluated on the transposed position.
 
 def half_fr2(wk, p, bk, queen):
-    if not queen:
-        return knight_distance(p, bk) and abs(p[1] - bk[1]) == 2
-    # The frozen queen method tests the attacked tightening square.
-    if in_corner(bk) and knight_distance(p, bk):
-        return False
-    d = sign(bk[1] - p[1])
-    s = (p[0], p[1] + d)
-    if d == 0 or not 0 <= s[1] <= 7 or s in (wk, bk):
-        return False
-    tightens = (bk[1] - s[1]) * (wk[1] - s[1]) < 0 and (bk[1] - p[1]) * (wk[1] - p[1]) < 0
-    return tightens and cheb(bk, s) == 1
+    return knight_distance(p, bk) and abs(p[1] - bk[1]) == 2
 
 
 def krk_fr3(wk, p, bk, queen):
@@ -95,18 +85,8 @@ def opposition_file(wk, bk):
     return wk[0] == bk[0] and abs(wk[1] - bk[1]) == 2
 
 
-def kqk_fr3(wk, p, bk, queen):
-    """Kings in opposition on an edge file, Black one square from a corner,
-    queen two squares diagonally inward from that corner."""
-    if not (opposition_file(wk, bk) and bk[0] in (0, 7) and bk[1] in (1, 6)):
-        return False
-    corner = (bk[0], 7 if bk[1] == 6 else 0)
-    inward = (corner[0] + (2 if corner[0] == 0 else -2), corner[1] + (2 if corner[1] == 0 else -2))
-    return p == inward
-
-
 def fr4(wk, p, bk, queen):
-    """The kings stand in opposition. Both half-board methods dropped "in rank
+    """The kings stand in opposition. The half-board method dropped "in rank
     play the kings share a file" on 2026-11-14 (Daniel), so the condition is
     the Opposition definition alone: a shared rank or file with one square
     between the kings."""
@@ -159,23 +139,12 @@ def krk_fr4(wk, p, bk, group):
     return wk[1] == bk[1] and abs(wk[0] - bk[0]) == 2
 
 
-SUPPORT = {  # cage lock square -> support mating square (KQK quarter-board, Knight Push)
-    "d7": "b6", "b5": "c7", "e7": "g6", "g5": "f7",
-    "d2": "b3", "b4": "c2", "e2": "g3", "g4": "f2",
-}
 # Knight Follow since 2026-11-23: one support mating square per corner, two
 # diagonal steps from it, for both queen cage lock squares.
 KNIGHT_FOLLOW_SUPPORT = {
     "d7": "c6", "b5": "c6", "e7": "f6", "g5": "f6",
     "d2": "c3", "b4": "c3", "e2": "f3", "g4": "f3",
 }
-
-
-def not_on_support(wk, p, bk, group):
-    s = SUPPORT.get(nm(p))
-    if s is None:
-        return None
-    return wk != sq(s)
 
 
 def on_knight_follow_support(wk, p, bk, group):
@@ -198,54 +167,6 @@ def knight_follow_beside_queen_on_edge(wk, p, bk, group):
     """4.3 (M3): our king is on the edge of the board and diagonally next to
     our queen."""
     return (wk[0] in (0, 7) or wk[1] in (0, 7)) and abs(wk[0] - p[0]) == 1 and abs(wk[1] - p[1]) == 1
-
-
-def not_on_line_support(wk, p, bk, group):
-    """L3 uses the current one-line cage's row before the queen is locked."""
-    c = quarter_cage(wk, p, bk)
-    if c is None:
-        return None
-    (cf, cr), fi, ri = c
-    if (fi + 1) * (ri + 1) == 6 or (fi != 1 and ri != 1):
-        return None
-    if ri == 1:
-        lock = (3 if cf == 0 else 4, 6 if cr == 7 else 1)
-    else:
-        lock = (1 if cf == 0 else 6, 4 if cr == 7 else 3)
-    return wk != sq(SUPPORT[nm(lock)])
-
-
-def queen_shrink_targets(wk, p, bk):
-    c = quarter_cage(wk, p, bk)
-    if c is None:
-        return None
-    (cf, cr), fi, ri = c
-    out = []
-    if fi > 1:
-        out.append((p[0] + sign(cf - p[0]), p[1]))
-    if ri > 1:
-        out.append((p[0], p[1] + sign(cr - p[1])))
-    return out
-
-
-def kqk_r3(wk, p, bk, group):
-    """Our king is at king distance greater than one from a nearest queen
-    shrink target."""
-    ts = queen_shrink_targets(wk, p, bk)
-    if not ts:
-        return None
-    return min(cheb(wk, t) for t in ts) > 1
-
-
-def empty_edge_lines(wk, bk):
-    lines = []
-    for r in (0, 7):
-        if wk[1] != r and bk[1] != r:
-            lines.append(("rank", r))
-    for f in (0, 7):
-        if wk[0] != f and bk[0] != f:
-            lines.append(("file", f))
-    return lines
 
 
 def knight_c2(wk, p, bk, group):
@@ -297,37 +218,11 @@ def half_fact(fn, queen):
     return f
 
 
-def push_knight_c2(wk, p, bk, group):
-    """The queen is neither in a corner nor on an empty edge line."""
-    on_empty = any((k == "rank" and p[1] == v) or (k == "file" and p[0] == v)
-                   for k, v in empty_edge_lines(wk, bk))
-    return not in_corner(p) and not on_empty
-
-def push_knight_fr3(wk, p, bk, group):
-    """FR3: the queen stands on an edge file and Black's king is at knight
-    distance. FF3 reads the same with ranks and files exchanged."""
-    if group == "FF":
-        wk, p, bk = tr(wk), tr(p), tr(bk)
-    return p[0] in (0, 7) and knight_distance(p, bk)
-
-def push_knight_fr4(wk, p, bk, group):
-    """FR4/FF4: our king is not on the waiting move target, the square
-    diagonally next to the queen opposite the one in the cage."""
-    dx = 1 if bk[0] > p[0] else -1
-    dy = 1 if bk[1] > p[1] else -1
-    return wk != (p[0] - dx, p[1] - dy)
-
 METHODS = {
     "krk-half": {
         "B": [("B1", AV), ("B2", rook_off_edge), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, False)), ("FR3", half_fact(krk_fr3, False)),
                ("FR4", half_fact(fr4, False)), ("FR5", half_fact(fr5, False)), ("FR6", NONE)],
-    },
-    "kqk-half": {
-        "B": [("B1", AV), ("B2", AV), ("B3", half_fact(piece_not_in_corner, True)), ("B4", NONE)],
-        "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, True)), ("FR3", half_fact(kqk_fr3, True)),
-               ("FR4", half_fact(fr4, True)), ("FR5", AV), ("FR6", AV),
-               ("FR7", half_fact(fr5, True)), ("FR8", NONE)],
     },
     "krk-quarter": {
         "C": [("C1", krk_corner_opposition), ("C2", AV), ("C3", AV), ("C4", NONE)],
@@ -336,12 +231,6 @@ METHODS = {
         # condition, then 3.4 King waiting move (R3) without one.
         "R": [("R1", AV), ("R2", AV), ("R4", krk_approach), ("R3", NONE)],
         "FR": [("FR1", AV), ("FR2", AV), ("FR3", AV), ("FR4", krk_fr4), ("FR5", NONE)],
-    },
-    "kqk-quarter": {
-        "B": [("B1", AV), ("B2", AV), ("B3", q_not_in_corner), ("B4", NONE)],
-        "R": [("R1", AV), ("R2", AV), ("R5", AV), ("R3", kqk_r3), ("R4", NONE)],
-        "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
-        "M": [("M1", not_on_support), ("M2", NONE)],
     },
     "kqk-knight-follow": {
         # Since 2026-11-28: 1.2 off the edge, 1.3 not in a corner, 1.4 without
@@ -355,13 +244,6 @@ METHODS = {
         "F": [("F1", knight_f1), ("F2", knight_f2), ("F3", knight_f3), ("F4", AV), ("F5", NONE)],
         "M": [("M2", on_knight_follow_support), ("M1", knight_follow_shared_line),
               ("M3", knight_follow_beside_queen_on_edge), ("M4", NONE)],
-    },
-    'kqk-knight-push': {
-        "C": [("C1", AV), ("C2", push_knight_c2), ("C3", NONE)],
-        "A": [("A1", NONE)],
-        "FR": [("FR1", AV), ("FR2", AV), ("FR3", push_knight_fr3), ("FR4", push_knight_fr4), ("FR5", NONE)],
-        "L": [("L1", AV), ("L2", AV), ("L3", not_on_line_support), ("L4", NONE)],
-        "M": [("M1", not_on_support), ("M2", NONE)],
     },
 }
 

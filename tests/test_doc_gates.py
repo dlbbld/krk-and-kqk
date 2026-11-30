@@ -131,17 +131,14 @@ class GlossaryGate(unittest.TestCase):
                                                          'if they are equal, use zero.', 1)
         self.assertTrue(any('definition differs for king_distance' in p for p in self.check(docs)))
 
-    def test_active_definition_variant_does_not_relax_frozen_definitions(self):
-        changes = {
-            'kqk-knight-follow': ("would attack Black's king.", "would not attack Black's king."),
-            'kqk-knight-push': ('two squares along a rank', 'three squares along a rank'),
-        }
-        for method, (before, after) in changes.items():
-            docs = dict(self.documents)
-            self.assertIn(before, docs[method])
-            docs[method] = docs[method].replace(before, after, 1)
-            self.assertTrue(any(method + ': definition differs for knight_distance' in problem
-                                for problem in self.check(docs)))
+    def test_changed_knight_distance_definition_is_rejected(self):
+        method, before, after = ('kqk-knight-follow', "would attack Black's king.",
+                                 "would not attack Black's king.")
+        docs = dict(self.documents)
+        self.assertIn(before, docs[method])
+        docs[method] = docs[method].replace(before, after, 1)
+        self.assertTrue(any(method + ': definition differs for knight_distance' in problem
+                            for problem in self.check(docs)))
 
     def test_case_and_plural_do_not_allow_a_second_meaning(self):
         inventory = copy.deepcopy(self.inventory)
@@ -174,11 +171,6 @@ class GlossaryGate(unittest.TestCase):
         entry['methods'].remove('krk-quarter')
         self.assertTrue(any('method list differs' in p for p in self.check(inventory=inventory)))
 
-    def test_changed_support_coordinate_is_rejected(self):
-        docs = dict(self.documents)
-        docs['kqk-quarter'] = docs['kqk-quarter'].replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')
-        self.assertTrue(any('finishing table differs' in p for p in self.check(docs)))
-
     def test_knight_follow_keeps_its_own_finishing_table(self):
         docs = dict(self.documents)
         self.assertIn('| h1 | e2 | f3 | g2 |', docs['kqk-knight-follow'])
@@ -186,22 +178,17 @@ class GlossaryGate(unittest.TestCase):
             '| h1 | e2 | f3 | g2 |', '| h1 | e2 | g3 | g2 |')
         self.assertIn('kqk-knight-follow: finishing table differs from master glossary', self.check(docs))
 
-    def test_changing_all_copies_still_fails_the_master_table(self):
-        docs = {k: v.replace('| h1 | e2 | g3 | g2 |', '| h1 | e2 | f3 | g2 |')
-                for k, v in self.documents.items()}
-        self.assertTrue(any('finishing table differs from master' in p for p in self.check(docs)))
-
     def test_export_cannot_drop_a_definition_dependency(self):
         def incomplete(source, method):
             output = self.gate.instruction_excerpt(source, method)
             return output.replace(b'Each corner has two, listed in the table.', b'')
-        self.assertTrue(any('exported input lacks definition locks' in p
+        self.assertTrue(any('exported input lacks definition queen_locks' in p
                             for p in self.check(excerpt_builder=incomplete)))
 
     def test_export_cannot_drop_finishing_table_data(self):
         def incomplete(source, method):
             output = self.gate.instruction_excerpt(source, method)
-            return output.replace(b'| h1 | e2 | g3 | g2 |', b'')
+            return output.replace(b'| h1 | e2 | f3 | g2 |', b'')
         self.assertTrue(any('finishing table missing from definitions/export' in p
                             for p in self.check(excerpt_builder=incomplete)))
 

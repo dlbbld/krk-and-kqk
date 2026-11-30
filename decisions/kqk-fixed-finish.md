@@ -67,7 +67,7 @@ remaining playing rules occurs. Every explicit continuation check passes for
 the four complete methods; inverted conditions still fail as negative controls.
 
 The rook graph payload hashes equal the retained baselines in
-[the earlier verification](evidence/kqk-half-local-corner-results.json).
+the earlier verification (removed on 2026-11-30, kept in release 0.8.0).
 For half-board, export `kqk_daniel --half graph`, remove its first source-header
 line, and replace only `Z5 Reach the support mating square` with
 `Z5 Approach the corner target` before SHA-256 hashing. The result is the exact

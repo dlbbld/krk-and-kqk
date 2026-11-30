@@ -1,6 +1,6 @@
 # Rule numbering
 
-Adopted on 2026-10-30 for all six methods. A rule number identifies its phase,
+Adopted on 2026-10-30. A rule number identifies its phase,
 then its position within that phase: **1.2** means phase one, rule two.
 **R** and **F** identify rank/file branches: **3.R1**, **3.F1**.
 
@@ -144,53 +144,6 @@ instructions: **3.3 Approach** (R4) is checked first, with its own condition,
 and **3.4 King waiting move** (R3) follows, worded by the opposition. The
 program followed on 2026-11-30; no move changed.
 
-### kqk-half
-
-| Former identifier | Current number |
-| --- | --- |
-| B1 | 1.1 |
-| B2 | 1.2 |
-| B3 | 1.3 |
-| B4 | 1.4 |
-| FR1 | 2.R1 |
-| FR2 | 2.R2 |
-| FR3 | 2.R3 |
-| FR4 | 2.R4 |
-| FR5 | 2.R5 |
-| FR6 | 2.R6 |
-| FF1 | 2.F1 |
-| FF2 | 2.F2 |
-| FF3 | 2.F3 |
-| FF4 | 2.F4 |
-| FF5 | 2.F5 |
-| FF6 | 2.F6 |
-
-### kqk-quarter
-
-| Former identifier | Current number |
-| --- | --- |
-| B1 | 1.1 |
-| B2 | 1.2 |
-| B3 | 1.3 |
-| B4 | 1.4 |
-| A1 | 2.1 |
-| R1 | 3.1 |
-| R2 | 3.2 |
-| R5 | 3.3 |
-| R5.2 | 3.3(2) |
-| R3 | 3.4 |
-| R4 | 3.5 |
-| L1 | 4.1 |
-| L2 | 4.2 |
-| L3 | 4.3 |
-| L4 | 4.4 |
-| M1 | 5.1 |
-| M2 | 5.2 |
-
-Rule 3.3 is the king/queen manoeuvre added on 2026-10-31. Its second step is
-3.3(2). The approach and supporting rules retain internal identifiers R3/R4
-while their current public numbers are 3.4/3.5.
-
 ### kqk-knight-follow
 
 Since 2026-11-25 Z1 is the corner mate of phase zero, and phase two has the
@@ -220,37 +173,9 @@ is named **Keep the queen in place**. The program followed on 2026-11-30.
 | M3 | 4.3 |
 | M4 | 4.4 |
 
-### kqk-knight-push
-
-| Former identifier | Current number |
-| --- | --- |
-| C1 | 1.1 |
-| C2 | 1.2 |
-| C3 | 1.3 |
-| A1 | 2.1 |
-| FR1 | 3.R1 |
-| FR2 | 3.R2 |
-| FR3 | 3.R3 |
-| FR4 | 3.R4 |
-| FR5 | 3.R5 |
-| FF1 | 3.F1 |
-| FF2 | 3.F2 |
-| FF3 | 3.F3 |
-| FF4 | 3.F4 |
-| FF5 | 3.F5 |
-| L1 | 4.1 |
-| L2 | 4.2 |
-| L3 | 4.3 |
-| L4 | 4.4 |
-| M1 | 5.1 |
-| M2 | 5.2 |
-
-Knight Push gained phase four on 2026-10-30; its mate rules M1/M2,
-numbered 4.1/4.2 at the renumbering, are now 5.1/5.2.
-
 ## Current inventory verification
 
-Build the current binaries, then check all six documents and CLI inventories:
+Build the current binaries, then check all three documents and CLI inventories:
 
 ```text
 python tools/checks/method_surface_check.py --binary-dir target/wsl-tests/release
@@ -273,8 +198,8 @@ binary directory appropriate to the build being checked.
 
 The retained migration checker compares every runtime source file with the pre-renaming
 commit, allowing only the six display-label tables and one CLI-help substitution.
-It checks the number inventory against all six documents and all six CLI label
-lists. Its optional pre-edit input also checks that the complete documents and
+It checks the number inventory against the six method documents and six CLI label
+lists of that time; three of those methods were removed on 2026-11-30. Its optional pre-edit input also checks that the complete documents and
 PGNs changed only by the declared substitutions and the numbering note.
 Its default base is `c97619c33acdf39d0e474543db8fa062bee50ed3`.
 That source-equivalence contract applies to the original label-only migration,

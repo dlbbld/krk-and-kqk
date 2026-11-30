@@ -27,7 +27,7 @@ class InstructionLitmus(unittest.TestCase):
     def test_all_six_initial_packets_have_only_the_two_permitted_inputs(self):
         files = litmus.package_files(self.sources, *self.prompts, 'coordinator-only-commit')
         manifest = json.loads(files['manifest.json'])
-        self.assertEqual(len(manifest['methods']), 6)
+        self.assertEqual(len(manifest['methods']), 3)
         for entry in manifest['methods']:
             key = entry['method']
             packet = files[f'{key}/01-initial.zip']
@@ -77,12 +77,10 @@ class InstructionLitmus(unittest.TestCase):
             with self.subTest(target=target), self.assertRaises(ValueError):
                 litmus.instruction_excerpt(changed, method)
 
-    def test_definition_tables_remain_in_both_queen_methods(self):
+    def test_definition_table_remains_in_the_queen_method(self):
         methods = {m.key: m for m in litmus.METHODS}
         cage = litmus.instruction_excerpt(self.sources['kqk-knight-follow'], methods['kqk-knight-follow'])
-        quarter = litmus.instruction_excerpt(self.sources['kqk-quarter'], methods['kqk-quarter'])
         self.assertIn(b'| a8 | d7 | c6 | b7 |', cage)
-        self.assertIn(b'| a8 | d7 | b6 | b7 |', quarter)
 
     def test_packets_are_reproducible_and_existing_outputs_are_preserved(self):
         first = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')

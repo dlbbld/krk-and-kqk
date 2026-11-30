@@ -5,7 +5,7 @@ technical verification of all six methods. This is code-aware preparation for
 later independent AI review. No independent AI review was started.
 
 **Subsequent resolution:** Daniel explicitly approved C1's mate ending. The
-[adoption and follow-up checks](kqk-half-wait-mate-ending-2026-11-01.md) close
+adoption and follow-up checks (removed on 2026-11-30, kept in release 0.8.0) close
 the finding and clear stage three's technical preparation. The sections below
 preserve the initial run and proposal before that approval; its original failure
 receipts remain unchanged.

@@ -7,7 +7,7 @@ import chess
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/checks'))
 from exit_state_check import Pos, RESULTS
-from kqk_terminal_choices_check import cage_size, queen_checks, verify_half_wait_endings
+from kqk_terminal_choices_check import cage_size, queen_checks
 
 
 class TerminalChoiceControls(unittest.TestCase):
@@ -18,21 +18,6 @@ class TerminalChoiceControls(unittest.TestCase):
             _, holds = RESULTS['kqk-knight-follow'][phase]
             self.assertTrue(holds(None, at_knight_distance, at_knight_distance))
             self.assertFalse(holds(None, at_knight_distance, corner_mate))
-        for method in ('kqk-quarter', 'kqk-knight-push'):
-            _, holds = RESULTS[method]['1']
-            self.assertTrue(holds(None, corner_mate, corner_mate))
-
-    def test_old_wait_ending_cannot_authorize_a_mating_choice(self):
-        text = (Path(__file__).resolve().parents[1]/'docs/methods/kqk-half-board-method.md').read_text(encoding='utf-8')
-        self.assertTrue(verify_half_wait_endings(text))
-        for restart in ('2.R1', '2.F1'):
-            new = ('Then if this move produces mate, we are finished. Otherwise,\n'
-                   f'  after any Black move, continue with {restart}.')
-            old = f'Then after any Black move, continue with {restart}.'
-            altered = text.replace(new, old, 1)
-            self.assertNotEqual(altered, text)
-            with self.assertRaises(AssertionError):
-                verify_half_wait_endings(altered)
 
     def test_attack_filter_matches_python_chess_on_every_distinct_placement(self):
         checked = 0

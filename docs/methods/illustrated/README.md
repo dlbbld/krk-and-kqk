@@ -16,9 +16,9 @@ The walkthroughs select Black replies that illustrate the rules. Each longest-de
 
 White is at the bottom of each board. In a walkthrough, the orange arrow shows White's move and the thinner blue arrow shows Black's reply. A mating move has no reply arrow. Pale shading marks the cage. A green ring shows the approach or waiting target when the rule uses one. In quarter-board preparation, red rings mark the two cage lock squares. In Knight Follow, they mark the occupied queen cage lock square and the king support mating square. The short entry diagrams show the decision named in each caption.
 
-## Earlier editions and frozen companions
+## Earlier editions
 
-The [half-board book in print](../../../output/pdf/krk-half-board-method-book.pdf) preserves an earlier edition. The table above links the current HTML book. Companions are also available for the [frozen methods](../../../FROZEN.md): [KQK Knight Push](kqk-knight-push.md), [KQK quarter-board](kqk-quarter-board.md) and [KQK half-board](kqk-half-board.md).
+The [half-board book in print](../../../output/pdf/krk-half-board-method-book.pdf) preserves an earlier edition. The table above links the current HTML book.
 
 ## Copy the longest-defence games
 
@@ -40,7 +40,7 @@ python tools/build_illustrated_guides.py
 ```
 
 To rebuild only one companion, add `--method` with its name, for example
-`--method krk-half-board` or `--method kqk-quarter-board`.
+`--method krk-half-board` or `--method kqk-knight-follow`.
 
 The builder reads PGNs and the existing instruction titles. It generates the
 Markdown companions and vector SVG diagrams here, and the PDF reading copies

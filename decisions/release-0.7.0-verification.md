@@ -33,7 +33,8 @@ permitted continuation. It is not optimal chess distance or average human play.
 
 KRK half-board's adopted core includes the 37-move edge-push refinement.
 The 31-move axis-switch variant remains experimental and outside its written
-instructions. The three non-article queen methods remain [frozen](../FROZEN.md).
+instructions. The three non-article queen methods remain frozen; `FROZEN.md` of this
+release holds their state. They were removed from the repository on 2026-11-30.
 
 ## Fresh technical verification
 

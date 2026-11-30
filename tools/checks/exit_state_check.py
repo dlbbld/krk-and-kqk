@@ -7,7 +7,7 @@ Black's reply, or in the mated position. The predicates are written from the
 method documents, not from the controllers.
 
 Usage: exit_state_check.py METHOD graph.tsv [--json out.json]
-METHOD is krk-half, krk-quarter, kqk-half, kqk-quarter or kqk-knight-follow.
+METHOD is krk-half, krk-quarter or kqk-knight-follow.
 """
 
 import argparse
@@ -104,11 +104,6 @@ def kqk_cage(p):
     return c if c is not None and c[3] != 6 else None
 
 
-def kqk_one_line(p):
-    c = kqk_cage(p)
-    return c is not None and (c[1] == 1 or c[2] == 1)
-
-
 def knight_follow_valid_cage(p):
     c = quarter_cage(p)
     return c is not None and c[3] not in (4, 6)
@@ -178,22 +173,9 @@ def rule_phase(method, rule):
             return "mating task"
         return {"C": "1", "B": "2", "R": "3", "FR": "4", "FF": "4", "MR": "5", "MF": "5"}[
             re.match(r"[A-Z]+", rule)[0]]
-    if method == "kqk-half":
-        return {"Z": "0", "B": "1", "FR": "2", "FF": "2"}[re.match(r"[A-Z]+", rule)[0]]
-    if method == "kqk-quarter":
-        return {"Z": "0", "B": "1", "A": "2", "R": "3", "L": "4", "M": "5"}[
-            re.match(r"[A-Z]+", rule)[0]]
     if method == "kqk-knight-follow":
         return {"Z": "0", "C": "1", "A": "2", "F": "3", "M": "4"}[re.match(r"[A-Z]+", rule)[0]]
-    if method == "kqk-knight-push":
-        return {"C": "1", "A": "2", "FR": "3", "FF": "3", "L": "4", "M": "5"}[
-            re.match(r"[A-Z]+", rule)[0]]
     raise SystemExit(f"unknown method {method}")
-
-
-def smaller_cage(entry, white, now):
-    a, b = kqk_cage(entry), kqk_cage(now)
-    return a is not None and b is not None and b[3] < a[3]
 
 
 RESULTS = {
@@ -210,17 +192,6 @@ RESULTS = {
         "5": ("checkmate", MATE),
         "mating task": ("checkmate", MATE),
     },
-    "kqk-half": {
-        "1": ("a half cage, or checkmate", lambda e, w, p: half_cage(p)),
-        "2": ("checkmate", MATE),
-    },
-    "kqk-quarter": {
-        "1": ("a quarter cage, or checkmate", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller quarter cage, or checkmate", smaller_cage),
-        "3": ("a one-line cage, possibly already the final cage", lambda e, w, p: kqk_one_line(p)),
-        "4": ("the final cage", lambda e, w, p: kqk_final(p)),
-        "5": ("checkmate", MATE),
-    },
     # Since 2026-11-25: phase zero mates; phase two cannot mate and is left
     # with the queen at knight distance, either after Black's move or by the
     # queen's own last move. Since 2026-11-28 phase one can end in checkmate by
@@ -234,19 +205,9 @@ RESULTS = {
         "3": ("the final cage", lambda e, w, p: kqk_final(p)),
         "4": ("checkmate", MATE),
     },
-    'kqk-knight-push': {
-        "1": ("a quarter cage, or checkmate", lambda e, w, p: kqk_cage(p) is not None),
-        "2": ("a smaller quarter cage, or checkmate", smaller_cage),
-        "3": ("a one-line quarter cage, possibly already the final cage",
-              lambda e, w, p: kqk_one_line(p)),
-        "4": ("the final cage", lambda e, w, p: kqk_final(p)),
-        "5": ("checkmate", MATE),
-    },
 }
 
-OR_MATE = {("krk-quarter", "1"), ("krk-quarter", "2"), ("kqk-half", "1"),
-           ("kqk-knight-follow", "1")} | {
-    (m, ph) for m in ("kqk-quarter", "kqk-knight-push") for ph in "12"}
+OR_MATE = {("krk-quarter", "1"), ("krk-quarter", "2"), ("kqk-knight-follow", "1")}
 # An exit state that names the mating rule: a mate by another rule fails.
 MATE_ONLY_BY = {("kqk-knight-follow", "1"): {"C2"}}
 

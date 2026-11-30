@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-    import sys; sys.path.insert(0, "/work/measurement"); import controls_v13; controls_v13.control_8_descendant_audit_event_preservation_under_memoization()
-                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/work/measurement/controls_v13.py", line 522, in control_8_descendant_audit_event_preservation_under_memoization
-    assert len(old_sb.one_move_violations) == 1, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: Old harness_v5 lost descendant starred-rule violation on Start B (got 0 violations) due to ancestor U memoization!

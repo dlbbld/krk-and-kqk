@@ -388,8 +388,8 @@ fn cage_moves(
 
 /// The finishing squares of the target cage. Knight Follow uses one support
 /// mating square per corner, two diagonal steps from the corner, for both
-/// queen cage lock squares. The frozen quarter-board method keeps the shared
-/// table in `geometry`.
+/// queen cage lock squares; it replaces the support square of the table in
+/// `geometry`.
 pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
     let mut squares = super::geometry::final_squares(king, queen, black)?;
     let (file, rank) = (

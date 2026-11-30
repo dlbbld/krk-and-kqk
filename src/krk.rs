@@ -2,7 +2,7 @@
 //!
 //! `half` and `quarter` are the two human-playable KRK methods;
 //! `half_one_strip` is an experimental variant of the half-board method and is
-//! not a published method. KQK methods live under `kqk`.
+//! not a published method. The KQK method lives under `kqk`.
 
 pub mod half;
 pub mod half_one_strip;
