@@ -85,7 +85,7 @@ last move from g7h7 to g7g6 made the kernel reject the replay.
 ## Full KRK quarter-board proof
 
 [QuarterMethod.lean](QuarterMethod.lean) implements phases one through five
-and the corner mating task. It retains the second step of the king-and-rook
+and the rare corner start mate. It retains the second step of the king-and-rook
 shrink and both lock squares through the corner and axis selected for phase
 four. The final phase uses the same mating and waiting moves as the
 target-cage theorem.
@@ -100,8 +100,30 @@ visits to the same position would give two visits with the same height.
 The mating proof separately checks legality, nonempty choices, safety of
 the rook, every Black reply and a decreasing White-move bound.
 
-Both theorems use the compiled certificate at source `b2720ccf`.
-See the [reproduction record](../decisions/krk-quarter-lean-full-2026-11-25.md).
+The [reproduction record](../decisions/krk-quarter-lean-full-2026-11-25.md)
+describes the proof at source `b2720ccf`.
+
+On 2026-11-30 the Lean method was brought into line with the instructions as
+reworded since then. No permitted move changed.
+
+- **2.3** permits every rook move to a square diagonally next to our king.
+- **3.3 Approach** now comes before the king waiting move and has its own
+  condition: our king at king distance two from both king shrink targets.
+  Both of its moves are permitted without a legality test of their own, so
+  the theorem also shows that both are always legal.
+- **3.4 King waiting move** follows the opposition wording: out of opposition
+  to the square next to the rook, otherwise into opposition.
+- **The mating moves** of phase five and of the rare corner start mate, and
+  step 1 of that manoeuvre, name only the rank or file the rook moves to.
+  Every legal rook move ending there is permitted.
+
+Both theorems were rebuilt with these definitions. The Lean table and moves
+were then compared by play, with [compare_reachable.py](compare_reachable.py),
+against the graph exported by `krk_daniel --quarter graph`, runtime identity
+`db1eaa23ea7883df`: 289,888 pairs with 3,410,808 edges, all 176,672 graph
+nodes in a pair, longest line 36, sum of longest lines 4,363,236, no
+difference, and all four negative controls reported. These are readings from
+one run on an iMac, not recorded measurements.
 
 ## KQK Knight Follow
 
@@ -239,7 +261,7 @@ With the mating move taken along the other line, all 16 fail.
 | file | holds |
 | --- | --- |
 | [Chess.lean](Chess.lean) | the chess rules for king and rook against king: legal positions, White's and Black's moves, check, capture of the rook, checkmate |
-| [Method.lean](Method.lean) | the method, rules 0.1 to 2.F7, as the list of permitted moves in each state |
+| [Method.lean](Method.lean) | the method, rules 0.1 to 2.F7 and the trap mate, as the list of permitted moves in each state |
 | [Game.lean](Game.lean) | `wins`, the numbering of states, and the theorem `sound` |
 | [Table.lean](Table.lean) | the computation of a move count for every state, and the check `certified` |
 | [Theorem.lean](Theorem.lean) | the run of the check and the final theorem |
@@ -280,9 +302,11 @@ the proved theorem shows these cases never arise:
 - A rule whose condition holds must supply its move; play does not fall
   through to the next rule.
 - Rank play needs a rank cage and file play a file cage, except in the
-  two-move finish of 2.R5/2.F5.
+  trap mate.
 - Resuming at 1.1 needs a position without a half cage.
 - A move the text calls mate has no continuation.
+- Where the text names only the rank or file the rook moves to, every legal
+  rook move ending there is permitted.
 
 One shortcut: the file instructions are obtained from the rank instructions
 by exchanging files and ranks, and 0.2 from 0.1 in the same way. The written
@@ -291,6 +315,25 @@ by reading, not inside Lean.
 
 The Lean method was not adjusted after its first run. It proved the theorem
 as first written.
+
+It has been changed twice since, each time to follow the text. On 2026-11-28
+rule 1.2 became "Reach the edge". On 2026-11-30 it took over the rewording of
+that day, at commit `428b727e`; no permitted move changed:
+
+- **0.1 and 0.2, step 1:** to file c or f, or to rank 3 or 6, by the kings'
+  edge line.
+- **2.R2:** Black's king a knight's move from the rook with one rank between
+  them.
+- **2.R5:** our king, the rook and Black's king on three neighbouring ranks
+  with the rook on the middle one, and Black's king not on rank 1 or rank 8.
+- **The trap mate** is the two-move finish after the 2.R5 or 2.F5 check, now
+  a section of its own in the text.
+- **Rook moves to a named line** (0.1 step 3, 2.R2, 2.R3, 2.R4, 2.R5, 2.R7
+  and both steps of the trap mate) are every legal rook move ending on that
+  rank or file.
+
+The mating theorem, the repetition theorem and the 37-move witness were
+rebuilt with these definitions and hold unchanged.
 
 ## Comparison with the project's graph
 
@@ -320,6 +363,12 @@ of such nodes; the review found this.
 So the two implementations agree on every reachable state: the same
 permitted White moves, the same Black replies, the same next states and
 the same move counts.
+
+On 2026-11-30 the comparison was repeated for the Lean method as reworded
+that day, against the graph of runtime identity `db1eaa23ea7883df`. Every
+figure in the table is the same, by labels and by play, with no difference
+and all negative controls reported. This is a reading from one run on an
+iMac, not a recorded measurement.
 
 The comparison ends with negative controls. At node 14 (Ka1, Rb1 against
 Kc4; Lean states 5760 and 2102912) it lowers one move count and removes one

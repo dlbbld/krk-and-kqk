@@ -40,14 +40,16 @@ def target (p : Pos) (c : Corner) (ax : Axis) : Bool :=
     | .rank => p.r == fromCorner c 2 1 && p.wk == fromCorner c 1 2
     | .file => p.r == fromCorner c 1 2 && p.wk == fromCorner c 2 1
 
-/-- 5.R1 / 5.F1 and step 2 of 5.R2 / 5.F2. -/
-def matingMove (p : Pos) : Axis → Pos
-  | .rank => {p with r := sq (fileOf p.r) (rankOf p.bk)}
-  | .file => {p with r := sq (fileOf p.bk) (rankOf p.r)}
+/-- 5.R1 / 5.F1 and step 2 of 5.R2 / 5.F2: "move the rook onto Black's king's
+rank" (file). The text names only the line, so every legal rook move ending
+on it is permitted. -/
+def matingMoves (p : Pos) : Axis → List Pos
+  | .rank => ((rookTargets p).filter fun t => rankOf t == rankOf p.bk).map fun t => {p with r := t}
+  | .file => ((rookTargets p).filter fun t => fileOf t == fileOf p.bk).map fun t => {p with r := t}
 
 def legalMate (p : Pos) (ax : Axis) : Bool :=
-  let q := matingMove p ax
-  legalWhiteMove p q && isMate q
+  let qs := matingMoves p ax
+  !qs.isEmpty && qs.all fun q => legalWhiteMove p q && isMate q
 
 /-- Step 1 of 5.R2 / 5.F2: one square along the specified line to a guarded square. -/
 def waits (p : Pos) (ax : Axis) : List Nat :=
