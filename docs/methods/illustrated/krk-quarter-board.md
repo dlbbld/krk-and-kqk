@@ -562,4 +562,4 @@ Kc4 { 3.3 } 18... Ke5 19. Kc5 { 3.4 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `2db6041f4b1908c7cd7ac045b1ad6c0fdab53fe8`. Runtime source identity: `893b5879864c4c90`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `c45ca44e598af0a52c20890bb1e94d5d18e0fb05`. Runtime source identity: `1d9629b48765fa64`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
