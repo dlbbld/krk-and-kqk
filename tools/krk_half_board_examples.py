@@ -47,10 +47,10 @@ def transpose(spec):
 
 
 def specifications():
-    q = example('z1-rank', 'Z1: stalemate prevention with kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f3', note="Step 1 moves the rook along its file, one square further from the kings' rank.")
+    q = example('z1-rank', 'Z1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f3', note="Step 1 moves the rook along its file, one square further from the kings' rank.")
     file_q = transpose(q)
     file_q['id'] = 'z1-file'
-    file_q['title'] = 'Z2: stalemate prevention with kings sharing a file'
+    file_q['title'] = 'Z2: kings sharing a file'
     file_q['note'] = "Step 1 moves the rook along its rank, one square further from the kings' file."
     out = [q, file_q]
     out += [
