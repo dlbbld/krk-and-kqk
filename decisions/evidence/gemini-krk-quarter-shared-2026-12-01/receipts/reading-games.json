@@ -1,0 +1,22 @@
+{
+  "label": "reading-games",
+  "kind": "review",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-01T23:46:36.086753+00:00",
+  "ended": "2026-12-01T23:53:15.793906+00:00",
+  "elapsed_seconds": 399.71,
+  "exit": 0,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "90263550-361e-47e4-a528-9c91bd7e2574",
+  "status": "SUCCESS",
+  "usage": {
+    "input_tokens": 571891,
+    "output_tokens": 256667,
+    "thinking_tokens": 197173,
+    "cache_read_tokens": 4503335,
+    "total_tokens": 828558
+  },
+  "duration_seconds": 3855.980964214,
+  "num_turns": 4
+}

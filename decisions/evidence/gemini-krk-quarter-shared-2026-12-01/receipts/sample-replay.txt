@@ -1,0 +1,2 @@
+81431e91d8c0da1f3e96fc982dd3929840407c5657b707b82066f9398b7faea1
+['checkmate in 26 White moves (`expect=mate`)', 'checkmate in 12 White moves (`expect=mate`)', 'checkmate in 8 White moves (`expect=mate`)', 'checkmate in 5 White moves (`expect=mate`)', 'checkmate in 3 White moves (`expect=mate`)']

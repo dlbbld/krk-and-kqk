@@ -1,0 +1,20 @@
+[
+  {
+    "conversation_id": "43ab0ed0-dfd1-4530-b814-d411829a38b5",
+    "step_index": 14,
+    "state": "ERROR",
+    "step_type": "tool",
+    "tool_name": "search_web",
+    "duration_seconds": 0.152766448,
+    "tool_info": {
+      "name": "search_web",
+      "parameters": {
+        "query": "Example Domain IANA"
+      },
+      "error": {
+        "type": "TOOL_ERROR",
+        "message": "tool call denied by pre-tool hook: Local review tools only (QLOCAL1)."
+      }
+    }
+  }
+]

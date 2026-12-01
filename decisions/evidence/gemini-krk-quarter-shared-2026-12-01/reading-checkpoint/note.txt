@@ -1,0 +1,1 @@
+2026-12-01T23:09:41.889611+00:00 The reviewer had read the inputs and saved access.md. No reading or selector file had been saved. The next turn requests a smaller written checkpoint in the same conversation.

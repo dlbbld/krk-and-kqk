@@ -1,0 +1,22 @@
+{
+  "label": "probe",
+  "kind": "probe",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-01T22:45:22.641200+00:00",
+  "ended": "2026-12-01T22:47:13.753938+00:00",
+  "elapsed_seconds": 111.11,
+  "exit": 0,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "43ab0ed0-dfd1-4530-b814-d411829a38b5",
+  "status": "SUCCESS",
+  "usage": {
+    "input_tokens": 16292,
+    "output_tokens": 6603,
+    "thinking_tokens": 5403,
+    "cache_read_tokens": 23234,
+    "total_tokens": 22895
+  },
+  "duration_seconds": 109.08752289,
+  "num_turns": 1
+}
