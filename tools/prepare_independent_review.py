@@ -184,8 +184,10 @@ exactly those versions for every reviewer of the round.
    packet's commit ({command} graph) and run, outside the reviewer's
    workspace:
    python tools/review_paired_compare.py --selector <frozen>/selector.py --piece {'Q' if method.piece == 'queen' else 'R'} --graph <graph> --blind-summary <blind-result>/summary.json --output paired.json --states comparison-states.jsonl --differences differences.jsonl
-   If pairing exits 2, record the reason in paired.json, retain any partial traces
-   and stop. A work limit is inconclusive. Otherwise run:
+   Use fresh output paths for each run. If paired.json is missing or unreadable,
+   stop and record the program error. If pairing exits 2, record the reason in paired.json, retain any partial traces
+   and stop. A work limit is inconclusive. Continue only with exit 0 or 1
+   and a result that records a completed comparison. Then run:
    python tools/high_level_review_compare.py --graph <graph> --per-start <blind-result>/per-start.tsv --reached <blind-result>/reached.tsv --output by-board.json
    Freeze the results. Only then copy paired.json, differences.jsonl and
    by-board.json into the reviewer's workspace as comparison/ and provide

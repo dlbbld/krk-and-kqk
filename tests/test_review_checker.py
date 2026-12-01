@@ -4,6 +4,8 @@ Each toy is a few lines and belongs to no mating method. The controls test the
 tools; they say nothing about any method.
 """
 import importlib.util
+import io
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -264,6 +266,54 @@ class CommandLine(unittest.TestCase):
                 (folder / 'out/per-start.tsv').read_text() if summary.exists() else None,
                 (folder / 'out/findings.jsonl').read_text().splitlines() if summary.exists() else None)
 
+    def test_callback_exceptions_preserve_other_starts_in_both_programs(self):
+        import subprocess
+
+        audit = ROOT / 'decisions/evidence/quarter-review-preflight-audit-2026-12-01'
+        base = (audit / 'raising_selector.py').read_text()
+        cases = (
+            ('start_memory', "def start_memory(board):\n"
+             "    if board.king(chess.WHITE) == chess.G6: raise ValueError('initial')\n"
+             "    return 0\n", SHUTTLE, '', 'no initial memory', 'ValueError: initial'),
+            ('after_reply', "def after_reply(board, token): raise ValueError('reply')\n",
+             '6k1/8/6K1/8/8/8/5R2/8 w - - 0 1', '1. f1f2 h8g8', 'token=1', 'ValueError: reply'),
+            ('decide', '', SHUTTLE, '1. f1f2 h8g8 2. f2f1 g8h8', 'memory=2', "KeyError: 'no entry for this position'"),
+        )
+        for name, override, board, line, context, error in cases:
+            with self.subTest(name=name):
+                process, summary, rows, findings = self.run_checker(base + '\n' + override, [SHUTTLE, CORNER])
+                self.assertEqual((process.returncode, process.stderr), (1, ''))
+                self.assertEqual(summary['starts affected, by failure']['selector exception'], 1)
+                self.assertIsNone(summary['maximum'])
+                self.assertEqual([row.split('\t')[1] for row in rows.splitlines()], ['-', '1'])
+                finding, = map(json.loads, findings)
+                detail = f'{name} ({context}) raised {error}'
+                self.assertEqual((finding['finding'], finding['start'], finding['board'], finding['line'],
+                                  finding['detail']), ('selector exception', SHUTTLE, board, line, detail))
+
+                folder = Path(process.args[process.args.index('--output') + 1]).parent
+                graph = author_graph(shuttle(2), SHUTTLE, folder)
+                graph.write_text(f'node\t99\t1\t0\t1\t{CORNER}\t0\nedge\t99\t0\ta1a8\t-\t-\tT.mate\n'
+                                 + graph.read_text())
+                output = folder / 'paired.json'
+                output.write_text('{"stale": true}')
+                trace, differences = folder / 'states', folder / 'differences'
+                proc = subprocess.run([sys.executable, str(ROOT / 'tools/review_paired_compare.py'),
+                                       '--selector', str(folder / 'selector.py'), '--piece', 'R',
+                                       '--graph', str(graph), '--starts', str(folder / 'starts'),
+                                       '--blind-summary', str(folder / 'out/summary.json'), '--output', str(output),
+                                       '--states', str(trace), '--differences', str(differences)], capture_output=True)
+                self.assertEqual((proc.returncode, proc.stderr), (1, b''))
+                result = json.loads(output.read_text())
+                self.assertTrue(result['comparison complete'])
+                self.assertFalse(result[EQUAL])
+                self.assertEqual(result['compared']['starts paired'], 2)
+                diff, = map(json.loads, differences.read_text().splitlines())
+                self.assertEqual((diff['kind'], diff['board'], diff['detail']), ('selector exception', board, detail))
+                states = list(map(json.loads, trace.read_text().splitlines()))
+                self.assertTrue(any(s.get('selector exception') == detail for s in states))
+                self.assertTrue(any(s['board'] == CORNER and s['selector moves'] == ['a1a8:T.mate'] for s in states))
+
     def test_selector_lookahead_cannot_change_legality_board(self):
         source = (ROOT / 'decisions/evidence/quarter-review-preflight-2026-12-01/mutating_selector.py').read_text()
         process, summary, _, _ = self.run_checker(source, [CORNER])
@@ -446,6 +496,30 @@ class PairedComparison(unittest.TestCase):
         self.assertEqual(len(states.getvalue().splitlines()), 5)
         records = [json.loads(line) for line in differences.getvalue().splitlines()]
         self.assertEqual([r['kind'] for r in records], ['rule numbers that differ on a shared move'] * 4)
+
+    def test_exception_in_trial_pair_preserves_successful_continuation(self):
+        author = branching(1)
+        graph = author_graph(author, SHUTTLE, self.folder.name)
+        for name in ('decide', 'after_reply'):
+            with self.subTest(name=name):
+                selector = branching(1, 'bad')
+                original = getattr(selector, name)
+
+                def callback(board, value):
+                    if value == 'bad':
+                        raise ValueError('bad continuation')
+                    return original(board, value)
+
+                setattr(selector, name, callback)
+                trace = io.StringIO()
+                result = self.compare(selector, graph, states=trace)
+                self.assertEqual(result['differences']['selector exception'], 1)
+                self.assertEqual(result['differences']['continuations of one move under one rule that differ'], 1)
+                self.assertEqual(result['author nodes not reached by pairing'], 0)
+                example, = result['examples']['selector exception']
+                self.assertIn(name, example['detail'])
+                self.assertIn('bad continuation', example['detail'])
+                self.assertIn('f1f8:T.mate', trace.getvalue())
 
     def test_another_continuation_shows_at_the_next_state(self):
         result = self.compare(shuttle(2))

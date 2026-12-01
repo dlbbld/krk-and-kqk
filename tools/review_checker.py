@@ -42,6 +42,7 @@ every one.
 """
 import argparse
 from collections import defaultdict, deque
+from dataclasses import dataclass
 import hashlib
 import importlib.util
 import json
@@ -56,14 +57,32 @@ PIECES = {'R': chess.ROOK, 'Q': chess.QUEEN}
 THIRD = 'third occurrence of a board'
 TOO_LONG = 'longer than fifty moves'
 STOPPED = 'exploration stopped at the state limit'
+SELECTOR_EXCEPTION = 'selector exception'
 FAILURES = ('instruction gap', 'no move', 'illegal move', 'stalemate', 'piece lost',
             'mate stated but not mate', 'bad selector result', 'cycle of board and memory',
-            THIRD, TOO_LONG, STOPPED)
+            THIRD, TOO_LONG, STOPPED, SELECTOR_EXCEPTION)
 AUDITS = ('game ends where a reply is required', 'one-move rule with several moves',
           'inconsistent one-move declaration', 'selector note')
 MAX_WITNESSES = 5
 MAX_MOVES = 50
 MAX_STATES = 5_000_000
+
+
+@dataclass(frozen=True)
+class SelectorFailure:
+    """A failed callback has no return value. Keep it distinct from every valid memory."""
+    detail: str
+
+
+def call_selector(selector, name, board, *args):
+    callback = getattr(selector, name)
+    try:
+        return callback(board, *args)
+    except Exception as error:
+        context = {'start_memory': 'no initial memory', 'decide': 'memory', 'after_reply': 'token'}[name]
+        if args:
+            context += f'={args[0]!r}'
+        return SelectorFailure(f'{name} ({context}) raised {type(error).__name__}: {error}')
 
 
 def load_selector(path):
@@ -139,6 +158,8 @@ class Walk:
             self.local.append(0)
             self.parent.append(parent)
             self.depth.append(depth)
+            if isinstance(key[3], SelectorFailure):
+                self.note(number, SELECTOR_EXCEPTION, key[3].detail)
             self.todo.append(number)
         return number
 
@@ -153,7 +174,7 @@ class Walk:
         self.todo = deque()
         self.roots = []
         for wk, wp, bk in starts:
-            memory = self.sel.start_memory(make_board(wk, wp, bk, self.piece))
+            memory = call_selector(self.sel, 'start_memory', make_board(wk, wp, bk, self.piece))
             self.roots.append(self.node((wk, wp, bk, memory), None, 0))
         while self.todo:
             if len(self.key) > self.max_states:
@@ -169,15 +190,19 @@ class Walk:
 
     def expand(self, number):
         wk, wp, bk, memory = self.key[number]
+        edges = self.edges[number] = []
+        if isinstance(memory, SelectorFailure):
+            return
         if self.depth[number] >= MAX_MOVES:
             # Every line through this state is longer than fifty moves. It is not followed
             # further, so a selector whose memory grows on every move cannot run for ever.
-            self.edges[number] = []
             self.note(number, TOO_LONG, f'{MAX_MOVES} White moves played and no mate')
             return
         board = make_board(wk, wp, bk, self.piece)
-        result = self.sel.decide(board.copy(stack=False), memory)
-        edges = self.edges[number] = []
+        result = call_selector(self.sel, 'decide', board.copy(stack=False), memory)
+        if isinstance(result, SelectorFailure):
+            self.note(number, SELECTOR_EXCEPTION, result.detail)
+            return
         if isinstance(result, dict) and 'options' in result:
             for text in result.get('notes', ()):
                 self.note(number, 'selector note', str(text))
@@ -238,7 +263,7 @@ class Walk:
                     self.note(number, 'piece lost', f'{uci} under {rule}, then {reply.uci()}')
                     continue
                 reached = make_board(nwk, nwp, reply.to_square, self.piece)
-                child_memory = self.sel.after_reply(reached, token)
+                child_memory = call_selector(self.sel, 'after_reply', reached, token)
                 children.append(self.node((nwk, nwp, reply.to_square, child_memory),
                                           (number, uci, reply.uci()), self.depth[number] + 1))
             edges.append((uci, rule, step, 'play', tuple(children), black_place))

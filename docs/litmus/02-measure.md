@@ -63,6 +63,12 @@ the same rule and step in a single selector decision. It cannot see an instructi
 as allowing one move that supplied none, unless your selector reported that
 as a gap or a note. Say how your selector handles that case.
 
+**Selector exceptions.** A callback that raises leaves a finding at that board.
+The witness names the callback, the input memory or token when present, and
+the exception. Every start that reaches the failure loses its mating length.
+Other starts keep their results. Inspect the frozen selector at that witness
+before attributing the failure to a playing instruction.
+
 **Instruction gaps.** Every gap your selector returned counts as a missing
 move. Do not replace it with a default move.
 

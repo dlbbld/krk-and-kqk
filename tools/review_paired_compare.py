@@ -48,7 +48,8 @@ import time
 
 import chess
 
-from review_checker import PIECES, all_starts, load_selector, make_board, read_starts, squares
+from review_checker import (PIECES, SELECTOR_EXCEPTION, SelectorFailure, all_starts, call_selector,
+                            load_selector, make_board, read_starts, squares)
 
 EXAMPLES = 5
 
@@ -79,7 +80,7 @@ def read_graph(path):
 
 
 KINDS = ('expected starts missing from the graph', 'starts of the graph that are not expected',
-         'selector reports a gap', 'selector result that cannot be read',
+         SELECTOR_EXCEPTION, 'selector reports a gap', 'selector result that cannot be read',
          'White move sets that differ', 'rule numbers that differ on a shared move',
          'continuations of one move under one rule that differ', 'manoeuvre steps that differ',
          'Black reply sets or game endings that differ', 'game ends where the selector expects a reply',
@@ -134,7 +135,14 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
         if len(examples[kind]) < EXAMPLES:
             examples[kind].append(fields)
 
+    exception_pairs = set()
+
     def differ(kind, pair, detail):
+        if kind == SELECTOR_EXCEPTION:
+            # The same pair can be reached by forward play and by several trial matches.
+            if pair in exception_pairs:
+                return
+            exception_pairs.add(pair)
         author_node, key = pair
         record(kind, {'board': nodes[author_node][1], 'author memory': nodes[author_node][2],
                       'selector memory': repr(key[3]), 'detail': detail})
@@ -144,7 +152,12 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
     def selector_moves(key):
         """('gap' or 'unreadable', text) or ('moves', {move: [option, ...]}) for one selector state."""
         if key not in decided:
-            result = selector.decide(make_board(*key[:3], piece), key[3])
+            memory = key[3]
+            result = (memory if isinstance(memory, SelectorFailure)
+                      else call_selector(selector, 'decide', make_board(*key[:3], piece), memory))
+            if isinstance(result, SelectorFailure):
+                decided[key] = ('exception', result.detail)
+                return decided[key]
             if isinstance(result, dict) and 'options' in result:
                 result = result['options']
             if isinstance(result, dict):
@@ -187,7 +200,8 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
         what, mine = selector_moves(key)
         if what != 'moves':
             trace['selector ' + what] = mine
-            kind = 'selector reports a gap' if what == 'gap' else 'selector result that cannot be read'
+            kind = {'exception': SELECTOR_EXCEPTION, 'gap': 'selector reports a gap',
+                    'unreadable': 'selector result that cannot be read'}[what]
             return [(kind, mine)], [], [], trace
         trace['selector moves'] = sorted(f"{move}:{option['rule']}" for move, options in mine.items() for option in options)
         found, couples, groups = [], [], []
@@ -248,7 +262,12 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
             if target is None or to == nwp:
                 found.append(('reply without a successor', f'{move} {reply}'))
                 continue
-            children.append((target, (nwk, nwp, to, selector.after_reply(make_board(nwk, nwp, to, piece), option['token']))))
+            memory = call_selector(selector, 'after_reply', make_board(nwk, nwp, to, piece), option['token'])
+            child = (target, (nwk, nwp, to, memory))
+            if isinstance(memory, SelectorFailure):
+                # A trial match may stop before visiting this child.
+                differ(SELECTOR_EXCEPTION, child, memory.detail)
+            children.append(child)
         return found, children
 
     verdict, open_pairs = {}, set()
@@ -262,6 +281,9 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
         reserve()
         open_pairs.add(pair)
         found, couples, groups, _ = examine(pair)
+        for kind, detail in found:
+            if kind == SELECTOR_EXCEPTION:
+                differ(kind, pair, detail)
         equal = not found and all(same_after(pair, move, entry, option) for move, entry, option in couples)
         for move, _, theirs, ours in groups if equal else ():
             table = continuation_table(pair, move, theirs, ours)
@@ -294,7 +316,7 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
     reserve(len(roots))
     for index, fen in roots.values():
         board = chess.Board(fen)
-        pair = (index, squares(board, piece) + (selector.start_memory(board),))
+        pair = (index, squares(board, piece) + (call_selector(selector, 'start_memory', board),))
         seen.add(pair)
         todo.append(pair)
     count['starts paired'] = len(todo)
