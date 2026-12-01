@@ -2,7 +2,7 @@
 
 ## Review procedure
 
-- [ ] Claude Code audits the two review programs changed by Codex at `7a41055e` before the first live run. Rerun the controls for terminal stalemate, findings reachable through a cycle in either root order, empty coverage and a Black-only third occurrence. Check the hashes and full-domain results against the [follow-up audit](decisions/shared-review-checker-followup-2026-12-01.md).
+- [ ] Claude Code audits the two review programs changed by Codex at `7a41055e` before the first live run. Rerun the controls for terminal stalemate, findings reachable through a cycle in either root order, empty coverage and a Black-only third occurrence. Check the program identities and full-domain results in the [repair record](decisions/shared-checker-repairs-2026-12-01.md).
 - [ ] Time the first instruction-first review run with the shared checker and count its tokens per stage. Compare with the estimate in the [adoption record](decisions/shared-review-checker-2026-12-01.md): roughly 40–50% fewer tokens and half or more of the time.
 - [ ] After that run, decide whether to remove the separate [high-level review](docs/high-level-review.md): its procedure, its request `docs/litmus/high-level.md` and the packet command of `tools/prepare_high_level_review.py`. The optional fourth stage needs the builder's written material and `tools/high_level_review_compare.py`. If the instruction-first review is not about as short as estimated, the high-level review keeps its use as the fast development check.
 

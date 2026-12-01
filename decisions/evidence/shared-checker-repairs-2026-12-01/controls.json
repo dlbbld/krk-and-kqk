@@ -1,0 +1,33 @@
+{
+  "stated mate at stalemate": {
+    "is_mate": false,
+    "equivalent": false,
+    "differences": 1
+  },
+  "stated mate at checkmate": {
+    "is_mate": true,
+    "equivalent": true,
+    "differences": 0
+  },
+  "gap by start in order A,B": {
+    "7k/8/6K1/8/8/8/8/5R2": true,
+    "6k1/8/6K1/8/8/8/5R2/8": true
+  },
+  "gap by start in order B,A": {
+    "6k1/8/6K1/8/8/8/5R2/8": true,
+    "7k/8/6K1/8/8/8/8/5R2": true
+  },
+  "empty start file": {
+    "exit": 1,
+    "starts": 0,
+    "exploration complete": false
+  },
+  "Black-only repetition": {
+    "length": null,
+    "findings": [
+      "third occurrence of a board"
+    ],
+    "White occurrences": 2,
+    "Black occurrences": 3
+  }
+}

@@ -35,7 +35,10 @@ stated endings and continuations, and a graph without starts. Codex audited
 both programs on 2026-12-01; the
 [audit](../decisions/shared-review-checker-audit-2026-12-01.md) and the
 [corrections](../decisions/shared-review-checker-2026-12-01.md#audit-and-corrections)
-are recorded. Run the controls and record both programs' hashes before a
+are recorded. Codex subsequently repaired both programs. Claude Code's
+independent audit of those hashes is pending; see the
+[repair record](../decisions/shared-checker-repairs-2026-12-01.md).
+Run the controls and record both programs' hashes before a
 round; use the same versions for every reviewer of the round. If a program
 proves wrong, keep the reviewer's frozen selector, correct and verify the
 program once, and run it again. Daniel adopted this division on 2026-12-01;

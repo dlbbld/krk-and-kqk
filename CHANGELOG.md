@@ -2,6 +2,11 @@
 
 ## Unreleased development work
 
+- Fixed the remaining shared-checker findings and added the printed first
+  step to quarter-board manoeuvre labels 3.2, 5.R2 and 5.F2. The new
+  runtime source identity is `443117dacc17f82e`. All three methods retain
+  their moves, rule numbers and per-start lengths. The 50 illustrated games
+  now cite and replay against the new source. [Verification](decisions/shared-checker-repairs-2026-12-01.md)
 - Independent AI review, 2026-12-01: Daniel adopted a new division of work.
   The reviewer derives its reading and one selector from the instructions
   alone, in a method-neutral form. The coordinator measures the frozen

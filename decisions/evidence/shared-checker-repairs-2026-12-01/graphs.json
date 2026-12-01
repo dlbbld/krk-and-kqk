@@ -1,0 +1,24 @@
+{
+  "krk-half": {
+    "lines": 1343162,
+    "labelled edge rows changed": {},
+    "old SHA-256": "6c660cab2dca5ade7d6f50208587e87d0411cd2a74196faa34e23ec73017fe95",
+    "new SHA-256": "d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2"
+  },
+  "krk-quarter": {
+    "lines": 2788338,
+    "labelled edge rows changed": {
+      "3.2": 5280,
+      "5.F2": 4,
+      "5.R2": 4
+    },
+    "old SHA-256": "478fc4b7c09154762e070bcb0390bcb66df05b2742f84b670a73264a806c5f96",
+    "new SHA-256": "822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912"
+  },
+  "kqk-knight-follow": {
+    "lines": 1970014,
+    "labelled edge rows changed": {},
+    "old SHA-256": "d4aa72a028ca35efe7afe9787b5c675a922b26ade9652f7c75ed3bcf235fddbf",
+    "new SHA-256": "b3e333c2d21738c2bf6622cbd18b204c6f88bfb272dac601f6485e71990c0ca4"
+  }
+}

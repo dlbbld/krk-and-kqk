@@ -1,0 +1,107 @@
+{
+  "gemini_low_level_krk_half": {
+    "original adapter SHA-256": "1fc837937068f64dc6961913e59b66ac1d3bff634748a34cbb2dee862f2b2f3d",
+    "starts": 175168,
+    "maximum": 37,
+    "mean": "18.143610705",
+    "failed starts": 0,
+    "table SHA-256": {
+      "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+      "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536"
+    },
+    "paired states": 313984,
+    "author nodes paired": 242840,
+    "uncovered author nodes": 0,
+    "paired differences": {},
+    "Grok board comparison": {
+      "permitted moves and lengths agree": true,
+      "rule numbers agree": true
+    }
+  },
+  "gemini_krk_half": {
+    "original adapter SHA-256": "affd151ce91523c856159603c2e10b805e2e6299eef2c50241bff781641de46d",
+    "starts": 175168,
+    "maximum": 37,
+    "mean": "18.143610705",
+    "failed starts": 0,
+    "table SHA-256": {
+      "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+      "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536"
+    },
+    "paired states": 313984,
+    "author nodes paired": 242840,
+    "uncovered author nodes": 0,
+    "paired differences": {},
+    "Grok board comparison": {
+      "permitted moves and lengths agree": true,
+      "rule numbers agree": true
+    }
+  },
+  "grok_krk_half": {
+    "original adapter SHA-256": "a3965ce1d552a9448da8519d8158bf6adf1f7a1d2792964e255f7a66a7a0f8dd",
+    "starts": 175168,
+    "maximum": 37,
+    "mean": "18.143610705",
+    "failed starts": 0,
+    "table SHA-256": {
+      "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+      "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536"
+    },
+    "paired states": 313984,
+    "author nodes paired": 242840,
+    "uncovered author nodes": 0,
+    "paired differences": {},
+    "Grok board comparison": {
+      "permitted moves and lengths agree": true,
+      "rule numbers agree": true
+    }
+  },
+  "grok_krk_quarter": {
+    "original adapter SHA-256": "d64e02d42e028599f831198c3a82095dc33ff172be7a87824255fa62b3ae7977",
+    "starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633",
+    "failed starts": 0,
+    "table SHA-256": {
+      "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+      "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe"
+    },
+    "paired states": 176672,
+    "author nodes paired": 176672,
+    "uncovered author nodes": 0,
+    "paired differences": {
+      "manoeuvre steps that differ": 1880
+    },
+    "Grok board comparison": {
+      "permitted moves and lengths agree": true,
+      "rule numbers agree": true
+    }
+  },
+  "grok_kqk_knight_follow": {
+    "original adapter SHA-256": "40a4fd54824f922acd997d5b396ca0cd032484ec6b4b827d201858aa7732901d",
+    "starts": 144508,
+    "maximum": 31,
+    "mean": "14.381792012",
+    "failed starts": 0,
+    "table SHA-256": {
+      "per-start.tsv": "a510015496d543f7996b9464cf83adba5d04be420ea33ca27da30216e10b6125",
+      "reached.tsv": "fb8a0d2b48cda9e0e86e00e5f5c14ed55a41b075e6d28a859c9e7c04c25e7ded"
+    },
+    "paired states": 288336,
+    "author nodes paired": 195148,
+    "uncovered author nodes": 0,
+    "paired differences": {},
+    "Grok board comparison": {
+      "permitted moves and lengths agree": true,
+      "rule numbers agree": true
+    }
+  },
+  "Grok quarter with explicit first steps": {
+    "adapter SHA-256": "95fa85b6a8175482cfcb551834f8ac0fcb8f45c1615b27cb9758514e90ba0a9d",
+    "paired states": 176672,
+    "author nodes paired": 176672,
+    "complete equivalence on every paired state": true,
+    "differences": 0,
+    "both blind tables and findings identical to original adapter": true
+  }
+}
