@@ -1,0 +1,25 @@
+[2026-12-01T08:56:48Z] Starting KRK half-board measurement harness
+  SHA256(instructions.md) = 2be3ea6db90f9e6a342ea10007eccb246f9ee9f3f362136bdb9950e810dc2e8c
+  SHA256(prompt.md) = bcd74f9c65a077d5638b3132658fa28583a3c8ae4d845ef2567855de775e84c7
+  SHA256(02-measure.md) = 58c8c97fb696ebdc00577b4ab8bc744f2dd6c9eaf51994b1150164a59764f1df
+  SHA256(reading.md) = 815b4092ce727dd7c3262b104bae4115c13e8d323d3c4d56dc004070611e7f01
+  SHA256(selector.py) = a3dfb5cda226470862b0e341d2347bf7439a08eed56f55bb9171ac89ee3f0f9c
+  SHA256(measure_harness.py) = 5206401bce79f0e7e79933e1f8f4f16b6f764b48f7c86236111de7ca6422a651
+  SHA256(run-measure.sh) = a7d2556434e50dadf06886cdf81babff3eb8d450162e7d909b9bee230af87a5a
+[2026-12-01T08:56:49Z] Independently enumerated 175,168 legal KRK White-to-move starts in 0.79s.
+[2026-12-01T08:56:49Z] Seeded 175,168 starting positions; beginning reachable graph expansion (RSS=68.1 MiB)...
+[2026-12-01T08:56:56Z] Expanded 50,000/196,906 nodes (white_cache=49,999, black_boards=14,762, RSS=113.7 MiB)
+[2026-12-01T08:57:03Z] Expanded 100,000/216,664 nodes (white_cache=99,999, black_boards=27,617, RSS=168.5 MiB)
+[2026-12-01T08:57:10Z] Expanded 150,000/236,341 nodes (white_cache=149,999, black_boards=40,345, RSS=229.0 MiB)
+[2026-12-01T08:57:13Z] Expanded 200,000/296,030 nodes (white_cache=175,168, black_boards=46,304, RSS=283.7 MiB)
+[2026-12-01T08:57:14Z] Expanded 250,000/384,632 nodes (white_cache=179,223, black_boards=46,304, RSS=319.4 MiB)
+[2026-12-01T08:57:21Z] Expanded 300,000/384,681 nodes (white_cache=229,223, black_boards=46,332, RSS=373.7 MiB)
+[2026-12-01T08:57:28Z] Expanded 350,000/384,740 nodes (white_cache=279,223, black_boards=46,364, RSS=469.9 MiB)
+[2026-12-01T08:57:34Z] Reachable graph complete: 384,936 nodes, 643,944 edges, 16 memory states (RSS=515.3 MiB).
+[2026-12-01T08:57:34Z] Building reverse CSR...
+[2026-12-01T08:57:34Z] Running iterative Tarjan SCC cycle detection...
+[2026-12-01T08:57:34Z] Running Kahn topological sort and 50-move DP on DAG...
+[2026-12-01T08:57:34Z] Auditing cross-memory board repetition in DAG: 8,673 candidate multi-memory target nodes...
+[2026-12-01T08:57:35Z] Propagating failure and compliance flags to all starts...
+[2026-12-01T08:57:37Z] Exporting reachable graph with MethodMemory to /work/blind-results...
+[2026-12-01T08:57:38Z] Wrote summary, per-start TSV, and witnesses to /work/blind-results.

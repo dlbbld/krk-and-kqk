@@ -1,0 +1,65 @@
+{
+  "scope": "Outputs of full-domain command, before assessment and before author access",
+  "files": [
+    {
+      "path": "checkpoint-white-evals.pkl",
+      "sha256": "d4a3b2c1d0c738b2f0fa8b33b975fcc5b4fa03b282bffc54f532f38410a6ed97",
+      "bytes": 19258855
+    },
+    {
+      "path": "exit-status.txt",
+      "sha256": "0cfa9682d743900769c132a8daaabcf7bbc592a1384c02e351e72afa6b8aa6ca",
+      "bytes": 88
+    },
+    {
+      "path": "frozen-hashes.sha256",
+      "sha256": "9ca9fb0526aaf4cb08db2083bae460f54c62567792659f0334d7e53e0909a8c9",
+      "bytes": 778
+    },
+    {
+      "path": "graph-edges.tsv.gz",
+      "sha256": "be6c1844684a990a6f131002df9356c4c9023f19b6bb046f8a8c25fcc3466bad",
+      "bytes": 4351784
+    },
+    {
+      "path": "graph-memories.tsv",
+      "sha256": "0f9187619c837e4aa2d6463ee37276fb32fc25c11d5f4f20c7ebf86c6a1700b0",
+      "bytes": 343
+    },
+    {
+      "path": "graph-nodes.tsv.gz",
+      "sha256": "d3c4ccb2f84ed7012beddc2ff899c92b9b4aefc36f6b75e1dbd8852cc9910a35",
+      "bytes": 2265680
+    },
+    {
+      "path": "harness-generated-measurement.md",
+      "sha256": "857c6415f8f4b2d14aa6fbca717fe5573ee7deab82d00b9febca01226ed8da49",
+      "bytes": 3750
+    },
+    {
+      "path": "longest-witness.pgn",
+      "sha256": "9300b8c6f14772b57f448870687f09d2fd34ba0da711d06b504d3c95f0d44e87",
+      "bytes": 820
+    },
+    {
+      "path": "measurement-summary.json",
+      "sha256": "54f43cdbc848f8375d483086975b174a5fdfab9b3a5e7eb92e274d453f71477c",
+      "bytes": 4490
+    },
+    {
+      "path": "per-start.tsv",
+      "sha256": "dcb8870168c5c4c5f1047cea12481cddc51788bf162d3762bc39771dad0894af",
+      "bytes": 10388037
+    },
+    {
+      "path": "run.log",
+      "sha256": "e068cfe41060f4b5a881484f47b0401d776328b0d3af71a4f5024f7d5e934ef2",
+      "bytes": 2382
+    },
+    {
+      "path": "witnesses.json",
+      "sha256": "f5439cfbd5ac1a9fb8bdd8c72ce942d0e90f3f76d9f6650ef8ab8da6710ff894",
+      "bytes": 24119
+    }
+  ]
+}

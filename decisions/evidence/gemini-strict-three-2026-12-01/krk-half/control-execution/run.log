@@ -1,0 +1,7 @@
+[PASS] Control 1: Bounded frozen-selector success, checkpoint/resume, and graph export
+[PASS] Control 2: Unsuccessful branch (stalemate & rook loss) never hidden by winning choice
+[PASS] Control 3: State-memory cycle detected via Tarjan SCC with concrete loop witness
+[PASS] Control 4: 2nd occurrence (pass) distinguished from 3rd occurrence (fail) on both White and Black turns across distinct memories
+[PASS] Control 5: Exact fifty-move boundary verified (L=50 / 99 plies passes; L=51 / 101 plies fails)
+[PASS] Control 6: Cached-ancestor audit propagation verified (DEEP RED, (*)-violation, and InstructionGap across S1 & S2)
+ALL 6 MEASUREMENT HARNESS CONTROLS PASSED.

@@ -1,0 +1,36 @@
+{
+  "inputs_commit": "85a0a5017abaeebf43d9b61e87cfb61dae87ef50",
+  "command": [
+    "runuser",
+    "-u",
+    "kqkreview",
+    "--",
+    "/var/tmp/gemini-three-3323d740/offline",
+    "review-controls",
+    "/usr/bin/bash",
+    "/work/run-controls.sh"
+  ],
+  "started": "2026-12-01T08:56:48.008179+00:00",
+  "environment": "offline WSL, private PID and network namespace, temporary home without reviewer profile",
+  "verified_inputs": {
+    "access.md": "947f9ed92b7d82e85c9c9e225ded63bedc117d3c4984636a7bbd6a52457b46d9",
+    "games.md": "067260af528bc9c27978004c3912fb242543f7b91c1ccc13f12dd20fadd56c0c",
+    "instructions.md": "2be3ea6db90f9e6a342ea10007eccb246f9ee9f3f362136bdb9950e810dc2e8c",
+    "prompt.md": "bcd74f9c65a077d5638b3132658fa28583a3c8ae4d845ef2567855de775e84c7",
+    "reading.md": "815b4092ce727dd7c3262b104bae4115c13e8d323d3c4d56dc004070611e7f01",
+    "run-games.sh": "184aa81b4d68ec635485cedc5105f3142972143f4a0ae62eb906c8bcac36b8cd",
+    "run_selector.sh": "1384cc42f712558cc2722a1ef3921b01187dd0a2f214947bd06ea7322c67647d",
+    "selector.py": "a3dfb5cda226470862b0e341d2347bf7439a08eed56f55bb9171ac89ee3f0f9c",
+    "usability.md": "679a05e17090eea9ef04dde37445190bb9da961326889859e8ec1093fcc1888c",
+    "02-measure.md": "58c8c97fb696ebdc00577b4ab8bc744f2dd6c9eaf51994b1150164a59764f1df",
+    "access-stage2.md": "25096c6d8f471bb090d2bafafacc14522daced9052d0fccc553e3a21cbe537dd",
+    "harness-notes.md": "79f37f378ed73f75f9d6e99ea9ac82824ce6dfda67f753082213277acb910366",
+    "measure_harness.py": "5206401bce79f0e7e79933e1f8f4f16b6f764b48f7c86236111de7ca6422a651",
+    "run-controls.sh": "81347301b6c59e3ced329ccbef386c23cebd4d699ee42666465d552356409c48",
+    "run-measure.sh": "a7d2556434e50dadf06886cdf81babff3eb8d450162e7d909b9bee230af87a5a",
+    "test_controls.py": "5be74c8a82a3739c6aef5f3d72861535929f00ab64c7386d125185a1021d51ba"
+  },
+  "ended": "2026-12-01T08:56:48.663759+00:00",
+  "exit_code": 0,
+  "stdout_stderr_sha256": "ac0391f116a3523fe47c8dff0f6f69b697d10b81c6b1e3bc9e0ddd4ba875e4d8"
+}
