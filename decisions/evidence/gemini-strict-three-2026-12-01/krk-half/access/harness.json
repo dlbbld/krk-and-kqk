@@ -1,0 +1,275 @@
+{
+  "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+  "run": {
+    "stage": "harness",
+    "method": "krk-half",
+    "model": "gemini-4-carbon-high",
+    "effort": "high",
+    "started": "2026-12-01T08:31:55.130930+00:00",
+    "state": "ended",
+    "pid": 6505,
+    "exit": 0,
+    "ended": "2026-12-01T08:56:47.736447+00:00"
+  },
+  "tool_access": [
+    {
+      "index": 141,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/02-measure.md"
+    },
+    {
+      "index": 143,
+      "tool": "update_steps",
+      "state": "DONE"
+    },
+    {
+      "index": 144,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "sha256sum /work/instructions.md /work/prompt.md /work/02-measure.md /work/reading.md /work/selector.py /work/games.md /work/usability.md /work/access.md"
+    },
+    {
+      "index": 146,
+      "tool": "write_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 148,
+      "tool": "update_steps",
+      "state": "DONE"
+    },
+    {
+      "index": 149,
+      "tool": "write_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 151,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 152,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 154,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 155,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 157,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 158,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 160,
+      "tool": "update_steps",
+      "state": "DONE"
+    },
+    {
+      "index": 161,
+      "tool": "write_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 163,
+      "tool": "write_file",
+      "state": "DONE",
+      "Path": "/work/run-controls.sh"
+    },
+    {
+      "index": 164,
+      "tool": "write_file",
+      "state": "DONE",
+      "Path": "/work/run-measure.sh"
+    },
+    {
+      "index": 166,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "chmod +x /work/measure_harness.py /work/test_controls.py /work/run-controls.sh /work/run-measure.sh && /work/run-controls.sh && echo \"CONTROLS_EXIT_STATUS=$?\""
+    },
+    {
+      "index": 168,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 170,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 171,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "/work/run-controls.sh && echo \"CONTROLS_EXIT_STATUS=$?\""
+    },
+    {
+      "index": 173,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 175,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 176,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "/work/run-controls.sh && echo \"CONTROLS_EXIT_STATUS=$?\""
+    },
+    {
+      "index": 178,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 179,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 181,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 182,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 183,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 185,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "/work/run-controls.sh && echo \"CONTROLS_EXIT_STATUS=$?\""
+    },
+    {
+      "index": 187,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 189,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 190,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "/work/run-controls.sh && echo \"CONTROLS_EXIT_STATUS=$?\""
+    },
+    {
+      "index": 192,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/test_controls.py"
+    },
+    {
+      "index": 193,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "/work/run-controls.sh && echo \"CONTROLS_EXIT_STATUS=$?\""
+    },
+    {
+      "index": 195,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 197,
+      "tool": "read_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 199,
+      "tool": "edit_file",
+      "state": "DONE",
+      "Path": "/work/measure_harness.py"
+    },
+    {
+      "index": 200,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "/work/run-controls.sh && echo \"CONTROLS_EXIT_STATUS=$?\""
+    },
+    {
+      "index": 202,
+      "tool": "update_steps",
+      "state": "DONE"
+    },
+    {
+      "index": 203,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "sha256sum /work/instructions.md /work/prompt.md /work/02-measure.md /work/reading.md /work/selector.py /work/games.md /work/usability.md /work/access.md /work/measure_harness.py /work/test_controls.py /work/run-controls.sh /work/run-measure.sh"
+    },
+    {
+      "index": 205,
+      "tool": "write_file",
+      "state": "DONE",
+      "Path": "/work/harness-notes.md"
+    },
+    {
+      "index": 206,
+      "tool": "write_file",
+      "state": "DONE",
+      "Path": "/work/access-stage2.md"
+    },
+    {
+      "index": 208,
+      "tool": "update_steps",
+      "state": "DONE"
+    },
+    {
+      "index": 209,
+      "tool": "run_command",
+      "state": "DONE",
+      "command_first_line": "cd /work && ls -la /work && sha256sum instructions.md reading.md selector.py access.md measure_harness.py test_controls.py run-controls.sh run-measure.sh harness-notes.md access-stage2.md && ./run-controls.sh"
+    }
+  ]
+}

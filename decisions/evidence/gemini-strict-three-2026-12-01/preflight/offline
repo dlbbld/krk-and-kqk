@@ -4,7 +4,7 @@ review_base=/var/tmp/gemini-three-3323d740
 review_kind=$1
 shift
 case "$review_kind" in
-  probe|review|krk-quarter|kqk-knight-follow) ;;
+  probe|review|krk-quarter|kqk-knight-follow|review-controls|krk-quarter-controls|kqk-knight-follow-controls) ;;
   *) exit 2 ;;
 esac
 review_run="$review_base/$review_kind"
