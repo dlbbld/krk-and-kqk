@@ -37,7 +37,10 @@ both programs on 2026-12-01; the
 [corrections](../decisions/shared-review-checker-2026-12-01.md#audit-and-corrections)
 are recorded. Codex subsequently repaired both programs. Claude Code's
 independent audit of those hashes is pending; see the
-[repair record](../decisions/shared-checker-repairs-2026-12-01.md).
+[quarter-board preflight repairs](../decisions/quarter-review-preflight-repairs-2026-12-01.md).
+Use the blind summary in the generated pairing command. An incomplete blind
+walk or exhausted pairing budget yields an inconclusive run. Preserve the
+frozen artifacts and partial traces and stop before the stage-three assessment.
 Run the controls and record both programs' hashes before a
 round; use the same versions for every reviewer of the round. If a program
 proves wrong, keep the reviewer's frozen selector, correct and verify the
