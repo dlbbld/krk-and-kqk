@@ -231,7 +231,7 @@ fn sole_axis(king: u8, rook: u8, black: u8) -> Option<Axis> {
 /// on a1, our king stands on a3 and the rook on the b-file. Step 1 moves the
 /// rook to the c-file, step 2 moves it one square farther from rank 1
 /// (back one square at rank 8), step 3 mates on c1. Kings sharing a rank are
-/// the same shape mirrored: that case is rule 0.1, kings sharing a file is 0.2.
+/// the same shape mirrored: that case is rule 0.2, kings sharing a file is 0.1.
 /// The step is remembered; the shape and the case are read from the board.
 fn trap_moves(king: u8, rook: u8, black: u8, step: Phase, legacy_wait: bool) -> Vec<Action> {
     if !legal_wtm(king, rook, black) {
@@ -250,7 +250,7 @@ fn trap_moves(king: u8, rook: u8, black: u8, step: Phase, legacy_wait: bool) -> 
     }) else {
         return Vec::new();
     };
-    // Our king never moves: it shares the corner's file (0.2) or rank (0.1).
+    // Our king never moves: it shares the corner's file (0.1) or rank (0.2).
     let corner = from_corner_frame(orientation, square_at(0, 0));
     let rule = if file_of(king) == file_of(corner) {
         file_rule
