@@ -1,0 +1,4 @@
+36c36
+<         step = STEP.get(pc)
+---
+>         step = STEP.get(pc) or (1 if rule in ('1.1', '2.1') else None)

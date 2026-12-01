@@ -1,0 +1,254 @@
+{
+  "threefold": {
+    "exit": 1,
+    "starts that mate under every option and reply": 0,
+    "maximum": null,
+    "starts affected, by failure": {
+      "instruction gap": 0,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 0,
+      "piece lost": 0,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "third occurrence of a board": 1,
+      "longer than fifty moves": 0,
+      "exploration stopped at the state limit": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 0,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 4,
+      "components": 1,
+      "white to move": {
+        "most occurrences on one line": 3,
+        "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "line to the first occurrence": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "memory at each occurrence (of the White node before it, for Black to move)": [
+          "0",
+          "2",
+          "4"
+        ]
+      },
+      "black to move": {
+        "most occurrences on one line": 2,
+        "board": "7k/8/6K1/8/8/8/5R2/8 b - - 0 1",
+        "line to the first occurrence": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "memory at each occurrence (of the White node before it, for Black to move)": [
+          "0",
+          "2"
+        ]
+      },
+      "states from which a board can occur a third time": 1
+    }
+  },
+  "growing memory": {
+    "exit": 1,
+    "starts that mate under every option and reply": 0,
+    "maximum": null,
+    "starts affected, by failure": {
+      "instruction gap": 0,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 0,
+      "piece lost": 0,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "third occurrence of a board": 1,
+      "longer than fifty moves": 1,
+      "exploration stopped at the state limit": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 0,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 4,
+      "components": 1,
+      "white to move": {
+        "most occurrences on one line": 26,
+        "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "line to the first occurrence": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "memory at each occurrence (of the White node before it, for Black to move)": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "8",
+          "10",
+          "12",
+          "14"
+        ]
+      },
+      "black to move": {
+        "most occurrences on one line": 25,
+        "board": "7k/8/6K1/8/8/8/5R2/8 b - - 0 1",
+        "line to the first occurrence": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "memory at each occurrence (of the White node before it, for Black to move)": [
+          "0",
+          "2",
+          "4",
+          "6",
+          "8",
+          "10",
+          "12",
+          "14"
+        ]
+      },
+      "states from which a board can occur a third time": 47
+    }
+  },
+  "capture and gap": {
+    "exit": 1,
+    "starts that mate under every option and reply": 0,
+    "maximum": null,
+    "starts affected, by failure": {
+      "instruction gap": 1,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 0,
+      "piece lost": 1,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "third occurrence of a board": 0,
+      "longer than fifty moves": 0,
+      "exploration stopped at the state limit": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 0,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 0,
+      "components": 0,
+      "white to move": {
+        "most occurrences on one line": 1
+      },
+      "black to move": {
+        "most occurrences on one line": 1
+      },
+      "states from which a board can occur a third time": 0
+    }
+  },
+  "stalemate requiring reply": {
+    "exit": 1,
+    "starts that mate under every option and reply": 0,
+    "maximum": null,
+    "starts affected, by failure": {
+      "instruction gap": 0,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 1,
+      "piece lost": 0,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "third occurrence of a board": 0,
+      "longer than fifty moves": 0,
+      "exploration stopped at the state limit": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 1,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 0,
+      "components": 0,
+      "white to move": {
+        "most occurrences on one line": 1
+      },
+      "black to move": {
+        "most occurrences on one line": 1
+      },
+      "states from which a board can occur a third time": 0
+    }
+  },
+  "dataclass": {
+    "exit": 0,
+    "starts that mate under every option and reply": 1,
+    "maximum": 1,
+    "starts affected, by failure": {
+      "instruction gap": 0,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 0,
+      "piece lost": 0,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "third occurrence of a board": 0,
+      "longer than fifty moves": 0,
+      "exploration stopped at the state limit": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 0,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 0,
+      "components": 0,
+      "white to move": {
+        "most occurrences on one line": 1
+      },
+      "black to move": {
+        "most occurrences on one line": 1
+      },
+      "states from which a board can occur a third time": 0
+    }
+  },
+  "no roots": {
+    "equivalent": false,
+    "paired": 0,
+    "uncovered": 3,
+    "records": 0,
+    "differences": {}
+  },
+  "gap trace": {
+    "equivalent": false,
+    "paired": 1,
+    "uncovered": 2,
+    "records": 1,
+    "differences": {
+      "selector reports a gap": 1
+    }
+  },
+  "mate with legal reply": {
+    "equivalent": false,
+    "paired": 1,
+    "uncovered": 2,
+    "records": 1,
+    "differences": {
+      "selector states mate where the game continues": 1
+    }
+  },
+  "explicit first step omitted": {
+    "equivalent": false,
+    "paired": 3,
+    "uncovered": 0,
+    "records": 3,
+    "differences": {
+      "manoeuvre steps that differ": 2
+    }
+  },
+  "identical two continuations": {
+    "equivalent": true,
+    "paired": 5,
+    "uncovered": 0,
+    "records": 5,
+    "differences": {}
+  },
+  "six continuation findings": {
+    "affected": 6,
+    "witnesses": 5
+  }
+}
