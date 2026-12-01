@@ -50,8 +50,8 @@ def two_continuations(board, memory):
     return shuttle(2).decide(board, memory)
 
 
-def walk(selector, fen, piece='R'):
-    result = checker.Walk(selector, checker.PIECES[piece])
+def walk(selector, fen, piece='R', **limits):
+    result = checker.Walk(selector, checker.PIECES[piece], **limits)
     result.run([checker.squares(chess.Board(fen), checker.PIECES[piece])])
     length, mask = result.lengths()
     root = result.roots[0]
@@ -59,9 +59,15 @@ def walk(selector, fen, piece='R'):
     return result, length[root], found
 
 
+THIRD = 'third occurrence of a board'
+TOO_LONG = 'longer than fifty moves'
+REPLY = 'game ends where a reply is required'
+EXPOSED = '8/8/8/4k3/R7/8/8/K7 w - - 0 1'    # White Ka1 Ra4, Black Ke5: after Re4+ Black can take the rook or step away
+
+
 class Checker(unittest.TestCase):
-    def expect(self, selector, fen, length, findings, piece='R'):
-        result, found_length, found = walk(selector, fen, piece)
+    def expect(self, selector, fen, length, findings, piece='R', **limits):
+        result, found_length, found = walk(selector, fen, piece, **limits)
         self.assertEqual(found, set(findings))
         self.assertEqual(found_length, length)
         return result
@@ -70,17 +76,29 @@ class Checker(unittest.TestCase):
         self.expect(toy(lambda b, m: [option('a1a8', expect='mate')]), CORNER, 1, [])
 
     def test_a_winning_option_does_not_hide_a_drawing_option(self):
-        self.expect(toy(lambda b, m: [option('a1a8', expect='mate'), option('a1g1')]), CORNER, None, ['stalemate'])
+        self.expect(toy(lambda b, m: [option('a1a8', expect='mate'), option('a1g1', expect='either')]),
+                    CORNER, None, ['stalemate'])
 
     def test_mate_where_a_reply_is_required_is_reported_and_still_mates(self):
-        self.expect(toy(lambda b, m: [option('a1a8')]), CORNER, 1, ['game ends where a reply is required'])
+        self.expect(toy(lambda b, m: [option('a1a8')]), CORNER, 1, [REPLY])
         self.expect(toy(lambda b, m: [option('a1a8', expect='either')]), CORNER, 1, [])
+
+    def test_stalemate_also_reports_the_stated_ending_it_breaks(self):
+        self.expect(toy(lambda b, m: [option('a1g1')]), CORNER, None, ['stalemate', REPLY])
+        self.expect(toy(lambda b, m: [option('a1g1', expect='mate')]), CORNER, None,
+                    ['stalemate', 'mate stated but not mate'])
 
     def test_a_stated_mate_that_is_not_mate_fails(self):
         self.expect(toy(lambda b, m: [option('a1a7', expect='mate')]), CORNER, None, ['mate stated but not mate'])
 
     def test_losing_the_piece_fails(self):
         self.expect(toy(lambda b, m: [option('a7g7')]), LOOSE, None, ['piece lost'])
+
+    def test_a_lost_piece_does_not_hide_a_finding_after_another_reply(self):
+        selector = types.SimpleNamespace(
+            start_memory=lambda board: 0, after_reply=lambda board, token: 1,
+            decide=lambda board, memory: [option('a4e4')] if memory == 0 else {'gap': 'G', 'reason': 'no instruction'})
+        self.expect(selector, EXPOSED, None, ['piece lost', 'instruction gap'])
 
     def test_illegal_move_gap_and_no_move_fail(self):
         self.expect(toy(lambda b, m: [option('a1h8')]), CORNER, None, ['illegal move'])
@@ -95,29 +113,141 @@ class Checker(unittest.TestCase):
         noted = {'options': [option('a1a8', expect='mate')], 'notes': ['one-move rule T.0 supplied no move']}
         self.expect(toy(lambda b, m: noted), CORNER, 1, ['selector note'])
 
-    def test_a_cycle_of_board_and_memory_fails(self):
+    def test_a_cycle_of_board_and_memory_fails_and_repeats_without_limit(self):
         endless = toy(lambda b, m: [option('f1f2' if checker.squares(b, chess.ROOK)[1] == chess.F1 else 'f2f1')])
-        self.expect(endless, SHUTTLE, None, ['cycle of board and memory'])
+        result = self.expect(endless, SHUTTLE, None, ['cycle of board and memory', THIRD])
+        self.assertEqual(result.history()['white to move']['most occurrences on one line'],
+                         'unbounded (cycle of board and memory)')
 
-    def test_board_occurrences_are_counted_across_different_memories(self):
-        for limit, length, occurrences in ((2, 3, (2, 1)), (4, 5, (3, 2))):
-            result = self.expect(shuttle(limit), SHUTTLE, length, [])
-            history = checker.board_history(result, False)
+    def test_a_second_occurrence_still_wins_and_a_third_fails_the_start(self):
+        """Occurrences are counted across different memories. The start with a third one can be drawn."""
+        for limit, length, findings, occurrences in ((2, 3, [], (2, 1)), (4, None, [THIRD], (3, 2))):
+            result = self.expect(shuttle(limit), SHUTTLE, length, findings)
+            history = checker.board_history(result)
             self.assertEqual((history['white to move']['most occurrences on one line'],
                               history['black to move']['most occurrences on one line']), occurrences)
+
+    def test_a_third_occurrence_with_black_to_move_is_counted(self):
+        # From Rf3 the board with Black to move, rook f1 and king h8 arises after White's moves 1, 3 and 5.
+        result = self.expect(shuttle(5), SHUTTLE.replace('5R2', '8').replace('8/8/8 w', '5R2/8/8 w'), None, [THIRD])
+        self.assertEqual(result.history()['black to move']['most occurrences on one line'], 3)
+
+    def test_a_third_occurrence_fails_only_the_starts_that_reach_it(self):
+        result = checker.Walk(shuttle(4), chess.ROOK)
+        result.run([checker.squares(chess.Board(fen), chess.ROOK) for fen in (SHUTTLE, CORNER)])
+        length, mask = result.lengths()
+        # From the second start the same selector repeats a board only once and mates in five.
+        self.assertEqual([length[root] for root in result.roots], [None, 5])
+        self.assertFalse(mask[result.roots[1]] & result.fail_mask)
 
     def test_one_move_with_two_continuations_is_followed_twice(self):
         result = self.expect(toy(two_continuations, start='start'), SHUTTLE, None, ['instruction gap'])
         self.assertEqual(len(result.edges[result.roots[0]]), 2)
 
     def test_a_line_longer_than_fifty_moves_fails(self):
-        self.expect(shuttle(102), SHUTTLE, None, ['longer than fifty moves'])
+        self.expect(shuttle(102), SHUTTLE, None, [TOO_LONG, THIRD])
+
+    def test_memory_that_grows_on_every_move_cannot_run_for_ever(self):
+        result = self.expect(shuttle(10 ** 12), SHUTTLE, None, [TOO_LONG, THIRD])
+        self.assertEqual(len(result.key), 51)
+        self.assertEqual(max(result.depth), 50)
+
+    def test_the_state_limit_stops_the_walk_with_a_failure(self):
+        result = self.expect(shuttle(30), SHUTTLE, None, ['exploration stopped at the state limit', THIRD],
+                             max_states=10)
+        self.assertEqual((len(result.key), result.unexamined), (11, 1))
+
+    def test_every_finding_is_kept_and_the_summary_keeps_five(self):
+        result = checker.Walk(toy(lambda b, m: [option(chess.Move(checker.squares(b, chess.ROOK)[1], chess.A8).uci())]),
+                              chess.ROOK)
+        result.run([(chess.H6, chess.square(0, rank), chess.H8) for rank in range(6)])
+        _, mask = result.lengths()
+        self.assertEqual(sum(bool(mask[root] & result.bit[REPLY]) for root in result.roots), 6)
+        self.assertEqual(len(result.witness[REPLY]), 5)
+        self.assertEqual([finding for _, finding, _ in result.findings], [REPLY] * 6)
 
     def test_a_longest_line_names_every_rule(self):
         result, length, _ = walk(shuttle(2), SHUTTLE)
         lengths, _ = result.lengths()
         self.assertEqual(result.longest_line(result.roots[0], lengths),
                          '1. f1f2 {T.wait} h8g8 2. f2f1 {T.wait} g8h8 3. f1f8# {T.mate}')
+
+
+DATACLASS_SELECTOR = """
+from __future__ import annotations
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Memory:
+    phase: str = 'start'
+
+
+def start_memory(board):
+    return Memory()
+
+
+def decide(board, memory):
+    return [{'move': 'a1a8', 'rule': 'T', 'step': None, 'one_move': False, 'expect': 'EXPECT', 'token': memory}]
+
+
+def after_reply(board, token):
+    return token
+"""
+SHUTTLE_SELECTOR = """
+from test_review_checker import shuttle
+toy = shuttle(4)
+start_memory, decide, after_reply = toy.start_memory, toy.decide, toy.after_reply
+"""
+
+
+class CommandLine(unittest.TestCase):
+    """The program as the coordinator runs it, on a selector file."""
+
+    def run_checker(self, source, fens):
+        import json
+        import os
+        import subprocess
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        folder = Path(folder.name)
+        (folder / 'selector.py').write_text(source)
+        (folder / 'starts').write_text('\n'.join(fens) + '\n')
+        process = subprocess.run(
+            [sys.executable, str(ROOT / 'tools/review_checker.py'), '--selector', str(folder / 'selector.py'),
+             '--piece', 'R', '--starts', str(folder / 'starts'), '--output', str(folder / 'out')],
+            env=dict(os.environ, PYTHONPATH=str(ROOT / 'tests')), capture_output=True, text=True)
+        summary = folder / 'out/summary.json'
+        return (process, json.loads(summary.read_text()) if summary.exists() else None,
+                (folder / 'out/per-start.tsv').read_text() if summary.exists() else None,
+                (folder / 'out/findings.jsonl').read_text().splitlines() if summary.exists() else None)
+
+    def test_a_selector_with_a_dataclass_memory_and_postponed_annotations_loads(self):
+        process, summary, per_start, _ = self.run_checker(DATACLASS_SELECTOR.replace('EXPECT', 'mate'), [CORNER])
+        self.assertEqual((process.returncode, process.stderr), (0, ''))
+        self.assertEqual((summary['starts that mate under every option and reply'], summary['maximum']), (1, 1))
+        self.assertEqual(per_start, CORNER + '\t1\ta1a8\n')
+
+    def test_a_third_occurrence_gives_a_failed_start_no_maximum_and_a_failing_exit(self):
+        process, summary, per_start, findings = self.run_checker(SHUTTLE_SELECTOR, [SHUTTLE])
+        self.assertEqual(process.returncode, 1)
+        self.assertEqual((summary['starts that mate under every option and reply'], summary['maximum'], summary['mean']),
+                         (0, None, None))
+        self.assertEqual(summary['starts affected, by failure'][THIRD], 1)
+        self.assertEqual(per_start.split('\t')[1], '-')
+        self.assertTrue(findings)
+
+    def test_the_findings_file_holds_every_finding(self):
+        import json
+        starts = [checker.make_board(chess.H6, chess.square(0, rank), chess.H8, chess.ROOK).fen() for rank in range(6)]
+        source = DATACLASS_SELECTOR.replace("'a1a8'", "'a' + str(board.pieces(4, True).pop() // 8 + 1) + 'a8'")
+        process, summary, _, findings = self.run_checker(source.replace('EXPECT', 'reply'), starts)
+        self.assertEqual(process.returncode, 1, process.stderr)
+        self.assertEqual(summary['starts affected, by audit finding'][REPLY], 6)
+        self.assertEqual(len(summary['witnesses'][REPLY]), 5)
+        records = [json.loads(line) for line in findings]
+        self.assertEqual([(r['finding'], r['failure']) for r in records], [(REPLY, False)] * 6)
+        self.assertEqual({r['board'] for r in records}, set(starts))
 
 
 def author_graph(selector, fen, folder):
@@ -130,14 +260,36 @@ def author_graph(selector, fen, folder):
         lines.append(f"node\t{number}\t{int(number in result.roots)}\t0\t{lengths[number]}\t{board}\t{memory!r}")
     for number, edges in enumerate(result.edges):
         for choice, (uci, rule, step, kind, children, _) in enumerate(edges):
+            label = rule if step is None else f'{rule}({step})'
             if kind == 'mate':
-                lines.append(f'edge\t{number}\t{choice}\t{uci}\t-\t-\t{rule} toy')
+                lines.append(f'edge\t{number}\t{choice}\t{uci}\t-\t-\t{label} toy')
             for child in children:
                 reply = chess.Move(result.key[number][2], result.key[child][2]).uci()
-                lines.append(f'edge\t{number}\t{choice}\t{uci}\t{reply}\t{child}\t{rule} toy')
+                lines.append(f'edge\t{number}\t{choice}\t{uci}\t{reply}\t{child}\t{label} toy')
     path = Path(folder) / 'graph.tsv'
     path.write_text('\n'.join(lines) + '\n')
     return path
+
+
+def branching(*counts):
+    """From the start the same move under the same rule, once for each count; then the shuttle that mates at 4."""
+    def decide(board, memory):
+        if memory == 'start':
+            return [option('f1f2', 'T.wait', token=count) for count in counts]
+        return shuttle(4).decide(board, memory)
+    return toy(decide, start='start')
+
+
+def wrapped(selector):
+    """The same play with another form of memory."""
+    return types.SimpleNamespace(
+        start_memory=lambda board: ('kept', selector.start_memory(board)),
+        decide=lambda board, memory: selector.decide(board, memory[1]),
+        after_reply=lambda board, token: ('kept', selector.after_reply(board, token)))
+
+
+EQUAL = 'complete equivalence on every paired state'
+START = checker.squares(chess.Board(SHUTTLE), chess.ROOK)
 
 
 class PairedComparison(unittest.TestCase):
@@ -146,14 +298,26 @@ class PairedComparison(unittest.TestCase):
         self.addCleanup(self.folder.cleanup)
         self.graph = author_graph(shuttle(4), SHUTTLE, self.folder.name)
 
-    def compare(self, selector):
-        return paired.compare(selector, chess.ROOK, self.graph)
+    def compare(self, selector, graph=None, **more):
+        return paired.compare(selector, chess.ROOK, graph or self.graph, **more)
+
+    def changed_graph(self, change):
+        path = Path(self.folder.name) / 'changed.tsv'
+        path.write_text(change(self.graph.read_text()))
+        return path
 
     def test_the_same_play_is_equivalent_on_every_paired_state(self):
         result = self.compare(shuttle(4))
-        self.assertTrue(result['complete equivalence on every paired state'])
+        self.assertTrue(result[EQUAL])
         self.assertEqual(result['paired states'], 5)
         self.assertEqual(result['author nodes not reached by pairing'], 0)
+        self.assertEqual(result['established'], {
+            'no difference on any paired state': True, 'at least one start paired': True,
+            'every node of the author graph paired': True,
+            'starts of the graph equal the expected starts': None, 'expected starts': None})
+
+    def test_another_form_of_memory_is_equivalent(self):
+        self.assertTrue(self.compare(wrapped(shuttle(4)))[EQUAL])
 
     def test_another_rule_number_is_a_difference(self):
         result = self.compare(shuttle(4, rule='T.other'))
@@ -175,9 +339,91 @@ class PairedComparison(unittest.TestCase):
 
     def test_another_continuation_shows_at_the_next_state(self):
         result = self.compare(shuttle(2))
-        self.assertFalse(result['complete equivalence on every paired state'])
+        self.assertFalse(result[EQUAL])
         self.assertEqual(result['differences']['White move sets that differ'], 1)
         self.assertEqual(result['paired states'], 3)
+
+    def test_a_graph_without_starts_certifies_nothing(self):
+        def no_roots(text):
+            rows = [line.split('\t') for line in text.splitlines()]
+            return ''.join('\t'.join(row[:2] + ['0'] + row[3:] if row[0] == 'node' else row) + '\n' for row in rows)
+        result = self.compare(shuttle(4), self.changed_graph(no_roots))
+        self.assertFalse(result[EQUAL])
+        self.assertEqual((result['paired states'], result['author nodes not reached by pairing']), (0, 5))
+        self.assertFalse(result['established']['at least one start paired'])
+        self.assertTrue(result['established']['no difference on any paired state'])
+
+    def test_author_nodes_left_out_certify_nothing(self):
+        extra = 'node\t99\t0\t0\t1\t7k/8/7K/8/8/8/8/R7 w - - 0 1\tunreached\n'
+        result = self.compare(shuttle(4), self.changed_graph(lambda text: text + extra))
+        self.assertFalse(result[EQUAL])
+        self.assertFalse(result['established']['every node of the author graph paired'])
+
+    def test_the_starts_of_the_graph_are_checked_against_the_expected_starts(self):
+        result = self.compare(shuttle(4), starts=[START])
+        self.assertTrue(result[EQUAL])
+        self.assertEqual(result['established']['starts of the graph equal the expected starts'], True)
+        result = self.compare(shuttle(4), starts=[START, checker.squares(chess.Board(CORNER), chess.ROOK)])
+        self.assertFalse(result[EQUAL])
+        self.assertEqual(result['differences']['expected starts missing from the graph'], 1)
+        result = self.compare(shuttle(4), starts=[])
+        self.assertEqual(result['differences']['starts of the graph that are not expected'], 1)
+
+    def test_a_gap_at_a_paired_state_has_a_row_in_the_state_trace(self):
+        import io
+        import json
+        states = io.StringIO()
+        result = paired.compare(toy(lambda b, m: {'gap': 'G', 'reason': 'gap'}), chess.ROOK, self.graph, states)
+        self.assertEqual(result['differences']['selector reports a gap'], 1)
+        rows = [json.loads(line) for line in states.getvalue().splitlines()]
+        self.assertEqual(len(rows), 1)
+        self.assertIn('selector gap', rows[0])
+        self.assertEqual(rows[0]['author moves'], ['f1f2:T.wait'])
+
+    def test_a_result_that_cannot_be_read_is_a_difference(self):
+        result = self.compare(toy(lambda b, m: [{'move': 'f1f2'}], start=0))
+        self.assertEqual(result['differences']['selector result that cannot be read'], 1)
+
+    def test_a_stated_mate_where_the_game_continues_is_a_difference(self):
+        mates = toy(lambda b, m: [dict(o, expect='mate') for o in shuttle(4).decide(b, m)], start=0)
+        result = self.compare(mates)
+        self.assertFalse(result[EQUAL])
+        self.assertEqual(result['differences']['selector states mate where the game continues'], 1)
+
+    def test_a_reply_expected_where_the_game_ends_is_a_difference(self):
+        replies = toy(lambda b, m: [dict(o, expect='reply') for o in shuttle(4).decide(b, m)], start=0)
+        self.assertEqual(self.compare(replies)['differences']['game ends where the selector expects a reply'], 1)
+
+    def test_a_step_that_only_one_side_numbers_is_a_difference(self):
+        numbered = self.changed_graph(lambda text: text.replace('T.wait toy', 'T.wait(1) toy'))
+        result = self.compare(shuttle(4), numbered)
+        self.assertFalse(result[EQUAL])
+        self.assertEqual(result['differences']['manoeuvre steps that differ'], 4)
+        stepped = toy(lambda b, m: [dict(o, step=1) for o in shuttle(4).decide(b, m)], start=0)
+        self.assertEqual(self.compare(stepped)['differences']['manoeuvre steps that differ'], 5)
+        self.assertEqual(self.compare(stepped, numbered)['differences']['manoeuvre steps that differ'], 1)
+
+    def test_two_continuations_of_one_move_are_paired_by_what_follows(self):
+        graph = author_graph(branching(1, 3), SHUTTLE, self.folder.name)
+        for selector in (branching(1, 3), branching(3, 1), wrapped(branching(3, 1)), branching(3, 1, 3)):
+            result = self.compare(selector, graph)
+            self.assertTrue(result[EQUAL])
+            self.assertEqual(result['author nodes not reached by pairing'], 0)
+            self.assertEqual(result['compared']['moves with several continuations under one rule'], 1)
+
+    def test_a_continuation_without_an_equal_one_on_the_other_side_is_a_difference(self):
+        graph = author_graph(branching(1, 3), SHUTTLE, self.folder.name)
+        for selector, alone in ((branching(1, -1), 'of which 1 without an equal selector continuation; '
+                                                   'selector has 2, of which 1 without'),
+                                (branching(1), 'of which 1 without an equal selector continuation; '
+                                               'selector has 1, of which 0 without'),
+                                (branching(1, 3, -1), 'of which 0 without an equal selector continuation; '
+                                                      'selector has 3, of which 1 without')):
+            result = self.compare(selector, graph)
+            self.assertFalse(result[EQUAL])
+            kind = 'continuations of one move under one rule that differ'
+            self.assertEqual(result['differences'][kind], 1)
+            self.assertIn(alone, result['examples'][kind][0]['detail'])
 
 
 if __name__ == '__main__':

@@ -82,7 +82,12 @@ line L(s) of every start was compared as well.
 - `comparison/paired.json`: the number of starts and states paired, the
   number of compared move sets, rule numbers, steps, reply sets and
   successors, the number of differences of each kind with up to five
-  examples, and whether every node of the author's graph was paired.
+  examples, and under `established` what the comparison covered: whether
+  the graph's starts are every legal start, whether at least one start and
+  every node of the author's graph were paired, and whether any paired state
+  differs. A step number that only one side gives is a difference. Where a
+  move has several continuations under one rule, they were paired by the
+  play that follows from them, whatever each side remembers.
 - `comparison/differences.jsonl`: every difference, one record each, with the
   board, both memories and both answers.
 - `comparison/by-board.json`: starts, per-start longest lines and permitted
@@ -106,9 +111,9 @@ line L(s) of every start was compared as well.
    be explained without running it.
 3. **Verdict.** Write `comparison.md`. A complete-equivalence verdict
    requires zero differences of every kind in `comparison/paired.json`, every
-   node of the author's graph paired, and equal per-start longest lines. Name
-   the counts that support the verdict. Equal aggregate figures do not
-   establish equivalence.
+   entry under `established` true, and equal per-start longest lines in
+   `comparison/by-board.json`. Name the counts that support the verdict.
+   Equal aggregate figures do not establish equivalence.
 4. **Access.** Supply a dated access addendum listing every new input, tool,
    explanation and source identity.
 
@@ -168,8 +173,10 @@ exactly those versions for every reviewer of the round.
    Snapshot and hash these artifacts.
 4. Run the checker on the frozen selector, outside the reviewer's workspace:
    python tools/review_checker.py --selector <frozen>/selector.py --piece {'Q' if method.piece == 'queen' else 'R'} --output <blind-result>
-   Freeze the result. Copy summary.json, per-start.tsv and reached.tsv into
-   the reviewer's workspace as blind-result/, then supply 02-measure.md.
+   Freeze the result. Copy summary.json, per-start.tsv, reached.tsv and
+   findings.jsonl into the reviewer's workspace as blind-result/, then
+   supply 02-measure.md. The checker always ends: it follows no line beyond
+   fifty moves and stops at its state limit with a failure.
    A second reading or a corrected selector is a separately identified run.
 5. Freeze the reviewer's assessment. Export the author's graph at the
    packet's commit ({command} graph) and run, outside the reviewer's

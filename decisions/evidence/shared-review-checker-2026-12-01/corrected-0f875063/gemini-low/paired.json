@@ -1,0 +1,48 @@
+{
+  "program": "tools/review_paired_compare.py",
+  "program_sha256": "4e7346a0718af7d38c11cd051a7c6fd8a849c9f125393e77193775c0e1db7a8b",
+  "selector": "decisions/evidence/shared-review-checker-2026-12-01/adapters/gemini_low_level_krk_half.py",
+  "selector_sha256": "1fc837937068f64dc6961913e59b66ac1d3bff634748a34cbb2dee862f2b2f3d",
+  "graph": {
+    "source": "aea0023ce999e372",
+    "method": "KRK half-board",
+    "nodes": 242840
+  },
+  "compared": {
+    "starts paired": 175168,
+    "White move sets compared": 313984,
+    "shared moves compared for rule number": 359936,
+    "shared moves compared for manoeuvre step": 359936,
+    "Black reply sets compared": 359936,
+    "successors paired": 1404656,
+    "moves with several continuations under one rule": 0
+  },
+  "paired states": 313984,
+  "author nodes paired": 242840,
+  "author nodes not reached by pairing": 0,
+  "selector states paired": 313984,
+  "differences": {
+    "expected starts missing from the graph": 0,
+    "starts of the graph that are not expected": 0,
+    "selector reports a gap": 0,
+    "selector result that cannot be read": 0,
+    "White move sets that differ": 0,
+    "rule numbers that differ on a shared move": 0,
+    "continuations of one move under one rule that differ": 0,
+    "manoeuvre steps that differ": 0,
+    "Black reply sets or game endings that differ": 0,
+    "game ends where the selector expects a reply": 0,
+    "selector states mate where the game continues": 0,
+    "reply without a successor": 0
+  },
+  "examples": {},
+  "established": {
+    "no difference on any paired state": true,
+    "at least one start paired": true,
+    "every node of the author graph paired": true,
+    "starts of the graph equal the expected starts": true,
+    "expected starts": 175168
+  },
+  "complete equivalence on every paired state": true,
+  "seconds": 92.8
+}

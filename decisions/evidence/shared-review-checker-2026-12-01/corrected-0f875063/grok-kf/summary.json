@@ -1,0 +1,71 @@
+{
+  "checker": "tools/review_checker.py",
+  "checker_sha256": "7c7d56535343bf92425980a44b4d229ee1326569e8da547d8a893d80dbafc12d",
+  "selector": "decisions/evidence/shared-review-checker-2026-12-01/adapters/grok_kqk_knight_follow.py",
+  "selector_sha256": "40a4fd54824f922acd997d5b396ca0cd032484ec6b4b827d201858aa7732901d",
+  "piece": "Q",
+  "starts": 144508,
+  "starts that mate under every option and reply": 144508,
+  "maximum": 31,
+  "sum of longest lines": 2078284,
+  "mean": "14.381792012",
+  "a longest start": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+  "a longest line (UCI moves, rule in braces)": "1. h3h1 {1.3} c2d3 2. h1h2 {1.1} d3e3 3. h2g2 {2.1} e3f4 4. g2h3 {3.4} f4e5 5. h3f3 {3.4} e5d4 6. f3e2 {3.4} d4c3 7. a1b1 {3.5} c3d4 8. e2f3 {3.4} d4e5 9. f3g4 {3.4} e5f6 10. g4h5 {3.4} f6e7 11. h5f5 {3.4} e7d6 12. f5e4 {3.4} d6c5 13. e4d3 {3.4} c5b4 14. d3c2 {3.4} b4a3 15. b1a1 {3.5} a3b4 16. c2d3 {3.4} b4c5 17. d3e4 {3.4} c5d6 18. e4f5 {3.4} d6e7 19. f5g6 {3.4} e7d8 20. g6e6 {3.4} d8c7 21. e6d5 {3.4} c7c8 22. d5d6 {3.4} c8b7 23. d6c5 {3.4} b7b8 24. c5c6 {3.4} b8a7 25. c6b5 {3.4} a7a8 26. a1b2 {4.4} a8a7 27. b2c3 {4.4} a7a8 28. c3c4 {4.2} a8a7 29. c4c5 {4.2} a7a8 30. c5c6 {4.2} a8a7 31. b5b7# {4.1}",
+  "states (board with memory, White to move)": 288336,
+  "exploration complete": true,
+  "states not examined at the state limit": 0,
+  "findings recorded in findings.jsonl": 0,
+  "boards reached with White to move": 144508,
+  "options by rule": {
+    "0.1": 192,
+    "1.1": 365888,
+    "1.2": 936,
+    "1.3": 752,
+    "1.4": 48,
+    "2.1": 127000,
+    "2.2": 80512,
+    "3.1": 832,
+    "3.2": 3444,
+    "3.3": 3444,
+    "3.4": 72632,
+    "3.5": 11776,
+    "4.1": 56,
+    "4.2": 744,
+    "4.3": 64,
+    "4.4": 2600
+  },
+  "starts affected, by failure": {
+    "instruction gap": 0,
+    "no move": 0,
+    "illegal move": 0,
+    "stalemate": 0,
+    "piece lost": 0,
+    "mate stated but not mate": 0,
+    "bad selector result": 0,
+    "cycle of board and memory": 0,
+    "third occurrence of a board": 0,
+    "longer than fifty moves": 0,
+    "exploration stopped at the state limit": 0
+  },
+  "starts affected, by audit finding": {
+    "game ends where a reply is required": 0,
+    "one-move rule with several moves": 0,
+    "selector note": 0
+  },
+  "witnesses": {},
+  "board history": {
+    "boards that can recur in the projection without memory": 0,
+    "components": 0,
+    "white to move": {
+      "most occurrences on one line": 1
+    },
+    "black to move": {
+      "most occurrences on one line": 1
+    },
+    "states from which a board can occur a third time": 0
+  },
+  "seconds": {
+    "walk": 65.8,
+    "total": 77.2
+  }
+}

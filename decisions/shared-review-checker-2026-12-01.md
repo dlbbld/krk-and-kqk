@@ -238,7 +238,7 @@ The edits were drafted as one patch at `2b5aaa42`, runtime source identity
 | `tools/prepare_high_level_review.py` | The written material can be built without request and without hidden figures, for stage four. |
 | `tools/make_instruction_litmus.py` | The three-method export includes the form of the selector. |
 | `tools/review_checker.py`, `tools/review_paired_compare.py` | The pilot programs with three additions: one longest line with rule numbers, a file of every paired state and of every difference, and pairing that continues below a move whose rule label differs. |
-| `tests/test_review_checker.py`, `tests/test_instruction_litmus.py`, `tests/test_high_level_review.py` | 18 controls for both programs; packet tests for three inputs and for stage four. |
+| `tests/test_review_checker.py`, `tests/test_instruction_litmus.py`, `tests/test_high_level_review.py` | Controls for both programs, 18 at adoption and 39 after the audit; packet tests for three inputs and for stage four. |
 | `docs/instruction-litmus-test.md`, `docs/high-level-review.md`, `publication-readiness.md` | Who writes what; the fourth stage; the gate wording. |
 
 The instruction excerpt a reviewer receives is unchanged by the adoption:
@@ -258,6 +258,69 @@ Known limits of the adopted procedure:
 - The phases' exit-state sentences are not tested by the checker. The
   author's own exit-state check covers the author's program only.
 - Competing readings are run as separate selector files, not by a switch.
+
+## Audit and corrections
+
+Codex audited both programs at `97116fd1` on 2026-12-01 and requested
+changes before the first live run: seven findings, C1 to C7, in the
+[audit record](shared-review-checker-audit-2026-12-01.md). Claude Code
+corrected the programs at `0f875063`. No reviewer had been run with either
+version.
+
+| Finding | Correction |
+| --- | --- |
+| C1 A third occurrence of a board was counted as a win. | The board history marks every state from which one board can occur three times on a line, for either side to move and across different memories. Every start that reaches such a state fails, has no length, and the run exits with a failure. A second occurrence still wins. |
+| C2 Growing memory could keep the checker from ending. | The walk goes level by level and follows no line beyond fifty White moves; the state there fails as "longer than fifty moves" with its line. A state limit (`--max-states`, 5,000,000) stops any other growth with a failure for every start that depends on an unexamined state. |
+| C3 A lost piece hid the findings after the other replies. | The loss fails the state; the other replies are followed and their findings reach the start. |
+| C4 The comparison could certify absent coverage or overlook fields. | The verdict requires at least one start paired and every author node paired. From the command line the graph's starts are compared with every legal start. A stated mate where the game continues is a difference, and so is a step number that only one side gives. The result lists under `established` what was covered. |
+| C5 Two continuations of one move under one rule were not compared. | They are paired by the play that follows from them, in any order and whatever each side remembers. Each continuation of one side needs an equal one on the other side; one without is a difference. |
+| C6 A selector with a dataclass memory and postponed annotations did not load. | The selector file is registered as a module before it runs. A control runs the program from the command line on such a file. |
+| C7 Findings were missing from the evidence. | A stalemate also reports the stated ending it breaks. `findings.jsonl` holds every finding; the summary keeps five witnesses. A gap at a paired state has a row in the state trace. |
+
+The selector form, the assessment request and the coordinator guide were
+changed to say the same: a third occurrence fails the start.
+
+**Controls.** 39 controls in `tests/test_review_checker.py`, one or more per
+finding. Codex's own observation program, run unchanged on `0f875063`, now
+reports the expected result in every case
+([output](evidence/shared-review-checker-2026-12-01/corrected-0f875063/audit-observations-after.json)).
+Its last case counts the five witnesses kept in the summary; the complete
+record is the new findings file.
+
+**Full runs at `0f875063`**, graphs of source identity `aea0023ce999e372`,
+Python 3.13.18, python-chess 1.11.1:
+
+| Frozen program | Starts, all mating | Maximum | Mean | States | Paired states | Differences |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gemini, half-board, instruction-first | 175,168 | 37 | 18.143610705 | 313,984 | 313,984 | 0 |
+| Gemini, half-board, high-level | 175,168 | 37 | 18.143610705 | 313,984 | 313,984 | 0 |
+| Grok, half-board | 175,168 | 37 | 18.143610705 | 313,984 | 313,984 | 0 |
+| Grok, quarter-board | 175,168 | 36 | 24.908864633 | 176,672 | 176,672 | 432 step numbers |
+| Grok, Knight Follow | 144,508 | 31 | 14.381792012 | 288,336 | 288,336 | 0 |
+
+No start fails and no third occurrence exists in any of the five. Every
+author node was paired, and the graphs' starts equal every legal start. For
+Gemini's instruction-first selector the per-start and reached tables are
+byte-identical to those of the audited version. The
+[summaries](evidence/shared-review-checker-2026-12-01/corrected-0f875063/)
+are kept with the hashes of the larger tables. Each program took one to two
+minutes with four runs in parallel.
+
+**The 432 step differences** are a property of the pilot's adapter for
+Grok's quarter-board program, not of that program. The adapter gave no step
+number to the first move of rules 1.1 and 2.1; the author's graph writes
+`1.1(1)` and `2.1(1)`. The audited comparison treated a missing step as step
+one and so reported nothing. With the first step numbered in a copy of the
+adapter, the comparison reports no difference and complete equivalence
+([result and change](evidence/shared-review-checker-2026-12-01/corrected-0f875063/grok-quarter/)).
+The adapter in the evidence folder is left as the pilot used it.
+
+One consequence for live reviews: the author's graphs number the first step
+of some manoeuvres and not of others. KRK quarter-board has `1.1(1)` and
+`2.1(1)`, but `3.2`, `5.F2` and `5.R2` carry a number only from their second
+move. A reviewer who numbers every first step will therefore see step
+differences at those rules. They change no move. [TASKS.md](../TASKS.md)
+holds the decision whether to number these first steps in the graph labels.
 
 ## Limits of this pilot
 

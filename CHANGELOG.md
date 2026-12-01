@@ -15,6 +15,16 @@
   Claude Code and Codex audit each other's review programs. No playing
   instruction and no method program changed
   ([adoption record](decisions/shared-review-checker-2026-12-01.md)).
+- Review programs, 2026-12-01: Codex's
+  [audit](decisions/shared-review-checker-audit-2026-12-01.md) found seven
+  defects before any live run, and both programs were corrected. The checker
+  now fails every start from which a board can occur a third time, always
+  ends, keeps the findings after every reply and writes every finding to a
+  file. The comparison certifies equivalence only with complete coverage,
+  checks both stated endings and the step numbers, and pairs several
+  continuations of one move by the play that follows. All five frozen
+  reviewer programs give the same figures as before
+  ([corrections](decisions/shared-review-checker-2026-12-01.md#audit-and-corrections)).
 - Comment correction, 2026-12-01: two comments beside `trap_moves` in
   `src/krk/half.rs` named the phase-zero rules the wrong way round; rule 0.1
   applies when the kings share a file and rule 0.2 when they share a rank.

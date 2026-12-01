@@ -55,13 +55,16 @@ every legal position with White to move, follows every entry and every legal
 Black reply, and reports for each start the longest line. A start fails if any
 branch has a gap, no move, an illegal move, stalemate, loss of the piece, a
 stated mate that is not mate, a return to the same board with the same memory,
-or a line longer than fifty moves. It also reports, without failing the start:
+a third occurrence of one board with the same side to move, also when your
+memory differs between the occurrences, or a line longer than fifty moves. A
+failure after one Black reply does not hide what happens after another. It
+also reports, without failing the start:
 
 - a game that ends where `expect` is `'reply'`;
 - an instruction with `one_move` that returned several moves;
 - your notes;
-- the most occurrences of one board on a single line, for each side to move,
-  also when your memory differs between the occurrences.
+- the most occurrences of one board on a single line, for each side to move.
 
-It never supplies a missing move and never chooses between entries. You do
-not write a measuring or comparing program.
+It never supplies a missing move and never chooses between entries. It does
+not follow a line beyond fifty moves. You do not write a measuring or
+comparing program.

@@ -23,7 +23,10 @@ The folder `blind-result/` holds:
   moves including the mating move, or `-` if the start fails, and the moves
   permitted at the start;
 - `reached.tsv`: for each board reached with White to move, every permitted
-  move with its rule number.
+  move with its rule number;
+- `findings.jsonl`: every failure and audit finding, one record each, with
+  the board, your memory, the detail and a line from a start. The summary
+  keeps only up to five witnesses of each kind.
 
 If you saved a second reading, its result is in `blind-result-<name>/`.
 
@@ -70,8 +73,9 @@ the original result is kept.
 
 **3. Board history.** `summary.json` gives the most occurrences of one board
 on a single line, for each side to move, also across different memories.
-Three or more is a possible draw by repetition and a failure of the method.
-State the figures and, for two or more, the example.
+Three or more is a possible draw by repetition. The checker counts it as a
+failure of every start that can reach such a line, under "third occurrence
+of a board". State the figures and, for two or more, the example.
 
 **4. Report.** Write `measurement.md` with this table, copied from
 `summary.json` and labelled as measured by the coordinator's checker on your
