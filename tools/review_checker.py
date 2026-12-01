@@ -259,6 +259,7 @@ class Walk:
     def _find_lengths(self):
         count = len(self.key)
         length, mask, state = [None] * count, list(self.local), [0] * count
+        has_back_edge = False
         for root in range(count):
             if state[root]:
                 continue
@@ -280,6 +281,7 @@ class Walk:
                             descended = True
                             break
                         if state[child] == 1:
+                            has_back_edge = True
                             self.note(number, 'cycle of board and memory', f'{edges[at][0]} returns to an earlier state')
                             mask[number] |= self.bit['cycle of board and memory']
                     if descended:
@@ -303,6 +305,23 @@ class Walk:
                 mask[number] = found
                 length[number] = None if found & self.fail_mask else best
                 state[number] = 2
+        if has_back_edge:
+            # A back edge may have read its target's mask before that mask was
+            # complete. Propagate each new bit to every predecessor.
+            parents = [[] for _ in self.key]
+            for parent, edges in enumerate(self.edges):
+                for edge in edges:
+                    for child in edge[4]:
+                        parents[child].append(parent)
+            todo = deque(i for i, findings in enumerate(mask) if findings)
+            while todo:
+                child = todo.popleft()
+                for parent in parents[child]:
+                    if mask[child] & ~mask[parent]:
+                        mask[parent] |= mask[child]
+                        if mask[parent] & self.fail_mask:
+                            length[parent] = None
+                        todo.append(parent)
         return length, mask
 
     def history(self):
@@ -543,7 +562,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     values = [length[root] for root in walk.roots]
     good = [v for v in values if v is not None]
-    complete = len(good) == len(values)
+    complete = bool(values) and len(good) == len(values)
     affected = {name: sum(1 for root in walk.roots if mask[root] & bit) for name, bit in walk.bit.items()}
     witnesses = {}
     for finding, items in walk.witness.items():
@@ -595,7 +614,7 @@ def main():
         'a longest start': longest_start,
         'a longest line (UCI moves, rule in braces)': longest_line,
         'states (board with memory, White to move)': len(walk.key),
-        'exploration complete': walk.unexamined == 0,
+        'exploration complete': bool(values) and walk.unexamined == 0,
         'states not examined at the state limit': walk.unexamined,
         'findings recorded in findings.jsonl': len(walk.findings),
         'boards reached with White to move': len(reached),
@@ -608,6 +627,8 @@ def main():
     }
     (args.output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps({k: v for k, v in summary.items() if k not in ('witnesses', 'options by rule', 'a longest line (UCI moves, rule in braces)')}, indent=2))
+    if not values:
+        print('No starting positions were supplied.', file=sys.stderr)
     return 0 if complete and not any(affected[name] for name in AUDITS) else 1
 
 

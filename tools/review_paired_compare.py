@@ -49,7 +49,7 @@ EXAMPLES = 5
 
 
 def rule_and_step(label):
-    """'3.2(2) Shrink with rook' gives ('3.2', 2); '3.2 King to shrink target' gives ('3.2', None)."""
+    """'3.2(2) Shrink with rook' gives ('3.2', 2); '3.1 Shrink' gives ('3.1', None)."""
     word = label.split()[0]
     match = re.fullmatch(r'(.*)\((\d+)\)', word)
     return (match.group(1), int(match.group(2))) if match else (word, None)
@@ -78,7 +78,7 @@ KINDS = ('expected starts missing from the graph', 'starts of the graph that are
          'White move sets that differ', 'rule numbers that differ on a shared move',
          'continuations of one move under one rule that differ', 'manoeuvre steps that differ',
          'Black reply sets or game endings that differ', 'game ends where the selector expects a reply',
-         'selector states mate where the game continues', 'reply without a successor')
+         'selector states mate where the game continues', 'selector states mate at stalemate', 'reply without a successor')
 
 
 def compare(selector, piece, graph, states=None, differences=None, starts=None):
@@ -201,6 +201,8 @@ def compare(selector, piece, graph, states=None, differences=None, starts=None):
         if not legal:
             if option['expect'] == 'reply':
                 found.append(('game ends where the selector expects a reply', f'{move} {rule}'))
+            elif option['expect'] == 'mate' and not after.is_check():
+                found.append(('selector states mate at stalemate', f'{move} {rule}'))
             return found, []
         if option['expect'] == 'mate':
             found.append(('selector states mate where the game continues',
