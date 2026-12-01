@@ -1,0 +1,184 @@
+{
+  "base": "e7035f4140a20be491a23bf65dd14c41d083bf8d",
+  "implementation": "784165da426c0dd77900958defd32e8441b4afa5",
+  "runtime source identity": "443117dacc17f82e",
+  "checker SHA-256 (LF)": {
+    "tools/review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "tools/review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7"
+  },
+  "graph SHA-256": "822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912",
+  "initial packet SHA-256": "b00a44d30789285328cba861954f504717db602b64376d312990ee2f16b058c5",
+  "B2 original fixture": {
+    "start rows": [
+      "7k/8/7K/8/8/8/8/R7 w - - 0 1\t-\t",
+      "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\t"
+    ],
+    "findings": [
+      {
+        "finding": "selector exception",
+        "failure": true,
+        "board": "7k/8/7K/8/8/8/8/R7 w - - 0 1",
+        "memory": "SelectorFailure(detail=\"start_memory returned unusable memory of type Memory: TypeError: unhashable type: 'Memory'\")",
+        "detail": "start_memory returned unusable memory of type Memory: TypeError: unhashable type: 'Memory'",
+        "start": "7k/8/7K/8/8/8/8/R7 w - - 0 1",
+        "line": ""
+      },
+      {
+        "finding": "selector exception",
+        "failure": true,
+        "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "memory": "SelectorFailure(detail=\"start_memory returned unusable memory of type Memory: TypeError: unhashable type: 'Memory'\")",
+        "detail": "start_memory returned unusable memory of type Memory: TypeError: unhashable type: 'Memory'",
+        "start": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "line": ""
+      }
+    ],
+    "frozen dataclass control rows": [
+      "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8",
+      "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2"
+    ]
+  },
+  "auditor fixtures": {
+    "memory is a dict (not hashable)": {
+      "blind exit": 1,
+      "paired exit": 1,
+      "mating starts": 0,
+      "blind failures": {
+        "selector exception": 2
+      },
+      "paired differences": {
+        "selector exception": 2
+      },
+      "paired states with moves on both sides": 0
+    },
+    "memory is an ordinary dataclass (not hashable)": {
+      "blind exit": 1,
+      "paired exit": 1,
+      "mating starts": 0,
+      "blind failures": {
+        "selector exception": 2
+      },
+      "paired differences": {
+        "selector exception": 2
+      },
+      "paired states with moves on both sides": 0
+    },
+    "memory is a frozen dataclass (hashable), for comparison": {
+      "blind exit": 0,
+      "paired exit": 0,
+      "mating starts": 2,
+      "blind failures": {},
+      "paired differences": {},
+      "paired states with moves on both sides": 4
+    },
+    "decide returns a number at one state": {
+      "blind exit": 1,
+      "paired exit": 1,
+      "mating starts": 1,
+      "blind failures": {
+        "bad selector result": 1
+      },
+      "paired differences": {
+        "selector result that cannot be read": 1
+      },
+      "paired states with moves on both sides": 3
+    },
+    "decide returns options with notes that are a number": {
+      "blind exit": 1,
+      "paired exit": 1,
+      "mating starts": 1,
+      "blind failures": {
+        "bad selector result": 1
+      },
+      "paired differences": {
+        "selector result that cannot be read": 1
+      },
+      "paired states with moves on both sides": 4
+    },
+    "an option has a list as its step": {
+      "blind exit": 1,
+      "paired exit": 1,
+      "mating starts": 1,
+      "blind failures": {
+        "bad selector result": 1
+      },
+      "paired differences": {
+        "selector result that cannot be read": 1
+      },
+      "paired states with moves on both sides": 1
+    }
+  },
+  "original Grok adapter": {
+    "selector SHA-256": "d64e02d42e028599f831198c3a82095dc33ff172be7a87824255fa62b3ae7977",
+    "mating starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633",
+    "blind table SHA-256": {
+      "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+      "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+      "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "author nodes paired": 176672,
+    "compared": {
+      "starts paired": 175168,
+      "White move sets compared": 176672,
+      "shared moves compared for rule number": 509496,
+      "shared moves compared for manoeuvre step": 509496,
+      "Black reply sets compared": 509496,
+      "successors paired": 2611264,
+      "moves with several continuations under one rule": 0
+    },
+    "paired differences": {
+      "manoeuvre steps that differ": 1880
+    },
+    "board comparison passed": true
+  },
+  "labelled Grok adapter": {
+    "selector SHA-256": "95fa85b6a8175482cfcb551834f8ac0fcb8f45c1615b27cb9758514e90ba0a9d",
+    "mating starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633",
+    "blind table SHA-256": {
+      "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+      "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+      "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "author nodes paired": 176672,
+    "compared": {
+      "starts paired": 175168,
+      "White move sets compared": 176672,
+      "shared moves compared for rule number": 509496,
+      "shared moves compared for manoeuvre step": 509496,
+      "Black reply sets compared": 509496,
+      "successors paired": 2611264,
+      "moves with several continuations under one rule": 0
+    },
+    "paired differences": {},
+    "board comparison passed": true
+  },
+  "frozen Grok table comparison": {
+    "passed": true,
+    "rule_numbers_agree": true,
+    "board_move_pairs": {
+      "author": 508056,
+      "review": 508056
+    },
+    "differences": []
+  },
+  "Lean comparison": [
+    "graph: nodes 176672, of them starts 175168, edges 2611664",
+    "longest line over starts: 36, sum 4363236",
+    "pairs compared 289888, with 3410808 edges",
+    "graph nodes in a pair: 176672; Lean states in a pair: 289888",
+    "differences: 0",
+    "negative controls at Lean states 4736 and 529024: 4 of 4 alterations reported"
+  ],
+  "live checks passed": [
+    "krk-quarter-pairing",
+    "exit-state-krk-quarter",
+    "skipped-condition-krk-quarter",
+    "board-history-krk-quarter"
+  ],
+  "Rust release tests passed": 75,
+  "Python tests passed": 154
+}

@@ -37,7 +37,7 @@ both programs on 2026-12-01; the
 [corrections](../decisions/shared-review-checker-2026-12-01.md#audit-and-corrections)
 are recorded. Claude Code [verified the A1–A4 repairs and identified B1](../decisions/quarter-review-preflight-audit-2026-12-01.md).
 Claude Code [verified the B1 repair and identified B2](../decisions/selector-exception-repair-audit-2026-12-01.md),
-a memory that cannot be hashed, which is open before the live quarter-board run.
+a memory that cannot be hashed. Claude Code's audit of the [B2 repair](../decisions/selector-return-repair-2026-12-01.md) is pending before the live quarter-board run.
 Use the blind summary in the generated pairing command. An incomplete blind
 walk or exhausted pairing budget yields an inconclusive run. Preserve the
 frozen artifacts and partial traces and stop before the stage-three assessment.
