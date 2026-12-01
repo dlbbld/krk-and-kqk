@@ -2,7 +2,8 @@
 
 ## Article candidate
 
-- [ ] Repeat the two instruction-first reviews of KRK half-board using the adopted 1.2 “Reach the edge” and the revised 2.R2 and 2.F2 conditions. The earlier reviewers received the king-free edge-line and tightening-square wording.
+- [ ] Obtain the second independent instruction-first review of KRK half-board using the adopted 1.2 “Reach the edge” and the revised 2.R2 and 2.F2 conditions. [Gemini reviewed this wording at 3323d740](decisions/gemini-krk-half-instruction-first-2026-12-01.md).
+- [ ] Correct the two phase-zero comments in `src/krk/half.rs` beside `trap_moves`: rule 0.1 applies to kings sharing a file and rule 0.2 to kings sharing a rank. The executable labels already agree with the instructions.
 - [ ] Repeat the two instruction-first reviews of KRK quarter-board using the revised 2.3 sentence, “Move the rook to a square diagonally next to our king”, its note, the revised phase-two heading and entry, and the headings of rules 1.2 and 2.2. The earlier reviewers received the wording that distinguished our king's rank from our king's file, and the heading “Build the quarter cage”.
 - [ ] Reconcile the earlier Knight Follow [Grok](decisions/grok-kqk-knight-follow-review-2026-11-26.md) and [Gemini](decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) inputs and continuation findings with the final candidate, including the revised wording of 3.1 and 4.3, and identify which raw artifacts were checked locally.
 - [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md).

@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "initial",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T07:16:26.914343+00:00",
+    "end_utc": "2026-12-01T07:37:56.163926+00:00",
+    "exit_code": 1
+  },
+  {
+    "stage": "first-checkpoint",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T07:38:06.666015+00:00",
+    "end_utc": "2026-12-01T08:03:17.193069+00:00",
+    "exit_code": 0
+  },
+  {
+    "stage": "implementation",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T08:03:17.801269+00:00",
+    "end_utc": "2026-12-01T08:16:04.725005+00:00",
+    "exit_code": 0
+  },
+  {
+    "stage": "initial-games",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T08:16:04.919751+00:00",
+    "end_utc": "2026-12-01T08:31:52.015460+00:00",
+    "exit_code": 0
+  },
+  {
+    "stage": "harness",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T08:31:55.130930+00:00",
+    "end_utc": "2026-12-01T08:56:47.736447+00:00",
+    "exit_code": 0
+  },
+  {
+    "stage": "assessment",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T08:57:39.759464+00:00",
+    "end_utc": "2026-12-01T09:06:46.868840+00:00",
+    "exit_code": 0
+  },
+  {
+    "stage": "compare-harness",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T09:06:47.404349+00:00",
+    "end_utc": "2026-12-01T09:23:24.249892+00:00",
+    "exit_code": 0
+  },
+  {
+    "stage": "comparison-assessment",
+    "provider_reported_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "session": "ee83156f-dec1-466a-9d4c-f7565cb78f8a",
+    "start_utc": "2026-12-01T09:25:10.063641+00:00",
+    "end_utc": "2026-12-01T09:32:00.963076+00:00",
+    "exit_code": 0
+  }
+]
