@@ -2,6 +2,15 @@
 
 ## Unreleased development work
 
+- Comment correction, 2026-12-01: two comments beside `trap_moves` in
+  `src/krk/half.rs` named the phase-zero rules the wrong way round; rule 0.1
+  applies when the kings share a file and rule 0.2 when they share a rank.
+  Found by Gemini's instruction-first review of KRK half-board. No program
+  behaviour changed: the three exported graphs are identical apart from the
+  source header
+  ([verification note](decisions/krk-half-comment-correction-2026-12-01.md)).
+  The runtime source identity is `aea0023ce999e372`, and the 50 illustrated
+  games are pinned to the corrected source.
 - Follow-up to the review of the repository cleanup, 2026-12-01: `krk_daniel`
   and `kqk_daniel` refuse an unknown option before or after the command. Until
   then a retired selector after the command was ignored, so

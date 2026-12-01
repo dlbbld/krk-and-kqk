@@ -1,0 +1,57 @@
+{
+  "purpose": "Graphs exported before and after the comment correction in src/krk/half.rs, compared with only the source header line excluded.",
+  "before": {
+    "commit": "3323d740f0835c6ad8e8fd0fa4632f35b09937cf",
+    "runtime_source_identity": "d3244f69d707d36c"
+  },
+  "after": {
+    "commit": "ed5d54f3ad7ddaee01e0b3cc56b780905743cc3e",
+    "runtime_source_identity": "aea0023ce999e372"
+  },
+  "commands": [
+    "krk_daniel --half graph",
+    "krk_daniel --quarter graph",
+    "kqk_daniel --knight-follow graph"
+  ],
+  "methods": {
+    "krk-half": {
+      "header_before": "source\td3244f69d707d36c",
+      "header_after": "source\taea0023ce999e372",
+      "bytes_before": 83778233,
+      "bytes_after": 83778233,
+      "lines": 1343162,
+      "sha256_before": "a34dcc8c84ff5c33989a0ec2fa839196ea64a7eb04ae15ec4f8480d519b023a5",
+      "sha256_after": "6c660cab2dca5ade7d6f50208587e87d0411cd2a74196faa34e23ec73017fe95",
+      "sha256_without_header_before": "46f71840d381f3f8d1aea989d5c57c645919bdd0d6c03658816d63bb175a0b1a",
+      "sha256_without_header_after": "46f71840d381f3f8d1aea989d5c57c645919bdd0d6c03658816d63bb175a0b1a",
+      "every_byte_after_the_header_matches": true,
+      "second_line": "method\tKRK half-board"
+    },
+    "krk-quarter": {
+      "header_before": "source\td3244f69d707d36c",
+      "header_after": "source\taea0023ce999e372",
+      "bytes_before": 181249610,
+      "bytes_after": 181249610,
+      "lines": 2788338,
+      "sha256_before": "ebcbdcdf1d1e08a232f3aab467c3fee663159601b53cb5f1a841d64be15140dc",
+      "sha256_after": "478fc4b7c09154762e070bcb0390bcb66df05b2742f84b670a73264a806c5f96",
+      "sha256_without_header_before": "69e193a4d5842ecd73bbaa1ffa21b889c1c3fa484649821d6d333bfcc1bd2b33",
+      "sha256_without_header_after": "69e193a4d5842ecd73bbaa1ffa21b889c1c3fa484649821d6d333bfcc1bd2b33",
+      "every_byte_after_the_header_matches": true,
+      "second_line": "method\tKRK quarter-board"
+    },
+    "kqk-knight-follow": {
+      "header_before": "source\td3244f69d707d36c",
+      "header_after": "source\taea0023ce999e372",
+      "bytes_before": 122740096,
+      "bytes_after": 122740096,
+      "lines": 1970014,
+      "sha256_before": "84a10c54331bea6b983927dd49a2b8125b94ea6bafa6fb8dba91a366d222cf71",
+      "sha256_after": "d4aa72a028ca35efe7afe9787b5c675a922b26ade9652f7c75ed3bcf235fddbf",
+      "sha256_without_header_before": "4495bb28560290aae36d390f386b6c93d0167ac260d25d838b3f152cd05420cd",
+      "sha256_without_header_after": "4495bb28560290aae36d390f386b6c93d0167ac260d25d838b3f152cd05420cd",
+      "every_byte_after_the_header_matches": true,
+      "second_line": "method\tKQK knight follow method"
+    }
+  }
+}
