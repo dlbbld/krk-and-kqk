@@ -2,7 +2,7 @@
 
 ## Review procedure
 
-- [ ] Claude Code audits the review programs at `06fb64e6` before the first live run. Verify the fixes to mutable legality boards, incomplete blind walks, bounded forward and alternate pairing, conflicting one-move marks and empty reached-board rows. Rerun the earlier ending, cycle, repetition and coverage controls. The [repair record](decisions/quarter-review-preflight-repairs-2026-12-01.md) pins the hashes and full quarter-board results.
+- [ ] Before the first live run, make both review programs record a selector exception instead of aborting. Claude Code audited the repairs A1 to A4 at `06fb64e6` and found them correct, with one remaining blocker, B1: a selector that raises at one state ends `tools/review_checker.py` with a traceback and no result for any start, and `tools/review_paired_compare.py` with exit 1 and no result file. The [audit record](decisions/quarter-review-preflight-audit-2026-12-01.md) has the example and five observations that do not block. Codex repairs; Claude Code audits the repair.
 - [ ] Time the first instruction-first review run with the shared checker and count its tokens per stage. Compare with the estimate in the [adoption record](decisions/shared-review-checker-2026-12-01.md): roughly 40–50% fewer tokens and half or more of the time.
 - [ ] After that run, decide whether to remove the separate [high-level review](docs/high-level-review.md): its procedure, its request `docs/litmus/high-level.md` and the packet command of `tools/prepare_high_level_review.py`. The optional fourth stage needs the builder's written material and `tools/high_level_review_compare.py`. If the instruction-first review is not about as short as estimated, the high-level review keeps its use as the fast development check.
 
