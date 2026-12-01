@@ -1,0 +1,64 @@
+{
+  "checker": "shared_checker.py (pilot 2026-12-01)",
+  "checker_sha256": "cf2dba618ad92271d5acde809d09310a0077bcb3962ca2acd1d135ebbb38e6fd",
+  "selector": "adapters/grok_kqk_knight_follow.py",
+  "selector_sha256": "40a4fd54824f922acd997d5b396ca0cd032484ec6b4b827d201858aa7732901d",
+  "piece": "Q",
+  "starts": 144508,
+  "starts that mate under every option and reply": 144508,
+  "maximum": 31,
+  "sum of longest lines": 2078284,
+  "mean": "14.381792012",
+  "a longest start": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+  "states (board with memory, White to move)": 288336,
+  "boards reached with White to move": 144508,
+  "options by rule": {
+    "0.1": 192,
+    "1.1": 365888,
+    "1.2": 936,
+    "1.3": 752,
+    "1.4": 48,
+    "2.1": 127000,
+    "2.2": 80512,
+    "3.1": 832,
+    "3.2": 3444,
+    "3.3": 3444,
+    "3.4": 72632,
+    "3.5": 11776,
+    "4.1": 56,
+    "4.2": 744,
+    "4.3": 64,
+    "4.4": 2600
+  },
+  "starts affected, by failure": {
+    "instruction gap": 0,
+    "no move": 0,
+    "illegal move": 0,
+    "stalemate": 0,
+    "piece lost": 0,
+    "mate stated but not mate": 0,
+    "bad selector result": 0,
+    "cycle of board and memory": 0,
+    "longer than fifty moves": 0
+  },
+  "starts affected, by audit finding": {
+    "game ends where a reply is required": 0,
+    "one-move rule with several moves": 0,
+    "selector note": 0
+  },
+  "witnesses": {},
+  "board history": {
+    "boards that can recur in the projection without memory": 0,
+    "components": 0,
+    "white to move": {
+      "most occurrences on one line": 1
+    },
+    "black to move": {
+      "most occurrences on one line": 1
+    }
+  },
+  "seconds": {
+    "walk": 29.3,
+    "total": 35.0
+  }
+}
