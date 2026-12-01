@@ -1,0 +1,441 @@
+{
+  "programs": {
+    "review_checker.py": "4765021441dc23e9c03aba0c0ae96261c3665adb259189f9942ee5106dd9727f",
+    "review_paired_compare.py": "a3b09a3fc1f7b0ca5808a36bdcab42fc14a66116b16819bbb9437265fe990422"
+  },
+  "selector without a fault": {
+    "exit": 0,
+    "mating starts": 2,
+    "maximum": 3,
+    "failures": {},
+    "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2\n",
+    "findings": []
+  },
+  "selector without a fault, paired with its own graph": {
+    "exit": 0,
+    "comparison complete": true,
+    "complete equivalence on every paired state": true,
+    "paired states": 4,
+    "author nodes not reached by pairing": 0,
+    "differences": {},
+    "exception witnesses": [],
+    "state rows": 4,
+    "state rows with moves on both sides": 4,
+    "records in the difference file": 0
+  },
+  "B1: exception in one function": {
+    "start: blind check": {
+      "exit": 1,
+      "mating starts": 1,
+      "maximum": null,
+      "failures": {
+        "selector exception": 1
+      },
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\t\n",
+      "findings": [
+        {
+          "finding": "selector exception",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "memory": "SelectorFailure(detail='start_memory (no initial memory) raised ValueError: cannot classify this start')",
+          "detail": "start_memory (no initial memory) raised ValueError: cannot classify this start",
+          "line": ""
+        }
+      ]
+    },
+    "start: paired comparison": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 2,
+      "author nodes not reached by pairing": 2,
+      "differences": {
+        "selector exception": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "SelectorFailure(detail='start_memory (no initial memory) raised ValueError: cannot classify this start')",
+          "detail": "start_memory (no initial memory) raised ValueError: cannot classify this start"
+        }
+      ],
+      "state rows": 2,
+      "state rows with moves on both sides": 1,
+      "records in the difference file": 1
+    },
+    "start: paired comparison written over an earlier success": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 2,
+      "author nodes not reached by pairing": 2,
+      "differences": {
+        "selector exception": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "SelectorFailure(detail='start_memory (no initial memory) raised ValueError: cannot classify this start')",
+          "detail": "start_memory (no initial memory) raised ValueError: cannot classify this start"
+        }
+      ],
+      "state rows": 2,
+      "state rows with moves on both sides": 1,
+      "records in the difference file": 1
+    },
+    "decide: blind check": {
+      "exit": 1,
+      "mating starts": 1,
+      "maximum": null,
+      "failures": {
+        "selector exception": 1
+      },
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n",
+      "findings": [
+        {
+          "finding": "selector exception",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "memory": "2",
+          "detail": "decide (memory=2) raised KeyError: 'no entry for this position'",
+          "line": "1. f1f2 h8g8 2. f2f1 g8h8"
+        }
+      ]
+    },
+    "decide: paired comparison": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 4,
+      "author nodes not reached by pairing": 0,
+      "differences": {
+        "selector exception": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "2",
+          "detail": "decide (memory=2) raised KeyError: 'no entry for this position'"
+        }
+      ],
+      "state rows": 4,
+      "state rows with moves on both sides": 3,
+      "records in the difference file": 1
+    },
+    "decide: paired comparison written over an earlier success": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 4,
+      "author nodes not reached by pairing": 0,
+      "differences": {
+        "selector exception": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "2",
+          "detail": "decide (memory=2) raised KeyError: 'no entry for this position'"
+        }
+      ],
+      "state rows": 4,
+      "state rows with moves on both sides": 3,
+      "records in the difference file": 1
+    },
+    "reply: blind check": {
+      "exit": 1,
+      "mating starts": 1,
+      "maximum": null,
+      "failures": {
+        "selector exception": 1
+      },
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n",
+      "findings": [
+        {
+          "finding": "selector exception",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "memory": "SelectorFailure(detail='after_reply (token=2) raised IndexError: reply table too short')",
+          "detail": "after_reply (token=2) raised IndexError: reply table too short",
+          "line": "1. f1f2 h8g8 2. f2f1 g8h8"
+        }
+      ]
+    },
+    "reply: paired comparison": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 4,
+      "author nodes not reached by pairing": 0,
+      "differences": {
+        "selector exception": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "SelectorFailure(detail='after_reply (token=2) raised IndexError: reply table too short')",
+          "detail": "after_reply (token=2) raised IndexError: reply table too short"
+        }
+      ],
+      "state rows": 4,
+      "state rows with moves on both sides": 3,
+      "records in the difference file": 1
+    },
+    "reply: paired comparison written over an earlier success": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 4,
+      "author nodes not reached by pairing": 0,
+      "differences": {
+        "selector exception": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "SelectorFailure(detail='after_reply (token=2) raised IndexError: reply table too short')",
+          "detail": "after_reply (token=2) raised IndexError: reply table too short"
+        }
+      ],
+      "state rows": 4,
+      "state rows with moves on both sides": 3,
+      "records in the difference file": 1
+    }
+  },
+  "B1: exception inside one of two continuations": {
+    "selector without a fault: blind check": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "failures": {
+        "third occurrence of a board": 1
+      },
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n",
+      "findings": [
+        {
+          "finding": "third occurrence of a board",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "memory": "'start'",
+          "detail": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1 can occur 3 times on a line from here",
+          "line": ""
+        }
+      ]
+    },
+    "selector without a fault: paired comparison": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 5,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "exception witnesses": [],
+      "state rows": 5,
+      "state rows with moves on both sides": 5,
+      "records in the difference file": 0
+    },
+    "decide: blind check": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "failures": {
+        "selector exception": 1
+      },
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n",
+      "findings": [
+        {
+          "finding": "selector exception",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "memory": "2",
+          "detail": "decide (memory=2) raised KeyError: 'no entry for this position'",
+          "line": "1. f1f2 h8g8 2. f2f1 g8h8"
+        }
+      ]
+    },
+    "decide: paired comparison": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 3,
+      "author nodes not reached by pairing": 2,
+      "differences": {
+        "selector exception": 2,
+        "continuations of one move under one rule that differ": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "2",
+          "detail": "decide (memory=2) raised KeyError: 'no entry for this position'"
+        },
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "2",
+          "detail": "decide (memory=2) raised KeyError: 'no entry for this position'"
+        }
+      ],
+      "state rows": 3,
+      "state rows with moves on both sides": 3,
+      "records in the difference file": 3
+    },
+    "reply: blind check": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "failures": {
+        "selector exception": 1
+      },
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n",
+      "findings": [
+        {
+          "finding": "selector exception",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "memory": "SelectorFailure(detail='after_reply (token=2) raised IndexError: reply table too short')",
+          "detail": "after_reply (token=2) raised IndexError: reply table too short",
+          "line": "1. f1f2 h8g8 2. f2f1 g8h8"
+        }
+      ]
+    },
+    "reply: paired comparison": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 3,
+      "author nodes not reached by pairing": 2,
+      "differences": {
+        "selector exception": 2,
+        "continuations of one move under one rule that differ": 1
+      },
+      "exception witnesses": [
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "SelectorFailure(detail='after_reply (token=2) raised IndexError: reply table too short')",
+          "detail": "after_reply (token=2) raised IndexError: reply table too short"
+        },
+        {
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "selector memory": "SelectorFailure(detail='after_reply (token=2) raised IndexError: reply table too short')",
+          "detail": "after_reply (token=2) raised IndexError: reply table too short"
+        }
+      ],
+      "state rows": 3,
+      "state rows with moves on both sides": 3,
+      "records in the difference file": 3
+    }
+  },
+  "other selector faults": {
+    "memory is a dict (not hashable)": {
+      "blind check": {
+        "exit": 1,
+        "aborted": "TypeError: unhashable type: 'dict'",
+        "result written": false
+      },
+      "paired comparison": {
+        "exit": 1,
+        "aborted": "TypeError: unhashable type: 'dict'",
+        "result written": false
+      }
+    },
+    "memory is an ordinary dataclass (not hashable)": {
+      "blind check": {
+        "exit": 1,
+        "aborted": "TypeError: unhashable type: 'Memory'",
+        "result written": false
+      },
+      "paired comparison": {
+        "exit": 1,
+        "aborted": "TypeError: unhashable type: 'Memory'",
+        "result written": false
+      }
+    },
+    "memory is a frozen dataclass (hashable), for comparison": {
+      "blind check": {
+        "exit": 0,
+        "mating starts": 2,
+        "maximum": 3,
+        "failures": {},
+        "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2\n",
+        "findings": []
+      },
+      "paired comparison": {
+        "exit": 0,
+        "comparison complete": true,
+        "complete equivalence on every paired state": true,
+        "paired states": 4,
+        "author nodes not reached by pairing": 0,
+        "differences": {},
+        "exception witnesses": [],
+        "state rows": 4,
+        "state rows with moves on both sides": 4,
+        "records in the difference file": 0
+      }
+    },
+    "decide returns a number at one state": {
+      "blind check": {
+        "exit": 1,
+        "aborted": "TypeError: 'int' object is not iterable",
+        "result written": false
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 4,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "exception witnesses": [],
+        "state rows": 4,
+        "state rows with moves on both sides": 3,
+        "records in the difference file": 1
+      }
+    },
+    "decide returns options with notes that are a number": {
+      "blind check": {
+        "exit": 1,
+        "aborted": "TypeError: 'int' object is not iterable",
+        "result written": false
+      },
+      "paired comparison": {
+        "exit": 0,
+        "comparison complete": true,
+        "complete equivalence on every paired state": true,
+        "paired states": 4,
+        "author nodes not reached by pairing": 0,
+        "differences": {},
+        "exception witnesses": [],
+        "state rows": 4,
+        "state rows with moves on both sides": 4,
+        "records in the difference file": 0
+      }
+    },
+    "an option has a list as its step": {
+      "blind check": {
+        "exit": 1,
+        "aborted": "TypeError: unhashable type: 'list'",
+        "result written": false
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 4,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "manoeuvre steps that differ": 2
+        },
+        "exception witnesses": [],
+        "state rows": 4,
+        "state rows with moves on both sides": 4,
+        "records in the difference file": 2
+      }
+    },
+    "decide ends the program at one state (SystemExit)": {
+      "blind check": {
+        "exit": 3,
+        "ended without a result": true
+      },
+      "paired comparison": {
+        "exit": 3,
+        "ended without a result": true
+      }
+    }
+  }
+}
