@@ -17,7 +17,7 @@ the interface in docs/litmus/selector-interface.md:
 
     option = {'move': uci, 'rule': text, 'step': int or None,
               'one_move': bool, 'expect': 'reply' | 'mate' | 'either',
-              'token': any hashable value}
+              'token': opaque value passed to after_reply}
 
 From every start it follows every option and every legal Black reply and
 reports, per start, the longest line and every failure on any branch. It never
@@ -42,7 +42,7 @@ every one.
 """
 import argparse
 from collections import defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 import importlib.util
 import json
@@ -74,15 +74,95 @@ class SelectorFailure:
     detail: str
 
 
-def call_selector(selector, name, board, *args):
-    callback = getattr(selector, name)
+def memory_repr(value):
     try:
-        return callback(board, *args)
+        return repr(value)
+    except Exception:
+        return f'<{type(value).__name__} with unreadable repr>'
+
+
+def error_text(error):
+    try:
+        return f'{type(error).__name__}: {error}'
+    except Exception:
+        return type(error).__name__
+
+
+def call_selector(selector, name, board, *args):
+    try:
+        result = getattr(selector, name)(board, *args)
     except Exception as error:
         context = {'start_memory': 'no initial memory', 'decide': 'memory', 'after_reply': 'token'}[name]
         if args:
-            context += f'={args[0]!r}'
-        return SelectorFailure(f'{name} ({context}) raised {type(error).__name__}: {error}')
+            context += f'={memory_repr(args[0])}'
+        return SelectorFailure(f'{name} ({context}) raised {error_text(error)}')
+    if name != 'decide':
+        try:
+            hash(result)
+        except Exception as error:
+            token = f' (token={memory_repr(args[0])})' if args else ''
+            return SelectorFailure(f'{name}{token} returned unusable memory of type {type(result).__name__}: '
+                                   f'{error_text(error)}')
+    return result
+
+
+@dataclass
+class Decision:
+    options: list = field(default_factory=list)
+    notes: list = field(default_factory=list)
+    errors: list = field(default_factory=list)
+    gap: str | None = None
+
+
+def read_option(option):
+    move = chess.Move.from_uci(option['move'])
+    rule = option['rule']
+    step = option.get('step')
+    if type(rule) not in (str, int):
+        raise TypeError(f'rule must be text or a number, got {type(rule).__name__}')
+    if step is not None and type(step) is not int and not (type(step) is str and step.isdecimal()):
+        raise TypeError(f'step must be a number or None, got {type(step).__name__}')
+    if type(step) is str:
+        int(step)  # Also check that the paired comparator can read this decimal.
+    expect = option['expect']
+    if type(expect) is not str or expect not in ('reply', 'mate', 'either'):
+        raise ValueError('expect must be reply, mate or either')
+    mark = option.get('one_move', False)
+    if type(mark) is not bool:
+        raise TypeError(f'one_move must be a boolean, got {type(mark).__name__}')
+    return {'move': move, 'rule': str(rule), 'step': step, 'one_move': mark,
+            'expect': expect, 'token': option['token']}
+
+
+def read_decision(result):
+    """Read only selector-owned data under these guards. Keep usable sibling options."""
+    decision = Decision()
+    try:
+        if isinstance(result, dict):
+            if 'options' not in result:
+                decision.gap = f"{result['gap']}: {result.get('reason', '')}"
+                return decision
+            try:
+                notes = result.get('notes', ())
+                if isinstance(notes, (str, bytes, dict)):
+                    raise TypeError('expected a sequence of notes')
+                for note in notes:
+                    if not isinstance(note, str):
+                        raise TypeError(f'expected text, got {type(note).__name__}')
+                    decision.notes.append(str(note))
+            except Exception as error:
+                decision.errors.append(f'decide notes: {error_text(error)}')
+            result = result['options']
+        if isinstance(result, (str, bytes, dict)):
+            raise TypeError('expected a sequence of options')
+        for i, option in enumerate(result, 1):
+            try:
+                decision.options.append(read_option(option))
+            except Exception as error:
+                decision.errors.append(f'decide option {i}: {error_text(error)}')
+    except Exception as error:
+        decision.errors.append(f'decide result ({type(result).__name__}): {error_text(error)}')
+    return decision
 
 
 def load_selector(path):
@@ -203,32 +283,26 @@ class Walk:
         if isinstance(result, SelectorFailure):
             self.note(number, SELECTOR_EXCEPTION, result.detail)
             return
-        if isinstance(result, dict) and 'options' in result:
-            for text in result.get('notes', ()):
-                self.note(number, 'selector note', str(text))
-            result = result['options']
-        if isinstance(result, dict):
-            self.note(number, 'instruction gap', f"{result.get('gap')}: {result.get('reason', '')}")
+        decision = read_decision(result)
+        for detail in decision.errors:
+            self.note(number, 'bad selector result', detail)
+        for note in decision.notes:
+            self.note(number, 'selector note', note)
+        if decision.gap is not None:
+            self.note(number, 'instruction gap', decision.gap)
             return
-        if not result:
+        if not decision.options and not decision.errors:
             self.note(number, 'no move', 'the selector returned no option and no gap')
             return
         legal = set(board.legal_moves)
         declarations = defaultdict(set)
         group_moves = defaultdict(set)
-        for option in result:
-            try:
-                uci, rule, step = option['move'], str(option['rule']), option.get('step')
-                expect, token = option['expect'], option['token']
-                move = chess.Move.from_uci(uci)
-                if expect not in ('reply', 'mate', 'either'):
-                    raise ValueError(f'expect={expect!r}')
-            except (KeyError, ValueError, TypeError) as error:
-                self.note(number, 'bad selector result', repr(error))
-                edges.append(('?', '?', None, 'fail', (), None))
-                continue
+        for option in decision.options:
+            move, rule, step = option['move'], option['rule'], option['step']
+            expect, token = option['expect'], option['token']
+            uci = move.uci()
             group_moves[(rule, step)].add(uci)
-            declarations[(rule, step)].add(bool(option.get('one_move')))
+            declarations[(rule, step)].add(option['one_move'])
             if move not in legal:
                 self.note(number, 'illegal move', f'{uci} under {rule}')
                 edges.append((uci, rule, step, 'fail', (), None))
@@ -562,7 +636,7 @@ def _board_history(walk):
                     trail.append(item)
                     item = chain[item][1]
                 fen, line = walk.line_to(trail[0][1])
-                memories = [repr(walk.key[t[1]][3]) for t in trail]
+                memories = [memory_repr(walk.key[t[1]][3]) for t in trail]
                 result[side] = {'most occurrences on one line': 'unbounded (cycle of board and memory)'
                                 if count == math.inf else count, 'board': board,
                                 'line to the first occurrence': f'{fen} {line}'.strip(),
@@ -600,14 +674,14 @@ def main():
         for number, detail in items:
             fen, line = walk.line_to(number)
             wk, wp, bk, memory = walk.key[number]
-            witnesses[finding].append({'board': make_board(wk, wp, bk, piece).fen(), 'memory': repr(memory),
+            witnesses[finding].append({'board': make_board(wk, wp, bk, piece).fen(), 'memory': memory_repr(memory),
                                        'detail': detail, 'start': fen, 'line': line})
     with open(args.output / 'findings.jsonl', 'w') as stream:
         for number, finding, detail in walk.findings:
             fen, line = walk.line_to(number)
             wk, wp, bk, memory = walk.key[number]
             stream.write(json.dumps({'finding': finding, 'failure': finding in FAILURES,
-                                     'board': make_board(wk, wp, bk, piece).fen(), 'memory': repr(memory),
+                                     'board': make_board(wk, wp, bk, piece).fen(), 'memory': memory_repr(memory),
                                      'detail': detail, 'start': fen, 'line': line}) + '\n')
     rules = defaultdict(int)
     reached = defaultdict(set)

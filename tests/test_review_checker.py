@@ -564,6 +564,81 @@ class PairedComparison(unittest.TestCase):
         self.assertIn('selector gap', rows[0])
         self.assertEqual(rows[0]['author moves'], ['f1f2:T.wait'])
 
+    def test_unusable_returns_preserve_the_other_start_and_report_the_failing_callback(self):
+        graph = author_graph(shuttle(2), SHUTTLE, self.folder.name)
+        graph.write_text(f'node\t99\t1\t0\t1\t{CORNER}\t0\nedge\t99\t0\ta1a8\t-\t-\tT.mate\n'
+                         + graph.read_text())
+        starts = [checker.squares(chess.Board(fen), chess.ROOK) for fen in (SHUTTLE, CORNER)]
+        cases = [
+            ('start_memory', lambda: {}, 'start_memory returned unusable memory of type dict'),
+            ('after_reply', lambda: [], 'after_reply (token=1) returned unusable memory of type list'),
+            ('decide', lambda: 7, 'decide result (int)'),
+            ('decide', lambda: {'options': [option('f1f2', 'T.wait', token=1)], 'notes': 7}, 'decide notes'),
+            ('decide', lambda: [option('f1f2', step=[1])], 'decide option 1'),
+        ]
+        for name, bad, detail in cases:
+            with self.subTest(detail=detail):
+                selector = shuttle(2)
+                original = getattr(selector, name)
+
+                def callback(board, *args):
+                    if board.king(chess.WHITE) == chess.G6:
+                        return bad()
+                    return original(board, *args)
+
+                setattr(selector, name, callback)
+                inner = selector.decide
+
+                def decide(board, memory):
+                    if board.king(chess.WHITE) == chess.H6:
+                        return [option('a1a8', 'T.mate', 'mate')]
+                    return inner(board, memory)
+
+                selector.decide = decide
+                walk = checker.Walk(selector, chess.ROOK)
+                walk.run(starts)
+                lengths, _ = walk.lengths()
+                self.assertEqual([lengths[n] for n in walk.roots], [None, 1])
+                self.assertTrue(any(detail in text for _, _, text in walk.findings))
+                trace = io.StringIO()
+                result = self.compare(selector, graph, states=trace, starts=starts)
+                kind = paired.UNREADABLE if name == 'decide' else checker.SELECTOR_EXCEPTION
+                self.assertTrue(result['comparison complete'])
+                self.assertFalse(result[EQUAL])
+                self.assertTrue(any(detail in e['detail'] for e in result['examples'][kind]))
+                self.assertIn('a1a8:T.mate', trace.getvalue())
+
+    def test_partly_unreadable_decision_keeps_valid_siblings_in_both_checkers(self):
+        def options():
+            yield option('f1f2', step=[])
+            yield option('f1f2', 'T.wait', token=1)
+            raise ValueError('truncated options')
+
+        selector = shuttle(2)
+        decide = selector.decide
+        selector.decide = lambda board, memory: options() if memory == 0 else decide(board, memory)
+        run, length, found = walk(selector, SHUTTLE)
+        self.assertIsNone(length)
+        self.assertEqual(found, {'bad selector result'})
+        self.assertEqual(len(run.key), 3)
+        self.assertEqual(len(run.findings), 2)
+        graph = author_graph(shuttle(2), SHUTTLE, self.folder.name)
+        result = self.compare(selector, graph)
+        self.assertEqual(result['differences'][paired.UNREADABLE], 2)
+        self.assertEqual(result['author nodes paired'], 3)
+
+    def test_missing_callback_is_a_local_finding(self):
+        selector = shuttle(2)
+        del selector.after_reply
+        _, length, found = walk(selector, SHUTTLE)
+        self.assertIsNone(length)
+        self.assertEqual(found, {checker.SELECTOR_EXCEPTION})
+        result = self.compare(selector)
+        detail = result['examples'][checker.SELECTOR_EXCEPTION][0]['detail']
+        self.assertIn('after_reply', detail)
+        self.assertIn('AttributeError', detail)
+
+
     def test_a_result_that_cannot_be_read_is_a_difference(self):
         result = self.compare(toy(lambda b, m: [{'move': 'f1f2'}], start=0))
         self.assertEqual(result['differences']['selector result that cannot be read'], 1)

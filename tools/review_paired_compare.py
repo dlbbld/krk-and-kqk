@@ -49,9 +49,10 @@ import time
 import chess
 
 from review_checker import (PIECES, SELECTOR_EXCEPTION, SelectorFailure, all_starts, call_selector,
-                            load_selector, make_board, read_starts, squares)
+                            load_selector, make_board, memory_repr, read_decision, read_starts, squares)
 
 EXAMPLES = 5
+UNREADABLE = 'selector result that cannot be read'
 
 
 def rule_and_step(label):
@@ -80,7 +81,7 @@ def read_graph(path):
 
 
 KINDS = ('expected starts missing from the graph', 'starts of the graph that are not expected',
-         SELECTOR_EXCEPTION, 'selector reports a gap', 'selector result that cannot be read',
+         SELECTOR_EXCEPTION, 'selector reports a gap', UNREADABLE,
          'White move sets that differ', 'rule numbers that differ on a shared move',
          'continuations of one move under one rule that differ', 'manoeuvre steps that differ',
          'Black reply sets or game endings that differ', 'game ends where the selector expects a reply',
@@ -135,22 +136,24 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
         if len(examples[kind]) < EXAMPLES:
             examples[kind].append(fields)
 
-    exception_pairs = set()
+    reported_selector_faults = set()
 
     def differ(kind, pair, detail):
-        if kind == SELECTOR_EXCEPTION:
+        if kind in (SELECTOR_EXCEPTION, UNREADABLE):
             # The same pair can be reached by forward play and by several trial matches.
-            if pair in exception_pairs:
+            fault = (pair, kind, detail)
+            if fault in reported_selector_faults:
                 return
-            exception_pairs.add(pair)
+            reported_selector_faults.add(fault)
         author_node, key = pair
         record(kind, {'board': nodes[author_node][1], 'author memory': nodes[author_node][2],
-                      'selector memory': repr(key[3]), 'detail': detail})
+                      'selector memory': memory_repr(key[3]), 'detail': detail})
 
     decided, authors = {}, {}
+    decision_errors = {}
 
     def selector_moves(key):
-        """('gap' or 'unreadable', text) or ('moves', {move: [option, ...]}) for one selector state."""
+        """('gap' or 'exception', text) or ('moves', {move: [option, ...]}) for one selector state."""
         if key not in decided:
             memory = key[3]
             result = (memory if isinstance(memory, SelectorFailure)
@@ -158,22 +161,16 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
             if isinstance(result, SelectorFailure):
                 decided[key] = ('exception', result.detail)
                 return decided[key]
-            if isinstance(result, dict) and 'options' in result:
-                result = result['options']
-            if isinstance(result, dict):
-                decided[key] = ('gap', str(result))
+            decision = read_decision(result)
+            if decision.gap is not None:
+                decided[key] = ('gap', decision.gap)
             else:
-                try:
-                    mine = defaultdict(list)
-                    for option in result:
-                        if option['expect'] not in ('reply', 'mate', 'either'):
-                            raise ValueError(f"expect={option['expect']!r}")
-                        if 'token' not in option or 'rule' not in option:
-                            raise KeyError('token or rule')
-                        mine[chess.Move.from_uci(option['move']).uci()].append(option)
-                    decided[key] = ('moves', mine)
-                except (KeyError, ValueError, TypeError) as error:
-                    decided[key] = ('unreadable', repr(error))
+                mine = defaultdict(list)
+                for option in decision.options:
+                    mine[option['move'].uci()].append(option)
+                if decision.errors:
+                    decision_errors[key] = decision.errors
+                decided[key] = ('moves', mine)
         return decided[key]
 
     def author_moves(author_node):
@@ -194,17 +191,21 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
         author_node, key = pair
         if make_board(*key[:3], piece).board_fen() != nodes[author_node][1].split()[0]:
             raise ValueError('paired states with different boards: the walk is wrong')
-        trace = {'board': nodes[author_node][1], 'author memory': nodes[author_node][2], 'selector memory': repr(key[3])}
+        trace = {'board': nodes[author_node][1], 'author memory': nodes[author_node][2], 'selector memory': memory_repr(key[3])}
         author = author_moves(author_node)
         trace['author moves'] = sorted(f'{move}:{rule}' for move, entries in author.items() for (rule, _), _ in entries)
         what, mine = selector_moves(key)
         if what != 'moves':
             trace['selector ' + what] = mine
-            kind = {'exception': SELECTOR_EXCEPTION, 'gap': 'selector reports a gap',
-                    'unreadable': 'selector result that cannot be read'}[what]
+            kind = SELECTOR_EXCEPTION if what == 'exception' else 'selector reports a gap'
             return [(kind, mine)], [], [], trace
+        found = [(UNREADABLE, detail) for detail in decision_errors.get(key, ())]
+        if found:
+            trace['selector unreadable'] = decision_errors[key]
+            if not mine:
+                return found, [], [], trace
         trace['selector moves'] = sorted(f"{move}:{option['rule']}" for move, options in mine.items() for option in options)
-        found, couples, groups = [], [], []
+        couples, groups = [], []
         if set(author) != set(mine):
             found.append(('White move sets that differ',
                           f"author {' '.join(sorted(author))} | selector {' '.join(sorted(mine))}"))
@@ -282,7 +283,7 @@ def _compare(selector, piece, graph, states, differences, starts, reserve):
         open_pairs.add(pair)
         found, couples, groups, _ = examine(pair)
         for kind, detail in found:
-            if kind == SELECTOR_EXCEPTION:
+            if kind in (SELECTOR_EXCEPTION, UNREADABLE):
                 differ(kind, pair, detail)
         equal = not found and all(same_after(pair, move, entry, option) for move, entry, option in couples)
         for move, _, theirs, ours in groups if equal else ():
