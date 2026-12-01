@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "method": "KRK quarter-board",
+  "purpose": "Fresh instruction-only review preparation; no AI run performed.",
+  "source_commit": "3323d740f0835c6ad8e8fd0fa4632f35b09937cf",
+  "runtime_source_identity": "d3244f69d707d36c",
+  "runtime_source_files_in_hash_order": [
+    "src/lib.rs",
+    "src/board.rs",
+    "src/core.rs",
+    "src/krk.rs",
+    "src/krk/half.rs",
+    "src/krk/quarter.rs",
+    "src/kqk.rs",
+    "src/kqk/knight_follow.rs",
+    "src/kqk/position.rs",
+    "src/bin/support/measurement.rs",
+    "src/bin/support/cli.rs",
+    "src/bin/krk_daniel.rs",
+    "src/bin/krk_multi.rs",
+    "src/bin/kqk_daniel.rs",
+    "src/krk/half_one_strip.rs",
+    "src/bin/krk_one_strip_experiment.rs",
+    "src/kqk/geometry.rs"
+  ],
+  "source_document": "docs/methods/krk-quarter-board-method.md",
+  "source_document_sha256_lf": "19575e9855c22403254e9e280f8dd25305be38c0b1a46829ff226fc1367deaba",
+  "extraction_start": "## Definitions",
+  "excluded_end": "## Explanations",
+  "initial_access": [
+    "instructions.md",
+    "prompt.md"
+  ],
+  "initial_inputs_sha256_lf": {
+    "instructions.md": "55b00c597dcf2bd807a68f2779e827535ce62a57a45ea95de8cd220f55789c9d",
+    "prompt.md": "6922b10c40bffc8dcaa8bfdae47ef19c3595f88b384ace4ea13166f19551661e"
+  },
+  "templates_sha256_lf": {
+    "01-implement.md": "a1140aae72c40fa46680153babb3c0f0d004787e0143a13d10113a0307c0c2ce",
+    "02-measure.md": "527c2fdcdab6f807ca02dda979bb0ca13a5084328d81d5023c775d4899fd3146"
+  },
+  "builder_path": "tools/prepare_independent_review.py",
+  "builder_sha256_lf": "fdb43be85c432573f8f41a799338042b98aaeb74e53aa0d47620250563e3f66b",
+  "excerpt_zip_builder_path": "tools/make_instruction_litmus.py",
+  "excerpt_zip_builder_sha256_lf": "8e08f499fcaced8701d9bc29b791124a69bacc58113e6bd483ac47cf908b25ff",
+  "file_sha256_raw": {
+    "01-initial.zip": "f7c5a802eea11155a42566c18d363ea30b363e61db97b6b54752a3dfa209fbfb",
+    "02-measure.md": "c4fd389bb17b552310e4b011b7a906568bccb49c4fedc9c62394c0fb0e225ba5",
+    "03-compare.md": "bc34be4fac2086879e6fe2d9e8d35916e1da3ac3a1a1f432eb27b669dd44165e",
+    "03-author-source.zip": "72a81906f9f3c562619fbfc9eb77b254c1650e063362ddbdb151644a29369059",
+    "README.md": "3bd7a45fd269235edb263ee212204a8e3756865950b0486536fe16dc6c0f9537"
+  },
+  "comparison_source_list_git_command": [
+    "git",
+    "ls-tree",
+    "-r",
+    "--name-only",
+    "3323d740f0835c6ad8e8fd0fa4632f35b09937cf",
+    "Cargo.toml",
+    "Cargo.lock",
+    "src"
+  ],
+  "comparison_source_sha256_raw": {
+    "Cargo.lock": "711b2811639187aa32bf83b1eda29d409fbf01060fe65d4840daa5a138fb8b72",
+    "Cargo.toml": "9b8ff0e0770287e0a0b4ab82eadfbc5f35b204e32239bc8e9b0d8a1b8abecac8",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/bin/support/cli.rs": "7eec662d470d58ef2b81dea5f62988feb6c93cf92bfcaed0868e0a9795c37a84",
+    "src/bin/support/measurement.rs": "b212d0db472c94a3cbac709c7ddb3b9a2a9300487bd9287da24032805ffa30a9",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/kqk.rs": "471f0f2d1ef4750308d6008564e4a11449b5c74f3d6523282d307c93adffdb3f",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/knight_follow.rs": "6c6dbc4793b02cb0e4efa79b51340abac888a872386698d98dedf59451187ceb",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/krk.rs": "f3fcf5122dc7e51234313c0adddf2710e08a1270e87bebea05995553d1e2e041",
+    "src/krk/half.rs": "e207e7d8852b655a3306448bd17a7fabc79ebe50d23f43b1a7b394a95c079217",
+    "src/krk/half_one_strip.rs": "31159b92eca19882f051e89b21c51bc2538940822b5bf602d972c268782dfbbe",
+    "src/krk/quarter.rs": "72e4c4f7948da8f58602632f8e4824971ffb66da1b579f64e0bb5076f59c0c4f",
+    "src/krk/quarter_edge_opposition.rs": "7aa589a57c20bc2d53d2f677504304083ba1881295fcbe5e4c91ecc5b585e39c",
+    "src/krk/quarter_final_rank.rs": "25da1c428bd085ea2641c86374396c0fb03149198b74878e72b91d369d79151c",
+    "src/krk/quarter_fixed_play.rs": "5c7c27fcc5249fed54ed22097b8dd54612e384d3687256c622be696fe23fa278",
+    "src/krk/quarter_half_finish.rs": "c6000ef02113957a8aa8326244f5ecae0f7d0b3ae67a37b0832d783d19fa550e",
+    "src/krk/quarter_opposition_mate.rs": "096559d8e8469ce6bfbb1c8ccdfd0a01e0d284ea10d4d2949a47abdd4e9f6c44",
+    "src/krk/quarter_rank_chase.rs": "4db9eea07ff151a9c8c475625cab378d323acc588eecfae4e7cf78137d57ffe7",
+    "src/lib.rs": "a43d8e6449a2fd081ad8c82c6a54a13c78b4d251060f0c8801bc919708e952d1"
+  },
+  "hash_convention": "Instruction/prompt text UTF-8 LF; archives use exact Git blob bytes and deterministic ZIP metadata."
+}

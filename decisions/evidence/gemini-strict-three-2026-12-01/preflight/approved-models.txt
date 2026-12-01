@@ -1,0 +1,1 @@
+Daniel approved gemini-4-carbon-high with explicit high effort. On quota exhaustion use gemini-4-neon-high, then gemini-4-hydrogen-high on quota exhaustion, preserving the session for the current method.
