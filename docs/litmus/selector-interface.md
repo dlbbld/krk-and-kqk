@@ -22,6 +22,7 @@ def after_reply(board, token):
 `board` is a `chess.Board` with White's king, White's piece and Black's king.
 The memory is yours: put in it whatever the instructions make a player keep
 between moves, in any form.
+Use hashable memory whose equal contents compare equal, such as a tuple or a frozen dataclass with hashable fields.
 
 `decide` returns a list with one entry per permitted move:
 
@@ -33,6 +34,8 @@ between moves, in any form.
 | `one_move` | `True` if the instructions mark this instruction as allowing exactly one move. |
 | `expect` | `'reply'` if the text continues after a Black reply; `'mate'` if the text says the move is mate; `'either'` if the text allows both. |
 | `token` | Anything you need to work out the memory after Black's reply. It is handed back to `after_reply`. |
+
+For an unmarked instruction, set `one_move` to `False` or omit the field.
 
 Return every move the wording allows, also under an instruction marked as
 allowing one move. If two rules select the same move, or the same move can be
