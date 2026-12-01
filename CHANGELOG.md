@@ -2,6 +2,19 @@
 
 ## Unreleased development work
 
+- Independent AI review, 2026-12-01: Daniel adopted a new division of work.
+  The reviewer derives its reading and one selector from the instructions
+  alone, in a method-neutral form. The coordinator measures the frozen
+  selector with `tools/review_checker.py` and compares it with the author's
+  graph on every paired state with `tools/review_paired_compare.py`. The
+  reviewer assesses its own blind result before any author material, still
+  reads the author's controller against its reading, and writes no measuring
+  or comparing program. The check of the explanations and the companion is
+  an optional fourth stage of the same review and no gate requirement; the
+  separate high-level review is no longer run as a routine second review.
+  Claude Code and Codex audit each other's review programs. No playing
+  instruction and no method program changed
+  ([adoption record](decisions/shared-review-checker-2026-12-01.md)).
 - Comment correction, 2026-12-01: two comments beside `trap_moves` in
   `src/krk/half.rs` named the phase-zero rules the wrong way round; rule 0.1
   applies when the kings share a file and rule 0.2 when they share a rank.

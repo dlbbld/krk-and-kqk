@@ -2,7 +2,8 @@
 
 No controller, project checker, review or measured result is exported. Read
 definitions and core playing instructions from an exact Git commit. The
-measurement prompt is separate from the initial two-file ZIP.
+initial ZIP holds the instructions, the request and the method-neutral form
+of the selector; the assessment request is separate.
 """
 import argparse
 from dataclasses import dataclass
@@ -85,7 +86,7 @@ def instruction_excerpt(source, method):
 
 
 def archive_bytes(files):
-    """Stable two-file input archives can be compared by hash across exports."""
+    """Stable input archives can be compared by hash across exports."""
     output = io.BytesIO()
     with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in sorted(files.items()):
@@ -99,14 +100,15 @@ def render(template, method):
     return template.replace('{{METHOD_NAME}}', method.name).replace('{{PIECE}}', method.piece).encode('utf-8')
 
 
-def package_files(sources, implementation_prompt, measurement_prompt, commit):
+def package_files(sources, implementation_prompt, measurement_prompt, commit, interface):
     """Pure package builder; coordinator metadata never enters the initial ZIPs."""
     files, entries = {}, []
     for method in METHODS:
         source = sources[method.key].replace('\r\n', '\n')
         instructions = instruction_excerpt(source, method)
         initial = {'instructions.md': instructions,
-                   'prompt.md': render(implementation_prompt, method)}
+                   'prompt.md': render(implementation_prompt, method),
+                   'selector-interface.md': interface.replace('\r\n', '\n').encode('utf-8')}
         packet = archive_bytes(initial)
         files[f'{method.key}/01-initial.zip'] = packet
         files[f'{method.key}/02-measure.md'] = render(measurement_prompt, method)
@@ -120,8 +122,8 @@ def package_files(sources, implementation_prompt, measurement_prompt, commit):
     manifest = dict(schema_version=1, purpose='Instruction-only first test; no AI run performed.',
                     source_commit=commit, builder_sha256_lf=sha256(Path(__file__).read_bytes().replace(b'\r\n', b'\n')),
                     hash_convention='SHA-256; input text is UTF-8 with LF line endings.',
-                    stage_one_access='Only the two files inside the selected initial ZIP.',
-                    stage_two_access='The frozen first-stage artifacts and the measurement prompt.',
+                    stage_one_access='Only the three files inside the selected initial ZIP.',
+                    stage_two_access="The frozen first-stage artifacts, the coordinator's blind result and the assessment request.",
                     methods=entries)
     files['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode('utf-8')
     rows = '\n'.join(f'| {m.name} | [{m.key}/01-initial.zip]({m.key}/01-initial.zip) | '
@@ -133,14 +135,17 @@ been run. Use a fresh AI context and a separate workspace for each method,
 outside the author's repository, with access restricted to the supplied files.
 
 1. Extract only the chosen `01-initial.zip` into that workspace. Give the AI
-   `prompt.md` and `instructions.md`. Do not upload this entire bundle or give
-   it repository, prior-chat, review or result access.
+   `prompt.md`, `instructions.md` and `selector-interface.md`. Do not upload
+   this entire bundle or give it repository, prior-chat, review or result
+   access.
 2. Save the complete initial response, interpretation, code, access record and
    every supplied input. Copy them to an immutable snapshot and record SHA-256
    hashes before continuing. Record any author clarification as another input;
    do not silently replace the independent reading.
-3. Then send that method's `02-measure.md`. Save the measurement harness,
-   results, games and hashes. Keep the original method source frozen.
+3. Run `tools/review_checker.py` on the frozen `selector.py` yourself, freeze
+   its result, copy it into the workspace as `blind-result/` and send that
+   method's `02-measure.md`. Save the assessment and hashes. Keep the
+   original selector frozen.
 4. Only after both stages are frozen compare with the author's implementation.
    Keep disagreements and failures. Fill `comparison.md` from the reports.
 
@@ -148,8 +153,8 @@ outside the author's repository, with access restricted to the supplied files.
 | --- | --- | --- |
 """ + rows + """
 
-The initial ZIPs contain only definitions, core playing instructions and a
-neutral implementation prompt. Explanations, example games, project code and
+The initial ZIPs contain only definitions, core playing instructions, a
+neutral implementation prompt and the method-neutral form of the selector. Explanations, example games, project code and
 known measurements are excluded. Tables within the
 definitions remain; explanatory tables do not become additional inputs. If
 essential information is missing, that is a finding, not permission to fetch it.
@@ -189,7 +194,8 @@ def export(destination, ref='HEAD'):
         sources[method.key] = data.decode('utf-8')
     prompts = [(ROOT / 'docs/litmus' / name).read_text(encoding='utf-8')
                for name in ('01-implement.md', '02-measure.md')]
-    files = package_files(sources, *prompts, commit)
+    interface = (ROOT / 'docs/litmus/selector-interface.md').read_text(encoding='utf-8')
+    files = package_files(sources, *prompts, commit, interface)
     destination.mkdir(parents=True)
     for name, data in files.items():
         path = destination / name

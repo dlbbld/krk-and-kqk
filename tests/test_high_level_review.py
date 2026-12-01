@@ -4,6 +4,7 @@ finds every kind of difference. Neither needs a build or an AI run.
 import dataclasses
 import io
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -273,6 +274,33 @@ class LongestDefenceAllowance(unittest.TestCase):
                 source['games'][source['packet'].longest] += f'\n{{ {figure} }}\n'.encode()
                 with self.assertRaises(ValueError, msg=(key, figure)):
                     prepare.packet_files(**source)
+
+    def test_stage_four_of_an_instruction_first_review_gets_the_same_material_without_request(self):
+        """Without request and measurement: the same files, no prompt, and no figure is hidden."""
+        for key in self.MEASURED:
+            source = self.sources(key)
+            packet = prepare.packet_files(**source)
+            stage_four = prepare.packet_files(**{**source, 'prompt': None, 'measured': None})
+            self.assertNotIn('prompt.md', stage_four, key)
+            self.assertEqual(stage_four, {name: data for name, data in packet.items() if name != 'prompt.md'}, key)
+            # The reviewer of stage four has its own measurement: a figure is no longer refused,
+            # but the program and the project records stay out, and links stay inside.
+            starts = f"{self.MEASURED[key]['starts']:,}"
+            shown = {**source, 'prompt': None, 'measured': None,
+                     'companion_source': source['companion_source'] + f'\nAll {starts} starts mate.\n'}
+            self.assertIn(starts.encode(), prepare.packet_files(**shown)['companion/companion.md'], key)
+            for addition in ('\nRun `krk_daniel --half`.\n', '\n![board](images/elsewhere/a.svg)\n'):
+                with self.subTest(key=key, addition=addition), self.assertRaises(ValueError):
+                    prepare.packet_files(**{**shown, 'companion_source': source['companion_source'] + addition})
+
+    def test_the_stage_four_request_names_no_measuring_work_and_keeps_the_review_frozen(self):
+        request = (ROOT / 'docs/litmus/04-explanations-and-companion.md').read_text(encoding='utf-8')
+        self.assertEqual(set(re.findall(r'\{\{(\w+)\}\}', request)), {'METHOD_NAME'})
+        for required in ('are frozen', 'add no rule', 'Do not enumerate all starting\npositions again',
+                         'explanations-review.md', 'companion-review.md', '04-written-material.zip'):
+            self.assertIn(required, request)
+        for figure in ('175,168', '144,508'):
+            self.assertNotIn(figure, request)
 
     def test_a_method_without_the_section_has_no_allowance(self):
         # All three companions show the longest defence since 2026-11-18.

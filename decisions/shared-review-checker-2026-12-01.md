@@ -1,10 +1,54 @@
-# Shared checker for independent AI reviews: assessment and pilot, 2026-12-01
+# Shared checker for independent AI reviews: pilot and adoption, 2026-12-01
 
-**An experiment for Daniel's decision.** No review procedure, prompt template,
-packet builder or gate wording was changed. This file answers Codex's
-proposal of 2026-12-01 ("the reviewer must not build the machinery") and
-reports a pilot of the shared checker. It is not a review of a method and
-does not count toward the publication gate's two independent AI reviews.
+**Adopted by Daniel on 2026-12-01.** In an instruction-first review the
+reviewer writes its reading and one selector; the coordinator measures and
+compares with the project's two programs. The
+[review procedure](../docs/instruction-litmus-test.md) and the
+[publication gate](../publication-readiness.md) carry the adopted wording.
+This record holds the pilot behind the decision and the decisions
+themselves. It is not a review of a method and does not count toward the
+publication gate's two independent AI reviews.
+
+## Decisions of 2026-12-01
+
+Codex proposed on 2026-12-01 that the reviewer should not build the
+measuring and comparing machinery. Daniel decided after the pilot below:
+
+1. **The division of work is adopted.** The reviewer derives the selector in
+   the [method-neutral form](../docs/litmus/selector-interface.md). The
+   coordinator runs [review_checker.py](../tools/review_checker.py) and
+   [review_paired_compare.py](../tools/review_paired_compare.py). The
+   reviewer assesses its own blind result before any author material and
+   writes no measuring or comparing program.
+2. **The reviewer still reads the author's controller against its reading**
+   in stage three. Daniel: the principle stays maximum review strength and
+   independence. Differences between program and text on moves never reached
+   are therefore still looked for.
+3. **Claude Code and Codex audit each other.** Whoever writes a review
+   program, the other checks it. Claude Code wrote the two programs, so
+   Codex audits them before the first live run.
+4. **One review instead of two levels.** The check of the explanations and
+   the companion, until now part of the separate high-level review, becomes
+   an optional fourth stage of the instruction-first review. It starts after
+   stage three is frozen and uses the reviewer's frozen selector, so nothing
+   is implemented or measured twice. The independent AI review checks the
+   playing instructions, and only that part counts for the publication gate.
+   Daniel: the check of companion and explanations is valuable but optional.
+   The reviewer never receives explanations or companion before stage three
+   is frozen; otherwise the review could no longer show that the
+   instructions stand alone.
+
+The separate [high-level review](../docs/high-level-review.md) is no longer
+run as a routine second review. Its procedure and builder stay until the
+first live run with the shared checker has been timed. The saving below is an
+estimate from past runs; if the instruction-first review does not become
+about as short as estimated, the high-level review keeps its use as the fast
+development check. [TASKS.md](../TASKS.md) holds that decision.
+
+## The pilot
+
+The rest of this record is the pilot report of 2026-12-01, written before the
+decision as an experiment for it.
 
 Run at `3ebdb4b109ccd807d52211cdbe17c7bcb09878cb` on `codex/post-0.8.0`.
 Runtime source identity from `build-id`: `d3244f69d707d36c`. The author's
@@ -41,9 +85,9 @@ Stage one stays at about an hour and 200,000–240,000 output tokens per
 method. Whether one quota window is then enough is not shown here; only a
 live run can show it.
 
-## The pilot
+## Programs and results
 
-Files in [shared-checker-pilot/](shared-checker-pilot/):
+Files in the [evidence folder](evidence/shared-review-checker-2026-12-01/):
 
 | File | Lines | What it is |
 | --- | --- | --- |
@@ -54,7 +98,7 @@ Files in [shared-checker-pilot/](shared-checker-pilot/):
 | `compare_tables.py` | 37 | Line-by-line comparison of result tables. |
 | `adapters/` | 29–46 each | Coordinator code that puts each frozen program behind the interface. No playing rule. |
 
-**Controls.** All sixteen pass ([output](shared-checker-pilot/results/controls.txt)).
+**Controls.** All sixteen pass ([output](evidence/shared-review-checker-2026-12-01/results/controls.txt)).
 They include the three Codex named: a winning option beside a drawing option;
 a third occurrence of a board with different memories on a line where every
 branch mates; and mate under a rule that requires a reply. The others are a
@@ -105,7 +149,7 @@ with three altered copies of the quarter-board selector, each changed at one
 state: one permitted move removed, one rule number changed, and one move sent
 to another continuation under the same move and rule number. Each was
 reported as exactly one difference with its position
-([results](shared-checker-pilot/results/mutants/)).
+([results](evidence/shared-review-checker-2026-12-01/results/mutants/)).
 
 **Board history.** The most occurrences of one board on a single line, with
 the same side to move and also across different memories: half-board 2 with
@@ -149,7 +193,9 @@ its own field they agree. The interface has that field.
 - The reviewer no longer derives the number of starts or the counting
   convention itself.
 
-**3. Smallest changes, if Daniel adopts it.** None is made here.
+**3. Smallest changes, if Daniel adopts it.** None was made by the pilot.
+The adopted edits follow this list for the instruction-first review; see
+"What was adopted" below.
 
 - `docs/litmus/01-implement.md`: deliverable 2 names the interface.
 - `docs/litmus/02-measure.md`: becomes a short request to assess the blind
@@ -177,6 +223,42 @@ its own field they agree. The interface has that field.
 5. The first live run is timed and its tokens counted against the table
    above.
 
+## What was adopted
+
+The edits were drafted as one patch at `2b5aaa42`, runtime source identity
+`aea0023ce999e372`, and applied after Daniel's decision.
+
+| File | Change |
+| --- | --- |
+| `docs/litmus/selector-interface.md` | The form of the selector, as the reviewer receives it. A test checks that it names nothing of any method. |
+| `docs/litmus/01-implement.md` | Third input; deliverable 2 is `selector.py`; no measuring program; the reading quotes the sentence behind `rule`, `step`, `one_move` and `expect`; a second reading is a second file. |
+| `docs/litmus/02-measure.md` | "Assess the measured result": every finding is classified as coding mistake, own reading or the text; DEEP RED, one-move claims and gaps are kept; a corrected selector is a separate file and a separate run. |
+| `docs/litmus/04-explanations-and-companion.md` | Request of the optional fourth stage. |
+| `tools/prepare_independent_review.py` | Initial archive of three files; `03-compare.md` and the coordinator README with the exact commands; the hashes of both programs in the manifest; the request and the written material of stage four. |
+| `tools/prepare_high_level_review.py` | The written material can be built without request and without hidden figures, for stage four. |
+| `tools/make_instruction_litmus.py` | The three-method export includes the form of the selector. |
+| `tools/review_checker.py`, `tools/review_paired_compare.py` | The pilot programs with three additions: one longest line with rule numbers, a file of every paired state and of every difference, and pairing that continues below a move whose rule label differs. |
+| `tests/test_review_checker.py`, `tests/test_instruction_litmus.py`, `tests/test_high_level_review.py` | 18 controls for both programs; packet tests for three inputs and for stage four. |
+| `docs/instruction-litmus-test.md`, `docs/high-level-review.md`, `publication-readiness.md` | Who writes what; the fourth stage; the gate wording. |
+
+The instruction excerpt a reviewer receives is unchanged by the adoption:
+`instructions.md` for KRK quarter-board has the same hash, `55b00c59…9c9d`,
+with and without the edits.
+
+The adopted programs were run on Gemini's frozen instruction-first
+half-board selector against the graph of `aea0023ce999e372`: 175,168 starts,
+all mating, maximum 37, mean 18.143610705; 313,984 paired states, no
+difference; the per-start file is identical to the pilot's. No reviewer has
+been run with the adopted procedure yet.
+
+Known limits of the adopted procedure:
+
+- A one-move rule that supplies no move is seen only if the selector reports
+  it. The request says so and asks the reviewer how its selector handles it.
+- The phases' exit-state sentences are not tested by the checker. The
+  author's own exit-state check covers the author's program only.
+- Competing readings are run as separate selector files, not by a switch.
+
 ## Limits of this pilot
 
 - The adapters are mine and were written knowing each program. In a live
@@ -189,8 +271,8 @@ its own field they agree. The interface has that field.
 
 ## Reproduce
 
-From `review-process/review/shared-checker-pilot/`, with the author's graphs
-exported by `python tools/live_checks.py`:
+From `decisions/evidence/shared-review-checker-2026-12-01/`, with the author's
+graphs exported by `python tools/live_checks.py`:
 
 ```text
 python checker_controls.py

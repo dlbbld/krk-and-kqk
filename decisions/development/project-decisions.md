@@ -11,6 +11,34 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## One independent AI review with a shared checker, 2026-12-01
+
+Codex proposed that the reviewer should not build the measuring and
+comparing machinery. Claude Code piloted a shared checker, and Daniel decided
+on the same day:
+
+1. In an instruction-first review the reviewer writes its reading and one
+   selector in a method-neutral form. The coordinator measures the frozen
+   selector with the project's checker and compares it with the author's
+   graph on every paired state. The reviewer assesses its own blind result
+   before any author material and writes no measuring or comparing program.
+2. The reviewer still reads the author's controller against its reading in
+   stage three. The principle stays maximum review strength and
+   independence.
+3. Claude Code and Codex audit each other: whoever writes or changes a
+   review program, the other checks it before a live run.
+4. There is one review instead of two levels. The independent AI review
+   checks the playing instructions, and only that counts for the publication
+   gate. The check of the explanations and the companion is valuable but
+   optional; it is a fourth stage after the three stages are frozen and uses
+   the reviewer's frozen selector. The separate high-level review is no
+   longer run as a routine second review; its procedure stays until the
+   first live run with the shared checker has been timed.
+
+The [adoption record](../shared-review-checker-2026-12-01.md) holds the
+pilot, and the [review procedure](../../docs/instruction-litmus-test.md) the
+adopted wording.
+
 ## Knight Follow corner finish and edge step, 2026-11-30
 
 Daniel adopted both Knight Follow wording suggestions from the

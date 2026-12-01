@@ -131,7 +131,13 @@ COMPANION_PROVENANCE = re.compile(
 
 
 def packet_files(packet, method_source, companion_source, images, games, prompt, measured):
-    """Pure builder: every file the reviewer receives, by packet path."""
+    """Pure builder: every file the reviewer receives, by packet path.
+
+    Without `prompt` the packet has no request file, and without `measured`
+    no figure is hidden. The fourth stage of an instruction-first review uses
+    both: its request is a separate file, and that reviewer has its own
+    measurement and the author's program by then.
+    """
     method = next(m for m in METHODS if m.key == packet.key)
     text = method_source.replace('\r\n', '\n')
     for heading in packet.removed_sections:
@@ -144,11 +150,9 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
     companion_targets.update({f'images/{packet.companion}/{name}': f'images/{name}' for name in images})
     companion_targets.update({f'../examples/{name}': f'games/{name}' for name in games})
     companion = rewrite_links(companion_source.replace('\r\n', '\n'), companion_targets)
-    files = {
-        'prompt.md': prompt.replace('{{METHOD_NAME}}', method.name).replace('{{PIECE}}', method.piece).encode(),
-        'method.md': text.encode(),
-        'companion/companion.md': companion.encode(),
-    }
+    files = {} if prompt is None else {
+        'prompt.md': prompt.replace('{{METHOD_NAME}}', method.name).replace('{{PIECE}}', method.piece).encode()}
+    files.update({'method.md': text.encode(), 'companion/companion.md': companion.encode()})
     files.update({f'companion/images/{name}': data for name, data in images.items()})
     files.update({f'companion/games/{name}': data for name, data in games.items()})
     for name, data in files.items():
@@ -165,7 +169,7 @@ def packet_files(packet, method_source, companion_source, images, games, prompt,
         elif name == 'companion/companion.md':
             audit_content = COMPANION_PROVENANCE.sub(r'\1``', content)
         ordinary, longest = split_longest(packet, name, audit_content)
-        for part, in_longest in ((ordinary, False), (longest, True)):
+        for part, in_longest in ((ordinary, False), (longest, True)) if measured else ():
             for pattern in hidden_patterns(measured, packet, in_longest):
                 found = pattern.search(part)
                 if found:
@@ -194,22 +198,36 @@ def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT)
 
 
-def build(key, ref, date, graph):
+def committed_material(key, commit):
+    """The written material of one method at a commit: packet, source paths, texts, images and games."""
     packet = next((p for p in PACKETS if p.key == key), None)
     if packet is None:
         raise ValueError(f'no high-level packet is defined for {key} yet')
     method = next(m for m in METHODS if m.key == key)
+    blob = lambda name: git('show', f'{commit}:{name}')
+    listed = lambda folder: git('ls-tree', '--name-only', commit, folder + '/').decode().splitlines()
+    image_folder = f'docs/methods/illustrated/images/{packet.companion}'
+    sources = {'method': 'docs/methods/' + method.source,
+               'companion': f'docs/methods/illustrated/{packet.companion}.md'}
+    return {'packet': packet, 'sources': sources, 'image_folder': image_folder,
+            'method': blob(sources['method']).decode('utf-8'),
+            'companion': blob(sources['companion']).decode('utf-8'),
+            'images': {Path(name).name: blob(name) for name in listed(image_folder)},
+            'games': {Path(name).name: blob(name) for name in listed('docs/methods/examples')
+                      if Path(name).name.startswith(packet.games)}}
+
+
+def build(key, ref, date, graph):
     commit = git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
+    material = committed_material(key, commit)
+    packet, images, games = material['packet'], material['images'], material['games']
+    image_folder = material['image_folder']
+    method = next(m for m in METHODS if m.key == key)
     blob = lambda name: git('show', f'{commit}:{name}')
     for name in ('tools/prepare_high_level_review.py', 'tools/high_level_review_compare.py',
                  'tools/make_instruction_litmus.py', 'docs/litmus/high-level.md'):
         if blob(name).replace(b'\r\n', b'\n') != (ROOT / name).read_bytes().replace(b'\r\n', b'\n'):
             raise ValueError(f'use the committed builder and prompt for this packet: {name}')
-    listed = lambda folder: git('ls-tree', '--name-only', commit, folder + '/').decode().splitlines()
-    image_folder = f'docs/methods/illustrated/images/{packet.companion}'
-    images = {Path(name).name: blob(name) for name in listed(image_folder)}
-    games = {Path(name).name: blob(name) for name in listed('docs/methods/examples')
-             if Path(name).name.startswith(packet.games)}
     with graph.open(encoding='utf-8') as stream:
         headers = [next(stream).rstrip('\n').split('\t') for _ in range(2)]
         starts, _ = author_tables(stream)
@@ -223,11 +241,8 @@ def build(key, ref, date, graph):
     measured = figures(starts)
     if measured['maximum'] is None:
         raise ValueError('the graph does not mate from every start')
-    sources = {'method': 'docs/methods/' + method.source,
-               'companion': f'docs/methods/illustrated/{packet.companion}.md',
-               'prompt': 'docs/litmus/high-level.md'}
-    files = packet_files(packet, blob(sources['method']).decode('utf-8'),
-                         blob(sources['companion']).decode('utf-8'), images, games,
+    sources = {**material['sources'], 'prompt': 'docs/litmus/high-level.md'}
+    files = packet_files(packet, material['method'], material['companion'], images, games,
                          blob(sources['prompt']).decode('utf-8'), measured)
     manifest = {
         'schema_version': 1, 'kind': 'high-level review packet', 'date': date, 'method': method.name,

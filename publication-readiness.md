@@ -96,6 +96,15 @@ that the instructions stand alone. It does not count as one of the two
 independent reviews required here, and it does not replace the isolated
 instruction-first procedure below.
 
+On 2026-12-01 Daniel decided to have one review instead of two levels. The
+independent AI review checks the playing instructions, and that is what this
+gate requires. The check of the explanations and the companion is an
+optional fourth stage of the instruction-first review, after its three
+stages are frozen. It is valuable, it is not required here, and its absence
+leaves no gap in this gate. The reviewer must not receive explanations or
+companion before the comparison stage is frozen. The separate high-level
+review is no longer run as a routine second review.
+
 ### Review without implementation knowledge
 
 Daniel made this requirement explicit on 2026-10-15 after reviews missed hidden
@@ -109,8 +118,11 @@ For each reviewer:
 
 - Use a fresh context without candidate-development history or prior knowledge
   of the project's implementation. Supply only the candidate definitions and
-  playing instructions initially. Record the exact supplied text, its identity,
-  the initial prompt and every later input, explanation or author clarification.
+  playing instructions initially, with the request and the method-neutral
+  form in which the reviewer writes its selector. That form names no phase,
+  rule, square or remembered fact of any method. Record the exact supplied
+  text, its identity, the initial prompt and every later input, explanation
+  or author clarification.
 - Keep the implementation, project tests, implementation-derived checkers,
   measurement results, repository history and previous candidate reviews out of
   reach during this first stage. Use a separate workspace containing only the
@@ -142,6 +154,14 @@ For each reviewer:
   and any derived code, with hashes, before revealing project code or intended
   resolutions. A claim of deriving code from the instructions is not sufficient
   evidence by itself; retain the inputs, access record and resulting artifact.
+- The reviewer derives the selector; the coordinator measures it. Play every
+  permitted game of the frozen selector with the project's shared checker,
+  which contains ordinary chess and no rule of any method, and compare with
+  the author's program on every paired state with the project's comparison
+  program. Record the version of both programs and the result of their
+  controls. Give the reviewer its own blind result to assess before any
+  author material, and freeze that assessment. The reviewer writes no
+  measuring or comparing program.
 - Only then compare the independent interpretation and implementation with the
   project. Preserve the initial findings when explaining or resolving a
   difference. Reading project code before the first-stage artifacts are frozen

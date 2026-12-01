@@ -1,5 +1,11 @@
 # Remaining work
 
+## Review procedure
+
+- [ ] Codex audits `tools/review_checker.py` and `tools/review_paired_compare.py` with their controls in `tests/test_review_checker.py` before the first live run, and records the audited hashes. Claude Code wrote both programs; Daniel decided on 2026-12-01 that Claude Code and Codex audit each other. The [adoption record](decisions/shared-review-checker-2026-12-01.md) names what the checker does not test.
+- [ ] Time the first instruction-first review run with the shared checker and count its tokens per stage. Compare with the estimate in the [adoption record](decisions/shared-review-checker-2026-12-01.md): roughly 40–50% fewer tokens and half or more of the time.
+- [ ] After that run, decide whether to remove the separate [high-level review](docs/high-level-review.md): its procedure, its request `docs/litmus/high-level.md` and the packet command of `tools/prepare_high_level_review.py`. The optional fourth stage needs the builder's written material and `tools/high_level_review_compare.py`. If the instruction-first review is not about as short as estimated, the high-level review keeps its use as the fast development check.
+
 ## Article candidate
 
 - [ ] Obtain the second independent instruction-first review of KRK half-board using the adopted 1.2 “Reach the edge” and the revised 2.R2 and 2.F2 conditions. [Gemini reviewed this wording at 3323d740](decisions/gemini-krk-half-instruction-first-2026-12-01.md).

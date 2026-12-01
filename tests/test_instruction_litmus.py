@@ -23,9 +23,10 @@ class InstructionLitmus(unittest.TestCase):
                        for m in litmus.METHODS}
         cls.prompts = [(ROOT / 'docs/litmus' / p).read_text(encoding='utf-8')
                        for p in ('01-implement.md', '02-measure.md')]
+        cls.interface = (ROOT / 'docs/litmus/selector-interface.md').read_text(encoding='utf-8')
 
-    def test_all_initial_packets_have_only_the_two_permitted_inputs(self):
-        files = litmus.package_files(self.sources, *self.prompts, 'coordinator-only-commit')
+    def test_all_initial_packets_have_only_the_three_permitted_inputs(self):
+        files = litmus.package_files(self.sources, *self.prompts, 'coordinator-only-commit', self.interface)
         manifest = json.loads(files['manifest.json'])
         self.assertEqual(len(manifest['methods']), 3)
         for entry in manifest['methods']:
@@ -33,7 +34,7 @@ class InstructionLitmus(unittest.TestCase):
             packet = files[f'{key}/01-initial.zip']
             self.assertEqual(litmus.sha256(packet), entry['initial_zip_sha256'])
             with zipfile.ZipFile(io.BytesIO(packet)) as archive:
-                self.assertEqual(set(archive.namelist()), {'instructions.md', 'prompt.md'})
+                self.assertEqual(set(archive.namelist()), {'instructions.md', 'prompt.md', 'selector-interface.md'})
                 for name in archive.namelist():
                     data = archive.read(name)
                     self.assertEqual(litmus.sha256(data), entry['initial_inputs_sha256'][name])
@@ -51,6 +52,14 @@ class InstructionLitmus(unittest.TestCase):
                 self.assertNotIn('## Understanding', instructions)
                 self.assertNotIn('Optional Optimization', instructions)
             self.assertNotIn(b'{{', files[f'{key}/02-measure.md'])
+
+    def test_the_selector_interface_names_nothing_of_any_method(self):
+        text = self.interface.lower()
+        for word in ('phase', 'cage', 'rook', 'queen', 'opposition', 'corner', 'knight', 'lock square',
+                     'krk', 'kqk', 'half-board', 'quarter-board', 'rank play', 'file play'):
+            self.assertNotIn(word, text)
+        self.assertNotRegex(text, r'\b\d+\.[rf]?\d+\b')
+        self.assertNotRegex(text, r'\b1\d\d,\d{3}\b')
 
     def test_material_outside_instruction_boundaries_cannot_leak(self):
         for method in litmus.METHODS:
@@ -83,8 +92,8 @@ class InstructionLitmus(unittest.TestCase):
         self.assertIn(b'| a8 | d7 | c6 | b7 |', cage)
 
     def test_packets_are_reproducible_and_existing_outputs_are_preserved(self):
-        first = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')
-        second = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')
+        first = litmus.package_files(self.sources, *self.prompts, 'frozen-commit', self.interface)
+        second = litmus.package_files(self.sources, *self.prompts, 'frozen-commit', self.interface)
         self.assertEqual(first, second)
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory)

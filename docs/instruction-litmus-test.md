@@ -1,9 +1,87 @@
 # Instruction-only first test
 
-Use one fresh AI context per method to implement the written method and then
-measure it. This first test asks whether the instructions are sufficient and
-whether every choice they allow works. It is separate from the publication
-gate's two independent reviews and actual human practice.
+Use one fresh AI context per method to implement the written method. This
+first test asks whether the instructions are sufficient and whether every
+choice they allow works. It is separate from the publication gate's two
+independent reviews and actual human practice.
+
+## Who writes what
+
+The reviewer owns the interpretation of the playing instructions. The
+coordinator owns the correctness of the machinery that tests that
+interpretation.
+
+The reviewer writes its reading and one selector in the
+[form given to it](litmus/selector-interface.md): every permitted White move
+with its rule number, its step, the one-move mark, the stated ending and what
+is remembered after Black's reply. The reviewer writes no measuring and no
+comparing program.
+
+The coordinator runs two programs on the frozen selector:
+
+- [review_checker.py](../tools/review_checker.py) follows every permitted
+  move and every legal Black reply from every legal start. It knows ordinary
+  chess and no rule of any method. It never supplies a missing move and never
+  chooses between moves.
+- [review_paired_compare.py](../tools/review_paired_compare.py) compares the
+  selector with the author's exported graph on every paired state.
+
+Their [controls](../tests/test_review_checker.py) are deliberately faulty toy
+selectors: a winning move beside a drawing move, a third occurrence of a
+board with different memories, mate where a reply is required, one move with
+two continuations, and altered moves, rule numbers and continuations for the
+comparison. Run the controls and record both programs' hashes before a
+round; use the same versions for every reviewer of the round. If a program
+proves wrong, keep the reviewer's frozen selector, correct and verify the
+program once, and run it again. Daniel adopted this division on 2026-12-01;
+earlier reviews wrote their own measuring and comparing programs. The
+[adoption record](../decisions/shared-review-checker-2026-12-01.md) holds the
+pilot and the decisions.
+
+Claude Code and Codex audit each other (Daniel, 2026-12-01): the assistant
+that did not write or change a review program checks it before it is used in
+a live run. Record the audited version by its hash.
+
+## Stages
+
+| Stage | The reviewer receives | The reviewer returns | Counts for the publication gate |
+| --- | --- | --- | --- |
+| 1 Reading | Request, definitions and playing instructions, form of the selector | Reading, selector, sample games, predictions about a player's work | Yes |
+| 2 Blind result | The checker's result for its frozen selector | Assessment of every failure and audit finding | Yes |
+| 3 Comparison | The paired comparison and the author's source | Explanation of every difference; the author's controller read against its reading | Yes |
+| 4 Explanations and companion | The method document with its explanations, and the illustrated companion | Review of the explanations and of the companion | No; optional |
+
+Each stage is frozen before the next begins.
+
+### Stage four is optional
+
+Daniel decided on 2026-12-01 to have one review instead of two levels. The
+independent AI review checks the playing instructions; stages one to three
+do that, and only they count for the
+[publication gate](../publication-readiness.md). The check of the
+explanations and the companion was until then part of the separate
+[high-level review](high-level-review.md). It is valuable but optional, and
+it is run when Daniel asks for it.
+
+The reviewer uses its frozen selector, so it implements and measures nothing
+twice. With the [request](litmus/04-explanations-and-companion.md) it
+receives the method document with its explanations and the illustrated
+companion with its diagrams and games, in the form of the high-level packet:
+the sections that report measurements and implementation are removed, and
+links to project records become plain words. No figure is hidden, because
+this reviewer has its own measurement and has seen the author's program.
+
+Never give a reviewer the explanations or the companion before stage three
+is frozen. With them at hand a reviewer can fill a gap of the instructions
+from an example, and the review no longer shows that the instructions stand
+alone. A later session of the same reviewer may do stage four if it receives
+the frozen artifacts of stages one to three and nothing else.
+
+Findings about the explanations and the companion are feedback for those
+documents. If the reviewer finds that they settle something the instructions
+leave open, or state a rule the instructions lack, that is a finding about
+the instructions and goes to Daniel. A method change needs his agreement, as
+always.
 
 ## Running Gemini reviews through the installed CLI
 
@@ -62,12 +140,9 @@ filesystem isolation alone is not network isolation. Keep credentials and
 private reasoning out of retained evidence. The staged independent packet
 builder is [prepare_independent_review.py](../tools/prepare_independent_review.py).
 
-Freeze generic harness source in Git before full execution. Save incremental
-per-start results and exact sums, original logs and resource failures. Controls
-must exercise failed choices, repetition on both turns, and audit flags below
-cached ancestors. A cached subtree must preserve every required audit event.
-Bound reusable caches if needed; verify eviction leaves outcomes and flags
-unchanged. Coordinator execution or metadata completion must be labelled as
+Record the hashes of the checker and the comparison program before full
+execution. Save per-start results and exact sums, original logs and resource
+failures. Coordinator execution or metadata completion must be labelled as
 such, separately from the reviewer's assessment.
 
 ## Prepare the three packets
@@ -89,12 +164,12 @@ select a retained older commit for a separate run. It produces one convenient
 | KRK quarter-board | `krk-quarter/01-initial.zip` | `krk-quarter/02-measure.md` |
 | KQK knight follow | `kqk-knight-follow/01-initial.zip` | `kqk-knight-follow/02-measure.md` |
 
-The comparison stage must also save `comparison-states.jsonl` and
-`comparison-summary.json`, so an equivalence verdict can be checked from
-recorded per-state candidate sets rather than from the reviewer's prose.
-Daniel approved this on 2026-10-24, during round two, after a reviewer
-claimed complete equivalence from per-start line lengths alone. KRK
-half-board's comparison stage ran before the change.
+The comparison stage saves the result of the paired comparison, every
+difference and one record per paired state (`--states`), so an equivalence
+verdict can be checked from recorded per-state candidate sets rather than
+from the reviewer's prose. Daniel approved this on 2026-10-24, during round
+two, after a reviewer claimed complete equivalence from per-start line
+lengths alone. The coordinator's comparison program now writes these files.
 
 Review the methods in this order, which Daniel set on 2026-10-23 for every
 round: KRK half-board, KRK quarter-board, KQK knight follow. Do not change
@@ -106,8 +181,9 @@ version with
 or use its pair from the three-method export.
 
 Only give the chosen initial packet to the reviewer. It contains the
-[implementation request](litmus/01-implement.md) and definitions plus playing
-instructions, without project code, explanations, prior reviews or results.
+[implementation request](litmus/01-implement.md), the definitions plus
+playing instructions and the [form of the selector](litmus/selector-interface.md),
+without project code, explanations, prior reviews or results.
 Tables
 inside definitions are retained; explanatory tables are not extra inputs.
 If definitions and instructions alone lack something essential, record that
@@ -115,10 +191,14 @@ finding instead of silently adding material.
 
 Use a workspace outside the repository, restricted to the supplied inputs.
 Do not use this development conversation as the independent reviewer. Save
-the initial reading, implementation, access record, inputs and clarifications
-as an immutable snapshot with hashes. Then send the
-[measurement request](litmus/02-measure.md). Freeze its outputs too before
-revealing the author's code or discussing intended resolutions.
+the initial reading, selector, access record, inputs and clarifications
+as an immutable snapshot with hashes. Run the checker on the frozen selector
+outside the reviewer's workspace and freeze its result. Then give the
+reviewer that result with the
+[assessment request](litmus/02-measure.md). Freeze its assessment too before
+running the comparison, revealing the author's code or discussing intended
+resolutions. Freeze the comparison report before an optional stage four. The
+packet's README lists the commands.
 
 ## Wording findings are part of the result
 
@@ -148,12 +228,14 @@ future packets does not change what earlier reviewers were given.
 
 ## The small result set
 
-Ask for the number of legal starts, the number that mate under every allowed
-choice and reply, the overall maximum, the mean per-start longest line, and
-failures with a concrete example. Report separately every position where a
-rule marked as allowing exactly one move supplies none or several, and every
-labelled instruction-gap result. Save one longest PGN with rule labels when
-the test succeeds. Keep unresolved interpretations, the first stage's few
+The checker reports the number of legal starts, the number that mate under
+every allowed choice and reply, the overall maximum, the mean per-start
+longest line, and failures with a concrete example. It reports separately
+every position where a rule marked as allowing exactly one move supplies
+several, every labelled instruction-gap result, and one longest line with
+rule labels when the test succeeds. A one-move rule that supplies none is
+visible only if the selector reports it as a gap or a note; the reviewer
+states how its selector handles that case. Keep unresolved interpretations, the first stage's few
 rule-labelled games and its usability predictions (player checks, memory,
 likely mistakes, simpler wording). Do not ask for optimizations or repairs
 in this run.

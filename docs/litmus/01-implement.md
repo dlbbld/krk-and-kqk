@@ -1,7 +1,7 @@
 # First reading and implementation: {{METHOD_NAME}}
 
-Your inputs are this prompt and `instructions.md`. Work in a fresh, isolated
-workspace. Do not access the author's repository, code, tests, measurements,
+Your inputs are this prompt, `instructions.md` and `selector-interface.md`.
+Work in a fresh, isolated workspace. Do not access the author's repository, code, tests, measurements,
 examples, explanations, prior reviews or development conversations.
 
 Start from zero knowledge of this project. Do not use earlier chats, saved
@@ -11,10 +11,12 @@ allowed. If you already remember this project's rules or implementation,
 disclose that before proceeding; do not claim that an instruction to forget
 makes this an independent first reading. Use a fresh reviewer context instead.
 Do not browse for this method or retrieve any project material beyond the
-two supplied files.
+three supplied files.
 
 Implement the method literally from the supplied definitions and playing
-instructions. General chess libraries may supply chess legality and terminal
+instructions, in the form that `selector-interface.md` describes. That file
+concerns only the form of your program; it adds no rule and no hint about
+the method. General chess libraries may supply chess legality and terminal
 position detection. They must not choose moves for the method or add safety
 conditions. Do not use an engine or tablebase to replace a written rule.
 
@@ -39,8 +41,8 @@ implementation; do not complete the missing instruction using chess knowledge,
 inferred intent, or a convenient choice. Do not turn this failure into ordinary
 rule inapplicability and silently continue to a later rule.
 
-In the code, make every such case raise or return a labelled instruction-gap
-result naming the rule. Do not fall through to a default, the first legal
+In the code, make every such case return a labelled instruction-gap result
+naming the rule, as `selector-interface.md` describes. Do not fall through to a default, the first legal
 move, a nearest table entry or any other convenient choice.
 
 **DEEP RED — INSTRUCTION/CONTINUATION MISMATCH.** Check every phase's stated
@@ -63,8 +65,9 @@ compliance while any finding remains unresolved.
 
 Keep this stage to reading, implementation and small local checks: the
 games requested below and individual positions you choose. Do not enumerate
-all starting positions or run exhaustive game searches yet; a later request
-covers measurement. Make no claim about success over all positions. Save
+all starting positions or run exhaustive game searches, and do not write a
+measuring program. After this stage a checker that you do not write follows
+every move your selector permits; a later request gives you its result. Make no claim about success over all positions. Save
 your artifacts before any longer computation, and save partial artifacts
 before stopping at a blocker.
 
@@ -75,7 +78,9 @@ before stopping at a blocker.
      condition, its candidate set and how ties are handled, the memory it
      reads or sets, and its result or continuation. Quote the supplied text
      that supports each part. Mark which rules allow exactly one move and
-     which allow a choice.
+     which allow a choice. For each rule give the values your selector
+     returns in `rule`, `step`, `one_move` and `expect`, with the sentence
+     each value rests on.
    - **Terms.** Every term that is undefined, defined in more than one way,
      or used differently from its definition.
    - **Inferences.** Every point where your implementation relies on an
@@ -96,8 +101,10 @@ before stopping at a blocker.
 
    Consider arrival on a target, already occupying it, tied choices and a
    goal reached by Black's reply.
-2. Your independent source code and a short command for running it. Label the
-   selecting rule on each move so a game can be explained.
+2. Your selector, `selector.py`, in the form of `selector-interface.md`, and
+   a short command that prints the permitted moves for one position and
+   memory. If you implemented a second reading, save it as
+   `selector-<name>.py` and say which file is your main reading.
 3. `games.md`: three to five complete games from starting positions you
    choose to exercise phase changes, edges and corners, tied choices,
    stalemate risks and long defence. For each White move give the FEN

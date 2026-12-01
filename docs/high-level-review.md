@@ -5,6 +5,16 @@ review. It is a development check that can be run often. It is **not** one of
 the two qualifying reviews of the [publication gate](../publication-readiness.md),
 which stay instruction-first.
 
+**Status since 2026-12-01.** Daniel decided to have one review instead of two
+levels. The check of the explanations and the companion is now the optional
+[fourth stage of the instruction-first review](instruction-litmus-test.md#stage-four-is-optional),
+where the reviewer uses the selector it has already written. The high-level
+review is no longer run as a routine second review. This procedure and its
+builder stay until the first instruction-first review with the shared
+checker has been timed; the [task list](../TASKS.md) holds the decision
+whether to remove them. Stage four uses the written material this builder
+produces.
+
 ## Two levels
 
 | | Instruction-first review | High-level review |
@@ -12,8 +22,8 @@ which stay instruction-first.
 | Reviewer receives | Definitions and playing instructions only | The whole method document and the illustrated companion |
 | Reviewer never receives | Program, tests, results, explanations, examples (first stage) | Program, tests, results |
 | Question | Does the text alone determine the moves? | Does the written material describe one method, and does that method give the author's results? |
-| Comparison | Every state, against the author's program, by the reviewer | Result files, against the author's graph, by a program of the author |
-| Stages | Three, each frozen before the next | One |
+| Comparison | Every state, against the author's graph, by a program of the coordinator; the reviewer assesses the differences | Result files, against the author's graph, by a program of the author |
+| Stages | Three, each frozen before the next, and an optional fourth for the explanations and the companion | One |
 | Procedure | [Instruction-only test](instruction-litmus-test.md) | This document |
 
 With the explanations and the companion at hand, a reviewer can fill a gap
