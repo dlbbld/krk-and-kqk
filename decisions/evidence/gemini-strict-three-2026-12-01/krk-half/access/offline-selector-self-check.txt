@@ -1,0 +1,40 @@
+=== Phase 0 (0.1 file opposition corner) ===
+FEN:    k7/1R6/K7/8/8/8/8/8 w - - 0 1
+Memory: pointer=INITIAL
+Candidates (1):
+  [0] Rc7   (b7c7)  rule=0.1.1  (*)  next=(pointer=MANOEUVRE_0_1_2)
+
+=== Phase 0 (0.2 rank opposition corner) ===
+FEN:    k1K5/3R4/8/8/8/8/8/8 w - - 0 1
+Memory: pointer=INITIAL
+Candidates (1):
+  [0] Rd6   (d7d6)  rule=0.2.1  (*)  next=(pointer=MANOEUVRE_0_2_2)
+
+=== Phase 1 (1.1 tied rank & file cage) ===
+FEN:    8/8/8/4k3/8/2K5/8/7R w - - 0 1
+Memory: pointer=INITIAL
+Candidates (2):
+  [0] Rh4   (h1h4)  rule=1.1    (choice)  next=(pointer=PHASE_2)
+  [1] Rd1   (h1d1)  rule=1.1    (choice)  next=(pointer=PHASE_2)
+
+=== Phase 1 (1.2 reach the edge) ===
+FEN:    8/1k6/8/1K6/1R6/8/8/8 w - - 0 1
+Memory: pointer=INITIAL
+Candidates (3):
+  [0] Rh4   (b4h4)  rule=1.2    (choice)  next=(pointer=RULE_1_1)
+  [1] Ra4   (b4a4)  rule=1.2    (choice)  next=(pointer=RULE_1_1)
+  [2] Rb1   (b4b1)  rule=1.2    (choice)  next=(pointer=RULE_1_1)
+
+=== Phase 2 (both cages exist at start) ===
+FEN:    8/4k3/8/3R4/2K5/8/8/8 w - - 0 1
+Memory: pointer=INITIAL
+Candidates (2):
+  [0] Ra5   (d5a5)  rule=2.R2   (*)  next=(pointer=RULE_2_R1, direction=rank)
+  [1] Kc5   (c4c5)  rule=2.F6   (*)  next=(pointer=RULE_2_F1, direction=file)
+
+=== Phase 2 (2.R5 check with mate trap) ===
+FEN:    8/8/8/8/1k6/4R3/2K5/8 w - - 0 1
+Memory: pointer=INITIAL
+Candidates (1):
+  [0] Re4+  (e3e4)  rule=2.R5   (*)  next=(pointer=POST_2_R5, direction=rank)
+
