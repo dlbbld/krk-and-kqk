@@ -1,0 +1,159 @@
+{
+  "threefold": {
+    "exit": 0,
+    "starts that mate under every option and reply": 1,
+    "maximum": 5,
+    "starts affected, by failure": {
+      "instruction gap": 0,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 0,
+      "piece lost": 0,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "longer than fifty moves": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 0,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 4,
+      "components": 1,
+      "white to move": {
+        "most occurrences on one line": 3,
+        "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "line to the first occurrence": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "memory at each occurrence (of the White node before it, for Black to move)": [
+          "0",
+          "2",
+          "4"
+        ]
+      },
+      "black to move": {
+        "most occurrences on one line": 2,
+        "board": "7k/8/6K1/8/8/8/5R2/8 b - - 0 1",
+        "line to the first occurrence": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+        "memory at each occurrence (of the White node before it, for Black to move)": [
+          "0",
+          "2"
+        ]
+      }
+    }
+  },
+  "growing memory": {
+    "exit": 1,
+    "error": "RuntimeError: audit guard reached 105 completed White turns"
+  },
+  "capture and gap": {
+    "exit": 1,
+    "starts that mate under every option and reply": 0,
+    "maximum": null,
+    "starts affected, by failure": {
+      "instruction gap": 0,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 0,
+      "piece lost": 1,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "longer than fifty moves": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 0,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 0,
+      "components": 0,
+      "white to move": {
+        "most occurrences on one line": 1
+      },
+      "black to move": {
+        "most occurrences on one line": 1
+      }
+    }
+  },
+  "stalemate requiring reply": {
+    "exit": 1,
+    "starts that mate under every option and reply": 0,
+    "maximum": null,
+    "starts affected, by failure": {
+      "instruction gap": 0,
+      "no move": 0,
+      "illegal move": 0,
+      "stalemate": 1,
+      "piece lost": 0,
+      "mate stated but not mate": 0,
+      "bad selector result": 0,
+      "cycle of board and memory": 0,
+      "longer than fifty moves": 0
+    },
+    "starts affected, by audit finding": {
+      "game ends where a reply is required": 0,
+      "one-move rule with several moves": 0,
+      "selector note": 0
+    },
+    "board history": {
+      "boards that can recur in the projection without memory": 0,
+      "components": 0,
+      "white to move": {
+        "most occurrences on one line": 1
+      },
+      "black to move": {
+        "most occurrences on one line": 1
+      }
+    }
+  },
+  "dataclass": {
+    "exit": 1,
+    "error": "AttributeError: 'NoneType' object has no attribute '__dict__'. Did you mean: '__dir__'?"
+  },
+  "no roots": {
+    "equivalent": true,
+    "paired": 0,
+    "uncovered": 3,
+    "records": 0,
+    "differences": {}
+  },
+  "gap trace": {
+    "equivalent": false,
+    "paired": 1,
+    "uncovered": 2,
+    "records": 0,
+    "differences": {
+      "selector reports a gap": 1
+    }
+  },
+  "mate with legal reply": {
+    "equivalent": true,
+    "paired": 3,
+    "uncovered": 0,
+    "records": 3,
+    "differences": {}
+  },
+  "explicit first step omitted": {
+    "equivalent": true,
+    "paired": 3,
+    "uncovered": 0,
+    "records": 3,
+    "differences": {}
+  },
+  "identical two continuations": {
+    "equivalent": false,
+    "paired": 1,
+    "uncovered": 4,
+    "records": 1,
+    "differences": {
+      "one move under one rule with several continuations (not paired)": 1
+    }
+  },
+  "six continuation findings": {
+    "affected": 6,
+    "witnesses": 5
+  }
+}
