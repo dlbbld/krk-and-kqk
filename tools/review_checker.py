@@ -23,18 +23,29 @@ From every start it follows every option and every legal Black reply and
 reports, per start, the longest line and every failure on any branch. It never
 supplies a missing move and never chooses between options.
 
+A start fails if any line from it can be drawn: a board that occurs a third
+time with the same side to move, whatever is remembered, or fifty White moves
+without mate. A failure on one reply does not hide a finding on another.
+
+The walk always ends. It goes level by level, does not follow a line beyond
+fifty White moves, and stops at --max-states with a failure for every start
+that depends on a state it did not examine.
+
 Usage:
-    review_checker.py --selector FILE --piece R|Q --output DIR [--starts FILE]
+    review_checker.py --selector FILE --piece R|Q --output DIR [--starts FILE] [--max-states N]
 
 --starts takes one White-to-move FEN per line; without it every legal start
 with White's king, the piece and Black's king is examined. The output folder
-receives summary.json, per-start.tsv and reached.tsv.
+receives summary.json, per-start.tsv, reached.tsv and findings.jsonl. The
+summary keeps up to five witnesses of each finding; findings.jsonl holds
+every one.
 """
 import argparse
-from collections import defaultdict
+from collections import defaultdict, deque
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import sys
 import time
@@ -42,18 +53,29 @@ import time
 import chess
 
 PIECES = {'R': chess.ROOK, 'Q': chess.QUEEN}
+THIRD = 'third occurrence of a board'
+TOO_LONG = 'longer than fifty moves'
+STOPPED = 'exploration stopped at the state limit'
 FAILURES = ('instruction gap', 'no move', 'illegal move', 'stalemate', 'piece lost',
             'mate stated but not mate', 'bad selector result', 'cycle of board and memory',
-            'longer than fifty moves')
+            THIRD, TOO_LONG, STOPPED)
 AUDITS = ('game ends where a reply is required', 'one-move rule with several moves', 'selector note')
 MAX_WITNESSES = 5
+MAX_MOVES = 50
+MAX_STATES = 5_000_000
 
 
 def load_selector(path):
+    """Load the reviewer's file as a module.
+
+    The module is registered before it runs: dataclasses and other standard
+    tools look their module up by name, also with postponed annotations.
+    """
     path = Path(path).resolve()
     sys.path.insert(0, str(path.parent))
     spec = importlib.util.spec_from_file_location('selector_under_test', path)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
@@ -92,18 +114,22 @@ def read_starts(path, piece):
 class Walk:
     """Every (board, memory) reached from the starts, with its options."""
 
-    def __init__(self, selector, piece):
-        self.sel, self.piece = selector, piece
+    def __init__(self, selector, piece, max_states=MAX_STATES):
+        self.sel, self.piece, self.max_states = selector, piece, max_states
         self.index = {}       # (wk, wp, bk, memory) -> node number
         self.key = []         # node number -> (wk, wp, bk, memory)
         self.edges = []       # node number -> list of edges
         self.local = []       # node number -> bit mask of failures and audit findings found at this node
         self.parent = []      # node number -> (parent node, white uci, black uci) or None
-        self.witness = defaultdict(list)   # finding -> [(node, detail)]
+        self.depth = []       # node number -> fewest White moves from a start to this node
+        self.witness = defaultdict(list)   # finding -> [(node, detail)], at most MAX_WITNESSES
+        self.findings = []    # every (node, finding, detail)
+        self.unexamined = 0   # states left unexamined at the state limit
         self.bit = {name: 1 << i for i, name in enumerate(FAILURES + AUDITS)}
         self.fail_mask = sum(self.bit[name] for name in FAILURES)
+        self._history = self._lengths = None
 
-    def node(self, key, parent):
+    def node(self, key, parent, depth):
         number = self.index.get(key)
         if number is None:
             number = self.index[key] = len(self.key)
@@ -111,25 +137,43 @@ class Walk:
             self.edges.append(None)
             self.local.append(0)
             self.parent.append(parent)
+            self.depth.append(depth)
             self.todo.append(number)
         return number
 
     def note(self, number, finding, detail):
         self.local[number] |= self.bit[finding]
+        self.findings.append((number, finding, detail))
         if len(self.witness[finding]) < MAX_WITNESSES:
             self.witness[finding].append((number, detail))
 
     def run(self, starts):
-        self.todo = []
+        """Level by level, so that every state has its fewest moves from a start."""
+        self.todo = deque()
         self.roots = []
         for wk, wp, bk in starts:
             memory = self.sel.start_memory(make_board(wk, wp, bk, self.piece))
-            self.roots.append(self.node((wk, wp, bk, memory), None))
+            self.roots.append(self.node((wk, wp, bk, memory), None, 0))
         while self.todo:
-            self.expand(self.todo.pop())
+            if len(self.key) > self.max_states:
+                self.unexamined = len(self.todo)
+                self.note(self.todo[0], STOPPED,
+                          f'more than {self.max_states} states; {self.unexamined} states were not examined')
+                for number in self.todo:
+                    self.edges[number] = []
+                    self.local[number] |= self.bit[STOPPED]
+                self.todo.clear()
+                break
+            self.expand(self.todo.popleft())
 
     def expand(self, number):
         wk, wp, bk, memory = self.key[number]
+        if self.depth[number] >= MAX_MOVES:
+            # Every line through this state is longer than fifty moves. It is not followed
+            # further, so a selector whose memory grows on every move cannot run for ever.
+            self.edges[number] = []
+            self.note(number, TOO_LONG, f'{MAX_MOVES} White moves played and no mate')
+            return
         board = make_board(wk, wp, bk, self.piece)
         result = self.sel.decide(board, memory)
         edges = self.edges[number] = []
@@ -174,29 +218,45 @@ class Walk:
                     edges.append((uci, rule, step, 'mate', (), black_place))
                 else:
                     self.note(number, 'stalemate', f'{uci} under {rule}')
+                    if expect == 'reply':
+                        self.note(number, 'game ends where a reply is required', f'{uci} stalemate under {rule}')
+                    if expect == 'mate':
+                        self.note(number, 'mate stated but not mate', f'{uci} stalemate under {rule}')
                     edges.append((uci, rule, step, 'fail', (), black_place))
                 continue
             if expect == 'mate':
                 self.note(number, 'mate stated but not mate', f'{uci} under {rule}')
                 edges.append((uci, rule, step, 'fail', (), black_place))
                 continue
-            children, lost = [], False
+            children = []
             for reply in replies:
                 if reply.to_square == nwp:
+                    # The note fails this state. The other replies are still followed,
+                    # so that their findings are not hidden by this one.
                     self.note(number, 'piece lost', f'{uci} under {rule}, then {reply.uci()}')
-                    lost = True
                     continue
                 reached = make_board(nwk, nwp, reply.to_square, self.piece)
                 child_memory = self.sel.after_reply(reached, token)
-                children.append(self.node((nwk, nwp, reply.to_square, child_memory), (number, uci, reply.uci())))
-            edges.append((uci, rule, step, 'fail' if lost else 'play', tuple(children), black_place))
+                children.append(self.node((nwk, nwp, reply.to_square, child_memory),
+                                          (number, uci, reply.uci()), self.depth[number] + 1))
+            edges.append((uci, rule, step, 'play', tuple(children), black_place))
         for (rule, step), moves in starred.items():
             if len(moves) > 1:
                 label = rule if step is None else f'{rule} step {step}'
                 self.note(number, 'one-move rule with several moves', f"{label}: {' '.join(sorted(moves))}")
 
     def lengths(self):
-        """Longest line and inherited findings for every node; detects cycles of board and memory."""
+        """Longest line and inherited findings for every node; detects cycles of board and memory.
+
+        The board history is taken first: a third occurrence of a board fails
+        the state where that line begins, and with it every start that reaches it.
+        """
+        if self._lengths is None:
+            self.history()
+            self._lengths = self._find_lengths()
+        return self._lengths
+
+    def _find_lengths(self):
         count = len(self.key)
         length, mask, state = [None] * count, list(self.local), [0] * count
         for root in range(count):
@@ -237,13 +297,17 @@ class Walk:
                             found |= mask[child]
                             if length[child] is not None:
                                 best = max(best, 1 + length[child])
-                if best > 50:
-                    found |= self.bit['longer than fifty moves']
-                    self.note(number, 'longer than fifty moves', f'longest line {best}')
+                if best > MAX_MOVES:
+                    found |= self.bit[TOO_LONG]
+                    self.note(number, TOO_LONG, f'longest line {best}')
                 mask[number] = found
                 length[number] = None if found & self.fail_mask else best
                 state[number] = 2
         return length, mask
+
+    def history(self):
+        """The board history; marks every state from which a board can occur a third time."""
+        return board_history(self)
 
     def longest_line(self, number, length):
         """One longest line from this node, with the rule of every White move."""
@@ -327,7 +391,7 @@ def strongly_connected(vertices, successors):
     return found
 
 
-def board_history(walk, has_cycle):
+def board_history(walk, has_cycle=None):
     """Most occurrences of one board, with the same side to move, on any single line of play.
 
     A line may meet the same board with different remembered states, so this is
@@ -335,7 +399,19 @@ def board_history(walk, has_cycle):
     memory: a board can recur only inside a strongly connected component of
     that projection. Inside such components the occurrences are followed
     exactly, on the graph of boards with memory.
+
+    Every state from which one board can occur three times on a line is marked
+    as failing: Black could claim a draw there. A cycle of board and memory
+    gives unboundedly many occurrences and is marked in the same way.
+
+    The result is computed once per walk. `has_cycle` is no longer used.
     """
+    if walk._history is None:
+        walk._history = _board_history(walk)
+    return walk._history
+
+
+def _board_history(walk):
     # Vertices: ('w', placement) for White to move, ('b', placement) for Black to move.
     successors = defaultdict(set)
     for number, edges in enumerate(walk.edges):
@@ -352,12 +428,9 @@ def board_history(walk, has_cycle):
     components = strongly_connected(vertices, successors)
     result = {'boards that can recur in the projection without memory': sum(len(c) for c in components),
               'components': len(components), 'white to move': {'most occurrences on one line': 1},
-              'black to move': {'most occurrences on one line': 1}}
+              'black to move': {'most occurrences on one line': 1},
+              'states from which a board can occur a third time': 0}
     if not components:
-        return result
-    if has_cycle:
-        # A cycle of board and memory already fails the start and makes occurrences unbounded.
-        result['white to move'] = result['black to move'] = {'most occurrences on one line': 'unbounded (cycle of board and memory)'}
         return result
     component_of = {v: i for i, c in enumerate(components) for v in c}
     # Occurrences: a White occurrence is a node; a Black occurrence is (node, edge number).
@@ -380,7 +453,7 @@ def board_history(walk, has_cycle):
             return [('b', occurrence[1], at) for at, edge in enumerate(walk.edges[occurrence[1]]) if edge[3] == 'play']
         return [('w', child) for child in walk.edges[occurrence[1]][occurrence[2]][4]]
 
-    chain, nexts_of = {}, {}
+    chain, nexts_of, open_items = {}, {}, set()
 
     def next_same(start):
         """Occurrences of the same board reachable from start without passing another one."""
@@ -401,6 +474,7 @@ def board_history(walk, has_cycle):
         return hits
 
     def longest(start):
+        """(occurrences on the longest line from here, next occurrence); infinite on a cycle of board and memory."""
         todo = [start]
         while todo:
             item = todo[-1]
@@ -409,31 +483,42 @@ def board_history(walk, has_cycle):
                 continue
             if item not in nexts_of:
                 nexts_of[item] = next_same(item)
+                open_items.add(item)
             nexts = nexts_of[item]
-            missing = [n for n in nexts if n not in chain]
+            missing = [n for n in nexts if n not in chain and n not in open_items]
             if missing:
                 todo.extend(missing)
                 continue
-            chain[item] = (1 + max((chain[n][0] for n in nexts), default=0),
-                           max(nexts, key=lambda n: chain[n][0], default=None))
+            # A next occurrence that is still open lies on this very line: the board returns with the same memory.
+            counts = {n: chain[n][0] if n in chain else math.inf for n in nexts}
+            chain[item] = (1 + max(counts.values(), default=0), max(nexts, key=counts.get, default=None))
+            open_items.discard(item)
             todo.pop()
         return chain[start]
 
+    marked = set()
     for vertex, occurrences in members.items():
         side = 'white to move' if vertex[0] == 'w' else 'black to move'
+        board = make_board(*vertex[1], walk.piece, white=vertex[0] == 'w').fen()
         for occurrence in occurrences:
             count, _ = longest(occurrence)
-            if count > result[side]['most occurrences on one line']:
+            if count >= 3:
+                marked.add(occurrence[1])
+                walk.note(occurrence[1], THIRD, f'{board} can occur '
+                          + ('without limit' if count == math.inf else f'{count} times') + ' on a line from here')
+            best = result[side]['most occurrences on one line']
+            if best != 'unbounded (cycle of board and memory)' and count > best:
                 trail, item = [], occurrence
-                while item is not None:
+                while item is not None and item not in trail and len(trail) < 8:
                     trail.append(item)
                     item = chain[item][1]
                 fen, line = walk.line_to(trail[0][1])
-                board = make_board(*vertex[1], walk.piece, white=vertex[0] == 'w').fen()
                 memories = [repr(walk.key[t[1]][3]) for t in trail]
-                result[side] = {'most occurrences on one line': count, 'board': board,
+                result[side] = {'most occurrences on one line': 'unbounded (cycle of board and memory)'
+                                if count == math.inf else count, 'board': board,
                                 'line to the first occurrence': f'{fen} {line}'.strip(),
                                 'memory at each occurrence (of the White node before it, for Black to move)': memories}
+    result['states from which a board can occur a third time'] = len(marked)
     return result
 
 
@@ -443,16 +528,18 @@ def main():
     parser.add_argument('--piece', choices=sorted(PIECES), required=True)
     parser.add_argument('--starts')
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--max-states', type=int, default=MAX_STATES,
+                        help='stop with a failure beyond this many states (default %(default)s)')
     args = parser.parse_args()
     piece = PIECES[args.piece]
     began = time.time()
     selector = load_selector(args.selector)
     starts = list(read_starts(args.starts, piece) if args.starts else all_starts(piece))
-    walk = Walk(selector, piece)
+    walk = Walk(selector, piece, args.max_states)
     walk.run(starts)
     walked = time.time()
     length, mask = walk.lengths()
-    history = board_history(walk, bool(walk.witness.get('cycle of board and memory')))
+    history = walk.history()
     args.output.mkdir(parents=True, exist_ok=True)
     values = [length[root] for root in walk.roots]
     good = [v for v in values if v is not None]
@@ -466,6 +553,13 @@ def main():
             wk, wp, bk, memory = walk.key[number]
             witnesses[finding].append({'board': make_board(wk, wp, bk, piece).fen(), 'memory': repr(memory),
                                        'detail': detail, 'start': fen, 'line': line})
+    with open(args.output / 'findings.jsonl', 'w') as stream:
+        for number, finding, detail in walk.findings:
+            fen, line = walk.line_to(number)
+            wk, wp, bk, memory = walk.key[number]
+            stream.write(json.dumps({'finding': finding, 'failure': finding in FAILURES,
+                                     'board': make_board(wk, wp, bk, piece).fen(), 'memory': repr(memory),
+                                     'detail': detail, 'start': fen, 'line': line}) + '\n')
     rules = defaultdict(int)
     reached = defaultdict(set)
     for number, edges in enumerate(walk.edges):
@@ -501,6 +595,9 @@ def main():
         'a longest start': longest_start,
         'a longest line (UCI moves, rule in braces)': longest_line,
         'states (board with memory, White to move)': len(walk.key),
+        'exploration complete': walk.unexamined == 0,
+        'states not examined at the state limit': walk.unexamined,
+        'findings recorded in findings.jsonl': len(walk.findings),
         'boards reached with White to move': len(reached),
         'options by rule': dict(sorted(rules.items())),
         'starts affected, by failure': {name: affected[name] for name in FAILURES},

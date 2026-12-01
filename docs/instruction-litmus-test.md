@@ -28,9 +28,14 @@ The coordinator runs two programs on the frozen selector:
 
 Their [controls](../tests/test_review_checker.py) are deliberately faulty toy
 selectors: a winning move beside a drawing move, a third occurrence of a
-board with different memories, mate where a reply is required, one move with
-two continuations, and altered moves, rule numbers and continuations for the
-comparison. Run the controls and record both programs' hashes before a
+board with different memories, memory that grows on every move, a lost piece
+beside a gap, mate where a reply is required, one move with two
+continuations, and for the comparison altered moves, rule numbers, steps,
+stated endings and continuations, and a graph without starts. Codex audited
+both programs on 2026-12-01; the
+[audit](../decisions/shared-review-checker-audit-2026-12-01.md) and the
+[corrections](../decisions/shared-review-checker-2026-12-01.md#audit-and-corrections)
+are recorded. Run the controls and record both programs' hashes before a
 round; use the same versions for every reviewer of the round. If a program
 proves wrong, keep the reviewer's frozen selector, correct and verify the
 program once, and run it again. Daniel adopted this division on 2026-12-01;

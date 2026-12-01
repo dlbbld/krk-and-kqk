@@ -10,16 +10,27 @@ memory layout: every start is paired with the author's node for that start;
 from a paired state, the same White move followed by the same Black reply
 leads to the next paired state on both sides. At every paired state the
 program compares the permitted White moves, the rule number of each shared
-move, the manoeuvre step where both sides give one, the legal Black replies,
-and whether the game ends. It contains no rule of any mating method.
+move, the manoeuvre step, the legal Black replies, the stated ending and
+whether the game ends. It contains no rule of any mating method.
+
+Where one side or both give several continuations for the same move under
+the same rule, the continuations are paired by what follows from them, in
+any order and whatever each side remembers: each continuation of one side
+needs a continuation of the other side from which all later play is equal.
+
+The verdict "complete equivalence" requires more than no difference: at least
+one start paired, every node of the author's graph paired, and, when the
+starts are checked, the graph's starts equal to the expected starts. The
+result states which of these were established.
 
 Usage:
     review_paired_compare.py --selector FILE --piece R|Q --graph GRAPH.tsv --output RESULT.json
-        [--states STATES.jsonl] [--differences DIFFERENCES.jsonl]
+        [--states STATES.jsonl] [--differences DIFFERENCES.jsonl] [--starts FILE]
 
 --states writes one record per paired state with both sides' permitted moves
 and rule numbers; --differences writes every difference, not only the
-examples kept in the result.
+examples kept in the result. The graph's starts are compared with every legal
+start, or with the FENs in --starts.
 """
 import argparse
 from collections import defaultdict
@@ -32,7 +43,7 @@ import time
 
 import chess
 
-from review_checker import PIECES, load_selector, make_board, squares
+from review_checker import PIECES, all_starts, load_selector, make_board, read_starts, squares
 
 EXAMPLES = 5
 
@@ -62,131 +73,257 @@ def read_graph(path):
     return headers, nodes, edges
 
 
-def compare(selector, piece, graph, states=None, differences=None):
+KINDS = ('expected starts missing from the graph', 'starts of the graph that are not expected',
+         'selector reports a gap', 'selector result that cannot be read',
+         'White move sets that differ', 'rule numbers that differ on a shared move',
+         'continuations of one move under one rule that differ', 'manoeuvre steps that differ',
+         'Black reply sets or game endings that differ', 'game ends where the selector expects a reply',
+         'selector states mate where the game continues', 'reply without a successor')
+
+
+def compare(selector, piece, graph, states=None, differences=None, starts=None):
     """Pair every state reached from every start and return the counts and the differences.
 
     states and differences are optional text streams: one JSON record per paired
-    state, and one per difference.
+    state, and one per difference. starts are the expected starts as (white king,
+    piece, black king) squares; without them the graph's own starts are taken
+    and the result says that they were not checked.
     """
     began = time.time()
     headers, nodes, edges = read_graph(graph)
     count = defaultdict(int)
     examples = defaultdict(list)
 
-    def differ(kind, author_node, memory, detail):
+    def record(kind, fields):
         count[kind] += 1
-        record = {'kind': kind, 'board': nodes[author_node][1], 'author memory': nodes[author_node][2],
-                  'selector memory': repr(memory), 'detail': detail}
         if differences is not None:
-            differences.write(json.dumps(record) + '\n')
+            differences.write(json.dumps({'kind': kind, **fields}) + '\n')
         if len(examples[kind]) < EXAMPLES:
-            examples[kind].append({name: value for name, value in record.items() if name != 'kind'})
+            examples[kind].append(fields)
 
-    seen, todo = set(), []
-    for index, (root, fen, _) in nodes.items():
-        if root:
-            board = chess.Board(fen)
-            pair = (index, squares(board, piece) + (selector.start_memory(board),))
-            seen.add(pair)
-            todo.append(pair)
-    count['starts paired'] = len(todo)
-    decided = {}
-    while todo:
-        author_node, key = todo.pop()
-        wk, wp, bk, memory = key
-        board = make_board(wk, wp, bk, piece)
-        if board.board_fen() != nodes[author_node][1].split()[0]:
-            raise ValueError('paired states with different boards: the walk is wrong')
+    def differ(kind, pair, detail):
+        author_node, key = pair
+        record(kind, {'board': nodes[author_node][1], 'author memory': nodes[author_node][2],
+                      'selector memory': repr(key[3]), 'detail': detail})
+
+    decided, authors = {}, {}
+
+    def selector_moves(key):
+        """('gap' or 'unreadable', text) or ('moves', {move: [option, ...]}) for one selector state."""
         if key not in decided:
-            decided[key] = selector.decide(board, memory)
-        result = decided[key]
-        if isinstance(result, dict) and 'options' in result:
-            result = result['options']
-        if isinstance(result, dict):
-            differ('selector reports a gap', author_node, memory, str(result))
-            continue
-        author = defaultdict(list)
-        for white, label, replies in edges[author_node].values():
-            author[white].append((rule_and_step(label), replies))
-        mine = defaultdict(list)
-        for option in result:
-            mine[option['move']].append(option)
-        count['White move sets compared'] += 1
-        if states is not None:
-            states.write(json.dumps({
-                'board': nodes[author_node][1], 'author memory': nodes[author_node][2], 'selector memory': repr(memory),
-                'author moves': sorted(f'{move}:{rule}' for move, entries in author.items() for (rule, _), _ in entries),
-                'selector moves': sorted(f"{move}:{option['rule']}" for move, options in mine.items() for option in options),
-            }) + '\n')
+            result = selector.decide(make_board(*key[:3], piece), key[3])
+            if isinstance(result, dict) and 'options' in result:
+                result = result['options']
+            if isinstance(result, dict):
+                decided[key] = ('gap', str(result))
+            else:
+                try:
+                    mine = defaultdict(list)
+                    for option in result:
+                        if option['expect'] not in ('reply', 'mate', 'either'):
+                            raise ValueError(f"expect={option['expect']!r}")
+                        if 'token' not in option or 'rule' not in option:
+                            raise KeyError('token or rule')
+                        mine[chess.Move.from_uci(option['move']).uci()].append(option)
+                    decided[key] = ('moves', mine)
+                except (KeyError, ValueError, TypeError) as error:
+                    decided[key] = ('unreadable', repr(error))
+        return decided[key]
+
+    def author_moves(author_node):
+        if author_node not in authors:
+            author = defaultdict(list)
+            for white, label, replies in edges[author_node].values():
+                author[white].append((rule_and_step(label), replies))
+            authors[author_node] = author
+        return authors[author_node]
+
+    def examine(pair):
+        """What differs at this pair itself, and which continuations to follow.
+
+        Returns (differences, couples, groups, trace). A couple is (move, author
+        entry, selector option). A group is (move, rule, author entries, selector
+        options) with several continuations on at least one side.
+        """
+        author_node, key = pair
+        if make_board(*key[:3], piece).board_fen() != nodes[author_node][1].split()[0]:
+            raise ValueError('paired states with different boards: the walk is wrong')
+        trace = {'board': nodes[author_node][1], 'author memory': nodes[author_node][2], 'selector memory': repr(key[3])}
+        author = author_moves(author_node)
+        trace['author moves'] = sorted(f'{move}:{rule}' for move, entries in author.items() for (rule, _), _ in entries)
+        what, mine = selector_moves(key)
+        if what != 'moves':
+            trace['selector ' + what] = mine
+            kind = 'selector reports a gap' if what == 'gap' else 'selector result that cannot be read'
+            return [(kind, mine)], [], [], trace
+        trace['selector moves'] = sorted(f"{move}:{option['rule']}" for move, options in mine.items() for option in options)
+        found, couples, groups = [], [], []
         if set(author) != set(mine):
-            differ('White move sets that differ', author_node, memory,
-                   f"author {' '.join(sorted(author))} | selector {' '.join(sorted(mine))}")
-        for move in set(author) & set(mine):
-            count['shared moves compared for rule number'] += 1
+            found.append(('White move sets that differ',
+                          f"author {' '.join(sorted(author))} | selector {' '.join(sorted(mine))}"))
+        for move in sorted(set(author) & set(mine)):
             author_rules = sorted({rule for (rule, _), _ in author[move]})
             my_rules = sorted({str(option['rule']) for option in mine[move]})
-            same_rules = author_rules == my_rules
-            if not same_rules:
-                differ('rule numbers that differ on a shared move', author_node, memory,
-                       f'{move}: author {author_rules} | selector {my_rules}')
-            # Pair the continuations of this move: by rule number, or directly when each side has one.
+            if author_rules != my_rules:
+                found.append(('rule numbers that differ on a shared move',
+                              f'{move}: author {author_rules} | selector {my_rules}'))
+            # Pair the continuations of this move: directly when each side has one, else by rule number.
             if len(author[move]) == 1 and len(mine[move]) == 1:
-                couples = [(author[move][0], mine[move][0])]
-            else:
-                couples = []
-                for rule in sorted(set(author_rules) & set(my_rules)):
-                    theirs = [entry for entry in author[move] if entry[0][0] == rule]
-                    ours = [option for option in mine[move] if str(option['rule']) == rule]
-                    if len(theirs) == 1 and len(ours) == 1:
-                        couples.append((theirs[0], ours[0]))
-                    else:
-                        differ('one move under one rule with several continuations (not paired)', author_node, memory,
-                               f'{move} {rule}: author {len(theirs)}, selector {len(ours)}')
-            for ((rule, author_step), replies), option in couples:
-                count['shared moves compared for manoeuvre step'] += 1
-                if same_rules and (author_step or 1) != (option.get('step') or 1):
-                    differ('manoeuvre steps that differ', author_node, memory,
-                           f"{move} {rule}: author step {author_step} | selector step {option.get('step')}")
-                after = board.copy(stack=False)
-                after.push(chess.Move.from_uci(move))
-                legal = {reply.uci() for reply in after.legal_moves}
-                count['Black reply sets compared'] += 1
-                author_replies = set(replies) - {'-'}
-                if ('-' in replies) != (not legal) or author_replies != legal:
-                    differ('Black reply sets or game endings that differ', author_node, memory,
-                           f"{move}: author {' '.join(sorted(replies))} | chess {' '.join(sorted(legal)) or 'none'}")
-                    continue
-                if not legal and option['expect'] == 'reply':
-                    differ('game ends where the selector expects a reply', author_node, memory, f'{move} {rule}')
-                nwk, nwp, _ = squares(after, piece)
-                for reply in legal:
-                    target = replies[reply]
-                    to = chess.parse_square(reply[2:4])
-                    if target is None or to == nwp:
-                        differ('reply without a successor', author_node, memory, f'{move} {reply}')
-                        continue
-                    child = (target, (nwk, nwp, to, selector.after_reply(make_board(nwk, nwp, to, piece), option['token'])))
-                    count['successors paired'] += 1
-                    if child not in seen:
-                        seen.add(child)
-                        todo.append(child)
-    kinds = ('selector reports a gap', 'White move sets that differ', 'rule numbers that differ on a shared move',
-             'one move under one rule with several continuations (not paired)', 'manoeuvre steps that differ',
-             'Black reply sets or game endings that differ', 'game ends where the selector expects a reply',
-             'reply without a successor')
+                couples.append((move, author[move][0], mine[move][0]))
+                continue
+            for rule in sorted(set(author_rules) & set(my_rules)):
+                theirs = [entry for entry in author[move] if entry[0][0] == rule]
+                ours = [option for option in mine[move] if str(option['rule']) == rule]
+                if len(theirs) == 1 and len(ours) == 1:
+                    couples.append((move, theirs[0], ours[0]))
+                else:
+                    groups.append((move, rule, theirs, ours))
+        return found, couples, groups, trace
+
+    def follow(pair, move, entry, option):
+        """Differences of one continuation of a move, and the pairs after every Black reply."""
+        key = pair[1]
+        (rule, author_step), replies = entry
+        found = []
+        step = option.get('step')
+        if isinstance(step, str) and step.isdigit():
+            step = int(step)
+        if rule == str(option['rule']) and author_step != step:
+            # A step the author numbers and the selector omits is a difference, and the reverse.
+            found.append(('manoeuvre steps that differ', f'{move} {rule}: author step {author_step} | selector step {step}'))
+        after = make_board(*key[:3], piece)
+        after.push(chess.Move.from_uci(move))
+        legal = {reply.uci() for reply in after.legal_moves}
+        if ('-' in replies) != (not legal) or set(replies) - {'-'} != legal:
+            found.append(('Black reply sets or game endings that differ',
+                          f"{move}: author {' '.join(sorted(replies))} | chess {' '.join(sorted(legal)) or 'none'}"))
+            return found, []
+        if not legal:
+            if option['expect'] == 'reply':
+                found.append(('game ends where the selector expects a reply', f'{move} {rule}'))
+            return found, []
+        if option['expect'] == 'mate':
+            found.append(('selector states mate where the game continues',
+                          f"{move} {rule}: Black can play {' '.join(sorted(legal))}"))
+            return found, []
+        nwk, nwp, _ = squares(after, piece)
+        children = []
+        for reply in sorted(legal):
+            target, to = replies[reply], chess.parse_square(reply[2:4])
+            if target is None or to == nwp:
+                found.append(('reply without a successor', f'{move} {reply}'))
+                continue
+            children.append((target, (nwk, nwp, to, selector.after_reply(make_board(nwk, nwp, to, piece), option['token']))))
+        return found, children
+
+    verdict, open_pairs = {}, set()
+
+    def same(pair):
+        """All play from this pair is equal on both sides. Used to pair several continuations of one move."""
+        if pair in verdict:
+            return verdict[pair]
+        if pair in open_pairs:
+            return False  # Only if the author's graph returns to a state; then nothing is certified.
+        open_pairs.add(pair)
+        found, couples, groups, _ = examine(pair)
+        equal = not found and all(same_after(pair, move, entry, option) for move, entry, option in couples)
+        for move, _, theirs, ours in groups if equal else ():
+            table = [[same_after(pair, move, entry, option) for option in ours] for entry in theirs]
+            if not all(any(row) for row in table) or not all(any(column) for column in zip(*table)):
+                equal = False
+                break
+        open_pairs.discard(pair)
+        verdict[pair] = equal
+        return equal
+
+    def same_after(pair, move, entry, option):
+        found, children = follow(pair, move, entry, option)
+        return not found and all(same(child) for child in children)
+
+    roots = {}
+    for index, (root, fen, _) in nodes.items():
+        if root:
+            roots[squares(chess.Board(fen), piece)] = (index, fen)
+    if starts is not None:
+        expected = set(starts)
+        for place in sorted(expected - set(roots)):
+            record('expected starts missing from the graph', {'board': make_board(*place, piece).fen()})
+        for place in sorted(set(roots) - expected):
+            record('starts of the graph that are not expected', {'board': roots[place][1]})
+    seen, todo = set(), []
+    for index, fen in roots.values():
+        board = chess.Board(fen)
+        pair = (index, squares(board, piece) + (selector.start_memory(board),))
+        seen.add(pair)
+        todo.append(pair)
+    count['starts paired'] = len(todo)
+
+    def push(children):
+        count['successors paired'] += len(children)
+        for child in children:
+            if child not in seen:
+                seen.add(child)
+                todo.append(child)
+
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 20000))
+    while todo:
+        pair = todo.pop()
+        found, couples, groups, trace = examine(pair)
+        if states is not None:
+            states.write(json.dumps(trace) + '\n')
+        for kind, detail in found:
+            differ(kind, pair, detail)
+        if 'selector moves' not in trace:
+            continue
+        count['White move sets compared'] += 1
+        count['shared moves compared for rule number'] += len(set(author_moves(pair[0])) & set(selector_moves(pair[1])[1]))
+        for move, entry, option in couples:
+            count['shared moves compared for manoeuvre step'] += 1
+            count['Black reply sets compared'] += 1
+            found, children = follow(pair, move, entry, option)
+            for kind, detail in found:
+                differ(kind, pair, detail)
+            push(children)
+        for move, rule, theirs, ours in groups:
+            count['moves with several continuations under one rule'] += 1
+            table = [[same_after(pair, move, entry, option) for option in ours] for entry in theirs]
+            for entry, row in zip(theirs, table):
+                for option, equal in zip(ours, row):
+                    if equal:
+                        count['shared moves compared for manoeuvre step'] += 1
+                        count['Black reply sets compared'] += 1
+                        push(follow(pair, move, entry, option)[1])
+            alone = (sum(not any(row) for row in table), sum(not any(column) for column in zip(*table)))
+            if any(alone):
+                differ('continuations of one move under one rule that differ', pair,
+                       f'{move} {rule}: author has {len(theirs)}, of which {alone[0]} without an equal selector '
+                       f'continuation; selector has {len(ours)}, of which {alone[1]} without an equal author continuation')
+    paired_nodes = {a for a, _ in seen}
+    no_difference = not any(count[name] for name in KINDS)
+    every_node = len(paired_nodes) == len(nodes)
     return {
         'graph': {'source': headers.get('source'), 'method': headers.get('method'), 'nodes': len(nodes)},
         'compared': {name: count[name] for name in ('starts paired', 'White move sets compared',
                                                     'shared moves compared for rule number',
                                                     'shared moves compared for manoeuvre step',
-                                                    'Black reply sets compared', 'successors paired')},
+                                                    'Black reply sets compared', 'successors paired',
+                                                    'moves with several continuations under one rule')},
         'paired states': len(seen),
-        'author nodes paired': len({a for a, _ in seen}),
-        'author nodes not reached by pairing': len(nodes) - len({a for a, _ in seen}),
+        'author nodes paired': len(paired_nodes),
+        'author nodes not reached by pairing': len(nodes) - len(paired_nodes),
         'selector states paired': len({k for _, k in seen}),
-        'differences': {name: count[name] for name in kinds},
-        'examples': {name: examples[name] for name in kinds if examples[name]},
-        'complete equivalence on every paired state': not any(count[name] for name in kinds),
+        'differences': {name: count[name] for name in KINDS},
+        'examples': {name: examples[name] for name in KINDS if examples[name]},
+        'established': {
+            'no difference on any paired state': no_difference,
+            'at least one start paired': bool(count['starts paired']),
+            'every node of the author graph paired': every_node,
+            'starts of the graph equal the expected starts': None if starts is None else not (
+                count['expected starts missing from the graph'] or count['starts of the graph that are not expected']),
+            'expected starts': None if starts is None else len(set(starts)),
+        },
+        # No difference alone is not enough: nothing paired, or author nodes left out, certifies nothing.
+        'complete equivalence on every paired state': no_difference and bool(count['starts paired']) and every_node,
         'seconds': round(time.time() - began, 1),
     }
 
@@ -199,13 +336,16 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--states', type=Path)
     parser.add_argument('--differences', type=Path)
+    parser.add_argument('--starts', help='expected starts, one White-to-move FEN per line; default: every legal start')
     args = parser.parse_args()
+    piece = PIECES[args.piece]
+    starts = list(read_starts(args.starts, piece) if args.starts else all_starts(piece))
     streams = [open(path, 'w') if path else None for path in (args.states, args.differences)]
     result = {'program': 'tools/review_paired_compare.py',
               'program_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'selector': str(args.selector),
               'selector_sha256': hashlib.sha256(Path(args.selector).read_bytes()).hexdigest(),
-              **compare(load_selector(args.selector), PIECES[args.piece], args.graph, *streams)}
+              **compare(load_selector(args.selector), piece, args.graph, *streams, starts=starts)}
     for stream in streams:
         if stream:
             stream.close()
