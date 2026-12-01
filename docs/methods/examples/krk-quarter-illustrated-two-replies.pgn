@@ -7,22 +7,22 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/k7/2KR4 w - - 0 1"]
 [SetUp "1"]
-[Source "aea0023ce999e372"]
-[SourceCommit "ed5d54f3ad7ddaee01e0b3cc56b780905743cc3e"]
+[Source "443117dacc17f82e"]
+[SourceCommit "970a2904ed1a5c958729d3f1aa303e47f374c2d4"]
 [WhiteMoveCount "4"]
-[RulesCovered "2.3 2.1(1) 2.1(2) 2.1(3) 3.1 3.2 3.2(2) 5.R2 5.R2(2)"]
+[RulesCovered "2.3 2.1(1) 2.1(2) 2.1(3) 3.1 3.2(1) 3.2(2) 5.R2(1) 5.R2(2)"]
 
 1. Rd2+
 { [%rule 2.3] [%phase 2] After Ka1 the kings are in corner opposition. After Kb3 there is a valid cage. The variation follows that cage to mate. }
 1... Ka1 ( 1... Kb3 2. Rc2
 { [%rule 3.1] [%phase 3] Black has stepped into the cage. Shrink immediately. } 2... Kb4 3.
-Kb2 { [%rule 3.2] [%phase 3] } 3... Kb5 4. Rc3 { [%rule 3.2(2)] [%phase 3] } 4... Kb6 5. Kb3
-{ [%rule 3.2] [%phase 3] } 5... Kb7 6. Rc4 { [%rule 3.2(2)] [%phase 3] } 6... Kb8 7. Kb4
-{ [%rule 3.2] [%phase 3] } 7... Ka8 8. Rc5 { [%rule 3.2(2)] [%phase 3] } 8... Kb8 9. Kb5
-{ [%rule 3.2] [%phase 3] } 9... Ka8 10. Rc6 { [%rule 3.2(2)] [%phase 3] } 10... Kb8 11. Kb6
-{ [%rule 3.2] [%phase 3] } 11... Ka8 12. Rc7
+Kb2 { [%rule 3.2(1)] [%phase 3] } 3... Kb5 4. Rc3 { [%rule 3.2(2)] [%phase 3] } 4... Kb6 5. Kb3
+{ [%rule 3.2(1)] [%phase 3] } 5... Kb7 6. Rc4 { [%rule 3.2(2)] [%phase 3] } 6... Kb8 7. Kb4
+{ [%rule 3.2(1)] [%phase 3] } 7... Ka8 8. Rc5 { [%rule 3.2(2)] [%phase 3] } 8... Kb8 9. Kb5
+{ [%rule 3.2(1)] [%phase 3] } 9... Ka8 10. Rc6 { [%rule 3.2(2)] [%phase 3] } 10... Kb8 11. Kb6
+{ [%rule 3.2(1)] [%phase 3] } 11... Ka8 12. Rc7
 { [%rule 3.2(2)] [%phase 3] This rook step completes the target cage. Skip phase four. }
-12... Kb8 13. Rc6 { [%rule 5.R2] [%phase 5] The rook waits. Black must return to a8. } 13...
+12... Kb8 13. Rc6 { [%rule 5.R2(1)] [%phase 5] The rook waits. Black must return to a8. } 13...
 Ka8 14. Rc8# { [%rule 5.R2(2)] [%phase 5] } ) 2. Rd3
 { [%rule 2.1(1)] [%phase 2] In corner opposition begin the three-move mate. } 2... Ka2 3. Re3
 { [%rule 2.1(2)] [%phase 2] } 3... Ka1 4. Ra3# { [%rule 2.1(3)] [%phase 2] } 1-0

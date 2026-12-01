@@ -8,8 +8,8 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/8/8/2k1K2R w - - 0 1"]
 [StartingAxis "not chosen"]
-[Source "aea0023ce999e372"]
-[SourceCommit "ed5d54f3ad7ddaee01e0b3cc56b780905743cc3e"]
+[Source "443117dacc17f82e"]
+[SourceCommit "970a2904ed1a5c958729d3f1aa303e47f374c2d4"]
 [WhiteMoveCount "6"]
 [RulesCovered "1.1 1.4 2.F1 2.F4 2.F6"]
 

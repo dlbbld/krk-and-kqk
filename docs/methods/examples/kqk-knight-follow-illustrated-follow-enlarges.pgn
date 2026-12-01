@@ -6,8 +6,8 @@
 [Result "1-0"]
 [FEN "4K3/8/1k6/8/2Q5/8/8/8 w - - 0 1"]
 [SetUp "1"]
-[Source "aea0023ce999e372"]
-[SourceCommit "ed5d54f3ad7ddaee01e0b3cc56b780905743cc3e"]
+[Source "443117dacc17f82e"]
+[SourceCommit "970a2904ed1a5c958729d3f1aa303e47f374c2d4"]
 [WhiteMoveCount "5"]
 [RulesCovered "3.4 4.4 4.1"]
 

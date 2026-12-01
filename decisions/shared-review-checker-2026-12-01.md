@@ -264,7 +264,7 @@ Known limits of the adopted procedure:
 Codex audited both programs at `97116fd1` on 2026-12-01 and requested
 changes before the first live run: seven findings, C1 to C7, in the
 [audit record](shared-review-checker-audit-2026-12-01.md). Claude Code
-corrected the programs at `0f875063`. No reviewer had been run with either
+corrected the programs at `0f87506e`. No reviewer had been run with either
 version.
 
 | Finding | Correction |
@@ -281,13 +281,13 @@ The selector form, the assessment request and the coordinator guide were
 changed to say the same: a third occurrence fails the start.
 
 **Controls.** 39 controls in `tests/test_review_checker.py`, one or more per
-finding. Codex's own observation program, run unchanged on `0f875063`, now
+finding. Codex's own observation program, run unchanged on `0f87506e`, now
 reports the expected result in every case
-([output](evidence/shared-review-checker-2026-12-01/corrected-0f875063/audit-observations-after.json)).
+([output](evidence/shared-review-checker-2026-12-01/corrected-0f87506e/audit-observations-after.json)).
 Its last case counts the five witnesses kept in the summary; the complete
 record is the new findings file.
 
-**Full runs at `0f875063`**, graphs of source identity `aea0023ce999e372`,
+**Full runs at `0f87506e`**, graphs of source identity `aea0023ce999e372`,
 Python 3.13.18, python-chess 1.11.1:
 
 | Frozen program | Starts, all mating | Maximum | Mean | States | Paired states | Differences |
@@ -302,7 +302,7 @@ No start fails and no third occurrence exists in any of the five. Every
 author node was paired, and the graphs' starts equal every legal start. For
 Gemini's instruction-first selector the per-start and reached tables are
 byte-identical to those of the audited version. The
-[summaries](evidence/shared-review-checker-2026-12-01/corrected-0f875063/)
+[summaries](evidence/shared-review-checker-2026-12-01/corrected-0f87506e/)
 are kept with the hashes of the larger tables. Each program took one to two
 minutes with four runs in parallel.
 
@@ -312,15 +312,14 @@ number to the first move of rules 1.1 and 2.1; the author's graph writes
 `1.1(1)` and `2.1(1)`. The audited comparison treated a missing step as step
 one and so reported nothing. With the first step numbered in a copy of the
 adapter, the comparison reports no difference and complete equivalence
-([result and change](evidence/shared-review-checker-2026-12-01/corrected-0f875063/grok-quarter/)).
+([result and change](evidence/shared-review-checker-2026-12-01/corrected-0f87506e/grok-quarter/)).
 The adapter in the evidence folder is left as the pilot used it.
 
-One consequence for live reviews: the author's graphs number the first step
-of some manoeuvres and not of others. KRK quarter-board has `1.1(1)` and
-`2.1(1)`, but `3.2`, `5.F2` and `5.R2` carry a number only from their second
-move. A reviewer who numbers every first step will therefore see step
-differences at those rules. They change no move. [TASKS.md](../TASKS.md)
-holds the decision whether to number these first steps in the graph labels.
+The graphs used in this run numbered the first step of 1.1 and 2.1 but
+omitted the first-step number for quarter-board 3.2, 5.R2 and 5.F2.
+Daniel subsequently agreed to number all three as printed in the
+instructions. The three labels changed at `970a2904`, source identity
+`443117dacc17f82e`. The table above describes the earlier graphs.
 
 ## Limits of this pilot
 

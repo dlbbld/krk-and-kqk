@@ -273,7 +273,7 @@ def svg_image(board, method, rule='', move=None, after_mate=False, black_reply=N
         # Include the position before the rook waiting move: both pieces
         # occupy their lock squares here. Omit the rings from the mate.
         block = quarter_block(board)
-        if not after_mate and (rule.startswith('4.') or rule in ('5.R2', '5.F2')) and block:
+        if not after_mate and (rule.startswith('4.') or rule in ('5.R2(1)', '5.F2(1)')) and block:
             _, corner = block
             cx, cy = coordinate(corner)
             dx, dy = (1 if cx == 0 else -1), (1 if cy == 0 else -1)
@@ -336,8 +336,8 @@ def titles(spec):
     result={m[1]:' '.join(m[2].split()) for m in re.finditer(r'\*\*(\d+\.[RF]?\d+) ([^*]+?)\.\*\*',text)}
     if spec['method'] == 'quarter':
         # The instructions name each manoeuvre step (2026-11-17).
-        result.update({'3.2':'King to shrink target','3.2(2)':'Shrink with rook',
-                       '5.R2':'Rook waiting move','5.F2':'Rook waiting move',
+        result.update({'3.2(1)':'King to shrink target','3.2(2)':'Shrink with rook',
+                       '5.R2(1)':'Rook waiting move','5.F2(1)':'Rook waiting move',
                        '5.R2(2)':'Rank mate','5.F2(2)':'File mate'})
     if spec['method'] == 'half':
         # The instructions name each manoeuvre step (2026-11-17).

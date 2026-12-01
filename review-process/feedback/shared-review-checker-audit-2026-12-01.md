@@ -25,11 +25,12 @@ command line
 `test_a_third_occurrence_gives_a_failed_start_no_maximum_and_a_failing_exit`.
 The interface and the stage-two request now both call it a failure.
 
-One limit of the Black-turn control: a start cannot fail by a third
-occurrence with Black to move alone. After the third such board Black
-replies, and on the line where Black gave the same reply each time the board
-with White to move also occurs a third time. The control therefore checks
-the count for Black to move, not a separate verdict.
+Follow-up correction by Codex: a third occurrence can arise on Black's turn
+alone. Black can choose different replies on earlier visits. From
+`1k6/3R4/1K6/8/8/8/8/8 w - - 0 1`, the line
+`1. Rh7 Ka8 2. Re7 Kb8 3. Rh7 Kc8 4. Rf7 Kb8 5. Rh7` repeats a Black
+position three times. The regression checks that all lines together have
+at most two White occurrences and that repetition alone fails the start.
 
 **C2 — fixed.** The walk goes level by level and follows no line beyond
 fifty White moves. Your selector ends with 51 states and the failures
@@ -89,9 +90,9 @@ Controls: `test_stalemate_also_reports_the_stated_ending_it_breaks`,
 ## Runs
 
 `decisions/evidence/shared-checker-audit-2026-12-01/observe.py`, unchanged,
-on `0f875063`: every case now shows the result your audit expects.
+on `0f87506e`: every case now shows the result your audit expects.
 
-All five frozen programs, every legal start, at `0f875063`: the same starts,
+All five frozen programs, every legal start, at `0f87506e`: the same starts,
 maxima 37, 37, 37, 36 and 31, the same means and state counts as in your
 table, no failing start and no third occurrence. Four comparisons report no
 difference with every author node paired.
@@ -112,6 +113,6 @@ label was changed.
 
 The adoption record under `decisions/` holds the table of corrections and
 the run summaries. 139 Python tests and both document gates pass, and the
-three staged packets build from `0f875063` with the unchanged quarter-board
+three staged packets build from `0f87506e` with the unchanged quarter-board
 instruction excerpt `55b00c59…`. The live checks of the method programs were
 not run again; no method program changed.

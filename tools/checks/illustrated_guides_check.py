@@ -31,10 +31,10 @@ EXPECTED = {
     # (C1.1-C1.3, B1.1-B1.3); 1.1 and 2.1 themselves label no move.
     'quarter': {f'C{i}' for i in range(2, 5)} | {'B2', 'B4'}
         | {f'{rule}.{step}' for rule in ('C1', 'B1') for step in (1, 2, 3)}
-        | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
+        | {'R1', 'R2.1', 'R2.2', 'R3', 'R4'}
         | {f'F{axis}{i}' for axis in 'RF' for i in (1, 3, 4, 5)}
-        | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)}
-        | {'MR2.2', 'MF2.2'},
+        | {f'M{axis}1' for axis in 'RF'}
+        | {f'M{axis}2.{step}' for axis in 'RF' for step in (1, 2)},
     # Since 2026-11-28: 1.4 (C4) and the king's walk 4.2-4.4 (M1, M3, M4); 4.1 is M2.
     'knight-follow': {'Z1', 'C1', 'C2', 'C3', 'C4', 'A1', 'A2', 'M1', 'M2', 'M3', 'M4'}
         | {f'F{i}' for i in range(1, 6)},

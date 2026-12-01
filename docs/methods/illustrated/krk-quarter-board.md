@@ -95,7 +95,7 @@ Black replies **6... Ke1**.
 
 ### Game 1, move 7: Ke4
 
-**Phase 3 - 3.2: King to shrink target.**
+**Phase 3 - 3.2(1): King to shrink target.**
 
 ![KRK quarter-board, game 1, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-07.svg)
 
@@ -115,7 +115,7 @@ Black replies **8... Ke1**.
 
 ### Game 1, move 9: Ke3
 
-**Phase 3 - 3.2: King to shrink target.**
+**Phase 3 - 3.2(1): King to shrink target.**
 
 ![KRK quarter-board, game 1, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-09.svg)
 
@@ -195,7 +195,7 @@ Black replies **16... Kg1**.
 
 ### Game 1, move 17: Rf3
 
-**Phase 5 - 5.R2: Rook waiting move.**
+**Phase 5 - 5.R2(1): Rook waiting move.**
 
 ![KRK quarter-board, game 1, move 17; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-17.svg)
 
@@ -283,7 +283,7 @@ Black replies **6... Ka5**.
 
 ### Game 2, move 7: Kd5
 
-**Phase 3 - 3.2: King to shrink target.**
+**Phase 3 - 3.2(1): King to shrink target.**
 
 ![KRK quarter-board, game 2, move 7; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-07.svg)
 
@@ -303,7 +303,7 @@ Black replies **8... Ka5**.
 
 ### Game 2, move 9: Kc5
 
-**Phase 3 - 3.2: King to shrink target.**
+**Phase 3 - 3.2(1): King to shrink target.**
 
 ![KRK quarter-board, game 2, move 9; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-09.svg)
 
@@ -383,7 +383,7 @@ Black replies **16... Ka7**.
 
 ### Game 2, move 17: Rc6
 
-**Phase 5 - 5.F2: Rook waiting move.**
+**Phase 5 - 5.F2(1): Rook waiting move.**
 
 ![KRK quarter-board, game 2, move 17; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-17.svg)
 
@@ -543,16 +543,16 @@ The rule for each White move is a comment in curly braces. Copy the complete blo
 
 1. Ra8 { 1.4 } 1... Kd2 2. Ra1 { 1.3 } 2... Kc3 3. Ra2 { 2.2 } 3... Kb3 4. Ka1 { 3.4 }
 4... Kc4 5. Rb2 { 3.1 } 5... Kd4 6. Ka2 { 3.3 } 6... Kc3 7. Ka3 { 3.4 } 7... Kd3 8. Kb3
-{ 3.2 } 8... Ke4 9. Rc2 { 3.2(2) } 9... Kd3 10. Kb2 { 3.4 } 10... Ke4 11. Rc3 { 3.1 }
-11... Ke5 12. Kb3 { 3.3 } 12... Kd4 13. Kb4 { 3.4 } 13... Ke4 14. Kc4 { 3.2 } 14... Kf5
-15. Rd3 { 3.2(2) } 15... Ke4 16. Kc3 { 3.4 } 16... Kf5 17. Rd4 { 3.1 } 17... Kf6 18.
-Kc4 { 3.3 } 18... Ke5 19. Kc5 { 3.4 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re4
-{ 3.2(2) } 21... Kf5 22. Kd4 { 3.4 } 22... Kg6 23. Re5 { 3.1 } 23... Kg7 24. Kd5
-{ 3.3 } 24... Kf6 25. Kd6 { 3.4 } 25... Kg6 26. Ke6 { 3.2 } 26... Kh7 27. Rf5
-{ 3.2(2) } 27... Kg6 28. Ke5 { 3.4 } 28... Kh7 29. Rf6 { 3.1 } 29... Kh8 30. Ke6
-{ 3.3 } 30... Kg7 31. Ke7 { 3.4 } 31... Kh8 32. Rf7 { 3.1 } 32... Kg8 33. Kf6 { 4.R4 }
-33... Kh8 34. Kg6 { 4.R2 } 34... Kg8 35. Rf6 { 5.R2 } 35... Kh8 36. Rf8# { 5.R2(2) }
-1-0
+{ 3.2(1) } 8... Ke4 9. Rc2 { 3.2(2) } 9... Kd3 10. Kb2 { 3.4 } 10... Ke4 11. Rc3
+{ 3.1 } 11... Ke5 12. Kb3 { 3.3 } 12... Kd4 13. Kb4 { 3.4 } 13... Ke4 14. Kc4
+{ 3.2(1) } 14... Kf5 15. Rd3 { 3.2(2) } 15... Ke4 16. Kc3 { 3.4 } 16... Kf5 17. Rd4
+{ 3.1 } 17... Kf6 18. Kc4 { 3.3 } 18... Ke5 19. Kc5 { 3.4 } 19... Kf5 20. Kd5
+{ 3.2(1) } 20... Kg6 21. Re4 { 3.2(2) } 21... Kf5 22. Kd4 { 3.4 } 22... Kg6 23. Re5
+{ 3.1 } 23... Kg7 24. Kd5 { 3.3 } 24... Kf6 25. Kd6 { 3.4 } 25... Kg6 26. Ke6
+{ 3.2(1) } 26... Kh7 27. Rf5 { 3.2(2) } 27... Kg6 28. Ke5 { 3.4 } 28... Kh7 29. Rf6
+{ 3.1 } 29... Kh8 30. Ke6 { 3.3 } 30... Kg7 31. Ke7 { 3.4 } 31... Kh8 32. Rf7 { 3.1 }
+32... Kg8 33. Kf6 { 4.R4 } 33... Kh8 34. Kg6 { 4.R2 } 34... Kg8 35. Rf6 { 5.R2(1) }
+35... Kh8 36. Rf8# { 5.R2(2) } 1-0
 ```
 
 [Fully annotated PGN](../examples/krk-quarter-illustrated-longest.pgn)
@@ -562,4 +562,4 @@ Kc4 { 3.3 } 18... Ke5 19. Kc5 { 3.4 } 19... Kf5 20. Kd5 { 3.2 } 20... Kg6 21. Re
 
 These are selected legal examples. Rule coverage is not a proof of correctness over all starts. They use White to move with a zero half-move clock. The complete PGNs are checked against the current stateful controllers and an independent chess library.
 
-Production source commit: `ed5d54f3ad7ddaee01e0b3cc56b780905743cc3e`. Runtime source identity: `aea0023ce999e372`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).
+Production source commit: `970a2904ed1a5c958729d3f1aa303e47f374c2d4`. Runtime source identity: `443117dacc17f82e`. The diagrams and captions are generated from the PGNs by [the guide builder](../../../tools/build_illustrated_guides.py). See [reproduction and artwork credits](README.md).

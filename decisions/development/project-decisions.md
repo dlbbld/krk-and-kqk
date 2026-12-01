@@ -11,6 +11,12 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Quarter-board manoeuvre labels, 2026-12-01
+
+Daniel asked for explicit step 1 on the moves that begin the numbered
+manoeuvres in 3.2, 5.R2 and 5.F2. The quarter-board export and illustrated
+game annotations use the numbers printed in the playing instructions.
+
 ## One independent AI review with a shared checker, 2026-12-01
 
 Codex proposed that the reviewer should not build the measuring and

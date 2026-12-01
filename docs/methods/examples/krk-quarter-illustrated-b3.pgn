@@ -7,10 +7,10 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/2KR4/k7 w - - 0 1"]
 [SetUp "1"]
-[Source "aea0023ce999e372"]
-[SourceCommit "ed5d54f3ad7ddaee01e0b3cc56b780905743cc3e"]
+[Source "443117dacc17f82e"]
+[SourceCommit "970a2904ed1a5c958729d3f1aa303e47f374c2d4"]
 [WhiteMoveCount "14"]
-[RulesCovered "2.3 2.2 4.F1 4.F4 4.F2 5.F2 5.F2(2)"]
+[RulesCovered "2.3 2.2 4.F1 4.F4 4.F2 5.F2(1) 5.F2(2)"]
 
 1. Rd1+
 { [%rule 2.3] [%phase 2] The rook is on our king's rank, and no rook move to a guarded square builds a valid quarter cage. Step the rook one square along its file; Rd3 is also permitted. After the reply, inspect whether a valid quarter cage exists. }
@@ -37,7 +37,7 @@
 11... Ka8 12. Kc7
 { [%rule 4.F2] [%phase 4] The rook is on the rook cage lock square. Move our king to c7; this builds the target cage. Continue with the mating rules. }
 12... Ka7 13. Rc6
-{ [%rule 5.F2] [%phase 5] Black's king is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its rank to c6, the square guarded by our king. Black's only reply is into the corner. }
+{ [%rule 5.F2(1)] [%phase 5] Black's king is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its rank to c6, the square guarded by our king. Black's only reply is into the corner. }
 13... Ka8 14. Ra6#
 { [%rule 5.F2(2)] [%phase 5] Complete 5.F2: move the rook onto Black's king's file. Checkmate. }
 1-0
