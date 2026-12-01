@@ -1,0 +1,42 @@
+{
+  "inputs_commit": "c6cd0af7e9768064b75bac59fbde68165fa3036d",
+  "command": [
+    "runuser",
+    "-u",
+    "kqkreview",
+    "--",
+    "/var/tmp/gemini-three-3323d740/offline",
+    "review",
+    "/usr/bin/bash",
+    "/work/run-compare.sh"
+  ],
+  "started": "2026-12-01T09:23:24.644325+00:00",
+  "environment": "offline WSL, private PID and network namespace, temporary home without reviewer profile",
+  "verified_inputs": {
+    "access.md": "947f9ed92b7d82e85c9c9e225ded63bedc117d3c4984636a7bbd6a52457b46d9",
+    "games.md": "067260af528bc9c27978004c3912fb242543f7b91c1ccc13f12dd20fadd56c0c",
+    "instructions.md": "2be3ea6db90f9e6a342ea10007eccb246f9ee9f3f362136bdb9950e810dc2e8c",
+    "prompt.md": "bcd74f9c65a077d5638b3132658fa28583a3c8ae4d845ef2567855de775e84c7",
+    "reading.md": "815b4092ce727dd7c3262b104bae4115c13e8d323d3c4d56dc004070611e7f01",
+    "run-games.sh": "184aa81b4d68ec635485cedc5105f3142972143f4a0ae62eb906c8bcac36b8cd",
+    "run_selector.sh": "1384cc42f712558cc2722a1ef3921b01187dd0a2f214947bd06ea7322c67647d",
+    "selector.py": "a3dfb5cda226470862b0e341d2347bf7439a08eed56f55bb9171ac89ee3f0f9c",
+    "usability.md": "679a05e17090eea9ef04dde37445190bb9da961326889859e8ec1093fcc1888c",
+    "02-measure.md": "58c8c97fb696ebdc00577b4ab8bc744f2dd6c9eaf51994b1150164a59764f1df",
+    "access-stage2.md": "25096c6d8f471bb090d2bafafacc14522daced9052d0fccc553e3a21cbe537dd",
+    "harness-notes.md": "79f37f378ed73f75f9d6e99ea9ac82824ce6dfda67f753082213277acb910366",
+    "measure_harness.py": "5206401bce79f0e7e79933e1f8f4f16b6f764b48f7c86236111de7ca6422a651",
+    "run-controls.sh": "81347301b6c59e3ced329ccbef386c23cebd4d699ee42666465d552356409c48",
+    "run-measure.sh": "a7d2556434e50dadf06886cdf81babff3eb8d450162e7d909b9bee230af87a5a",
+    "test_controls.py": "5be74c8a82a3739c6aef5f3d72861535929f00ab64c7386d125185a1021d51ba",
+    "compare-notes.md": "80452c0e2292b6fdef661579fcf357a998699d341c83d07cc3f20e4db990e090",
+    "compare_harness.py": "ea386af978eb2c7906e44bf9c3747fba1336d3e03017cacf951ffb97dc166770",
+    "run-compare-controls.sh": "59d4e648096eab373a36ff7045b44666197310b150e75ac90e1c4ca92590f0f1",
+    "run-compare.sh": "e415fddf32bee4a5676e55f5aa5b1bad899956fee8b4a0915cc41b1bb1ffc999",
+    "stage3-access.md": "e6684640f8211a03902ea050eb6a4f47a1aa16103097f1893a48f65f84a8c2f4",
+    "test_compare_controls.py": "405b75d2afa146faa433a9d35012d78e074673ef8695666bb4bd581c75b8d7a0"
+  },
+  "ended": "2026-12-01T09:25:06.854010+00:00",
+  "exit_code": 0,
+  "stdout_stderr_sha256": "1627d597f6c330887b81c506a084541bbcb655037ad7b625a80c5f60bcd17e65"
+}

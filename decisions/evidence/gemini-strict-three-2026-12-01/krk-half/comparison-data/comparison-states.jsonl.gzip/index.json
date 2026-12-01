@@ -1,0 +1,86 @@
+{
+  "original": "comparison-states.jsonl",
+  "bytes": 407345706,
+  "sha256": "4ea4b377a0e9edb6c8a7b4ff190daba4f868307afa970261beee88ee3329217f",
+  "members": [
+    {
+      "file": "part-0000.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 941737,
+      "gzip_sha256": "5cb5dd6a6c318ddfe17370ff72de28fbf3a694e797b6e94101e6afd518baec85"
+    },
+    {
+      "file": "part-0001.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 962488,
+      "gzip_sha256": "505b8fc09a074af10c47a19e838feaaf6528d210cba4a9fd34129f373a05593a"
+    },
+    {
+      "file": "part-0002.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 982188,
+      "gzip_sha256": "ac8fd912a63833bbfc69be15e9a033d159182ac258997a338eece744d0e036cc"
+    },
+    {
+      "file": "part-0003.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 966795,
+      "gzip_sha256": "356cbef51a9cb02ab0623875c5ac1543e18102fcda116b313b2bb7d56da1f8be"
+    },
+    {
+      "file": "part-0004.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 947416,
+      "gzip_sha256": "1ac038518ce597fc212b78d060f6244cdeee85b484b95cc806742f877168e8b9"
+    },
+    {
+      "file": "part-0005.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 1176901,
+      "gzip_sha256": "e9da20e14f5ec46ee13a67c3d77619339bcd95de1193176c6154e316afafa9e4"
+    },
+    {
+      "file": "part-0006.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 1219051,
+      "gzip_sha256": "f8fe4375f5d4d10020e335064f0ed31da74eea11d34f0b2a05ca7ea310a4ed5f"
+    },
+    {
+      "file": "part-0007.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 1217414,
+      "gzip_sha256": "46e16b46c75a0a020df00512cc03b1d6270613b4c12e6d63b5bbee4bdc1f91a3"
+    },
+    {
+      "file": "part-0008.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 994437,
+      "gzip_sha256": "4c1bd315c0d34426cc2a4f4c8e79b8821c31b7d14ed2f94b5161a7593fa953bc"
+    },
+    {
+      "file": "part-0009.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 940607,
+      "gzip_sha256": "76ae5886d00eec628240ccf17a1199720ce9019a1588f02d4e46a5a0d3971196"
+    },
+    {
+      "file": "part-0010.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 978188,
+      "gzip_sha256": "e373483ae0e9b9000e1012924529a8a2f9582b152e4ecec548e1c71a18412a35"
+    },
+    {
+      "file": "part-0011.gz",
+      "raw_bytes": 33554432,
+      "gzip_bytes": 923384,
+      "gzip_sha256": "8d2ccc121f154c666f946cc6e9fc0fc88417ec5223e320e43750f25219031370"
+    },
+    {
+      "file": "part-0012.gz",
+      "raw_bytes": 4692522,
+      "gzip_bytes": 126853,
+      "gzip_sha256": "8a31c2556a44b20f42f3bdfccbb5f627cac715152558a9c84d37231e49daa476"
+    }
+  ],
+  "reconstruct": "gzip -dc part-*.gz > comparison-states.jsonl"
+}
