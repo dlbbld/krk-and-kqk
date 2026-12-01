@@ -1,0 +1,154 @@
+{
+  "audited commit": "784165da426c0dd77900958defd32e8441b4afa5",
+  "run at": "82486b335d65f68ac11bff5207faf20bd0e6dbeb",
+  "runtime source identity": "443117dacc17f82e",
+  "python": "3.13.18",
+  "python-chess": "1.11.1",
+  "programs": {
+    "review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+    "high_level_review_compare.py": "674763c52d649d6779b4892af435787fa647e34c36d8991b4270ef33b4d0679e"
+  },
+  "python tests": {
+    "passed": 154,
+    "checker controls": 54
+  },
+  "runs": {
+    "Gemini, KRK half-board, instruction-first 2026-12-01": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 37,
+      "mean": "18.143610705",
+      "states": 313984,
+      "findings": 0,
+      "paired states": 313984,
+      "author nodes paired": 242840,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "complete equivalence on every paired state": true,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "tables and state trace identical to the run at f5a9062d": true,
+      "tables sha256": {
+        "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+        "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Gemini, KRK half-board, high-level 2026-11-30": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 37,
+      "mean": "18.143610705",
+      "states": 313984,
+      "findings": 0,
+      "paired states": 313984,
+      "author nodes paired": 242840,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "complete equivalence on every paired state": true,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "tables and state trace identical to the run at f5a9062d": true,
+      "tables sha256": {
+        "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+        "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KRK half-board": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 37,
+      "mean": "18.143610705",
+      "states": 313984,
+      "findings": 0,
+      "paired states": 313984,
+      "author nodes paired": 242840,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "complete equivalence on every paired state": true,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "tables and state trace identical to the run at f5a9062d": true,
+      "tables sha256": {
+        "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+        "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KRK quarter-board, pilot adapter as archived": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 36,
+      "mean": "24.908864633",
+      "states": 176672,
+      "findings": 0,
+      "paired states": 176672,
+      "author nodes paired": 176672,
+      "author nodes not reached by pairing": 0,
+      "differences": {
+        "manoeuvre steps that differ": 1880
+      },
+      "complete equivalence on every paired state": false,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "tables and state trace identical to the run at f5a9062d": true,
+      "tables sha256": {
+        "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+        "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KRK quarter-board, adapter with the recorded step patch": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 36,
+      "mean": "24.908864633",
+      "states": 176672,
+      "findings": 0,
+      "paired states": 176672,
+      "author nodes paired": 176672,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "complete equivalence on every paired state": true,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "tables and state trace identical to the run at f5a9062d": true,
+      "tables sha256": {
+        "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+        "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KQK Knight Follow": {
+      "starts": 144508,
+      "starts that mate under every option and reply": 144508,
+      "maximum": 31,
+      "mean": "14.381792012",
+      "states": 288336,
+      "findings": 0,
+      "paired states": 288336,
+      "author nodes paired": 195148,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "complete equivalence on every paired state": true,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "tables and state trace identical to the run at f5a9062d": true,
+      "tables sha256": {
+        "per-start.tsv": "a510015496d543f7996b9464cf83adba5d04be420ea33ca27da30216e10b6125",
+        "reached.tsv": "fb8a0d2b48cda9e0e86e00e5f5c14ed55a41b075e6d28a859c9e7c04c25e7ded",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "earlier audit scripts, unchanged": {
+    "A1 to A4": "every section unchanged; the raising selector has a result",
+    "B1": "every section unchanged; the five return values that aborted now give findings"
+  },
+  "staged quarter-board packet at this head": {
+    "01-initial.zip sha256": "b00a44d30789285328cba861954f504717db602b64376d312990ee2f16b058c5",
+    "program hashes in the manifest equal the audited hashes": true
+  }
+}

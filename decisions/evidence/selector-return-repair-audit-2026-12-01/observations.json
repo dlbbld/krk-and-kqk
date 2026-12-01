@@ -1,0 +1,838 @@
+{
+  "programs": {
+    "review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7"
+  },
+  "no fault": {
+    "blind check": {
+      "exit": 0,
+      "mating starts": 2,
+      "maximum": 6,
+      "exploration complete": true,
+      "states": 8,
+      "failures": {},
+      "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t6\td1d2\n",
+      "boards in reached.tsv": 8,
+      "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+      "findings": []
+    },
+    "paired comparison": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 8,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "witnesses": [],
+      "state rows": 8,
+      "state rows with selector moves": 8,
+      "trace row after Kd2 Kf1": {
+        "author moves": [
+          "d2e3:4.R4"
+        ],
+        "selector moves": [
+          "d2e3:4.R4"
+        ]
+      },
+      "trace row at the long start": {
+        "selector moves": [
+          "d1d2:4.R4"
+        ]
+      }
+    }
+  },
+  "fixtures of the earlier audits": {
+    "B2: memory is an ordinary dataclass": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "exploration complete": true,
+      "states": 2,
+      "failures": {
+        "selector exception": 2
+      },
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t-\t\n7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\t\n",
+      "boards in reached.tsv": 2,
+      "reached row after Kd2 Kf1": null,
+      "findings": [
+        {
+          "finding": "selector exception",
+          "board": "7k/8/7K/8/8/8/8/R7 w - - 0 1",
+          "detail": "start_memory returned unusable memory of type Memory: TypeError: unhashable type: 'Memory'",
+          "line": ""
+        },
+        {
+          "finding": "selector exception",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "detail": "start_memory returned unusable memory of type Memory: TypeError: unhashable type: 'Memory'",
+          "line": ""
+        }
+      ]
+    },
+    "B1: decide raises at one state": {
+      "exit": 1,
+      "mating starts": 1,
+      "maximum": null,
+      "exploration complete": true,
+      "states": 4,
+      "failures": {
+        "selector exception": 1
+      },
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n",
+      "boards in reached.tsv": 3,
+      "reached row after Kd2 Kf1": null,
+      "findings": [
+        {
+          "finding": "selector exception",
+          "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+          "detail": "decide (memory=2) raised KeyError: 'no entry for this position'",
+          "line": "1. f1f2 h8g8 2. f2f1 g8h8"
+        }
+      ]
+    }
+  },
+  "B2: one unusable return at one place": {
+    "start_memory returns a list for the long start only": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 2,
+        "failures": {
+          "selector exception": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\t\n",
+        "boards in reached.tsv": 2,
+        "reached row after Kd2 Kf1": null,
+        "findings": [
+          {
+            "finding": "selector exception",
+            "board": "8/8/8/8/8/8/4R3/3K2k1 w - - 0 1",
+            "detail": "start_memory returned unusable memory of type list: TypeError: unhashable type: 'list'",
+            "line": ""
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 2,
+        "author nodes not reached by pairing": 6,
+        "differences": {
+          "selector exception": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector exception",
+            "board": "8/8/8/8/8/8/4R3/3K2k1 w - - 0 1",
+            "detail": "start_memory returned unusable memory of type list: TypeError: unhashable type: 'list'"
+          }
+        ],
+        "state rows": 2,
+        "state rows with selector moves": 1,
+        "trace row after Kd2 Kf1": null,
+        "trace row at the long start": {
+          "selector exception": "start_memory returned unusable memory of type list: TypeError: unhashable type: 'list'"
+        }
+      },
+      "paired comparison over an earlier success": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false
+      }
+    },
+    "after_reply returns a list after one of the two Black replies (Kh1)": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "selector exception": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "selector exception",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "after_reply (token=(('fixed', 4, 1), 1)) returned unusable memory of type list: TypeError: unhashable type: 'list'",
+            "line": "1. d1d2 g1h1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector exception": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector exception",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "after_reply (token=(('fixed', 4, 1), 1)) returned unusable memory of type list: TypeError: unhashable type: 'list'"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 7,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      },
+      "paired comparison over an earlier success": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false
+      }
+    },
+    "decide adds an unreadable option to its good ones at the long start": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/4R3/3K2k1 w - - 0 1",
+            "detail": "decide option 2: InvalidMoveError: invalid uci: 'zz99'",
+            "line": ""
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/4R3/3K2k1 w - - 0 1",
+            "detail": "decide option 2: InvalidMoveError: invalid uci: 'zz99'"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 8,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector unreadable": [
+            "decide option 2: InvalidMoveError: invalid uci: 'zz99'"
+          ],
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      },
+      "paired comparison over an earlier success": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false
+      }
+    },
+    "the same with the unreadable option first": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/4R3/3K2k1 w - - 0 1",
+            "detail": "decide option 1: InvalidMoveError: invalid uci: 'zz99'",
+            "line": ""
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/4R3/3K2k1 w - - 0 1",
+            "detail": "decide option 1: InvalidMoveError: invalid uci: 'zz99'"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 8,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector unreadable": [
+            "decide option 1: InvalidMoveError: invalid uci: 'zz99'"
+          ],
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      },
+      "paired comparison over an earlier success": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false
+      }
+    },
+    "decide returns a number after Kd2 Kh1": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide result (int): TypeError: 'int' object is not iterable",
+            "line": "1. d1d2 g1h1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide result (int): TypeError: 'int' object is not iterable"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 7,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      },
+      "paired comparison over an earlier success": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false
+      }
+    },
+    "decide returns notes that are a number after Kd2 Kh1": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide notes: TypeError: 'int' object is not iterable",
+            "line": "1. d1d2 g1h1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide notes: TypeError: 'int' object is not iterable"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 8,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      },
+      "paired comparison over an earlier success": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false
+      }
+    },
+    "decide gives a list as step after Kd2 Kh1": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: step must be a number or None, got list",
+            "line": "1. d1d2 g1h1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: step must be a number or None, got list"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 7,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      },
+      "paired comparison over an earlier success": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false
+      }
+    },
+    "the file has no after_reply function": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 4,
+        "failures": {
+          "selector exception": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 4,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\t",
+        "findings": [
+          {
+            "finding": "selector exception",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "after_reply (token=(('fixed', 4, 1), 1)) raised AttributeError: module 'selector_under_test' has no attribute 'after_reply'",
+            "line": "1. d1d2 g1h1"
+          },
+          {
+            "finding": "selector exception",
+            "board": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1",
+            "detail": "after_reply (token=(('fixed', 4, 1), 1)) raised AttributeError: module 'selector_under_test' has no attribute 'after_reply'",
+            "line": "1. d1d2 g1f1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 4,
+        "author nodes not reached by pairing": 4,
+        "differences": {
+          "selector exception": 2
+        },
+        "witnesses": [
+          {
+            "kind": "selector exception",
+            "board": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1",
+            "detail": "after_reply (token=(('fixed', 4, 1), 1)) raised AttributeError: module 'selector_under_test' has no attribute 'after_reply'"
+          },
+          {
+            "kind": "selector exception",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "after_reply (token=(('fixed', 4, 1), 1)) raised AttributeError: module 'selector_under_test' has no attribute 'after_reply'"
+          }
+        ],
+        "state rows": 4,
+        "state rows with selector moves": 2,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": null
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      }
+    }
+  },
+  "related behaviour": {
+    "one_move is None after Kd2 Kh1": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: one_move must be a boolean, got NoneType",
+            "line": "1. d1d2 g1h1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: one_move must be a boolean, got NoneType"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 7,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      }
+    },
+    "one_move is the number 1 after Kd2 Kh1": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: one_move must be a boolean, got int",
+            "line": "1. d1d2 g1h1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: one_move must be a boolean, got int"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 7,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      }
+    },
+    "one_move is left out after Kd2 Kh1": {
+      "blind check": {
+        "exit": 0,
+        "mating starts": 2,
+        "maximum": 6,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {},
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t6\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": []
+      },
+      "paired comparison": {
+        "exit": 0,
+        "comparison complete": true,
+        "complete equivalence on every paired state": true,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {},
+        "witnesses": [],
+        "state rows": 8,
+        "state rows with selector moves": 8,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      }
+    },
+    "the rule is the number 3.2 instead of text after Kd2 Kh1": {
+      "blind check": {
+        "exit": 1,
+        "mating starts": 1,
+        "maximum": null,
+        "exploration complete": true,
+        "states": 8,
+        "failures": {
+          "bad selector result": 1
+        },
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t-\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": [
+          {
+            "finding": "bad selector result",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: rule must be text or a number, got float",
+            "line": "1. d1d2 g1h1"
+          }
+        ]
+      },
+      "paired comparison": {
+        "exit": 1,
+        "comparison complete": true,
+        "complete equivalence on every paired state": false,
+        "paired states": 8,
+        "author nodes not reached by pairing": 0,
+        "differences": {
+          "selector result that cannot be read": 1
+        },
+        "witnesses": [
+          {
+            "kind": "selector result that cannot be read",
+            "board": "8/8/8/8/8/8/3KR3/7k w - - 0 1",
+            "detail": "decide option 1: TypeError: rule must be text or a number, got float"
+          }
+        ],
+        "state rows": 8,
+        "state rows with selector moves": 7,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      }
+    },
+    "memory is an ordinary object, hashed by identity": {
+      "blind check": {
+        "exit": 0,
+        "mating starts": 2,
+        "maximum": 6,
+        "exploration complete": true,
+        "states": 12,
+        "failures": {},
+        "per-start.tsv": "8/8/8/8/8/1R6/8/k1K5 w - - 0 1\t1\tb3a3\n8/8/8/8/8/8/4R3/3K2k1 w - - 0 1\t6\td1d2\n",
+        "boards in reached.tsv": 8,
+        "reached row after Kd2 Kf1": "8/8/8/8/8/8/3KR3/5k2 w - - 0 1\td2e3:4.R4",
+        "findings": []
+      },
+      "paired comparison": {
+        "exit": 0,
+        "comparison complete": true,
+        "complete equivalence on every paired state": true,
+        "paired states": 12,
+        "author nodes not reached by pairing": 0,
+        "differences": {},
+        "witnesses": [],
+        "state rows": 12,
+        "state rows with selector moves": 12,
+        "trace row after Kd2 Kf1": {
+          "author moves": [
+            "d2e3:4.R4"
+          ],
+          "selector moves": [
+            "d2e3:4.R4"
+          ]
+        },
+        "trace row at the long start": {
+          "selector moves": [
+            "d1d2:4.R4"
+          ]
+        }
+      }
+    },
+    "one start with long lines, memory as the adapter gives it": {
+      "exit": 0,
+      "mating starts": 1,
+      "maximum": 34,
+      "exploration complete": true,
+      "states": 2139,
+      "failures": {}
+    },
+    "the same start, memory hashed by identity, state limit 20000": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "exploration complete": false,
+      "states": 20001,
+      "failures": {
+        "exploration stopped at the state limit": 1
+      }
+    }
+  }
+}
