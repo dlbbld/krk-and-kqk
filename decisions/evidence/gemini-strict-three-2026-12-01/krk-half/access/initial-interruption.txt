@@ -1,0 +1,1 @@
+The initial Carbon High turn read the two files and checked python-chess. At 07:37:56 UTC the coordinator interrupted after 20 minutes without a saved artifact or completed tool action. No source, measurement, or other method material was supplied. The next turn uses the same conversation and asks for a small written checkpoint first.
