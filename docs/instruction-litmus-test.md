@@ -35,9 +35,9 @@ stated endings and continuations, and a graph without starts. Codex audited
 both programs on 2026-12-01; the
 [audit](../decisions/shared-review-checker-audit-2026-12-01.md) and the
 [corrections](../decisions/shared-review-checker-2026-12-01.md#audit-and-corrections)
-are recorded. Codex subsequently repaired both programs. Claude Code's
-independent audit of those hashes is pending; see the
-[quarter-board preflight repairs](../decisions/quarter-review-preflight-repairs-2026-12-01.md).
+are recorded. Claude Code [verified the A1–A4 repairs and identified B1](../decisions/quarter-review-preflight-audit-2026-12-01.md).
+Claude Code's audit of the [B1 repair](../decisions/selector-exception-repair-2026-12-01.md)
+is pending before the live quarter-board run.
 Use the blind summary in the generated pairing command. An incomplete blind
 walk or exhausted pairing budget yields an inconclusive run. Preserve the
 frozen artifacts and partial traces and stop before the stage-three assessment.

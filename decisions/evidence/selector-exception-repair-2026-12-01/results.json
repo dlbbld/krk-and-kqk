@@ -1,0 +1,108 @@
+{
+  "base": "87ee870c9205d7f90c9c44e062879eb52ccede41",
+  "implementation": "f5a9062d1bc7cbecc04d568ef1eed03e0a8974c3",
+  "runtime source identity": "443117dacc17f82e",
+  "checker SHA-256 (LF)": {
+    "tools/review_checker.py": "4765021441dc23e9c03aba0c0ae96261c3665adb259189f9942ee5106dd9727f",
+    "tools/review_paired_compare.py": "a3b09a3fc1f7b0ca5808a36bdcab42fc14a66116b16819bbb9437265fe990422"
+  },
+  "graph SHA-256": "822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912",
+  "initial packet SHA-256": "b00a44d30789285328cba861954f504717db602b64376d312990ee2f16b058c5",
+  "B1 two-start fixture": {
+    "per-start rows": [
+      "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8",
+      "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2"
+    ],
+    "finding": {
+      "finding": "selector exception",
+      "failure": true,
+      "board": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+      "memory": "2",
+      "detail": "decide (memory=2) raised KeyError: 'no entry for this position'",
+      "start": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1",
+      "line": "1. f1f2 h8g8 2. f2f1 g8h8"
+    }
+  },
+  "B1 paired control from the original audit": {
+    "exit": 1,
+    "comparison complete": true,
+    "complete equivalence on every paired state": false,
+    "paired states": 3,
+    "author nodes not reached by pairing": 0,
+    "differences": {
+      "selector exception": 1
+    },
+    "state rows": 3
+  },
+  "original Grok adapter": {
+    "selector SHA-256": "d64e02d42e028599f831198c3a82095dc33ff172be7a87824255fa62b3ae7977",
+    "mating starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633",
+    "blind table SHA-256": {
+      "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+      "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+      "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "author nodes paired": 176672,
+    "compared": {
+      "starts paired": 175168,
+      "White move sets compared": 176672,
+      "shared moves compared for rule number": 509496,
+      "shared moves compared for manoeuvre step": 509496,
+      "Black reply sets compared": 509496,
+      "successors paired": 2611264,
+      "moves with several continuations under one rule": 0
+    },
+    "paired differences": {
+      "manoeuvre steps that differ": 1880
+    },
+    "board comparison passed": true
+  },
+  "labelled Grok adapter": {
+    "selector SHA-256": "95fa85b6a8175482cfcb551834f8ac0fcb8f45c1615b27cb9758514e90ba0a9d",
+    "mating starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633",
+    "blind table SHA-256": {
+      "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+      "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+      "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "author nodes paired": 176672,
+    "compared": {
+      "starts paired": 175168,
+      "White move sets compared": 176672,
+      "shared moves compared for rule number": 509496,
+      "shared moves compared for manoeuvre step": 509496,
+      "Black reply sets compared": 509496,
+      "successors paired": 2611264,
+      "moves with several continuations under one rule": 0
+    },
+    "paired differences": {},
+    "board comparison passed": true
+  },
+  "frozen Grok table comparison": {
+    "passed": true,
+    "rule_numbers_agree": true,
+    "board_move_pairs": {
+      "author": 508056,
+      "review": 508056
+    },
+    "differences": []
+  },
+  "Lean comparison": [
+    "graph: nodes 176672, of them starts 175168, edges 2611664",
+    "longest line over starts: 36, sum 4363236",
+    "pairs compared 289888, with 3410808 edges",
+    "graph nodes in a pair: 176672; Lean states in a pair: 289888",
+    "differences: 0",
+    "negative controls at Lean states 4736 and 529024: 4 of 4 alterations reported"
+  ],
+  "live checks passed": [
+    "krk-quarter-pairing",
+    "exit-state-krk-quarter",
+    "skipped-condition-krk-quarter",
+    "board-history-krk-quarter"
+  ]
+}
