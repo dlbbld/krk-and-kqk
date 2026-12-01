@@ -1,0 +1,26 @@
+[
+  {
+    "index": 92,
+    "tool": "run_command",
+    "state": "DONE",
+    "command_first_line": "ls -la /work /work/blind-result && cat /work/02-measure.md"
+  },
+  {
+    "index": 94,
+    "tool": "run_command",
+    "state": "DONE",
+    "command_first_line": "cat /work/blind-result/summary.json && echo \"\" && sha256sum /work/selector.py /work/reading.md /work/instructions.md"
+  },
+  {
+    "index": 96,
+    "tool": "run_command",
+    "state": "DONE",
+    "command_first_line": "head -n 5 /work/blind-result/per-start.tsv /work/blind-result/reached.tsv && sha256sum /work/blind-result/* && python3 -c '"
+  },
+  {
+    "index": 98,
+    "tool": "run_command",
+    "state": "DONE",
+    "command_first_line": "cat <<'EOF' > /work/measurement.md"
+  }
+]
