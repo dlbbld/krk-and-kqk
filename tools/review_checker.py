@@ -59,7 +59,8 @@ STOPPED = 'exploration stopped at the state limit'
 FAILURES = ('instruction gap', 'no move', 'illegal move', 'stalemate', 'piece lost',
             'mate stated but not mate', 'bad selector result', 'cycle of board and memory',
             THIRD, TOO_LONG, STOPPED)
-AUDITS = ('game ends where a reply is required', 'one-move rule with several moves', 'selector note')
+AUDITS = ('game ends where a reply is required', 'one-move rule with several moves',
+          'inconsistent one-move declaration', 'selector note')
 MAX_WITNESSES = 5
 MAX_MOVES = 50
 MAX_STATES = 5_000_000
@@ -175,7 +176,7 @@ class Walk:
             self.note(number, TOO_LONG, f'{MAX_MOVES} White moves played and no mate')
             return
         board = make_board(wk, wp, bk, self.piece)
-        result = self.sel.decide(board, memory)
+        result = self.sel.decide(board.copy(stack=False), memory)
         edges = self.edges[number] = []
         if isinstance(result, dict) and 'options' in result:
             for text in result.get('notes', ()):
@@ -188,7 +189,8 @@ class Walk:
             self.note(number, 'no move', 'the selector returned no option and no gap')
             return
         legal = set(board.legal_moves)
-        starred = defaultdict(set)
+        declarations = defaultdict(set)
+        group_moves = defaultdict(set)
         for option in result:
             try:
                 uci, rule, step = option['move'], str(option['rule']), option.get('step')
@@ -200,8 +202,8 @@ class Walk:
                 self.note(number, 'bad selector result', repr(error))
                 edges.append(('?', '?', None, 'fail', (), None))
                 continue
-            if option.get('one_move'):
-                starred[(rule, step)].add(uci)
+            group_moves[(rule, step)].add(uci)
+            declarations[(rule, step)].add(bool(option.get('one_move')))
             if move not in legal:
                 self.note(number, 'illegal move', f'{uci} under {rule}')
                 edges.append((uci, rule, step, 'fail', (), None))
@@ -240,9 +242,12 @@ class Walk:
                 children.append(self.node((nwk, nwp, reply.to_square, child_memory),
                                           (number, uci, reply.uci()), self.depth[number] + 1))
             edges.append((uci, rule, step, 'play', tuple(children), black_place))
-        for (rule, step), moves in starred.items():
-            if len(moves) > 1:
-                label = rule if step is None else f'{rule} step {step}'
+        for (rule, step), moves in group_moves.items():
+            flags = declarations[(rule, step)]
+            label = rule if step is None else f'{rule} step {step}'
+            if len(flags) > 1:
+                self.note(number, 'inconsistent one-move declaration', label)
+            if True in flags and len(moves) > 1:
                 self.note(number, 'one-move rule with several moves', f"{label}: {' '.join(sorted(moves))}")
 
     def lengths(self):
@@ -583,9 +588,10 @@ def main():
     reached = defaultdict(set)
     for number, edges in enumerate(walk.edges):
         wk, wp, bk, _ = walk.key[number]
+        board_moves = reached[(wk, wp, bk)]
         for uci, rule, step, kind, children, _ in edges:
             rules[rule] += 1
-            reached[(wk, wp, bk)].add((uci, rule))
+            board_moves.add((uci, rule))
     with open(args.output / 'per-start.tsv', 'w') as stream:
         for root, value in zip(walk.roots, values):
             wk, wp, bk, _ = walk.key[root]

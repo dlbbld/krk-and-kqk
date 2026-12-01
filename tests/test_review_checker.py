@@ -264,6 +264,31 @@ class CommandLine(unittest.TestCase):
                 (folder / 'out/per-start.tsv').read_text() if summary.exists() else None,
                 (folder / 'out/findings.jsonl').read_text().splitlines() if summary.exists() else None)
 
+    def test_selector_lookahead_cannot_change_legality_board(self):
+        source = (ROOT / 'decisions/evidence/quarter-review-preflight-2026-12-01/mutating_selector.py').read_text()
+        process, summary, _, _ = self.run_checker(source, [CORNER])
+        self.assertEqual(process.returncode, 1)
+        self.assertIsNone(summary['maximum'])
+        self.assertEqual(summary['starts affected, by failure']['illegal move'], 1)
+        process, summary, _, _ = self.run_checker(source.replace("move='a3a8'", "move='a1a8'"), [CORNER])
+        self.assertEqual((process.returncode, summary['maximum']), (0, 1))
+
+    def test_mixed_marks_apply_to_the_entire_rule_step(self):
+        source = (ROOT / 'decisions/evidence/quarter-review-preflight-2026-12-01/mixed_marker.py').read_text()
+        process, summary, _, _ = self.run_checker(source, [SHUTTLE])
+        self.assertEqual((process.returncode, summary['maximum']), (1, 3))
+        flags = summary['starts affected, by audit finding']
+        self.assertEqual(flags['one-move rule with several moves'], 1)
+        self.assertEqual(flags['inconsistent one-move declaration'], 1)
+
+    def test_gap_exports_a_reached_board_with_no_moves(self):
+        source = "def start_memory(board): return None\ndef decide(board, memory): return {'gap': 'T'}"
+        process, summary, _, _ = self.run_checker(source, [CORNER])
+        self.assertEqual(process.returncode, 1)
+        self.assertEqual(summary['boards reached with White to move'], 1)
+        path = Path(process.args[process.args.index('--output') + 1]) / 'reached.tsv'
+        self.assertEqual(path.read_text(), CORNER + '\t\n')
+
     def test_a_selector_with_a_dataclass_memory_and_postponed_annotations_loads(self):
         process, summary, per_start, _ = self.run_checker(DATACLASS_SELECTOR.replace('EXPECT', 'mate'), [CORNER])
         self.assertEqual((process.returncode, process.stderr), (0, ''))
@@ -364,6 +389,42 @@ class PairedComparison(unittest.TestCase):
             'no difference on any paired state': True, 'at least one start paired': True,
             'every node of the author graph paired': True,
             'starts of the graph equal the expected starts': None, 'expected starts': None})
+
+    def test_forward_work_limit_stops_without_a_verdict_of_difference(self):
+        result = self.compare(shuttle(4), max_work=4)
+        self.assertFalse(result['comparison complete'])
+        self.assertFalse(result[EQUAL])
+        self.assertTrue(self.compare(shuttle(4), max_work=5)[EQUAL])
+
+    def test_alternative_matching_shares_the_work_limit(self):
+        graph = author_graph(branching(1, 3), SHUTTLE, self.folder.name)
+        # Reserve one root and four alternative matches. Recursive lookahead
+        # must use the same budget before it can decide any continuation.
+        result = self.compare(branching(3, 1), graph, max_work=5)
+        self.assertFalse(result['comparison complete'])
+        self.assertFalse(result[EQUAL])
+        self.assertTrue(self.compare(branching(3, 1), graph, max_work=100)[EQUAL])
+
+    def test_incomplete_blind_receipt_skips_pairing_and_clears_stale_trace(self):
+        import hashlib
+        import json
+        import subprocess
+        folder = Path(self.folder.name)
+        selector = folder / 'selector.py'
+        selector.write_text("raise AssertionError('incomplete run must not load selector')")
+        summary = folder / 'blind.json'
+        summary.write_text(json.dumps({'piece': 'R', 'selector_sha256': hashlib.sha256(selector.read_bytes()).hexdigest(),
+                                       'exploration complete': False}))
+        trace = folder / 'states'
+        trace.write_text('previous run')
+        output = folder / 'result.json'
+        process = subprocess.run([sys.executable, str(ROOT / 'tools/review_paired_compare.py'),
+                                  '--piece', 'R', '--selector', str(selector), '--blind-summary', str(summary),
+                                  '--graph', 'unopened', '--output', str(output), '--states', str(trace)],
+                                 capture_output=True, text=True)
+        self.assertEqual(process.returncode, 2, process.stderr)
+        self.assertEqual(json.loads(output.read_text())['reason'], 'blind exploration incomplete')
+        self.assertEqual(trace.read_text(), '')
 
     def test_another_form_of_memory_is_equivalent(self):
         self.assertTrue(self.compare(wrapped(shuttle(4)))[EQUAL])

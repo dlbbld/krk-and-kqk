@@ -58,7 +58,8 @@ resolving the mismatch. Report all such findings; do not call the
 instructions fully confirmed while any remain unresolved.
 
 **One-move claims.** The checker reports every position where an instruction
-with `one_move` returned several moves. It cannot see an instruction marked
+with `one_move` returned several moves. It also flags conflicting marks for
+the same rule and step in a single selector decision. It cannot see an instruction marked
 as allowing one move that supplied none, unless your selector reported that
 as a gap or a note. Say how your selector handles that case.
 

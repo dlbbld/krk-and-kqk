@@ -25,13 +25,18 @@ result states which of these were established.
 
 Usage:
     review_paired_compare.py --selector FILE --piece R|Q --graph GRAPH.tsv --output RESULT.json
+        [--blind-summary SUMMARY.json] [--max-work N]
         [--states STATES.jsonl] [--differences DIFFERENCES.jsonl] [--starts FILE]
 
 --states writes one record per paired state with both sides' permitted moves
 and rule numbers; --differences writes every difference, not only the
 examples kept in the result. The graph's starts are compared with every legal
-start, or with the FENs in --starts.
+start, or with the FENs in --starts. Exit 0 means equivalence, exit 1 a
+completed comparison without equivalence. An incomplete blind run or an
+exhausted comparison budget produces an inconclusive JSON result and exit 2.
+Each forward pair, uncached recursive pair and alternative match costs one unit.
 """
+from contextlib import ExitStack
 import argparse
 from collections import defaultdict
 import hashlib
@@ -81,7 +86,35 @@ KINDS = ('expected starts missing from the graph', 'starts of the graph that are
          'selector states mate where the game continues', 'selector states mate at stalemate', 'reply without a successor')
 
 
-def compare(selector, piece, graph, states=None, differences=None, starts=None):
+DEFAULT_MAX_WORK = 1_000_000
+
+
+class ComparisonLimit(Exception):
+    """The coordinator's comparison budget was exhausted."""
+
+
+def inconclusive(reason):
+    return {'comparison complete': False, 'reason': reason,
+            'complete equivalence on every paired state': False}
+
+
+def compare(selector, piece, graph, states=None, differences=None, starts=None, max_work=DEFAULT_MAX_WORK):
+    """Return an explicit inconclusive result if the traversal exceeds max_work."""
+    remaining = max_work
+
+    def reserve(amount=1):
+        nonlocal remaining
+        if amount > remaining:
+            raise ComparisonLimit(f'comparison work limit {max_work} exceeded')
+        remaining -= amount
+
+    try:
+        return _compare(selector, piece, graph, states, differences, starts, reserve)
+    except ComparisonLimit as error:
+        return inconclusive(str(error))
+
+
+def _compare(selector, piece, graph, states, differences, starts, reserve):
     """Pair every state reached from every start and return the counts and the differences.
 
     states and differences are optional text streams: one JSON record per paired
@@ -226,11 +259,12 @@ def compare(selector, piece, graph, states=None, differences=None, starts=None):
             return verdict[pair]
         if pair in open_pairs:
             return False  # Only if the author's graph returns to a state; then nothing is certified.
+        reserve()
         open_pairs.add(pair)
         found, couples, groups, _ = examine(pair)
         equal = not found and all(same_after(pair, move, entry, option) for move, entry, option in couples)
         for move, _, theirs, ours in groups if equal else ():
-            table = [[same_after(pair, move, entry, option) for option in ours] for entry in theirs]
+            table = continuation_table(pair, move, theirs, ours)
             if not all(any(row) for row in table) or not all(any(column) for column in zip(*table)):
                 equal = False
                 break
@@ -241,6 +275,10 @@ def compare(selector, piece, graph, states=None, differences=None, starts=None):
     def same_after(pair, move, entry, option):
         found, children = follow(pair, move, entry, option)
         return not found and all(same(child) for child in children)
+
+    def continuation_table(pair, move, theirs, ours):
+        reserve(len(theirs) * len(ours))
+        return [[same_after(pair, move, entry, option) for option in ours] for entry in theirs]
 
     roots = {}
     for index, (root, fen, _) in nodes.items():
@@ -253,6 +291,7 @@ def compare(selector, piece, graph, states=None, differences=None, starts=None):
         for place in sorted(set(roots) - expected):
             record('starts of the graph that are not expected', {'board': roots[place][1]})
     seen, todo = set(), []
+    reserve(len(roots))
     for index, fen in roots.values():
         board = chess.Board(fen)
         pair = (index, squares(board, piece) + (selector.start_memory(board),))
@@ -264,6 +303,7 @@ def compare(selector, piece, graph, states=None, differences=None, starts=None):
         count['successors paired'] += len(children)
         for child in children:
             if child not in seen:
+                reserve()
                 seen.add(child)
                 todo.append(child)
 
@@ -288,7 +328,7 @@ def compare(selector, piece, graph, states=None, differences=None, starts=None):
             push(children)
         for move, rule, theirs, ours in groups:
             count['moves with several continuations under one rule'] += 1
-            table = [[same_after(pair, move, entry, option) for option in ours] for entry in theirs]
+            table = continuation_table(pair, move, theirs, ours)
             for entry, row in zip(theirs, table):
                 for option, equal in zip(ours, row):
                     if equal:
@@ -304,6 +344,7 @@ def compare(selector, piece, graph, states=None, differences=None, starts=None):
     no_difference = not any(count[name] for name in KINDS)
     every_node = len(paired_nodes) == len(nodes)
     return {
+        'comparison complete': True,
         'graph': {'source': headers.get('source'), 'method': headers.get('method'), 'nodes': len(nodes)},
         'compared': {name: count[name] for name in ('starts paired', 'White move sets compared',
                                                     'shared moves compared for rule number',
@@ -339,20 +380,38 @@ def main():
     parser.add_argument('--states', type=Path)
     parser.add_argument('--differences', type=Path)
     parser.add_argument('--starts', help='expected starts, one White-to-move FEN per line; default: every legal start')
+    parser.add_argument('--blind-summary', type=Path, help='require a complete blind run of this selector and piece')
+    parser.add_argument('--max-work', type=int, default=DEFAULT_MAX_WORK,
+                        help='bound forward pairs, recursive pair checks and alternative matches (default %(default)s)')
     args = parser.parse_args()
+    if args.max_work < 1:
+        parser.error('--max-work must be positive')
     piece = PIECES[args.piece]
-    starts = list(read_starts(args.starts, piece) if args.starts else all_starts(piece))
-    streams = [open(path, 'w') if path else None for path in (args.states, args.differences)]
     result = {'program': 'tools/review_paired_compare.py',
               'program_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'selector': str(args.selector),
               'selector_sha256': hashlib.sha256(Path(args.selector).read_bytes()).hexdigest(),
-              **compare(load_selector(args.selector), piece, args.graph, *streams, starts=starts)}
-    for stream in streams:
-        if stream:
-            stream.close()
+              'max_work': args.max_work}
+    reason = None
+    if args.blind_summary:
+        blind = json.loads(args.blind_summary.read_text())
+        if blind.get('selector_sha256') != result['selector_sha256'] or blind.get('piece') != args.piece:
+            reason = 'blind summary does not match the selector and piece'
+        elif blind.get('exploration complete') is not True:
+            reason = 'blind exploration incomplete'
+    with ExitStack() as stack:
+        streams = [stack.enter_context(path.open('w')) if path else None
+                   for path in (args.states, args.differences)]
+        if reason:
+            result.update(inconclusive(reason))
+        else:
+            starts = list(read_starts(args.starts, piece) if args.starts else all_starts(piece))
+            result.update(compare(load_selector(args.selector), piece, args.graph, *streams,
+                                  starts=starts, max_work=args.max_work))
     args.output.write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2))
+    if not result['comparison complete']:
+        return 2
     return 0 if result['complete equivalence on every paired state'] else 1
 
 
