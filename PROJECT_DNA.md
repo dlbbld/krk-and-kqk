@@ -6,7 +6,7 @@ proofs and publications are checked against those instructions.
 
 ## Standing decisions
 
-- Use the standalone HTML for companion edits and read-throughs. Generate companion PDFs only when preparing a release. See the [print-edition decision](decisions/development/project-decisions.md#companion-pdfs-at-release-only-2026-12-02).
+- Edit the standalone HTML method books and review them on a normal notebook screen. The other target is the PDF print layout. Generate companion PDFs only when preparing a release. See the [display decision](decisions/development/project-decisions.md#method-book-display-and-print-2026-12-03) and the [print-edition decision](decisions/development/project-decisions.md#companion-pdfs-at-release-only-2026-12-02).
 - Write rules a player can follow on the board. Define the squares, rule order, allowed choices and continuations. Preserve the difference between a playing instruction and its explanation.
 - In each method document, use explanations for rule interpretation. Keep diagrams, practice and the argument for why the method works in its method book. See the [decision on explanations and island books](decisions/development/project-decisions.md#method-explanations-and-island-books-2026-11-30). Each method document also prints an example for every rule, whole manoeuvres, one game with most rules and the longest defence, with games of its own, separate from the method book; see the [decision of 2 December](decisions/development/project-decisions.md#names-and-half-board-explanations-2026-12-02).
 - Check every permitted White choice and every legal Black reply from the declared starting domain. Preserve the exact source, checker and input identities for reproducible results.

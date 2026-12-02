@@ -21,7 +21,7 @@ Open the HTML locally in a browser. Use the main lessons and bookmarks first, le
 | Following | Can the reader distinguish knight distance to the black king from knight distance to the cage corner? Check the priority when Black enters a corner, the change of corner from either kind of edge, restoring distance after a reply, following when already at knight distance, and the king wait. Can the player tell when a larger cage is allowed and what to reconsider after waiting? |
 | Finishing | Can the reader recognize a lock reached during ordinary following, use the correct row of the table on either edge, walk around the queen, and give the guarded mate against either remaining black square? |
 
-Return to the light-bulb boxes. Record any indispensable instruction you found only there. On a phone as well as a desktop, check whether you can identify whose turn it is, distinguish the selected move from other choices and follow each caption beside its board. Check that the reader can tell which game teaches the decisions and which one attains the 31-move maximum. [Teaching game](kqk-knight-follow-method-book.html#game) · [Longest defence](kqk-knight-follow-method-book.html#longest)
+Return to the light-bulb boxes. Record any indispensable instruction you found only there. On a notebook screen, check whether you can identify whose turn it is, distinguish the selected move from other choices and follow each caption beside its board. Check that the reader can tell which game teaches the decisions and which one attains the 31-move maximum. [Teaching game](kqk-knight-follow-method-book.html#game) · [Longest defence](kqk-knight-follow-method-book.html#longest)
 
 ## Cross-check and report
 

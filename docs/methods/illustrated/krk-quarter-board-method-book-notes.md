@@ -20,7 +20,7 @@ Open the HTML locally in a browser. Read the main lessons and bookmarks, leaving
 | Reaching one line | Can you recognize the transition from reduction to preparing the finish? Can you find both plum lock squares and choose which piece to move when a tempting step would leave the rook unguarded? Try this on an edge rank and on an edge file. Both belong to the same method. |
 | Giving mate | From a completed target cage, can you tell when the rook mates immediately and when it must first give Black a move? Can you account for Black’s replies all the way to the final board? |
 
-Revisit any decision where you hesitated. Note whether an optional explanation supplied a necessary instruction, and whether a diagram, caption or guide entry would have resolved it sooner. Check on a phone as well as a desktop, especially where a single position branches after several Black replies. [Two-move shrink](krk-quarter-board-method-book.html#paired) · [Worked game](krk-quarter-board-method-book.html#chapter-game) · [Reflected game](krk-quarter-board-method-book.html#chapter-appendix)
+Revisit any decision where you hesitated. Note whether an optional explanation supplied a necessary instruction, and whether a diagram, caption or guide entry would have resolved it sooner. On a notebook screen, check whether you can follow each branch when Black has several replies. [Two-move shrink](krk-quarter-board-method-book.html#paired) · [Worked game](krk-quarter-board-method-book.html#chapter-game) · [Reflected game](krk-quarter-board-method-book.html#chapter-appendix)
 
 ## Cross-check and report
 

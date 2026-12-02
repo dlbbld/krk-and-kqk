@@ -11,6 +11,13 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Method book display and print, 2026-12-03
+
+Daniel set the current display targets for all three method books to a normal
+notebook screen and the PDF print layout. He dropped the phone-layout
+requirement from development and author read-throughs. Review the standalone
+HTML during development and generate the PDFs during release preparation.
+
 ## Practice in the quarter-board and Knight Follow method books, 2026-12-02
 
 Daniel asked for exercises grouped by the decisions the player learns, with
