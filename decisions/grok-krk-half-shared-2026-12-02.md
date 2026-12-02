@@ -14,8 +14,9 @@ written from the isolated instructions, mates from all 175,168 legal starts
 and agrees with the author's program on every paired state. Grok does not
 call the instructions fully confirmed: it keeps wording findings on positions
 and memories that play never reaches. The coordinator checked each of them.
-None is reached. No change to the playing instructions is adopted here; the
-proposals are listed for Daniel's decision.
+None is reached. The playing instructions are unchanged. Daniel had the
+comments on the companion taken up on 2 December; the table below gives the
+status of each proposal.
 
 ## Independent result
 
@@ -148,28 +149,41 @@ were requested on 30 November as well. The author's program permits
 `c5c6` under 2.R1 and `c5b5` under 2.F1 from the first position, and `a1a8`
 and `a1h1` under 1.4 from Grok's corner example Kc2, Ra1 against Kb4.
 
-## Proposals awaiting Daniel's decision
+## Proposals and Daniel's decision
 
-None is adopted. The playing instructions, the explanations and the companion
-are unchanged.
+**Decision of 2 December 2026:** Daniel asked for all of Grok's comments on
+the companion to be taken up. The playing instructions are unchanged. The
+points on the method document's explanations, E1 to E3, are not part of this
+decision and stay open.
 
-1. **Playing instructions.** Grok proposes no sentence of its own. Its
-   findings A to D ask, in effect, that the sentences of phase two be limited
-   to boards that still have the cage of the chosen direction, and that the
-   two cases GH1 and GH2 be stated. Daniel declined GH1 and GH2 on
-   30 November.
-2. **E1.** End the preparation line at Rh3 and say that Rc8 and Rh8 resume at
-   1.1, while Rh3 is the 1.1 move and proceeds to phase two.
-3. **E2.** One shared heading for the tied 1.1 example, saying which move
-   builds which cage.
-4. **E3.** Name phase zero in the informal plan.
-5. **C4 to C6.** Shade the mating line in all mating diagrams or drop the
-   sentence; caption of the second overview: "After 5...Kc6 the rank cage has
-   depth four. The refusal 5...Ka4 mates on move 7."
-6. **C7.** "Build a fence, then move it closer." and "An opposition check is
-   answered by a retreat into a smaller cage. A trap check is answered either
-   by that retreat or by the trap mate."
-7. **Coverage.** The three requests above.
+| Proposal | Status |
+| --- | --- |
+| Playing instructions: findings A to D ask that the sentences of phase two be limited to boards that still have the cage of the chosen direction, and that GH1 and GH2 be stated. | Not adopted. Daniel declined GH1 and GH2 on 30 November; none of the cited states is reached. |
+| E1: end the preparation line at Rh3; Rc8 and Rh8 resume at 1.1, Rh3 is the 1.1 move and proceeds to phase two. | Open. |
+| E2: one shared heading for the tied 1.1 example. | Open. |
+| E3: name phase zero in the informal plan. | Open. |
+| C4, C6: mating line and orange king. | Done. All seven mating diagrams shade the mating line. The legend now reads: "Pale squares show the mating line, and the square of Black's king is light orange." |
+| C5: caption of the second overview. | Done, with Grok's sentence: "After 5...Kc6 the rank cage has depth four. The refusal 5...Ka4 mates on move 7." |
+| C7: "Build a fence. Keep it." | Done: "Build a fence, then move it closer. Drive Black to the edge." |
+| C7: "Both checking techniques can shrink the cage." | Done. The sentence is removed; each check is now described by Black's answers to it. |
+| Phase zero missing from the opening. | Done. The plan begins: "Check first for the rare corner start, where three rook moves mate." |
+| "Stalemate prevention" in three game titles. | Done. The titles name the rare corner start; the third reads "0.2 comes first, although a file cage exists". |
+| Stalemating moves of the phase-zero corner not shown. | Done in words, without a new picture: with Kc1, Rb2 against Ka1, "Kc2 and every rook move along rank 2 would stalemate Black, and no move mates at once." |
+| Coverage: both directions from Ke3, Rc5 against Ka7. | Done: two short games, 7 and 5 White moves. |
+| Coverage: 1.4 with two safe corners. | Done: one short game from Kc2, Ra1 against Kb4, 4 White moves. |
+| Coverage: the tied 1.1 choice played on. | Done: two short games from Kc4, Rd1 against Ka6, 3 and 6 White moves. |
+| "At the edge, it is mate": Grok offers "In these games …". | Kept. The sentence is true wherever the method gives such a check; Grok's counterexample is finding B1, a state play never reaches. |
+| Coverage: the equal-distance waiting step and the instruction failures of findings A to D. | Not possible: these states are not reached from any start, so no game can show them. |
+
+The five new games are lines of the author's graph. The companion check
+replays all 55 illustrated games of the three methods against the production
+program: every move is permitted and every rule label matches. While
+rebuilding, the coordinator also moved the first row of "Short entry cases"
+in the printable copy below its introduction, whose third line it overlapped
+before.
+[Companion](../docs/methods/illustrated/krk-half-board.md) ·
+[New games](../docs/methods/examples) ·
+[Builder](../tools/build_illustrated_guides.py)
 
 ## Player burden
 

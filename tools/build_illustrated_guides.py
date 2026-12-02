@@ -42,11 +42,11 @@ META = re.compile(r'\[%[^]]+\]\s*')
 
 SPECS = [
     dict(key='krk-half-board', method='half', title='KRK half-board',
-         subtitle='Build a fence. Keep it. Drive Black to the edge.',
+         subtitle='Build a fence, then move it closer. Drive Black to the edge.',
          instruction='krk-half-board-method.md',
-         idea='A rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it. '
-              'Both checking techniques can shrink the cage. A check in king opposition forces Black to retreat into a smaller cage; at the edge, it is mate. '
-              'A check with mate trap either makes Black retreat into a smaller cage or, if Black refuses, allows the trap mate: a rook waiting move, then mate. '
+         idea='Check first for the rare corner start, where three rook moves mate. Otherwise a rook fence (the rook\'s rank or file, which bounds the half cage) separates the kings. Our king approaches behind it. '
+              'A check in king opposition is answered by a retreat into a smaller cage; at the edge, it is mate. '
+              'A check with mate trap is answered either by that retreat or, if Black refuses, by the trap mate: a rook waiting move, then mate. '
               'The mate-trap check itself is not the mating move. '
               'The games show how to build the fence, approach with the king, shrink the cage and complete the mate. Tightening, evading and waiting prepare the checks.',
          main=[('krk-half-illustrated-complete-rank', 'Rank play: build, shrink and mate'),
@@ -54,20 +54,25 @@ SPECS = [
          show_variations=True,
          phase_zero=[('krk-half-illustrated-trap', '0.1 Kings sharing a file'),
                      ('krk-half-illustrated-phase-zero-file', '0.2 Kings sharing a rank')],
-         extras=[('krk-half-illustrated-corner', '1.4: leave an occupied corner for another corner')],
+         extras=[('krk-half-illustrated-corner', '1.4: leave an occupied corner for another corner'),
+                 ('krk-half-illustrated-two-corners', '1.4: two safe corners, either may be played'),
+                 ('krk-half-illustrated-tie-file', '1.1: a tied choice, the smallest file cage'),
+                 ('krk-half-illustrated-tie-rank', '1.1: the same position, the smallest rank cage'),
+                 ('krk-half-illustrated-both-cages-rank', '2.R1: both half cages exist, rank play chosen'),
+                 ('krk-half-illustrated-both-cages-file', '2.F1: the same position, file play chosen')],
          positions=[
-             ('Two independent choices', 'With Kc4/Rd1 against Ka6, 1.1 allows Rb1 or Rd5, the smallest file and rank cages respectively. With Ke3/Rc5 against Ka7 both cages already exist. Choose rank play with Rc6 or file play with Rb5 and keep that direction.'),
+             ('Two independent choices', 'With Kc4/Rd1 against Ka6, 1.1 allows Rb1 or Rd5, the smallest file and rank cages respectively. With Ke3/Rc5 against Ka7 both cages already exist. Choose rank play with Rc6 or file play with Rb5 and keep that direction. The short entry cases play each of these four moves on to mate.'),
              ('An attacked rook square', 'With Kb1/Rh1 against Kd2, 1.1 permits Rc1 because our king guards c1. With Kc5/Rb6 against Ka7 in rank play, our king guards the attacked rook, yet 2.R3 still plays Rh6.'),
-             ('A corner start on the last rank', 'With Ka3/Rb8 against Ka1, 1.Rc8 Kb1 puts the rook on rank 8. Its waiting step goes back one square to c7. After 2...Ka1, 3.Rc1 is mate. The file-mate game starting with Kc1/Rb2 against Ka1 also shows phase zero taking priority over an existing file cage.'),
+             ('A corner start on the last rank', 'With Ka3/Rb8 against Ka1, 1.Rc8 Kb1 puts the rook on rank 8. Its waiting step goes back one square to c7. After 2...Ka1, 3.Rc1 is mate. The file-mate game starting with Kc1/Rb2 against Ka1 also shows phase zero taking priority over an existing file cage. In that position Kc2 and every rook move along rank 2 would stalemate Black, and no move mates at once.'),
              ('How far the rook moves', 'With Kb2/Rc3 against Ka7 in rank play, 2.R1 tightens three ranks at once with Rc6. With Kd1/Rb2 against Ke3, 2.R7 waits by moving to the far edge with Ra2. In the game combining both checks, 5.Rd7+ Ka6 6.Rh7 takes the rook to the far edge for the trap mate.'),
          ],
          longest=('krk-half-illustrated-longest', 'The longest defence: 37 White moves'),
          overview_game=1,
          overview=[(3, 'Build the fence', 'First reach the edge, then a corner. Move 3 builds the depth-five cage.'),
-                   (5, 'The early mate trap', 'Refusal leads to mate on move 7. Retreat leaves a depth-four cage and a longer game.'),
+                   (5, 'The early mate trap', 'After 5...Kc6 the rank cage has depth four. The refusal 5...Ka4 mates on move 7.'),
                    (15, 'Check at the edge', 'After Black retreats from the trap, further shrinking and king play lead to mate on move 15.')],
          scope='Both games start without a cage and keep the chosen direction after building it. Game 2 exchanges ranks and files in Game 1. The overview checkpoints come from Game 1.',
-         mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage. Pale squares show the mating line where marked. Black’s king is highlighted in orange.',
+         mate_note='In a mating diagram Black\'s king stands on the rook\'s rank or file, so there is no half cage. Pale squares show the mating line, and the square of Black’s king is light orange.',
          rule_note='First follow the two phase-zero examples, each shown in three diagrams. The second exchanges ranks and files in the first. The file-mate example is named for the mating line; the kings start on the same rank. The two ordinary games then reach an edge line and a corner before building the cage on move 3. The mate-trap check comes early, on move 5: refusal ends in mate on move 7, while retreat leaves a depth-four cage and the main line continues to move 15. Follow the refusal variation first, then resume the retreating main line. The opposition check comes later, and all seven rules occur. The first two king approach moves are diagonal, then straight.',
          rule_map_note='The map gives the first illustrated occurrence of each rule. For 0.1 and 0.2, the diagram shows the first move of the manoeuvre and the complete line shows all three.',
          step_notation_note='A parenthesized number such as 0.1(1) denotes a numbered step of the manoeuvre in that rule. 2.R5(1) and 2.R5(2), like 2.F5(1) and 2.F5(2), denote the two moves of the trap mate that follows rule 2.R5 or 2.F5.',
@@ -281,6 +286,12 @@ def svg_image(board, method, rule='', move=None, after_mate=False, black_reply=N
                 lock = chess.square(cx + dx*x, cy + dy*y)
                 arrows.append(chess.svg.Arrow(lock, lock, color=LOCK_RING))
     if target is not None:arrows.append(chess.svg.Arrow(target,target,color='#256d68'))
+    if after_mate and method in HALF_METHODS:
+        # Every half-board mate is a rook check along the line it shares with
+        # Black's king. Shade that line, also after phase zero and the trap mate.
+        rook, mated = pieces(board)[1], board.king(chess.BLACK)
+        same = chess.square_rank if chess.square_rank(rook) == chess.square_rank(mated) else chess.square_file
+        filled = {s: ('#c0d7d2' if (s%8+s//8)%2==0 else '#e3eeeb') for s in range(64) if same(s) == same(rook)}
     if after_mate:filled[board.king(chess.BLACK)]='#efc6ae'
     rendered=chess.svg.board(board,orientation=chess.WHITE,arrows=arrows,fill=filled,
          size=400,coordinates=True,colors={'square light':'#f5f2e9','square dark':'#babfb6',
@@ -691,12 +702,13 @@ def build(spec):
         for offset in range(0,len(extras),4):
             page_no+=1;page(c,spec,'Short entry cases',page_no)
             paragraph(c,'Short entry cases',36,h-55,w-72,18,22,bold=True)
-            paragraph(c,'The diagram shows the first decision'+(', or a later one where the card says so' if any(card['before'] for card in extras) else '')
+            intro=paragraph(c,'The diagram shows the first decision'+(', or a later one where the card says so' if any(card['before'] for card in extras) else '')
                       +'. Each complete line below ends in mate; its full PGN is linked in the repository guide.'
                       +(' '+spec['step_notation_note'] if spec.get('step_notation_note') else ''),36,h-84,w-72,9.5,13,color=MUTED)
+            # The first row starts below the introduction, however many lines it takes.
             # The second row starts 330 points below the first, or lower when a
             # tall first-row card needs the room.
-            row_top=h-127;tallest=0
+            row_top=min(h-127,h-84-intro-22);tallest=0
             for j,card in enumerate(extras[offset:offset+4]):
                 if j==2:row_top-=max(330,tallest+18)
                 x=36+(j%2)*(card_width+22)

@@ -1,0 +1,28 @@
+[Event "Half-board: 1.1 tied choice, the smallest rank cage"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "443117dacc17f82e"]
+[SourceCommit "970a2904ed1a5c958729d3f1aa303e47f374c2d4"]
+[WhiteMoveCount "6"]
+[RulesCovered "1.1 2.R1 2.R4 2.R6"]
+
+1. Rd5
+{ [%rule 1.1] [%phase 1] There is no half cage. The rook can make one in two ways: Rb1 makes the smallest file cage, of depth two, and Rd5 makes the smallest rank cage, of depth four. Either may be chosen, even though the depths differ. This game plays Rd5. }
+1... Kb7 2. Rd6
+{ [%rule 2.R1] [%phase 2] Enter phase two and select rank play: only a rank cage exists. Tighten it to depth three. The square d6 is not attacked. }
+2... Ka8 3. Rd7
+{ [%rule 2.R1] [%phase 2] Tighten again, to depth two. The square d7 is not attacked. }
+3... Kb8 4. Kc5
+{ [%rule 2.R6] [%phase 2] Black's king is on the rank next to the rook's rank. The king approach square is c6. Our king shares its file and steps along it. }
+4... Ka8 5. Kb6
+{ [%rule 2.R6] [%phase 2] The king approach square is now b6. Our king steps diagonally onto it. }
+5... Kb8 6. Rd8#
+{ [%rule 2.R4] [%phase 2] The kings are in opposition on the b-file. Move the rook onto Black's rank. The check is on rank 8: mate. }
+1-0
