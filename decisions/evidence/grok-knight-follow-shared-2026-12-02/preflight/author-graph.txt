@@ -1,0 +1,6 @@
+exported: ./target/release/kqk_daniel --knight-follow graph, at a79a3c6f
+build-id: 443117dacc17f82e
+source	443117dacc17f82e
+method	KQK knight follow method
+sha256: b3e333c2d21738c2bf6622cbd18b204c6f88bfb272dac601f6485e71990c0ca4
+nodes: 195148, starts: 144508
