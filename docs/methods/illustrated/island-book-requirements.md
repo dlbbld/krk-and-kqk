@@ -10,7 +10,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 
 ## Teaching the procedure
 
-- Teach the starting decisions, ordinary play and exceptional cases before the complete example game. Title the guide **The playing instructions** and state the legal starting conditions in its opening sentence. Link to the formal instructions for the exact wording. The book itself supplies the decisions the player needs.
+- Teach the starting decisions, ordinary play and exceptional cases before the complete example game. Title the rules section **The playing instructions** and state the legal starting conditions in its opening sentence. Link to the formal instructions for the exact wording. The book itself supplies the decisions the player needs.
 - Use one name for a procedure in its heading, links and guide. Follow the structure of the particular method. Half-board chooses a cage direction. Quarter-board shrinks one rectangle towards its corner. The final edge determines the orientation of its finish.
 - Give rare starts their proper weight and illustrate them. Show the order of checks, what happens after Black replies, and when a second White move is already prescribed.
 - Use a light bulb for **How it works** and a bookmark for **To remember**. Give every **How it works** explanation a pale yellow background, including the diagrams and captions when the explanation spans a whole section. Explanations are optional. Keep required steps and reminders in the main reading order so a reader can skip every optional explanation and still play.
@@ -33,7 +33,7 @@ Maintain and review the standalone HTML during development. Generate companion P
 
 ## The verification box for all three methods
 
-Place **How it works · How do we know the method gives mate?** with the playing guide. Link to the matching formal instructions. Show one concrete decision the written instructions settle. Explain that the program represents the board and any step still due, and that the exhaustive check covers every allowed White choice and every legal Black reply from every legal White-to-move start with the fifty-move count at zero. Describe checks of agreement with the instructions separately from the mating result. Link to the matching project snapshot. For the 1.0 edition, use the repository’s `1.0.0` tag in both links and verify the destinations.
+Place **How it works · How do we know the method gives mate?** with the playing instructions. Link to the matching formal instructions. Show one concrete decision the written instructions settle. Explain that the program represents the board and any step still due, and that the exhaustive check covers every allowed White choice and every legal Black reply from every legal White-to-move start with the fifty-move count at zero. Describe checks of agreement with the instructions separately from the mating result. Link to the matching project snapshot. For the 1.0 edition, use the repository’s `1.0.0` tag in both links and verify the destinations.
 
 Suggested text for the Knight Follow island book:
 
