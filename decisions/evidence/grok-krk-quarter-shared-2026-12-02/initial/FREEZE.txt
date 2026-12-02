@@ -1,0 +1,8 @@
+frozen: 2026-12-02T14:14:22Z
+reviewer: grok grok-4.7 effort high
+session: 5a0e818a-cd14-4c1d-831b-3498e498e6db
+request stage1 (2026-12-02T13:24:08Z, exit 0, normal end True): Read prompt.md, instructions.md and selector-interface.md in this folder, then follow prompt.md.
+inputs: see stage1-given.json
+proxy records 35 to 298 of the run's log
+access audit: 0 concerns
+excluded: Rust target/ build directories

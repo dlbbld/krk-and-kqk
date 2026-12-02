@@ -6,6 +6,10 @@ Prepared by Claude Code as coordinator, on Daniel's request of 2 December for
 the instruction-first review of KRK quarter-board with the optional fourth
 stage on the explanations and the companion.
 
+**Later the same day:** Daniel said to start, and the review ran; see the
+[review record](grok-krk-quarter-shared-2026-12-02.md). The rest of this record
+describes the state before the launch.
+
 **The review has not started.** No request was sent to Grok and no review
 workspace exists. It would be the second independent instruction-first
 review of this wording; [Gemini's](gemini-krk-quarter-shared-2026-12-02.md)

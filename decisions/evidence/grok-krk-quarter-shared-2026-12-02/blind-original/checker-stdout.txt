@@ -1,0 +1,65 @@
+{
+  "checker": "tools/review_checker.py",
+  "checker_sha256": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+  "selector": "in/selector.py",
+  "selector_sha256": "9909c060fba0c04ff8d6a44703265b8a3e9c09821dbf90a1bd5e5292fd948433",
+  "piece": "R",
+  "starts": 175168,
+  "starts that mate under every option and reply": 175168,
+  "maximum": 36,
+  "sum of longest lines": 4363236,
+  "mean": "24.908864633",
+  "a longest start": "8/8/8/8/8/3R4/8/1K2k3 w - - 0 1",
+  "states (board with memory, White to move)": 288928,
+  "exploration complete": true,
+  "states not examined at the state limit": 0,
+  "findings recorded in findings.jsonl": 0,
+  "boards reached with White to move": 175168,
+  "starts affected, by failure": {
+    "instruction gap": 0,
+    "no move": 0,
+    "illegal move": 0,
+    "stalemate": 0,
+    "piece lost": 0,
+    "mate stated but not mate": 0,
+    "bad selector result": 0,
+    "cycle of board and memory": 0,
+    "third occurrence of a board": 0,
+    "longer than fifty moves": 0,
+    "exploration stopped at the state limit": 0,
+    "selector exception": 0
+  },
+  "starts affected, by audit finding": {
+    "game ends where a reply is required": 0,
+    "one-move rule with several moves": 0,
+    "inconsistent one-move declaration": 0,
+    "selector note": 0
+  },
+  "board history": {
+    "boards that can recur in the projection without memory": 304,
+    "components": 56,
+    "white to move": {
+      "most occurrences on one line": 2,
+      "board": "8/8/8/8/8/2R5/k7/2K5 w - - 0 1",
+      "line to the first occurrence": "8/8/8/8/8/2R5/k7/2K5 w - - 0 1",
+      "memory at each occurrence (of the White node before it, for Black to move)": [
+        "('enter', 1, None, None, None, None)",
+        "('man', 2, '2.1', 2, 'rareB', None)"
+      ]
+    },
+    "black to move": {
+      "most occurrences on one line": 2,
+      "board": "8/8/8/8/8/2R5/k1K5/8 b - - 0 1",
+      "line to the first occurrence": "8/8/8/8/2R5/8/k1K5/8 w - - 0 1",
+      "memory at each occurrence (of the White node before it, for Black to move)": [
+        "('enter', 1, None, None, None, None)",
+        "('enter', 3, None, None, None, None)"
+      ]
+    },
+    "states from which a board can occur a third time": 0
+  },
+  "seconds": {
+    "walk": 57.5,
+    "total": 64.4
+  }
+}
