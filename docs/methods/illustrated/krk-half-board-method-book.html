@@ -54,7 +54,6 @@ pre { white-space:pre-wrap; font:13px/1.6 Consolas,monospace; padding:4mm; backg
 #zero figure svg {max-width:42mm}
 #reference p {margin:.42em 0 .6em}
 small { font-size:12px; color:var(--muted) }
-.key-line { margin:-2.5mm 0 0; font-size:12px; line-height:1.3; color:var(--muted) }
 @page {size:A4;margin:0}
 
 #start, .chapter {width:min(100%,210mm);margin:20px auto;background:var(--paper);padding:12mm 14mm}
@@ -64,7 +63,6 @@ small { font-size:12px; color:var(--muted) }
 .chapter h3 {font-size:28px;margin:0 0 .4em;color:#195950}
 .chapter h4, .chapter h5 {font:600 18px/1.25 "Segoe UI",Arial,sans-serif;color:#254749;margin:1em 0 .4em}
 #start .legend-title {font:600 20px/1.25 "Segoe UI",Arial,sans-serif;color:#195950}
-.key-line {margin:0}
 .chapter .why-page {padding:5mm;margin-top:5mm;border-radius:3px}
 .why-label {display:flex;align-items:center;gap:6px;margin-bottom:4px;color:#745300;font-weight:700;font-size:13px}
 .why-label svg {position:static;width:21px;height:21px}
@@ -114,9 +112,9 @@ pre {overflow-wrap:anywhere}
 <p>In the half-board method, the rook separates the kings along a single rank or file. That line is the fence. Together with the edges of the board, it forms a cage around Black’s king. Your king approaches, the rook makes the cage smaller, and at the edge they give mate.</p>
 <p>This book assumes you know the rules of chess. The four diagrams below show separate examples. After the lessons, the <a href="#reference">playing instructions</a> bring the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate. The optional <a href="#why-the-method-works">final chapter</a> explains why the method works.</p>
 <p class="legend-title">Reading the diagrams</p>
+<p>We use standard chess notation for the moves. K means king and R means rook. A + marks check, # marks checkmate, and x marks a capture. Three dots introduce a move by Black. For example, …Kd6 means Black moves the king to d6.</p>
 <p>Orange arrows show White’s moves. Blue arrows show Black’s replies. An orange cross marks a square where the rook could be captured. The shaded area is the cage. Where an amber line marks the fence, it shows the rank or file the rook controls.</p>
 <p>A light bulb marks an optional explanation. A bookmark marks something to remember during play.</p>
-<p class="key-line">In the moves, K means king, R means rook, + means check, # means mate and x means capture. An ellipsis, as in …Kd6, marks Black’s move.</p>
 <div class="grid">
 <figure data-pos="c3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kc3 and Rh5 against Kc6</span>The rook controls the amber fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
 <figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in opposition</b><span class="notation">(Rh6+)</span>White’s king on d4 and Black’s on d6 face each other with one square between them. That is <strong>opposition</strong>. Rh6+ moves the fence up. Black must retreat.</figcaption></figure>
