@@ -13,6 +13,8 @@ The comments at lines 234 and 253 of `src/krk/half.rs` assign 0.1 to kings shari
 cargo run --quiet --release --bin krk_daniel -- --half moves 'k1K5/3R4/8/8/8/8/8/8 w - - 0 1'
 ```
 
+**H1 closed.** Commit `ed5d54f3` corrected the two Rust comments. Claude Code compared the graphs of all three methods before and after the correction. Every byte following the source-identity header matched. [Correction and graph comparison](krk-half-comment-correction-2026-12-01.md)
+
 ## Independent reading and measurement
 
 Gemini received the selected playing instructions and the neutral review prompt in a fresh Antigravity CLI 1.5.18 profile. It used Python 3.14.4 and python-chess 1.11.2 for ordinary chess mechanics. The filesystem probe confirmed read-only inputs and no access to the checkout or previous review workspaces. A separate tool-terminal probe confirmed that commands ran in a network namespace distinct from the provider connection. The coordinator resumed the same conversation after an initial turn went 20 minutes without saving an artifact. All eight half-board dispatches used Carbon High. Public evidence includes the prompts, sanitized tool-access records and execution receipts. [Preflight](evidence/gemini-strict-three-2026-12-01/preflight) · [Model receipts](evidence/gemini-strict-three-2026-12-01/krk-half/access/model-receipts.json)

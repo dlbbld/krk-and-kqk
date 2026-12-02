@@ -1,0 +1,22 @@
+--- a/src/kqk/knight_follow.rs
++++ b/src/kqk/knight_follow.rs
+@@ -255,7 +255,7 @@
+             .copied()
+             .filter(|&(k, q)| {
+                 k == king
+-                    && !adjacent(q, black)
++                    && (!adjacent(q, black) || (rule == Rule::C2 && adjacent(q, king)))
+                     && if rule == Rule::C2 {
+                         is_edge(q)
+                     } else {
+--- a/src/krk/half.rs
++++ b/src/krk/half.rs
+@@ -419,7 +419,7 @@
+         let edge_moves: Vec<_> = rook_moves
+             .iter()
+             .copied()
+-            .filter(|&(_, next_rook)| on_edge(next_rook) && !adjacent(next_rook, black))
++            .filter(|&(_, next_rook)| on_edge(next_rook) && rook_safe(next_rook, black, king))
+             .collect();
+         if !edge_moves.is_empty() {
+             return actions(edge_moves, Rule::B2, None);

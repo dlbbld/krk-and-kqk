@@ -11,6 +11,12 @@ Reviewed commit `f82b7022c5583bb9c8e868dda339579bd47d9467` on `codex/post-0.8.0`
 3. **Rule 1.2’s safety wording.** Gemini kept the distinct safety conditions as written. Rule 1.2 requires an edge square outside the black king’s attack. Rules 1.1 and 2.2 can also allow a guarded destination. Gemini found no reachable disagreement.
 4. **Implementation differences.** Gemini uses the lock-square table and remembers rule referrals. The Rust controller also recognizes finishing positions by checking confinement and queen safety, and rechecks some conditions on resumption. The paired traversal covered every author node and found the same play after every shared move and Black reply. The final report distinguishes hypothetical memories from positions reached by legal play. [Gemini’s rule-by-rule comparison](evidence/gemini-knight-follow-shared-2026-12-02/comparison-report/comparison.md)
 
+## Daniel’s decision on the four observations
+
+On 2 December 2026 Daniel closed all four observations with **no action required**. Rule 2.2 already directs play to the phase-three entry condition, which skips to phase four when a target cage exists. A second target-cage check inside rule 2.2 would duplicate that check. Daniel accepted the named squares, knight-distance judgment and rule referrals as ordinary parts of playing the method. He accepted the rule 1.2 wording and the different internal representations. The independent review and its frozen findings remain as Gemini wrote them.
+
+At Daniel’s request, Codex also tested allowing an edge destination guarded by our king in rule 1.2 of both KQK Knight Follow and KRK half-board. An isolated variant at base `f82b7022` changed only those two filters. From all 144,508 queen starts and 175,168 rook starts, the complete before-and-after graph bodies matched byte for byte. Rule 1.2 was reached on 136 queen boards and 2,504 rook boards. The proposed clause added zero moves in either method. Reconstructing the variant from the retained patch reproduced its experimental source identity `d479fc9a91262827` and both graph bodies. The adopted identity is `443117dacc17f82e`. [Experimental patch](evidence/gemini-knight-follow-shared-2026-12-02/coordinator/rule-1.2-guarded-edge.patch) · [Comparison receipt](evidence/gemini-knight-follow-shared-2026-12-02/coordinator/rule-1.2-guarded-edge.json)
+
 ## Exhaustive checks
 
 | Check | Result |
