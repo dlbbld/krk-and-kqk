@@ -29,7 +29,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 
 ## Editions and links
 
-Maintain the standalone HTML as the master. Pin repository links to the matching commit during development and use the release tag for a released edition. Preserve frozen PDFs until release preparation. When preparing the print edition, include the scores and answers even if the reader left them collapsed on screen.
+Maintain and review the standalone HTML during development. Generate companion PDFs only during release preparation, from the release-candidate HTML. Pin repository links to the matching commit during development and use the release tag for a released edition. Include the scores and answers in print even if the reader left them collapsed on screen.
 
 ## The verification box for all three methods
 

@@ -18,7 +18,7 @@ White is at the bottom of each board. In a walkthrough, the orange arrow shows W
 
 ## Earlier editions
 
-The [half-board book in print](../../../output/pdf/krk-half-board-method-book.pdf) preserves an earlier edition. The table above links the current HTML book.
+The [half-board book in print](../../../output/pdf/krk-half-board-method-book.pdf) preserves an earlier edition. Use the HTML books linked above for read-throughs. New companion PDFs are built only during release preparation.
 
 ## Copy the longest-defence games
 

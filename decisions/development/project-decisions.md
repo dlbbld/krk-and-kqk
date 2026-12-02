@@ -11,6 +11,12 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Companion PDFs at release only, 2026-12-02
+
+Daniel confirmed that companion revisions and author read-throughs use the
+standalone HTML. Generate a companion PDF only during release preparation,
+from the release-candidate HTML. This applies to all three method books.
+
 ## One name for the review and no high-level procedure, 2026-12-02
 
 After Grok's reviews of the three methods with the shared checker, Daniel
