@@ -278,6 +278,237 @@ occupies the diagonal step towards the support mating square c6. Rule 4.3
 plays **Ke7**. By comparison, with our king on h5 and queen on e7 against
 Black's king on h8, the diagonal towards f6 is clear. Rule 4.4 plays **Kg6**.
 
+### Complete games
+
+Each table gives every White move with its rule, and Black's reply. In the
+first game Black's first seven replies are chosen so that most rules occur;
+from move 8 on Black defends as long as possible. It leaves out 1.2, 1.4,
+2.2, 3.3 and 4.3: no game contains more rules than this one. The second
+game is the longest defence: no starting position takes more White moves.
+
+**Most rules in one game, 11 White moves**
+
+White king D1, White queen C1, Black king F2.
+
+[FEN "8/8/8/8/8/8/5k2/2QK4 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Qa1 | 1.3 Go to a corner | Ke3 |
+| 2 | Qa2 | 1.1 Build a valid quarter cage | Ke4 |
+| 3 | Qd2 | 2.1 Move to knight distance | Kf3 |
+| 4 | Qe1 | 3.4 Follow | Kg2 |
+| 5 | Qe3 | 3.2 Invert from edge rank | Kf1 |
+| 6 | Kd2 | 3.5 Keep the queen in place | Kg2 |
+| 7 | Qf4 | 3.4 Follow | Kh1 |
+| 8 | Qg4 | 3.1 Corner finish | Kh2 |
+| 9 | Ke3 | 4.4 Approach diagonally | Kh1 |
+| 10 | Kf3 | 4.2 Approach along a rank or file | Kh2 |
+| 11 | Qg2# | 4.1 Mate |  |
+
+[Game file](examples/kqk-knight-follow-explanation-game.pgn)
+
+**The longest defence, 31 White moves**
+
+White king A1, White queen H3, Black king C2.
+
+[FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Qh1 | 1.3 Go to a corner | Kd3 |
+| 2 | Qg2 | 1.1 Build a valid quarter cage | Ke3 |
+| 3 | Kb1 | 3.5 Keep the queen in place | Kf4 |
+| 4 | Qh3 | 3.4 Follow | Ke5 |
+| 5 | Qf3 | 3.4 Follow | Kd4 |
+| 6 | Qe2 | 3.4 Follow | Kc3 |
+| 7 | Ka1 | 3.5 Keep the queen in place | Kd4 |
+| 8 | Qf3 | 3.4 Follow | Ke5 |
+| 9 | Qg4 | 3.4 Follow | Kf6 |
+| 10 | Qh5 | 3.4 Follow | Ke7 |
+| 11 | Qf5 | 3.4 Follow | Kd6 |
+| 12 | Qe4 | 3.4 Follow | Kc5 |
+| 13 | Qd3 | 3.4 Follow | Kb4 |
+| 14 | Qc2 | 3.4 Follow | Ka3 |
+| 15 | Kb1 | 3.5 Keep the queen in place | Kb4 |
+| 16 | Qd3 | 3.4 Follow | Kc5 |
+| 17 | Qe4 | 3.4 Follow | Kd6 |
+| 18 | Qf5 | 3.4 Follow | Ke7 |
+| 19 | Qg6 | 3.4 Follow | Kd8 |
+| 20 | Qe6 | 3.4 Follow | Kc7 |
+| 21 | Qd5 | 3.4 Follow | Kb6 |
+| 22 | Qc4 | 3.4 Follow | Ka5 |
+| 23 | Qb3 | 3.4 Follow | Ka6 |
+| 24 | Qb4 | 3.4 Follow | Ka7 |
+| 25 | Qb5 | 3.4 Follow | Ka8 |
+| 26 | Kc2 | 4.4 Approach diagonally | Ka7 |
+| 27 | Kc3 | 4.2 Approach along a rank or file | Ka8 |
+| 28 | Kc4 | 4.2 Approach along a rank or file | Ka7 |
+| 29 | Kc5 | 4.2 Approach along a rank or file | Ka8 |
+| 30 | Kc6 | 4.2 Approach along a rank or file | Ka7 |
+| 31 | Qb7# | 4.1 Mate |  |
+
+[Game file](examples/kqk-knight-follow-illustrated-longest.pgn)
+
+### The rules in detail, with examples
+
+Each position gives the applicable rule, its FEN and every permitted first move.
+Where the rule is a manoeuvre, the example gives every move of the manoeuvre.
+Open the group for the phase you want to check.
+
+<details>
+<summary>Phase zero: corner mate</summary>
+
+**Example — 0.1: corner mate**
+
+White king C3, White queen B8, Black king A1.
+
+[FEN "1Q6/8/8/8/8/2K5/8/k7 w - - 0 1"].
+
+White plays **Qb2#**.
+
+</details>
+
+<details>
+<summary>Phase one: build a valid quarter cage</summary>
+
+**Example — 1.1: build a valid quarter cage**
+
+White king C6, White queen D2, Black king B8.
+
+[FEN "1k6/8/2K5/8/8/8/3Q4/8 w - - 0 1"].
+
+White plays **Qd7**.
+
+**Example — 1.2: reach the edge**
+
+White king D6, White queen B4, Black king C8.
+
+[FEN "2k5/8/3K4/8/1Q6/8/8/8 w - - 0 1"].
+
+White may play **Qa3**, **Qa4**, **Qa5**, **Qb1**, **Qe1**, or **Qh4**.
+
+**Example — 1.3: go to a corner**
+
+White king F8, White queen E8, Black king H8.
+
+[FEN "4QK1k/8/8/8/8/8/8/8 w - - 0 1"].
+
+White plays **Qa8**.
+
+**Example — 1.4: go to another corner**
+
+White king F6, White queen H8, Black king D7.
+
+[FEN "7Q/3k4/5K2/8/8/8/8/8 w - - 0 1"].
+
+White may play **Qa8** or **Qh1**.
+
+</details>
+
+<details>
+<summary>Phase two: establish knight distance</summary>
+
+**Example — 2.1: move to knight distance**
+
+White king C3, White queen B8, Black king A2.
+
+[FEN "1Q6/8/8/8/8/2K5/k7/8 w - - 0 1"].
+
+White plays **Qb4**.
+
+**Example — 2.2: move to an adjacent rank or file**
+
+White king D4, White queen C8, Black king A1.
+
+[FEN "2Q5/8/8/8/3K4/8/8/k7 w - - 0 1"].
+
+White may play **Qb7** or **Qb8**.
+
+</details>
+
+<details>
+<summary>Phase three: follow at knight distance until the target cage is reached</summary>
+
+**Example — 3.1: corner finish**
+
+White king D4, White queen C8, Black king B2.
+
+[FEN "2Q5/8/8/8/3K4/8/1k6/8 w - - 0 1"].
+
+After **1.Qc4 Ka1**, White plays **2.Qb4**.
+
+**Example — 3.2: invert from edge rank**
+
+White king C6, White queen B8, Black king A6.
+
+[FEN "1Q6/8/k1K5/8/8/8/8/8 w - - 0 1"].
+
+White plays **Qb4**.
+
+**Example — 3.3: invert from edge file**
+
+White king C6, White queen A7, Black king C8.
+
+[FEN "2k5/Q7/2K5/8/8/8/8/8 w - - 0 1"].
+
+White plays **Qe7**.
+
+**Example — 3.4: follow**
+
+White king B5, White queen C6, Black king B8.
+
+[FEN "1k6/8/2Q5/1K6/8/8/8/8 w - - 0 1"].
+
+White plays **Qd7**.
+
+**Example — 3.5: keep the queen in place**
+
+White king H8, White queen G6, Black king F8.
+
+[FEN "5k1K/8/6Q1/8/8/8/8/8 w - - 0 1"].
+
+White plays **Kh7**.
+
+</details>
+
+<details>
+<summary>Phase four: mate</summary>
+
+**Example — 4.1: mate**
+
+White king C6, White queen D7, Black king B8.
+
+[FEN "1k6/3Q4/2K5/8/8/8/8/8 w - - 0 1"].
+
+White plays **Qb7#**.
+
+**Example — 4.2: approach along a rank or file**
+
+White king B6, White queen D7, Black king B8.
+
+[FEN "1k6/3Q4/1K6/8/8/8/8/8 w - - 0 1"].
+
+White plays **Kc6**.
+
+**Example — 4.3: walk around the queen**
+
+White king E8, White queen D7, Black king B8.
+
+[FEN "1k2K3/3Q4/8/8/8/8/8/8 w - - 0 1"].
+
+White plays **Ke7**.
+
+**Example — 4.4: approach diagonally**
+
+White king B5, White queen D7, Black king B8.
+
+[FEN "1k6/3Q4/8/1K6/8/8/8/8 w - - 0 1"].
+
+White plays **Kc6**.
+
+</details>
+
 ### Verification and scope
 
 The opening corner mate applies to **192** legal starting positions.

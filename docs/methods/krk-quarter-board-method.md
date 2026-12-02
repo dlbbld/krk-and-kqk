@@ -382,6 +382,338 @@ finish. Against **Ka1**, 5.R1 plays **Rc1#**. Against **Kb1**, 5.R2 plays
 **Rc3 Ka1 Rc1#**. After the waiting move Rc3 our king and rook share a rank.
 The pending mating move still follows directly.
 
+### Complete games
+
+Each table gives every White move with its rule, and Black's reply. In the
+first game Black defends as long as possible from the first move. It uses
+every rule of the method except the rare corner start, 1.2 and 5.R1, with
+phases four and five in their rank form; no game contains more rules. The
+second game is the longest defence: no starting position takes more White
+moves.
+
+**Most rules in one game, 18 White moves**
+
+White king C3, White rook A1, Black king E2.
+
+[FEN "8/8/8/8/8/2K5/4k3/R7 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Rb1 | 1.4 Prepare the connection | Kf2 |
+| 2 | Rb3 | 1.3 Connect | Ke2 |
+| 3 | Rb4 | 2.3 Step the rook off the shared line | Kf2 |
+| 4 | Rd4 | 2.2 Build a valid quarter cage | Ke3 |
+| 5 | Kc4 | 3.4 King waiting move | Ke2 |
+| 6 | Rd3 | 3.1 Shrink | Ke1 |
+| 7 | Kd4 | 3.3 Approach | Ke2 |
+| 8 | Ke4 | 3.4 King waiting move | Ke1 |
+| 9 | Ke3 | 3.2(1) King to shrink target | Kf1 |
+| 10 | Rd2 | 3.2(2) Shrink with rook | Ke1 |
+| 11 | Kd3 | 4.R3 King backward step to force shrinking | Kf1 |
+| 12 | Re2 | 4.R1 Approach or reach the rook cage lock square | Kg1 |
+| 13 | Ke3 | 4.R4 Approach the king cage lock square | Kf1 |
+| 14 | Kf3 | 4.R4 Approach the king cage lock square | Kg1 |
+| 15 | Rf2 | 4.R1 Approach or reach the rook cage lock square | Kh1 |
+| 16 | Kg3 | 4.R2 Build the target cage | Kg1 |
+| 17 | Rf3 | 5.R2(1) Rook waiting move | Kh1 |
+| 18 | Rf1# | 5.R2(2) Rank mate |  |
+
+[Game file](examples/krk-quarter-explanation-game.pgn)
+
+**The longest defence, 36 White moves**
+
+White king B1, White rook H8, Black king E3.
+
+[FEN "7R/8/8/8/8/4k3/8/1K6 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Ra8 | 1.4 Prepare the connection | Kd2 |
+| 2 | Ra1 | 1.3 Connect | Kc3 |
+| 3 | Ra2 | 2.2 Build a valid quarter cage | Kb3 |
+| 4 | Ka1 | 3.4 King waiting move | Kc4 |
+| 5 | Rb2 | 3.1 Shrink | Kd4 |
+| 6 | Ka2 | 3.3 Approach | Kc3 |
+| 7 | Ka3 | 3.4 King waiting move | Kd3 |
+| 8 | Kb3 | 3.2(1) King to shrink target | Ke4 |
+| 9 | Rc2 | 3.2(2) Shrink with rook | Kd3 |
+| 10 | Kb2 | 3.4 King waiting move | Ke4 |
+| 11 | Rc3 | 3.1 Shrink | Ke5 |
+| 12 | Kb3 | 3.3 Approach | Kd4 |
+| 13 | Kb4 | 3.4 King waiting move | Ke4 |
+| 14 | Kc4 | 3.2(1) King to shrink target | Kf5 |
+| 15 | Rd3 | 3.2(2) Shrink with rook | Ke4 |
+| 16 | Kc3 | 3.4 King waiting move | Kf5 |
+| 17 | Rd4 | 3.1 Shrink | Kf6 |
+| 18 | Kc4 | 3.3 Approach | Ke5 |
+| 19 | Kc5 | 3.4 King waiting move | Kf5 |
+| 20 | Kd5 | 3.2(1) King to shrink target | Kg6 |
+| 21 | Re4 | 3.2(2) Shrink with rook | Kf5 |
+| 22 | Kd4 | 3.4 King waiting move | Kg6 |
+| 23 | Re5 | 3.1 Shrink | Kg7 |
+| 24 | Kd5 | 3.3 Approach | Kf6 |
+| 25 | Kd6 | 3.4 King waiting move | Kg6 |
+| 26 | Ke6 | 3.2(1) King to shrink target | Kh7 |
+| 27 | Rf5 | 3.2(2) Shrink with rook | Kg6 |
+| 28 | Ke5 | 3.4 King waiting move | Kh7 |
+| 29 | Rf6 | 3.1 Shrink | Kh8 |
+| 30 | Ke6 | 3.3 Approach | Kg7 |
+| 31 | Ke7 | 3.4 King waiting move | Kh8 |
+| 32 | Rf7 | 3.1 Shrink | Kg8 |
+| 33 | Kf6 | 4.R4 Approach the king cage lock square | Kh8 |
+| 34 | Kg6 | 4.R2 Build the target cage | Kg8 |
+| 35 | Rf6 | 5.R2(1) Rook waiting move | Kh8 |
+| 36 | Rf8# | 5.R2(2) Rank mate |  |
+
+[Game file](examples/krk-quarter-illustrated-longest.pgn)
+
+### The rules in detail, with examples
+
+Each position gives the applicable rule, its FEN and every permitted first move.
+Where the rule is a manoeuvre, the example gives every move of the manoeuvre.
+Open the group for the phase you want to check.
+
+<details>
+<summary>Phase one: connect king and rook</summary>
+
+**Example — 1.1: rare corner start, kings sharing a file, mate at once**
+
+White king H3, White rook B8, Black king H1.
+
+[FEN "1R6/8/8/8/8/7K/8/7k w - - 0 1"].
+
+White plays **Rb1#**.
+
+**Example — 1.1: rare corner start, kings sharing a rank, mate at once**
+
+White king C8, White rook H2, Black king A8.
+
+[FEN "k1K5/8/8/8/8/8/7R/8 w - - 0 1"].
+
+White plays **Ra2#**.
+
+**Example — 1.1: rare corner start, kings sharing a rank**
+
+White king F8, White rook B8, Black king H8.
+
+[FEN "1R3K1k/8/8/8/8/8/8/8 w - - 0 1"].
+
+White plays **1.Rb6 Kh7 2.Ra6 Kh8 3.Rh6#**.
+
+**Example — 1.1: rare corner start, kings sharing a file**
+
+White king H6, White rook H2, Black king H8.
+
+[FEN "7k/8/7K/8/8/8/7R/8 w - - 0 1"].
+
+White plays **1.Rf2 Kg8 2.Rf1 Kh8 3.Rf8#**.
+
+**Example — 1.2: connect with a valid quarter cage**
+
+White king B6, White rook C4, Black king B8.
+
+[FEN "1k6/8/1K6/8/2R5/8/8/8 w - - 0 1"].
+
+White plays **Rc7**.
+
+**Example — 1.3: connect**
+
+White king C2, White rook C8, Black king A1.
+
+[FEN "2R5/8/8/8/8/8/2K5/k7 w - - 0 1"].
+
+White plays **Rc3**.
+
+**Example — 1.4: prepare the connection**
+
+White king H8, White rook E6, Black king F7.
+
+[FEN "7K/5k2/4R3/8/8/8/8/8 w - - 0 1"].
+
+White plays **Rh6**.
+
+</details>
+
+<details>
+<summary>Phase two: build a valid quarter cage</summary>
+
+**Example — 2.1: rare corner start, kings sharing a rank**
+
+White king F8, White rook E8, Black king H8.
+
+[FEN "4RK1k/8/8/8/8/8/8/8 w - - 0 1"].
+
+White plays **1.Re6 Kh7 2.Rd6 Kh8 3.Rh6#**.
+
+**Example — 2.1: rare corner start, kings sharing a file**
+
+White king H6, White rook H5, Black king H8.
+
+[FEN "7k/8/7K/7R/8/8/8/8 w - - 0 1"].
+
+White plays **1.Rf5 Kg8 2.Rf4 Kh8 3.Rf8#**.
+
+**Example — 2.2: build a valid quarter cage**
+
+White king B6, White rook C5, Black king B8.
+
+[FEN "1k6/8/1K6/2R5/8/8/8/8 w - - 0 1"].
+
+White plays **Rc7**.
+
+**Example — 2.3: step the rook off the shared line**
+
+White king D8, White rook E8, Black king B8.
+
+[FEN "1k1KR3/8/8/8/8/8/8/8 w - - 0 1"].
+
+White plays **Re7**.
+
+</details>
+
+<details>
+<summary>Phase three: reduce the quarter cage to one line</summary>
+
+**Example — 3.1: shrink**
+
+White king D7, White rook C6, Black king B8.
+
+[FEN "1k6/3K4/2R5/8/8/8/8/8 w - - 0 1"].
+
+White plays **Rc7**.
+
+**Example — 3.2: shrink with king and rook**
+
+White king B5, White rook C6, Black king B8.
+
+[FEN "1k6/8/2R5/1K6/8/8/8/8 w - - 0 1"].
+
+White plays **1.Kb6 Ka8 2.Rc7**.
+
+**Example — 3.3: approach**
+
+White king D5, White rook C6, Black king B7.
+
+[FEN "8/1k6/2R5/3K4/8/8/8/8 w - - 0 1"].
+
+White may play **Kc5** or **Kd6**.
+
+**Example — 3.4: king waiting move**
+
+White king D7, White rook C6, Black king B7.
+
+[FEN "8/1k1K4/2R5/8/8/8/8/8 w - - 0 1"].
+
+White plays **Kd6**.
+
+</details>
+
+<details>
+<summary>Phase four: build the target cage</summary>
+
+**Example — 4.R1: approach or reach the rook cage lock square**
+
+White king F6, White rook E7, Black king H8.
+
+[FEN "7k/4R3/5K2/8/8/8/8/8 w - - 0 1"].
+
+White plays **Rf7**.
+
+**Example — 4.R2: build the target cage**
+
+White king C6, White rook C7, Black king B8.
+
+[FEN "1k6/2R5/2K5/8/8/8/8/8 w - - 0 1"].
+
+White plays **Kb6**.
+
+**Example — 4.R3: king backward step to force shrinking**
+
+White king C6, White rook D7, Black king C8.
+
+[FEN "2k5/3R4/2K5/8/8/8/8/8 w - - 0 1"].
+
+White plays **Kd6**.
+
+**Example — 4.R4: approach the king cage lock square**
+
+White king E7, White rook F7, Black king H8.
+
+[FEN "7k/4KR2/8/8/8/8/8/8 w - - 0 1"].
+
+White plays **Kf6**.
+
+**Example — 4.F1: approach or reach the rook cage lock square**
+
+White king F6, White rook G5, Black king H8.
+
+[FEN "7k/8/5K2/6R1/8/8/8/8 w - - 0 1"].
+
+White plays **Rg6**.
+
+**Example — 4.F2: build the target cage**
+
+White king F3, White rook G3, Black king H2.
+
+[FEN "8/8/8/8/8/5KR1/7k/8 w - - 0 1"].
+
+White plays **Kf2**.
+
+**Example — 4.F3: king backward step to force shrinking**
+
+White king F3, White rook G4, Black king H3.
+
+[FEN "8/8/8/8/6R1/5K1k/8/8 w - - 0 1"].
+
+White plays **Kf4**.
+
+**Example — 4.F4: approach the king cage lock square**
+
+White king G5, White rook G6, Black king H8.
+
+[FEN "7k/8/6R1/6K1/8/8/8/8 w - - 0 1"].
+
+White plays **Kf6**.
+
+</details>
+
+<details>
+<summary>Phase five: mate</summary>
+
+**Example — 5.R1: mate**
+
+White king G6, White rook F7, Black king H8.
+
+[FEN "7k/5R2/6K1/8/8/8/8/8 w - - 0 1"].
+
+White plays **Rf8#**.
+
+**Example — 5.R2: wait and mate**
+
+White king B6, White rook C7, Black king B8.
+
+[FEN "1k6/2R5/1K6/8/8/8/8/8 w - - 0 1"].
+
+White plays **1.Rc6 Ka8 2.Rc8#**.
+
+**Example — 5.F1: mate**
+
+White king F7, White rook G6, Black king H8.
+
+[FEN "7k/5K2/6R1/8/8/8/8/8 w - - 0 1"].
+
+White plays **Rh6#**.
+
+**Example — 5.F2: wait and mate**
+
+White king F2, White rook G3, Black king H2.
+
+[FEN "8/8/8/8/8/6R1/5K1k/8 w - - 0 1"].
+
+White plays **1.Rf3 Kh1 2.Rh3#**.
+
+</details>
+
 ### Verification and scope
 
 The [recorded quarter-board verification](../../decisions/approved-method-refinements-2026-11-16.md)

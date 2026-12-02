@@ -53,6 +53,23 @@ as long as possible; among such games with the same first eight moves they
 are the shortest of the method's graph. `tools/krk_half_explanation_games.py` compares the tables with the
 game files, and the example-games check replays the files.
 
+4. **The same structure in the other two method documents.** Later the same
+   evening Daniel asked for it in KRK quarter-board and KQK Knight Follow,
+   naming the change for the frozen Knight Follow document: an example for
+   every rule, every move of a manoeuvre where the rule is one, one game
+   that uses most of the rules, and the longest defence. The examples are
+   legal starting positions chosen from the methods' graphs; file-play
+   examples mirror the rank-play ones. The quarter-board game has 18 White
+   moves with Black's longest defence from the first move and uses every
+   rule except the rare corner start, 1.2 and 5.R1. The Knight Follow game
+   has 11 White moves and leaves out 1.2, 1.4, 2.2, 3.3 and 4.3; no game of
+   either method contains more rules. `tools/method_explanation_examples.py`
+   checks the examples against the programs and the documents against the
+   game files.
+5. **Separate games for document and book.** The games in the explanations
+   are chosen for the method documents. Each method book keeps its own
+   demonstration game.
+
 ## Companion PDFs at release only, 2026-12-02
 
 Daniel confirmed that companion revisions and author read-throughs use the

@@ -1,0 +1,12 @@
+[Event "KRK quarter-board: most rules in one game"]
+[Site "Method explanation; replies chosen so that most rules occur"]
+[Date "2026.12.02"]
+[Round "?"]
+[White "?"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/2K5/4k3/R7 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "18"]
+
+1. Rb1 { [%rule 1.4] Prepare the connection. } 1... Kf2 2. Rb3 { [%rule 1.3] Connect. } 2... Ke2 3. Rb4 { [%rule 2.3] Step the rook off the shared line. } 3... Kf2 4. Rd4 { [%rule 2.2] Build a valid quarter cage. } 4... Ke3 5. Kc4 { [%rule 3.4] King waiting move. } 5... Ke2 6. Rd3 { [%rule 3.1] Shrink. } 6... Ke1 7. Kd4 { [%rule 3.3] Approach. } 7... Ke2 8. Ke4 { [%rule 3.4] King waiting move. } 8... Ke1 9. Ke3 { [%rule 3.2(1)] King to shrink target. } 9... Kf1 10. Rd2 { [%rule 3.2(2)] Shrink with rook. } 10... Ke1 11. Kd3 { [%rule 4.R3] King backward step to force shrinking. } 11... Kf1 12. Re2 { [%rule 4.R1] Approach or reach the rook cage lock square. } 12... Kg1 13. Ke3 { [%rule 4.R4] Approach the king cage lock square. } 13... Kf1 14. Kf3 { [%rule 4.R4] Approach the king cage lock square. } 14... Kg1 15. Rf2 { [%rule 4.R1] Approach or reach the rook cage lock square. } 15... Kh1 16. Kg3 { [%rule 4.R2] Build the target cage. } 16... Kg1 17. Rf3 { [%rule 5.R2(1)] Rook waiting move. } 17... Kh1 18. Rf1# { [%rule 5.R2(2)] Rank mate. } 1-0
