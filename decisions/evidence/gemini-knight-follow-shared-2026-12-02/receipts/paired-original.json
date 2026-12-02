@@ -1,0 +1,25 @@
+{
+  "kind": "paired-original",
+  "command": [
+    "/tools/review_paired_compare.py",
+    "--selector",
+    "/in/selector.py",
+    "--piece",
+    "Q",
+    "--graph",
+    "/graph.tsv",
+    "--blind-summary",
+    "/in/summary.json",
+    "--output",
+    "/out/paired.json",
+    "--states",
+    "/out/comparison-states.jsonl",
+    "--differences",
+    "/out/differences.jsonl"
+  ],
+  "selector_sha256": "dd872831c7227dd0929faccdb8a76fd39a75cc4555705783867a860dc4fdd9db",
+  "start": "2026-12-02T05:12:07.976223+00:00",
+  "end": "2026-12-02T05:13:03.908811+00:00",
+  "seconds": 55.93,
+  "exit": 0
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "paired-original-board",
+  "command": [
+    "/tools/high_level_review_compare.py",
+    "--graph",
+    "/graph.tsv",
+    "--per-start",
+    "/in/per-start.tsv",
+    "--reached",
+    "/in/reached.tsv",
+    "--output",
+    "/out/by-board.json"
+  ],
+  "selector_sha256": "dd872831c7227dd0929faccdb8a76fd39a75cc4555705783867a860dc4fdd9db",
+  "start": "2026-12-02T05:13:03.909479+00:00",
+  "end": "2026-12-02T05:13:07.892591+00:00",
+  "seconds": 3.98,
+  "exit": 0
+}
