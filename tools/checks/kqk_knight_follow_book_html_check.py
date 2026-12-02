@@ -86,10 +86,14 @@ for sec in re.split(r'(?=<(?:section|article)[^>]*(?:id|aria-labelledby)=")', te
             b = board(a['pos'], white=False)
             report(b.is_checkmate(), '%s: the position is mate' % tag)
         if a.get('locks'):
-            b = board(a['pos'])
-            lock = a['locks'].split()[0]
+            queen = a['pos'].split()[1]
+            lock, *support = a['locks'].split()
             moved = {m[2:] for m in a.get('moves', '').split()}
-            report(lock == a['pos'].split()[1] or lock in moved, '%s: the first ring is the queen square or the square she moves to' % tag)
+            report(lock == queen or lock in moved, '%s: the first ring is the queen square or the square she moves to' % tag)
+            if support:
+                expected = {'a1': 'c3', 'a8': 'c6', 'h1': 'f3', 'h8': 'f6'}.get(a.get('corner'))
+                report(queen == lock and support == [expected],
+                       '%s: the support ring belongs to this corner and the queen already occupies the lock' % tag)
 print('boards with White arrows: %d; boards with Black replies: %d' % (white_boards, reply_boards))
 
 print('== play without the inversions')
