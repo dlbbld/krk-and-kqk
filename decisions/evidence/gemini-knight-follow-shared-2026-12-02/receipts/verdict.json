@@ -1,0 +1,18 @@
+{
+  "start_utc": "2026-12-02T03:48:22.222032+00:00",
+  "verdict_saved_utc": "2026-12-02T05:18:44.023633+00:00",
+  "seconds_to_verdict": 5421.8,
+  "stage_seconds": [
+    4718.36,
+    305.98,
+    397.45
+  ],
+  "review_tokens": {
+    "input_tokens": 366239,
+    "output_tokens": 332990,
+    "thinking_tokens": 261932,
+    "cache_read_tokens": 11633725,
+    "total_tokens": 699229
+  },
+  "quota_status": "Carbon saved the final comparison and verdict. Only the separate reviewer access addendum remained when all three models hit quota."
+}
