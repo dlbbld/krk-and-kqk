@@ -1,0 +1,52 @@
+{
+  "program": "tools/review_paired_compare.py",
+  "program_sha256": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+  "selector": "/in/selector.py",
+  "selector_sha256": "b2f75381ee483cb3241e68fe947cd89f230d2136c3e579a0c76f695e1d4f84ad",
+  "max_work": 1000000,
+  "comparison complete": true,
+  "graph": {
+    "source": "443117dacc17f82e",
+    "method": "KRK quarter-board",
+    "nodes": 176672
+  },
+  "compared": {
+    "starts paired": 175168,
+    "White move sets compared": 288928,
+    "shared moves compared for rule number": 671760,
+    "shared moves compared for manoeuvre step": 671760,
+    "Black reply sets compared": 671760,
+    "successors paired": 3407248,
+    "moves with several continuations under one rule": 0
+  },
+  "paired states": 288928,
+  "author nodes paired": 176672,
+  "author nodes not reached by pairing": 0,
+  "selector states paired": 288928,
+  "differences": {
+    "expected starts missing from the graph": 0,
+    "starts of the graph that are not expected": 0,
+    "selector exception": 0,
+    "selector reports a gap": 0,
+    "selector result that cannot be read": 0,
+    "White move sets that differ": 0,
+    "rule numbers that differ on a shared move": 0,
+    "continuations of one move under one rule that differ": 0,
+    "manoeuvre steps that differ": 0,
+    "Black reply sets or game endings that differ": 0,
+    "game ends where the selector expects a reply": 0,
+    "selector states mate where the game continues": 0,
+    "selector states mate at stalemate": 0,
+    "reply without a successor": 0
+  },
+  "examples": {},
+  "established": {
+    "no difference on any paired state": true,
+    "at least one start paired": true,
+    "every node of the author graph paired": true,
+    "starts of the graph equal the expected starts": true,
+    "expected starts": 175168
+  },
+  "complete equivalence on every paired state": true,
+  "seconds": 53.8
+}
