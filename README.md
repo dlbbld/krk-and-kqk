@@ -8,11 +8,11 @@ I began with familiar ideas for mating with king and rook or king and queen. I w
 
 | Method | Playing instructions | Learn with diagrams | Longest game |
 | --- | --- | --- | ---: |
-| KRK half-board | [Rules](docs/methods/krk-half-board-method.md) | [Method book](docs/methods/illustrated/krk-half-board-method-book.html) · [Illustrated games](docs/methods/illustrated/krk-half-board.md) | 37 White moves |
-| KRK quarter-board | [Rules](docs/methods/krk-quarter-board-method.md) | [Method book](docs/methods/illustrated/krk-quarter-board-method-book.html) · [Illustrated games](docs/methods/illustrated/krk-quarter-board.md) | 36 White moves |
-| KQK Knight Follow | [Rules](docs/methods/kqk-knight-follow-method.md) | [Method book](docs/methods/illustrated/kqk-knight-follow-method-book.html) · [Illustrated games](docs/methods/illustrated/kqk-knight-follow.md) | 31 White moves |
+| KRK half-board | [Rules](docs/methods/krk-half-board-method.md) | [Method book](docs/methods/illustrated/krk-half-board-method-book.html) · [Method examples](docs/methods/illustrated/krk-half-board.md) | 37 White moves |
+| KRK quarter-board | [Rules](docs/methods/krk-quarter-board-method.md) | [Method book](docs/methods/illustrated/krk-quarter-board-method-book.html) · [Method examples](docs/methods/illustrated/krk-quarter-board.md) | 36 White moves |
+| KQK Knight Follow | [Rules](docs/methods/kqk-knight-follow-method.md) | [Method book](docs/methods/illustrated/kqk-knight-follow-method-book.html) · [Method examples](docs/methods/illustrated/kqk-knight-follow.md) | 31 White moves |
 
-To read a method book, download its HTML file and open it in a browser. For print, each method has a self-contained appendix in the paper. The [companions](docs/methods/illustrated/README.md) also provide printable games and [annotated PGNs](docs/methods/examples/).
+To read a method book, download its HTML file and open it in a browser. For print, each method has a self-contained appendix in the paper. The [method examples](docs/methods/illustrated/README.md) also provide printable games and [annotated PGNs](docs/methods/examples/).
 
 The bounds cover every legal White-to-move placement with the stated material, no castling rights and a zero half-move clock. Across 175,168 rook starts and 144,508 queen starts, every permitted White choice against every legal Black reply leads to checkmate. The proofs also exclude a third occurrence of a position. See the [verification methodology](docs/verification-methodology.md), [Lean theorems and build instructions](proof/README.md) and [research records](decisions/README.md).
 

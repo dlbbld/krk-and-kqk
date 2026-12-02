@@ -330,8 +330,8 @@ the first move and exactly one after the second. No mating search is required.
 
 ## Explanations
 
-The [island book](illustrated/krk-quarter-board-method-book.html) and
-[illustrated companion](illustrated/krk-quarter-board.md) show the method
+The [method book](illustrated/krk-quarter-board-method-book.html) and
+[method examples](illustrated/krk-quarter-board.md) show the method
 in complete games. The positions below illustrate where the order of the
 rules or the continuation determines the move.
 

@@ -221,8 +221,8 @@ After each king move and Black's reply, continue with 4.1.
 ## Explanations
 
 For the geometric argument and worked games, see the
-[island book](illustrated/kqk-knight-follow-method-book.html) and
-[illustrated companion](illustrated/kqk-knight-follow.md).
+[method book](illustrated/kqk-knight-follow-method-book.html) and
+[method examples](illustrated/kqk-knight-follow.md).
 
 ### Phase zero: corner mate
 

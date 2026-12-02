@@ -11,6 +11,36 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Names and half-board explanations, 2026-12-02
+
+Daniel decided in the evening of 2 December:
+
+1. **Names.** The HTML book of a method, and its PDF at release, is the
+   *method book*. The pages of annotated games with a diagram and the rule
+   of every White move, and their PDF, are the *method examples*. Readers
+   no longer see "island book", which stays the working name in internal
+   notes, or "illustrated companion". File names, the review option
+   `--with-companion` and the review's fourth-stage request keep their
+   names, and dated records keep the names of their time. The paper and the
+   `Site` headers of the game files still say "illustrated companion".
+2. **The explanations stay** in the method documents, as the short outline
+   of the phases and the rules in detail.
+3. **Half-board explanations.** An example of a rule that is a manoeuvre
+   prints every move of the manoeuvre: 0.1, 0.2, 2.R5 and 2.F5. A section
+   *Complete games* prints three games as tables with the rule of every
+   White move: one of rank play and one of file play that start without a
+   half cage and use every rule of phase one and of that direction, without
+   the trap mate, and the longest defence. The measurements section states
+   the figures of the published method and names no earlier version and no
+   record.
+
+Point 3 changes the [decision of 30 November](#method-explanations-and-island-books-2026-11-30)
+for the half-board document: complete games now also stand in its
+explanations, and its measurements carry no link to their evidence. The two
+new games are the shortest such games of the method's graph, 13 White moves
+each. `tools/krk_half_explanation_games.py` compares the tables with the
+game files, and the example-games check replays the files.
+
 ## Companion PDFs at release only, 2026-12-02
 
 Daniel confirmed that companion revisions and author read-throughs use the

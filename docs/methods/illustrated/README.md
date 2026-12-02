@@ -1,12 +1,12 @@
-# Illustrated method books and games
+# Method books and method examples
 
-Start with the HTML book to learn a method. Download the file and open it in a browser. The illustrated companions follow individual games, with a diagram and rule label for each White decision.
+Start with the method book to learn a method. Download the HTML file and open it in a browser. The method examples follow individual games, with a diagram and rule label for each White decision.
 
-| Method | Teaching book | Illustrated companion | Printable companion | Longest-defence PGN |
+| Method | Method book | Method examples | Method examples, PDF | Longest-defence PGN |
 | --- | --- | --- | --- | --- |
-| KRK half-board | [HTML book](krk-half-board-method-book.html) | [Annotated games](krk-half-board.md) | [PDF](../../../output/pdf/krk-half-board-illustrated.pdf) | [37 moves](../examples/krk-half-illustrated-longest.pgn) |
-| KRK quarter-board | [HTML book](krk-quarter-board-method-book.html) | [Annotated games](krk-quarter-board.md) | [PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) | [36 moves](../examples/krk-quarter-illustrated-longest.pgn) |
-| KQK Knight Follow | [HTML book](kqk-knight-follow-method-book.html) | [Annotated game](kqk-knight-follow.md) | [PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) | [31 moves](../examples/kqk-knight-follow-illustrated-longest.pgn) |
+| KRK half-board | [HTML](krk-half-board-method-book.html) | [Web page](krk-half-board.md) | [PDF](../../../output/pdf/krk-half-board-illustrated.pdf) | [37 moves](../examples/krk-half-illustrated-longest.pgn) |
+| KRK quarter-board | [HTML](krk-quarter-board-method-book.html) | [Web page](krk-quarter-board.md) | [PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) | [36 moves](../examples/krk-quarter-illustrated-longest.pgn) |
+| KQK Knight Follow | [HTML](kqk-knight-follow-method-book.html) | [Web page](kqk-knight-follow.md) | [PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) | [31 moves](../examples/kqk-knight-follow-illustrated-longest.pgn) |
 
 The half-board games show the king approach and the check with mate trap in [rank play](../examples/krk-half-method-book-game.pgn) and [file play](../examples/krk-half-method-book-file-game.pgn). The quarter-board games show the guarded rook shrinking the cage, both directly and with help from the king. In the Knight Follow walkthrough, the queen inverts from the first rank on move 5 and returns to knight distance on move 8.
 
@@ -18,7 +18,7 @@ White is at the bottom of each board. In a walkthrough, the orange arrow shows W
 
 ## Earlier editions
 
-The [half-board book in print](../../../output/pdf/krk-half-board-method-book.pdf) preserves an earlier edition. Use the HTML books linked above for read-throughs. New companion PDFs are built only during release preparation.
+The [half-board book in print](../../../output/pdf/krk-half-board-method-book.pdf) preserves an earlier edition. Use the HTML method books linked above for read-throughs. New method book PDFs are built only during release preparation.
 
 ## Copy the longest-defence games
 
@@ -39,11 +39,11 @@ python -m pip install chess==1.11.2 reportlab==4.4.9 svglib==2.3.2
 python tools/build_illustrated_guides.py
 ```
 
-To rebuild only one companion, add `--method` with its name, for example
+To rebuild the method examples of only one method, add `--method` with its name, for example
 `--method krk-half-board` or `--method kqk-knight-follow`.
 
 The builder reads PGNs and the existing instruction titles. It generates the
-Markdown companions and vector SVG diagrams here, and the PDF reading copies
+Markdown pages and vector SVG diagrams here, and the PDF reading copies
 under `output/pdf/`. It supplies no moves and changes no playing instruction.
 Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
 `[%phase ...]` annotations; rebuilding keeps pictures and captions aligned.

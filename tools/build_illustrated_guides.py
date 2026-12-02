@@ -472,9 +472,9 @@ def page(c,spec,label,number):
     c.setStrokeColor(colors.HexColor('#d7dfdc'));c.line(36,33,w-36,33)
     if spec['method'] in ('half', 'quarter', 'knight-follow'):
         c.setFont('Helvetica',6.5)
-        c.drawString(36,21,'Development companion | Artwork: Colin M. L. Burnett / python-chess; credits and PGNs in the repository.')
+        c.drawString(36,21,'Method examples, development edition | Artwork: Colin M. L. Burnett / python-chess; credits and PGNs in the repository.')
     else:
-        c.setFont('Helvetica',7.5);c.drawString(36,21,'Development companion')
+        c.setFont('Helvetica',7.5);c.drawString(36,21,'Method examples, development edition')
     c.setFont('Helvetica',7.5)
     c.drawRightString(w-36,21,str(number))
 
@@ -582,9 +582,9 @@ def build(spec):
 
     # Repository reading copy. Its captions and diagrams use the same data as PDF.
     rel='images/'+spec['key']+'/'
-    lines=[f'# {spec["title"]}: an illustrated companion','',spec['subtitle'],'',
+    lines=[f'# {spec["title"]}: method examples','',spec['subtitle'],'',
            f'[Printable PDF](../../../output/pdf/{spec["key"]}-illustrated.pdf) | [Exact playing instructions](../{spec["instruction"]})','',
-           spec.get('edition_note', 'Development companion. These examples explain the existing instructions and add no playing rule.'),'',
+           spec.get('edition_note', 'Development edition. These examples explain the existing instructions and add no playing rule.'),'',
            '## See the plan','',spec['idea'],'',spec['phases'],'',
            '| '+ ' | '.join(x[1] for x in overview)+' |','| --- | --- | --- |',
            '| '+' | '.join(f'![{x[1]}]({rel+x[0]})' for x in overview)+' |',
@@ -660,7 +660,7 @@ def build(spec):
     # Printable copy: fixed grids prevent detached captions or split diagrams.
     pdf_path=PDFS/(spec['key']+'-illustrated.pdf')
     c=canvas.Canvas(str(pdf_path),pagesize=A4,invariant=1)
-    c.setTitle(spec['title']+' - illustrated companion');c.setSubject('Development examples of the playing instructions')
+    c.setTitle(spec['title']+' - method examples');c.setSubject('Development examples of the playing instructions')
     w,h=A4;page_no=1
     page(c,spec,'The plan',page_no)
     paragraph(c,escape(spec['title']),36,h-65,w-72,27,31,bold=True)

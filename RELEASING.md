@@ -95,8 +95,8 @@ name in the changelog and release notes.
      [book editions](decisions/development/project-decisions.md#book-editions-2026-11-20) and on
      [companion PDFs at release only](decisions/development/project-decisions.md#companion-pdfs-at-release-only-2026-12-02)
      govern this.
-   - **Annotated games.** Rebuild the three illustrated companions with their PDF reading
-     copies: `python tools/build_illustrated_guides.py`. The
+   - **Method examples.** Rebuild the method examples of the three methods with their PDF
+     reading copies: `python tools/build_illustrated_guides.py`. The
      [companion notes](docs/methods/illustrated/README.md#rebuild-the-reading-copies) name the
      packages.
 

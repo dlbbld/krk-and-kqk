@@ -1,10 +1,10 @@
-# KQK Knight Follow: an illustrated companion
+# KQK Knight Follow: method examples
 
 Build a cage. Follow at knight distance. Finish.
 
 [Printable PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) | [Exact playing instructions](../kqk-knight-follow-method.md)
 
-Development companion. These examples explain the existing instructions and add no playing rule.
+Development edition. These examples explain the existing instructions and add no playing rule.
 
 ## See the plan
 

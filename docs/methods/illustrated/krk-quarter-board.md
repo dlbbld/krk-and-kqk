@@ -1,10 +1,10 @@
-# KRK quarter-board: an illustrated companion
+# KRK quarter-board: method examples
 
 Connect the pieces. Reduce the rectangle. Prepare mate.
 
 [Printable PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) | [Exact playing instructions](../krk-quarter-board-method.md)
 
-Development companion. These examples explain the existing instructions and add no playing rule.
+Development edition. These examples explain the existing instructions and add no playing rule.
 
 ## See the plan
 

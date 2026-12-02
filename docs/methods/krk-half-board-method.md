@@ -277,8 +277,8 @@ Perform this two-move manoeuvre:
 
 ## Explanations
 
-For guided games and diagrams, see the [island book](illustrated/krk-half-board-method-book.html)
-or the [illustrated companion](illustrated/krk-half-board.md).
+For guided games and diagrams, see the [method book](illustrated/krk-half-board-method-book.html)
+or the [method examples](illustrated/krk-half-board.md).
 
 ### Phase zero: rare corner start
 
