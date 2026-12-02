@@ -1,0 +1,158 @@
+{
+  "note": "AGY result.usage is cumulative within a conversation; per-dispatch contributions are successive differences. Thinking tokens and cache reads are reported separately; do not add them to total_tokens.",
+  "stages": {
+    "preflight": {
+      "dispatch_seconds": 187.55,
+      "provider_tokens": {
+        "input_tokens": 28018,
+        "output_tokens": 9550,
+        "thinking_tokens": 7971,
+        "cache_read_tokens": 90818,
+        "total_tokens": 37568
+      },
+      "dispatches": [
+        "probe",
+        "web-check",
+        "web-guard"
+      ]
+    },
+    "reading": {
+      "dispatch_seconds": 3851.47,
+      "provider_tokens": {
+        "input_tokens": 571891,
+        "output_tokens": 256667,
+        "thinking_tokens": 197173,
+        "cache_read_tokens": 4503335,
+        "total_tokens": 828558
+      },
+      "dispatches": [
+        "reading",
+        "reading-account",
+        "reading-selector",
+        "reading-games"
+      ],
+      "wall_seconds_to_freeze": 3862.57
+    },
+    "blind": {
+      "dispatch_seconds": 261.35,
+      "provider_tokens": {
+        "input_tokens": 22141,
+        "output_tokens": 14549,
+        "thinking_tokens": 6482,
+        "cache_read_tokens": 1083945,
+        "total_tokens": 36690
+      },
+      "dispatches": [
+        "blind-assessment"
+      ],
+      "wall_seconds_to_freeze": 321.22
+    },
+    "comparison": {
+      "dispatch_seconds": 386.76,
+      "provider_tokens": {
+        "input_tokens": 41442,
+        "output_tokens": 23978,
+        "thinking_tokens": 14521,
+        "cache_read_tokens": 1977348,
+        "total_tokens": 65420
+      },
+      "dispatches": [
+        "comparison",
+        "comparison-neon",
+        "comparison-hydrogen"
+      ],
+      "wall_seconds_to_freeze": 566.91
+    }
+  },
+  "per_dispatch": {
+    "probe": {
+      "input_tokens": 16292,
+      "output_tokens": 6603,
+      "thinking_tokens": 5403,
+      "cache_read_tokens": 23234,
+      "total_tokens": 22895
+    },
+    "web-check": {
+      "input_tokens": 6197,
+      "output_tokens": 2101,
+      "thinking_tokens": 1894,
+      "cache_read_tokens": 31064,
+      "total_tokens": 8298
+    },
+    "web-guard": {
+      "input_tokens": 5529,
+      "output_tokens": 846,
+      "thinking_tokens": 674,
+      "cache_read_tokens": 36520,
+      "total_tokens": 6375
+    },
+    "reading": {
+      "input_tokens": 39257,
+      "output_tokens": 81325,
+      "thinking_tokens": 79980,
+      "cache_read_tokens": 153308,
+      "total_tokens": 120582
+    },
+    "reading-account": {
+      "input_tokens": 450832,
+      "output_tokens": 117459,
+      "thinking_tokens": 94691,
+      "cache_read_tokens": 860087,
+      "total_tokens": 568291
+    },
+    "reading-selector": {
+      "input_tokens": 48966,
+      "output_tokens": 33524,
+      "thinking_tokens": 17771,
+      "cache_read_tokens": 1707475,
+      "total_tokens": 82490
+    },
+    "reading-games": {
+      "input_tokens": 32836,
+      "output_tokens": 24359,
+      "thinking_tokens": 4731,
+      "cache_read_tokens": 1782465,
+      "total_tokens": 57195
+    },
+    "blind-assessment": {
+      "input_tokens": 22141,
+      "output_tokens": 14549,
+      "thinking_tokens": 6482,
+      "cache_read_tokens": 1083945,
+      "total_tokens": 36690
+    },
+    "comparison": {
+      "input_tokens": 41442,
+      "output_tokens": 23978,
+      "thinking_tokens": 14521,
+      "cache_read_tokens": 1977348,
+      "total_tokens": 65420
+    },
+    "comparison-neon": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    },
+    "comparison-hydrogen": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "missing_usage": [],
+  "start_utc": "2026-12-01T22:48:57.789094+00:00",
+  "final_freeze_utc": "2026-12-02T00:08:08.490469+00:00",
+  "review_wall_seconds": 4750.7,
+  "setup_and_review_wall_seconds": 5023.49,
+  "review_tokens": {
+    "input_tokens": 635474,
+    "output_tokens": 295194,
+    "thinking_tokens": 218176,
+    "cache_read_tokens": 7564628,
+    "total_tokens": 930668
+  }
+}
