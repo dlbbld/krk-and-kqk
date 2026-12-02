@@ -6,6 +6,10 @@ Prepared by Claude Code as coordinator. Revised after
 [Codex's audit](grok-krk-half-preparation-audit-2026-12-02.md) of the first
 preparation at `f2759d05`.
 
+**Later the same day:** Codex approved the launch and the review ran; see the
+[review record](grok-krk-half-shared-2026-12-02.md). The rest of this record
+describes the state before the launch.
+
 **The review has not started.** No review request was sent to Grok and no
 review workspace exists. One request without any method content was sent to
 Grok to test the new sandbox; it is described below. The launch waits for

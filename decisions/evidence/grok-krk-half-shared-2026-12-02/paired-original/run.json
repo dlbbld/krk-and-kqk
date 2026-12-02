@@ -1,0 +1,35 @@
+{
+  "run": "comparison",
+  "started": "2026-12-02T11:46:10Z",
+  "blind result": "blind-original",
+  "frozen stage": "stage1",
+  "selector file": "selector.py",
+  "selector sha256": "41b0e93ba3eaa8f07fa8d855f53f5ad32acb5edf4e8bd58da16543fab28ee226",
+  "programs sha256": {
+    "review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+    "high_level_review_compare.py": "674763c52d649d6779b4892af435787fa647e34c36d8991b4270ef33b4d0679e"
+  },
+  "piece": "R",
+  "graph": {
+    "sha256": "d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2",
+    "method": "KRK half-board",
+    "source": "443117dacc17f82e"
+  },
+  "inputs sha256": {
+    "in/selector.py": "41b0e93ba3eaa8f07fa8d855f53f5ad32acb5edf4e8bd58da16543fab28ee226",
+    "in/summary.json": "bb3819b22981445cb0309247eefca079f8ae16b5ffd6ac21034cf2dcb814c9e7",
+    "in/per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+    "in/reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536",
+    "in/graph.tsv": "d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2",
+    "programs/review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "programs/review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+    "programs/high_level_review_compare.py": "674763c52d649d6779b4892af435787fa647e34c36d8991b4270ef33b4d0679e"
+  },
+  "python": "3.12.8 python-chess 1.11.1",
+  "paired exit": 0,
+  "by-board exit": 0,
+  "verdict": "ok",
+  "reasons": [],
+  "ended": "2026-12-02T11:46:55Z"
+}

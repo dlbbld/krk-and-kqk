@@ -1,0 +1,31 @@
+{
+  "closed": "2026-12-02T12:30:40Z",
+  "reason": "complete: four stages frozen, intact and past their access gates",
+  "closed by": "the coordinator, by hand, following limit 3 of Codex's re-audit: after_review.py's selection of shared temp entries by owner and age was not used",
+  "cli state archived": [
+    ".grok/sessions",
+    ".grok/memtrace",
+    ".grok/logs"
+  ],
+  "cli state files": 89,
+  "temp entries archived and removed": [
+    "/private/tmp/sessions",
+    "/private/tmp/grok-file-lock-507"
+  ],
+  "temp files": 1,
+  "why these temp entries are this run's": "the account check before stage one listed no reviewer entry in the shared temp folders; /private/tmp/sessions held only the folder named after this run's session id f582668f-d276-4375-b458-7a19e9e05c1a; grok-file-lock-507 is the CLI's own usage lock, created during stage one",
+  "reviewer's own scratch files": "Grok removed its scratch files under /tmp itself in stages one, three and four; none was left",
+  "live workspace before removal": "equal to the stage-four frozen copy, file for file by SHA-256",
+  "removed": [
+    "/Users/reviewer/gate-2026-12-02/grok/krk-half",
+    "/Users/reviewer/coordinator-2026-12-02/krk-half",
+    "/Users/reviewer/.grok/sessions",
+    "/Users/reviewer/.grok/memtrace",
+    "/private/tmp/sessions",
+    "/private/tmp/grok-file-lock-507"
+  ],
+  "log truncated": "/Users/reviewer/.grok/logs/unified.jsonl",
+  "memory clear": "Nothing to clear: no memory files found.",
+  "proxy stopped": true,
+  "kept by the coordinator, not published": "the four raw run streams and the two archives of the CLI state"
+}

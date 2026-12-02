@@ -1,0 +1,64 @@
+{
+  "reviewer": "Grok CLI 1.0.67, model grok-4.7 (reported as grok-4.7-build), effort high",
+  "source": "the end record of each stage's run stream, as copied into the stage launch records",
+  "stages": {
+    "stage1": {
+      "started": "2026-12-02T10:31:29Z",
+      "ended": "2026-12-02T11:41:23Z",
+      "seconds": 4194,
+      "input_tokens": 378020,
+      "output_tokens": 230963,
+      "reasoning_tokens (part of output)": 176539,
+      "cache_read_input_tokens": 6611968,
+      "model_calls": 56,
+      "cost_usd_reported": 5.68718
+    },
+    "stage2": {
+      "started": "2026-12-02T11:42:01Z",
+      "ended": "2026-12-02T11:46:09Z",
+      "seconds": 248,
+      "input_tokens": 20881,
+      "output_tokens": 15279,
+      "reasoning_tokens (part of output)": 9411,
+      "cache_read_input_tokens": 1320448,
+      "model_calls": 11,
+      "cost_usd_reported": 0.79366
+    },
+    "stage3": {
+      "started": "2026-12-02T11:46:56Z",
+      "ended": "2026-12-02T11:55:38Z",
+      "seconds": 522,
+      "input_tokens": 48476,
+      "output_tokens": 29636,
+      "reasoning_tokens (part of output)": 24176,
+      "cache_read_input_tokens": 2407552,
+      "model_calls": 16,
+      "cost_usd_reported": 1.478544
+    },
+    "stage4": {
+      "started": "2026-12-02T11:55:39Z",
+      "ended": "2026-12-02T12:25:54Z",
+      "seconds": 1815,
+      "input_tokens": 209679,
+      "output_tokens": 92808,
+      "reasoning_tokens (part of output)": 59993,
+      "cache_read_input_tokens": 5093888,
+      "model_calls": 40,
+      "cost_usd_reported": 3.642974
+    }
+  },
+  "review total": {
+    "seconds": 6779,
+    "input_tokens": 657056,
+    "output_tokens": 368686,
+    "reasoning_tokens (part of output)": 270119,
+    "cache_read_input_tokens": 15433856,
+    "model_calls": 123,
+    "cost_usd_reported": 11.602358
+  },
+  "first request to stage-four freeze, seconds": 6865,
+  "probe before the review (no method content)": {
+    "total_tokens": 109955,
+    "cache_read_input_tokens": 88704
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "tag": "stage2",
+  "stage": "stage2",
+  "started": "2026-12-02T11:42:01Z",
+  "cwd": "/Users/reviewer/gate-2026-12-02/grok/krk-half",
+  "prompt": "Your first-stage artifacts are saved. Read 02-measure.md in this folder and follow it.",
+  "argv": [
+    "/opt/homebrew/bin/grok",
+    "-m",
+    "grok-4.7",
+    "-p",
+    "Your first-stage artifacts are saved. Read 02-measure.md in this folder and follow it.",
+    "--effort",
+    "high",
+    "--always-approve",
+    "--disable-web-search",
+    "--sandbox",
+    "off",
+    "--tools",
+    "run_terminal_cmd,read_file,write,search_replace,list_dir,grep,todo_write,get_task_output,wait_tasks,kill_task",
+    "--output-format",
+    "streaming-json",
+    "-r",
+    "f582668f-d276-4375-b458-7a19e9e05c1a"
+  ],
+  "outer sandbox profile sha256": "ab4cd01e81db999ff0a32505508cbf5344e4bb99b69e9ca79333aa911e36fda9",
+  "proxy": "127.0.0.1:18443",
+  "proxy allows": [
+    "x.ai",
+    "grok.com"
+  ],
+  "ended": "2026-12-02T11:46:09Z",
+  "exit": 0,
+  "ended normally": true,
+  "usage": {
+    "input_tokens": 20881,
+    "cache_read_input_tokens": 1320448,
+    "cache_creation_input_tokens": 0,
+    "output_tokens": 15279,
+    "reasoning_tokens": 9411,
+    "total_tokens": 1356608
+  },
+  "model usage": {
+    "grok-4.7-build": {
+      "inputTokens": 20881,
+      "outputTokens": 15279,
+      "cacheReadInputTokens": 1320448,
+      "cacheCreationInputTokens": 0,
+      "modelCalls": 11,
+      "costUSD": 0.79366
+    }
+  }
+}

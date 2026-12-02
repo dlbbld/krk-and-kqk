@@ -25,7 +25,7 @@ The other publication requirements remain in force.
 
 | Method | Instruction-first reviews covering the current text |
 | --- | --- |
-| KRK half-board | [Gemini’s instruction-first review](decisions/gemini-krk-half-instruction-first-2026-12-01.md) covers rule 1.2, “Reach the edge,” and the revised 2.R2 and 2.F2 conditions at `3323d740`. A second independent instruction-first review of this wording is due. |
+| KRK half-board | [Gemini’s instruction-first review](decisions/gemini-krk-half-instruction-first-2026-12-01.md) covers rule 1.2, “Reach the edge,” and the revised 2.R2 and 2.F2 conditions at `3323d740`. [Grok’s instruction-first review](decisions/grok-krk-half-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte, with the shared checker: all 175,168 starts and their longest lengths agreed, including the 37-move maximum. Its proposals await Daniel’s decision. |
 | KRK quarter-board | [Gemini’s instruction-first review](decisions/gemini-krk-quarter-shared-2026-12-02.md) covers the revised rule 2.3, its note, phase-two heading and entry, and headings of 1.2 and 2.2 at `65728fab`. A second independent instruction-first review of this wording is due. |
 | KQK Knight Follow | [Gemini’s instruction-first review](decisions/gemini-knight-follow-shared-2026-12-02.md) covers the revised 3.1 and 4.3 at `f82b7022`. All 144,508 starts and their longest lengths agreed, including the 31-move maximum. Daniel closed its wording observations. [Grok’s November 26 review](decisions/grok-kqk-knight-follow-review-2026-11-26.md) predates these edits. A second independent review covering the exact wording remains to be established. |
 
