@@ -35,7 +35,7 @@ def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT)
 
 
-def build(method_key, ref, date):
+def build(method_key, ref, date, *, with_companion=False):
     commit = git('rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
     method = next(m for m in METHODS if m.key == method_key)
     path = 'docs/methods/' + method.source
@@ -50,7 +50,7 @@ def build(method_key, ref, date):
         assert source.replace('\r\n', '\n').encode() == (ROOT / path).read_bytes().replace(b'\r\n', b'\n')
     instructions = instruction_excerpt(source, method)
     prompts = {name: blob('docs/litmus/' + name).decode('utf-8').replace('\r\n', '\n')
-               for name in ('01-implement.md', '02-measure.md', STAGE_FOUR)}
+               for name in ('01-implement.md', '02-measure.md')}
     initial = {'instructions.md': instructions, 'prompt.md': render(prompts['01-implement.md'], method),
                'selector-interface.md': blob(INTERFACE).replace(b'\r\n', b'\n')}
     files = {'01-initial.zip': archive_bytes(initial),
@@ -124,13 +124,6 @@ evidence of human learners.
     source_paths = git('ls-tree', '-r', '--name-only', commit, 'Cargo.toml', 'Cargo.lock', 'src').decode().splitlines()
     source_files = {name: blob(name) for name in source_paths}
     files['03-author-source.zip'] = archive_bytes(source_files)
-    material = committed_material(method_key, commit)
-    written = packet_files(material['packet'], material['method'], material['companion'],
-                           material['images'], material['games'], None, None)
-    assert written['method.md'].count(instructions.split(b'## Definitions', 1)[1]) == 1, (
-        'The method document of stage four must contain the reviewed instructions unchanged')
-    files[STAGE_FOUR] = render(prompts[STAGE_FOUR], method)
-    files['04-written-material.zip'] = archive_bytes(written)
     files['README.md'] = f'''# {method.name}: independent review — {date}
 
 Coordinator guide. Give each reviewer only 01-initial.zip, or its three files:
@@ -194,24 +187,12 @@ exactly those versions for every reviewer of the round.
    03-compare.md and 03-author-source.zip. Keep original findings when
    reconciling differences. Do not infer human usability from machine
    success.
-6. Optional, when Daniel asks for it: the check of the explanations and the
-   companion. It is no part of the qualifying review and changes none of its
-   results. Freeze the reviewer's comparison report first. Then provide
-   {STAGE_FOUR} and 04-written-material.zip, which
-   holds the method document with its explanations and the illustrated
-   companion with its diagrams and games. Retain explanations-review.md,
-   companion-review.md, the access addendum and any replay program, and
-   freeze them. Findings about the companion and the explanations are
-   feedback for those documents; a finding that the explanations settle
-   something the instructions leave open goes to Daniel as a finding about
-   the instructions. A later session of the same reviewer may do this stage,
-   if it receives the frozen artifacts of stages one to three and nothing
-   else.
+   Freeze the reviewer's comparison report and access addendum.
 
 manifest.json identifies the exact committed source, runtime identity, extraction
 boundaries, templates, review programs and input/archive hashes. This
 preparation is development review work, not publication certification. Later
-prompts, author source and the written material of stage four are
+prompts and author source are
 coordinator-only until their stage. Existing review packets remain unchanged.
 '''.encode()
     manifest = {
@@ -231,19 +212,41 @@ coordinator-only until their stage. Existing review packets remain unchanged.
         'file_sha256_raw': {name: sha256(data) for name, data in files.items()},
         'comparison_source_list_git_command': ['git', 'ls-tree', '-r', '--name-only', commit, 'Cargo.toml', 'Cargo.lock', 'src'],
         'comparison_source_sha256_raw': {name: sha256(data) for name, data in source_files.items()},
-        'stage_four': {
-            'status': 'Optional check of the explanations and the companion; no part of the qualifying review.',
-            'source_paths': material['sources'], 'image_folder': material['image_folder'],
-            'sources_sha256_lf': {name: sha256(blob(path).replace(b'\r\n', b'\n'))
-                                  for name, path in material['sources'].items()},
-            'removed_sections': list(material['packet'].removed_sections),
-            'games': sorted(material['games']),
-            'written_material_sha256': {name: sha256(data) for name, data in sorted(written.items())},
-        },
         'hash_convention': 'Instruction/prompt text UTF-8 LF; archives use exact Git blob bytes and deterministic ZIP metadata.',
     }
+    if with_companion:
+        add_companion_stage(method_key, method, commit, instructions, files, manifest)
+        manifest['file_sha256_raw'] = {name: sha256(data) for name, data in files.items()}
     files['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode()
     return initial, files
+
+
+def add_companion_stage(method_key, method, commit, instructions, files, manifest):
+    def blob(path):
+        return git('show', commit + ':' + path)
+
+    request = blob('docs/litmus/' + STAGE_FOUR).decode('utf-8').replace('\r\n', '\n')
+    manifest['templates_sha256_lf'][STAGE_FOUR] = sha256(request.encode())
+    material = committed_material(method_key, commit)
+    written = packet_files(material['packet'], material['method'], material['companion'],
+                           material['images'], material['games'], None, None)
+    assert written['method.md'].count(instructions.split(b'## Definitions', 1)[1]) == 1, (
+        'The method document of stage four must contain the reviewed instructions unchanged')
+    files[STAGE_FOUR] = render(request, method)
+    files['04-written-material.zip'] = archive_bytes(written)
+    manifest['stage_four'] = {
+        'status': 'Optional check of the explanations and the companion; no part of the qualifying review.',
+        'source_paths': material['sources'], 'image_folder': material['image_folder'],
+        'sources_sha256_lf': {name: sha256(blob(path).replace(b'\r\n', b'\n'))
+                              for name, path in material['sources'].items()},
+        'removed_sections': list(material['packet'].removed_sections),
+        'games': sorted(material['games']),
+        'written_material_sha256': {name: sha256(data) for name, data in sorted(written.items())},
+    }
+    files['README.md'] += (
+        f'\nAfter the comparison report is frozen, supply {STAGE_FOUR} and '
+        '04-written-material.zip. Freeze both written assessments and the access addendum.\n'
+    ).encode()
 
 
 def main():
@@ -252,10 +255,12 @@ def main():
     parser.add_argument('--ref', default='HEAD')
     parser.add_argument('--date', required=True, help='Coordinator/client date YYYY-MM-DD')
     parser.add_argument('--output', type=Path, required=True, help='New coordinator directory')
+    parser.add_argument('--with-companion', action='store_true',
+                        help='Include the optional fourth stage when explicitly requested.')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Refusing to overwrite an existing review packet.')
-    _, files = build(args.method, args.ref, args.date)
+    _, files = build(args.method, args.ref, args.date, with_companion=args.with_companion)
     args.output.mkdir(parents=True)
     for name, data in files.items():
         (args.output / name).write_bytes(data)

@@ -63,7 +63,7 @@ a live run. Record the audited version by its hash.
 | 3 Comparison | The paired comparison and the author's source | Explanation of every difference; the author's controller read against its reading | Yes |
 | 4 Explanations and companion | The method document with its explanations, and the illustrated companion | Review of the explanations and of the companion | No; optional |
 
-Each stage is frozen before the next begins.
+Each stage is frozen before the next begins. The default packet ends at stage three.
 
 ### Stage four is optional
 
@@ -73,7 +73,7 @@ do that, and only they count for the
 [publication gate](../publication-readiness.md). The check of the
 explanations and the companion was until then part of the separate
 [high-level review](high-level-review.md). It is valuable but optional, and
-it is run when Daniel asks for it.
+it is run when Daniel asks for it. In that case add `--with-companion` to the staged packet command.
 
 The reviewer uses its frozen selector, so it implements and measures nothing
 twice. With the [request](litmus/04-explanations-and-companion.md) it

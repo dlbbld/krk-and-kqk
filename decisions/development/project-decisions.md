@@ -11,6 +11,13 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Default scope of independent reviews, 2026-12-02
+
+Daniel confirmed that an independent review defaults to the reading, blind
+assessment and source comparison. The default packet and reviewer prompts
+end there. Include the explanations and illustrated companion only on an
+explicit request for the fourth stage.
+
 ## Quarter-board manoeuvre labels, 2026-12-01
 
 Daniel asked for explicit step 1 on the moves that begin the numbered
