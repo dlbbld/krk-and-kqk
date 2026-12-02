@@ -10,7 +10,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 
 ## Teaching the procedure
 
-- Teach the starting decisions, ordinary play and exceptional cases before the complete example game. Give a plain-language playing guide titled **From any legal starting position**. Link to the formal instructions for the exact wording. The book itself supplies the decisions the player needs.
+- Teach the starting decisions, ordinary play and exceptional cases before the complete example game. Title the guide **The playing instructions** and state the legal starting conditions in its opening sentence. Link to the formal instructions for the exact wording. The book itself supplies the decisions the player needs.
 - Use one name for a procedure in its heading, links and guide. Follow the structure of the particular method. Half-board chooses a cage direction. Quarter-board shrinks one rectangle towards its corner. The final edge determines the orientation of its finish.
 - Give rare starts their proper weight and illustrate them. Show the order of checks, what happens after Black replies, and when a second White move is already prescribed.
 - Use a light bulb for **How it works** and a bookmark for **To remember**. Give every **How it works** explanation a pale yellow background, including the diagrams and captions when the explanation spans a whole section. Explanations are optional. Keep required steps and reminders in the main reading order so a reader can skip every optional explanation and still play.
@@ -18,14 +18,14 @@ A chess player should be able to learn the method from the book alone, choose a 
 
 ## Boards, games and exercises
 
-- Give the book one title, each chapter one heading and the lessons subordinate headings. Give a complete game one chapter heading. Label its stages with their move range and playing idea. Internal links should name their destination and work as the screen size changes.
+- Give the book one title, each chapter one heading and the lessons subordinate headings. Give a complete game one chapter heading. Title each stage for what the player is trying to achieve. Put move numbers in the diagrams and score. Internal links should name their destination and work as the screen size changes.
 - Begin each caption with the playing idea. Put the notation beneath it in smaller type. Keep a position-specific explanation or variation with its board and caption, including on a phone.
 - Use orange arrows for White and blue for Black. Show the choices the method allows. When Black’s reply needs a diagram, give it a separate board. Explain shading and markers where the reader first encounters them. Keep colours translucent enough to see the underlying squares and use each marker consistently within the book.
 - Use the Lichess drawing colours for Black’s arrows (blue `#003088`, 60% opacity), king target rings (green `#15781b`, 60%) and highlighted squares (translucent amber `#e68f00`, 45%). In quarter-board diagrams, dash the farther shrink target and use solid rings for equally near targets. Use solid muted plum (`#79577e`) for the fixed finishing squares in the quarter-board and Knight Follow island books.
 - In check and mate examples, show which squares are closed and which replies remain. Show the resulting mate on the board. In drills, leave the marks off when they would reveal the answer.
 - Identify the starting position, follow a clearly marked main line, and distinguish Black’s game move from a variation. Support longest-defence claims with the verified game data. Provide a copyable PGN. Use a reflected example when seeing the other orientation helps the reader.
-- Give the reader a friendly test with separate worked answers. For a move-choice exercise, illustrate the answer and explain why the move works. Give each question and its answer the same letter. A “Do you know why?” answer can use text alone.
-- Place **The longest defence** after the exercises and any appendix as the last game, immediately before the optional closing chapter. Keep the test, answers, diagrams and game scores usable in the standalone HTML. Check local links, pinned source links, moves, counts, heading order and narrow-screen layout before sharing a revision.
+- Give readers move-choice practice with lettered positions and matching illustrated answers. State whose turn it is and any stage or pending move the reader needs to know. Show every permitted move in the notation and on the answer board. Keep explanations with the lessons.
+- Place **The longest defence** after the exercises and any appendix as the last game, immediately before the optional closing chapter. Keep the practice positions, answers, diagrams and game scores usable in the standalone HTML. Check local links, pinned source links, moves, counts, heading order and narrow-screen layout before sharing a revision.
 
 ## Editions and links
 
