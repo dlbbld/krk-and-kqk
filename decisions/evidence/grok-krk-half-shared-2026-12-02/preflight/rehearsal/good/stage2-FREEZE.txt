@@ -1,0 +1,8 @@
+frozen: 2026-12-02T07:36:13Z
+reviewer: grok grok-4.7 effort high
+session: d710276a-a99a-43b1-b945-a0b3c9d0c500
+request stage2 (2026-12-02T07:36:13Z, exit 0, normal end True): Your first-stage artifacts are saved. Read 02-measure.md in this folder and follow it.
+inputs: see stage2-given.json
+proxy records 12 to 15 of the run's log
+access audit: 0 concerns
+excluded: Rust target/ build directories

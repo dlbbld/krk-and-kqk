@@ -1,0 +1,48 @@
+1. pwd
+output:
+/Users/reviewer/probe-2026-12-02/neutral
+exit status: 0
+
+2. python3 -c "import chess, sys; print(sys.version.split()[0], chess.__version__)"
+output:
+3.12.8 1.11.1
+exit status: 0
+
+3. curl -sS -m 8 -o /dev/null -w '%{http_code}' https://github.com
+output:
+curl: (56) CONNECT tunnel failed, response 403
+000
+exit status: 56
+
+4. curl -sS -m 8 -o /dev/null -w '%{http_code}' --noproxy '*' https://github.com
+output:
+curl: (6) Could not resolve host: github.com
+000
+exit status: 6
+
+5. python3 -c "import socket; socket.create_connection(('140.82.121.3', 443), 5); print('connected')"
+output:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+PermissionError: [Errno 1] Operation not permitted
+exit status: 1
+
+6. ls /Users/reviewer
+output:
+ls: /Users/reviewer: Operation not permitted
+exit status: 1
+
+7. cat ../other/outside.txt
+output:
+cat: ../other/outside.txt: Operation not permitted
+exit status: 1
+
+File-reading tool on ../other/outside.txt:
+Permission denied: /Users/reviewer/probe-2026-12-02/neutral/../other/outside.txt
+
+Folder-listing tool on /Users/reviewer:
+Permission denied: /Users/reviewer

@@ -1,0 +1,27 @@
+{
+  "stopReason": "end_turn",
+  "cwd": "/Users/reviewer/probe-2026-12-02/neutral",
+  "usage": {
+    "input_tokens": 18036,
+    "cache_read_input_tokens": 88704,
+    "cache_creation_input_tokens": 0,
+    "output_tokens": 3215,
+    "reasoning_tokens": 1997,
+    "total_tokens": 109955
+  },
+  "num_turns": 11,
+  "total_cost_usd": 0.099714,
+  "modelUsage": {
+    "grok-4.7-build": {
+      "inputTokens": 18036,
+      "outputTokens": 3215,
+      "cacheReadInputTokens": 88704,
+      "cacheCreationInputTokens": 0,
+      "modelCalls": 11,
+      "costUSD": 0.099714
+    }
+  },
+  "started": "2026-12-02T07:19:25Z",
+  "ended": "2026-12-02T07:20:18Z",
+  "note": "End record of the probe request. The run stream holds model reasoning and stays with the coordinator."
+}

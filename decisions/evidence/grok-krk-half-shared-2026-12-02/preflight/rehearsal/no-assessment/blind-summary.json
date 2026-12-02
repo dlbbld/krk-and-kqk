@@ -1,7 +1,7 @@
 {
   "checker": "tools/review_checker.py",
   "checker_sha256": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
-  "selector": "in-blind-original/selector.py",
+  "selector": "in/selector.py",
   "selector_sha256": "b2f75381ee483cb3241e68fe947cd89f230d2136c3e579a0c76f695e1d4f84ad",
   "piece": "R",
   "starts": 175168,
@@ -86,7 +86,7 @@
     "states from which a board can occur a third time": 0
   },
   "seconds": {
-    "walk": 36.7,
-    "total": 43.6
+    "walk": 36.6,
+    "total": 43.3
   }
 }

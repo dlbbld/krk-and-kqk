@@ -1,5 +1,5 @@
 #!/bin/zsh
-# usage: watch_stage.sh <stage>  -- exit when that stage is frozen, the driver ends, or Grok's output and workspace stay unchanged for 45 minutes
+# usage: watch_stage.sh <stage>  -- exit when that stage is frozen, the driver ends, or the reviewer's output and workspace stay unchanged for 45 minutes
 R=/Users/claudecode/review-krk-half-2026-12-02; s=$1; last=""; idle=0
 while true; do
   grep -q "krk-half $s frozen" $R/run_review.log && { echo "FROZEN $s"; tail -3 $R/run_review.log; exit 0; }

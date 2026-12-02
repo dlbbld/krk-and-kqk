@@ -1,7 +1,7 @@
 {
   "program": "tools/review_paired_compare.py",
   "program_sha256": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
-  "selector": "in-blind-original/selector.py",
+  "selector": "in/selector.py",
   "selector_sha256": "b2f75381ee483cb3241e68fe947cd89f230d2136c3e579a0c76f695e1d4f84ad",
   "max_work": 1000000,
   "comparison complete": true,
@@ -48,5 +48,5 @@
     "expected starts": 175168
   },
   "complete equivalence on every paired state": true,
-  "seconds": 49.1
+  "seconds": 49.0
 }
