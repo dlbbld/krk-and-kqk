@@ -1,0 +1,6 @@
+Five games reproduced byte for byte c323758876f06dd5018ad3762ebdf79b5ffc3cae4082f7783f928512be85f61b
+1 CHECKMATE in 7 White moves k7/1Q6/2K5/8/8/8/8/8 b - - 13 7
+2 CHECKMATE in 7 White moves 7k/6Q1/5K2/8/8/8/8/8 b - - 13 7
+3 CHECKMATE in 5 White moves k7/1Q6/2K5/8/8/8/8/8 b - - 9 5
+4 CHECKMATE in 5 White moves 1k6/1Q6/2K5/8/8/8/8/8 b - - 9 5
+5 CHECKMATE in 18 White moves 8/8/8/8/8/5K2/6Q1/6k1 b - - 35 18
