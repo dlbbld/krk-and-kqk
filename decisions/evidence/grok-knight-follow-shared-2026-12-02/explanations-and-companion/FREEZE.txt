@@ -1,0 +1,8 @@
+frozen: 2026-12-02T17:37:24Z
+reviewer: grok grok-4.7 effort high
+session: 013ca5db-dba5-425c-9786-f4cd8cc64bd9
+request stage4 (2026-12-02T16:48:15Z, exit 0, normal end True): Your first three stages are complete. Read 04-explanations-and-companion.md in this folder and follow it.
+inputs: see stage4-given.json
+proxy records 638 to 1177 of the run's log
+access audit: 2 concerns
+excluded: Rust target/ build directories

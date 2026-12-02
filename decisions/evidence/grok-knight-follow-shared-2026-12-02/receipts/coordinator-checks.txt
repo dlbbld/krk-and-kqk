@@ -1,0 +1,115 @@
+Coordinator's checks of Grok's findings, 2 December 2026
+Inputs: paired-original/comparison-states.jsonl (288,280 paired states) and the author's graph b3e333c2...0ca4.
+Target cage, valid quarter cage and knight distance are computed from the definitions of the instructions; legality by python-chess 1.11.1.
+
+== 1. Grok's cited positions and the rule-3.1 concern, on all paired states ==
+states 288280
+selector memories {"('phase', 0)": 144508, "('rule', '3.1')": 22528, "('rule', '4.1')": 888, "('phase', 3)": 27240, "('phase', 2)": 69240, "('rule', '2.1')": 19360, "('rule', '1.1')": 4516}
+target cage present by memory {"('rule', '4.1')": 888, "('phase', 3)": 896, "('phase', 2)": 808, "('phase', 0)": 896}
+memory 3.1 with target cage 0 ; memory 3.1 with Black in a corner 416 ; stalemating selector moves 0
+8/8/8/8/1Q6/8/8/k1K5 w - - 0 1
+    ('rule', '4.1') | Queen(Play { phase: Mate }) | ['c1c2:4.2']
+    ('phase', 3) | Queen(Play { phase: Mate }) | ['c1c2:4.2']
+    ('phase', 2) | Queen(Play { phase: EstablishDistance }) | ['c1c2:4.2']
+    ('phase', 0) | Queen(Play { phase: CornerMate }) | ['b4b2:0.1']
+8/8/8/8/1Q6/8/k1K5/8 w - - 0 1
+    ('rule', '4.1') | Queen(Play { phase: Mate }) | ['c2c3:4.2']
+    ('phase', 3) | Queen(Play { phase: ContinueDistance }) | ['c2c3:4.2']
+    ('phase', 2) | Queen(Play { phase: EstablishDistance }) | ['c2c3:4.2']
+    ('phase', 0) | Queen(Play { phase: Mate }) | ['c2c3:4.2']
+8/8/8/8/8/8/8/k1KQ4 w - - 0 1
+    ('phase', 0) | Queen(Play { phase: BuildCage }) | ['d1h1:1.3']
+8/8/8/8/8/8/8/k1K1Q3 w - - 0 1
+    ('phase', 0) | Queen(Play { phase: BuildCage }) | ['e1b4:1.1']
+8/8/8/8/8/8/8/k1K2Q2 w - - 0 1
+    ('phase', 0) | Queen(Play { phase: BuildCage }) | ['f1b5:1.1']
+k7/3Q4/2K5/8/8/8/8/8 w - - 0 1
+    ('rule', '4.1') | Queen(Play { phase: Mate }) | ['d7b7:4.1']
+    ('phase', 3) | Queen(Play { phase: Mate }) | ['d7b7:4.1']
+    ('phase', 0) | Queen(Play { phase: CornerMate }) | ['d7b7:0.1']
+    ('phase', 2) | Queen(Play { phase: EstablishDistance }) | ['d7b7:4.1']
+8/k7/2K5/8/8/8/8/5Q2 w - - 0 1
+    ('phase', 0) | Queen(Play { phase: BuildCage }) | ['f1b1:1.1', 'f1b5:1.1']
+8/8/8/8/8/5K2/3k4/7Q w - - 0 1
+    ('phase', 0) | Queen(Play { phase: BuildCage }) | ['h1a1:1.4', 'h1h8:1.4']
+7K/5k2/Q7/8/8/8/8/8 w - - 0 1
+    ('phase', 0) | Queen(Play { phase: BuildCage }) | ['a6a1:1.3', 'a6a8:1.3']
+8/5k2/8/8/Q7/8/8/4K3 w - - 0 1
+    ('phase', 2) | Queen(Play { phase: EstablishDistance }) | ['a4a6:2.2', 'a4c6:2.2', 'a4e4:2.2']
+    ('phase', 0) | Queen(Play { phase: EstablishDistance }) | ['a4a6:2.2', 'a4c6:2.2', 'a4e4:2.2']
+8/4Q3/8/8/8/8/8/K6k w - - 0 1
+    ('phase', 2) | Queen(Play { phase: EstablishDistance }) | ['e7e2:2.2', 'e7g5:2.2', 'e7g7:2.2']
+    ('phase', 0) | Queen(Play { phase: EstablishDistance }) | ['e7e2:2.2', 'e7g5:2.2', 'e7g7:2.2']
+8/8/8/8/8/8/6k1/K3Q3 w - - 0 1
+    ('rule', '3.1') | Queen(Play { phase: ReachFinalCage }) | ['e1e3:3.2']
+    ('phase', 3) | Queen(Play { phase: ReachFinalCage }) | ['e1e3:3.2']
+    ('phase', 2) | Queen(Play { phase: EstablishDistance }) | ['e1e3:3.2']
+    ('phase', 0) | Queen(Play { phase: ReachFinalCage }) | ['e1e3:3.2']
+K7/2k5/8/1Q6/8/8/8/8 w - - 0 1
+    ('rule', '3.1') | Queen(Play { phase: ReachFinalCage }) | ['a8a7:3.5']
+    ('phase', 3) | Queen(Play { phase: ReachFinalCage }) | ['a8a7:3.5']
+    ('phase', 2) | Queen(Play { phase: EstablishDistance }) | ['a8a7:3.5']
+    ('phase', 0) | Queen(Play { phase: ReachFinalCage }) | ['a8a7:3.5']
+1k6/8/2K5/1Q6/8/8/8/8 w - - 0 1
+    not among the paired states
+
+== 2. Target cage (text) against the controller's confinement test (geometry::final_squares) ==
+First line: every legal position with White to move. Then: positions with Black to move, queen at knight distance or Black in a corner; columns (case, target, confinement) count.
+legal positions, White to move 144508 both 896 target only 0 confinement only 0
+[]
+[]
+('Black in corner', False, False) 13960 
+('Black in corner', True, True) 448 
+('knight distance', False, False) 18000 
+('knight distance', True, True) 448 
+
+== 3. Grok's count of 2.2 moves from a start onto a lock square ==
+2.2 moves from a start onto a lock that build a target cage, not at knight distance: 4240 one reply: 4240 knight distance after it: 4240 target kept: 4240
+
+== 4. Stage four: the two positions Grok calls confined, and two-square confinement against the target on all legal positions ==
+Ka1 Qg1 kh8 squares Black can walk to: ['h3', 'h4', 'h5', 'h6', 'h7', 'h8'] target False one reply now True
+Kb1 Qb4 ka6 squares Black can walk to: ['a6', 'a7', 'a8'] target False one reply now True
+legal positions, White to move: (target, walk confined to two edge squares) -> {(False, False): 142692, (True, True): 896, (False, True): 920}
+['8/8/8/8/8/8/5Q2/K1k5 w - - 0 1', '8/8/8/8/8/8/5Q2/K2k4 w - - 0 1', '8/8/8/8/8/5Q2/8/K5k1 w - - 0 1', '8/8/8/8/8/5Q2/7k/K7 w - - 0 1', '8/8/1Q6/8/8/k7/8/K7 w - - 0 1', '8/8/1Q6/8/k7/8/8/K7 w - - 0 1']
+
+== 5. Two-square confinements among the reached boards: pair orthogonal or diagonal, and cage state ==
+('diagonal', 'valid cage, no target') 440
+     ('8/k6K/2Q5/8/8/8/8/8 w - - 0 1', ["('rule', '3.1') c6b5:3.4", "('phase', 3) c6b5:3.4"])
+     ('1k6/7K/2Q5/8/8/8/8/8 w - - 0 1', ["('rule', '3.1') c6d7:3.4", "('phase', 3) c6d7:3.4"])
+     ('7K/k7/2Q5/8/8/8/8/8 w - - 0 1', ["('rule', '3.1') c6b5:3.4", "('phase', 3) c6b5:3.4"])
+('orthogonal', 'no valid cage') 480
+     ('5k1K/2Q5/8/8/8/8/8/8 w - - 0 1', ["('phase', 0) c7g3:1.1,c7g7:1.1"])
+     ('4k2K/2Q5/8/8/8/8/8/8 w - - 0 1', ["('phase', 0) c7f4:1.1,c7g3:1.1,c7g7:1.1"])
+     ('7K/8/7k/8/8/6Q1/8/8 w - - 0 1', ["('phase', 0) g3c7:1.1,g3g7:1.1"])
+('orthogonal', 'target') 896
+     ('k7/7K/8/1Q6/8/8/8/8 w - - 0 1', ["('rule', '4.1') h7g6:4.4", "('phase', 3) h7g6:4.4"])
+     ('8/k7/6K1/1Q6/8/8/8/8 w - - 0 1', ["('rule', '4.1') g6f6:4.2", "('phase', 3) g6f6:4.2"])
+     ('k7/8/5K2/1Q6/8/8/8/8 w - - 0 1', ["('rule', '4.1') f6e6:4.2", "('phase', 3) f6e6:4.2"])
+
+== 6. The explanation of rule 3.5, on every reached board where 3.5 is played ==
+Candidate: a square at knight distance from Black's king on a queen line from the queen, with the same quarter cage corner.
+boards where 3.5 is played 920 ; queen not at knight distance there 0
+candidate squares by reason {('diagonal', 'king in the resulting block'): 696, ('diagonal', 'king on the square'): 224}
+696 (('diagonal', 'king in the resulting block'),) ['5k1K/8/6Q1/8/8/8/8/8 w - - 0 1', '7K/5Q2/7k/8/8/8/8/8 w - - 0 1']
+224 (('diagonal', 'king on the square'),) ['6K1/5Q2/7k/8/8/8/8/8 w - - 0 1', '5k2/7K/6Q1/8/8/8/8/8 w - - 0 1']
+
+== 7. Phase-length sentences, on the author's graph: most moves of a kind on one line, number of starts reaching it, one such start ==
+nodes 195148 starts 144508
+phase one moves (1.x) most on one line: (3, 48, '8/8/8/8/6Q1/k7/2K5/8 w - - 0 1')
+1.3 or 1.4 most on one line: (1, 424, '8/8/8/8/8/7Q/2k5/K7 w - - 0 1')
+phase two moves (2.x) most on one line: (3, 20252, '6k1/8/8/8/8/8/8/KQ6 w - - 0 1')
+2.2 moves most on one line: (2, 20252, '6k1/8/8/8/8/8/8/KQ6 w - - 0 1')
+3.5 moves most on one line: (3, 4648, '8/8/8/8/3k4/8/8/K4Q2 w - - 0 1')
+phase four moves most on one line: (6, 67556, '8/8/8/8/8/8/3k4/KQ6 w - - 0 1')
+
+== 8. Longest game, move 21: remaining White moves after each Black reply ==
+Nodes of the author's graph for the three boards (columns: node, id, start, -, longest, board, memory). In the game the memory is ReachFinalCage:
+Kb6 keeps 10, Kc8 keeps 10, Kb8 leaves 8.
+node	3644	1	0	10	8/8/1k6/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: ReachFinalCage })
+node	3653	1	0	8	1k6/8/8/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: EstablishDistance })
+node	3654	1	0	10	2k5/8/8/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: EstablishDistance })
+node	145865	0	0	10	8/8/1k6/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: EstablishDistance })
+node	146221	0	0	8	1k6/8/8/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: ReachFinalCage })
+node	146222	0	0	10	2k5/8/8/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: ReachFinalCage })
+node	146337	0	0	10	8/8/1k6/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: ContinueDistance })
+node	146364	0	0	8	1k6/8/8/3Q4/8/8/8/1K6 w - - 0 1	Queen(Play { phase: ContinueDistance })

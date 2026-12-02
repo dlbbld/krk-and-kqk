@@ -8,6 +8,10 @@ included the optional fourth stage on the explanations and the companion, as
 in the two rook reviews of the same day, and told Daniel so before the
 launch.
 
+**Later the same day:** the review ran; see the
+[review record](grok-knight-follow-shared-2026-12-02.md). The rest of this record
+describes the state before the launch.
+
 It is the second independent instruction-first review of this wording;
 [Gemini's](gemini-knight-follow-shared-2026-12-02.md) is the first.
 

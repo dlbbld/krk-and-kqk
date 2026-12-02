@@ -1,0 +1,14 @@
+events: 875 {'text': 422, 'thought': 397, 'tool_call_update': 28, 'tool_call': 11, 'available_commands': 9, 'usage': 7, 'end': 1}
+WEB ADDRESSES IN THE STREAM
+  none
+PATHS IN THE STREAM
+  3 /Users/reviewer/.grok/sessions/…
+  47 <workspace>
+HOSTS AT THE PROXY
+  4 allowed api.x.ai
+  6 allowed cli-chat-proxy.grok.com
+  20 allowed grok.com
+  65 refused api.mixpanel.com
+  2 refused coordinator-check.invalid
+CONCERNS
+  none
