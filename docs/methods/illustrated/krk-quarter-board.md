@@ -139,7 +139,7 @@ Black replies **10... Ke1**.
 
 ![KRK quarter-board, game 1, move 11; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-rank-11.svg)
 
-The kings share a file with one square between them. Move our king back to d3, onto the rook's file, still guarding it. Black must move away and allow further shrinking.
+The kings share a file with one square between them. Move our king back to d3, onto the rook's file, still guarding it. Black's only legal reply leaves the shared file, which allows further shrinking. The king move is not a check.
 
 Black replies **11... Kf1**.
 
@@ -327,7 +327,7 @@ Black replies **10... Ka5**.
 
 ![KRK quarter-board, game 2, move 11; White to move](images/krk-quarter-board/krk-quarter-illustrated-complete-file-11.svg)
 
-The kings share a rank with one square between them. Move our king back to c4, onto the rook's rank, still guarding it. Black must move away and allow further shrinking.
+The kings share a rank with one square between them. Move our king back to c4, onto the rook's rank, still guarding it. Black's only legal reply leaves the shared rank, which allows further shrinking. The king move is not a check.
 
 Black replies **11... Ka6**.
 
@@ -429,6 +429,30 @@ Black's king is in the corner and the kings are in opposition on the a-file. The
 
 [Annotated PGN](../examples/krk-quarter-illustrated-c1-mate.pgn)
 
+### 1.1: the rare corner start mate with the kings sharing a file
+
+White king a3, rook a5; Black king a1. White to move.
+
+![1.1: the rare corner start mate with the kings sharing a file; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-file-01.svg)
+
+Black's king is in the corner and the kings are in opposition on the a-file. The rook is on the kings' file, so the three-move manoeuvre applies. The kings are on file a, so move the rook to file c. Black has only one reply.
+
+**Complete line:** 1. Rc5 Kb1 2. Rc6 Ka1 3. Rc1# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-c1-file.pgn)
+
+### 1.1: the single mating move with the kings sharing a rank
+
+White king c1, rook e4; Black king a1. White to move.
+
+![1.1: the single mating move with the kings sharing a rank; White to move](images/krk-quarter-board/krk-quarter-illustrated-c1-rank-mate-01.svg)
+
+Black's king is in the corner and the kings are in opposition on rank 1. The rook is not on rank 1 or rank 2, so the three-move manoeuvre is not needed: move the rook onto Black's file. That is checkmate.
+
+**Complete line:** 1. Ra4# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-c1-rank-mate.pgn)
+
 ### 2.1: the rare corner start mate after connection
 
 White king a3, rook b2; Black king a1. White to move.
@@ -476,6 +500,30 @@ The rook on b5 already bounds a 35-square valid cage at h1. Rb4 connects it to o
 **Complete line:** 1. Rb5+ Kc2 2. Rb4 Kd3 3. Kb3 Kd2 4. Rc4 Ke3 5. Kc3 Ke2 6. Rd4 Ke3 7. Kc4 Ke2 8. Rd3 Kf1 9. Kd4 Ke1 10. Ke3 Kf1 11. Rd2 Ke1 12. Kd3 Kf1 13. Re2 Kg1 14. Ke3 Kf1 15. Kf3 Kg1 16. Rf2 Kh1 17. Kg3 Kg1 18. Rf3 Kh1 19. Rf1# 1-0
 
 [Annotated PGN](../examples/krk-quarter-illustrated-rank.pgn)
+
+### 3.3: the other approach move, along the file
+
+White king c5, rook d4; Black king e2. White to move.
+
+![3.3: the other approach move, along the file; White to move](images/krk-quarter-board/krk-quarter-illustrated-approach-rank-01.svg)
+
+This is the position before move 6 of the complete rank game. The rook cannot shrink, and our king is two king steps from both king shrink targets, d3 and e4. That game plays Kd5. This game plays the other permitted move: Kc4, along the king's file onto the rook's rank. The rook stays guarded.
+
+**Complete line:** 1. Kc4 Ke1 2. Rd3 Ke2 3. Kc3 Ke1 4. Rd2 Kf1 5. Kd3 Ke1 6. Ke3 Kf1 7. Re2 Kg1 8. Rf2 Kh1 9. Kf3 Kg1 10. Kg3 Kh1 11. Rf1# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-approach-rank.pgn)
+
+### 4.R4: the diagonal king step
+
+White king f2, rook e2; Black king c1. White to move.
+
+![4.R4: the diagonal king step; White to move](images/krk-quarter-board/krk-quarter-illustrated-diagonal-01.svg)
+
+The pieces are connected and Black is confined to ranks 1 and 2: a one-rank quarter cage with corner a1. Its rook cage lock square is c2 and its king cage lock square is b3. The rook cannot shrink while guarded. Our king is not on rank 3, the lock square's rank, but it is on the rook's rank. Move it diagonally to e3, the square that guards the rook and is outside the valid quarter cage.
+
+**Complete line:** 1. Ke3 Kb1 2. Rd2 Ka1 3. Kd3 Kb1 4. Rc2 Ka1 5. Kc3 Kb1 6. Kb3 Ka1 7. Rc1# 1-0
+
+[Annotated PGN](../examples/krk-quarter-illustrated-diagonal.pgn)
 
 ### 5.R1: mate at once, one-rank quarter cage
 

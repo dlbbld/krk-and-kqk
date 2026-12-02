@@ -12,9 +12,9 @@ at `65728fab`. Coordinator: Claude Code.
 written from the isolated instructions, mates from all 175,168 legal starts
 and agrees with the author's program on every paired state. Its reading
 records ties and gaps that the wording would allow; none occurs in play. The
-fourth stage found one companion comment that names the wrong phase. No
-change to the playing instructions, the explanations or the companion is
-adopted here; the proposals are listed for Daniel's decision.
+fourth stage found one companion comment that names the wrong phase. The
+playing instructions are unchanged. Daniel had the comments on the companion
+taken up on 2 December; the table below gives the status of each proposal.
 
 ## Independent result
 
@@ -123,25 +123,32 @@ Grok names. In the fourth, the program permits both `Kc4` and `Kd5` under
 | The other 3.3 move is named and not played on. | Rank game, move 6: `Kc4` instead of `Kd5` |
 | The stalemate after connecting too early is a sentence, not a diagram. | After `Re2 Ka1`, `Rb2` stalemates |
 
-## Proposals awaiting Daniel's decision
+## Proposals and Daniel's decision
 
-None is adopted.
+**Decision of 2 December 2026:** Daniel asked for all of Grok's comments on
+the companion to be taken up. The playing instructions are unchanged. Q2
+concerns the method document's explanations and stays open.
 
-1. **Playing instructions.** Grok proposes no sentence. Its points ask, in
-   effect, for the empty and tied cases of the starred rules to be stated.
-2. **Q1.** "After Black replies the cage is already one rank, so phase three
-   does not begin. Phase four plays Kd2."
-3. **Q2.** Method document: "On different turns the king or the rook moves,
-   according to the first rule that supplies a move."
-4. **Q3.** "Black's only legal move is off the shared line. The king move is
-   not check."
-5. **Q4.** "Move the king diagonally to c3, next to the rook and outside the
-   cage."
-6. **Q5.** "The king is on neither the lock's rank nor the rook's rank. Step
-   one square along the d-file onto the rook's rank."
-7. **Coverage.** The five requests above.
+| Proposal | Status |
+| --- | --- |
+| Playing instructions: state the empty and tied cases of the starred rules. | Not adopted; no such case occurs in play. |
+| Q1: game `b4`, move 2. | Done, in the words of game `b3`: "It is a one-rank quarter cage, so after Black replies phase three is skipped." |
+| Q2: "Either piece may move" in the method document. | Open. |
+| Q3: "Black must move away" at move 11 of both main games. | Done: "Black's only legal reply leaves the shared file, which allows further shrinking. The king move is not a check." The file game says "shared rank". |
+| Q4: game `b4`, move 4. | Done: "Our king is now on the rook's rank. Move it diagonally to c3, the square that guards the rook and is outside the valid quarter cage." |
+| Q5: game `b4`, move 3, "shares neither rank". | Done: "Our king on d1 is on neither the lock square's rank nor the rook's rank, so it steps one square along the d-file to d2, onto the rook's rank." |
+| Coverage: the diagonal bullet of 4.R4. | Done: a short entry case with a diagram, Kf2, Re2 against Kc1, 7 White moves. |
+| Coverage: the three-move manoeuvre of 1.1, kings sharing a file. | Done: Ka3, Ra5 against Ka1, 3 White moves. |
+| Coverage: the immediate mate of 1.1, kings sharing a rank. | Done: Kc1, Re4 against Ka1, `Ra4#`. |
+| Coverage: the other 3.3 move played on. | Done: from the position before move 6 of the rank game, `Kc4` and on to mate in 11 White moves. |
+| Coverage: a diagram of the stalemate after connecting too early. | Not done. The companion states it in words; the builder draws only moves of the method. |
 
-Q2 concerns the method document. The others concern the companion.
+The four new games are lines of the author's graph. The companion check
+replays all 59 illustrated games of the three methods against the production
+program: every move is permitted and every rule label matches.
+[Companion](../docs/methods/illustrated/krk-quarter-board.md) ·
+[New games](../docs/methods/examples) ·
+[Builder](../tools/build_illustrated_guides.py)
 
 ## Player burden
 

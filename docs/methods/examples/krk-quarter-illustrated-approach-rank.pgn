@@ -1,0 +1,36 @@
+[Event "Quarter-board: 3.3, the approach along the file onto the rook's rank"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/2K5/3R4/8/4k3/8 w - - 0 1"]
+[SetUp "1"]
+[Source "443117dacc17f82e"]
+[SourceCommit "970a2904ed1a5c958729d3f1aa303e47f374c2d4"]
+[WhiteMoveCount "11"]
+[RulesCovered "3.1 3.3 4.R1 4.R2 4.R4 5.R1"]
+
+1. Kc4
+{ [%rule 3.3] [%phase 3] This is the position before move 6 of the complete rank game. The rook cannot shrink, and our king is two king steps from both king shrink targets, d3 and e4. That game plays Kd5. This game plays the other permitted move: Kc4, along the king's file onto the rook's rank. The rook stays guarded. }
+1... Ke1 2. Rd3
+{ [%rule 3.1] [%phase 3] Our king now guards d3. Shrink with the rook: the valid cage goes from 20 to 15 squares and keeps its corner h1. It still has three ranks, so continue with 3.1 after the reply. }
+2... Ke2 3. Kc3
+{ [%rule 3.3] [%phase 3] The king shrink targets are now d2 and e3, and our king is again two king steps from both. Approach along the king's file onto the rook's rank. Kd4, along its rank onto the rook's file, is also permitted. }
+3... Ke1 4. Rd2
+{ [%rule 3.1] [%phase 3] Our king guards d2. Shrink with the rook from 15 to 10 squares. The cage now occupies only ranks 1 and 2: a one-rank quarter cage. Fix the rook cage lock square f2 and the king cage lock square g3 for this h1 cage. After the reply, phase four begins. }
+4... Kf1 5. Kd3
+{ [%rule 4.R4] [%phase 4] The rook cannot shrink while guarded, and the kings do not share a file. Our king is on rank 3, the rank of its lock square g3. Step one square along that rank towards g3. }
+5... Ke1 6. Ke3
+{ [%rule 4.R4] [%phase 4] The guarded square e2 would put the rook on Black's file and leave no cage. Step along rank 3 again, to e3. }
+6... Kf1 7. Re2
+{ [%rule 4.R1] [%phase 4] Our king guards e2 and f2. On f2 the rook would stand on Black's file and leave no cage, so move it to e2: the valid cage shrinks from ten to eight squares. }
+7... Kg1 8. Rf2
+{ [%rule 4.R1] [%phase 4] The rook reaches its cage lock square f2, guarded by our king. The valid cage has six squares. }
+8... Kh1 9. Kf3
+{ [%rule 4.R4] [%phase 4] The rook is on its lock square, but our king cannot yet reach g3. Step along rank 3 to f3. }
+9... Kg1 10. Kg3
+{ [%rule 4.R2] [%phase 4] The rook is on the rook cage lock square. Move our king onto the king cage lock square g3; this builds the target cage. Continue with the mating rules. }
+10... Kh1 11. Rf1#
+{ [%rule 5.R1] [%phase 5] Black is in the quarter cage's corner. Move the rook onto Black's king's rank: checkmate. }
+1-0

@@ -34,7 +34,7 @@
 9... Ka6 10. Rb4
 { [%rule 3.2(2)] [%phase 3] Step the rook from c4 to b4. The cage now occupies only files a and b, so enter file finishing. Fix the rook cage lock square b6 and king cage lock square c7 for this a8 cage. }
 10... Ka5 11. Kc4
-{ [%rule 4.F3] [%phase 4] The kings share a rank with one square between them. Move our king back to c4, onto the rook's rank, still guarding it. Black must move away and allow further shrinking. }
+{ [%rule 4.F3] [%phase 4] The kings share a rank with one square between them. Move our king back to c4, onto the rook's rank, still guarding it. Black's only legal reply leaves the shared rank, which allows further shrinking. The king move is not a check. }
 11... Ka6 12. Rb5
 { [%rule 4.F1] [%phase 4] The rook cannot yet reach its cage lock square b6 while guarded. Move it to b5, the guarded destination that makes the smallest valid cage with the same corner. }
 12... Ka7 13. Kc5
