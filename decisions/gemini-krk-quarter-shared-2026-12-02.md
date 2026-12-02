@@ -14,6 +14,16 @@ The revised 2.3 sentence reproduced all 2,392 reached board/move pairs for that 
 
 The original stage-three report contains a tentative archive hash immediately before a correction. The verified SHA-256 of the supplied source archive is `184b9bf84f6495747848a2059f5dabdcba467738574098b22e3025222ba5e27f`. The reviewer’s files are preserved verbatim. [Source archive](evidence/gemini-krk-quarter-shared-2026-12-01/prompts/03-author-source.zip)
 
+## Possible improvements
+
+Daniel considered Gemini’s three wording observations on 2 December 2026. He accepted them as optional reading notes. The current instructions stand. None calls for a correction or delays the next review.
+
+- **3.4, moving into opposition.** A note could reassure the player that the king still guards the rook. In all 240 reached board/move pairs where the king enters opposition under 3.4, it ends next to the rook. Adding a separate guard check to the instruction would give the player unnecessary work.
+- **4.R4 and 4.F4, moving towards the king cage lock square.** A note could explain that whenever play reaches either rule, the king still has ground to cover. If 4.R2 or 4.F2 moves the king onto its lock square, play continues in phase five after Black’s reply. Across all 260 reached board/move pairs for each of 4.R4 and 4.F4, the king started off its lock square.
+- **Rare corner start mate, step 1.** In both A (kings sharing a file) and B (kings sharing a rank), the conditional branch determines whether step 1 prepares a waiting move or delivers mate immediately. If a reader needs a clearer reference, “the three-move line” and “the immediate mate” identify the branches without changing their step numbers.
+
+The counts above come from the frozen [reached positions and move labels](evidence/gemini-krk-quarter-shared-2026-12-01/blind-original/reached.tsv.gz). They count distinct board/move pairs.
+
 ## Independent result
 
 | Check | Observed |
