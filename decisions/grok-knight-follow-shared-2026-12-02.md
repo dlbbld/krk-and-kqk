@@ -15,7 +15,8 @@ records one stalemating move that rule 3.1 would name under a resume point
 play never produces. In the fourth stage Grok reports two contradictions in
 the explanations; the coordinator's checks confirm neither as stated and
 leave one wording question. The playing instructions, the method document
-and the companion are unchanged. The proposals are open for Daniel.
+and the companion are unchanged. Daniel decided on 2 December to keep the
+wording.
 
 ## Independent result
 
@@ -160,14 +161,16 @@ keeps the target cage and leaves the queen off knight distance, and a
 starred rule with two moves or none. The second and third do not occur in
 play.
 
-## Proposals
+## Proposals and Daniel's decision
 
-None is adopted. The coordinator changed no wording.
+**Decision of 2 December 2026:** asked whether Grok's two wording proposals
+for the explanations should be taken up, Daniel answered "No, keep wording".
+None is adopted, and no wording is changed.
 
 | Proposal | Where | Status |
 | --- | --- | --- |
-| Say that the follow continues until the queen stands on a queen cage lock square of the cage; Black is then confined to two neighbouring edge squares. | Plan of play in the method document; opening paragraph of the companion | Open. Grok's two counterexamples do not hold; the diagonal pair is the remaining question. |
-| Replace the cause given for 3.5 by the companion's sentence: no other knight-distance square the queen can reach keeps a valid quarter cage with the same corner. | Explanation of phase three in the method document | Open. The present sentence is true on all 920 boards; it uses two undefined terms. |
+| Say that the follow continues until the queen stands on a queen cage lock square of the cage; Black is then confined to two neighbouring edge squares. | Plan of play in the method document; opening paragraph of the companion | Not adopted; Daniel keeps the wording. Grok's two counterexamples do not hold; within a valid quarter cage the sentence describes exactly the target cages when the two squares share a side. |
+| Replace the cause given for 3.5 by the companion's sentence: no other knight-distance square the queen can reach keeps a valid quarter cage with the same corner. | Explanation of phase three in the method document | Not adopted; Daniel keeps the wording. The present sentence is true on all 920 boards. |
 | State the empty and tied cases of the starred rules, and the resume at 3.1 with a target cage present. | Playing instructions | Not proposed by Grok as wording; recorded as a finding. No such case occurs in play. |
 
 ## Player burden
