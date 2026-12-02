@@ -1,7 +1,8 @@
-"""High-level review: the packet hides the measured figures, and the comparison
-finds every kind of difference. Neither needs a build or an AI run.
+"""Independent AI review: the comparison by board finds every kind of difference,
+and the written material of the optional fourth stage holds the method document
+and the companion without program or project records. Neither needs a build or
+an AI run.
 """
-import dataclasses
 import io
 from pathlib import Path
 import re
@@ -107,9 +108,7 @@ class Comparison(unittest.TestCase):
             compare.read_reached(io.StringIO(REACHED.replace('c1c2:1.1', 'c1c2')))
 
 
-class KrkHalfPacket(unittest.TestCase):
-    MEASURED = {'starts': 175168, 'mating_starts': 175168, 'maximum': 37, 'mean': '18.143610705'}
-
+class KrkHalfMaterial(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.packet = prepare.PACKETS[0]
@@ -119,17 +118,15 @@ class KrkHalfPacket(unittest.TestCase):
                       for path in (ROOT / 'docs/methods/illustrated/images/krk-half-board').iterdir()}
         cls.games = {path.name: path.read_bytes()
                      for path in (ROOT / 'docs/methods/examples').glob('krk-half-illustrated-*')}
-        cls.prompt = (ROOT / 'docs/litmus/high-level.md').read_text(encoding='utf-8')
 
     def build(self, method=None, companion=None, images=None):
         return prepare.packet_files(self.packet, method or self.method, companion or self.companion,
-                                    self.images if images is None else images, self.games, self.prompt,
-                                    self.MEASURED)
+                                    self.images if images is None else images, self.games)
 
-    def test_the_packet_has_the_written_material_and_nothing_else(self):
+    def test_the_material_is_the_written_material_and_nothing_else(self):
         files = self.build()
         text = {name for name in files if not name.endswith('.svg')}
-        self.assertEqual(text, {'prompt.md', 'method.md', 'companion/companion.md'}
+        self.assertEqual(text, {'method.md', 'companion/companion.md'}
                          | {'companion/games/' + name for name in self.games})
         self.assertEqual({name for name in files if name.endswith('.svg')},
                          {'companion/images/' + name for name in self.images
@@ -143,33 +140,10 @@ class KrkHalfPacket(unittest.TestCase):
     def test_measurements_and_program_are_removed(self):
         text = self.build()['method.md'].decode()
         for removed in ('### Measurements and source status', '### Implementation and verification',
-                        '175,168', 'cargo', '18.14', 'decisions/'):
+                        'cargo', 'decisions/'):
             self.assertNotIn(removed, text)
         self.assertIn('### The rules in detail, with examples', text)
         self.assertIn('The direction for phase two is chosen', text)
-
-    def test_a_measured_figure_anywhere_is_refused(self):
-        for figure in ('175,168', '175168', '37', '18.1436', '47', '31', '16.7705'):
-            with self.assertRaises(ValueError, msg=figure):
-                self.build(companion=self.companion + f'\nThe method needs {figure} moves.\n')
-            with self.assertRaises(ValueError, msg=figure):
-                self.build(method=self.method.replace('## Plan of play', f'## Plan of play\n\n{figure} moves.', 1))
-        self.build(companion=self.companion + '\nThis game takes 13 moves; see move 3.7 and 137.\n')
-
-    def test_a_provenance_hash_in_a_game_is_not_taken_for_a_figure(self):
-        name = sorted(self.games)[0]
-
-        def build(change):
-            games = dict(self.games, **{name: change(self.games[name])})
-            return prepare.packet_files(self.packet, self.method, self.companion, self.images, games,
-                                        self.prompt, self.MEASURED)
-        # A source identity or commit may contain the digits of a figure.
-        build(lambda game: game + b'\n[Source "37070183f472de43"]\n[SourceCommit "93b68adf37af47ca31"]\n')
-        # The same digits in a caption or in another header are still refused.
-        for text in (b'\n{ Mate follows after 37 moves. }\n', b'\n[WhiteMoveCount "37"]\n',
-                     b'\n[Source "37 moves"]\n'):
-            with self.assertRaises(ValueError, msg=text):
-                build(lambda game: game + text)
 
     def test_a_changed_document_structure_is_refused(self):
         with self.assertRaises(ValueError):
@@ -177,7 +151,7 @@ class KrkHalfPacket(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.build(method=self.method + '\n### Measurements and source status\n')
 
-    def test_every_link_stays_inside_the_packet(self):
+    def test_every_link_stays_inside_the_material(self):
         files = self.build()
         self.assertNotIn('](../../', files['method.md'].decode() + files['companion/companion.md'].decode())
         with self.assertRaises(ValueError):
@@ -188,14 +162,9 @@ class KrkHalfPacket(unittest.TestCase):
             self.build(method=self.method.replace('](#trap-mate-in-rank-play-2r5)', '](#missing)', 1))
 
 
-class LongestDefenceAllowance(unittest.TestCase):
-    """The companion's longest defence stays in the packet (Daniel, 2026-11-17)."""
-    MEASURED = {'krk-half': {'starts': 175168, 'mating_starts': 175168, 'maximum': 37,
-                             'mean': '18.143610705'},
-                'kqk-knight-follow': {'starts': 144508, 'mating_starts': 144508, 'maximum': 31,
-                                      'mean': '14.381792012'},
-                'krk-quarter': {'starts': 175168, 'mating_starts': 175168, 'maximum': 36,
-                                'mean': '24.908864633'}}
+class StageFourMaterial(unittest.TestCase):
+    """What the reviewer receives for the optional fourth stage, for each of the three methods."""
+    STARTS = {'krk-half': '175,168', 'kqk-knight-follow': '144,508', 'krk-quarter': '175,168'}
 
     def sources(self, key):
         packet = next(p for p in prepare.PACKETS if p.key == key)
@@ -206,92 +175,33 @@ class LongestDefenceAllowance(unittest.TestCase):
             images={path.name: path.read_bytes()
                     for path in (ROOT / 'docs/methods/illustrated/images' / packet.companion).iterdir()},
             games={path.name: path.read_bytes()
-                   for path in (ROOT / 'docs/methods/examples').glob(packet.games + '*')},
-            prompt=(ROOT / 'docs/litmus/high-level.md').read_text(encoding='utf-8'), measured=self.MEASURED[key])
+                   for path in (ROOT / 'docs/methods/examples').glob(packet.games + '*')})
 
-    def test_the_packets_build_with_the_longest_defence(self):
-        for key in self.MEASURED:
+    def test_the_material_builds_with_the_longest_defence_and_without_request(self):
+        for key in self.STARTS:
             source = self.sources(key)
             files = prepare.packet_files(**source)
-            self.assertIn('companion/games/' + source['packet'].longest, files, key)
-            self.assertIn(prepare.LONGEST_HEADING, files['companion/companion.md'].decode(), key)
+            self.assertNotIn('prompt.md', files, key)
+            self.assertIn(f"companion/games/{source['packet'].games}longest.pgn", files, key)
+            self.assertIn('## The longest defence', files['companion/companion.md'].decode(), key)
 
-    def test_the_maximum_elsewhere_is_still_refused(self):
-        for key, measured in self.MEASURED.items():
+    def test_no_figure_is_hidden_but_program_and_outside_links_are_refused(self):
+        # The reviewer of stage four has its own measurement: a figure is not refused,
+        # but the program and the project records stay out, and links stay inside.
+        for key, starts in self.STARTS.items():
             source = self.sources(key)
-            # The companion ends with its sources section, outside the longest defence.
-            source['companion_source'] += f"\nThe method needs {measured['maximum']} moves.\n"
-            with self.assertRaises(ValueError, msg=key):
-                prepare.packet_files(**source)
-            source = self.sources(key)
-            other = sorted(name for name in source['games'] if name != source['packet'].longest)[0]
-            source['games'][other] += f"\n{{ Mate follows after {measured['maximum']} moves. }}\n".encode()
-            with self.assertRaises(ValueError, msg=key):
-                prepare.packet_files(**source)
-
-    def test_provenance_fields_may_contain_the_digits_of_a_hidden_figure(self):
-        # A commit hash or source identity is not a move count. On 2026-11-30
-        # and 2026-12-01 real values with 33 and 36 between hex letters were
-        # refused in the quarter-board companion's source line.
-        for key, measured in self.MEASURED.items():
-            digits = str(measured['maximum'])
-            commit = 'a' * 18 + digits + 'b' * 20
-            identity = 'd' * 7 + digits + 'c' * 7
-            line = (f'\nProduction source commit: `{commit}`. '
-                    f'Runtime source identity: `{identity}`.\n')
-            source = self.sources(key)
-            source['companion_source'] += line
-            files = prepare.packet_files(**source)
-            self.assertIn(line.encode(), files['companion/companion.md'], key)
-            # The same text outside the two fields is still refused.
-            for prose in (f'\nSee `{commit}`.\n', f'\nSource identity: `{identity}`.\n',
-                          f'\nProduction source commit: `{digits}`. It took {digits} moves.\n'):
-                source = self.sources(key)
-                source['companion_source'] += prose
-                with self.assertRaises(ValueError, msg=(key, prose)):
-                    prepare.packet_files(**source)
-
-    def test_knight_follow_hides_the_corner_count_and_omits_retired_images(self):
-        source = self.sources('kqk-knight-follow')
-        source['images']['retired.svg'] = b'<svg/>'
-        files = prepare.packet_files(**source)
-        self.assertNotIn(b'192', files['method.md'])
-        self.assertNotIn('companion/images/retired.svg', files)
-        self.assertIn('companion/images/kqk-knight-follow-illustrated-corner-mate-01.svg', files)
-        source['games'][source['packet'].longest] += b'\n{ The corner mate applies to 192 starts. }\n'
-        with self.assertRaisesRegex(ValueError, '192'):
-            prepare.packet_files(**source)
-
-    def test_starts_and_mean_stay_hidden_in_the_longest_defence(self):
-        for key, measured in self.MEASURED.items():
-            for figure in (f"{measured['starts']:,}", str(measured['starts']), measured['mean'][:5]):
-                source = self.sources(key)
-                source['companion_source'] = source['companion_source'].replace(
-                    prepare.LONGEST_HEADING, prepare.LONGEST_HEADING + ' ' + figure, 1)
-                with self.assertRaises(ValueError, msg=(key, figure)):
-                    prepare.packet_files(**source)
-                source = self.sources(key)
-                source['games'][source['packet'].longest] += f'\n{{ {figure} }}\n'.encode()
-                with self.assertRaises(ValueError, msg=(key, figure)):
-                    prepare.packet_files(**source)
-
-    def test_stage_four_of_an_instruction_first_review_gets_the_same_material_without_request(self):
-        """Without request and measurement: the same files, no prompt, and no figure is hidden."""
-        for key in self.MEASURED:
-            source = self.sources(key)
-            packet = prepare.packet_files(**source)
-            stage_four = prepare.packet_files(**{**source, 'prompt': None, 'measured': None})
-            self.assertNotIn('prompt.md', stage_four, key)
-            self.assertEqual(stage_four, {name: data for name, data in packet.items() if name != 'prompt.md'}, key)
-            # The reviewer of stage four has its own measurement: a figure is no longer refused,
-            # but the program and the project records stay out, and links stay inside.
-            starts = f"{self.MEASURED[key]['starts']:,}"
-            shown = {**source, 'prompt': None, 'measured': None,
-                     'companion_source': source['companion_source'] + f'\nAll {starts} starts mate.\n'}
+            shown = {**source, 'companion_source': source['companion_source'] + f'\nAll {starts} starts mate.\n'}
             self.assertIn(starts.encode(), prepare.packet_files(**shown)['companion/companion.md'], key)
             for addition in ('\nRun `krk_daniel --half`.\n', '\n![board](images/elsewhere/a.svg)\n'):
                 with self.subTest(key=key, addition=addition), self.assertRaises(ValueError):
                     prepare.packet_files(**{**shown, 'companion_source': source['companion_source'] + addition})
+
+    def test_knight_follow_omits_retired_images(self):
+        source = self.sources('kqk-knight-follow')
+        source['images']['retired.svg'] = b'<svg/>'
+        files = prepare.packet_files(**source)
+        self.assertNotIn('companion/images/retired.svg', files)
+        self.assertIn('companion/images/kqk-knight-follow-illustrated-corner-mate-01.svg', files)
 
     def test_the_stage_four_request_names_no_measuring_work_and_keeps_the_review_frozen(self):
         request = (ROOT / 'docs/litmus/04-explanations-and-companion.md').read_text(encoding='utf-8')
@@ -301,13 +211,6 @@ class LongestDefenceAllowance(unittest.TestCase):
             self.assertIn(required, request)
         for figure in ('175,168', '144,508'):
             self.assertNotIn(figure, request)
-
-    def test_a_method_without_the_section_has_no_allowance(self):
-        # All three companions show the longest defence since 2026-11-18.
-        half = dataclasses.replace(prepare.PACKETS[0], longest='')
-        self.assertEqual(prepare.split_longest(half, 'companion/companion.md',
-                                               prepare.LONGEST_HEADING + '\n37\n'),
-                         (prepare.LONGEST_HEADING + '\n37\n', ''))
 
 
 if __name__ == '__main__':

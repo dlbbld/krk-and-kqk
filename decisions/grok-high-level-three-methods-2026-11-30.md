@@ -6,7 +6,7 @@ Runtime source identity `893b5879864c4c90` for all three.
 
 All three independent implementations mated from every legal White-to-move start. The coordinator found exact agreement with each author graph for the starting moves, the longest mating length at each start, the moves on reached boards and the rule numbers. Grok reported that the definitions and playing instructions alone decided every move in all three methods. It found four sentences in the instructions that leave a case unstated; none of these cases occurs in play. Its other findings concern explanations, captions and coverage in the companions. The playing instructions and the program keep their reviewed text and behaviour.
 
-This is the project's high-level development review. It is not one of the two qualifying reviews of the publication gate. [Procedure](../docs/high-level-review.md)
+This is the project's high-level development review. It is not one of the two qualifying reviews of the publication gate. Procedure
 
 ## Results
 

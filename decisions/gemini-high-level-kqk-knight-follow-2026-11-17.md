@@ -9,7 +9,7 @@ Daniel requested this third-method review after completing KRK quarter-board
 and instructed the coordinator to continue without pausing. Candidate:
 `4f07431614626b80a3bd819192c200878bca63a2`, on `codex/post-0.7.0`.
 Runtime source identity: `f22ca3c8c77ccf8d`.
-This follows the [high-level review procedure](../docs/high-level-review.md),
+This follows the high-level review procedure,
 not the instruction-first publication gate.
 
 ## Frozen inputs and boundary

@@ -11,6 +11,31 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## One name for the review and no high-level procedure, 2026-12-02
+
+After Grok's reviews of the three methods with the shared checker, Daniel
+decided:
+
+1. The separate high-level review procedure is removed: its description
+   `docs/high-level-review.md`, its request `docs/litmus/high-level.md` and
+   the packet command of `tools/prepare_high_level_review.py` with its check
+   for hidden figures. The last versions are at commit `b10efc2d`:
+   [procedure](https://github.com/dlbbld/krk-and-kqk/blob/b10efc2d/docs/high-level-review.md),
+   [request](https://github.com/dlbbld/krk-and-kqk/blob/b10efc2d/docs/litmus/high-level.md) and
+   [builder](https://github.com/dlbbld/krk-and-kqk/blob/b10efc2d/tools/prepare_high_level_review.py).
+2. There is again only one review, and it is called the independent AI
+   review. The words "high-level" and "low-level" are no longer used for
+   reviews. Dated records of earlier high-level reviews keep their names.
+3. The scripts that run a reviewer on the iMac move from the coordinator's
+   own folders into `tools/review_coordinator/`, with one settings file per
+   review.
+
+`tools/prepare_high_level_review.py` keeps what the optional fourth stage
+needs, the written material of a method, and
+`tools/high_level_review_compare.py` is unchanged: the comparison by board
+of every review uses it. The written material of the three methods is the
+same, byte for byte, before and after the change.
+
 ## Default scope of independent reviews, 2026-12-02
 
 Daniel confirmed that an independent review defaults to the reading, blind
@@ -871,9 +896,10 @@ measured figure. It implements the method, plays every permitted game with
 every permitted move, and its figures and result files must match the
 author's. It also checks the companion for correctness and for coverage of
 the method's main aspects, and reports where the instructions alone were not
-enough. The [procedure](../../docs/high-level-review.md) has the details. It is a
-development check; the publication gate's two qualifying reviews stay
-instruction-first.
+enough. It was a
+development check; the publication gate's two qualifying reviews stayed
+instruction-first. Daniel
+[removed the procedure on 2026-12-02](#one-name-for-the-review-and-no-high-level-procedure-2026-12-02).
 
 ## Numeric rule numbering
 

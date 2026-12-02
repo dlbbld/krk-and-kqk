@@ -67,18 +67,17 @@ Each stage is frozen before the next begins. The default packet ends at stage th
 
 ### Stage four is optional
 
-Daniel decided on 2026-12-01 to have one review instead of two levels. The
-independent AI review checks the playing instructions; stages one to three
-do that, and only they count for the
+There is one review, the independent AI review (Daniel, 2026-12-01 and
+2026-12-02). It checks the playing instructions; stages one to three do
+that, and only they count for the
 [publication gate](../publication-readiness.md). The check of the
-explanations and the companion was until then part of the separate
-[high-level review](high-level-review.md). It is valuable but optional, and
-it is run when Daniel asks for it. In that case add `--with-companion` to the staged packet command.
+explanations and the companion is valuable but optional, and it is run when
+Daniel asks for it. In that case add `--with-companion` to the staged packet command.
 
 The reviewer uses its frozen selector, so it implements and measures nothing
 twice. With the [request](litmus/04-explanations-and-companion.md) it
 receives the method document with its explanations and the illustrated
-companion with its diagrams and games, in the form of the high-level packet:
+companion with its diagrams and games:
 the sections that report measurements and implementation are removed, and
 links to project records become plain words. No figure is hidden, because
 this reviewer has its own measurement and has seen the author's program.
@@ -156,6 +155,14 @@ Record the hashes of the checker and the comparison program before full
 execution. Save per-start results and exact sums, original logs and resource
 failures. Coordinator execution or metadata completion must be labelled as
 such, separately from the reviewer's assessment.
+
+## Running Grok reviews on the iMac
+
+The scripts that give Grok each stage, run both programs on its frozen
+selector, freeze the stages and close the run are in
+[tools/review_coordinator](../tools/review_coordinator/README.md), with one
+settings file per review. The supervision and isolation requirements above
+apply to Grok as well.
 
 ## Prepare the three packets
 

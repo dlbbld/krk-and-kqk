@@ -1,0 +1,11 @@
+(version 1)
+; System sandbox for the coordinator's programs when they load the reviewer's selector.
+; The selector is code the reviewer wrote. It gets no network, reads nothing in a home folder but this
+; run's folder, and writes nothing but the result folder.
+(allow default)
+(deny network*)
+(deny file-read* (subpath "/Users") (subpath "/Volumes") (subpath "/private/tmp") (subpath "/private/var/tmp"))
+(allow file-read-metadata (literal "/Users") (literal "/Users/reviewer") (literal (param "PARENT")))
+(allow file-read* (subpath (param "RUN")))
+(deny file-write*)
+(allow file-write* (subpath (param "OUT")) (subpath "/dev"))

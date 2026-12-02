@@ -1,7 +1,7 @@
 # Grok high-level reviews of 2026-11-15 and 2026-11-17
 
 Three high-level reviews as described in
-[docs/high-level-review.md](../docs/high-level-review.md): development
+docs/high-level-review.md: development
 checks in which the reviewer has the whole method document and the
 illustrated companion, but no program, test or measured figure. They are
 **not** qualifying reviews of the publication gate. Coordinator: Claude Code.

@@ -2,6 +2,15 @@
 
 ## Unreleased development work
 
+- Independent AI review, 2026-12-02: Daniel removed the separate high-level
+  review procedure with its request and its packet command. There is one
+  review again, called the independent AI review; the optional fourth stage
+  checks the explanations and the companion. Dated records of earlier
+  high-level reviews keep their names. The scripts that run a reviewer on
+  the iMac are now in `tools/review_coordinator/`, with one settings file per
+  review. The release procedure gains a step to rebuild the companion PDFs.
+  No playing instruction, method program or review program changed
+  ([decision](decisions/development/project-decisions.md#one-name-for-the-review-and-no-high-level-procedure-2026-12-02)).
 - Fixed the remaining shared-checker findings and added the printed first
   step to quarter-board manoeuvre labels 3.2, 5.R2 and 5.F2. The new
   runtime source identity is `443117dacc17f82e`. All three methods retain
@@ -408,7 +417,7 @@ It is not cleared for scientific publication and creates no archival deposit.
   illustrated companion with the measured figures removed, plays every
   permitted game and checks the companion; a program compares its result
   files with the author's graph. Packet builder, comparison and
-  [procedure](docs/high-level-review.md) added, with a packet for KRK
+  procedure added, with a packet for KRK
   half-board. It does not count towards the publication gate.
 - KRK half-board companion, 2026-11-15: the first caption of each of the
   four mate-trap games now names all three Black replies to the check. The

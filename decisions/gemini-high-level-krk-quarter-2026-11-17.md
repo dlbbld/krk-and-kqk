@@ -9,7 +9,7 @@ continued with the approved Flash High fallback after quota exhaustion.
 Daniel requested this review on 2026-11-17 after the quick integration check
 of the accepted Grok follow-ups. Candidate: `d27452c` on
 `codex/post-0.7.0`; runtime source identity: `f22ca3c8c77ccf8d`.
-This follows the [high-level procedure](../docs/high-level-review.md), not
+This follows the high-level procedure, not
 the instruction-first publication gate. The source instructions are frozen
 for this run; later edits, if any, require a separately identified candidate.
 

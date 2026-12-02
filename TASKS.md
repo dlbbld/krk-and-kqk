@@ -1,9 +1,5 @@
 # Remaining work
 
-## Review procedure
-
-- [ ] Using the [measured quarter-board review](decisions/gemini-krk-quarter-shared-2026-12-02.md), decide whether to remove the separate [high-level review](docs/high-level-review.md): its procedure, its request `docs/litmus/high-level.md` and the packet command of `tools/prepare_high_level_review.py`. The optional fourth stage needs the builder's written material and `tools/high_level_review_compare.py`. If the instruction-first review is not about as short as estimated, the high-level review keeps its use as the fast development check.
-
 ## Article candidate
 
 - [ ] Decide the three points on the explanations of the KRK half-board method document from [Grok’s review](decisions/grok-krk-half-shared-2026-12-02.md): the sentence “After each preparation, play resumes at 1.1”, the duplicated 1.1 example and phase zero in the plan of play. Grok reproduced the method from the same instruction excerpt that [Gemini reviewed at 3323d740](decisions/gemini-krk-half-instruction-first-2026-12-01.md), with complete equivalence on all 175,168 starts. Its comments on the companion are taken up; the playing instructions are unchanged.

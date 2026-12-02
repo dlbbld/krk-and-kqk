@@ -6,7 +6,7 @@ Daniel requested pulling the active branch, preparing the packet and starting
 this review on the Windows notebook on 2026-11-16. The fast-forward pull reached
 candidate `8d74408` on `codex/post-0.7.0`. No method changes are part of this run.
 
-This follows the [high-level review procedure](../docs/high-level-review.md).
+This follows the high-level review procedure.
 It includes explanations and the illustrated companion and does not count as
 an instruction-first publication review.
 

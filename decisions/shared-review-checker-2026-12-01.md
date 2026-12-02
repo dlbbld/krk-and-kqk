@@ -38,7 +38,7 @@ measuring and comparing machinery. Daniel decided after the pilot below:
    is frozen; otherwise the review could no longer show that the
    instructions stand alone.
 
-The separate [high-level review](../docs/high-level-review.md) is no longer
+The separate high-level review is no longer
 run as a routine second review. Its procedure and builder stay until the
 first live run with the shared checker has been timed. The saving below is an
 estimate from past runs; if the instruction-first review does not become

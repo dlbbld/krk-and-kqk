@@ -5,7 +5,7 @@ Candidate runtime source `c2ae5cb5aed561e8`
 
 Gemini 4 Argon High (`gemini-4-argon-high`, explicit high effort) independently
 derived a move selector for the [written method](../docs/methods/kqk-knight-follow-method.md).
-This is the [high-level development review](../docs/high-level-review.md).
+This is the high-level development review.
 The separate instruction-only review for this candidate remains pending.
 
 ## Inputs and isolation

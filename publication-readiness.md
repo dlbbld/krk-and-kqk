@@ -23,11 +23,11 @@ The other publication requirements remain in force.
 
 ## Review coverage through 1 December 2026
 
-| Method | Instruction-first reviews covering the current text |
+| Method | Independent AI reviews covering the current text |
 | --- | --- |
-| KRK half-board | [Gemini’s instruction-first review](decisions/gemini-krk-half-instruction-first-2026-12-01.md) covers rule 1.2, “Reach the edge,” and the revised 2.R2 and 2.F2 conditions at `3323d740`. [Grok’s instruction-first review](decisions/grok-krk-half-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte, with the shared checker: all 175,168 starts and their longest lengths agreed, including the 37-move maximum. Its comments on the companion are taken up; three points on the explanations are open. |
-| KRK quarter-board | [Gemini’s instruction-first review](decisions/gemini-krk-quarter-shared-2026-12-02.md) covers the revised rule 2.3, its note, phase-two heading and entry, and headings of 1.2 and 2.2 at `65728fab`. [Grok’s instruction-first review](decisions/grok-krk-quarter-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte: all 175,168 starts and their longest lengths agreed, including the 36-move maximum. Its comments on the companion are taken up; one point on the explanations is open. |
-| KQK Knight Follow | [Gemini’s instruction-first review](decisions/gemini-knight-follow-shared-2026-12-02.md) covers the revised 3.1 and 4.3 at `f82b7022`. All 144,508 starts and their longest lengths agreed, including the 31-move maximum. Daniel closed its wording observations. [Grok’s instruction-first review](decisions/grok-knight-follow-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte: all 144,508 starts and their longest lengths agreed, including the 31-move maximum. Daniel kept the wording of the explanations against its two proposals. |
+| KRK half-board | [Gemini’s independent AI review](decisions/gemini-krk-half-instruction-first-2026-12-01.md) covers rule 1.2, “Reach the edge,” and the revised 2.R2 and 2.F2 conditions at `3323d740`. [Grok’s independent AI review](decisions/grok-krk-half-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte, with the shared checker: all 175,168 starts and their longest lengths agreed, including the 37-move maximum. Its comments on the companion are taken up; three points on the explanations are open. |
+| KRK quarter-board | [Gemini’s independent AI review](decisions/gemini-krk-quarter-shared-2026-12-02.md) covers the revised rule 2.3, its note, phase-two heading and entry, and headings of 1.2 and 2.2 at `65728fab`. [Grok’s independent AI review](decisions/grok-krk-quarter-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte: all 175,168 starts and their longest lengths agreed, including the 36-move maximum. Its comments on the companion are taken up; one point on the explanations is open. |
+| KQK Knight Follow | [Gemini’s independent AI review](decisions/gemini-knight-follow-shared-2026-12-02.md) covers the revised 3.1 and 4.3 at `f82b7022`. All 144,508 starts and their longest lengths agreed, including the 31-move maximum. Daniel closed its wording observations. [Grok’s independent AI review](decisions/grok-knight-follow-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte: all 144,508 starts and their longest lengths agreed, including the 31-move maximum. Daniel kept the wording of the explanations against its two proposals. |
 
 The [dated review history](decisions/development/publication-review-history.md) identifies earlier Knight Follow versions and the changes that affected their coverage. Check the exact final candidate against the technical and authorship requirements below before recording a readiness decision.
 
@@ -82,28 +82,23 @@ references/dependencies when cleaning up. No cleanup is requested yet. Freezing
 inputs and findings during an active round remains required; it is not a
 requirement to retain every superseded round indefinitely.
 
-### High-level review: a development check, not a qualifying review
+### One independent AI review
 
-On 2026-11-15 Daniel added a second, faster level of independent AI review
-for use during development. The reviewer receives the whole method document
-and the illustrated companion, without program, tests or measured figures;
-implements the method; plays every permitted game; and returns result files
-that a program compares with the author's graph. It also checks the
-companion. The [procedure](docs/high-level-review.md) describes it.
+There is one review, the independent AI review. It checks the playing
+instructions, and that is what this gate requires. Its
+[procedure](docs/instruction-litmus-test.md) has three stages, each frozen
+before the next: the reading, the blind result and the comparison with the
+author's source. A check of the explanations and the companion is an
+optional fourth stage, after the three stages are frozen. It is valuable, it
+is not required here, and its absence leaves no gap in this gate. The
+reviewer must not receive explanations or companion before the comparison
+stage is frozen.
 
-Because the reviewer sees explanations and examples, this review cannot show
-that the instructions stand alone. It does not count as one of the two
-independent reviews required here, and it does not replace the isolated
-instruction-first procedure below.
-
-On 2026-12-01 Daniel decided to have one review instead of two levels. The
-independent AI review checks the playing instructions, and that is what this
-gate requires. The check of the explanations and the companion is an
-optional fourth stage of the instruction-first review, after its three
-stages are frozen. It is valuable, it is not required here, and its absence
-leaves no gap in this gate. The reviewer must not receive explanations or
-companion before the comparison stage is frozen. The separate high-level
-review is no longer run as a routine second review.
+From 2026-11-15 to 2026-12-02 the project also had a faster second level,
+the high-level review, in which the reviewer received the explanations and
+the companion from the start. It never counted for this gate. Daniel decided
+on 2026-12-01 to have one review and removed the separate procedure on
+2026-12-02; its dated records keep the name.
 
 ### Review without implementation knowledge
 

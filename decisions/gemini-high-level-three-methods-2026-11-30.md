@@ -8,7 +8,7 @@ All three independent implementations mated from every legal White-to-move start
 
 ## Results
 
-Longest lengths count White moves including mate. Each legal start has equal weight in the mean. The graph comparison unions the choices across remembered states of each reached White board. It does not establish state-by-state identity. Each companion already discloses a longest defence. The means, start counts, program and graph were withheld. This is the project's high-level development review. [Procedure](../docs/high-level-review.md)
+Longest lengths count White moves including mate. Each legal start has equal weight in the mean. The graph comparison unions the choices across remembered states of each reached White board. It does not establish state-by-state identity. Each companion already discloses a longest defence. The means, start counts, program and graph were withheld. This is the project's high-level development review. Procedure
 
 | Method | Starts mating / examined | Reached boards | Distinct board–move pairs | Maximum | Mean longest length |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -229,7 +229,7 @@ def add_companion_stage(method_key, method, commit, instructions, files, manifes
     manifest['templates_sha256_lf'][STAGE_FOUR] = sha256(request.encode())
     material = committed_material(method_key, commit)
     written = packet_files(material['packet'], material['method'], material['companion'],
-                           material['images'], material['games'], None, None)
+                           material['images'], material['games'])
     assert written['method.md'].count(instructions.split(b'## Definitions', 1)[1]) == 1, (
         'The method document of stage four must contain the reviewed instructions unchanged')
     files[STAGE_FOUR] = render(request, method)
