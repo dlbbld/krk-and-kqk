@@ -24,6 +24,12 @@ writes the hash of the settings file to its log.
 
 [settings/](settings) holds the files of the three reviews of 2026-12-02.
 For a new review, copy one, change every entry and commit it before the run.
+The three programs are `review_checker.py`, `review_paired_compare.py` and
+`review_board_compare.py`. Until 2026-12-02 the third was
+`high_level_review_compare.py`. The three files here name it so, as it ran,
+and the driver of today refuses them at its first check. They record those
+runs; the driver at commit `77b2cf94` verifies the three complete runs from
+them. In a copy for a new review, give the third program its present name.
 
 ## Commands
 
@@ -85,15 +91,17 @@ The limits still hold:
    folders by owner and time. Check that list before it removes anything,
    or close by hand.
 
-The move changed three things: the settings come from a file and no longer
+The move changed four things: the settings come from a file and no longer
 from a module of the review's folder, every entry point takes that file as
-its first argument, and the waiting script is Python and reads the same
-file. Nothing else differs from the
+its first argument, the waiting script is Python and reads the same file,
+and the comparison by board is called `review_board_compare.py`. Nothing
+else differs from the
 [scripts of the three runs](../../decisions/evidence/grok-krk-half-shared-2026-12-02/coordinator),
 which were the same for all three.
-After the move the controls pass, and the driver verified the three complete
-runs of 2026-12-02 again from their settings files: every freeze intact,
-every access gate passed, no request sent. By the project's rule that Claude
+After the move the controls pass. Before the comparison by board was
+renamed, the driver verified the three complete runs of 2026-12-02 again
+from their settings files: every freeze intact, every access gate passed, no
+request sent. By the project's rule that Claude
 Code and Codex check each other's review programs, Codex checks this version
 before the next live run.
 

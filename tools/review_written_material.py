@@ -9,8 +9,9 @@ records become plain words. No figure is hidden: that reviewer has its own
 measurement and has seen the author's program.
 
 tools/prepare_independent_review.py calls this module for `--with-companion`.
-There is no command here. Until 2026-12-02 the module also built the packet
-of the separate high-level review, which Daniel removed on that day.
+There is no command here. Until 2026-12-02 the module was
+tools/prepare_high_level_review.py and also built the packet of the separate
+high-level review, which Daniel removed on that day.
 """
 from dataclasses import dataclass
 from pathlib import Path

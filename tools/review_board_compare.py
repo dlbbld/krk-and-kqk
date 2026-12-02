@@ -1,7 +1,8 @@
-"""Compare a high-level review's result files with the author's method graph.
+"""Compare a review's result files, by board, with the author's method graph.
 
-The reviewer never sees the author's code or figures. It writes two files
-from its own implementation:
+The two files come from the reviewer's reading alone, without the author's
+code or figures. In an independent AI review tools/review_checker.py writes
+them from the reviewer's frozen selector:
 
   per-start.tsv   FEN <tab> L <tab> moves
       one line per legal starting position; L is the longest permitted

@@ -11,8 +11,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-import high_level_review_compare as compare  # noqa: E402
-import prepare_high_level_review as prepare  # noqa: E402
+import review_board_compare as compare  # noqa: E402
+import review_written_material as prepare  # noqa: E402
 
 # Two starts. From the first, White has two permitted moves: one mates at
 # once, the other leads to the second start, which mates in one.

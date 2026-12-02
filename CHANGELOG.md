@@ -8,8 +8,11 @@
   checks the explanations and the companion. Dated records of earlier
   high-level reviews keep their names. The scripts that run a reviewer on
   the iMac are now in `tools/review_coordinator/`, with one settings file per
-  review. The release procedure gains a step to rebuild the companion PDFs.
-  No playing instruction, method program or review program changed
+  review. `tools/prepare_high_level_review.py` is now
+  `tools/review_written_material.py`, and `tools/high_level_review_compare.py`
+  is now `tools/review_board_compare.py` with a new description and the same
+  code. The release procedure gains a step to rebuild the companion PDFs.
+  No playing instruction and no method program changed
   ([decision](decisions/development/project-decisions.md#one-name-for-the-review-and-no-high-level-procedure-2026-12-02)).
 - Fixed the remaining shared-checker findings and added the printed first
   step to quarter-board manoeuvre labels 3.2, 5.R2 and 5.F2. The new

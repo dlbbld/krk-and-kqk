@@ -20,6 +20,10 @@ class ReviewCoordinator(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout[-2000:] + done.stderr[-2000:])
         self.assertRegex(done.stdout, r'\d+ controls passed, 0 failed')
 
+    # The comparison by board was tools/high_level_review_compare.py until 2026-12-02;
+    # the settings of the reviews run before that day name it so.
+    BOARD_COMPARE = ('review_board_compare.py', 'high_level_review_compare.py')
+
     def test_every_settings_file_loads_and_pins_three_programs(self):
         sys.path.insert(0, str(FOLDER))
         try:
@@ -31,8 +35,10 @@ class ReviewCoordinator(unittest.TestCase):
         for path in files:
             settings, digest = config.load(path)
             self.assertEqual(len(digest), 64, path.name)
-            self.assertEqual(set(settings.program_sha256), {'review_checker.py', 'review_paired_compare.py',
-                                                            'high_level_review_compare.py'}, path.name)
+            programs = set(settings.program_sha256)
+            self.assertEqual(len(programs), 3, path.name)
+            self.assertLessEqual({'review_checker.py', 'review_paired_compare.py'}, programs, path.name)
+            self.assertEqual(len(programs & set(self.BOARD_COMPARE)), 1, path.name)
             self.assertIn(settings.piece, ('R', 'Q'), path.name)
             self.assertTrue(settings.workspace.startswith('/Users/reviewer/'), path.name)
 

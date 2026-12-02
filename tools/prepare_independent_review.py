@@ -19,7 +19,7 @@ import subprocess
 
 from make_instruction_litmus import METHODS, ROOT, archive_bytes, instruction_excerpt, render, sha256
 from method_tools import SOURCE_FILES, source_digest
-from prepare_high_level_review import committed_material, packet_files
+from review_written_material import committed_material, packet_files
 
 COMPARISON = {
     'krk-half': ('src/krk/half.rs', 'krk_daniel --half'),
@@ -41,7 +41,7 @@ def build(method_key, ref, date, *, with_companion=False):
     path = 'docs/methods/' + method.source
     blob = lambda name: git('show', commit + ':' + name)
     for name in ('tools/prepare_independent_review.py', 'tools/make_instruction_litmus.py', 'tools/method_tools.py',
-                 'tools/prepare_high_level_review.py', 'tools/high_level_review_compare.py',
+                 'tools/review_written_material.py', 'tools/review_board_compare.py',
                  INTERFACE, *REVIEW_TOOLS):
         assert blob(name).replace(b'\r\n', b'\n') == (ROOT / name).read_bytes().replace(b'\r\n', b'\n'), (
             'Use the exact committed builder and dependencies for this packet', name)
@@ -181,7 +181,7 @@ exactly those versions for every reviewer of the round.
    stop and record the program error. If pairing exits 2, record the reason in paired.json, retain any partial traces
    and stop. A work limit is inconclusive. Continue only with exit 0 or 1
    and a result that records a completed comparison. Then run:
-   python tools/high_level_review_compare.py --graph <graph> --per-start <blind-result>/per-start.tsv --reached <blind-result>/reached.tsv --output by-board.json
+   python tools/review_board_compare.py --graph <graph> --per-start <blind-result>/per-start.tsv --reached <blind-result>/reached.tsv --output by-board.json
    Freeze the results. Only then copy paired.json, differences.jsonl and
    by-board.json into the reviewer's workspace as comparison/ and provide
    03-compare.md and 03-author-source.zip. Keep original findings when

@@ -36,11 +36,17 @@ decided:
    own folders into `tools/review_coordinator/`, with one settings file per
    review.
 
-`tools/prepare_high_level_review.py` keeps what the optional fourth stage
-needs, the written material of a method, and
-`tools/high_level_review_compare.py` is unchanged: the comparison by board
-of every review uses it. The written material of the three methods is the
-same, byte for byte, before and after the change.
+4. The two tools that carried the old name are renamed.
+   `tools/prepare_high_level_review.py` is now
+   `tools/review_written_material.py` and keeps what the optional fourth
+   stage needs, the written material of a method.
+   `tools/high_level_review_compare.py` is now
+   `tools/review_board_compare.py`, the comparison by board of every review;
+   only its description changed. Dated records name both files as they were
+   called at the time.
+
+The written material of the three methods is the same, byte for byte, before
+and after the change.
 
 ## Default scope of independent reviews, 2026-12-02
 

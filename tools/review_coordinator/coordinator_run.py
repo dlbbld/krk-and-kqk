@@ -21,7 +21,7 @@ import gates
 from account import ENV, PYTHON, reviewer
 
 HERE = Path(__file__).resolve().parent
-PROGRAMS = ('review_checker.py', 'review_paired_compare.py', 'high_level_review_compare.py')
+PROGRAMS = ('review_checker.py', 'review_paired_compare.py', 'review_board_compare.py')
 
 
 def now():
@@ -183,7 +183,7 @@ def compare(cfg, blind_name, name):
         '--blind-summary', 'in/summary.json', '--output', 'out/paired.json', '--states', 'out/comparison-states.jsonl',
         '--differences', 'out/differences.jsonl'], staging / 'paired-stdout.txt', staging / 'paired-stderr.txt')
     record['by-board exit'] = sandboxed(cfg, [
-        'programs/high_level_review_compare.py', '--graph', 'in/graph.tsv', '--per-start', 'in/per-start.tsv',
+        'programs/review_board_compare.py', '--graph', 'in/graph.tsv', '--per-start', 'in/per-start.tsv',
         '--reached', 'in/reached.tsv', '--output', 'out/by-board.json'], staging / 'by-board-stdout.txt', staging / 'by-board-stderr.txt')
     changed = inputs_unchanged(cfg, hashes)
     account.snapshot(f'{cfg.run_folder}/out', staging)
