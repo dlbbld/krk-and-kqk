@@ -1,0 +1,10 @@
+{
+  "provider_reset_utc": "2026-12-02T03:45:24.473606+00:00",
+  "resume_no_earlier_than_utc": "2026-12-02T03:45:36.473606+00:00",
+  "scope": "final comparison assessment",
+  "model_order": [
+    "Carbon High",
+    "Neon High",
+    "Hydrogen High"
+  ]
+}

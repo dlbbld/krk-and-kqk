@@ -1,0 +1,23 @@
+{
+  "label": "comparison",
+  "kind": "review",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-01T23:59:53.669561+00:00",
+  "ended": "2026-12-02T00:06:15.089617+00:00",
+  "elapsed_seconds": 381.42,
+  "exit": 3,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "90263550-361e-47e4-a528-9c91bd7e2574",
+  "status": "ERROR",
+  "usage": {
+    "input_tokens": 635474,
+    "output_tokens": 295194,
+    "thinking_tokens": 218176,
+    "cache_read_tokens": 7564628,
+    "total_tokens": 930668
+  },
+  "duration_seconds": 4634.325878517,
+  "num_turns": 6,
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 3h39m9s."
+}
