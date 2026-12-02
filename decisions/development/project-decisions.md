@@ -18,6 +18,13 @@ notebook screen and the PDF print layout. He dropped the phone-layout
 requirement from development and author read-throughs. Review the standalone
 HTML during development and generate the PDFs during release preparation.
 
+Daniel requested a conventional vertical table of contents at the beginning
+of each book. Its chapter links and all other cross-references within a book
+stay internal in HTML and PDF. Links to external project documents and game
+files use the same absolute GitHub URLs in both formats. The books for
+1.0.0 use the named tag in the HTML so the PDFs inherit those destinations.
+The tag links become live when the release tag is published.
+
 ## Practice in the quarter-board and Knight Follow method books, 2026-12-02
 
 Daniel asked for exercises grouped by the decisions the player learns, with
@@ -408,6 +415,10 @@ of checking advances in one optional lesson.
 Daniel approved a single chapter heading for the complete game, with smaller
 subheadings that give the move range and playing idea. Use the same hierarchy
 in the file-play appendix so the reader can follow one game across its stages.
+
+On 2026-12-03 Daniel confirmed the current convention for the three books.
+Use the playing goal as each game stage's title. Give move numbers in the
+diagrams and score. This supersedes the earlier move ranges in subheadings.
 
 Use the same name for a procedure in the book’s headings and in the text
 that points readers to it. In *Before the first move*, the names are

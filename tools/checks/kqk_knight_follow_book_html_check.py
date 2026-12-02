@@ -122,7 +122,12 @@ print('== game scores')
 scores = [html.unescape(pre) for pre in re.findall(r'<pre>(.*?)</pre>', text, re.S)]
 longest_link = re.search(r'<a id="longest" href="([^"]+\.pgn)">', text)
 if longest_link:
-    score_path = Path(sys.argv[1]).parent / html.unescape(longest_link.group(1))
+    score_href = html.unescape(longest_link.group(1))
+    release_prefix = 'https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/'
+    if score_href.startswith(release_prefix):
+        score_path = Path(__file__).resolve().parents[2] / score_href[len(release_prefix):]
+    else:
+        score_path = Path(sys.argv[1]).parent / score_href
     scores.append(score_path.read_text(encoding='utf-8'))
 report(len(scores) == 2, 'teaching game and longest defence are both available')
 for score in scores:

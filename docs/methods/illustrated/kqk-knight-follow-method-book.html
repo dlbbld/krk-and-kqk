@@ -45,20 +45,38 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 @media print{@page{size:A4;margin:12mm}body{background:white}#start,.chapter{width:auto;margin:0;padding:0}.chapter{break-before:page}*{print-color-adjust:exact}details{break-inside:auto}}
 table {width:100%;border-collapse:collapse;margin:1em 0;font-variant-numeric:tabular-nums}
 th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {color:var(--teal)}
-nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 @media(max-width:480px){th,td{padding:.3em;font-size:14px}}
 .chapter.explanation {background:#fff8dc}
 #start .method-key-title {font:600 1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
+.book-contents {margin:1.5em 0 2em;break-inside:avoid}
+.book-contents h2 {font:normal 26px/1.2 Georgia,serif;margin:0 0 .4em}
+.book-contents ol {margin:0;padding-left:1.8em}
+.book-contents li {margin:.18em 0;padding-left:.18em}
+.book-contents a {color:var(--teal);text-decoration:underline}
+@media print {.book-contents {break-after:page}}
 </style></head>
 
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KQK Knight Follow Method Book</h1>
 <p class="lead">This book gives you step-by-step playing instructions for checkmating a lone king with your king and queen.</p>
 <p>The instructions work from every legal starting position with White to move. Start with a fresh fifty-move count and follow the instructions. You will give mate within 50 White moves, whatever Black plays. The diagrams and worked games show how to play each stage and explain why the method works.</p>
+<nav class="book-contents" aria-labelledby="contents-title">
+<h2 id="contents-title">Table of contents</h2>
+<ol>
+<li><a href="#reading-diagrams">Reading the diagrams</a></li>
+<li><a href="#build">Build a cage and reach knight distance</a></li>
+<li><a href="#follow">Follow the black king at knight distance</a></li>
+<li><a href="#finish">Hold two squares and bring up the king</a></li>
+<li><a href="#guide">The playing instructions</a></li>
+<li><a href="#game">A complete game from an open board to mate</a></li>
+<li><a href="#test">Practice</a></li>
+<li><a href="#why-the-method-works">Why the method works</a></li>
+</ol>
+</nav>
 <p>Once a quarter cage is in place, the queen keeps the black king inside it. Her rank and file form two walls, and the board edges close the other two sides. The queen then moves to a knight’s move from the black king and follows it at that distance. The surprising part is where that chase ends. Finally Black has just two squares left, a corner and the edge square beside it. Now the queen stands still. Your king comes up to support her, and she gives mate.</p>
-<p>This book assumes you know the rules of chess. The following four diagrams show four separate moments.</p>
+<p>This book assumes you know the rules of chess.</p>
 <div class="diagram-key">
-<h2 class="legend-title">Reading the diagrams</h2>
+<h2 id="reading-diagrams" class="legend-title">Reading the diagrams</h2>
 <p>We use standard chess notation. <strong>K</strong> means king, <strong>R</strong> means rook and <strong>Q</strong> means queen. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
 <p>Orange arrows show White’s moves. Blue arrows show Black’s replies. Green shading shows the cage. Amber highlights a line or squares controlled by White. In mating diagrams, diagonal hatching marks Black’s king and dark outlines show its closed escapes.</p>
 <p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg> <strong>How it works</strong> explains why a move works. You can read it after trying the move.</p>
@@ -74,8 +92,7 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 c6" data-control="c8"><figcaption><b>Leave Black two squares</b>The queen’s diagonal from d7 closes c8, the amber square beside b8. Only a8 and b8 remain for Black. Our king can walk to c6 while she holds the cage.</figcaption></figure>
 <figure data-pos="c6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>Give the supported check</b><span class="notation">Qb7#</span>Our king guards b7. The queen checks on the diagonal and covers a7 and b8.</figcaption></figure>
 </div>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long can it take?</b><p>With White to move and the fifty-move count at zero, all <strong>144,508</strong> legal starting positions led to mate. The longest game took <strong>31 White moves</strong>. The mean is <strong>14.38 White moves</strong>. For each start the computer counted the longest game across every permitted White choice and every legal Black reply, then averaged those lengths with each start counted once. <a id="longest" href="../examples/kqk-knight-follow-illustrated-longest.pgn">Replay the 31-move defence (PGN)</a>. <a href="https://github.com/dlbbld/krk-and-kqk/blob/90ca7afb4951eddf8e18cb353ee058c14b9a6e73/decisions/knight-follow-reach-edge-2026-11-28.md">See the exact measurements</a> and the <a href="https://github.com/dlbbld/krk-and-kqk/blob/90ca7afb4951eddf8e18cb353ee058c14b9a6e73/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal instructions</a>.</p></div></aside>
-<nav aria-label="Book contents"><a href="#build">Building the cage</a><a href="#follow">Knight Follow</a><a href="#finish">The finish</a><a href="#guide">The playing instructions</a><a href="#game">Complete game</a><a href="#test">Practice</a><a href="#why-the-method-works">Why the method works</a></nav>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long can it take?</b><p>With White to move and the fifty-move count at zero, all <strong>144,508</strong> legal starting positions led to mate. The longest game took <strong>31 White moves</strong>. The mean is <strong>14.38 White moves</strong>. For each start the computer counted the longest game across every permitted White choice and every legal Black reply, then averaged those lengths with each start counted once. <a id="longest" href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/examples/kqk-knight-follow-illustrated-longest.pgn">Replay the 31-move defence (PGN)</a>. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-knight-follow-shared-2026-12-02.md#exhaustive-checks">See the exact measurements</a> and the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal instructions</a>.</p></div></aside>
 </section>
 <article class="chapter" aria-labelledby="build"><h2 id="build">Build a cage and reach knight distance</h2>
 <section id="corner-mate"><h3>First look for the corner mate</h3>
@@ -227,8 +244,8 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <p>Count diagonally inwards from the cage corner. The first square is the queen’s <em>mating square</em>. The second is our king’s <em>support mating square</em>. Try these in order on each turn until mate:</p>
 <ol><li>If our king is on the support mating square, move the queen to the mating square. This is mate.</li><li>If our king shares the support square’s rank or file, take one king step towards it along that line.</li><li>If our king stands on the edge diagonally next to our queen, step straight off that edge with our king.</li><li>Otherwise take one diagonal king step closer to both the support square’s rank and its file.</li></ol>
 <aside id="lose-your-place" class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>If you lose your place, read the playing instructions from the beginning on your next turn. Knight Follow has no manoeuvre with a second move to remember, so you can work out what to play from the position on the board. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
-<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · Using the playing instructions</b><p>You can play straight from this chapter. Use the illustrated lessons to practise a step, or look up its exact wording in the <a href="../kqk-knight-follow-method.md#playing-instructions">standalone KQK Knight Follow instructions</a>.</p></div></aside>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b><p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/90ca7afb4951eddf8e18cb353ee058c14b9a6e73/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal Knight Follow instructions</a> settle choices such as when our king waits. The program keeps the board and the stage reached. Starting with a fresh fifty-move count, the computer followed every permitted White choice and every legal Black reply from every legal White-to-move start. Every continuation ended in mate. Separate comparisons checked the program’s move choices against the written procedure. <a href="https://github.com/dlbbld/krk-and-kqk/tree/90ca7afb4951eddf8e18cb353ee058c14b9a6e73">Explore this project version.</a></p></div></aside>
+<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · Using the playing instructions</b><p>You can play straight from this chapter. Use the illustrated lessons to practise a step, or look up its exact wording in the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">standalone KQK Knight Follow instructions</a>.</p></div></aside>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b><p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">formal Knight Follow instructions</a> settle choices such as when our king waits. The program keeps the board and the stage reached. Starting with a fresh fifty-move count, the computer followed every permitted White choice and every legal Black reply from every legal White-to-move start. Every continuation ended in mate. Separate comparisons checked the program’s move choices against the written procedure. <a href="https://github.com/dlbbld/krk-and-kqk/tree/1.0.0">Explore this project version.</a></p></div></aside>
 </article>
 <article class="chapter" aria-labelledby="game"><h2 id="game">A complete game from an open board to mate</h2>
 <p>White starts with Kf1 and Qg1 against Kd2. Follow the darker orange arrow and the <strong>bold Black reply</strong>. On move five the queen inverts from the first rank. On the next move she stays in place. Try to find the reason for each decision on its board.</p>
@@ -254,7 +271,7 @@ nav {display:flex;flex-wrap:wrap;gap:.5em 1.2em;margin:1em 0}
 <figure data-pos="c3 d2 b1" data-turn="white" data-corner="a1" data-at-knight data-locks="d2 c3" data-control="c1" data-moves="d2b2" data-chosen="d2b2"><figcaption><b>Give the supported check</b><span class="notation">12.Qb2#</span>From b2 the queen checks the king on b1. The king on c3 protects her.</figcaption></figure>
 <figure data-pos="c3 b2 b1" data-turn="mate" data-control="a1 b1 c1 a2 b2 c2" data-closed="a1 b1 c1 a2 b2 c2"><figcaption><b>The final position</b><span class="notation">After 12.Qb2#</span>The queen covers a1 and c1 along her diagonals and a2 and c2 along her rank. Black cannot take the guarded queen on b2.</figcaption></figure>
 </div></section>
-<details><summary>Copyable PGN · The 12-move teaching game</summary><p>Copy the score with its starting position, or <a href="../examples/kqk-knight-follow-island-book.pgn">open the PGN</a>.</p><pre>[Event &quot;KQK Knight Follow method book teaching game&quot;]
+<details><summary>Copyable PGN · The 12-move teaching game</summary><p>Copy the score with its starting position, or <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/examples/kqk-knight-follow-island-book.pgn">open the PGN</a>.</p><pre>[Event &quot;KQK Knight Follow method book teaching game&quot;]
 [Site &quot;?&quot;]
 [Date &quot;2026.11.30&quot;]
 [Round &quot;?&quot;]

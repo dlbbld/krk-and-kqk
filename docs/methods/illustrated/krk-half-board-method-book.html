@@ -38,6 +38,8 @@ figcaption b { color:#195950; display:block; margin-bottom:1mm; font-size:15px }
 .why { margin:4mm 0; border:1px solid #dcb948; border-radius:2.5mm; padding:2.5mm 4mm 1mm 14.5mm; background:#fff5c9; position:relative; break-inside:avoid }
 .why .tip-title { margin:0 0 1.2mm; font:700 12px/1.2 "Segoe UI",Arial,sans-serif; letter-spacing:.07em; text-transform:uppercase; color:#7a5600 }
 .why p { margin:0 0 1.5mm; font-size:14px; line-height:1.4 }
+.why.remember {background:#eef4f1; border-color:#b6cdc7}
+.remember .tip-title {color:#195950}
 section.why-page { background:#fffbe6 }
 #approach-why figure svg {max-width:47mm}
 #early-check figure svg {max-width:42mm}
@@ -47,7 +49,6 @@ ol,ul { padding-left:1.4em } li { margin:.5em 0 } li strong {color:#194f4d}
 pre { white-space:pre-wrap; font:13px/1.6 Consolas,monospace; padding:4mm; background:#f0f3ea }
 #longest pre {font-size:12.5px; line-height:1.32; padding:3mm; margin:2mm 0}
 #longest .old-score {font-size:14px; line-height:1.4}
-#longest h3 {margin-top:3mm}
 .historic {display:flex; gap:5mm; align-items:center; margin:3mm 0}
 .historic svg {max-width:36mm; flex:none}
 #edge .grid {margin:3mm 0}
@@ -104,6 +105,12 @@ pre {overflow-wrap:anywhere}
 }
 .chapter.explanation {background:#fff8dc}
 #start .method-key-title {font:600 1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
+.book-contents {margin:1.5em 0 2em;break-inside:avoid}
+.book-contents h2 {font:normal 26px/1.2 Georgia,serif;margin:0 0 .4em}
+.book-contents ol {margin:0;padding-left:1.8em}
+.book-contents li {margin:.18em 0;padding-left:.18em}
+.book-contents a {color:var(--teal);text-decoration:underline}
+@media print {.book-contents {break-after:page}}
 .legend-icon {width:1.2em;height:1.2em;vertical-align:-.2em}
 </style>
 </head><body>
@@ -111,10 +118,27 @@ pre {overflow-wrap:anywhere}
 <h1>The KRK Half-Board Method Book</h1>
 <p class="lead">This book gives you step-by-step playing instructions for checkmating a lone king with your king and rook.</p>
 <p>The instructions work from every legal starting position with White to move and no castling rights. Start with a fresh fifty-move count and follow the instructions. You will give mate within 50 White moves, whatever Black plays. The diagrams and worked games show how to play each stage and explain why the method works.</p>
+<nav class="book-contents" aria-labelledby="contents-title">
+<h2 id="contents-title">Table of contents</h2>
+<ol>
+<li><a href="#reading-diagrams">Reading the diagrams</a></li>
+<li><a href="#chapter-idea">The idea behind the method</a></li>
+<li><a href="#chapter-rank-play">Rank play</a></li>
+<li><a href="#chapter-directions">File play</a></li>
+<li><a href="#chapter-begin">Before the first move</a></li>
+<li><a href="#chapter-instructions">The playing instructions</a></li>
+<li><a href="#chapter-rank-game">A complete game with rank play</a></li>
+<li><a href="#chapter-file-game">A complete game with file play</a></li>
+<li><a href="#chapter-practice-chapter">Practice</a></li>
+<li><a href="#file-reference">Appendix · The seven cage-play steps in file play</a></li>
+<li><a href="#chapter-comparison">The longest defence</a></li>
+<li><a href="#why-the-method-works">Why the method works</a></li>
+</ol>
+</nav>
 <p>In the half-board method, the rook separates the kings along a single rank or file. That line is the fence. Together with the edges of the board, it forms a cage around Black’s king. Your king approaches, the rook makes the cage smaller, and at the edge they give mate.</p>
-<p>This book assumes you know the rules of chess. The four diagrams below show separate examples. After the lessons, the <a href="#reference">playing instructions</a> bring the decisions together and a <a href="#chapter-rank-game">complete game</a> shows how they fit from the first move to mate. The optional <a href="#why-the-method-works">final chapter</a> explains why the method works.</p>
+<p>This book assumes you know the rules of chess.</p>
 <div class="diagram-key">
-<h2 class="legend-title">Reading the diagrams</h2>
+<h2 id="reading-diagrams" class="legend-title">Reading the diagrams</h2>
 <p>We use standard chess notation. <strong>K</strong> means king, <strong>R</strong> means rook and <strong>Q</strong> means queen. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
 <p>Orange arrows show White’s moves. Blue arrows show Black’s replies. Green shading shows the cage. Amber highlights a line or squares controlled by White. In mating diagrams, diagonal hatching marks Black’s king and dark outlines show its closed escapes.</p>
 <p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg> <strong>How it works</strong> explains why a move works. You can read it after trying the move.</p>
@@ -123,6 +147,7 @@ pre {overflow-wrap:anywhere}
 </div>
 <h3 class="method-key-title">Half-board markings</h3>
 <p>An amber line marks the rook’s fence, the rank or file separating the kings. An orange cross marks a square where Black could capture the rook. When our king approaches, a shaded L leads from Black’s king to the ring marking the king approach square.</p>
+<p>These four diagrams show separate examples of the plan.</p>
 <div class="grid">
 <figure data-pos="c3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kc3 and Rh5 against Kc6</span>The rook controls the amber fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
 <figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in opposition</b><span class="notation">(Rh6+)</span>White’s king on d4 and Black’s on d6 face each other with one square between them. That is <strong>opposition</strong>. Rh6+ moves the fence up. Black must retreat.</figcaption></figure>
@@ -133,7 +158,7 @@ pre {overflow-wrap:anywhere}
 <p class="tip-title">How it works · How long does mate take?</p>
 <p>A computer played through all <strong>175,168 legal starting positions</strong> with White to move, no castling rights and a fresh fifty-move count. At every turn it tried each move the method allows White and every legal reply for Black. Every line ended in mate. The longest took <strong>37 White moves</strong>, including the mating move.</p>
 <p>Some starts take longer than others. Taking the longest line from each starting position and averaging those lengths gives <strong>18.14 White moves</strong>.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/blob/50e15d3b5c856102269f6ab6964eaf8acab80592/docs/methods/krk-half-board-method.md#measurements-and-source-status">Read the measurements in the KRK half-board method instructions.</a></p>
+<p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#measurements-and-source-status">Read the measurements in the KRK half-board method instructions.</a></p>
 </div>
 </section>
 <article class="chapter" aria-labelledby="chapter-idea">
@@ -183,7 +208,7 @@ pre {overflow-wrap:anywhere}
 <div class="grid">
 <figure data-pos="e4 h5 b6" data-cage="rank" data-approach="c4" data-moves="e4d4"><figcaption><b>Find the king approach square again</b><span class="notation">Kd4</span>Black is now on b6. From b6 the L crosses the fence to b4 and turns towards the centre to c4. Our king starts on e4 and takes one step to d4. Look at Black’s next move before deciding on a second step.</figcaption></figure>
 </div>
-<div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><p class="tip-title">To remember</p><p>With the rook safe, Black has three kinds of reply. The next lesson shows them. When Black steps in front of our king, check in opposition. When Black steps back, take the rank if the rook can tighten safely. When Black moves away along the fence, follow towards the new king approach square if no rook action comes first.</p></div>
+<div class="why remember"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><p class="tip-title">To remember · Read Black’s reply</p><p>With the rook safe, Black has three kinds of reply. The next lesson shows them. When Black steps in front of our king, check in opposition. When Black steps back, take the rank if the rook can tighten safely. When Black moves away along the fence, follow towards the new king approach square if no rook action comes first.</p></div>
 </section>
 <section id="approach-why" class="why-page"><div class="why-label"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>How it works</div>
 <h3>Why a knight’s move?</h3>
@@ -229,7 +254,7 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="c4 h6 a6" data-turn="black" data-control="rank" data-exits="a7 b7 a5"><figcaption><b>Gain the rank straight away</b><span class="notation">(Rh6+)</span>Checking from h6 saves the king step to b4. Black can retreat only to a7 or b7. Coming forward to a5 allows mate in two.</figcaption></figure>
 <figure data-pos="c4 h6 a7" data-cage="rank" data-approach="b5" data-moves="c4b5"><figcaption><b>After …Ka7, approach b5</b><span class="notation">(Kb5)</span>Our king is one step from b5. If Black now turns inward to b7, Rh7+ wins the next rank. A retreat to rank 8 lets the rook take rank 7 directly.</figcaption></figure>
 <figure data-pos="c4 h6 b7" data-cage="rank" data-approach="c5" data-moves="c4c5"><figcaption><b>After …Kb7, approach c5</b><span class="notation">(Kc5)</span>One step again. If Black plays …Kc7, Rh7+ is the opposition check. If …Ka7, Rh7+ is another check with mate trap. A retreat to rank 8 lets White tighten directly.</figcaption></figure></div><p>After either retreat Black begins the next chase close to our king on the a-side. The check with mate trap saves the king step to b4. Keeping c7 out of reach on that retreat also shortens the next chase. The earlier method needed as many as 47 White moves from White Ka1 and Rc6 against Kb3. Its complete game follows. From exactly the same start the <a href="#longest">longest defence against the current method</a> lasts 37 White moves.</p>
-<details class="score"><summary>Earlier method · 47 White moves · rank-play PGN</summary><pre id="old-pgn">[Event "KRK half-board, earlier method, 47 moves in rank play"]
+<details class="score"><summary>Copyable PGN · The earlier 47-move defence</summary><pre id="old-pgn">[Event "KRK half-board, earlier method, 47 moves in rank play"]
 [Site "?"]
 [Date "????.??.??"]
 [Round "?"]
@@ -264,7 +289,7 @@ pre {overflow-wrap:anywhere}
 { Wait with the rook } 43... Kc8 44. Kd6 { Approach with the king } 44... Kb8 45. Kc6
 { Approach with the king } 45... Ka8 46. Kb6 { Approach with the king } 46... Kb8 47. Rh8#
 { Mate in opposition } 1-0</pre></details>
-<figure class="historic" data-pos="c4 h5 a6" data-cage="rank" data-moves="c4b4"><figcaption><b>The choice on move 32</b><span class="notation">(After 31…Ka6)</span>In the game White approached with Kb4. Black retreated and soon crossed the board from c7 to h7. From this same position the check with mate trap Rh6+ keeps a retreating king on a7 or b7.</figcaption></figure>
+<figure class="historic" data-pos="c4 h5 a6" data-cage="rank" data-moves="c4b4"><figcaption><b>Approach for opposition or check at once?</b><span class="notation">After 31…Ka6 · 32.Kb4 in the earlier game</span>In the game White approached with Kb4. Black retreated and soon crossed the board from c7 to h7. From this same position the check with mate trap Rh6+ keeps a retreating king on a7 or b7.</figcaption></figure>
 </section>
 </article>
 <article class="chapter" aria-labelledby="chapter-directions">
@@ -288,7 +313,7 @@ pre {overflow-wrap:anywhere}
 <h2 id="chapter-begin">Before the first move</h2>
 <section id="entry"><h3>What does the starting position need?</h3>
 <p>In about half of all legal starting positions, a rook fence is already in place and White can start cage play. In nearly half, White builds a cage with the first rook move. About 3% need some preparation. There is also a very rare corner start where three rook moves finish the game.</p>
-<p>On your first turn, look for the <a href="#zero">rare corner start</a>. Otherwise, if the rook already separates the kings, use that fence. If there is no fence, try the <a href="#build">direct cage build</a>. If that is blocked, use the <a href="#multi-step">multi-step cage build</a>.</p><div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Counting the starts</p><p>The method was checked from every legal starting position with White to move and the fifty-move count at zero. Of those 175,168 positions, 87,800 go straight to cage play, 82,404 allow a direct cage build, 4,908 need a multi-step cage build and 56 have the rare corner start. Each board position is counted once.</p><p><a href="https://github.com/dlbbld/krk-and-kqk/blob/50e15d3b5c856102269f6ab6964eaf8acab80592/docs/methods/krk-half-board-method.md#playing-instructions">Read the starting conditions in the KRK half-board method instructions.</a></p></div>
+<p>On your first turn, look for the <a href="#zero">rare corner start</a>. Otherwise, if the rook already separates the kings, use that fence. If there is no fence, try the <a href="#build">direct cage build</a>. If that is blocked, use the <a href="#multi-step">multi-step cage build</a>.</p><div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Counting the starts</p><p>The method was checked from every legal starting position with White to move and the fifty-move count at zero. Of those 175,168 positions, 87,800 go straight to cage play, 82,404 allow a direct cage build, 4,908 need a multi-step cage build and 56 have the rare corner start. Each board position is counted once.</p><p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">Read the starting conditions in the KRK half-board method instructions.</a></p></div>
 </section>
 <section id="zero"><h3>Rare corner start</h3>
 <p>Black’s king stands in a corner and the kings are in opposition, with one square between them. If they share a file, look for the rook on the neighbouring file. If they share a rank, look for it on the neighbouring rank. Every escape is already covered. A careless rook move would leave Black stalemated. White begins the following manoeuvre by opening one square for Black. The rook then waits and gives mate. In other starting positions, look for a cage.</p>
@@ -362,7 +387,7 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="c3 h1 f2" data-moves="h1d1"><figcaption><b>Build the file cage</b><span class="notation">(4. Rd1)</span>Black’s move opened a choice of separating files, d and e. Black attacks e1. The rook can reach d1 safely from h1. Now you have a file cage.</figcaption></figure>
 <figure data-pos="c3 d1 f2" data-turn="black" data-cage="file" data-fence><figcaption><b>The fence divides the kings</b><span class="notation">(After 4. Rd1)</span>The rook divides the kings. Files d through h, including d, make a depth-five cage. After Black’s reply, inspect the cages and select your direction.</figcaption></figure>
 </div>
-<div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><p class="tip-title">To remember</p><p>After each preparation move, let Black reply. Then try the direct cage build again. If it fails and the rook is in the interior, move it to an unattacked edge square. A king may be elsewhere on that edge. From the edge, go to an unattacked corner, or to another unattacked corner if the rook already occupies one. Four White moves, including the build, is the maximum.</p></div>
+<div class="why remember"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bookmark"/></svg><p class="tip-title">To remember · Look for a cage after each reply</p><p>After each preparation move, let Black reply. Then try the direct cage build again. If it fails and the rook is in the interior, move it to an unattacked edge square. A king may be elsewhere on that edge. From the edge, go to an unattacked corner, or to another unattacked corner if the rook already occupies one. Four White moves, including the build, is the maximum.</p></div>
 </section>
 </section>
 </article>
@@ -387,17 +412,17 @@ pre {overflow-wrap:anywhere}
 <li><strong>Approach with the king.</strong> Find the king approach square. From Black’s king, trace a knight’s move with the long leg crossing the fence and the short leg towards the centre (see the <a href="#approach">rank</a> and <a href="#file">file</a> diagrams). If your king already stands there, go to step 7. Otherwise take one step towards the square along a shared rank or file, diagonally otherwise.</li>
 <li><strong>Already there?</strong> Wait with the rook along the fence at the end farthest from Black, or one square inward if already there.</li>
 </ol>
-<aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you miss a step</p><p>Outside a manoeuvre, you can read the playing instructions again from the beginning. If you have already chosen rank play or file play, keep that direction. During a manoeuvre, carry on with its next move. Finish the three rook moves of a rare corner start, or, if Black comes forward into the mate trap, play the rook’s waiting move and then give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></aside>
-<aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · Using the playing instructions</p><p>You can play straight from this chapter. Use the illustrated lessons to practise a step, or look up its exact wording in the <a href="../krk-half-board-method.md#playing-instructions" data-print-href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">standalone KRK half-board instructions</a>.</p></aside>
+<aside class="why remember"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you miss a step</p><p>Outside a manoeuvre, you can read the playing instructions again from the beginning. If you have already chosen rank play or file play, keep that direction. During a manoeuvre, carry on with its next move. Finish the three rook moves of a rare corner start, or, if Black comes forward into the mate trap, play the rook’s waiting move and then give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></aside>
+<aside class="why remember"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · Using the playing instructions</p><p>You can play straight from this chapter. Use the illustrated lessons to practise a step, or look up its exact wording in the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">standalone KRK half-board instructions</a>.</p></aside>
 <div class="why"><svg class="bulb" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><p class="tip-title">How it works · How do we know the method gives mate?</p>
-<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/50e15d3b5c856102269f6ab6964eaf8acab80592/docs/methods/krk-half-board-method.md#playing-instructions">formal KRK half-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after Black comes forward into the mate trap, the rook still owes its waiting move.</p>
+<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">formal KRK half-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after Black comes forward into the mate trap, the rook still owes its waiting move.</p>
 <p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/50e15d3b5c856102269f6ab6964eaf8acab80592">Explore this version of the project</a>.</p></div>
+<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/1.0.0">Explore this version of the project</a>.</p></div>
 </article>
 <article class="chapter" aria-labelledby="chapter-rank-game">
 <h2 id="chapter-rank-game">A complete game with rank play</h2>
 <section id="game"><h3>Build the first rank cage</h3>
-<p>White has <strong>Kc3 and Rc2</strong> against <strong>Kb5</strong>. About half of all legal starts already have a cage. In most of the rest the rook can build one immediately. This game shows the longer route: the rook goes to the edge, visits two corners and builds the cage on its fourth move. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. Black’s game moves are in bold.</p>
+<p>White has <strong>Kc3 and Rc2</strong> against <strong>Kb5</strong>. About half of all legal starts already have a cage. In most of the rest the rook can build one immediately. This game shows the longer route: the rook goes to the edge, visits two corners and builds the cage on its fourth move. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. The darker orange arrow shows White’s game move. Lighter arrows show other permitted moves. Black’s game moves are in bold.</p>
 <div class="grid">
 <figure data-pos="c3 c2 b5" data-alternatives="c2h2 c2a2" data-moves="c2c1"><figcaption><b>Reach the edge</b><span class="notation">1.Rc1 <strong>1…Kc5</strong></span>Our king on c3 blocks the rook’s path to the fourth rank. The rook can reach c1, a2 or h2 safely. In the game it goes to c1.</figcaption></figure>
 <figure data-pos="c3 c1 c5" data-alternatives="c1h1" data-moves="c1a1"><figcaption><b>Go to a corner</b><span class="notation">2.Ra1 <strong>2…Kb5</strong></span>Black’s king has moved to c5. Our king still blocks the way up the c-file. Either corner on rank 1 is available. White chooses a1.</figcaption></figure>
@@ -433,7 +458,7 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="b6 g7 b8" data-cage="rank" data-fence data-moves="g7g8"><figcaption><b>Mate in opposition</b><span class="notation">19.Rg8#</span>The kings face each other on the b-file with b7 between them. The rook gives the opposition check on rank 8.</figcaption></figure>
 <figure data-pos="b6 g8 b8" data-control="rank" data-turn="mate"><figcaption><b>Checkmate</b><span class="notation">After 19.Rg8#</span>Our king on b6 covers a7, b7 and c7. The rook closes rank 8.</figcaption></figure>
 </div>
-<details class="score"><summary>Complete rank game · copyable PGN</summary><pre id="rank-pgn">[Event "The KRK Half-Board Method Book - complete game with rank play"]
+<details class="score"><summary>Copyable PGN · Rank game</summary><pre id="rank-pgn">[Event "The KRK Half-Board Method Book - complete game with rank play"]
 [Site "?"]
 [Date "2026.12.02"]
 [Round "?"]
@@ -463,7 +488,7 @@ Ke7 10. Ra6 { Wait on the king approach square. } 10... Kf7 11. Ke5
 <article class="chapter" id="chapter-appendix" aria-labelledby="chapter-file-game">
 <h2 id="chapter-file-game">A complete game with file play</h2>
 <section id="file-start"><h3>Build the first file cage</h3>
-<p>This is the <a href="#chapter-rank-game">rank-play game</a> reflected across the a1–h8 diagonal. White has <strong>Kc3 and Rb3</strong> against <strong>Ke2</strong>. Watch how the rook finds the d-file, then keeps a vertical fence. You can follow the <a href="#file-reference">seven file-play steps</a> directly. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. Black’s game moves are in bold.</p>
+<p>This is the <a href="#chapter-rank-game">rank-play game</a> reflected across the a1–h8 diagonal. White has <strong>Kc3 and Rb3</strong> against <strong>Ke2</strong>. Watch how the rook finds the d-file, then keeps a vertical fence. You can follow the <a href="#file-reference">seven file-play steps</a> directly. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. The darker orange arrow shows White’s game move. Lighter arrows show other permitted moves. Black’s game moves are in bold.</p>
 <div class="grid">
 <figure data-pos="c3 b3 e2" data-alternatives="b3b8 b3b1" data-moves="b3a3"><figcaption><b>Reach the edge</b><span class="notation">1.Ra3 <strong>1…Ke3</strong></span>Our king on c3 blocks the rook’s path to the d-file. The rook can reach a3, b1 or b8 safely. In the game it goes to a3.</figcaption></figure>
 <figure data-pos="c3 a3 e3" data-alternatives="a3a8" data-moves="a3a1"><figcaption><b>Go to a corner</b><span class="notation">2.Ra1 <strong>2…Ke2</strong></span>Black’s king has moved to e3. Our king still blocks the way along rank 3. Either corner on the a-file is available. White chooses a1.</figcaption></figure>
@@ -499,7 +524,7 @@ Ke7 10. Ra6 { Wait on the king approach square. } 10... Kf7 11. Ke5
 <figure data-pos="f2 g7 h2" data-cage="file" data-fence data-moves="g7h7"><figcaption><b>Mate in opposition</b><span class="notation">19.Rh7#</span>The kings face each other on rank 2 with g2 between them. The rook gives the opposition check on the h-file.</figcaption></figure>
 <figure data-pos="f2 h7 h2" data-control="file" data-turn="mate"><figcaption><b>Checkmate</b><span class="notation">After 19.Rh7#</span>Our king on f2 covers g1, g2 and g3. The rook closes the h-file.</figcaption></figure>
 </div>
-<details class="score"><summary>Complete file game · copyable PGN</summary><pre id="file-pgn">[Event "The KRK Half-Board Method Book - complete game with file play"]
+<details class="score"><summary>Copyable PGN · File game</summary><pre id="file-pgn">[Event "The KRK Half-Board Method Book - complete game with file play"]
 [Site "?"]
 [Date "2026.12.02"]
 [Round "?"]
@@ -592,10 +617,11 @@ Kg5 10. Rf1 { Wait on the king approach square. } 10... Kg6 11. Ke5
 </article>
 <article class="chapter" aria-labelledby="chapter-comparison">
 <h2 id="chapter-comparison">The longest defence</h2>
-<section id="longest"><h3>Mate on White’s 37th move</h3>
-<p>White starts with Ka1 and Rc6 against Kb3. After <strong>1.Rc8 Kb4 2.Rc2 Kb3</strong>, White has a rank cage and keeps it for the rest of the game. Black holds out for 37 White moves, the longest the method allows.</p>
+<section id="longest" aria-labelledby="chapter-comparison">
+<p>White starts with Ka1 and Rc6 against Kb3. Black holds out for 37 White moves, the longest the method allows.</p>
+<figure data-pos="a1 c6 b3"><figcaption><b>Build the first rank cage</b><span class="notation">White to move</span>The rook reaches the edge and then cuts off the second rank. After <strong>1.Rc8 Kb4 2.Rc2 Kb3</strong>, White has a rank cage and keeps it for the rest of the game.</figcaption></figure>
 <p>Open the score to follow the game. The comments give the idea behind each White move.</p>
-<details class="score"><summary>Current method · 37 White moves · rank-play PGN</summary><pre id="pgn">[Event "KRK half-board, current method, 37 moves in rank play"]
+<details class="score"><summary>Copyable PGN · The 37-move defence</summary><pre id="pgn">[Event "KRK half-board, current method, 37 moves in rank play"]
 [Site "?"]
 [Date "????.??.??"]
 [Round "?"]
@@ -663,7 +689,7 @@ function cross(svg, square, colour) {
   draw(group,"line",{x1:x-9,y1:y-9,x2:x+9,y2:y+9});
   draw(group,"line",{x1:x-9,y1:y+9,x2:x+9,y2:y-9});
 }
-function arrow(svg, move, side = "white") {
+function arrow(svg, move, side = "white", secondary = false) {
   const colour = side === "black" ? "#003088" : "#a85520";
   const [x,y] = centre(move.slice(0,2));
   const [endX,endY] = centre(move.slice(2));
@@ -671,7 +697,7 @@ function arrow(svg, move, side = "white") {
   const dx = (endX-x)/length, dy = (endY-y)/length;
   const tipX = endX-4*dx, tipY = endY-4*dy;
   const baseX = tipX-10*dx, baseY = tipY-10*dy;
-  const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : 0.76});
+  const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : secondary ? 0.38 : 0.85});
   draw(group,"line",{x1:x+15*dx,y1:y+15*dy,x2:baseX,y2:baseY,stroke:colour,"stroke-width":3.6,"stroke-linecap":"round"});
   draw(group,"polygon",{points:`${tipX},${tipY} ${baseX-4.8*dy},${baseY+4.8*dx} ${baseX+4.8*dy},${baseY-4.8*dx}`,fill:colour});
 }
@@ -745,26 +771,20 @@ function makeBoard(figure) {
   }
   if (unsafe) cross(svg,unsafe.slice(2),"#a85520");
   for (const square of (exits || "").split(" ").filter(Boolean)) arrow(svg,black+square,"black");
-  for (const move of (alternatives || "").split(" ").filter(Boolean)) arrow(svg,move);
+  for (const move of (alternatives || "").split(" ").filter(Boolean)) arrow(svg,move,"white",true);
   for (const move of (moves || "").split(" ").filter(Boolean)) arrow(svg,move,turn);
   figure.prepend(svg);
 }
 document.querySelectorAll("figure[data-pos]").forEach(makeBoard);
 
 const openedForPrint = new Set();
-const printLinks = document.querySelectorAll("a[data-print-href]");
 window.addEventListener("beforeprint", () => {
-  for (const link of printLinks) {
-    link.dataset.screenHref = link.getAttribute("href");
-    link.setAttribute("href", link.dataset.printHref);
-  }
   for (const section of document.querySelectorAll("details:not([open])")) {
     openedForPrint.add(section);
     section.open = true;
   }
 });
 window.addEventListener("afterprint", () => {
-  for (const link of printLinks) link.setAttribute("href", link.dataset.screenHref);
   for (const section of openedForPrint) section.open = false;
   openedForPrint.clear();
 });

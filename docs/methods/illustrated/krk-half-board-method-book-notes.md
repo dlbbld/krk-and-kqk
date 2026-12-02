@@ -1,6 +1,10 @@
 # The KRK Half-Board Method Book — notes for Claude Code
 
-Review the standalone HTML at commit `19ded6263ec066e8e3dadc1ad9a9d4ea89c6e6c6` on `codex/post-0.8.0`. The PDF is frozen. [HTML for this review](https://github.com/dlbbld/krk-and-kqk/blob/19ded6263ec066e8e3dadc1ad9a9d4ea89c6e6c6/docs/methods/illustrated/krk-half-board-method-book.html) · [Open the local comparison](krk-half-board-method-book.html#why-keep-direction)
+## Current rank and file teaching games
+
+**Follow each current teaching game from cage construction to mate.** The 19-move rank and file games each have one chapter title. Can the reader follow the game through its four goal-based stage headings, identify the move played among the alternatives and follow the final move to the mated position? Check the diagram-to-caption reading order on a notebook screen. [Rank game](krk-half-board-method-book.html#chapter-rank-game) · [File game](krk-half-board-method-book.html#chapter-file-game)
+
+The remaining notes describe the earlier review of commit `19ded6263ec066e8e3dadc1ad9a9d4ea89c6e6c6`, including its former 13-move teaching game. [HTML for that review](https://github.com/dlbbld/krk-and-kqk/blob/19ded6263ec066e8e3dadc1ad9a9d4ea89c6e6c6/docs/methods/illustrated/krk-half-board-method-book.html) · [Open the current comparison](krk-half-board-method-book.html#why-keep-direction)
 
 ## Review the 20-versus-10 comparison
 
@@ -16,7 +20,6 @@ The graph used for this example carries runtime source identity `f22ca3c8c77ccf8
 
 Read the HTML in a browser as a player familiar with the rules of chess. First follow the main lessons, skipping the light-bulb explanations. Try to choose White’s moves from the playing guide. Then return to the explanations and check these points.
 
-- **Follow one game across three stages.** Daniel approved one chapter title, *A complete game from fence to mate*. Its three subordinate headings cover moves 1–5, 6–11 and 12–13. At the two transitions, can a reader immediately tell that the game continues? Check the file-game hierarchy and the diagram-to-caption reading order on a notebook screen. [Rank game](krk-half-board-method-book.html#chapter-rank-game) · [File appendix](krk-half-board-method-book.html#chapter-appendix)
 - **Enter play from a new position.** The corner start and construction lessons now precede the game. Can the reader identify why Kf4 and Rd5 against Kg6 can go straight to rank play? The opening overview gives rounded frequencies, and the optional box supplies exact counts of positions. [Before the first move](krk-half-board-method-book.html#chapter-begin)
 - **Distinguish the three replies to the approach.** With Kd4 and Rh5 against Kc6, follow the diagrams for Black stepping in front, back or away. After …Kb6, White follows with Kc4. Black has kept the rank and moved closer to the edge. Check that a reader can also find the new target from the separate example with White’s king on e4. [King approach](krk-half-board-method-book.html#approach)
 - **Read the mate trap in playing order.** Follow the retreat into the smaller cage first, then the refusal, waiting move and actual mate. Check that the historical comparison explains the shorter chase on the next rank. [Mate-trap lesson](krk-half-board-method-book.html#trap) · [Historical comparison](krk-half-board-method-book.html#early-check)

@@ -101,14 +101,37 @@ for sec in re.split(r'(?=<section[^>]*id=")', text):
             report(want == set(a['locks'].split()), '%s: the plum rings are the two knight squares from the corner' % tag)
 print('boards: %d; with White arrows: %d; with Black replies: %d' % (total, white_boards, reply_boards))
 
+
+def check_teaching_diagrams(chapter, game, event):
+    figures = [dict(re.findall(r'data-([a-z]+)="([^"]*)"', tag))
+               for tag in re.findall(r'<figure ([^>]*)>', chapter)]
+    expected = []
+    position = game.board()
+    for move in game.mainline_moves():
+        if position.turn == chess.WHITE:
+            expected.append((position.board_fen(), 'white', move.uci()))
+        position.push(move)
+    expected.append((position.board_fen(), 'mate', None))
+    report(len(figures) == len(expected), f'{event}: one board per White move followed by the final position')
+    for number, (figure, (fen, turn, chosen)) in enumerate(zip(figures, expected), 1):
+        matches = (board(figure['pos']).board_fen() == fen and figure.get('turn') == turn
+                   and figure.get('chosen') == chosen)
+        if chosen:
+            matches = matches and chosen in figure.get('moves', '').split()
+        report(matches, f'{event}: board {number} matches the score and its played move')
+
+
 print('== game scores')
-for pre in re.findall(r'<pre[^>]*>(.*?)</pre>', text, re.S):
-    game = chess.pgn.read_game(io.StringIO(html.unescape(pre)))
+for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
+    game = chess.pgn.read_game(io.StringIO(html.unescape(pre.group(1))))
     b = game.board()
     n, moves, longest = start_node(b), 0, True
     start_value = nodes[n]['value']
     node = game
     ev = game.headers['Event'].split(' - ')[-1]
+    if ev in ('rank finish', 'file finish'):
+        chapter = text[text.rindex('<article ', 0, pre.start()):pre.start()]
+        check_teaching_diagrams(chapter, game, ev)
     while node.variations:
         node = node.variations[0]
         wm = node.move.uci()
