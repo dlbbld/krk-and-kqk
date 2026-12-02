@@ -1,0 +1,46 @@
+check started: 2026-12-02T07:08:34Z
+reviewer cannot list /Users/claudecode: ls: /Users/claudecode: Permission denied
+grok sessions dir: ls: /Users/reviewer/.grok/sessions: No such file or directory 
+grok memtrace dir: ls: /Users/reviewer/.grok/memtrace: No such file or directory 
+grok memory clear (--all): Nothing to clear: no memory files found. 
+grok log unified.jsonl:    11027 bytes
+reviewer files in /tmp and /var/tmp:        0
+reviewer's own temp folder /var/folders/wq/p2sl0kkx70qc6n43c9548r980000gv/T/:        1 files
+top-level entries of reviewer: .CFUserTextEncoding .Trash .cargo .codex .gemini .grok .npm .rustup .zsh_history .zsh_sessions Desktop Documents Downloads Library Movies Music Pictures Public gate-2026-11-26 high-level knight-follow knight-push krk-half krk-quarter round2 round3 
+  files under /Users/reviewer/gate-2026-12-02:        0
+  files under /Users/reviewer/coordinator-2026-12-02:        0
+  files under /Users/reviewer/gate-2026-12-01:        0
+  files under /Users/reviewer/gate-2026-11-26:        0
+  files under /Users/reviewer/gate-2026-11-18:        0
+  files under /Users/reviewer/high-level:        0
+  files under /Users/reviewer/knight-follow:        0
+  files under /Users/reviewer/knight-push:        0
+  files under /Users/reviewer/krk-half:        0
+  files under /Users/reviewer/krk-quarter:        0
+  files under /Users/reviewer/round2:        0
+  files under /Users/reviewer/round3:        0
+method-content scan (regular files; home, /tmp, /var/tmp, own temp; without Library, .rustup, .cargo/registry, .grok/bundled, .grok/docs, .codex/cache, .codex/plugins):
+(end content scan)
+name scan (krk|kqk|half-board|quarter-board|knight.follow, any case; home without Library):
+/Users/reviewer/.gemini/config/projects/ae6d3c45-079b-4802-baba-aa7597a8649b.json
+/Users/reviewer/.gemini/config/projects/b507c492-8cfa-479e-be0a-2f4f40a335c6.json
+/Users/reviewer/.gemini/config/projects/d0c9fa8d-28f5-4e65-b431-9e92ebf02b17.json
+/Users/reviewer/.gemini/config/projects/89bd711d-47cd-42f5-95ff-e2215802a362.json
+/Users/reviewer/.gemini/config/projects/66f7c605-2935-4e45-a80e-e91cc9366688.json
+/Users/reviewer/.gemini/antigravity-cli/cache/last_conversations.json
+/Users/reviewer/.codex/cache/remote_plugin_catalog/3573637503744fb4.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/skills/sites/templates/vinext-starter/package-lock.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/assets/pnpm/vinext/pnpm-lock.yaml
+/Users/reviewer/.npm/_cacache/content-v2/sha512/f8/4c/6632cb96d434b82730e90b737181e139b4c83efdea2a1e283add64d6cfcf7e24e6d91397355a6e8a016c23c26b9df7ed9acac7502d09f444ffeb4fd2c828
+(end name scan)
+grok: grok 1.0.67 (2fe064390d07)
+grok models: You are not authenticated.  Default model: grok-4.7  Available models:   * grok-4.7 (default)   - grok-4.7-build-fast   - grok-4.6   - grok-4.5 
+grok sessions dir after sign-in check: session_search.sqlite 
+check ended: 2026-12-02T07:08:38Z
+
+Notes by the coordinator, 2026-12-02:
+- The first sign-in check's 'You are not authenticated' is an expired token; the same call renewed it, and a second 'grok models' call at 07:09Z answered 'You are logged in with grok.com.'
+- The one file in the reviewer's own temp folder is xcrun_db, a cache of the system's developer tools.
+- The name scan lists the same ten files as the check of 2026-12-01: tool configuration and package caches, no method text (the content scan is empty).
+- This check ran after the rehearsal folder /Users/reviewer/coordinator-rehearsal-2026-12-02 was removed.
+- No Grok model call was made. The check is repeated immediately before launch.

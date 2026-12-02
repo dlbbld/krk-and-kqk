@@ -1,0 +1,92 @@
+{
+  "checker": "tools/review_checker.py",
+  "checker_sha256": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+  "selector": "in-blind-original/selector.py",
+  "selector_sha256": "b2f75381ee483cb3241e68fe947cd89f230d2136c3e579a0c76f695e1d4f84ad",
+  "piece": "R",
+  "starts": 175168,
+  "starts that mate under every option and reply": 175168,
+  "maximum": 36,
+  "sum of longest lines": 4363236,
+  "mean": "24.908864633",
+  "a longest start": "8/8/8/8/8/3R4/8/1K2k3 w - - 0 1",
+  "a longest line (UCI moves, rule in braces)": "1. d3a3 {1.4} e1d2 2. a3a1 {1.3} d2c3 3. a1a2 {2.2} c3b3 4. b1a1 {3.4} b3c4 5. a2b2 {3.1} c4d4 6. a1a2 {3.3} d4c3 7. a2a3 {3.4} c3d3 8. a3b3 {3.2(1)} d3e4 9. b2c2 {3.2(2)} e4d3 10. b3b2 {3.4} d3e4 11. c2c3 {3.1} e4e5 12. b2b3 {3.3} e5d4 13. b3b4 {3.4} d4e4 14. b4c4 {3.2(1)} e4f5 15. c3d3 {3.2(2)} f5e4 16. c4c3 {3.4} e4f5 17. d3d4 {3.1} f5f6 18. c3c4 {3.3} f6e5 19. c4c5 {3.4} e5f5 20. c5d5 {3.2(1)} f5g6 21. d4e4 {3.2(2)} g6f5 22. d5d4 {3.4} f5g6 23. e4e5 {3.1} g6g7 24. d4d5 {3.3} g7f6 25. d5d6 {3.4} f6g6 26. d6e6 {3.2(1)} g6h7 27. e5f5 {3.2(2)} h7g6 28. e6e5 {3.4} g6h7 29. f5f6 {3.1} h7h8 30. e5e6 {3.3} h8g7 31. e6e7 {3.4} g7h8 32. f6f7 {3.1} h8g8 33. e7f6 {4.R4} g8h8 34. f6g6 {4.R2} h8g8 35. f7f6 {5.R2(1)} g8h8 36. f6f8# {5.R2(2)}",
+  "states (board with memory, White to move)": 288928,
+  "exploration complete": true,
+  "states not examined at the state limit": 0,
+  "findings recorded in findings.jsonl": 0,
+  "boards reached with White to move": 175168,
+  "options by rule": {
+    "1.1": 656,
+    "1.2": 185768,
+    "1.3": 67176,
+    "1.4": 357600,
+    "2.1": 112,
+    "2.2": 16984,
+    "2.3": 4784,
+    "3.1": 18888,
+    "3.2": 5440,
+    "3.3": 9600,
+    "3.4": 1592,
+    "4.F1": 580,
+    "4.F2": 32,
+    "4.F3": 60,
+    "4.F4": 876,
+    "4.R1": 580,
+    "4.R2": 32,
+    "4.R3": 60,
+    "4.R4": 876,
+    "5.F1": 12,
+    "5.F2": 20,
+    "5.R1": 12,
+    "5.R2": 20
+  },
+  "starts affected, by failure": {
+    "instruction gap": 0,
+    "no move": 0,
+    "illegal move": 0,
+    "stalemate": 0,
+    "piece lost": 0,
+    "mate stated but not mate": 0,
+    "bad selector result": 0,
+    "cycle of board and memory": 0,
+    "third occurrence of a board": 0,
+    "longer than fifty moves": 0,
+    "exploration stopped at the state limit": 0,
+    "selector exception": 0
+  },
+  "starts affected, by audit finding": {
+    "game ends where a reply is required": 0,
+    "one-move rule with several moves": 0,
+    "inconsistent one-move declaration": 0,
+    "selector note": 0
+  },
+  "witnesses": {},
+  "board history": {
+    "boards that can recur in the projection without memory": 304,
+    "components": 56,
+    "white to move": {
+      "most occurrences on one line": 2,
+      "board": "8/8/8/8/8/2R5/k7/2K5 w - - 0 1",
+      "line to the first occurrence": "8/8/8/8/8/2R5/k7/2K5 w - - 0 1",
+      "memory at each occurrence (of the White node before it, for Black to move)": [
+        "('phase', 1)",
+        "('manoeuvre', '2.1', 'B', 2)"
+      ]
+    },
+    "black to move": {
+      "most occurrences on one line": 2,
+      "board": "8/8/8/8/8/2R5/k1K5/8 b - - 0 1",
+      "line to the first occurrence": "8/8/8/8/2R5/8/k1K5/8 w - - 0 1",
+      "memory at each occurrence (of the White node before it, for Black to move)": [
+        "('phase', 1)",
+        "('phase', 3)"
+      ]
+    },
+    "states from which a board can occur a third time": 0
+  },
+  "seconds": {
+    "walk": 36.7,
+    "total": 43.6
+  }
+}
