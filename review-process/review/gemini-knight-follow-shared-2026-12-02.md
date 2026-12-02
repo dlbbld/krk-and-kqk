@@ -8,4 +8,4 @@ Gemini highlighted a question about rule 2.2’s continuation when a move builds
 
 Daniel closed all four observations on 2 December with no action required. The separate experiment recorded in the full review found that the proposed rule 1.2 guard clause adds zero moves in either Knight Follow or KRK half-board.
 
-Gemini saved the verdict after 90 min 22 s and 699,229 review tokens. Its separate stage-three access addendum is pending after a provider quota error.
+Gemini saved the verdict after 90 min 22 s and 699,229 review tokens. Gemini subsequently saved its stage-three access addendum in the same isolated conversation after the quota reset. All three stages are complete. Full usage was 1,021,029 review tokens and 29,103 separate preflight tokens.

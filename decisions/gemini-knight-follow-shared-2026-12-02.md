@@ -2,7 +2,7 @@
 
 Reviewed commit `f82b7022c5583bb9c8e868dda339579bd47d9467` on `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. Reviewer Gemini 4 Carbon High in Antigravity CLI 1.5.18. Coordinator Codex.
 
-**Gemini’s verdict was complete equivalence on every reachable paired state and every legal start.** The original independently derived selector passed both exhaustive checks. Gemini saved its comparison before its quota expired. Its separate, reviewer-authored stage-three access addendum is pending. The earlier access disclosures and recorded stage-three tool accesses are available.
+**Gemini’s verdict was complete equivalence on every reachable paired state and every legal start.** The original independently derived selector passed both exhaustive checks. All three stages are complete. Gemini saved its final comparison before its quota expired and wrote the [stage-three access addendum](evidence/gemini-knight-follow-shared-2026-12-02/comparison-assessment/access-stage3.md) in the same isolated conversation after reset.
 
 ## What the reviewer found
 
@@ -48,7 +48,8 @@ Claude Code had audited both shared programs at `784165da`. The LF source hashes
 | Exhaustive blind output before Gemini received it | `8bb0bf9e` |
 | Gemini’s assessment before author access | `17281943` |
 | Paired trace and comparison outputs before the source comparison | `8b7f96d3` |
-| Gemini’s final assessment and usage receipts | `42c55a10` |
+| Gemini’s final assessment and usage through the verdict | `42c55a10` |
+| Reviewer’s access addendum and full usage after reset | `846dbaf8` |
 
 The coordinator retained the first access file when the initial turn ran for 23 minutes without saving a rule account. Gemini resumed the same conversation with a request to write one phase at a time. The reading was saved before implementation, and the selector before the games. Gemini later appended a usage example to its reading. The original rule account and selector bytes were checked against those checkpoints. Both exhaustive checker runs executed in a separate offline sandbox. Only after the blind assessment was frozen did the coordinator export the graph and make the source available for comparison. The graph SHA-256 was `b3e333c2d21738c2bf6622cbd18b204c6f88bfb272dac601f6485e71990c0ca4`. [Initial freeze](evidence/gemini-knight-follow-shared-2026-12-02/initial/freeze.json) · [Blind assessment](evidence/gemini-knight-follow-shared-2026-12-02/blind-assessment/measurement.md) · [Final code comparison](evidence/gemini-knight-follow-shared-2026-12-02/comparison-report/comparison.md) · [Sanitized tool access](evidence/gemini-knight-follow-shared-2026-12-02/access)
 
@@ -64,6 +65,12 @@ From the first reviewer dispatch to Gemini saving its verdict, elapsed time was 
 | **Total through verdict** | **90 min 22 s** | **699,229** |
 
 The review used 366,239 input tokens and 332,990 output tokens through the verdict. Output includes 261,932 thinking tokens. The provider separately reported 11,633,725 cache-read tokens. Isolation probes used 29,103 additional tokens, bringing the total through the verdict to **728,332**. The first three quota errors and the two fallback attempts after the verdict added zero tokens. The two shared checks took 46.02 s and 55.93 s respectively. The independent board comparator took 3.98 s. The coordinator calculated contributions from successive cumulative receipts in each conversation. [Timing receipt](evidence/gemini-knight-follow-shared-2026-12-02/receipts/verdict.json) · [Provider usage through the verdict](evidence/gemini-knight-follow-shared-2026-12-02/receipts/usage-to-verdict.json)
+
+### Completing the access record after quota reset
+
+The separate access addendum was the only file outstanding when Carbon High reached its quota. Neon High and Hydrogen High each returned the same quota error with zero additional reported tokens. After reset, Carbon High resumed the same conversation. It saved the addendum at 08:46:17 UTC and completed the dispatch in 70.54 seconds. The coordinator checked that the frozen comparison was byte-identical before and after the resumption. The reviewer described the interruptions as server restarts; all three provider receipts identify quota exhaustion. [Reviewer’s dated addendum](evidence/gemini-knight-follow-shared-2026-12-02/comparison-assessment/access-stage3.md) · [Provider receipts](evidence/gemini-knight-follow-shared-2026-12-02/receipts)
+
+**Final review usage was 1,021,029 tokens** (685,954 input and 335,075 output). The last request added **321,800** tokens, comprising 319,715 input and 2,085 output. For the full review the provider reported 262,204 thinking tokens within output and 11,949,435 cache-read tokens separately. Including the 29,103 tokens for isolation probes, the total was **1,050,132**. From the first method request to the final evidence freeze, elapsed time was **4 h 59 min 13 s**, including the quota wait after the verdict. From the first preflight setup to the final freeze it was 6 h 11 min 37 s. [Complete time and token ledger](evidence/gemini-knight-follow-shared-2026-12-02/receipts/usage.json)
 
 ## Reproduction
 
