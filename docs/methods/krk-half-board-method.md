@@ -314,9 +314,115 @@ After **1...Ka4**, however, play continues with the trap mate,
 **2.Rg5 Ka3 3.Ra5#**. Our king stays on c3 even though the rank cage has
 temporarily disappeared. The file-play examples below include the transposed finish.
 
+### Complete games
+
+Each table gives every White move with its rule, and Black's reply. In the
+first two games Black's replies are chosen so that every rule of phase one
+and of one direction occurs; they are not the best defence. After the check
+with mate trap Black stays inside the half cage, so the game continues; the
+examples of 2.R5 and 2.F5 below show the trap mate. The third game is the
+longest defence: no starting position takes more White moves.
+
+**Rank play: every rule of phase one and of the rank instructions, 13 White moves**
+
+White king C4, White rook C2, Black king B6.
+
+[FEN "8/8/1k6/8/2K5/8/2R5/8 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Rc1 | 1.2 Reach the edge | Kc6 |
+| 2 | Ra1 | 1.3 Go to a corner | Kb6 |
+| 3 | Ra8 | 1.4 Go to another corner | Kc6 |
+| 4 | Ra5 | 1.1 Half cage now | Kb7 |
+| 5 | Rh5 | 2.R2 Tightening square attacked | Kb6 |
+| 6 | Rh6+ | 2.R5 Check with mate trap | Kc7 |
+| 7 | Kd5 | 2.R6 King approach | Kd8 |
+| 8 | Rh7 | 2.R1 Tighten the rank cage | Ke8 |
+| 9 | Kd6 | 2.R6 King approach | Kf8 |
+| 10 | Ke6 | 2.R6 King approach | Kg8 |
+| 11 | Ra7 | 2.R3 Evade rook | Kf8 |
+| 12 | Rb7 | 2.R7 Rook waiting move | Ke8 |
+| 13 | Rb8# | 2.R4 Check in king opposition |  |
+
+[Game file](examples/krk-half-explanation-rank.pgn)
+
+**File play: every rule of phase one and of the file instructions, 13 White moves**
+
+White king D3, White rook B3, Black king F2.
+
+[FEN "8/8/8/8/8/1R1K4/5k2/8 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Ra3 | 1.2 Reach the edge | Kg2 |
+| 2 | Ra1 | 1.3 Go to a corner | Kf2 |
+| 3 | Rh1 | 1.4 Go to another corner | Kf3 |
+| 4 | Re1 | 1.1 Half cage now | Kg2 |
+| 5 | Re8 | 2.F2 Tightening square attacked | Kf2 |
+| 6 | Rf8+ | 2.F5 Check with mate trap | Kg3 |
+| 7 | Ke4 | 2.F6 King approach | Kh4 |
+| 8 | Rg8 | 2.F1 Tighten the file cage | Kh5 |
+| 9 | Kf4 | 2.F6 King approach | Kh6 |
+| 10 | Kf5 | 2.F6 King approach | Kh7 |
+| 11 | Rg1 | 2.F3 Evade rook | Kh6 |
+| 12 | Rg2 | 2.F7 Rook waiting move | Kh5 |
+| 13 | Rh2# | 2.F4 Check in king opposition |  |
+
+[Game file](examples/krk-half-explanation-file.pgn)
+
+**The longest defence, 37 White moves**
+
+White king A1, White rook C1, Black king B3.
+
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Rh1 | 1.3 Go to a corner | Kc2 |
+| 2 | Rb1 | 1.1 Half cage now | Kd2 |
+| 3 | Rb8 | 2.F2 Tightening square attacked | Kc3 |
+| 4 | Ka2 | 2.F6 King approach | Kc4 |
+| 5 | Ka3 | 2.F6 King approach | Kc5 |
+| 6 | Ka4 | 2.F6 King approach | Kc6 |
+| 7 | Ka5 | 2.F6 King approach | Kc7 |
+| 8 | Rb1 | 2.F3 Evade rook | Kc6 |
+| 9 | Rb2 | 2.F7 Rook waiting move | Kc5 |
+| 10 | Rc2+ | 2.F4 Check in king opposition | Kd4 |
+| 11 | Kb5 | 2.F6 King approach | Kd3 |
+| 12 | Rc8 | 2.F3 Evade rook | Kd2 |
+| 13 | Kb4 | 2.F6 King approach | Kd3 |
+| 14 | Rc7 | 2.F7 Rook waiting move | Kd2 |
+| 15 | Kb3 | 2.F6 King approach | Kd3 |
+| 16 | Rd7+ | 2.F4 Check in king opposition | Ke4 |
+| 17 | Kc4 | 2.F6 King approach | Ke5 |
+| 18 | Rd1 | 2.F7 Rook waiting move | Ke6 |
+| 19 | Kc5 | 2.F6 King approach | Ke5 |
+| 20 | Re1+ | 2.F4 Check in king opposition | Kf4 |
+| 21 | Kd5 | 2.F6 King approach | Kf3 |
+| 22 | Kd4 | 2.F6 King approach | Kf2 |
+| 23 | Re8 | 2.F3 Evade rook | Kf3 |
+| 24 | Re7 | 2.F7 Rook waiting move | Kf2 |
+| 25 | Kd3 | 2.F6 King approach | Kf3 |
+| 26 | Rf7+ | 2.F4 Check in king opposition | Kg4 |
+| 27 | Ke4 | 2.F6 King approach | Kg5 |
+| 28 | Rf1 | 2.F7 Rook waiting move | Kg6 |
+| 29 | Ke5 | 2.F6 King approach | Kg5 |
+| 30 | Rg1+ | 2.F4 Check in king opposition | Kh4 |
+| 31 | Kf5 | 2.F6 King approach | Kh3 |
+| 32 | Kf4 | 2.F6 King approach | Kh2 |
+| 33 | Rg8 | 2.F3 Evade rook | Kh1 |
+| 34 | Kf3 | 2.F6 King approach | Kh2 |
+| 35 | Rg7 | 2.F7 Rook waiting move | Kh1 |
+| 36 | Kf2 | 2.F6 King approach | Kh2 |
+| 37 | Rh7# | 2.F4 Check in king opposition |  |
+
+[Game file](examples/krk-half-illustrated-longest.pgn)
+
 ### The rules in detail, with examples
 
 Each position gives the applicable rule, its FEN and every permitted first move.
+Where the rule is a manoeuvre, the example gives every move of the manoeuvre.
 Open the group for the rule you want to check.
 
 <details>
@@ -328,7 +434,7 @@ White king A3, White rook B6, Black king A1.
 
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
-White plays **Rc6**.
+White plays **1.Rc6 Kb1 2.Rc7 Ka1 3.Rc1#**.
 
 **Example — 0.2: kings sharing a rank**
 
@@ -336,7 +442,7 @@ White king C1, White rook F2, Black king A1.
 
 [FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
 
-White plays **Rf3**.
+White plays **1.Rf3 Ka2 2.Rg3 Ka1 3.Ra3#**.
 
 **Example — 1.1: choose the smallest rank cage**
 
@@ -437,7 +543,7 @@ Following **rank instructions**. White king C3, White rook H4, Black king A5.
 
 [FEN "8/8/8/k7/7R/2K5/8/8 w - - 0 1"].
 
-White plays **Rh5+**.
+White plays **1.Rh5+**; after **1...Ka4** Black has left the rank cage and the trap mate follows: **2.Rg5 Ka3 3.Ra5#**.
 
 **Example — 2.R6: already on the target rank**
 
@@ -546,7 +652,7 @@ Following **file instructions**. White king C3, White rook D8, Black king E1.
 
 [FEN "3R4/8/8/8/8/2K5/8/4k3 w - - 0 1"].
 
-White plays **Re8+**.
+White plays **1.Re8+**; after **1...Kd1** Black has left the file cage and the trap mate follows: **2.Re7 Kc1 3.Re1#**.
 
 **Example — 2.F6: already on the target file**
 
