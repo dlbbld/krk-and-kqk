@@ -88,13 +88,19 @@ name in the changelog and release notes.
 3. Add a changelog entry headed `VERSION — NAME — DATE` and link to it from
    `README.md`. Check that the link resolves. Create `CHANGELOG.md` for the first
    release under this procedure; earlier releases need not be backfilled.
-4. Rebuild the three illustrated companions with their PDF reading copies:
-   `python tools/build_illustrated_guides.py`. Commit every file under
-   `docs/methods/illustrated/` and `output/pdf/` that changed, so that each companion PDF
-   has the text of its companion at the release commit. The
-   [companion notes](docs/methods/illustrated/README.md#rebuild-the-reading-copies) name the
-   packages. Daniel asked for this step on 2026-12-02: the PDFs are not rebuilt by hand
-   after every change of a companion, and a release must not go out with an older one.
+4. Build the PDFs of the release. During development the PDFs are not rebuilt after
+   every change, and a release must not go out with an older one (Daniel, 2026-12-02).
+   - **Method books.** Generate each book's PDF from the release-candidate HTML and check
+     the diagrams, captions, complete game scores and page fit. The decisions on
+     [book editions](decisions/development/project-decisions.md#book-editions-2026-11-20) and on
+     [companion PDFs at release only](decisions/development/project-decisions.md#companion-pdfs-at-release-only-2026-12-02)
+     govern this.
+   - **Annotated games.** Rebuild the three illustrated companions with their PDF reading
+     copies: `python tools/build_illustrated_guides.py`. The
+     [companion notes](docs/methods/illustrated/README.md#rebuild-the-reading-copies) name the
+     packages.
+
+   Commit every file under `docs/methods/illustrated/` and `output/pdf/` that changed.
 5. Verify the branch with the commands `README.md` documents. They are not repeated here,
    so the two cannot drift apart.
 6. Commit and push the release branch.
