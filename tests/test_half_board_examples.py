@@ -52,12 +52,15 @@ class ExplanationGames(unittest.TestCase):
             _, lines = games.rows(games.EXAMPLES / name)
             self.assertEqual({rule for _, _, rule, _ in lines}, set(required), name)
             self.assertEqual(lines[0][2], '1.2', name)      # the game starts without a half cage
+            checks = [number for number, _, rule, _ in lines if rule in ('2.R4', '2.F4')]
+            self.assertEqual(len(checks), 2, name)          # once the half cage shrinks, once it is mate
+            self.assertEqual(checks[-1], len(lines), name)
 
     def test_a_changed_table_is_refused(self):
         import krk_half_explanation_games as games
         text = games.DOCUMENT.read_text(encoding='utf-8')
-        for old, new in (('| 3 | Ra8 | 1.4 Go to another corner | Kc6 |', '| 3 | Ra8 | 1.3 Go to a corner | Kc6 |'),
-                         ('| 13 | Rh2# | 2.F4 Check in king opposition |  |', '| 13 | Rh1# | 2.F4 Check in king opposition |  |')):
+        for old, new in (('| 3 | Ra8 | 1.4 Go to another corner | Kc5 |', '| 3 | Ra8 | 1.3 Go to a corner | Kc5 |'),
+                         ('| 14 | Rh2# | 2.F4 Check in king opposition |  |', '| 14 | Rh1# | 2.F4 Check in king opposition |  |')):
             self.assertEqual(text.count(old), 1)
             with self.assertRaises(SystemExit):
                 games.check(text.replace(old, new))

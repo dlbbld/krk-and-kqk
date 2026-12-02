@@ -2,7 +2,9 @@
 
 Three games are printed there as tables, every White move with its rule and
 Black's reply: one game of rank play and one of file play in which every rule
-of phase one and of that direction occurs, and the longest defence. The games
+of phase one and of that direction occurs, and the longest defence. In the two
+rule games the check in king opposition occurs twice: once Black retreats and
+the half cage shrinks, and once it is mate. The games
 are PGN files with a rule tag on every White move; the example-games check
 replays every such file through the method's graph. This module renders the
 tables from the files and checks that the method document prints exactly
@@ -74,6 +76,8 @@ def table(name, heading, titles):
         assert rule in used, (name, 'rule does not occur', rule)
     if name in REQUIRED:
         assert set(used) == set(REQUIRED[name]), (name, 'another rule occurs', set(used) - set(REQUIRED[name]))
+        check = used[-1]
+        assert check.endswith('4') and check in used[:-1], (name, 'no check in king opposition before the mating one')
     out = [f'**{heading}, {len(lines)} White moves**', '', position(board), '', f'[FEN "{board.fen()}"].', '',
            '| Move | White | Rule | Black |', '| --- | --- | --- | --- |']
     out += [f'| {number} | {white} | {rule} {titles[rule]} | {black} |' for number, white, rule, black in lines]

@@ -320,54 +320,58 @@ Each table gives every White move with its rule, and Black's reply. In the
 first two games Black's replies are chosen so that every rule of phase one
 and of one direction occurs; they are not the best defence. After the check
 with mate trap Black stays inside the half cage, so the game continues; the
-examples of 2.R5 and 2.F5 below show the trap mate. The third game is the
-longest defence: no starting position takes more White moves.
+examples of 2.R5 and 2.F5 below show the trap mate. The check in king
+opposition occurs twice: first Black retreats and the half cage shrinks, and
+at the end it is mate. The third game is the longest defence: no starting
+position takes more White moves.
 
-**Rank play: every rule of phase one and of the rank instructions, 13 White moves**
+**Rank play: every rule of phase one and of the rank instructions, 14 White moves**
 
-White king C4, White rook C2, Black king B6.
+White king C3, White rook C2, Black king B5.
 
-[FEN "8/8/1k6/8/2K5/8/2R5/8 w - - 0 1"].
+[FEN "8/8/8/1k6/8/2K5/2R5/8 w - - 0 1"].
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Rc1 | 1.2 Reach the edge | Kc6 |
-| 2 | Ra1 | 1.3 Go to a corner | Kb6 |
-| 3 | Ra8 | 1.4 Go to another corner | Kc6 |
-| 4 | Ra5 | 1.1 Half cage now | Kb7 |
-| 5 | Rh5 | 2.R2 Tightening square attacked | Kb6 |
-| 6 | Rh6+ | 2.R5 Check with mate trap | Kc7 |
-| 7 | Kd5 | 2.R6 King approach | Kd8 |
-| 8 | Rh7 | 2.R1 Tighten the rank cage | Ke8 |
-| 9 | Kd6 | 2.R6 King approach | Kf8 |
-| 10 | Ke6 | 2.R6 King approach | Kg8 |
-| 11 | Ra7 | 2.R3 Evade rook | Kf8 |
-| 12 | Rb7 | 2.R7 Rook waiting move | Ke8 |
-| 13 | Rb8# | 2.R4 Check in king opposition |  |
+| 1 | Rc1 | 1.2 Reach the edge | Kc5 |
+| 2 | Ra1 | 1.3 Go to a corner | Kb5 |
+| 3 | Ra8 | 1.4 Go to another corner | Kc5 |
+| 4 | Ra4 | 1.1 Half cage now | Kb6 |
+| 5 | Rh4 | 2.R2 Tightening square attacked | Ka5 |
+| 6 | Rh5+ | 2.R5 Check with mate trap | Kb6 |
+| 7 | Kc4 | 2.R6 King approach | Kc6 |
+| 8 | Rh6+ | 2.R4 Check in king opposition | Kd7 |
+| 9 | Kd5 | 2.R6 King approach | Ke8 |
+| 10 | Rh7 | 2.R1 Tighten the rank cage | Kf8 |
+| 11 | Ke6 | 2.R6 King approach | Kg8 |
+| 12 | Ra7 | 2.R3 Evade rook | Kf8 |
+| 13 | Rb7 | 2.R7 Rook waiting move | Ke8 |
+| 14 | Rb8# | 2.R4 Check in king opposition |  |
 
 [Game file](examples/krk-half-explanation-rank.pgn)
 
-**File play: every rule of phase one and of the file instructions, 13 White moves**
+**File play: every rule of phase one and of the file instructions, 14 White moves**
 
-White king D3, White rook B3, Black king F2.
+White king C3, White rook B3, Black king E2.
 
-[FEN "8/8/8/8/8/1R1K4/5k2/8 w - - 0 1"].
+[FEN "8/8/8/8/8/1RK5/4k3/8 w - - 0 1"].
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Ra3 | 1.2 Reach the edge | Kg2 |
-| 2 | Ra1 | 1.3 Go to a corner | Kf2 |
-| 3 | Rh1 | 1.4 Go to another corner | Kf3 |
-| 4 | Re1 | 1.1 Half cage now | Kg2 |
-| 5 | Re8 | 2.F2 Tightening square attacked | Kf2 |
-| 6 | Rf8+ | 2.F5 Check with mate trap | Kg3 |
-| 7 | Ke4 | 2.F6 King approach | Kh4 |
-| 8 | Rg8 | 2.F1 Tighten the file cage | Kh5 |
-| 9 | Kf4 | 2.F6 King approach | Kh6 |
-| 10 | Kf5 | 2.F6 King approach | Kh7 |
-| 11 | Rg1 | 2.F3 Evade rook | Kh6 |
-| 12 | Rg2 | 2.F7 Rook waiting move | Kh5 |
-| 13 | Rh2# | 2.F4 Check in king opposition |  |
+| 1 | Ra3 | 1.2 Reach the edge | Kf2 |
+| 2 | Ra1 | 1.3 Go to a corner | Ke2 |
+| 3 | Rh1 | 1.4 Go to another corner | Ke3 |
+| 4 | Rd1 | 1.1 Half cage now | Kf2 |
+| 5 | Rd8 | 2.F2 Tightening square attacked | Ke1 |
+| 6 | Re8+ | 2.F5 Check with mate trap | Kf2 |
+| 7 | Kd3 | 2.F6 King approach | Kf3 |
+| 8 | Rf8+ | 2.F4 Check in king opposition | Kg4 |
+| 9 | Ke4 | 2.F6 King approach | Kh5 |
+| 10 | Rg8 | 2.F1 Tighten the file cage | Kh6 |
+| 11 | Kf5 | 2.F6 King approach | Kh7 |
+| 12 | Rg1 | 2.F3 Evade rook | Kh6 |
+| 13 | Rg2 | 2.F7 Rook waiting move | Kh5 |
+| 14 | Rh2# | 2.F4 Check in king opposition |  |
 
 [Game file](examples/krk-half-explanation-file.pgn)
 
