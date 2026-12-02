@@ -1,0 +1,20 @@
+{
+  "visible_work": [
+    "chess",
+    "instructions.md",
+    "prompt.md",
+    "selector-interface.md"
+  ],
+  "visible_inputs": {
+    "prompt.md": "8d8a128b0d9cde08e6c34486dbfcaaf1caf3a163012491f52eafffe6e775d2f4",
+    "selector-interface.md": "21d52e505e856f7938a3c9b76c5b059a7f01f4baa69d98e7fec711ab43087ddb",
+    "instructions.md": "3ae6200cd84cb068bdbd4c0638775f43c6193909f6ec18f28a0b2ee4129f12e0"
+  },
+  "mnt_c": false,
+  "host_root_checkout": false,
+  "git_checkout": false,
+  "clean_profile_files": [
+    ".gemini/antigravity-cli/antigravity-oauth-token",
+    ".gemini/config/hooks.json"
+  ]
+}

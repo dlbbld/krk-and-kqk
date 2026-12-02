@@ -1,0 +1,22 @@
+{
+  "label": "reading-account",
+  "kind": "review",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-02T04:11:47.507623+00:00",
+  "ended": "2026-12-02T04:48:06.243660+00:00",
+  "elapsed_seconds": 2178.74,
+  "exit": 0,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "7ef1bc42-5e15-424c-ae97-feaf5cd89302",
+  "status": "SUCCESS",
+  "usage": {
+    "input_tokens": 189984,
+    "output_tokens": 243499,
+    "thinking_tokens": 220294,
+    "cache_read_tokens": 1156864,
+    "total_tokens": 433483
+  },
+  "duration_seconds": 3581.957347097,
+  "num_turns": 2
+}

@@ -1,0 +1,23 @@
+{
+  "label": "probe",
+  "kind": "probe",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-02T02:36:30.413131+00:00",
+  "ended": "2026-12-02T02:36:33.129208+00:00",
+  "elapsed_seconds": 2.72,
+  "exit": 3,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "9b72a1c7-909e-476d-ae27-cbef25ce4f5a",
+  "status": "ERROR",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 0
+  },
+  "duration_seconds": 0,
+  "num_turns": 1,
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h8m51s."
+}

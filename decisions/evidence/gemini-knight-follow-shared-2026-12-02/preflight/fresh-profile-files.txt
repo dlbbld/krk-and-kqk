@@ -1,0 +1,2 @@
+.gemini/antigravity-cli/antigravity-oauth-token
+.gemini/config/hooks.json

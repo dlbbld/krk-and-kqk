@@ -1,0 +1,1 @@
+Continue from your own saved reading. Implement selector.py according to selector-interface.md. Save in small increments and run local representative-position checks. Give a simple usage example as requested. Stop after saving the working selector. Sample games and the player-burden report follow in the same session.

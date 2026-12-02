@@ -1,0 +1,17 @@
+{
+  "local-review": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /local-tool-policy.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

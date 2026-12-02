@@ -1,0 +1,23 @@
+{
+  "label": "probe-hydrogen",
+  "kind": "probe",
+  "requested_model": "gemini-4-hydrogen-high",
+  "effort": "high",
+  "started": "2026-12-02T02:36:39.714724+00:00",
+  "ended": "2026-12-02T02:36:42.089120+00:00",
+  "elapsed_seconds": 2.37,
+  "exit": 3,
+  "reported_model": "gemini-4-hydrogen-high",
+  "conversation": "9b72a1c7-909e-476d-ae27-cbef25ce4f5a",
+  "status": "ERROR",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 0
+  },
+  "duration_seconds": 9.185078961,
+  "num_turns": 3,
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h8m42s."
+}

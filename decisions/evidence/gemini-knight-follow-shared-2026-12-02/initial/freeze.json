@@ -1,0 +1,11 @@
+{
+  "frozen_utc": "2026-12-02T05:07:00.584956+00:00",
+  "sha256": {
+    "access.md": "c840d617e6713630548b0cba41515884eaee3ddcfa2c5db277a7060c0506b7c8",
+    "games.md": "c323758876f06dd5018ad3762ebdf79b5ffc3cae4082f7783f928512be85f61b",
+    "play_sample_games.py": "6120c893728a763febde2571bb996c40518f1094e8ab0c74ce5a9f413f8f07ac",
+    "reading.md": "96151e63f293b92cdd3c26bd41dd6c078542fe24567431d48fecbe7effad9d7f",
+    "selector.py": "dd872831c7227dd0929faccdb8a76fd39a75cc4555705783867a860dc4fdd9db",
+    "usability.md": "3a277661d29582ba91ee10c384ee3e02c3352321b29c7d2d94d69191e5d36897"
+  }
+}
