@@ -11,6 +11,15 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Practice in the quarter-board and Knight Follow method books, 2026-12-02
+
+Daniel asked for exercises grouped by the decisions the player learns, with
+worked answers after each group. The KRK quarter-board exercises give extra
+space to the king shrink targets and opposition. The KQK Knight Follow
+exercises include inversions from both kinds of edge. Its method book links
+the annotated 31-move defence where it states the maximum. Daniel will supply
+the replacement teaching game.
+
 ## Names and half-board explanations, 2026-12-02
 
 Daniel decided in the evening of 2 December:

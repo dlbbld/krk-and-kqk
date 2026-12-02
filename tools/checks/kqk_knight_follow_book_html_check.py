@@ -20,6 +20,7 @@ Run from the repository root:
         docs/methods/illustrated/kqk-knight-follow-method-book.html /tmp/kf-graph.tsv
 """
 import collections, html, io, re, sys
+from pathlib import Path
 import chess, chess.pgn
 
 nodes, edges, labels, by_fen, source = {}, collections.defaultdict(lambda: collections.defaultdict(dict)), {}, collections.defaultdict(list), '?'
@@ -114,8 +115,14 @@ else:
     report(False, 'the box "Why is the inversion necessary?" was not found')
 
 print('== game scores')
-for pre in re.findall(r'<pre>(.*?)</pre>', text, re.S):
-    game = chess.pgn.read_game(io.StringIO(html.unescape(pre)))
+scores = [html.unescape(pre) for pre in re.findall(r'<pre>(.*?)</pre>', text, re.S)]
+longest_link = re.search(r'<a id="longest" href="([^"]+\.pgn)">', text)
+if longest_link:
+    score_path = Path(sys.argv[1]).parent / html.unescape(longest_link.group(1))
+    scores.append(score_path.read_text(encoding='utf-8'))
+report(len(scores) == 2, 'teaching game and longest defence are both available')
+for score in scores:
+    game = chess.pgn.read_game(io.StringIO(score))
     b = game.board()
     roots = [n for n in by_fen[b.board_fen()] if nodes[n]['root']]
     assert len(roots) == 1
