@@ -1,0 +1,7 @@
+exported: ./target/release/krk_daniel --quarter graph, at d8e3ba2e9d6abc90857a919a37d76aac4c425124
+build-id: 443117dacc17f82e
+source	443117dacc17f82e
+method	KRK quarter-board
+lines and bytes:  2788338 181265474
+sha256: 822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912
+nodes: 176672, starts: 175168
