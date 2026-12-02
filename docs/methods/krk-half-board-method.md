@@ -322,14 +322,6 @@ Open the group for the rule you want to check.
 <details>
 <summary>Phases zero and one</summary>
 
-**Example — 0.2: kings sharing a rank**
-
-White king C1, White rook F2, Black king A1.
-
-[FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
-
-White plays **Rf3**.
-
 **Example — 0.1: kings sharing a file**
 
 White king A3, White rook B6, Black king A1.
@@ -337,6 +329,14 @@ White king A3, White rook B6, Black king A1.
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
 White plays **Rc6**.
+
+**Example — 0.2: kings sharing a rank**
+
+White king C1, White rook F2, Black king A1.
+
+[FEN "8/8/8/8/8/8/5R2/k1K5 w - - 0 1"].
+
+White plays **Rf3**.
 
 **Example — 1.1: choose the smallest rank cage**
 
@@ -608,8 +608,7 @@ White plays **Rb2**.
 
 ### Measurements and source status
 
-With the adopted 1.2 “Reach the edge”, all **175,168** legal White-to-move
-starting positions lead to mate. The longest permitted game is **37 White
-moves**. Taking the longest permitted game from each starting position gives
-a mean of **18.143610705 White moves**. The check also excludes threefold
-repetition. See the [28 November verification of rule 1.2](../../decisions/krk-half-reach-edge-2026-11-28.md).
+All **175,168** legal White-to-move starting positions lead to mate. The
+longest permitted game is **37 White moves**. Taking the longest permitted
+game from each starting position gives a mean of **18.143610705 White
+moves**. The check also excludes threefold repetition.
