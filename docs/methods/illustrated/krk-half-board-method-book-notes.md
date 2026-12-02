@@ -37,11 +37,11 @@ The first page gives the reader the whole plan. The rook fences the black king i
 
 ## Why these games and exercises are here
 
-In the rank game both 9…Kf8 and 9…Kh8 leave four White moves. The main line follows 9…Kf8. Two moves later White’s king has arrived on f6, so 11…Kf8 allows immediate mate while 11…Kh8 extends the game by one move. Compare the kings’ squares before judging the defence. Both branches are in the game file. [Annotated rank game](../examples/krk-half-method-book-game.pgn)
+In the rank game both 9…Kf8 and 9…Kh8 leave four White moves. The main line follows 9…Kf8. Two moves later White’s king has arrived on f6, so 11…Kf8 allows immediate mate while 11…Kh8 extends the game by one move. Compare the kings’ squares before judging the defence. Both branches are in the game file. [Annotated rank game](https://github.com/dlbbld/krk-and-kqk/blob/19ded6263ec066e8e3dadc1ad9a9d4ea89c6e6c6/docs/methods/examples/krk-half-method-book-game.pgn)
 
 The construction lessons come before the teaching game. At the start of the game, the reader can see why White can go straight to rank play. From one starting position the reader sees a move to an unattacked edge square followed by a direct build, a route through a corner, and a continuation in which the cage takes four White moves. Their rarity is the reason to give them space. A player who remembers only how to shrink a cage could otherwise be stranded before the familiar procedure begins. The corner-start lessons show why White first prepares the rook waiting move, then waits, and only then gives mate.
 
-The practice diagrams let the reader choose moves from unmarked boards before turning to the worked answers. The file-play appendix is deliberate. Transposing a rank position mentally is hard for some readers. The vertical fence, the instructions in file language and the complete transposed game let those readers practise the same procedure directly. [Annotated file game](../examples/krk-half-method-book-file-game.pgn)
+The practice diagrams let the reader choose moves from unmarked boards before turning to the worked answers. The file-play appendix is deliberate. Transposing a rank position mentally is hard for some readers. The vertical fence, the instructions in file language and the complete transposed game let those readers practise the same procedure directly. [Annotated file game](https://github.com/dlbbld/krk-and-kqk/blob/19ded6263ec066e8e3dadc1ad9a9d4ea89c6e6c6/docs/methods/examples/krk-half-method-book-file-game.pgn)
 
 ## The historical comparison
 

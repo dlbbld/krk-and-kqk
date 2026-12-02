@@ -7,7 +7,8 @@ the edition at 6d10a0a7 (mean, and the 20-against-10 comparison). Every board wi
 White arrow is compared with the complete set of moves the program permits
 in that position and state; Black's replies are checked with python-chess.
 The four game scores are followed move by move: every White move must be
-permitted and every main-line Black reply must be a longest defence. The
+permitted. Black must play a longest defence from move 9 of the teaching
+games and throughout the two longest-defence scores. The
 boards and the score that show the earlier method are compared with the
 earlier method's own graph.
 
@@ -76,14 +77,16 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'approach-why': {2: 'rank', 3: 'rank', 4: 'rank'}, 'approach-edge': {1: 'rank'},
  'trap': {1: 'rank', 3: 'rank', 4: 'rank-reply'},
  'early-check': {5: 'rank', 6: 'rank'},      # board 1 shows the earlier method's move
- 'game': {1: 'start'}, 'last': {i: 'rank' for i in range(1, 6)},
- 'finish': {i: 'rank' for i in (1, 2, 3, 4, 5, 7)},
+ 'game': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
+ 'game-checks': {1: 'choose', 2: 'rank', 4: 'rank-reply', 5: 'rank'},
+ 'last': {i: 'rank' for i in range(1, 5)}, 'finish': {i: 'rank' for i in range(1, 8)},
  'build': {1: 'start', 2: 'start', 4: 'start', 5: 'start'},
  'edge': {1: 'start', 3: 'none', 4: 'none', 5: 'none'}, 'four': {1: 'none', 3: 'none'},
  'zero': {1: 'start', 2: 'corner2', 7: 'start', 8: 'corner2'},
  'file': {1: 'file', 4: 'file', 5: 'file'},
- 'file-start': {1: 'start'}, 'file-edge': {i: 'file' for i in range(1, 6)},
- 'file-finish': {i: 'file' for i in (1, 2, 3, 4, 5, 7)},
+ 'file-start': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
+ 'file-checks': {1: 'choose', 2: 'file', 4: 'file-reply', 5: 'file'},
+ 'file-edge': {i: 'file' for i in range(1, 5)}, 'file-finish': {i: 'file' for i in range(1, 8)},
  'practice-answers': {1: 'rank', 3: 'rank', 4: 'rank-reply', 5: 'file', 6: 'start', 7: 'start'},
 }
 OLD = {('early-check', 1): 'rank', ('early-check', 7): 'rank'}
@@ -137,14 +140,16 @@ def check_boards(html, cur, old):
     print('boards with White arrows compared: %d; Black reply checks: %d' % (n_white, n_black))
 
 # ---- 2. game scores ----------------------------------------------------
-def follow(g, game, first_kind, name, want_value):
-    """Every White move permitted, every main-line Black reply a longest defence."""
+def follow(g, game, first_kind, name, length, longest_from=1):
+    """Check the full game and the longest-defence claim from its stated move."""
     b = game.board(); n = find(g, b, first_kind)
-    report(g['nodes'][n]['value'] == want_value, '%s: the program gives %d White moves from the start (book: %d)' % (name, g['nodes'][n]['value'], want_value))
     ok_white = ok_black = True; moves = 0
     node = game
     while node.variations:
         w = node.variations[0]; moves += 1
+        if moves == longest_from:
+            remaining = length - moves + 1
+            report(g['nodes'][n]['value'] == remaining, '%s: %d White moves remain at move %d' % (name, remaining, moves))
         if w.move.uci() not in g['edges'][n]: ok_white = False; print('      not permitted:', b.fullmove_number, w.move.uci(), sorted(g['edges'][n])); break
         replies = g['edges'][n][w.move.uci()]
         b.push(w.move)
@@ -152,12 +157,12 @@ def follow(g, game, first_kind, name, want_value):
         r = w.variations[0]
         best = max(g['nodes'][t]['value'] for t in replies.values())
         t = replies[r.move.uci()]
-        if g['nodes'][t]['value'] != best: ok_black = False; print('      not a longest reply:', b.fullmove_number, r.move.uci(), g['nodes'][t]['value'], best)
-        if g['nodes'][t]['value'] != want_value - moves: ok_black = False
+        if moves >= longest_from and g['nodes'][t]['value'] != best: ok_black = False; print('      not a longest reply:', b.fullmove_number, r.move.uci(), g['nodes'][t]['value'], best)
+        if moves >= longest_from and g['nodes'][t]['value'] != length - moves: ok_black = False
         b.push(r.move); n = t; node = r
     report(ok_white, '%s: all %d White moves are permitted by the program' % (name, moves))
-    report(ok_black, '%s: every main-line Black reply is a longest defence' % name)
-    report(b.is_checkmate(), '%s: ends in checkmate' % name)
+    report(ok_black, '%s: Black plays a longest defence from move %d' % (name, longest_from))
+    report(b.is_checkmate() and moves == length, '%s: ends in checkmate on White move %d' % (name, length))
 
 def variations(g, game, first_kind, name):
     """Each variation: White moves permitted; report its length from the branch point."""
@@ -185,13 +190,13 @@ def main():
     scores = dict(re.findall(r'<pre id="([\w-]+)">(.*?)</pre>', html, re.S))
     games = {k: chess.pgn.read_game(io.StringIO(v.replace('&amp;', '&'))) for k, v in scores.items()}
     print('\n== game scores')
-    follow(cur, games['rank-pgn'], 'start', 'rank game', 13)
-    follow(cur, games['file-pgn'], 'start', 'file game', 13)
+    follow(cur, games['rank-pgn'], 'start', 'rank game', 19, longest_from=9)
+    follow(cur, games['file-pgn'], 'start', 'file game', 19, longest_from=9)
     follow(cur, games['pgn'], 'start', '37-move game', 37)
     if old: follow(old, games['old-pgn'], 'start', '47-move game (earlier method)', 47)
     for key in ('rank-pgn', 'file-pgn'):
         for move, reply, value, main in variations(cur, games[key], 'start', key):
-            if not main or (move, key) in ((9, 'rank-pgn'), (11, 'rank-pgn'), (9, 'file-pgn'), (11, 'file-pgn'), (5, 'rank-pgn'), (1, 'rank-pgn'), (5, 'file-pgn'), (1, 'file-pgn')):
+            if not main:
                 print('      %s after White move %d, reply %s: %d White moves remain%s' % (key, move, reply, value, ' (main line)' if main else ''))
     print('\n== counts over all starts')
     roots = [n for n, nd in cur['nodes'].items() if nd['root']]
@@ -265,14 +270,6 @@ def main():
     v = after_black('d4', 'h5', 'c6', 'rank')
     report(v['b6'] == max(v.values()), 'approach-why: ...Kb6 delays mate as long as any reply %s' % sorted(v.items()))
     report(permits('c6', 'h7', 'a8', 'rank') == ['c6b6'] and permits('b6', 'h7', 'b8', 'rank') == ['h7h8'], 'approach-edge: Kb6, then Rh8 after the forced ...Kb8')
-    v = after_black('d5', 'h6', 'c7', 'rank'); top = sorted(k for k in v if v[k] == max(v.values()))
-    report(top == ['b7', 'd7', 'd8'], 'game box: after 5.Kd5 the longest defences are ...Kb7, ...Kd7, ...Kd8 %s' % sorted(v.items()))
-    report(permits('d5', 'h6', 'b7', 'rank') == ['d5c5'] and permits('d5', 'h6', 'd7', 'rank') == ['h6h7'] and permits('d5', 'h6', 'd8', 'rank') == ['h6h7'], 'game box: 5...Kb7 6.Kc5; 5...Kd7 6.Rh7+; 5...Kd8 6.Rh7')
-    b = board('f6', 'b7', 'h8'); ok = True
-    for w, forced in (('b7b8', 'h8h7'), ('b8a8', 'h7h6'), ('a8h8', None)):
-        b.push_uci(w); ok &= [m.uci() for m in b.legal_moves] == ([forced] if forced else [])
-        if forced: b.push_uci(forced)
-    report(ok and b.is_checkmate(), 'finish box: 12.Rb8+ Kh7 13.Ra8 Kh6 14.Rh8# is forced and mate, one move more than 12.Kg6 Kg8 13.Rb8#')
     report(permits('c4', 'h6', 'a5', 'rank-reply') == ['h6g6'] and permits('c4', 'g6', 'a4', 'rank-finish') == ['g6a6'], 'early-check board 4: after Rh6+ Ka5 mate in two by Rg6 Ka4 Ra6#')
     got = {bk: (permits('b5', 'h6', bk, 'rank'), cur['labels'][(find(cur, board('b5', 'h6', bk), 'rank'), 'h6h7')]) for bk in ('b7', 'a8', 'b8')}
     report(all(x[0] == ['h6h7'] for x in got.values()), 'early-check board 5: after Kb5 every reply is answered by Rh7 %s' % got)

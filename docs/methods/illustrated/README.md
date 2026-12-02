@@ -8,7 +8,7 @@ Start with the method book to learn a method. Download the HTML file and open it
 | KRK quarter-board | [HTML](krk-quarter-board-method-book.html) | [Web page](krk-quarter-board.md) | [PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) | [36 moves](../examples/krk-quarter-illustrated-longest.pgn) |
 | KQK Knight Follow | [HTML](kqk-knight-follow-method-book.html) | [Web page](kqk-knight-follow.md) | [PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) | [31 moves](../examples/kqk-knight-follow-illustrated-longest.pgn) |
 
-The half-board games show the king approach and the check with mate trap in [rank play](../examples/krk-half-method-book-game.pgn) and [file play](../examples/krk-half-method-book-file-game.pgn). The quarter-board games show the guarded rook shrinking the cage, both directly and with help from the king. In the Knight Follow walkthrough, the queen inverts from the first rank on move 5 and returns to knight distance on move 8.
+The 19-move half-board games start without a cage, visit two corners, and show all seven cage-play steps in [rank play](../examples/krk-half-method-book-game.pgn) and [file play](../examples/krk-half-method-book-file-game.pgn). The quarter-board games show the guarded rook shrinking the cage, both directly and with help from the king. In the Knight Follow walkthrough, the queen inverts from the first rank on move 5 and returns to knight distance on move 8.
 
 The walkthroughs select Black replies that illustrate the rules. Each longest-defence PGN gives a complete line attaining the maximum over all permitted White choices and legal Black replies. The [playing instructions](../../../README.md) define those choices. The [PGN collection](../examples/) includes additional examples.
 

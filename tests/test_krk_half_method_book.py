@@ -37,12 +37,12 @@ class BookBoards(HTMLParser):
 
 
 class MethodBookTests(unittest.TestCase):
-    def test_four_copyable_games_and_the_two_decisions_on_g8(self):
+    def test_four_copyable_games_and_the_teaching_main_lines(self):
         book = BookBoards()
         book.feed((METHODS / "illustrated/krk-half-board-method-book.html").read_text(encoding="utf-8"))
         self.assertNotRegex(" ".join(book.text), r"\b2\.[RF][1-7]\b|\(rule [01]\.\d\)")
         games = {}
-        for key, plies in (("pgn", 73), ("old-pgn", 93), ("rank-pgn", 25), ("file-pgn", 25)):
+        for key, plies in (("pgn", 73), ("old-pgn", 93), ("rank-pgn", 37), ("file-pgn", 37)):
             game = chess.pgn.read_game(StringIO(book.scores[key]))
             self.assertFalse(game.errors)
             self.assertEqual(len(list(game.mainline_moves())), plies)
@@ -60,13 +60,12 @@ class MethodBookTests(unittest.TestCase):
         for key, filename in (("rank-pgn", "krk-half-method-book-game.pgn"),
                               ("file-pgn", "krk-half-method-book-file-game.pgn")):
             self.assertEqual(book.scores[key].strip(), (METHODS / "examples" / filename).read_text(encoding="utf-8").strip())
-        rank = list(games["rank-pgn"].mainline())
-        for index, king, lengths in ((16, chess.E6, {"Kf8": 4, "Kh8": 4}),
-                                     (20, chess.F6, {"Kf8": 1, "Kh8": 2})):
-            node = rank[index]
-            self.assertEqual(node.board().king(chess.WHITE), king)
-            self.assertEqual({reply.san(): (reply.end().ply() - reply.ply() + 1) // 2
-                              for reply in node.variations}, lengths)
+        for axis in ("rank", "file"):
+            with (METHODS / "examples" / f"krk-half-explanation-{axis}.pgn").open(encoding="utf-8") as stream:
+                source = chess.pgn.read_game(stream)
+            teaching = games[f"{axis}-pgn"]
+            self.assertEqual(teaching.board(), source.board())
+            self.assertEqual(list(teaching.mainline_moves()), list(source.mainline_moves()))
 
     def test_arrows_checks_and_escape_squares(self):
         book = BookBoards()
