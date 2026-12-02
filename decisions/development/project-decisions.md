@@ -37,9 +37,11 @@ Daniel decided in the evening of 2 December:
 Point 3 changes the [decision of 30 November](#method-explanations-and-island-books-2026-11-30)
 for the half-board document: complete games now also stand in its
 explanations, and its measurements carry no link to their evidence. The two
-new games are the shortest such games of the method's graph, 14 White moves
-each. On Daniel's word the check in king opposition occurs in them twice:
-once Black retreats and the half cage shrinks, and once it is mate. `tools/krk_half_explanation_games.py` compares the tables with the
+new games have 19 White moves each and mirror each other. On Daniel's word
+the check in king opposition occurs in them twice, once Black retreats and
+the half cage shrinks and once it is mate, and from move 9 on Black defends
+as long as possible; among such games with the same first eight moves they
+are the shortest of the method's graph. `tools/krk_half_explanation_games.py` compares the tables with the
 game files, and the example-games check replays the files.
 
 ## Companion PDFs at release only, 2026-12-02

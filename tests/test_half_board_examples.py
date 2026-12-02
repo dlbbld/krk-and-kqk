@@ -60,7 +60,7 @@ class ExplanationGames(unittest.TestCase):
         import krk_half_explanation_games as games
         text = games.DOCUMENT.read_text(encoding='utf-8')
         for old, new in (('| 3 | Ra8 | 1.4 Go to another corner | Kc5 |', '| 3 | Ra8 | 1.3 Go to a corner | Kc5 |'),
-                         ('| 14 | Rh2# | 2.F4 Check in king opposition |  |', '| 14 | Rh1# | 2.F4 Check in king opposition |  |')):
+                         ('| 19 | Rh7# | 2.F4 Check in king opposition |  |', '| 19 | Rh8# | 2.F4 Check in king opposition |  |')):
             self.assertEqual(text.count(old), 1)
             with self.assertRaises(SystemExit):
                 games.check(text.replace(old, new))

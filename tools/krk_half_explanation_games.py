@@ -4,7 +4,10 @@ Three games are printed there as tables, every White move with its rule and
 Black's reply: one game of rank play and one of file play in which every rule
 of phase one and of that direction occurs, and the longest defence. In the two
 rule games the check in king opposition occurs twice: once Black retreats and
-the half cage shrinks, and once it is mate. The games
+the half cage shrinks, and once it is mate. Black's first eight replies are
+chosen so that every rule occurs; from move 9 on Black plays a longest
+defence, which was established on the method's graph when the games were
+chosen and is not checked again here. The games
 are PGN files with a rule tag on every White move; the example-games check
 replays every such file through the method's graph. This module renders the
 tables from the files and checks that the method document prints exactly
