@@ -1,0 +1,183 @@
+{
+  "note": "AGY result.usage is cumulative within a conversation; per-dispatch contributions are successive differences. Thinking tokens and cache reads are reported separately; do not add them to total_tokens.",
+  "stages": {
+    "preflight": {
+      "dispatch_seconds": 170.72,
+      "provider_tokens": {
+        "input_tokens": 24531,
+        "output_tokens": 4572,
+        "thinking_tokens": 3144,
+        "cache_read_tokens": 59731,
+        "total_tokens": 29103
+      },
+      "dispatches": [
+        "probe",
+        "probe-neon",
+        "probe-hydrogen",
+        "probe-reset-carbon",
+        "web-guard-reset"
+      ]
+    },
+    "reading": {
+      "dispatch_seconds": 4698.8,
+      "provider_tokens": {
+        "input_tokens": 305113,
+        "output_tokens": 299984,
+        "thinking_tokens": 244794,
+        "cache_read_tokens": 8383698,
+        "total_tokens": 605097
+      },
+      "dispatches": [
+        "reading",
+        "reading-account",
+        "reading-selector",
+        "reading-games"
+      ],
+      "wall_seconds_to_freeze": 4718.36
+    },
+    "blind": {
+      "dispatch_seconds": 247.22,
+      "provider_tokens": {
+        "input_tokens": 26585,
+        "output_tokens": 12695,
+        "thinking_tokens": 5913,
+        "cache_read_tokens": 1838051,
+        "total_tokens": 39280
+      },
+      "dispatches": [
+        "blind-assessment"
+      ],
+      "wall_seconds_to_freeze": 305.98
+    },
+    "comparison": {
+      "dispatch_seconds": 407.24,
+      "provider_tokens": {
+        "input_tokens": 354256,
+        "output_tokens": 22396,
+        "thinking_tokens": 11497,
+        "cache_read_tokens": 1727686,
+        "total_tokens": 376652
+      },
+      "dispatches": [
+        "comparison",
+        "comparison-access-neon",
+        "comparison-access-hydrogen",
+        "comparison-access-reset-carbon"
+      ],
+      "wall_seconds_to_freeze": 12929.02
+    }
+  },
+  "per_dispatch": {
+    "probe": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    },
+    "probe-neon": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    },
+    "probe-hydrogen": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    },
+    "probe-reset-carbon": {
+      "input_tokens": 18174,
+      "output_tokens": 3335,
+      "thinking_tokens": 2082,
+      "cache_read_tokens": 34264,
+      "total_tokens": 21509
+    },
+    "web-guard-reset": {
+      "input_tokens": 6357,
+      "output_tokens": 1237,
+      "thinking_tokens": 1062,
+      "cache_read_tokens": 25467,
+      "total_tokens": 7594
+    },
+    "reading": {
+      "input_tokens": 21545,
+      "output_tokens": 94828,
+      "thinking_tokens": 93935,
+      "cache_read_tokens": 45934,
+      "total_tokens": 116373
+    },
+    "reading-account": {
+      "input_tokens": 168439,
+      "output_tokens": 148671,
+      "thinking_tokens": 126359,
+      "cache_read_tokens": 1110930,
+      "total_tokens": 317110
+    },
+    "reading-selector": {
+      "input_tokens": 44799,
+      "output_tokens": 24960,
+      "thinking_tokens": 14051,
+      "cache_read_tokens": 2587146,
+      "total_tokens": 69759
+    },
+    "reading-games": {
+      "input_tokens": 70330,
+      "output_tokens": 31525,
+      "thinking_tokens": 10449,
+      "cache_read_tokens": 4639688,
+      "total_tokens": 101855
+    },
+    "blind-assessment": {
+      "input_tokens": 26585,
+      "output_tokens": 12695,
+      "thinking_tokens": 5913,
+      "cache_read_tokens": 1838051,
+      "total_tokens": 39280
+    },
+    "comparison": {
+      "input_tokens": 34541,
+      "output_tokens": 20311,
+      "thinking_tokens": 11225,
+      "cache_read_tokens": 1411976,
+      "total_tokens": 54852
+    },
+    "comparison-access-neon": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    },
+    "comparison-access-hydrogen": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "thinking_tokens": 0,
+      "cache_read_tokens": 0,
+      "total_tokens": 0
+    },
+    "comparison-access-reset-carbon": {
+      "input_tokens": 319715,
+      "output_tokens": 2085,
+      "thinking_tokens": 272,
+      "cache_read_tokens": 315710,
+      "total_tokens": 321800
+    }
+  },
+  "missing_usage": [],
+  "review_tokens": {
+    "input_tokens": 685954,
+    "output_tokens": 335075,
+    "thinking_tokens": 262204,
+    "cache_read_tokens": 11949435,
+    "total_tokens": 1021029
+  },
+  "review_wall_seconds": 17953.37,
+  "review_started_utc": "2026-12-02T03:48:22.222032+00:00",
+  "final_freeze_utc": "2026-12-02T08:47:35.590861+00:00",
+  "preflight_plus_review_wall_seconds": 22296.59,
+  "first_neutral_quota_attempt_to_reset_retry_seconds": 4143.3
+}
