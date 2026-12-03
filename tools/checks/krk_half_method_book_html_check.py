@@ -83,6 +83,7 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'direction-examples': {2: 'start', 3: 'start'},
  'edge': {1: 'start', 3: 'none', 4: 'none', 5: 'none'}, 'four': {1: 'none', 3: 'none'},
  'zero': {1: 'start', 2: 'corner2', 7: 'start', 8: 'corner2'},
+ 'corner-edge-wait': {1: 'corner2', 2: 'corner2'},
  'file-start': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
  'file-checks': {1: 'choose', 2: 'file', 4: 'file-reply', 5: 'file'},
  'file-edge': {i: 'file' for i in range(1, 5)}, 'file-finish': {i: 'file' for i in range(1, 8)},
@@ -93,6 +94,7 @@ LESSON_AXIS.update({'file-' + section: 'file' for section in RANK_LESSONS})
 LESSON_AXIS.update({'rank-rook-wait': 'rank', 'file-rook-wait': 'file'})
 for axis, prefix in [('rank', ''), ('file', 'file-')]:
     MODE[prefix + 'trap'] = {4: axis + '-reply'}  # first rook move after Black enters the trap
+    MODE[prefix + 'trap-other-side'] = {1: axis, 2: axis + '-reply'}
 OLD = {(prefix + 'early-check', i): axis for prefix, axis in [('', 'rank'), ('file-', 'file')] for i in (1, 7)}
 PRACTICE_TOPICS = ('practice-start', 'practice-corner', 'practice-rank', 'practice-file')
 

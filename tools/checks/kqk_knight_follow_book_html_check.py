@@ -58,6 +58,7 @@ NO_INVERSION = re.search(r'<aside[^>]*id="why-invert".*?</aside>', text, re.S)
 print('source', source)
 print('== boards')
 white_boards = reply_boards = 0
+wrong_outlines = []
 for sec in re.split(r'(?=<(?:section|article)[^>]*(?:id|aria-labelledby)=")', text):
     name = re.search(r'(?:id|aria-labelledby)="([^"]+)"', sec[:200])
     name = name.group(1) if name else '-'
@@ -66,6 +67,11 @@ for sec in re.split(r'(?=<(?:section|article)[^>]*(?:id|aria-labelledby)=")', te
         if 'pos' not in a:
             continue
         tag = '%s board %d (%s)' % (name, i, a['pos'])
+        _, queen, black = map(chess.parse_square, a['pos'].split())
+        distance = bool(chess.BB_KNIGHT_ATTACKS[black] & chess.BB_SQUARES[queen])
+        question = sec.startswith('<a class="exercise-number" id="q', fig.end())
+        if ('data-at-knight' in fig.group(1)) != (distance and not question):
+            wrong_outlines.append(tag)
         if NO_INVERSION and NO_INVERSION.start() <= text.index(sec) + fig.start() < NO_INVERSION.end():
             continue    # checked as one line below
         if a.get('moves'):
@@ -95,6 +101,8 @@ for sec in re.split(r'(?=<(?:section|article)[^>]*(?:id|aria-labelledby)=")', te
                 report(queen == lock and support == [expected],
                        '%s: the support ring belongs to this corner and the queen already occupies the lock' % tag)
 print('boards with White arrows: %d; boards with Black replies: %d' % (white_boards, reply_boards))
+report(not wrong_outlines, 'queen outlines match knight distance outside the practice questions'
+       + (': ' + ', '.join(wrong_outlines) if wrong_outlines else ''))
 
 print('== play without the inversions')
 if NO_INVERSION:
@@ -162,6 +170,9 @@ for score in scores:
         report(longest and moves == start_value == top, 'longest defence: every White choice and Black reply keeps the longest continuation; %d moves, the maximum is %d' % (moves, top))
 
 print('== figures')
+start_values = {node['fen'].split()[0]: node['value'] for node in nodes.values() if node['root']}
+restart_cost = max(start_values[node['fen'].split()[0]] - node['value'] for node in nodes.values())
+report(restart_cost == 1, 'restart tip: a single restart adds at most one White move to the longest remaining game')
 roots = [d['value'] for d in nodes.values() if d['root']]
 plain = html.unescape(re.sub(r'<[^>]+>', '', text))
 figures = re.search(r'all ([\d,]+) legal starting positions led to mate\. The longest game took (\d+) White moves\. The mean is ([\d.]+) White moves', plain)
@@ -177,3 +188,4 @@ for wrong in ('c4b3', 'c4c2'):
 b = board('b6 c7 a8', white=False)
 report(b.is_stalemate(), 'Kb6 Qc7 Ka8 with Black to move is stalemate (the six-square shape)')
 print('\ndifferences:', bad)
+sys.exit(bool(bad))

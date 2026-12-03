@@ -91,6 +91,18 @@ for sec in re.split(r'(?=<section[^>]*id=")', text):
             attacked = {s for s in chess.SQUARES if b.is_attacked_by(chess.WHITE, s)}
             report({chess.parse_square(s) for s in a['control'].split()} <= attacked, '%s: every amber control square is attacked by White' % tag)
         c = cage(wk, rk, bk)
+        if 'candidate' in a:
+            corner = chess.parse_square(a['candidate'])
+            cx, cy = F(corner), R(corner)
+            files = range(min(cx, F(rk)), max(cx, F(rk)) + 1)
+            ranks = range(min(cy, R(rk)), max(cy, R(rk)) + 1)
+            king_inside = F(wk) in files and R(wk) in ranks
+            black_inside = F(bk) in files and R(bk) in ranks and F(bk) != F(rk) and R(bk) != R(rk)
+            two_by_two = len(files) == 2 and len(ranks) == 2
+            reason = {'king-inside': king_inside and not two_by_two,
+                      'two-by-two': two_by_two and not king_inside}.get(a.get('example'), False)
+            report(cx in (0, 7) and cy in (0, 7) and black_inside and c is None and reason,
+                   f'{tag}: the outlined rectangle fails the cage test ({a.get("example")})')
         if a.get('corner'):
             sx, sy = (1 if F(bk) > F(rk) else -1), (1 if R(bk) > R(rk) else -1)
             towards = chess.square_name(sq(7 if sx > 0 else 0, 7 if sy > 0 else 0))
@@ -189,3 +201,4 @@ for pos, claim in (('c3 b4 a3', 5), ('c3 d2 c1', 5)):
     v = nodes[start_node(board(pos))]['value']
     report(v == claim, '%s: the method mates within %d White moves (program: %d)' % (pos, claim, v))
 print('\ndifferences:', bad)
+sys.exit(bool(bad))
