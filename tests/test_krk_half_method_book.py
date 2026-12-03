@@ -1,7 +1,8 @@
-"""Check board annotations and the two transposed teaching games in the book."""
+"""Check the board annotations, transposed lessons and game scores in the book."""
 from html.parser import HTMLParser
 from io import StringIO
 from pathlib import Path
+import re
 import unittest
 
 import chess
@@ -15,34 +16,50 @@ class BookBoards(HTMLParser):
     def __init__(self):
         super().__init__()
         self.figures = []
+        self.lesson_figures = {"chapter-rank-play": [], "chapter-directions": []}
+        self.chapter = None
+        self.in_notation = False
         self.scores = {}
         self.score_id = None
         self.text = []
 
     def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "article":
+            self.chapter = attrs.get("aria-labelledby")
         if tag == "figure":
-            self.figures.append(dict(attrs))
+            self.figures.append(attrs)
+            if self.chapter in self.lesson_figures:
+                self.lesson_figures[self.chapter].append((attrs, []))
+        if tag == "span" and attrs.get("class") == "notation":
+            self.in_notation = True
         if tag == "pre":
-            self.score_id = dict(attrs)["id"]
+            self.score_id = attrs["id"]
             self.scores[self.score_id] = ""
 
     def handle_data(self, data):
         self.text.append(data)
+        if self.in_notation and self.chapter in self.lesson_figures:
+            self.lesson_figures[self.chapter][-1][1].append(data)
         if self.score_id:
             self.scores[self.score_id] += data
 
     def handle_endtag(self, tag):
+        if tag == "article":
+            self.chapter = None
+        if tag == "span":
+            self.in_notation = False
         if tag == "pre":
             self.score_id = None
 
 
 class MethodBookTests(unittest.TestCase):
-    def test_five_copyable_games_and_the_teaching_main_lines(self):
+    def test_copyable_games_and_the_teaching_main_lines(self):
         book = BookBoards()
         book.feed((METHODS / "illustrated/krk-half-board-method-book.html").read_text(encoding="utf-8"))
         self.assertNotRegex(" ".join(book.text), r"\b2\.[RF][1-7]\b|\(rule [01]\.\d\)")
         games = {}
-        for key, plies in (("pgn", 73), ("longest-file-pgn", 73), ("old-pgn", 93),
+        for key, plies in (("pgn", 73), ("longest-file-pgn", 73), ("old-pgn", 93), ("file-old-pgn", 93),
                            ("rank-pgn", 37), ("file-pgn", 37)):
             game = chess.pgn.read_game(StringIO(book.scores[key]))
             self.assertFalse(game.errors)
@@ -58,11 +75,12 @@ class MethodBookTests(unittest.TestCase):
                 self.assertLess(min(king_ranks), rook_rank)
                 self.assertLess(rook_rank, max(king_ranks))
         self.assertEqual(games["pgn"].board(), games["old-pgn"].board())
-        rank_game, file_game = games["pgn"], games["longest-file-pgn"]
-        for rank_node, file_node in zip([rank_game, *rank_game.mainline()],
-                                        [file_game, *file_game.mainline()], strict=True):
-            self.assertEqual(rank_node.board().transform(chess.flip_diagonal), file_node.board())
-            self.assertEqual(rank_node.comment, file_node.comment)
+        for rank_key, file_key in (("pgn", "longest-file-pgn"), ("old-pgn", "file-old-pgn")):
+            rank_game, file_game = games[rank_key], games[file_key]
+            for rank_node, file_node in zip([rank_game, *rank_game.mainline()],
+                                            [file_game, *file_game.mainline()], strict=True):
+                self.assertEqual(rank_node.board().transform(chess.flip_diagonal), file_node.board())
+                self.assertEqual(rank_node.comment, file_node.comment)
         for key, filename in (("rank-pgn", "krk-half-method-book-game.pgn"),
                               ("file-pgn", "krk-half-method-book-file-game.pgn")):
             self.assertEqual(book.scores[key].strip(), (METHODS / "examples" / filename).read_text(encoding="utf-8").strip())
@@ -72,6 +90,36 @@ class MethodBookTests(unittest.TestCase):
             teaching = games[f"{axis}-pgn"]
             self.assertEqual(teaching.board(), source.board())
             self.assertEqual(list(teaching.mainline_moves()), list(source.mainline_moves()))
+
+    def test_file_lesson_mirrors_every_rank_diagram_and_printed_move(self):
+        book = BookBoards()
+        book.feed((METHODS / "illustrated/krk-half-board-method-book.html").read_text(encoding="utf-8"))
+        rank_figures = book.lesson_figures["chapter-rank-play"]
+        file_figures = book.lesson_figures["chapter-directions"]
+        self.assertTrue(rank_figures)
+        self.assertEqual(len(rank_figures), len(file_figures))
+
+        def transpose_square(match):
+            square = chess.parse_square(match.group())
+            return chess.square_name(chess.square(chess.square_rank(square), chess.square_file(square)))
+
+        def transpose(text):
+            return re.sub(r"[a-h][1-8]", transpose_square, text)
+
+        for (rank, rank_notation), (file, file_notation) in zip(rank_figures, file_figures, strict=True):
+            with self.subTest(rank_position=rank["data-pos"], file_position=file["data-pos"]):
+                expected = {}
+                for key, value in rank.items():
+                    if key.startswith("data-"):
+                        if value in ("rank", "file"):
+                            value = {"rank": "file", "file": "rank"}[value]
+                        elif value is not None:
+                            value = transpose(value)
+                        expected[key] = value
+                self.assertEqual(expected, {key: value for key, value in file.items() if key.startswith("data-")})
+                san = r"[KR]x?[a-h][1-8][+#]?"
+                self.assertEqual(re.findall(san, transpose("".join(rank_notation))),
+                                 re.findall(san, "".join(file_notation)))
 
     def test_arrows_checks_and_escape_squares(self):
         book = BookBoards()

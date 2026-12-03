@@ -6,7 +6,7 @@ chapter revision at 6b0e0ae0, which has sections and no page numbers, and to
 the edition at 6d10a0a7 (mean, and the 20-against-10 comparison). Every board with a
 White arrow is compared with the complete set of moves the program permits
 in that position and state; Black's replies are checked with python-chess.
-The five game scores are followed move by move: every White move must be
+The game scores are followed move by move: every White move must be
 permitted. Black must play a longest defence from move 9 of the teaching
 games and throughout the current and earlier longest-defence scores. The
 boards and the score that show the earlier method are compared with the
@@ -75,33 +75,55 @@ def report(ok, text):
 
 # ---- 1. every board -----------------------------------------------------
 MODE = {  # section -> state of each White-to-move board that carries arrows (by board number)
- 'start': {2: 'rank', 3: 'rank'}, 'opposition': {1: 'rank'}, 'mate': {1: 'rank'},
- 'rook': {1: 'rank', 3: 'rank', 4: 'rank'}, 'approach': {1: 'rank', 2: 'rank', 3: 'rank', 4: 'rank', 5: 'rank'},
- 'approach-why': {2: 'rank', 3: 'rank', 4: 'rank'}, 'approach-edge': {1: 'rank'},
- 'trap': {1: 'rank', 3: 'rank', 4: 'rank-reply'},
- 'early-check': {5: 'rank', 6: 'rank'},      # board 1 shows the earlier method's move
+ 'start': {2: 'rank', 3: 'rank'},
  'game': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
  'game-checks': {1: 'choose', 2: 'rank', 4: 'rank-reply', 5: 'rank'},
  'last': {i: 'rank' for i in range(1, 5)}, 'finish': {i: 'rank' for i in range(1, 8)},
- 'build': {1: 'start', 2: 'start', 4: 'start', 5: 'start'},
+ 'build': {1: 'start', 2: 'start'},
+ 'direction-examples': {2: 'start', 3: 'start'},
  'edge': {1: 'start', 3: 'none', 4: 'none', 5: 'none'}, 'four': {1: 'none', 3: 'none'},
  'zero': {1: 'start', 2: 'corner2', 7: 'start', 8: 'corner2'},
- 'file': {1: 'file', 4: 'file', 5: 'file'},
  'file-start': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
  'file-checks': {1: 'choose', 2: 'file', 4: 'file-reply', 5: 'file'},
  'file-edge': {i: 'file' for i in range(1, 5)}, 'file-finish': {i: 'file' for i in range(1, 8)},
 }
-OLD = {('early-check', 1): 'rank', ('early-check', 7): 'rank'}
+RANK_LESSONS = {'rook', 'opposition', 'mate', 'trap', 'early-check', 'approach', 'approach-why', 'approach-edge'}
+LESSON_AXIS = {section: 'rank' for section in RANK_LESSONS}
+LESSON_AXIS.update({'file-' + section: 'file' for section in RANK_LESSONS})
+LESSON_AXIS.update({'rank-rook-wait': 'rank', 'file-rook-wait': 'file'})
+for axis, prefix in [('rank', ''), ('file', 'file-')]:
+    MODE[prefix + 'trap'] = {4: axis + '-reply'}  # first rook move after Black enters the trap
+OLD = {(prefix + 'early-check', i): axis for prefix, axis in [('', 'rank'), ('file-', 'file')] for i in (1, 7)}
 PRACTICE_TOPICS = ('practice-start', 'practice-corner', 'practice-rank', 'practice-file')
 
-def boards(html):
-    for page, (sid, body) in enumerate(re.findall(r'<section id="([\w-]+)"(.*?)</section>', html, re.S), 1):
-        for i, f in enumerate(re.findall(r'<figure ([^>]*)>', body), 1):
-            yield page, sid, i, dict(re.findall(r'data-(\w+)(?:="([^"]*)")?', f))
+class SectionDiagrams(HTMLParser):
+    """Locate every diagram in its nearest named section, including optional explanations."""
+
+    def __init__(self):
+        super().__init__()
+        self.sections = ['']
+        self.counts = collections.Counter()
+        self.diagrams = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in ('article', 'section', 'aside'):
+            self.sections.append(attrs.get('id') or attrs.get('aria-labelledby') or self.sections[-1])
+        elif tag == 'figure':
+            section = self.sections[-1]
+            self.counts[section] += 1
+            data = {k[5:]: v or '' for k, v in attrs.items() if k.startswith('data-')}
+            self.diagrams.append((section, self.counts[section], data))
+
+    def handle_endtag(self, tag):
+        if tag in ('article', 'section', 'aside'):
+            self.sections.pop()
 
 def check_boards(html, cur, old):
     n_white = n_black = 0
-    for page, sid, i, d in boards(html):
+    parser = SectionDiagrams()
+    parser.feed(html)
+    for sid, i, d in parser.diagrams:
         if sid in PRACTICE_TOPICS:
             continue  # checked by exercise label, including boards without arrows
         wk, rook, bk = d['pos'].split()
@@ -120,7 +142,7 @@ def check_boards(html, cur, old):
             continue
         shown = set((d.get('moves', '') + ' ' + d.get('alternatives', '')).split())
         if not shown: continue
-        g, kind, which = cur, MODE.get(sid, {}).get(i), 'current'
+        g, kind, which = cur, MODE.get(sid, {}).get(i, LESSON_AXIS.get(sid)), 'current'
         if (sid, i) in OLD: g, kind, which = old, OLD[(sid, i)], 'earlier'
         if g is None:
             print('skip  ' + tag + ': earlier method, no earlier graph given'); continue
@@ -129,13 +151,17 @@ def check_boards(html, cur, old):
         b = board(wk, rook, bk)
         n = find(g, b, kind)
         prog = set(g['edges'][n])
-        if sid == 'build' and i in (4, 5):
+        if sid == 'direction-examples' and i in (2, 3):
             # The two boards show the moves after choosing a direction at the same root.
-            prefix = '2.R' if i == 4 else '2.F'
+            prefix = '2.R' if i == 2 else '2.F'
             prog = {m for m in prog if g['labels'][n, m].startswith(prefix)}
         n_white += 1
-        labs = '/'.join(sorted({g['labels'][(n, m)] for m in prog}))
+        labels = {g['labels'][(n, m)] for m in prog}
+        labs = '/'.join(sorted(labels))
         report(shown == prog, '%s: %s method permits %s [%s]; book shows %s' % (tag, which, sorted(prog), labs, sorted(shown)))
+        if sid in ('rank-rook-wait', 'file-rook-wait'):
+            rule = '2.R7' if kind == 'rank' else '2.F7'
+            report({label.split()[0] for label in labels} == {rule}, tag + ': the demonstrated rule is ' + rule)
         if 'unsafe' in d:
             b2 = b.copy(); b2.push_uci(d['unsafe'])
             report(any(m.to_square == chess.parse_square(d['unsafe'][2:]) for m in b2.legal_moves), tag + ': crossed move %s loses the rook' % d['unsafe'])
@@ -453,7 +479,9 @@ def main():
     follow(cur, games['file-pgn'], 'start', 'file game', 19, longest_from=9)
     follow(cur, games['pgn'], 'start', '37-move rank game', 37)
     follow(cur, games['longest-file-pgn'], 'start', '37-move file game', 37)
-    if old: follow(old, games['old-pgn'], 'start', '47-move game (earlier method)', 47)
+    if old:
+        for key in ('old-pgn', 'file-old-pgn'):
+            follow(old, games[key], 'start', f'47-move game (earlier method, {key})', 47)
     for key in ('rank-pgn', 'file-pgn'):
         for move, reply, value, main in variations(cur, games[key], 'start', key):
             if not main:
