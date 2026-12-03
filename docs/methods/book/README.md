@@ -2,7 +2,7 @@
 
 Download a method book and open the HTML in a browser. Each book teaches the method with diagrams, a complete illustrated game and exercises with answers. To play through a technical example in a chess program, open an annotated PGN.
 
-| Method | Illustrated method book | Technical examples |
+| Method | Method book | Technical examples |
 | --- | --- | --- |
 | KRK half-board | [Read the book](krk-half-board-method-book.html) | [Instructions and examples](../krk-half-board-method.md#explanations) |
 | KRK quarter-board | [Read the book](krk-quarter-board-method-book.html) | [Instructions and examples](../krk-quarter-board-method.md#explanations) |
@@ -48,9 +48,9 @@ cargo build --release
 target/release/krk_daniel --half graph > target/krk-half-graph.tsv
 target/release/krk_daniel --quarter graph > target/krk-quarter-graph.tsv
 target/release/kqk_daniel --knight-follow graph > target/kqk-knight-follow-graph.tsv
-python3 tools/checks/krk_half_method_book_html_check.py docs/methods/illustrated/krk-half-board-method-book.html target/krk-half-graph.tsv
-python3 tools/checks/krk_quarter_book_html_check.py docs/methods/illustrated/krk-quarter-board-method-book.html target/krk-quarter-graph.tsv
-python3 tools/checks/kqk_knight_follow_book_html_check.py docs/methods/illustrated/kqk-knight-follow-method-book.html target/kqk-knight-follow-graph.tsv
+python3 tools/checks/krk_half_method_book_html_check.py docs/methods/book/krk-half-board-method-book.html target/krk-half-graph.tsv
+python3 tools/checks/krk_quarter_book_html_check.py docs/methods/book/krk-quarter-board-method-book.html target/krk-quarter-graph.tsv
+python3 tools/checks/kqk_knight_follow_book_html_check.py docs/methods/book/kqk-knight-follow-method-book.html target/kqk-knight-follow-graph.tsv
 ```
 
 The half-board checker takes the earlier method's graph as an optional third
@@ -63,5 +63,5 @@ These checkers are not part of `tools/live_checks.py`.
 `tools/checks/why_the_method_works_counts.py` counts on the Knight Follow
 and half-board graphs what the closing chapters “Why the method works” say,
 for example that no Follow move raises the cage total. The
-[check of 2026-11-28](../../../decisions/island-books-why-the-method-works-check-2026-11-28.md)
+[check of 2026-11-28](../../../decisions/method-books-why-the-method-works-check-2026-11-28.md)
 gives its results.

@@ -113,7 +113,7 @@ class KrkHalfMaterial(unittest.TestCase):
     def setUpClass(cls):
         cls.packet = prepare.PACKETS[0]
         cls.method = (ROOT / 'docs/methods/krk-half-board-method.md').read_text(encoding='utf-8')
-        cls.companion = (ROOT / 'docs/methods/illustrated/krk-half-board-method-book.html').read_text(encoding='utf-8')
+        cls.companion = (ROOT / 'docs/methods/book/krk-half-board-method-book.html').read_text(encoding='utf-8')
         cls.games = {path.name: path.read_bytes()
                      for path in (ROOT / 'docs/methods/examples').glob('krk-half-*.pgn')
                      if path.name.startswith(cls.packet.games) or f'examples/{path.name}' in cls.method}
@@ -171,7 +171,7 @@ class StageFourMaterial(unittest.TestCase):
         packet = next(p for p in prepare.PACKETS if p.key == key)
         method = next(m for m in prepare.METHODS if m.key == key)
         method_source = (ROOT / 'docs/methods' / method.source).read_text(encoding='utf-8')
-        book = (ROOT / f'docs/methods/illustrated/{packet.companion}-method-book.html').read_text(encoding='utf-8')
+        book = (ROOT / f'docs/methods/book/{packet.companion}-method-book.html').read_text(encoding='utf-8')
         games = {p.name: p.read_bytes() for p in (ROOT / 'docs/methods/examples').glob('*.pgn')
                  if p.name.startswith(packet.games) or f'examples/{p.name}' in method_source + book}
         return dict(packet=packet, method_source=method_source, companion_source=book, games=games)
@@ -200,10 +200,10 @@ class StageFourMaterial(unittest.TestCase):
     def test_knight_follow_keeps_the_linked_games_offline(self):
         source = self.sources('kqk-knight-follow')
         files = prepare.packet_files(**source)
-        for name in ('kqk-knight-follow-illustrated-longest.pgn', 'kqk-knight-follow-island-book.pgn'):
+        for name in ('kqk-knight-follow-illustrated-longest.pgn', 'kqk-knight-follow-method-book.pgn'):
             self.assertIn(('href="games/' + name + '"').encode(), files[prepare.BOOK_MEMBER])
             self.assertEqual(files['companion/games/' + name], source['games'][name])
-        del source['games']['kqk-knight-follow-island-book.pgn']
+        del source['games']['kqk-knight-follow-method-book.pgn']
         with self.assertRaisesRegex(ValueError, 'game outside the packet'):
             prepare.packet_files(**source)
 

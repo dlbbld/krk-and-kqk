@@ -180,7 +180,7 @@ numbers that the first proposal risked cannot happen.
 Nothing here was changed. In order of weight:
 
 1. **The book note names an edition with the earlier rule.**
-   [krk-half-board-method-book-notes.md](../../docs/methods/illustrated/krk-half-board-method-book-notes.md)
+   [krk-half-board-method-book-notes.md](../../docs/methods/book/krk-half-board-method-book-notes.md)
    and the task “Arrange an HTML-only reading” in `TASKS.md` still name
    commit `19ded626`. The half-board book changed three times since
    (`8e8c9a92`, `06da6e21`, `2a8de45c`). A reader following the note gets
@@ -201,7 +201,7 @@ Nothing here was changed. In order of weight:
 
 6. **The pinned-games check fails since the adoption** (found later the
    same day). `tools/checks/illustrated_guides_check.py`, the check
-   described in `docs/methods/illustrated/README.md`, stops at
+   described in [the guide index at 2079f091](https://github.com/dlbbld/krk-and-kqk/blob/2079f09153aa07f75b837e4ba619b936601bc3e4/docs/methods/illustrated/README.md), stops at
    `AssertionError: src/krk/half.rs` from commit `9bce7c72` on. Games pinned
    to earlier commits are compared with the present `half.rs`, and the new
    rule 1.2 has no approved entry there. It is not one of the live checks.

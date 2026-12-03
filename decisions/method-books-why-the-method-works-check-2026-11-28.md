@@ -1,7 +1,7 @@
 # Check of the closing chapters “Why the method works”, 2026-11-28
 
 Commit `e848c317` of 2026-11-27 added a closing chapter **Why the method
-works** to each of the three island books. Claude Code read the three
+works** to each of the three method books. Claude Code read the three
 chapters on 2026-11-27 and 2026-11-28 and compared every chess statement in
 them with the program's graphs, runtime source identity `c2ae5cb5aed561e8`.
 Daniel approved the corrections listed below on 2026-11-28; they are in the

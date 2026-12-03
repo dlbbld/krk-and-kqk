@@ -8,9 +8,9 @@ I began with familiar ideas for mating with king and rook or king and queen. I w
 
 | Method | Playing instructions | Learn with diagrams | Longest game |
 | --- | --- | --- | ---: |
-| KRK half-board | [Rules](docs/methods/krk-half-board-method.md) | [Method book](docs/methods/illustrated/krk-half-board-method-book.html) | 37 White moves |
-| KRK quarter-board | [Rules](docs/methods/krk-quarter-board-method.md) | [Method book](docs/methods/illustrated/krk-quarter-board-method-book.html) | 36 White moves |
-| KQK Knight Follow | [Rules](docs/methods/kqk-knight-follow-method.md) | [Method book](docs/methods/illustrated/kqk-knight-follow-method-book.html) | 31 White moves |
+| KRK half-board | [Rules](docs/methods/krk-half-board-method.md) | [Method book](docs/methods/book/krk-half-board-method-book.html) | 37 White moves |
+| KRK quarter-board | [Rules](docs/methods/krk-quarter-board-method.md) | [Method book](docs/methods/book/krk-quarter-board-method-book.html) | 36 White moves |
+| KQK Knight Follow | [Rules](docs/methods/kqk-knight-follow-method.md) | [Method book](docs/methods/book/kqk-knight-follow-method-book.html) | 31 White moves |
 
 To read a method book, download its HTML file and open it in a browser. Print the book from the same HTML. Each rules document includes annotated games and a worked position for each rule. The [game index](docs/methods/examples/README.md) groups further PGNs by the position or decision you want to practise.
 

@@ -1,4 +1,4 @@
-"""Count on the program's graphs what the closing chapters of the island books say.
+"""Count on the program's graphs what the closing chapters of the method books say.
 
 Knight Follow: the cage total (files plus ranks of the quarter cage, the
 queen's own file and rank included) under every phase-three move, Black's

@@ -97,7 +97,7 @@ def packet_files(packet, method_source, companion_source, games):
     text = method_source.replace('\r\n', '\n')
     for heading in packet.removed_sections:
         text = remove_section(text, heading)
-    method_targets = {f'illustrated/{packet.companion}-method-book.html': BOOK_MEMBER}
+    method_targets = {f'book/{packet.companion}-method-book.html': BOOK_MEMBER}
     method_targets.update({f'examples/{name}': f'companion/games/{name}' for name in games})
     text = rewrite_links(text, method_targets)
     headings = heading_targets(text)
@@ -153,7 +153,7 @@ def committed_material(key, commit):
     blob = lambda name: git('show', f'{commit}:{name}')
     listed = lambda folder: git('ls-tree', '--name-only', commit, folder + '/').decode().splitlines()
     sources = {'method': 'docs/methods/' + method.source,
-               'companion': f'docs/methods/illustrated/{packet.companion}-method-book.html'}
+               'companion': f'docs/methods/book/{packet.companion}-method-book.html'}
     texts = {key: blob(name).decode('utf-8') for key, name in sources.items()}
     games = {}
     for path in listed('docs/methods/examples'):

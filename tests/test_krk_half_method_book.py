@@ -56,7 +56,7 @@ class BookBoards(HTMLParser):
 class MethodBookTests(unittest.TestCase):
     def test_copyable_games_and_the_teaching_main_lines(self):
         book = BookBoards()
-        book.feed((METHODS / "illustrated/krk-half-board-method-book.html").read_text(encoding="utf-8"))
+        book.feed((METHODS / "book/krk-half-board-method-book.html").read_text(encoding="utf-8"))
         self.assertNotRegex(" ".join(book.text), r"\b2\.[RF][1-7]\b|\(rule [01]\.\d\)")
         games = {}
         for key, plies in (("pgn", 73), ("longest-file-pgn", 73), ("old-pgn", 93), ("file-old-pgn", 93),
@@ -93,7 +93,7 @@ class MethodBookTests(unittest.TestCase):
 
     def test_file_lesson_mirrors_every_rank_diagram_and_printed_move(self):
         book = BookBoards()
-        book.feed((METHODS / "illustrated/krk-half-board-method-book.html").read_text(encoding="utf-8"))
+        book.feed((METHODS / "book/krk-half-board-method-book.html").read_text(encoding="utf-8"))
         rank_figures = book.lesson_figures["chapter-rank-play"]
         file_figures = book.lesson_figures["chapter-directions"]
         self.assertTrue(rank_figures)
@@ -123,7 +123,7 @@ class MethodBookTests(unittest.TestCase):
 
     def test_arrows_checks_and_escape_squares(self):
         book = BookBoards()
-        book.feed((METHODS / "illustrated/krk-half-board-method-book.html").read_text(encoding="utf-8"))
+        book.feed((METHODS / "book/krk-half-board-method-book.html").read_text(encoding="utf-8"))
         self.assertTrue(book.figures)
         for figure in book.figures:
             with self.subTest(position=figure["data-pos"]):

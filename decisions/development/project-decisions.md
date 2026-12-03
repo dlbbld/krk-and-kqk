@@ -11,6 +11,12 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Method book names and rule numbers, 2026-12-03
+
+Daniel chose **method book** as the name for the player’s book throughout the project, including internal notes, filenames and review materials. The [three books](../../docs/methods/book/README.md) and their [editorial requirements](../../docs/methods/book/method-book-requirements.md) live in `docs/methods/book/`. This decision supersedes the internal naming exception of 2 December.
+
+The method books use action names for the playing rules. Formal rule identifiers such as 2.R3 belong in the technical method instructions. The books retain their own phase and step numbers for directing play and paired question and answer numbers for practice.
+
 ## Rank and file play in the half-board book, 2026-12-03
 
 Daniel placed the direction choice after both ways to build the cage. If the starting position already has a cage and the rare corner start does not apply, White chooses immediately. After a rook move builds a cage, White chooses after Black’s reply. The choice uses no move. Rank play and file play each get a complete illustrated chapter, with corresponding rules, positions and replies reflected across the a1–h8 diagonal. A player learning file play can stay in that chapter through the mating and waiting moves.
@@ -56,12 +62,11 @@ Daniel decided in the evening of 2 December:
 
 1. **Names.** The HTML book of a method, and its PDF at release, is the
    *method book*. The pages of annotated games with a diagram and the rule
-   of every White move, and their PDF, are the *method examples*. Readers
-   no longer see "island book", which stays the working name in internal
-   notes, or "illustrated companion". File names, the review option
-   `--with-companion` and the review's fourth-stage request keep their
-   names, and dated records keep the names of their time. The paper and the
-   `Site` headers of the game files still say "illustrated companion".
+   of every White move, and their PDF, were called *method examples*.
+   At the time, internal notes and filenames kept their earlier names. The
+   [naming decision of 3 December](#method-book-names-and-rule-numbers-2026-12-03)
+   extends *method book* to internal use. The paper and the `Site` headers
+   in the game files used the name "illustrated companion" at the time.
 2. **The explanations stay** in the method documents, as the short outline
    of the phases and the rules in detail.
 3. **Half-board explanations.** An example of a rule that is a manoeuvre
@@ -73,7 +78,7 @@ Daniel decided in the evening of 2 December:
    the figures of the published method and names no earlier version and no
    record.
 
-Point 3 changes the [decision of 30 November](#method-explanations-and-island-books-2026-11-30)
+Point 3 changes the [decision of 30 November](#method-explanations-and-method-books-2026-11-30)
 for the half-board document: complete games now also stand in its
 explanations, and its measurements carry no link to their evidence. The two
 new games have 19 White moves each and mirror each other. On Daniel's word
@@ -224,7 +229,7 @@ The playing rules use “valid quarter cage”. Its definition excludes the
 two-by-two rectangle. Daniel removed the separate term “invalid quarter cage”
 from the rook method and kept the stalemate note with the valid definition.
 
-## Method explanations and island books, 2026-11-30
+## Method explanations and method books, 2026-11-30
 
 The playing instructions define every permitted move and continuation. Use
 the explanations below them as a reference for questions about a particular
@@ -233,7 +238,7 @@ shows when a condition is tested or illustrates a pending manoeuvre. Keep
 the checked half-board FEN examples available by rule and link measurements
 to their evidence.
 
-The island books teach the methods through diagrams, complete games and
+The method books teach the methods through diagrams, complete games and
 practice, and close with the optional argument for why each method works.
 A position can serve both documents when the method text resolves a specific
 rule question and the book uses it to teach the play.
@@ -286,9 +291,9 @@ play or one file between them in file play. The rule headings retain the
 reason for the slide. The rook move and its continuation are the same as
 in the earlier instructions.
 
-## Island books close with "Why the method works", 2026-11-27
+## Method books close with "Why the method works", 2026-11-27
 
-Daniel reversed the rule of 2026-11-24 below. Each island book now ends with
+Daniel reversed the rule of 2026-11-24 below. Each method book now ends with
 a separate optional chapter **Why the method works**, on a pale yellow
 background, placed after "The longest defence". The two rook books give a
 short chess overview. The Knight Follow book gives the cage-total argument:
@@ -298,10 +303,10 @@ turn such a run around once, and at the smallest total the queen locks the
 cage within two White moves. The chapter is a chess explanation for a
 player, not a mathematical proof, and it ends by separating the argument
 from the exhaustive check that gives the fifty-move bound. The
-[editorial requirements](../../docs/methods/illustrated/island-book-requirements.md)
+[editorial requirements](../../docs/methods/book/method-book-requirements.md)
 carry the rule. Every chess statement of the three chapters was compared
 with the program's graph on 2026-11-28; see the
-[check and its corrections](../island-books-why-the-method-works-check-2026-11-28.md).
+[check and its corrections](../method-books-why-the-method-works-check-2026-11-28.md).
 
 ## Knight Follow: "attacked by Black's king" defined, 4.1 shortened, 2026-11-26
 
@@ -375,19 +380,19 @@ permitted Knight Follow game reaches mate, which he understands and accepts,
 an open condition for scientific publication. Later the same day he removed
 that condition. The exhaustive computer check is the evidence that the method
 mates; a mathematical proof is his personal ambition and not a publication
-requirement. The island books do not carry such a proof.
+requirement. The method books do not carry such a proof.
 
-## Island books explain single instructions, not the whole method, 2026-11-24
+## Method books explain single instructions, not the whole method, 2026-11-24
 
-Daniel's rule for the three island books: an explanation may be added to a
+Daniel's rule for the three method books: an explanation may be added to a
 single instruction, for example why a step is there or what goes wrong
 without it. No book is obliged to explain how its method works as a whole,
 that is, to give a proof of the whole method. Such a proof is not part of the
-island books.
+method books.
 
 Superseded on 2026-11-27: each book now closes with an optional chapter on
 why its method works. See
-[Island books close with "Why the method works"](#island-books-close-with-why-the-method-works-2026-11-27).
+[Method books close with "Why the method works"](#method-books-close-with-why-the-method-works-2026-11-27).
 
 ## The book to take to an island: Daniel's manifest, 2026-11-19
 
@@ -449,10 +454,10 @@ instructions on GitHub. Pin the draft links to a published commit. When
 preparing the 1.0.0 edition, point them to the instructions at tag
 `1.0.0` and verify both links after the tag is pushed.
 
-For the island books, Daniel chose the familiar Lichess blue for Black’s
+For the method books, Daniel chose the familiar Lichess blue for Black’s
 arrows, green for the moving targets and translucent amber for highlighted
 squares. Use muted plum for the fixed finishing squares in KRK quarter-board
-and KQK Knight Follow. The [island-book editorial requirements](../../docs/methods/illustrated/island-book-requirements.md)
+and KQK Knight Follow. The [method book editorial requirements](../../docs/methods/book/method-book-requirements.md)
 give the colours, opacity and ring conventions.
 
 ## A player-facing KRK half-board book, 2026-11-19
@@ -468,7 +473,7 @@ Give cage construction its own lessons, including a king-free edge file
 followed by a direct build, preparation through a corner, and a line that
 attains the four-White-move maximum. Daniel wants the uncommon opening
 positions taught to a player who might otherwise get stuck there.
-The [draft book](../../docs/methods/illustrated/krk-half-board-method-book.html)
+The [draft book](../../docs/methods/book/krk-half-board-method-book.html)
 uses *The KRK Half-Board Method Book* as its working title.
 
 Open with a visual overview from the first fence to mate. In the first
@@ -1104,7 +1109,7 @@ On 2026-11-15 Daniel replaced this exclusion: before the three non-article
 methods are frozen, each gets a companion, so that none is frozen in an
 incomplete state. He left the wording of these companions to the assistant,
 for these unpublished methods only.
-The [companion index](../../docs/methods/illustrated/README.md) links the six
+The [companion index in release 0.8.0](https://github.com/dlbbld/krk-and-kqk/blob/0.8.0/docs/methods/illustrated/README.md) lists the six
 repository guides, printable PDFs, PGNs and reproduction instructions.
 The half-board companion uses the core method, without optional axis switching.
 These companions are not evidence of tested practical usability.

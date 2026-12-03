@@ -8,7 +8,7 @@ The corrections agree with the playing instructions. Two passages could still gi
 
 ## KF-1 — Qualify the reversal in the evidence table
 
-The Knight Follow book correctly says Black *could* reverse direction. The supporting record says that after a king wait the next Follow goes in the reversed direction. The checker counts 4,224 Follow–wait–Follow sequences **in which the cage total stays the same throughout**. Black can also leave knight distance after the wait. [Book example](../../docs/methods/illustrated/kqk-knight-follow-method-book.html#why-the-method-works) · [Evidence table](../../decisions/island-books-why-the-method-works-check-2026-11-28.md) · [Checker](../../tools/checks/why_the_method_works_counts.py)
+The Knight Follow book correctly says Black *could* reverse direction. The supporting record says that after a king wait the next Follow goes in the reversed direction. The checker counts 4,224 Follow–wait–Follow sequences **in which the cage total stays the same throughout**. Black can also leave knight distance after the wait. [Book example](../../docs/methods/book/kqk-knight-follow-method-book.html#why-the-method-works) · [Evidence table](../../decisions/method-books-why-the-method-works-check-2026-11-28.md) · [Checker](../../tools/checks/why_the_method_works_counts.py)
 
 Use the book’s own example with White Kd8 and Qa7 against Kc4. After **1.Qb6 Kd5 2.Qc7 Ke6 3.Kc8**, the graph permits both continuations:
 
@@ -19,7 +19,7 @@ Suggested table wording: “In a Follow–king wait–Follow sequence with uncha
 
 ## HB-1 — Clarify what follows a rook slide
 
-The new half-board paragraph correctly explains why the rook sometimes slides along the fence. Its phrase “first sliding along it” can read like the first move of a compulsory slide-then-tighten pair. Black moves between the two, and may remove the opportunity to tighten. [Closing chapter](../../docs/methods/illustrated/krk-half-board-method-book.html#why-the-method-works) · [Rank instructions](../../docs/methods/krk-half-board-method.md#rank-instructions)
+The new half-board paragraph correctly explains why the rook sometimes slides along the fence. Its phrase “first sliding along it” can read like the first move of a compulsory slide-then-tighten pair. Black moves between the two, and may remove the opportunity to tighten. [Closing chapter](../../docs/methods/book/krk-half-board-method-book.html#why-the-method-works) · [Rank instructions](../../docs/methods/krk-half-board-method.md#rank-instructions)
 
 With White Ka1 and Rb2 against Kc4, b3 is attacked. The rank rule gives **1.Rh2**. After **1...Kc3**, Black is back beside the fence. The method gives **2.Kb1**, a king approach. Suggested wording: “If Black backs away, the rook tightens the fence when it can. If Black attacks the tightening square, the rook slides to the far end of the fence. Black’s reply determines what comes next.”
 

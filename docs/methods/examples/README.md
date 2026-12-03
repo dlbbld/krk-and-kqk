@@ -4,7 +4,7 @@ Open a PGN in a chess program to replay it from its starting position. The rule 
 
 ## KRK half-board
 
-[Method instructions and worked examples](../krk-half-board-method.md#explanations) · [Method book](../illustrated/krk-half-board-method-book.html)
+[Method instructions and worked examples](../krk-half-board-method.md#explanations) · [Method book](../book/krk-half-board-method-book.html)
 
 | What to practise | Annotated games |
 | --- | --- |
@@ -17,7 +17,7 @@ Open a PGN in a chess program to replay it from its starting position. The rule 
 
 ## KRK quarter-board
 
-[Method instructions and worked examples](../krk-quarter-board-method.md#explanations) · [Method book](../illustrated/krk-quarter-board-method-book.html)
+[Method instructions and worked examples](../krk-quarter-board-method.md#explanations) · [Method book](../book/krk-quarter-board-method-book.html)
 
 | What to practise | Annotated games |
 | --- | --- |
@@ -29,7 +29,7 @@ Open a PGN in a chess program to replay it from its starting position. The rule 
 
 ## KQK Knight Follow
 
-[Method instructions and worked examples](../kqk-knight-follow-method.md#explanations) · [Method book](../illustrated/kqk-knight-follow-method-book.html)
+[Method instructions and worked examples](../kqk-knight-follow-method.md#explanations) · [Method book](../book/kqk-knight-follow-method-book.html)
 
 | What to practise | Annotated games |
 | --- | --- |

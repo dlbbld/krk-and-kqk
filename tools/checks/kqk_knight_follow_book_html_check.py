@@ -17,7 +17,7 @@ patched build and is not checked here.
 Run from the repository root:
     target/release/kqk_daniel --knight-follow graph > /tmp/kf-graph.tsv
     python3 tools/checks/kqk_knight_follow_book_html_check.py \\
-        docs/methods/illustrated/kqk-knight-follow-method-book.html /tmp/kf-graph.tsv
+        docs/methods/book/kqk-knight-follow-method-book.html /tmp/kf-graph.tsv
 """
 import collections, html, io, re, sys
 from pathlib import Path

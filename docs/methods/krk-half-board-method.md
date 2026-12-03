@@ -277,8 +277,8 @@ Perform this two-move manoeuvre:
 
 ## Explanations
 
-The method book illustrates the [complete rank-play game](illustrated/krk-half-board-method-book.html#chapter-rank-game)
-and its [file-play reflection](illustrated/krk-half-board-method-book.html#chapter-file-game).
+The method book illustrates the [complete rank-play game](book/krk-half-board-method-book.html#chapter-rank-game)
+and its [file-play reflection](book/krk-half-board-method-book.html#chapter-file-game).
 
 ### Phase zero: rare corner start
 

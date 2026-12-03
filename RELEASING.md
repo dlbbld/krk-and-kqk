@@ -99,7 +99,7 @@ name in the changelog and release notes.
      links point to the release tag. The technical examples and their annotated
      PGNs are part of the [method instructions](README.md).
 
-   Commit every file under `docs/methods/illustrated/` and `output/pdf/` that changed.
+   Commit every file under `docs/methods/book/` and `output/pdf/` that changed.
 5. Verify the branch with the commands `README.md` documents. They are not repeated here,
    so the two cannot drift apart.
 6. Commit and push the release branch.

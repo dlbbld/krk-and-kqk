@@ -61,7 +61,7 @@ a live run. Record the audited version by its hash.
 | 1 Reading | Request, definitions and playing instructions, form of the selector | Reading, selector, sample games, predictions about a player's work | Yes |
 | 2 Blind result | The checker's result for its frozen selector | Assessment of every failure and audit finding | Yes |
 | 3 Comparison | The paired comparison and the author's source | Explanation of every difference; the author's controller read against its reading | Yes |
-| 4 Explanations and method book | The method document with its explanations, and the illustrated method book | Review of the explanations and of the book | No; optional |
+| 4 Explanations and method book | The method document with its explanations, and the method book | Review of the explanations and of the book | No; optional |
 
 Each stage is frozen before the next begins. The default packet ends at stage three.
 

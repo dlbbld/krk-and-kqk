@@ -119,7 +119,7 @@
   and the runtime source identity are unchanged. An experiment of the same
   day, a phase one without rule 1.2 and 2.3 as a two-move manoeuvre, was
   measured and not adopted.
-- Island books, 2026-11-27 and 2026-11-28: each of the three method books
+- Method books, 2026-11-27 and 2026-11-28: each of the three method books
   ends with an optional chapter “Why the method works” after “The longest
   defence”: a short chess overview in the two rook books and the cage-total
   argument in the Knight Follow book. Every chess statement in the chapters
@@ -127,7 +127,7 @@
   holds in every step; one caption said our king can take a reply away from
   Black, which it never does. Eleven passages in the three chapters were
   corrected, and the credits line moved to the end of each book. The
-  [check](decisions/island-books-why-the-method-works-check-2026-11-28.md)
+  [check](decisions/method-books-why-the-method-works-check-2026-11-28.md)
   lists the counts and the corrections, and
   `tools/checks/why_the_method_works_counts.py` reproduces the counts. No
   playing rule changed; the book checkers report no difference from the

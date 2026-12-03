@@ -18,9 +18,13 @@ The audit reviewed commit `718be43c` and runtime source `443117dacc17f82e`. The 
 - **K1–K6 and K8.** The lessons introduce the finishing squares at their first use, specify the valid cage and its corner during the approach, and explain the queen move blocked by our king. The d1/g7 example distinguishes reaching knight distance from reaching it while keeping h8. The inversion exercise identifies all four reachable knight-distance squares. The restart tip explains why the phase matters and gives the checked cost of restarting once.
 - **K7, K9, K10 and S4.** The lessons explain the difference between the checking order and the order of events in the teaching game. The target-cage check follows the queen move. New diagrams illustrate preparation from a corner, the four-square inversion and the king’s route around a file lock. Checkmate during an edge preparation remains an outcome in the written rule. A separate lesson on seeking an incidental mate would give the player a second task during construction. The diagram key and outlines distinguish lesson boards from unmarked practice questions.
 
+## Decisions following the review
+
+- **S1 and S2.** Daniel subsequently chose to keep formal rule identifiers out of the method books. A player uses the action name throughout each book and follows its local phase and step numbers. Practice pairs questions with answers by topic and number. See the [decision on method book names and rule numbers](../../decisions/development/project-decisions.md#method-book-names-and-rule-numbers-2026-12-03).
+- **Knight Follow F22.** Daniel’s naming decision also applies to files. The [Knight Follow method book game](../../docs/methods/examples/kqk-knight-follow-method-book.pgn) now carries the same name as the book.
+
 ## Points for editorial discussion
 
-- **S1 and S2.** A player can benefit from the same action name wherever a rule occurs. Putting the formal identifier on every diagram, PGN comment and exercise would be a larger change. One alternative is to give those identifiers in the playing instructions. Practice currently numbers questions by topic, with the same number on the answer. Phase labels could give the technical correspondence while preserving that pairing.
 - **H1, H7 and H11.** Both single-direction references are easy to reach from the playing instructions. Moving them elsewhere, collecting both historical scores in an appendix, or adding page-number references for paper readers are separate layout choices. Internal links work in the HTML and the PDF.
 - **S3, S5 and K7.** The order in which the rules must be checked is binding. A teaching example can introduce them in the order they occur in a game if the book tells the player which to check first. A full change of terminology, title spelling or PGN player tags across editions would be an editorial convention.
 

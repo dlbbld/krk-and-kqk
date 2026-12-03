@@ -17,7 +17,7 @@ declared state selects the graph node for checking its arrows and printed SAN.
 Run from the repository root:
     target/release/krk_daniel --half graph > /tmp/half-graph.tsv
     python3 tools/checks/krk_half_method_book_html_check.py \\
-        docs/methods/illustrated/krk-half-board-method-book.html /tmp/half-graph.tsv [EARLIER.tsv]
+        docs/methods/book/krk-half-board-method-book.html /tmp/half-graph.tsv [EARLIER.tsv]
 
 EARLIER.tsv is the same graph export from the earlier method: build commit
 e17384b026dc40841afead8103995a4635c69dd0 in a separate folder (its build-id is
