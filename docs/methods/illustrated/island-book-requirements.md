@@ -6,7 +6,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 
 - Name the goal and the pieces in the opening sentence. State whose turn it is. Use the sentence "This book assumes you know the rules of chess."
 - Place a vertical **Table of contents** before **Reading the diagrams**. Link to that section and each chapter, in reading order, using its full heading. Keep those links internal in both HTML and PDF.
-- Give the whole plan in ordinary chess language. Open **Reading the diagrams** with the same notation, board markings and illustrated callout key in all three books. Follow it with the markings specific to that method. Use four overview diagrams to show the idea, the progress and the mate. Say whether the diagrams show separate positions or a continuous line.
+- Give the whole plan in ordinary chess language. Open **Reading the diagrams** with the shared notation conventions, board markings and illustrated callout key. Define only the pieces used in the book (K and R for KRK, K and Q for KQK). Follow it with the markings specific to that method. Use four overview diagrams to show the idea, the progress and the mate. Say whether the diagrams show separate positions or a continuous line.
 - Follow the diagrams with an optional **How it works** box. Give the legal start count, the fifty-move clock assumption, the maximum in White moves and the mean of the longest permitted games. Explain how every allowed White choice and legal Black reply is considered and each start is counted once. Round the mean for the reader and link to the precise measurement in the versioned formal instructions.
 
 ## Teaching the procedure
