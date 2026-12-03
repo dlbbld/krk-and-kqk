@@ -124,7 +124,11 @@ pre {overflow-wrap:anywhere}
 <li><a href="#reading-diagrams">Reading the diagrams</a></li>
 <li><a href="#chapter-idea">The idea behind the method</a></li>
 <li><a href="#chapter-begin">Before the first move</a></li>
-<li><a href="#chapter-rank-play">Rank play</a></li>
+<li><a href="#chapter-rank-play">Rank play</a>
+<ol>
+<li><a href="#rook-moves">Rook moves</a></li>
+<li><a href="#king-moves">King moves</a></li>
+</ol></li>
 <li><a href="#chapter-directions">File play</a></li>
 <li><a href="#chapter-instructions">The playing instructions</a></li>
 <li><a href="#chapter-rank-game">A complete game with rank play</a></li>
@@ -166,7 +170,7 @@ pre {overflow-wrap:anywhere}
 <h2 id="chapter-begin">Before the first move</h2>
 <section id="entry"><h3>What does the starting position need?</h3>
 <p>First check for the <a href="#zero">rare corner start</a>. In every other position, look to see whether the rook’s rank or file already separates the kings.</p>
-<p>In about 97% of all legal starts, a cage is already on the board or White can <a href="#build">build one with a single rook move</a>. After a build, let Black reply before choosing a direction. If a direct build is blocked, follow the <a href="#multi-step">multi-step cage build</a>.</p>
+<p>In about 97% of all legal starts, a cage is already on the board or White can <a href="#build">build one with a single rook move</a>. After a build, let Black reply before choosing a direction. If a <a href="#build">direct build</a> is blocked, follow the <a href="#multi-step">multi-step cage build</a>.</p>
 <p><strong>Already have a cage?</strong> You can skip the setup examples. Go straight to <a href="#chapter-rank-play">Rank play</a> if the rook’s rank separates the kings, or <a href="#chapter-directions">File play</a> if its file separates them. If both lines separate them, choose either direction and keep it.</p>
 <div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Counting the starts</p><p>The method was checked from every legal starting position with White to move and the fifty-move count at zero. Of those 175,168 positions, 87,800 go straight to cage play, 82,404 allow a direct cage build, 4,908 need a multi-step cage build and 56 have the rare corner start. Each board position is counted once.</p><p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">Read the starting conditions in the KRK half-board method instructions.</a></p></div>
 </section>
@@ -178,7 +182,9 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="a3 c6 b1" data-moves="c6c7"><figcaption><b>Rook waiting move</b><span class="notation">(2. Rc7)</span>Wait one square along the rook’s file away from Black’s rank. If that step goes off the board, step one square the other way. Black must return with …Ka1.</figcaption></figure>
 <figure data-pos="a3 c1 a1" data-turn="mate" data-control="rank"><figcaption><b>Rank mate</b><span class="notation">(3. Rc1#)</span>From c7, bring the rook onto Black’s rank. The king on a3 seals the second rank.</figcaption></figure>
 </div>
-<aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Leave Black a move</p><div class="grid three">
+<aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Leave Black a move</p>
+<p>The usual cage build with Rb2 would stalemate Black. So would the edge move Rb8. The mating manoeuvre starts with Rc6 instead. It opens b1 for Black’s only reply, and the rook’s waiting move then forces the king back to a1 for mate.</p>
+<div class="grid three">
 <figure data-pos="a3 b6 a1" data-control="file"><figcaption><b>Before White moves</b>The rook covers the b-file. Amber also marks the squares our king guards. Black has no escape. It is White’s turn.</figcaption></figure>
 <figure data-pos="a3 b2 a1" data-turn="stalemate" data-control="file" data-exits=""><figcaption><b>An immediate cage</b><span class="notation">After Rb2</span>Black to move. The rook closes b1, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure>
 <figure data-pos="a3 b8 a1" data-turn="stalemate" data-control="file" data-exits=""><figcaption><b>A move to the edge</b><span class="notation">After Rb8</span>Black to move. The rook still covers b1, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure></div></aside>
@@ -188,7 +194,9 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="c1 f3 a2" data-moves="f3g3"><figcaption><b>Rook waiting move</b><span class="notation">(2. Rg3)</span>Wait along the rook’s rank, one square farther from Black’s file. If the edge prevents that step, go one square the other way. Black must play …Ka1.</figcaption></figure>
 <figure data-pos="c1 a3 a1" data-turn="mate" data-control="file"><figcaption><b>File mate</b><span class="notation">(3. Ra3#)</span>From g3, check on Black’s file. Our king on c1 seals b1 and b2.</figcaption></figure>
 </div>
-<aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Leave Black a move</p><div class="grid three">
+<aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Leave Black a move</p>
+<p>With the kings on the same rank, the usual cage build with Rb2 and the edge move Rh2 would both stalemate Black. Here the mating manoeuvre starts with Rf3 to open a2. After …Ka2, the rook’s waiting move forces the king back to a1 for mate.</p>
+<div class="grid three">
 <figure data-pos="c1 f2 a1" data-control="rank"><figcaption><b>Before White moves</b>The rook covers the second rank. Amber also marks the squares our king guards. Black has no escape. It is White’s turn.</figcaption></figure>
 <figure data-pos="c1 b2 a1" data-turn="stalemate" data-control="rank" data-exits=""><figcaption><b>An immediate cage</b><span class="notation">After Rb2</span>Black to move. The rook closes a2, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure>
 <figure data-pos="c1 h2 a1" data-turn="stalemate" data-control="rank" data-exits=""><figcaption><b>A move to the edge</b><span class="notation">After Rh2</span>Black to move. The rook still covers a2, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure></div></aside>
@@ -213,8 +221,8 @@ pre {overflow-wrap:anywhere}
 <h4 id="why-keep-direction">Why keep the same direction?</h4>
 <p>White has a king on c2 and a rook on g3 against Black’s king on a4. It is White’s move. Only the rook’s rank separates the kings, so the method calls for rank play. Each diagram shows the position after a different first move. In both, Black is to move.</p>
 <div class="grid">
-<figure data-pos="c2 g4 a4" data-turn="black" data-control="rank" data-exits="a3 a5 b5"><figcaption><b>Keep the rank fence</b><span class="notation">1.Rg4+</span>This is the method’s <a href="#trap">check with mate trap</a>. Stepping forward to a3 falls into the trap, but Black can retreat to a5 or b5. With White following the rank-play instructions, the longest game takes <strong>20 White moves</strong>, counting Rg4+.</figcaption></figure>
-<figure data-pos="c2 b3 a4" data-turn="black" data-cage="file" data-fence data-exits="a5"><figcaption><b>Switch to a file fence</b><span class="notation">1.Rb3</span>This move departs from the method. The rook closes the b-file, cuts off a3 and is guarded by the king on c2. Black has only …Ka5. From there White can follow the file-play instructions. The longest game takes <strong>10 White moves</strong>, counting Rb3.</figcaption></figure>
+<figure data-pos="c2 g4 a4" data-turn="black" data-control="rank" data-exits="a3 a5 b5"><figcaption><b>Keep the rank fence</b><span class="notation">1.Rg4+</span>This is the method’s <a href="#trap">check with mate trap</a>. Stepping forward to a3 falls into the trap, but Black can retreat to a5 or b5. With White following the <a href="#reference">rank-play instructions</a>, the longest game takes <strong>20 White moves</strong>, counting Rg4+.</figcaption></figure>
+<figure data-pos="c2 b3 a4" data-turn="black" data-cage="file" data-fence data-exits="a5"><figcaption><b>Switch to a file fence</b><span class="notation">1.Rb3</span>This move departs from the method. The rook closes the b-file, cuts off a3 and is guarded by the king on c2. Black has only …Ka5. From there White can follow the <a href="#file-reference">file-play instructions</a>. The longest game takes <strong>10 White moves</strong>, counting Rb3.</figcaption></figure>
 </div>
 <p>Switching saves ten moves here. Keeping the direction means you can concentrate on shrinking the cage without comparing two fences on every turn.</p>
 </aside>
@@ -403,7 +411,7 @@ pre {overflow-wrap:anywhere}
 <article class="chapter" id="reference" aria-labelledby="chapter-instructions">
 <h2 id="chapter-instructions">The playing instructions</h2>
 <p>Start here from any legal position with White to move and no castling rights.</p>
-<p><strong>Before your first move, check for the rare corner start.</strong> Black’s king must be in a corner, with the kings facing each other on a rank or file with one square between them. Look where the rook stands:</p>
+<p><strong>Before your first move, check for the <a href="#zero">rare corner start</a>.</strong> Black’s king must be in a corner, with the kings facing each other on a rank or file with one square between them. Look where the rook stands:</p>
 <ul><li><strong>Kings on the same file, rook on the neighbouring file.</strong> Move the rook to the c-file if the kings are on a, or the f-file if they are on h. After Black replies, move the rook one square along its file away from Black’s rank. If that would take it off the board, move one square the other way. After Black replies, move the rook onto Black’s rank for mate.</li>
 <li><strong>Kings on the same rank, rook on the neighbouring rank.</strong> Move the rook to rank 3 if the kings are on rank 1, or rank 6 if they are on rank 8. After Black replies, move the rook one square along its rank away from Black’s file. If that would take it off the board, move one square the other way. After Black replies, move the rook onto Black’s file for mate.</li></ul>
 <p>In every other start, look for a rook rank or file that separates the kings. When the kings stand on opposite sides of the rook’s rank, you have a rank cage. When they stand on opposite sides of its file, you have a file cage.</p>
@@ -431,7 +439,7 @@ pre {overflow-wrap:anywhere}
 <article class="chapter" aria-labelledby="chapter-rank-game">
 <h2 id="chapter-rank-game">A complete game with rank play</h2>
 <section id="game"><h3>Build the first rank cage</h3>
-<p>White has <strong>Kc3 and Rc2</strong> against <strong>Kb5</strong>. About half of all legal starts already have a cage. In most of the rest the rook can build one immediately. This game shows the longer route: the rook goes to the edge, visits two corners and builds the cage on its fourth move. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. The darker orange arrow shows White’s game move. Lighter arrows show other permitted moves. Black’s game moves are in bold.</p>
+<p>White has <strong>Kc3 and Rc2</strong> against <strong>Kb5</strong>. About half of all legal starts already have a cage. In most of the rest the rook can build one immediately. This game shows the <a href="#multi-step">longer route</a>: the rook goes to the edge, visits two corners and builds the cage on its fourth move. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. The darker orange arrow shows White’s game move. Lighter arrows show other permitted moves. Black’s game moves are in bold.</p>
 <div class="grid">
 <figure data-pos="c3 c2 b5" data-alternatives="c2h2 c2a2" data-moves="c2c1"><figcaption><b>Reach the edge</b><span class="notation">1.Rc1 <strong>1…Kc5</strong></span>Our king on c3 blocks the rook’s path to the fourth rank. The rook can reach c1, a2 or h2 safely. In the game it goes to c1.</figcaption></figure>
 <figure data-pos="c3 c1 c5" data-alternatives="c1h1" data-moves="c1a1"><figcaption><b>Go to a corner</b><span class="notation">2.Ra1 <strong>2…Kb5</strong></span>Black’s king has moved to c5. Our king still blocks the way up the c-file. Either corner on rank 1 is available. White chooses a1.</figcaption></figure>
@@ -670,7 +678,7 @@ Ke7 26. Kd5 { Approach with the king } 26... Kf8 27. Ra6
 <p>Picture a rank cage. Black cannot hold the same strip of board indefinitely. If Black backs away, the rook tightens the fence when it can. If Black’s king attacks the tightening square, the rook slides along the fence to the end farthest from Black’s king. Black can then step back towards the fence before the rook can tighten it. If Black stays close, our king heads for the king approach square to force the next retreat. When the kings face each other across the fence, a rook check takes away Black’s rank and our king covers the way forward. Black must retreat. The check with mate trap gives Black a similar choice earlier: retreat into a smaller cage, or come forward and allow the mating manoeuvre.</p>
 <p>Once Black is on the last rank and the rook holds the rank beside it, there is nowhere left to retreat. Our king approaches and, if needed, the rook waits to force Black into opposition. This time the check is mate. Turn the board a quarter turn and the same argument works on a file.</p>
 <h3>Mate within fifty moves</h3>
-<p>We used a computer to play through all 175,168 legal starting positions with White to move, no castling rights and a fresh fifty-move count. Whenever the instructions gave White a choice, the computer tried each move. After each one it tried every legal reply for Black and followed each continuation to the end. Every line ended in checkmate. In the longest one, White gave mate on its <strong>37th move</strong>.</p>
+<p>We used a computer to play through all 175,168 legal starting positions with White to move, no castling rights and a fresh fifty-move count. Whenever the instructions gave White a choice, the computer tried each move. After each one it tried every legal reply for Black and followed each continuation to the end. Every line ended in checkmate. In the longest one, White gave mate on its <a href="#chapter-comparison"><strong>37th move</strong></a>.</p>
 <p><small>Chess-piece artwork by Colin M. L. Burnett, via python-chess, available under the GFDL, BSD and GPL licences.</small></p>
 <p>If you see a way to improve the method or make these instructions clearer, I&rsquo;d be glad to hear from you at <a href="mailto:daniel.baechli.chess@gmail.com">daniel.baechli.chess@gmail.com</a>.</p>
 </article>
