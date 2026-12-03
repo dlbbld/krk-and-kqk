@@ -330,10 +330,9 @@ the first move and exactly one after the second. No mating search is required.
 
 ## Explanations
 
-The [method book](illustrated/krk-quarter-board-method-book.html) and
-[method examples](illustrated/krk-quarter-board.md) show the method
-in complete games. The positions below illustrate where the order of the
-rules or the continuation determines the move.
+The positions below illustrate when the order of the rules or a prepared move
+determines how play continues. The method book gives a [complete illustrated game
+from an unconnected rook to mate](illustrated/krk-quarter-board-method-book.html#chapter-game).
 
 ### Phase one: connect king and rook
 
@@ -384,12 +383,11 @@ The pending mating move still follows directly.
 
 ### Complete games
 
-Each table gives every White move with its rule, and Black's reply. In the
-first game Black defends as long as possible from the first move. It uses
-every rule of the method except the rare corner start, 1.2 and 5.R1, with
-phases four and five in their rank form; no game contains more rules. The
-second game is the longest defence: no starting position takes more White
-moves.
+Each table gives every White move with its rule and Black’s reply. In the teaching
+game Black defends as long as possible from the first move. The game uses every
+rule except the rare corner start, 1.2 and 5.R1, with phases four and five in
+their rank form. No game contains more rules. The corner game shows all three
+rook moves. The final game reaches the maximum of 36 White moves.
 
 **Most rules in one game, 18 White moves**
 
@@ -418,9 +416,23 @@ White king C3, White rook A1, Black king E2.
 | 17 | Rf3 | 5.R2(1) Rook waiting move | Kh1 |
 | 18 | Rf1# | 5.R2(2) Rank mate |  |
 
-[Game file](examples/krk-quarter-explanation-game.pgn)
+[Annotated PGN](examples/krk-quarter-explanation-game.pgn)
 
-**The longest defence, 36 White moves**
+**Rare corner start, 3 White moves**
+
+White king H6, White rook H2, Black king H8.
+
+[FEN "7k/8/7K/8/8/8/7R/8 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Rf2 | 1.1(1) Prepare rook waiting move | Kg8 |
+| 2 | Rf1 | 1.1(2) Rook waiting move | Kh8 |
+| 3 | Rf8# | 1.1(3) Rank mate |  |
+
+[Annotated PGN](examples/krk-quarter-explanation-1-1-rank.pgn)
+
+**A longest defense**
 
 White king B1, White rook H8, Black king E3.
 
@@ -465,7 +477,14 @@ White king B1, White rook H8, Black king E3.
 | 35 | Rf6 | 5.R2(1) Rook waiting move | Kh8 |
 | 36 | Rf8# | 5.R2(2) Rank mate |  |
 
-[Game file](examples/krk-quarter-illustrated-longest.pgn)
+[Annotated PGN](examples/krk-quarter-illustrated-longest.pgn)
+
+The maximum of 36 White moves can be reached from 1,096 starting positions on the labelled board.
+Counting rotations and reflections as the same gives **137 distinct starting positions**
+and **3,505,320,360 distinct complete games** of that length. A different White choice
+or Black reply counts as a different game unless one rotation or reflection maps
+the starting position and every move of one game onto the other.
+[How the games were counted](../../decisions/longest-games-up-to-symmetry-2026-12-03.md)
 
 ### The rules in detail, with examples
 
@@ -721,3 +740,7 @@ gives a maximum of **36 White moves** across **175,168** legal starting
 positions and a mean longest line of **24.908864633 White moves**.
 The [verification methodology](../verification-methodology.md) describes
 how pending manoeuvre steps and all permitted choices are checked.
+
+[More annotated games](examples/README.md#krk-quarter-board) cover individual rules and continuations.
+For another example, give an AI a starting position and the [1.0.0 project](https://github.com/dlbbld/krk-and-kqk/tree/1.0.0).
+Ask it to return an annotated PGN and verify each move and its applicable rule against that tag’s implementation.

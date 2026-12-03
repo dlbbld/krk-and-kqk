@@ -11,6 +11,12 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Method instructions, books and annotated games, 2026-12-03
+
+Daniel retired the separate illustrated Markdown companions and their PDF editions for all three methods. Each method has two reader documents. Its playing instructions define the procedure. Their explanations give a short phase overview, an annotated game chosen for rule coverage, a rare corner start, a longest defence and a reference example for each rule. The method book teaches the player with diagrams and links to the technical instructions. The explanations point directly to the illustrated game in the book.
+
+Keep the annotated PGNs and index the supplementary games by method and playing situation. A reader can ask an AI with access to the version 1.0.0 repository to generate a further example and check its moves and rule labels. The paper keeps the sources of the diagrams it uses. An optional fourth-stage review reads the method book alongside the explanations.
+
 ## Method book display and print, 2026-12-03
 
 Daniel set the current display targets for all three method books to a normal

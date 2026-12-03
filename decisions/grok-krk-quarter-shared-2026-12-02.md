@@ -146,9 +146,9 @@ concerns the method document's explanations and stays open.
 The four new games are lines of the author's graph. The companion check
 replays all 59 illustrated games of the three methods against the production
 program: every move is permitted and every rule label matches.
-[Companion](../docs/methods/illustrated/krk-quarter-board.md) ·
+[Companion](https://github.com/dlbbld/krk-and-kqk/blob/e54744832962f9fae8e297b599a1bd1a591e4b58/docs/methods/illustrated/krk-quarter-board.md) ·
 [New games](../docs/methods/examples) ·
-[Builder](../tools/build_illustrated_guides.py)
+[Builder](https://github.com/dlbbld/krk-and-kqk/blob/e54744832962f9fae8e297b599a1bd1a591e4b58/tools/build_illustrated_guides.py)
 
 ## Player burden
 

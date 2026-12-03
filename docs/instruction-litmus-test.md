@@ -61,7 +61,7 @@ a live run. Record the audited version by its hash.
 | 1 Reading | Request, definitions and playing instructions, form of the selector | Reading, selector, sample games, predictions about a player's work | Yes |
 | 2 Blind result | The checker's result for its frozen selector | Assessment of every failure and audit finding | Yes |
 | 3 Comparison | The paired comparison and the author's source | Explanation of every difference; the author's controller read against its reading | Yes |
-| 4 Explanations and companion | The method document with its explanations, and the illustrated companion | Review of the explanations and of the companion | No; optional |
+| 4 Explanations and method book | The method document with its explanations, and the illustrated method book | Review of the explanations and of the book | No; optional |
 
 Each stage is frozen before the next begins. The default packet ends at stage three.
 
@@ -71,24 +71,23 @@ There is one review, the independent AI review (Daniel, 2026-12-01 and
 2026-12-02). It checks the playing instructions; stages one to three do
 that, and only they count for the
 [publication gate](../publication-readiness.md). The check of the
-explanations and the companion is valuable but optional, and it is run when
+explanations and the method book is valuable but optional, and it is run when
 Daniel asks for it. In that case add `--with-companion` to the staged packet command.
 
 The reviewer uses its frozen selector, so it implements and measures nothing
 twice. With the [request](litmus/04-explanations-and-companion.md) it
-receives the method document with its explanations and the illustrated
-companion with its diagrams and games:
+receives the method document with its explanations and the method book with its diagrams and annotated games:
 the sections that report measurements and implementation are removed, and
 links to project records become plain words. No figure is hidden, because
 this reviewer has its own measurement and has seen the author's program.
 
-Never give a reviewer the explanations or the companion before stage three
+Never give a reviewer the explanations or the method book before stage three
 is frozen. With them at hand a reviewer can fill a gap of the instructions
 from an example, and the review no longer shows that the instructions stand
 alone. A later session of the same reviewer may do stage four if it receives
 the frozen artifacts of stages one to three and nothing else.
 
-Findings about the explanations and the companion are feedback for those
+Findings about the explanations and the method book are feedback for those
 documents. If the reviewer finds that they settle something the instructions
 leave open, or state a rule the instructions lack, that is a finding about
 the instructions and goes to Daniel. A method change needs his agreement, as

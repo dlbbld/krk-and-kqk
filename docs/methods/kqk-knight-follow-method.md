@@ -220,9 +220,8 @@ After each king move and Black's reply, continue with 4.1.
 
 ## Explanations
 
-For the geometric argument and worked games, see the
-[method book](illustrated/kqk-knight-follow-method-book.html) and
-[method examples](illustrated/kqk-knight-follow.md).
+The method book illustrates a [complete game from an open board to mate](illustrated/kqk-knight-follow-method-book.html#game)
+and explains [why Knight Follow works](illustrated/kqk-knight-follow-method-book.html#why-the-method-works).
 
 ### Phase zero: corner mate
 
@@ -280,11 +279,11 @@ Black's king on h8, the diagonal towards f6 is clear. Rule 4.4 plays **Kg6**.
 
 ### Complete games
 
-Each table gives every White move with its rule, and Black's reply. In the
-first game Black's first seven replies are chosen so that most rules occur;
-from move 8 on Black defends as long as possible. It leaves out 1.2, 1.4,
-2.2, 3.3 and 4.3: no game contains more rules than this one. The second
-game is the longest defence: no starting position takes more White moves.
+Each table gives every White move with its rule and Black’s reply. In the teaching
+game Black’s first seven replies let White use as many rules as possible. From
+move 8 Black defends as long as possible. The game leaves out 1.2, 1.4, 2.2,
+3.3 and 4.3. No game contains more rules. The corner game mates in one move.
+The final game reaches the maximum of 31 White moves.
 
 **Most rules in one game, 11 White moves**
 
@@ -306,9 +305,21 @@ White king D1, White queen C1, Black king F2.
 | 10 | Kf3 | 4.2 Approach along a rank or file | Kh2 |
 | 11 | Qg2# | 4.1 Mate |  |
 
-[Game file](examples/kqk-knight-follow-explanation-game.pgn)
+[Annotated PGN](examples/kqk-knight-follow-explanation-game.pgn)
 
-**The longest defence, 31 White moves**
+**Corner mate, 1 White move**
+
+White king C6, White queen D7, Black king A8.
+
+[FEN "k7/3Q4/2K5/8/8/8/8/8 w - - 0 1"].
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Qb7# | 0.1 Corner mate |  |
+
+[Annotated PGN](examples/kqk-knight-follow-illustrated-corner-mate.pgn)
+
+**A longest defense**
 
 White king A1, White queen H3, Black king C2.
 
@@ -348,7 +359,14 @@ White king A1, White queen H3, Black king C2.
 | 30 | Kc6 | 4.2 Approach along a rank or file | Ka7 |
 | 31 | Qb7# | 4.1 Mate |  |
 
-[Game file](examples/kqk-knight-follow-illustrated-longest.pgn)
+[Annotated PGN](examples/kqk-knight-follow-illustrated-longest.pgn)
+
+The maximum of 31 White moves can be reached from 56 starting positions on the labelled board.
+Counting rotations and reflections as the same gives **7 distinct starting positions**
+and **175 distinct complete games** of that length. A different White choice
+or Black reply counts as a different game unless one rotation or reflection maps
+the starting position and every move of one game onto the other.
+[How the games were counted](../../decisions/longest-games-up-to-symmetry-2026-12-03.md)
 
 ### The rules in detail, with examples
 
@@ -514,3 +532,7 @@ White plays **Kc6**.
 The opening corner mate applies to **192** legal starting positions.
 The [verification methodology](../verification-methodology.md) describes
 the checks on move choices and continuations.
+
+[More annotated games](examples/README.md#kqk-knight-follow) cover individual rules and continuations.
+For another example, give an AI a starting position and the [1.0.0 project](https://github.com/dlbbld/krk-and-kqk/tree/1.0.0).
+Ask it to return an annotated PGN and verify each move and its applicable rule against that tag’s implementation.

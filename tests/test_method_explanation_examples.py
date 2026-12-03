@@ -11,8 +11,8 @@ import method_explanation_examples as examples  # noqa: E402
 
 class ExplanationExamples(unittest.TestCase):
     def test_both_documents_print_the_examples_and_games_as_specified(self):
-        self.assertEqual(examples.check('krk-quarter'), (27, 2))
-        self.assertEqual(examples.check('kqk-knight-follow'), (16, 2))
+        self.assertEqual(examples.check('krk-quarter'), (27, 3))
+        self.assertEqual(examples.check('kqk-knight-follow'), (16, 3))
 
     def test_every_rule_of_the_playing_instructions_has_an_example(self):
         for method, path in examples.DOCUMENT.items():

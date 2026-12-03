@@ -95,10 +95,9 @@ name in the changelog and release notes.
      [book editions](decisions/development/project-decisions.md#book-editions-2026-11-20) and on
      [companion PDFs at release only](decisions/development/project-decisions.md#companion-pdfs-at-release-only-2026-12-02)
      govern this.
-   - **Method examples.** Rebuild the method examples of the three methods with their PDF
-     reading copies: `python tools/build_illustrated_guides.py`. The
-     [companion notes](docs/methods/illustrated/README.md#rebuild-the-reading-copies) name the
-     packages.
+   - Check that the internal table of contents works in each PDF and that external
+     links point to the release tag. The technical examples and their annotated
+     PGNs are part of the [method instructions](README.md).
 
    Commit every file under `docs/methods/illustrated/` and `output/pdf/` that changed.
 5. Verify the branch with the commands `README.md` documents. They are not repeated here,

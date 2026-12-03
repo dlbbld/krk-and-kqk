@@ -60,10 +60,31 @@ class ExplanationGames(unittest.TestCase):
         import krk_half_explanation_games as games
         text = games.DOCUMENT.read_text(encoding='utf-8')
         for old, new in (('| 3 | Ra8 | 1.4 Go to another corner | Kc5 |', '| 3 | Ra8 | 1.3 Go to a corner | Kc5 |'),
-                         ('| 19 | Rh7# | 2.F4 Check in king opposition |  |', '| 19 | Rh8# | 2.F4 Check in king opposition |  |')):
+                         ('| 2 | Rc7 | 0.1(2) Rook waiting move | Ka1 |', '| 2 | Rc7 | 0.1(3) Rook waiting move | Ka1 |'),
+                         ('6.Re8+ Kd1 7.Re7 Kc1 8.Re1#', '6.Re8+ Kd1 7.Re7 Kc1 8.Rh7#')):
             self.assertEqual(text.count(old), 1)
             with self.assertRaises(SystemExit):
                 games.check(text.replace(old, new))
+
+    def test_book_and_formal_teaching_games_share_the_complete_trap_branches(self):
+        import krk_half_explanation_games as games
+        from method_game_tables import read_game
+
+        def leaves(node):
+            if node.is_end():
+                yield tuple(node.board().move_stack)
+            for child in node.variations:
+                yield from leaves(child)
+
+        for axis, book_name, tag, reply, line in (
+                ('rank', 'krk-half-method-book-game.pgn', '2.R5', '6...Kb6', '6.Rh5+ Ka4 7.Rg5 Ka3 8.Ra5#'),
+                ('file', 'krk-half-method-book-file-game.pgn', '2.F5', '6...Kf2', '6.Re8+ Kd1 7.Re7 Kc1 8.Re1#')):
+            name = f'krk-half-explanation-{axis}.pgn'
+            self.assertEqual(games.trap_variations(name, tag), [(reply, line)])
+            book = read_game(games.EXAMPLES / book_name)
+            formal = read_game(games.EXAMPLES / name)
+            self.assertEqual(book.board(), formal.board())
+            self.assertEqual(list(leaves(formal)), list(leaves(book)))
 
 
 if __name__ == '__main__':

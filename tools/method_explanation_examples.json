@@ -6,7 +6,11 @@
     "file": "krk-quarter-explanation-game.pgn"
    },
    {
-    "heading": "The longest defence",
+    "heading": "Rare corner start",
+    "file": "krk-quarter-explanation-1-1-rank.pgn"
+   },
+   {
+    "heading": "A longest defense",
     "file": "krk-quarter-illustrated-longest.pgn"
    }
   ],
@@ -154,7 +158,7 @@
     "show": 2
    }
   ],
-  "games_text": "Each table gives every White move with its rule, and Black's reply. In the\nfirst game Black defends as long as possible from the first move. It uses\nevery rule of the method except the rare corner start, 1.2 and 5.R1, with\nphases four and five in their rank form; no game contains more rules. The\nsecond game is the longest defence: no starting position takes more White\nmoves."
+  "games_text": "Each table gives every White move with its rule and Black’s reply. In the teaching\ngame Black defends as long as possible from the first move. The game uses every\nrule except the rare corner start, 1.2 and 5.R1, with phases four and five in\ntheir rank form. No game contains more rules. The corner game shows all three\nrook moves. The final game reaches the maximum of 36 White moves."
  },
  "kqk-knight-follow": {
   "games": [
@@ -163,7 +167,11 @@
     "file": "kqk-knight-follow-explanation-game.pgn"
    },
    {
-    "heading": "The longest defence",
+    "heading": "Corner mate",
+    "file": "kqk-knight-follow-illustrated-corner-mate.pgn"
+   },
+   {
+    "heading": "A longest defense",
     "file": "kqk-knight-follow-illustrated-longest.pgn"
    }
   ],
@@ -251,6 +259,6 @@
     "fen": "1k6/3Q4/8/1K6/8/8/8/8 w - - 0 1"
    }
   ],
-  "games_text": "Each table gives every White move with its rule, and Black's reply. In the\nfirst game Black's first seven replies are chosen so that most rules occur;\nfrom move 8 on Black defends as long as possible. It leaves out 1.2, 1.4,\n2.2, 3.3 and 4.3: no game contains more rules than this one. The second\ngame is the longest defence: no starting position takes more White moves."
+  "games_text": "Each table gives every White move with its rule and Black’s reply. In the teaching\ngame Black’s first seven replies let White use as many rules as possible. From\nmove 8 Black defends as long as possible. The game leaves out 1.2, 1.4, 2.2,\n3.3 and 4.3. No game contains more rules. The corner game mates in one move.\nThe final game reaches the maximum of 31 White moves."
  }
 }

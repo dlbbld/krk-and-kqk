@@ -277,8 +277,8 @@ Perform this two-move manoeuvre:
 
 ## Explanations
 
-For guided games and diagrams, see the [method book](illustrated/krk-half-board-method-book.html)
-or the [method examples](illustrated/krk-half-board.md).
+The method book illustrates the [complete rank-play game](illustrated/krk-half-board-method-book.html#chapter-rank-game)
+and its [file-play reflection](illustrated/krk-half-board-method-book.html#chapter-file-game).
 
 ### Phase zero: rare corner start
 
@@ -316,14 +316,13 @@ temporarily disappeared. The file-play examples below include the transposed fin
 
 ### Complete games
 
-Each table gives every White move with its rule, and Black's reply. In the
-first two games Black's first eight replies are chosen so that every rule of
-phase one and of one direction occurs; from move 9 on Black defends as long
-as possible. After the check with mate trap Black stays inside the half
-cage, so the game continues; the examples of 2.R5 and 2.F5 below show the
-trap mate. The check in king opposition occurs twice: first Black retreats
-and the half cage shrinks, and at the end it is mate. The third game is the
-longest defence: no starting position takes more White moves.
+Each table gives every White move with its rule and Black’s reply. The rank-play
+game uses every rule of phase one and of rank play. Black’s first eight replies
+let White use all those rules. From move 9 Black defends as long as possible.
+After the check with mate trap Black retreats. The opposition check occurs twice,
+first to shrink the half cage and then to give mate. The file-play PGN mirrors the
+game across the a1–h8 diagonal. The corner game shows all three rook moves.
+The final game reaches the maximum of 37 White moves.
 
 **Rank play: every rule of phase one and of the rank instructions, 19 White moves**
 
@@ -353,39 +352,35 @@ White king C3, White rook C2, Black king B5.
 | 18 | Kb6 | 2.R6 King approach | Kb8 |
 | 19 | Rg8# | 2.R4 Check in king opposition |  |
 
-[Game file](examples/krk-half-explanation-rank.pgn)
+[Annotated PGN](examples/krk-half-explanation-rank.pgn)
 
-**File play: every rule of phase one and of the file instructions, 19 White moves**
+[Annotated PGN of the same game reflected into file play](examples/krk-half-explanation-file.pgn)
 
-White king C3, White rook B3, Black king E2.
+**When Black goes into the mate trap**
 
-[FEN "8/8/8/8/8/1RK5/4k3/8 w - - 0 1"].
+In the main games Black retreats and the half cage shrinks. If Black comes forward,
+the rook waits, Black has one reply and the rook gives mate.
+
+| Direction | Reply in the main game | Check and variation to mate |
+| --- | --- | --- |
+| Rank play | 6...Kb6 | 6.Rh5+ Ka4 7.Rg5 Ka3 8.Ra5# |
+| File play | 6...Kf2 | 6.Re8+ Kd1 7.Re7 Kc1 8.Re1# |
+
+**Rare corner start, 3 White moves**
+
+White king A3, White rook B6, Black king A1.
+
+[FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"].
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Ra3 | 1.2 Reach the edge | Ke3 |
-| 2 | Ra1 | 1.3 Go to a corner | Ke2 |
-| 3 | Rh1 | 1.4 Go to another corner | Ke3 |
-| 4 | Rd1 | 1.1 Half cage now | Kf2 |
-| 5 | Rd8 | 2.F2 Tightening square attacked | Ke1 |
-| 6 | Re8+ | 2.F5 Check with mate trap | Kf2 |
-| 7 | Kd3 | 2.F6 King approach | Kf3 |
-| 8 | Rf8+ | 2.F4 Check in king opposition | Kg4 |
-| 9 | Ke4 | 2.F6 King approach | Kg5 |
-| 10 | Rf1 | 2.F7 Rook waiting move | Kg6 |
-| 11 | Ke5 | 2.F6 King approach | Kh5 |
-| 12 | Rg1 | 2.F1 Tighten the file cage | Kh4 |
-| 13 | Kf5 | 2.F6 King approach | Kh3 |
-| 14 | Kf4 | 2.F6 King approach | Kh2 |
-| 15 | Rg8 | 2.F3 Evade rook | Kh1 |
-| 16 | Kf3 | 2.F6 King approach | Kh2 |
-| 17 | Rg7 | 2.F7 Rook waiting move | Kh1 |
-| 18 | Kf2 | 2.F6 King approach | Kh2 |
-| 19 | Rh7# | 2.F4 Check in king opposition |  |
+| 1 | Rc6 | 0.1(1) Prepare rook waiting move | Kb1 |
+| 2 | Rc7 | 0.1(2) Rook waiting move | Ka1 |
+| 3 | Rc1# | 0.1(3) Rank mate |  |
 
-[Game file](examples/krk-half-explanation-file.pgn)
+[Annotated PGN](examples/krk-half-illustrated-trap.pgn)
 
-**The longest defence, 37 White moves**
+**A longest defense**
 
 White king A1, White rook C1, Black king B3.
 
@@ -431,7 +426,14 @@ White king A1, White rook C1, Black king B3.
 | 36 | Kf2 | 2.F6 King approach | Kh2 |
 | 37 | Rh7# | 2.F4 Check in king opposition |  |
 
-[Game file](examples/krk-half-illustrated-longest.pgn)
+[Annotated PGN](examples/krk-half-illustrated-longest.pgn)
+
+The maximum of 37 White moves can be reached from 60 starting positions on the labelled board.
+Counting rotations and reflections as the same gives **8 distinct starting positions**
+and **9,801,024 distinct complete games** of that length. A different White choice
+or Black reply counts as a different game unless one rotation or reflection maps
+the starting position and every move of one game onto the other.
+[How the games were counted](../../decisions/longest-games-up-to-symmetry-2026-12-03.md)
 
 ### The rules in detail, with examples
 
@@ -732,3 +734,7 @@ All **175,168** legal White-to-move starting positions lead to mate. The
 longest permitted game is **37 White moves**. Taking the longest permitted
 game from each starting position gives a mean of **18.143610705 White
 moves**. The check also excludes threefold repetition.
+
+[More annotated games](examples/README.md#krk-half-board) cover individual rules and continuations.
+For another example, give an AI a starting position and the [1.0.0 project](https://github.com/dlbbld/krk-and-kqk/tree/1.0.0).
+Ask it to return an annotated PGN and verify each move and its applicable rule against that tag’s implementation.

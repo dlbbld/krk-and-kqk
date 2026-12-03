@@ -88,10 +88,10 @@ There is one review, the independent AI review. It checks the playing
 instructions, and that is what this gate requires. Its
 [procedure](docs/instruction-litmus-test.md) has three stages, each frozen
 before the next: the reading, the blind result and the comparison with the
-author's source. A check of the explanations and the companion is an
+author's source. A check of the explanations and the method book is an
 optional fourth stage, after the three stages are frozen. It is valuable, it
 is not required here, and its absence leaves no gap in this gate. The
-reviewer must not receive explanations or companion before the comparison
+reviewer must not receive the explanations or method book before the comparison
 stage is frozen.
 
 From 2026-11-15 to 2026-12-02 the project also had a faster second level,

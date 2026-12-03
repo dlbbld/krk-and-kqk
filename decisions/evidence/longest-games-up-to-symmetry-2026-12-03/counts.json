@@ -1,0 +1,997 @@
+{
+  "half": {
+    "source": "443117dacc17f82e",
+    "graph_sha256": "d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2",
+    "legal_starts": 175168,
+    "maximum_white_moves": 37,
+    "maximum_starts": 60,
+    "maximum_start_orbits": 8,
+    "start_orbits_by_size": {
+      "4": 1,
+      "8": 7
+    },
+    "named_starts_by_game_count": {
+      "65088": 8,
+      "347712": 16,
+      "927232": 8,
+      "1043136": 16,
+      "2318080": 4,
+      "4867968": 8
+    },
+    "named_games": 78408192,
+    "games_up_to_symmetry": 9801024,
+    "example_fen": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+    "games_from_example": 347712,
+    "examples": [
+      "1. Rh1 Kc2 2. Rb1 Kd2 3. Rb8 Kc3 4. Ka2 Kc4 5. Ka3 Kc5 6. Ka4 Kc6 7. Ka5 Kc7 8. Rb1 Kc6 9. Rb2 Kc5 10. Rc2+ Kd4 11. Kb5 Kd3 12. Rc8 Kd2 13. Kb4 Kd3 14. Rc7 Kd2 15. Kb3 Kd3 16. Rd7+ Ke4 17. Kc4 Ke5 18. Rd1 Ke6 19. Kc5 Ke5 20. Re1+ Kf4 21. Kd5 Kf3 22. Kd4 Kf2 23. Re8 Kf3 24. Re7 Kf2 25. Kd3 Kf3 26. Rf7+ Kg4 27. Ke4 Kg5 28. Rf1 Kg6 29. Ke5 Kg5 30. Rg1+ Kh4 31. Kf5 Kh3 32. Kf4 Kh2 33. Rg8 Kh1 34. Kf3 Kh2 35. Rg7 Kh1 36. Kf2 Kh2 37. Rh7#",
+      "1. Rh1 Kc3 2. Rb1 Kd2 3. Rb8 Kc3 4. Ka2 Kc4 5. Ka3 Kc5 6. Ka4 Kc6 7. Ka5 Kd7 8. Rb1 Kc6 9. Rb2 Kd5 10. Rc2 Kd4 11. Kb5 Ke3 12. Rc8 Kd4 13. Rc7 Kd3 14. Kb4 Ke4 15. Rd7 Ke5 16. Kc4 Kf6 17. Rd1 Ke7 18. Kc5 Ke6 19. Rd2 Kf5 20. Re2 Kf4 21. Kd5 Kg3 22. Re8 Kf4 23. Re7 Kf3 24. Kd4 Kg4 25. Rf7 Kg5 26. Ke4 Kh6 27. Rf1 Kg7 28. Ke5 Kg6 29. Rf2 Kh5 30. Rg2 Kh4 31. Kf5 Kh3 32. Rg8 Kh4 33. Rg7 Kh3 34. Kf4 Kh2 35. Kf3 Kh1 36. Kf2 Kh2 37. Rh7#"
+    ],
+    "start_classes": [
+      {
+        "squares": "a1 c1 b3",
+        "named_starts": 8,
+        "games_per_start": 347712,
+        "games_up_to_symmetry": 347712
+      },
+      {
+        "squares": "a1 e2 g3",
+        "named_starts": 8,
+        "games_per_start": 65088,
+        "games_up_to_symmetry": 65088
+      },
+      {
+        "squares": "a1 d3 c2",
+        "named_starts": 8,
+        "games_per_start": 927232,
+        "games_up_to_symmetry": 927232
+      },
+      {
+        "squares": "a1 e3 c2",
+        "named_starts": 8,
+        "games_per_start": 4867968,
+        "games_up_to_symmetry": 4867968
+      },
+      {
+        "squares": "a1 f3 c2",
+        "named_starts": 8,
+        "games_per_start": 1043136,
+        "games_up_to_symmetry": 1043136
+      },
+      {
+        "squares": "a1 g3 c2",
+        "named_starts": 8,
+        "games_per_start": 1043136,
+        "games_up_to_symmetry": 1043136
+      },
+      {
+        "squares": "a1 h3 c2",
+        "named_starts": 8,
+        "games_per_start": 347712,
+        "games_up_to_symmetry": 347712
+      },
+      {
+        "squares": "a1 d4 c3",
+        "named_starts": 4,
+        "games_per_start": 2318080,
+        "games_up_to_symmetry": 1159040
+      }
+    ]
+  },
+  "quarter": {
+    "source": "443117dacc17f82e",
+    "graph_sha256": "822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912",
+    "legal_starts": 175168,
+    "maximum_white_moves": 36,
+    "maximum_starts": 1096,
+    "maximum_start_orbits": 137,
+    "start_orbits_by_size": {
+      "8": 137
+    },
+    "named_starts_by_game_count": {
+      "25586280": 1096
+    },
+    "named_games": 28042562880,
+    "games_up_to_symmetry": 3505320360,
+    "example_fen": "7R/8/8/8/8/4k3/8/1K6 w - - 0 1",
+    "games_from_example": 25586280,
+    "examples": [
+      "1. Ra8 Kd2 2. Ra1 Kc3 3. Ra2 Kb3 4. Ka1 Kb4 5. Kb2 Kb5 6. Ra3 Kb4 7. Ka2 Kb5 8. Kb3 Kb6 9. Ra4 Kb5 10. Ka3 Kb6 11. Kb4 Kb7 12. Ra5 Kb6 13. Ka4 Kb7 14. Kb5 Kb8 15. Ra6 Kb7 16. Ka5 Kc7 17. Rb6 Kc8 18. Ka6 Kc7 19. Ka7 Kd7 20. Kb7 Kd8 21. Rc6 Kd7 22. Kb6 Ke7 23. Kc7 Ke8 24. Rd6 Ke7 25. Kc6 Kf7 26. Kd7 Kf8 27. Re6 Kf7 28. Kd6 Kg7 29. Ke7 Kg8 30. Rf6 Kg7 31. Ke6 Kh8 32. Rf7 Kg8 33. Kf6 Kh8 34. Kg6 Kg8 35. Rf6 Kh8 36. Rf8#",
+      "1. Ra8 Kd2 2. Ra1 Kc3 3. Ra2 Kb3 4. Ka1 Kc4 5. Rb2 Kd4 6. Kb1 Kc3 7. Kc1 Kc4 8. Kc2 Kd5 9. Rb3 Kc4 10. Kb2 Kd5 11. Rc3 Ke5 12. Kc2 Kd4 13. Kd2 Kd5 14. Kd3 Ke6 15. Rc4 Kd5 16. Kc3 Ke6 17. Rd4 Kf6 18. Kd3 Ke5 19. Ke3 Ke6 20. Ke4 Kf7 21. Rd5 Ke6 22. Kd4 Kf7 23. Re5 Kg7 24. Ke4 Kf6 25. Kf4 Kf7 26. Kf5 Kg8 27. Re6 Kf7 28. Ke5 Kg8 29. Rf6 Kh8 30. Kf5 Kg7 31. Kg5 Kh8 32. Rg6 Kh7 33. Kf6 Kh8 34. Kf7 Kh7 35. Rf6 Kh8 36. Rh6#"
+    ],
+    "start_classes": [
+      {
+        "squares": "b1 d3 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d3 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e3 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f3 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f3 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f3 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g3 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g3 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g3 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h3 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h3 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h3 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d4 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d4 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d4 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d4 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e4 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e4 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e4 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f4 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f4 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f4 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f4 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f4 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f4 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g4 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g4 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g4 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g4 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g4 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g4 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h4 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h4 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h4 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h4 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h4 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h4 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d5 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d5 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d5 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d5 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e5 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e5 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e5 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f5 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f5 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f5 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f5 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f5 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f5 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g5 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g5 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g5 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g5 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g5 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g5 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h5 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h5 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h5 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h5 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h5 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h5 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d6 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d6 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d6 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d6 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e6 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e6 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e6 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f6 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f6 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f6 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f6 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f6 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f6 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g6 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g6 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g6 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g6 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g6 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g6 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h6 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h6 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h6 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h6 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h6 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h6 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d7 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d7 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d7 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d7 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e7 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e7 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e7 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f7 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f7 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f7 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f7 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f7 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f7 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g7 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g7 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g7 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g7 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g7 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g7 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h7 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h7 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h7 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h7 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h7 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h7 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d8 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d8 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d8 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 d8 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e8 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e8 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 e8 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f8 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f8 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f8 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f8 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f8 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 f8 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g8 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g8 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g8 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g8 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g8 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 g8 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h8 d1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h8 e1",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h8 e2",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h8 c3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h8 d3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      },
+      {
+        "squares": "b1 h8 e3",
+        "named_starts": 8,
+        "games_per_start": 25586280,
+        "games_up_to_symmetry": 25586280
+      }
+    ]
+  },
+  "queen": {
+    "source": "443117dacc17f82e",
+    "graph_sha256": "b3e333c2d21738c2bf6622cbd18b204c6f88bfb272dac601f6485e71990c0ca4",
+    "legal_starts": 144508,
+    "maximum_white_moves": 31,
+    "maximum_starts": 56,
+    "maximum_start_orbits": 7,
+    "start_orbits_by_size": {
+      "8": 7
+    },
+    "named_starts_by_game_count": {
+      "5": 8,
+      "10": 8,
+      "25": 16,
+      "30": 8,
+      "35": 8,
+      "45": 8
+    },
+    "named_games": 1400,
+    "games_up_to_symmetry": 175,
+    "example_fen": "8/8/8/8/8/7Q/2k5/K7 w - - 0 1",
+    "games_from_example": 25,
+    "examples": [
+      "1. Qh1 Kd3 2. Qg2 Ke3 3. Kb1 Kf4 4. Qh3 Ke5 5. Qf3 Kd4 6. Qe2 Kc3 7. Ka1 Kd4 8. Qf3 Ke5 9. Qg4 Kf6 10. Qh5 Ke7 11. Qf5 Kd6 12. Qe4 Kc5 13. Qd3 Kb4 14. Qc2 Ka3 15. Kb1 Kb4 16. Qd3 Kc5 17. Qe4 Kd6 18. Qf5 Ke7 19. Qg6 Kd8 20. Qe6 Kc7 21. Qd5 Kb6 22. Qc4 Ka5 23. Qb3 Ka6 24. Qb4 Ka7 25. Qb5 Ka8 26. Kc2 Ka7 27. Kc3 Ka8 28. Kc4 Ka7 29. Kc5 Ka8 30. Kc6 Ka7 31. Qb7#",
+      "1. Qh8 Kd3 2. Qh2 Ke3 3. Qg2 Kf4 4. Qh3 Ke5 5. Qf3 Kd4 6. Qe2 Kc3 7. Kb1 Kd4 8. Qf3 Ke5 9. Qg4 Kf6 10. Qh5 Ke7 11. Qf5 Kd6 12. Qe4 Kc5 13. Qd3 Kb4 14. Qc2 Ka3 15. Kc1 Kb4 16. Qd3 Kc5 17. Qe4 Kd6 18. Qf5 Ke7 19. Qg6 Kd8 20. Qe6 Kc7 21. Qd5 Kc8 22. Qd6 Kb7 23. Qc5 Kb8 24. Qc6 Ka7 25. Qb5 Ka8 26. Kc2 Ka7 27. Kc3 Ka8 28. Kc4 Ka7 29. Kc5 Ka8 30. Kc6 Ka7 31. Qb7#"
+    ],
+    "start_classes": [
+      {
+        "squares": "a1 h3 c2",
+        "named_starts": 8,
+        "games_per_start": 25,
+        "games_up_to_symmetry": 25
+      },
+      {
+        "squares": "b1 a1 d2",
+        "named_starts": 8,
+        "games_per_start": 25,
+        "games_up_to_symmetry": 25
+      },
+      {
+        "squares": "b1 d7 c3",
+        "named_starts": 8,
+        "games_per_start": 5,
+        "games_up_to_symmetry": 5
+      },
+      {
+        "squares": "b1 d8 c3",
+        "named_starts": 8,
+        "games_per_start": 45,
+        "games_up_to_symmetry": 45
+      },
+      {
+        "squares": "c1 e7 d3",
+        "named_starts": 8,
+        "games_per_start": 10,
+        "games_up_to_symmetry": 10
+      },
+      {
+        "squares": "c1 e8 d3",
+        "named_starts": 8,
+        "games_per_start": 35,
+        "games_up_to_symmetry": 35
+      },
+      {
+        "squares": "d1 f8 e3",
+        "named_starts": 8,
+        "games_per_start": 30,
+        "games_up_to_symmetry": 30
+      }
+    ]
+  }
+}

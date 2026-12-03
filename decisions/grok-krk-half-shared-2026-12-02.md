@@ -181,9 +181,9 @@ program: every move is permitted and every rule label matches. While
 rebuilding, the coordinator also moved the first row of "Short entry cases"
 in the printable copy below its introduction, whose third line it overlapped
 before.
-[Companion](../docs/methods/illustrated/krk-half-board.md) ·
+[Companion](https://github.com/dlbbld/krk-and-kqk/blob/e54744832962f9fae8e297b599a1bd1a591e4b58/docs/methods/illustrated/krk-half-board.md) ·
 [New games](../docs/methods/examples) ·
-[Builder](../tools/build_illustrated_guides.py)
+[Builder](https://github.com/dlbbld/krk-and-kqk/blob/e54744832962f9fae8e297b599a1bd1a591e4b58/tools/build_illustrated_guides.py)
 
 ## Player burden
 

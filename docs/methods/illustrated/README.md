@@ -1,60 +1,21 @@
-# Method books and method examples
+# Method books
 
-Start with the method book to learn a method. Download the HTML file and open it in a browser. The method examples follow individual games, with a diagram and rule label for each White decision.
+Download a method book and open the HTML in a browser. Each book teaches the method with diagrams, a complete illustrated game and exercises with answers. To play through a technical example in a chess program, open an annotated PGN.
 
-| Method | Method book | Method examples | Method examples, PDF | Longest-defence PGN |
-| --- | --- | --- | --- | --- |
-| KRK half-board | [HTML](krk-half-board-method-book.html) | [Web page](krk-half-board.md) | [PDF](../../../output/pdf/krk-half-board-illustrated.pdf) | [37 moves](../examples/krk-half-illustrated-longest.pgn) |
-| KRK quarter-board | [HTML](krk-quarter-board-method-book.html) | [Web page](krk-quarter-board.md) | [PDF](../../../output/pdf/krk-quarter-board-illustrated.pdf) | [36 moves](../examples/krk-quarter-illustrated-longest.pgn) |
-| KQK Knight Follow | [HTML](kqk-knight-follow-method-book.html) | [Web page](kqk-knight-follow.md) | [PDF](../../../output/pdf/kqk-knight-follow-illustrated.pdf) | [31 moves](../examples/kqk-knight-follow-illustrated-longest.pgn) |
+| Method | Illustrated method book | Technical examples |
+| --- | --- | --- |
+| KRK half-board | [Read the book](krk-half-board-method-book.html) | [Instructions and examples](../krk-half-board-method.md#explanations) |
+| KRK quarter-board | [Read the book](krk-quarter-board-method-book.html) | [Instructions and examples](../krk-quarter-board-method.md#explanations) |
+| KQK Knight Follow | [Read the book](kqk-knight-follow-method-book.html) | [Instructions and examples](../kqk-knight-follow-method.md#explanations) |
 
-The 19-move half-board games start without a cage, visit two corners, and show all seven cage-play steps in [rank play](../examples/krk-half-method-book-game.pgn) and [file play](../examples/krk-half-method-book-file-game.pgn). The quarter-board games show the guarded rook shrinking the cage, both directly and with help from the king. In the Knight Follow walkthrough, the queen inverts from the first rank on move 5 and returns to knight distance on move 8.
-
-The walkthroughs select Black replies that illustrate the rules. Each longest-defence PGN gives a complete line attaining the maximum over all permitted White choices and legal Black replies. The [playing instructions](../../../README.md) define those choices. The [PGN collection](../examples/) includes additional examples.
-
-## Diagrams and captions
-
-White is at the bottom of each board. In a walkthrough, the orange arrow shows White's move and the thinner blue arrow shows Black's reply. A mating move has no reply arrow. Pale shading marks the cage. A green ring shows the approach or waiting target when the rule uses one. In quarter-board preparation, red rings mark the two cage lock squares. In Knight Follow, they mark the occupied queen cage lock square and the king support mating square. The short entry diagrams show the decision named in each caption.
-
-## Earlier editions
-
-The [half-board book in print](../../../output/pdf/krk-half-board-method-book.pdf) preserves an earlier edition. Use the HTML method books linked above for read-throughs. New method book PDFs are built only during release preparation.
-
-## Copy the longest-defence games
-
-Every longest-defence section contains a complete PGN block, including the
-`SetUp` and `FEN` headers for its starting position and the final result.
-The rule for each White move is a PGN comment, for example `{ 2.R4 }`.
-Copy the complete block, including its headers, into a chess program.
-The same text is printed in the PDF, and the fully annotated original PGN
-remains linked. The export checker parses both the Markdown block and the
-PDF's extracted copy text, comparing starting positions, moves and comments.
-
-## Rebuild the reading copies
-
-Use Python 3.11 or later. One tested package combination is:
-
-```text
-python -m pip install chess==1.11.2 reportlab==4.4.9 svglib==2.3.2
-python tools/build_illustrated_guides.py
-```
-
-To rebuild the method examples of only one method, add `--method` with its name, for example
-`--method krk-half-board` or `--method kqk-knight-follow`.
-
-The builder reads PGNs and the existing instruction titles. It generates the
-Markdown pages and vector SVG diagrams here, and the PDF reading copies
-under `output/pdf/`. It supplies no moves and changes no playing instruction.
-Edit move explanations in the PGN comments, keeping the `[%rule ...]` and
-`[%phase ...]` annotations; rebuilding keeps pictures and captions aligned.
+The [annotated game index](../examples/README.md) groups further examples by the decision you want to practise. To print the current book, open its HTML and choose **Print** or **Save as PDF**. The [half-board print edition](../../../output/pdf/krk-half-board-method-book.pdf) is an earlier edition. The project's print editions are generated from the HTML during release preparation.
 
 ## Check the examples against the current methods
 
 The focused checker independently replays chess legality, checks the final
 mate and draw history, and sends each move and rule label to the production
 controllers with their actual remembered state. It rejects a deliberately
-false rule annotation as a negative control. Its scope is the illustrated
-games.
+false rule annotation as a negative control.
 
 On Linux, or in Ubuntu through WSL on Windows:
 
@@ -66,11 +27,10 @@ python3 tools/checks/companion_walkthrough_features.py --controller target/wsl-t
 python3 tools/checks/half_companion_complete_games.py --controller target/wsl-tests/illustrated-game-moves --output target/half-complete-games.json
 python3 tools/checks/quarter_companion_construction.py --controller target/wsl-tests/illustrated-game-moves --output target/quarter-construction.json
 python3 tools/checks/knight_follow_complete_game.py --controller target/wsl-tests/illustrated-game-moves --output target/knight-follow-complete.json
-python3 tools/checks/longest_pgn_exports.py
 python3 tools/doc_gates.py
 ```
 
-Use `--method krk-half-board` with the illustrated-games checker to replay only the half-board games. The checker verifies the recorded game sources against their pinned commits and writes its result under `target/`.
+Use `--method krk-half-board` with the game checker to replay only the half-board games. The checker verifies the recorded game sources against their pinned commits and writes its result under `target/`.
 
 ## Check the method books against the current methods
 
@@ -105,11 +65,3 @@ and half-board graphs what the closing chapters “Why the method works” say,
 for example that no Follow move raises the cage total. The
 [check of 2026-11-28](../../../decisions/island-books-why-the-method-works-check-2026-11-28.md)
 gives its results.
-
-## Artwork credits
-
-Boards are generated with [python-chess](https://python-chess.readthedocs.io/en/latest/svg.html).
-The chess-piece artwork is by Colin M. L. Burnett. Python-chess documents the
-piece images as available under the GFDL, BSD and GPL licences. These credits
-apply to the third-party artwork and do not assign a licence to the project's
-methods or prose. Preserve the artwork credits in redistributed reading copies.

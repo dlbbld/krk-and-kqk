@@ -6,7 +6,7 @@ PUBLICATION. Submitting to arXiv, depositing on Zenodo or announcing the paper
 requires Daniel's explicit request for that action after the gate passes.
 
 The draft covers KRK half-board, KRK quarter-board and KQK Knight Follow.
-Each method has an illustrated companion. The article presents explicit
+Each method has an illustrated method book and annotated example games. The article presents explicit
 instructions for human play and verifies their mating guarantees for every
 legal White-to-move start in the stated domain.
 
@@ -33,7 +33,8 @@ in moves. Prescribed early mates remain part of the methods.
 | `main.tex` | The paper. `\todo{...}` marks every place still to complete. |
 | `references.bib` | Bibliography. Each entry records how far it has been checked. |
 | `generated/instructions-*.tex` | Appendix: the exact instruction excerpts, generated. |
-| `figures/*.pdf` | Diagrams rendered from the illustrated companions, generated. |
+| `figures/source/*.svg` | The 13 diagrams used by the paper. The chess-piece artwork is by Colin M. L. Burnett, as credited in the article. |
+| `figures/*.pdf` | Vector PDFs rendered from the SVG sources. |
 | `tools/instructions_to_tex.py` | Writes the appendix from the method documents. |
 | `tools/make_figures.py` | Renders the figures (svglib and reportlab; any platform). |
 | `tools/optimal_maxima.py` | Retrograde analysis of optimal play: KRK 16 and KQK 10 White moves at most. |

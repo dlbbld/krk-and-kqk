@@ -24,6 +24,7 @@ Measured data, frozen inputs and transcripts live in [evidence](evidence/). Reco
 
 ## Development history and working material
 
+- [How many games reach each method’s maximum?](longest-games-up-to-symmetry-2026-12-03.md) counts starting positions and complete games up to rotation and reflection.
 - [Full project decision log](development/project-decisions.md), [publication review history](development/publication-review-history.md) and [implementation verification history](development/implementation-verification-history.md)
 - [Earlier releases](../CHANGELOG.md), [axis-switch comparison](krk-half-switching-comparison.md) and [experimental drafts](drafts/)
 - [Potential improvements to the methods](experiments-not-adopted-2026-11-23-to-25.md), including the November 27 Follow and rook-preparation results and the earlier scan of free choices, and the [Grok high-level reviews of 2026-11-15 and 2026-11-17](grok-high-level-reviews-2026-11-15-to-17.md)

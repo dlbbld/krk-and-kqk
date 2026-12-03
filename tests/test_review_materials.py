@@ -113,24 +113,23 @@ class KrkHalfMaterial(unittest.TestCase):
     def setUpClass(cls):
         cls.packet = prepare.PACKETS[0]
         cls.method = (ROOT / 'docs/methods/krk-half-board-method.md').read_text(encoding='utf-8')
-        cls.companion = (ROOT / 'docs/methods/illustrated/krk-half-board.md').read_text(encoding='utf-8')
-        cls.images = {path.name: path.read_bytes()
-                      for path in (ROOT / 'docs/methods/illustrated/images/krk-half-board').iterdir()}
+        cls.companion = (ROOT / 'docs/methods/illustrated/krk-half-board-method-book.html').read_text(encoding='utf-8')
         cls.games = {path.name: path.read_bytes()
-                     for path in (ROOT / 'docs/methods/examples').glob('krk-half-illustrated-*')}
+                     for path in (ROOT / 'docs/methods/examples').glob('krk-half-*.pgn')
+                     if path.name.startswith(cls.packet.games) or f'examples/{path.name}' in cls.method}
 
-    def build(self, method=None, companion=None, images=None):
+    def build(self, method=None, companion=None):
         return prepare.packet_files(self.packet, method or self.method, companion or self.companion,
-                                    self.images if images is None else images, self.games)
+                                    self.games)
 
     def test_the_material_is_the_written_material_and_nothing_else(self):
         files = self.build()
-        text = {name for name in files if not name.endswith('.svg')}
-        self.assertEqual(text, {'method.md', 'companion/companion.md'}
+        self.assertEqual(set(files), {'method.md', prepare.BOOK_MEMBER}
                          | {'companion/games/' + name for name in self.games})
-        self.assertEqual({name for name in files if name.endswith('.svg')},
-                         {'companion/images/' + name for name in self.images
-                          if f'](images/krk-half-board/{name})' in self.companion})
+        self.assertIn(f']({prepare.BOOK_MEMBER}#chapter-rank-game)'.encode(), files['method.md'])
+        self.assertIn(b'](companion/games/krk-half-explanation-rank.pgn)', files['method.md'])
+        self.assertIn(b'href="../method.md#playing-instructions"', files[prepare.BOOK_MEMBER])
+        self.assertIn(b'figure[data-pos]', files[prepare.BOOK_MEMBER])
 
     def test_the_instructions_are_unchanged(self):
         def instructions(text):
@@ -153,13 +152,15 @@ class KrkHalfMaterial(unittest.TestCase):
 
     def test_every_link_stays_inside_the_material(self):
         files = self.build()
-        self.assertNotIn('](../../', files['method.md'].decode() + files['companion/companion.md'].decode())
+        self.assertNotIn('](../../', files['method.md'].decode())
         with self.assertRaises(ValueError):
-            self.build(images={})
+            self.build(companion=self.companion + '\n<img src="../other/board.svg">\n')
         with self.assertRaises(ValueError):
-            self.build(companion=self.companion + '\n![Elsewhere](../other/board.svg)\n')
+            self.build(companion=self.companion + '\n<a href="#no-such-board">Missing</a>\n')
         with self.assertRaises(ValueError):
             self.build(method=self.method.replace('](#trap-mate-in-rank-play-2r5)', '](#missing)', 1))
+        with self.assertRaises(ValueError):
+            self.build(method=self.method.replace('method-book.html#chapter-rank-game', 'method-book.html#absent'))
 
 
 class StageFourMaterial(unittest.TestCase):
@@ -169,13 +170,11 @@ class StageFourMaterial(unittest.TestCase):
     def sources(self, key):
         packet = next(p for p in prepare.PACKETS if p.key == key)
         method = next(m for m in prepare.METHODS if m.key == key)
-        return dict(
-            packet=packet, method_source=(ROOT / 'docs/methods' / method.source).read_text(encoding='utf-8'),
-            companion_source=(ROOT / f'docs/methods/illustrated/{packet.companion}.md').read_text(encoding='utf-8'),
-            images={path.name: path.read_bytes()
-                    for path in (ROOT / 'docs/methods/illustrated/images' / packet.companion).iterdir()},
-            games={path.name: path.read_bytes()
-                   for path in (ROOT / 'docs/methods/examples').glob(packet.games + '*')})
+        method_source = (ROOT / 'docs/methods' / method.source).read_text(encoding='utf-8')
+        book = (ROOT / f'docs/methods/illustrated/{packet.companion}-method-book.html').read_text(encoding='utf-8')
+        games = {p.name: p.read_bytes() for p in (ROOT / 'docs/methods/examples').glob('*.pgn')
+                 if p.name.startswith(packet.games) or f'examples/{p.name}' in method_source + book}
+        return dict(packet=packet, method_source=method_source, companion_source=book, games=games)
 
     def test_the_material_builds_with_the_longest_defence_and_without_request(self):
         for key in self.STARTS:
@@ -183,7 +182,9 @@ class StageFourMaterial(unittest.TestCase):
             files = prepare.packet_files(**source)
             self.assertNotIn('prompt.md', files, key)
             self.assertIn(f"companion/games/{source['packet'].games}longest.pgn", files, key)
-            self.assertIn('## The longest defence', files['companion/companion.md'].decode(), key)
+            self.assertIn(b'The playing instructions', files[prepare.BOOK_MEMBER], key)
+            self.assertNotIn(b'href="https://', files[prepare.BOOK_MEMBER], key)
+            self.assertNotIn(b'href="mailto:', files[prepare.BOOK_MEMBER], key)
 
     def test_no_figure_is_hidden_but_program_and_outside_links_are_refused(self):
         # The reviewer of stage four has its own measurement: a figure is not refused,
@@ -191,17 +192,20 @@ class StageFourMaterial(unittest.TestCase):
         for key, starts in self.STARTS.items():
             source = self.sources(key)
             shown = {**source, 'companion_source': source['companion_source'] + f'\nAll {starts} starts mate.\n'}
-            self.assertIn(starts.encode(), prepare.packet_files(**shown)['companion/companion.md'], key)
-            for addition in ('\nRun `krk_daniel --half`.\n', '\n![board](images/elsewhere/a.svg)\n'):
+            self.assertIn(starts.encode(), prepare.packet_files(**shown)[prepare.BOOK_MEMBER], key)
+            for addition in ('\nRun `krk_daniel --half`.\n', '\n<img src="images/elsewhere/a.svg">\n'):
                 with self.subTest(key=key, addition=addition), self.assertRaises(ValueError):
                     prepare.packet_files(**{**shown, 'companion_source': source['companion_source'] + addition})
 
-    def test_knight_follow_omits_retired_images(self):
+    def test_knight_follow_keeps_the_linked_games_offline(self):
         source = self.sources('kqk-knight-follow')
-        source['images']['retired.svg'] = b'<svg/>'
         files = prepare.packet_files(**source)
-        self.assertNotIn('companion/images/retired.svg', files)
-        self.assertIn('companion/images/kqk-knight-follow-illustrated-corner-mate-01.svg', files)
+        for name in ('kqk-knight-follow-illustrated-longest.pgn', 'kqk-knight-follow-island-book.pgn'):
+            self.assertIn(('href="games/' + name + '"').encode(), files[prepare.BOOK_MEMBER])
+            self.assertEqual(files['companion/games/' + name], source['games'][name])
+        del source['games']['kqk-knight-follow-island-book.pgn']
+        with self.assertRaisesRegex(ValueError, 'game outside the packet'):
+            prepare.packet_files(**source)
 
     def test_the_stage_four_request_names_no_measuring_work_and_keeps_the_review_frozen(self):
         request = (ROOT / 'docs/litmus/04-explanations-and-companion.md').read_text(encoding='utf-8')

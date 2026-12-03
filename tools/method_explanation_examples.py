@@ -13,43 +13,33 @@ usage: method_explanation_examples.py METHOD           print the two sections
        method_explanation_examples.py --check          compare both method documents with the examples
 """
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 
 import chess
-import chess.pgn
+from method_game_tables import EXAMPLES, game_table, longest_counts, position, rows
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = ROOT / 'docs/methods/examples'
 SPEC = json.loads((Path(__file__).with_suffix('.json')).read_text(encoding='utf-8'))
 PROGRAM = {'krk-quarter': ('krk_daniel', '--quarter'), 'kqk-knight-follow': ('kqk_daniel', '--knight-follow')}
 DOCUMENT = {'krk-quarter': 'docs/methods/krk-quarter-board-method.md',
             'kqk-knight-follow': 'docs/methods/kqk-knight-follow-method.md'}
-RULE = re.compile(r'\[%rule ([\w.()]+)\]')
-NAMES = {chess.KING: 'king', chess.QUEEN: 'queen', chess.ROOK: 'rook'}
 WORDS = ['zero', 'one', 'two', 'three', 'four', 'five']
 
 
 def program(method, command, fen=None):
     exe, flag = PROGRAM[method]
-    return subprocess.run([str(ROOT / 'target/release' / exe), flag, command], input=None if fen is None else fen + '\n',
+    binaries = Path(os.environ.get('METHOD_BINARY_DIR', ROOT / 'target/release'))
+    return subprocess.run([str(binaries / exe), flag, command], input=None if fen is None else fen + '\n',
                           capture_output=True, text=True, check=True).stdout.splitlines()
 
 
 def number(label):
     """'3.2(1) King to shrink target' and '3.2' both give '3.2'."""
     return re.sub(r'\(\d+\)$', '', label.split()[0])
-
-
-def position(board):
-    pieces = [(colour, kind) for colour, kind in ((chess.WHITE, chess.KING), (chess.WHITE, chess.QUEEN),
-                                                  (chess.WHITE, chess.ROOK), (chess.BLACK, chess.KING))
-              if board.pieces(kind, colour)]
-    return ', '.join(f"{'White' if colour else 'Black'} {NAMES[kind]} "
-                     f'{chess.square_name(next(iter(board.pieces(kind, colour)))).upper()}'
-                     for colour, kind in pieces) + '.'
 
 
 def choice(sans):
@@ -61,22 +51,7 @@ def choice(sans):
 
 def game_rows(name):
     """(start board, [(number, White move, rule tag, Black reply or '')])."""
-    game = chess.pgn.read_game((EXAMPLES / name).open(encoding='utf-8'))
-    assert game is not None and not game.errors, name
-    board, nodes, out = game.board(), list(game.mainline()), []
-    start = board.copy()
-    for index in range(0, len(nodes), 2):
-        tag = RULE.search(nodes[index].comment)
-        assert tag, (name, index // 2 + 1, 'no rule tag')
-        white = board.san(nodes[index].move)
-        board.push(nodes[index].move)
-        black = ''
-        if index + 1 < len(nodes):
-            black = board.san(nodes[index + 1].move)
-            board.push(nodes[index + 1].move)
-        out.append((index // 2 + 1, white, tag[1], black))
-    assert board.is_checkmate(), name
-    return start, out
+    return rows(EXAMPLES / name)
 
 
 def example(method, entry):
@@ -102,13 +77,9 @@ def example(method, entry):
     return '\n\n'.join([heading, position(board), f'[FEN "{board.fen()}"].', played])
 
 
-def table(method, entry, titles):
-    board, rows = game_rows(entry['file'])
-    out = [f"**{entry['heading']}, {len(rows)} White moves**", '', position(board), '', f'[FEN "{board.fen()}"].', '',
-           '| Move | White | Rule | Black |', '| --- | --- | --- | --- |']
-    out += [f'| {n} | {white} | {tag} {titles[tag]} | {black} |' for n, white, tag, black in rows]
-    out += ['', f"[Game file](examples/{entry['file']})"]
-    return '\n'.join(out)
+def table(entry, titles):
+    board, moves = game_rows(entry['file'])
+    return game_table(entry['heading'], entry['file'], board, moves, titles)
 
 
 def sections(method, document):
@@ -119,7 +90,8 @@ def sections(method, document):
         titles.setdefault(tag, title)
     phases = dict(re.findall(r'^### Phase (\w+): (.+)$', document[:document.index('## Explanations')], re.MULTILINE))
     out = ['### Complete games', '', spec['games_text'], '']
-    out += ['\n\n'.join(table(method, entry, titles) for entry in spec['games']), '']
+    out += ['\n\n'.join(table(entry, titles) for entry in spec['games']), '']
+    out += [longest_counts(method), '']
     out += ['### The rules in detail, with examples', '',
             'Each position gives the applicable rule, its FEN and every permitted first move.\n'
             'Where the rule is a manoeuvre, the example gives every move of the manoeuvre.\n'

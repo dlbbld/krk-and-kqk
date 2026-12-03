@@ -9,8 +9,8 @@ tools/review_checker.py on the frozen selector for stage two and
 tools/review_paired_compare.py against the author's graph for stage three.
 
 Stage four is optional and no part of the qualifying review: after stage
-three is frozen, the reviewer checks the explanations and the illustrated
-companion with its frozen selector.
+three is frozen, the reviewer checks the explanations and the method book
+with its frozen selector.
 """
 import argparse
 import json
@@ -229,14 +229,14 @@ def add_companion_stage(method_key, method, commit, instructions, files, manifes
     manifest['templates_sha256_lf'][STAGE_FOUR] = sha256(request.encode())
     material = committed_material(method_key, commit)
     written = packet_files(material['packet'], material['method'], material['companion'],
-                           material['images'], material['games'])
+                           material['games'])
     assert written['method.md'].count(instructions.split(b'## Definitions', 1)[1]) == 1, (
         'The method document of stage four must contain the reviewed instructions unchanged')
     files[STAGE_FOUR] = render(request, method)
     files['04-written-material.zip'] = archive_bytes(written)
     manifest['stage_four'] = {
-        'status': 'Optional check of the explanations and the companion; no part of the qualifying review.',
-        'source_paths': material['sources'], 'image_folder': material['image_folder'],
+        'status': 'Optional check of the explanations and the method book; no part of the qualifying review.',
+        'source_paths': material['sources'],
         'sources_sha256_lf': {name: sha256(blob(path).replace(b'\r\n', b'\n'))
                               for name, path in material['sources'].items()},
         'removed_sections': list(material['packet'].removed_sections),
