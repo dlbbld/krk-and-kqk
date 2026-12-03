@@ -61,8 +61,8 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KQK Knight Follow Method Book</h1>
 <p class="lead">This book shows how to checkmate a lone king with your king and queen. It serves as an illustrative companion to the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>.</p>
-<p>Those instructions define the method. A computer checked an implementation from every legal starting position with White to move and a fresh fifty-move count. It followed every move the method permits White and every legal Black reply. Every line ended in checkmate within 50 White moves.</p>
-<p>This is the first version. I have worked through the explanations, diagrams and exercises with the assistance of AI. I may revise the book later or leave it as it stands.</p>
+<p>Those instructions define the method. A computer checked an implementation from every legal starting position with White to move and a fresh fifty-move count. It followed every move the method permits White and every legal Black reply. Every line ended in checkmate within the fifty-move limit. Taking the longest game from each start gives a maximum of <strong>31</strong> and an average of <strong>14.38 White moves</strong>.</p>
+<p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
 <nav class="book-contents" aria-labelledby="contents-title">
 <h2 id="contents-title">Table of contents</h2>
 <ol>
@@ -398,7 +398,7 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <p>That leaves 3 × 3. Picture Qf3 with the cage pointing to h1. Black can stand only on g1 or h2. From g1 the only reply is …Kh2, when Qg4 locks the cage. From h2 the only reply is …Kg1, when Qe2 locks it. Our king can obstruct one lock. With our king on e1, for example, Qe2 would put it inside the cage. After a king wait Black must return to h2, and Qg4 locks the other side. A king close enough to obstruct the e-file cannot reach the strip g4–h4 in that one waiting move.</p>
 <p>The total can fall only so far. While it stays the same, Black can run only so far along a diagonal, even with one reversal. And at the smallest total the cage is already locked or the queen can lock it within two White moves. Once the queen holds the lock, Black has only two squares left. Our king walks to the support square and the queen gives mate.</p>
 <h3>Mate within fifty moves</h3>
-<p>We used a computer to play through all 144,508 legal starting positions with White to move, no castling rights and a fresh fifty-move count. Whenever the instructions gave White a choice, the computer tried each move. After each one it tried every legal reply for Black and followed each continuation to the end. Every line ended in checkmate. In the longest one, White gave mate on its <strong>31st move</strong>.</p>
+<p>We used a computer to play through all 144,508 legal starting positions with White to move, no castling rights and a fresh fifty-move count. Whenever the instructions gave White a choice, the computer tried each move. After each one it tried every legal reply for Black and followed each continuation to the end. Every line ended in checkmate. We counted the longest game from each starting position once. The maximum was <strong>31 White moves</strong> and the average was <strong>14.38 White moves</strong>.</p>
 <p><small>Chess-piece artwork by Colin M. L. Burnett, via python-chess, available under the GFDL, BSD and GPL licences.</small></p>
 <p>If you see a way to improve the method or make these instructions clearer, I&rsquo;d be glad to hear from you at <a href="mailto:daniel.baechli.chess@gmail.com">daniel.baechli.chess@gmail.com</a>.</p>
 </article>

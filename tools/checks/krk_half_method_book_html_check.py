@@ -92,6 +92,7 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'file-edge': {i: 'file' for i in range(1, 5)}, 'file-finish': {i: 'file' for i in range(1, 8)},
 }
 OLD = {('early-check', 1): 'rank', ('early-check', 7): 'rank'}
+PRACTICE_TOPICS = ('practice-start', 'practice-corner', 'practice-rank', 'practice-file')
 
 def boards(html):
     for page, (sid, body) in enumerate(re.findall(r'<section id="([\w-]+)"(.*?)</section>', html, re.S), 1):
@@ -101,7 +102,7 @@ def boards(html):
 def check_boards(html, cur, old):
     n_white = n_black = 0
     for page, sid, i, d in boards(html):
-        if sid in ('practice', 'practice-answers'):
+        if sid in PRACTICE_TOPICS:
             continue  # checked by exercise label, including boards without arrows
         wk, rook, bk = d['pos'].split()
         tag = '%s board %d (%s)' % (sid, i, d['pos'])
@@ -145,27 +146,62 @@ def check_boards(html, cur, old):
 
 
 class PracticeBoards(HTMLParser):
-    """Read labelled figures in the two practice sections, including nested elements."""
+    """Read the questions and their answer disclosures in topic order."""
     def __init__(self):
         super().__init__()
-        self.groups = {'practice': {}, 'practice-answers': {}}
-        self.sections = []
+        self.groups = {'Q': {}, 'A': {}}
+        self.in_practice = False
+        self.topic = None
+        self.topics = []
+        self.layout = collections.defaultdict(list)
+        self.intro_links = set()
+        self.ids = collections.Counter()
+        self.in_answers = False
+        self.grid_ancestry = []
+        self.heading = None
         self.figure = None
         self.capture = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == 'section':
-            group = attrs.get('id')
-            parent = self.sections[-1] if self.sections else None
-            self.sections.append(group if group in self.groups else parent)
-        if not self.sections or not self.sections[-1]:
+        element_id = attrs.get('id', '')
+        if element_id:
+            self.ids[element_id] += 1
+        if tag == 'article':
+            self.in_practice = element_id == 'practice'
+        if not self.in_practice:
+            if tag == 'a' and re.fullmatch(r'(?:exercise|answer)-[srf]\d+', element_id):
+                report(False, 'exercise number outside the practice chapter: ' + element_id)
             return
-        if tag == 'figure':
+        if tag == 'div':
+            self.grid_ancestry.append('grid' in attrs.get('class', '').split())
+        if tag == 'section':
+            self.topic = element_id
+            self.topics.append(self.topic)
+        if self.topic not in PRACTICE_TOPICS:
+            if tag == 'a' and not self.topics:
+                self.intro_links.add(attrs.get('href', ''))
+            if tag == 'figure':
+                report(False, 'practice board outside a numbered topic')
+            return
+        if tag == 'details':
+            self.in_answers = True
+            self.layout[self.topic].append(('details', element_id))
+        elif tag in ('h3', 'h4', 'summary'):
+            self.heading = (tag, [])
+        elif tag == 'figure':
+            side = 'A' if self.in_answers else 'Q'
+            if not any(self.grid_ancestry):
+                report(False, '%s: %s board outside its grid' % (self.topic, side))
+            layout = self.layout[self.topic]
+            if not layout or layout[-1] != (side, ''):
+                layout.append((side, ''))
             self.figure = {k[5:]: v for k, v in attrs.items() if k.startswith('data-')}
-            self.figure.update(title='', notation='', continuations=[])
+            self.figure.update(title='', notation='', continuations=[], links=[])
         elif self.figure is not None and tag == 'b' and not self.figure['title']:
             self.capture = ('b', 'title')
+        elif tag == 'a' and self.capture == ('b', 'title'):
+            self.figure['links'].append((element_id, attrs.get('href', '')))
         elif self.figure is not None and 'notation' in attrs.get('class', '').split():
             self.capture = (tag, 'notation')
         elif self.figure is not None and tag == 'span' and 'continuation' in attrs.get('class', '').split():
@@ -173,26 +209,54 @@ class PracticeBoards(HTMLParser):
             self.capture = (tag, 'continuations')
 
     def handle_data(self, text):
+        if self.heading:
+            self.heading[1].append(text)
         if self.capture and self.capture[1] == 'continuations':
             self.figure['continuations'][-1] += text
         elif self.capture:
             self.figure[self.capture[1]] += text
 
     def handle_endtag(self, tag):
+        if not self.in_practice:
+            return
+        if tag == 'div' and self.grid_ancestry:
+            self.grid_ancestry.pop()
+        if self.heading and tag == self.heading[0]:
+            self.layout[self.topic].append((tag, ''.join(self.heading[1]).strip()))
+            self.heading = None
         if self.capture and tag == self.capture[0]:
             self.capture = None
         if tag == 'figure' and self.figure is not None:
-            group = self.sections[-1]
-            items = self.groups[group]
-            prefix = 'Q' if group == 'practice' else 'A'
-            match = re.fullmatch(prefix + r'([1-4]\.[1-9]\d*)', self.figure['title'].strip())
+            side = 'A' if self.in_answers else 'Q'
+            items = self.groups[side]
+            number = PRACTICE_TOPICS.index(self.topic) + 1
+            match = re.fullmatch(rf'{side}({number}\.[1-9]\d*)', self.figure['title'].strip())
             if not match or match[1] in items:
-                report(False, '%s: missing or duplicate exercise label in %r' % (group, self.figure['title']))
+                report(False, '%s: misplaced, missing or duplicate exercise label %r' % (self.topic, self.figure['title']))
             else:
                 items[match[1]] = self.figure
             self.figure = None
-        if tag == 'section':
-            self.sections.pop()
+        if tag == 'details' and self.topic in PRACTICE_TOPICS:
+            self.layout[self.topic].append(('/details', ''))
+            self.in_answers = False
+        elif tag == 'section':
+            self.topic = None
+        elif tag == 'article':
+            self.in_practice = False
+
+    def check_layout(self):
+        report(self.ids['practice'] == 1 and tuple(self.topics) == PRACTICE_TOPICS,
+               'practice: topic sections in order: %s' % self.topics)
+        report(all('#' + t in self.intro_links and self.ids[t] == 1 for t in PRACTICE_TOPICS),
+               'practice: introductory links lead to the four topic sections')
+        for number, topic in enumerate(PRACTICE_TOPICS, 1):
+            layout = self.layout[topic]
+            title = layout[0][1] if layout else ''
+            details_id = 'practice-answers' if number == 1 else topic + '-answers'
+            expected = [('h3', title), ('h4', 'Questions'), ('Q', ''), ('details', details_id),
+                        ('summary', 'Answers · ' + title), ('A', ''), ('/details', '')]
+            report(layout == expected and title.startswith(f'{number}. ') and self.ids[details_id] == 1,
+                   '%s: numbered heading, questions, then matching answer disclosure' % topic)
 
 
 def practice_move_rules(graph, node, move):
@@ -237,7 +301,8 @@ def check_practice(html, graph):
     parser = PracticeBoards()
     parser.feed(html)
     parser.close()
-    questions, answers = parser.groups['practice'], parser.groups['practice-answers']
+    parser.check_layout()
+    questions, answers = parser.groups['Q'], parser.groups['A']
     for section, items in parser.groups.items():
         counts = collections.Counter(label.split('.')[0] for label in items)
         expected = [f'{topic}.{item}' for topic in ('1', '2', '3', '4') for item in range(1, counts[topic] + 1)]
@@ -250,6 +315,8 @@ def check_practice(html, graph):
             questions_by_placement[board(*q['pos'].split()).board_fen()].add(label)
         except (AssertionError, ValueError, KeyError, TypeError) as exc:
             report(False, '%s: invalid question position: %s' % (label, exc))
+    repeated = [sorted(labels) for labels in questions_by_placement.values() if len(labels) > 1]
+    report(not repeated, 'practice: duplicate question boards: %s' % repeated)
     overlaps = []
     coverage = collections.defaultdict(set)
     for label, q in questions.items():
@@ -258,6 +325,11 @@ def check_practice(html, graph):
         if label not in answers:
             continue
         a = answers[label]
+        links_ok = len(q['links']) == len(a['links']) == 1
+        if links_ok:
+            (qid, to_answer), (aid, to_question) = q['links'][0], a['links'][0]
+            links_ok = parser.ids[qid] == parser.ids[aid] == 1 and to_answer == '#' + aid and to_question == '#' + qid
+        report(links_ok, '%s: question and answer numbers link to each other' % label)
         same = q.get('pos') == a.get('pos') and q.get('turn', 'white') == a.get('turn', 'white') == 'white'
         report(same, '%s: question and answer show the same position with White to move' % label)
         kind = a.get('state')
