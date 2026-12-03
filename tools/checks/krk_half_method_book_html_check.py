@@ -6,9 +6,9 @@ chapter revision at 6b0e0ae0, which has sections and no page numbers, and to
 the edition at 6d10a0a7 (mean, and the 20-against-10 comparison). Every board with a
 White arrow is compared with the complete set of moves the program permits
 in that position and state; Black's replies are checked with python-chess.
-The four game scores are followed move by move: every White move must be
+The five game scores are followed move by move: every White move must be
 permitted. Black must play a longest defence from move 9 of the teaching
-games and throughout the two longest-defence scores. The
+games and throughout the current and earlier longest-defence scores. The
 boards and the score that show the earlier method are compared with the
 earlier method's own graph.
 Practice questions are paired with answers by exercise label. The answer's
@@ -184,7 +184,8 @@ class PracticeBoards(HTMLParser):
         if tag == 'figure' and self.figure is not None:
             group = self.sections[-1]
             items = self.groups[group]
-            match = re.match(r'^([SRF][1-9]\d*)(?:\s*·|$)', self.figure['title'].strip())
+            prefix = 'Q' if group == 'practice' else 'A'
+            match = re.fullmatch(prefix + r'([1-4]\.[1-9]\d*)', self.figure['title'].strip())
             if not match or match[1] in items:
                 report(False, '%s: missing or duplicate exercise label in %r' % (group, self.figure['title']))
             else:
@@ -237,6 +238,10 @@ def check_practice(html, graph):
     parser.feed(html)
     parser.close()
     questions, answers = parser.groups['practice'], parser.groups['practice-answers']
+    for section, items in parser.groups.items():
+        counts = collections.Counter(label.split('.')[0] for label in items)
+        expected = [f'{topic}.{item}' for topic in ('1', '2', '3', '4') for item in range(1, counts[topic] + 1)]
+        report(list(items) == expected, '%s: consecutive numbering in reading order' % section)
     report(questions.keys() == answers.keys(),
            'practice: each question has a matching answer; unmatched labels %s' % sorted(questions.keys() ^ answers.keys()))
     questions_by_placement = collections.defaultdict(set)
@@ -259,9 +264,14 @@ def check_practice(html, graph):
         if kind not in KIND and kind != 'start':
             report(False, '%s: unknown answer state %r' % (label, kind))
             continue
-        group = label[0]
-        axis = {'R': 'rank', 'F': 'file'}.get(group)
-        valid_state = kind.split('-')[0] == axis if axis else kind in ('start', 'none', 'choose', 'corner2', 'corner3')
+        topic = label.split('.')[0]
+        group = {'1': 'start', '2': 'corner', '3': 'rank', '4': 'file'}[topic]
+        if group in ('rank', 'file'):
+            valid_state = kind.split('-')[0] == group
+        elif group == 'corner':
+            valid_state = kind in ('start', 'corner2', 'corner3')
+        else:
+            valid_state = kind in ('start', 'none', 'choose')
         report(valid_state, '%s: declared state %s belongs to the exercise group' % (label, kind))
         try:
             wk, rook, bk = a['pos'].split()
@@ -300,17 +310,18 @@ def check_practice(html, graph):
             else:
                 coverage[group].update(rules)
                 report(True, '%s: printed continuation follows the method to checkmate' % label)
-        if group == 'S' and kind in ('start', 'choose') and all(graph['labels'][node, m].startswith('2.') for m in allowed):
+        if group == 'start' and kind in ('start', 'choose') and all(graph['labels'][node, m].startswith('2.') for m in allowed):
             axes = [axis for i, axis in enumerate(('file', 'rank'))
                     if min(wk[i], bk[i]) < rook[i] < max(wk[i], bk[i])]
             if axes:
-                coverage['S'].add(' and '.join(axes))
+                coverage[group].add(' and '.join(axes))
     report(not overlaps, 'practice: questions showing another question after a White move and Black reply: %s' % sorted(overlaps))
-    setup = {'1.1', '1.2', '1.3', '1.4', 'rank', 'file', 'file and rank'}
-    setup.update('0.%d(%d)' % (orientation, step) for orientation in (1, 2) for step in (1, 2, 3))
-    required = {'S': setup}
-    for axis in ('R', 'F'):
-        required[axis] = {'2.' + axis + step for step in ('1', '2', '3', '4 check', '4 mate', '5', '5(1)', '5(2)', '6', '7')}
+    required = {
+        'start': {'1.1', '1.2', '1.3', '1.4', 'rank', 'file', 'file and rank'},
+        'corner': {'0.%d(%d)' % (orientation, step) for orientation in (1, 2) for step in (1, 2, 3)},
+    }
+    for group, axis in (('rank', 'R'), ('file', 'F')):
+        required[group] = {'2.' + axis + step for step in ('1', '2', '3', '4 check', '4 mate', '5', '5(1)', '5(2)', '6', '7')}
     for group, rules in required.items():
         missing = sorted(rules - coverage[group])
         report(not missing, '%s exercises: missing cases %s' % (group, missing))
@@ -368,7 +379,8 @@ def main():
     print('\n== game scores')
     follow(cur, games['rank-pgn'], 'start', 'rank game', 19, longest_from=9)
     follow(cur, games['file-pgn'], 'start', 'file game', 19, longest_from=9)
-    follow(cur, games['pgn'], 'start', '37-move game', 37)
+    follow(cur, games['pgn'], 'start', '37-move rank game', 37)
+    follow(cur, games['longest-file-pgn'], 'start', '37-move file game', 37)
     if old: follow(old, games['old-pgn'], 'start', '47-move game (earlier method)', 47)
     for key in ('rank-pgn', 'file-pgn'):
         for move, reply, value, main in variations(cur, games[key], 'start', key):

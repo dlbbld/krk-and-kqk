@@ -37,12 +37,13 @@ class BookBoards(HTMLParser):
 
 
 class MethodBookTests(unittest.TestCase):
-    def test_four_copyable_games_and_the_teaching_main_lines(self):
+    def test_five_copyable_games_and_the_teaching_main_lines(self):
         book = BookBoards()
         book.feed((METHODS / "illustrated/krk-half-board-method-book.html").read_text(encoding="utf-8"))
         self.assertNotRegex(" ".join(book.text), r"\b2\.[RF][1-7]\b|\(rule [01]\.\d\)")
         games = {}
-        for key, plies in (("pgn", 73), ("old-pgn", 93), ("rank-pgn", 37), ("file-pgn", 37)):
+        for key, plies in (("pgn", 73), ("longest-file-pgn", 73), ("old-pgn", 93),
+                           ("rank-pgn", 37), ("file-pgn", 37)):
             game = chess.pgn.read_game(StringIO(book.scores[key]))
             self.assertFalse(game.errors)
             self.assertEqual(len(list(game.mainline_moves())), plies)
@@ -57,6 +58,11 @@ class MethodBookTests(unittest.TestCase):
                 self.assertLess(min(king_ranks), rook_rank)
                 self.assertLess(rook_rank, max(king_ranks))
         self.assertEqual(games["pgn"].board(), games["old-pgn"].board())
+        rank_game, file_game = games["pgn"], games["longest-file-pgn"]
+        for rank_node, file_node in zip([rank_game, *rank_game.mainline()],
+                                        [file_game, *file_game.mainline()], strict=True):
+            self.assertEqual(rank_node.board().transform(chess.flip_diagonal), file_node.board())
+            self.assertEqual(rank_node.comment, file_node.comment)
         for key, filename in (("rank-pgn", "krk-half-method-book-game.pgn"),
                               ("file-pgn", "krk-half-method-book-file-game.pgn")):
             self.assertEqual(book.scores[key].strip(), (METHODS / "examples" / filename).read_text(encoding="utf-8").strip())

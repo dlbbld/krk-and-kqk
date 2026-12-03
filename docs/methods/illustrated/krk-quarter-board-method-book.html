@@ -31,6 +31,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .chapter h4,#start .legend-title {font:600 18px/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .4em}
 .legend-icon {width:1.2em;height:1.2em;vertical-align:-.2em}
 .variation {display:block;margin-top:.4em}
+.exercise-number {display:block;width:fit-content;margin-bottom:1mm;font-size:15px;line-height:1.2}
+@media print {.exercise-number a {display:block;width:fit-content}}
 .branches {grid-template-columns:repeat(3,minmax(0,1fr))}
 .board-note {min-width:0;break-inside:avoid}
 .board-note .note {margin:.5em 0 0}
@@ -471,88 +473,94 @@ Ka7 19. Rc6 { Wait with the rook. } 19... Ka8 20. Ra6# { Mate on the edge. } 1-0
 <article class="chapter" aria-labelledby="chapter-test">
 <h2 id="chapter-test">Practice</h2>
 <div id="test"><p>White moves first on every board. Find all the moves the method permits. For a line with several moves, play Black’s replies on your board before you open the answers.</p></div>
-<section id="practice-corner"><h3>The corner start</h3>
+<section id="practice-corner"><h3>1. The corner start</h3>
+<h4>Questions</h4>
 <div class="grid">
-<figure data-pos="a3 d5 a1" data-turn="white"><figcaption><b>A</b>Can White finish the game on this move?</figcaption></figure>
-<figure data-pos="h6 g1 h8" data-turn="white"><figcaption><b>B</b>Play both sides to mate. Where does the rook go when it reaches the end of its waiting line?</figcaption></figure>
+<figure data-pos="a3 d5 a1" data-turn="white"><b class="exercise-number"><a id="q1-1" href="#a1-1" aria-label="Q1.1, go to answer A1.1">Q1.1</a></b><figcaption>Can White finish the game on this move?</figcaption></figure>
+<figure data-pos="h6 g1 h8" data-turn="white"><b class="exercise-number"><a id="q1-2" href="#a1-2" aria-label="Q1.2, go to answer A1.2">Q1.2</a></b><figcaption>Play both sides to mate. Where does the rook go when it reaches the end of its waiting line?</figcaption></figure>
 </div>
-<details id="answers"><summary>Answers · The corner start</summary>
+<details id="answers"><summary>Answers · 1. The corner start</summary>
 <div class="grid">
-<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><figcaption><b>A</b><span class="notation">Rd1#</span>The rook checks along rank 1. The king on a3 covers a2 and b2.</figcaption></figure>
-<figure data-pos="h6 g1 h8" data-turn="white" data-moves="g1f1"><figcaption><b>B</b><span class="notation">1.Rf1 Kg8 2.Rf2 Kh8 3.Rf8#</span>The kings face each other on the h-file. From f1 the rook cannot go any farther from rank 8, so it waits one square inward on f2. Both Black replies are forced.</figcaption></figure>
+<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><b class="exercise-number"><a id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a></b><figcaption><span class="notation">Rd1#</span>The rook checks along rank 1. The king on a3 covers a2 and b2.</figcaption></figure>
+<figure data-pos="h6 g1 h8" data-turn="white" data-moves="g1f1"><b class="exercise-number"><a id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a></b><figcaption><span class="notation">1.Rf1 Kg8 2.Rf2 Kh8 3.Rf8#</span>The kings face each other on the h-file. From f1 the rook cannot go any farther from rank 8, so it waits one square inward on f2. Both Black replies are forced.</figcaption></figure>
 </div></details>
 </section>
-<section id="practice-connect"><h3>Connect the rook</h3>
+<section id="practice-connect"><h3>2. Connect the rook</h3>
+<h4>Questions</h4>
 <div class="grid">
-<figure data-pos="d4 f3 e2" data-turn="white"><figcaption><b>C</b>Which moves both connect the rook and build a cage? Find every permitted move and explain why the third guarded square fails.</figcaption></figure>
-<figure data-pos="b1 h8 e3" data-turn="white"><figcaption><b>D</b>Find all the preparations. If you choose Ra8 and Black plays …Kd2, how can you connect?</figcaption></figure>
-<figure data-pos="c1 e3 a2" data-turn="white"><figcaption><b>E</b>Find all the preparations. Try Re2+ Ka1. Which instruction now takes priority, and how do you finish?</figcaption></figure>
+<figure data-pos="d4 f3 e2" data-turn="white"><b class="exercise-number"><a id="q2-1" href="#a2-1" aria-label="Q2.1, go to answer A2.1">Q2.1</a></b><figcaption>Which moves both connect the rook and build a cage? Find every permitted move and explain why the third guarded square fails.</figcaption></figure>
+<figure data-pos="b1 h8 e3" data-turn="white"><b class="exercise-number"><a id="q2-2" href="#a2-2" aria-label="Q2.2, go to answer A2.2">Q2.2</a></b><figcaption>Find all the preparations. If you choose Ra8 and Black plays …Kd2, how can you connect?</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white"><b class="exercise-number"><a id="q2-3" href="#a2-3" aria-label="Q2.3, go to answer A2.3">Q2.3</a></b><figcaption>Find all the preparations. Try Re2+ Ka1. Which instruction now takes priority, and how do you finish?</figcaption></figure>
 </div>
-<details><summary>Answers · Connect the rook</summary>
+<details><summary>Answers · 2. Connect the rook</summary>
 <div class="grid">
-<figure data-pos="d4 f3 e2" data-turn="white" data-moves="f3c3 f3d3"><figcaption><b>C</b><span class="notation">Rc3 or Rd3</span>Both moves leave the king guarding the rook and Black inside a cage towards h1. On e3 the rook would check along Black’s file, so Re3+ would leave Black outside any quarter cage.</figcaption></figure>
-<figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8b8 h8c8 h8h1 h8h2"><figcaption><b>D</b><span class="notation">Ra8, Rb8, Rc8, Rh1 or Rh2</span>After 1.Ra8 Kd2, either 2.Ra1 or 2.Ra2+ connects. On a1 the rook shares its king’s rank. On a2 it stands diagonally beside its king.</figcaption></figure>
-<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3c3 e3d3 e3e1 e3e2"><figcaption><b>E</b><span class="notation">Rc3, Rd3, Re1 or Re2+</span>After 1.Re2+ Ka1 the kings face each other along rank 1. The corner manoeuvre continues with 2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#.</figcaption></figure>
+<figure data-pos="d4 f3 e2" data-turn="white" data-moves="f3c3 f3d3"><b class="exercise-number"><a id="a2-1" href="#q2-1" aria-label="A2.1, return to question Q2.1">A2.1</a></b><figcaption><span class="notation">Rc3 or Rd3</span>Both moves leave the king guarding the rook and Black inside a cage towards h1. On e3 the rook would check along Black’s file, so Re3+ would leave Black outside any quarter cage.</figcaption></figure>
+<figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8b8 h8c8 h8h1 h8h2"><b class="exercise-number"><a id="a2-2" href="#q2-2" aria-label="A2.2, return to question Q2.2">A2.2</a></b><figcaption><span class="notation">Ra8, Rb8, Rc8, Rh1 or Rh2</span>After 1.Ra8 Kd2, either 2.Ra1 or 2.Ra2+ connects. On a1 the rook shares its king’s rank. On a2 it stands diagonally beside its king.</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3c3 e3d3 e3e1 e3e2"><b class="exercise-number"><a id="a2-3" href="#q2-3" aria-label="A2.3, return to question Q2.3">A2.3</a></b><figcaption><span class="notation">Rc3, Rd3, Re1 or Re2+</span>After 1.Re2+ Ka1 the kings face each other along rank 1. The corner manoeuvre continues with 2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#.</figcaption></figure>
 </div></details>
 </section>
-<section id="practice-build"><h3>Build a valid quarter cage</h3>
+<section id="practice-build"><h3>3. Build a valid quarter cage</h3>
+<h4>Questions</h4>
 <div class="grid">
-<figure data-pos="b3 b2 a1" data-turn="white"><figcaption><b>F</b>Black is in the corner again. Is this a corner start mate? What should White do with the two-by-two rectangle?</figcaption></figure>
-<figure data-pos="d5 d6 d2" data-turn="white"><figcaption><b>G</b>Can White build the cage immediately? Give every first move. If you choose Rc6 and Black plays …Ke2, finish building it.</figcaption></figure>
-<figure data-pos="b1 a1 d2" data-turn="white"><figcaption><b>H</b>Find the first move. After …Kc3, which job is already done, and what does White play?</figcaption></figure>
+<figure data-pos="b3 b2 a1" data-turn="white"><b class="exercise-number"><a id="q3-1" href="#a3-1" aria-label="Q3.1, go to answer A3.1">Q3.1</a></b><figcaption>Black is in the corner again. Is this a corner start mate? What should White do with the two-by-two rectangle?</figcaption></figure>
+<figure data-pos="d5 d6 d2" data-turn="white"><b class="exercise-number"><a id="q3-2" href="#a3-2" aria-label="Q3.2, go to answer A3.2">Q3.2</a></b><figcaption>Can White build the cage immediately? Give every first move. If you choose Rc6 and Black plays …Ke2, finish building it.</figcaption></figure>
+<figure data-pos="b1 a1 d2" data-turn="white"><b class="exercise-number"><a id="q3-3" href="#a3-3" aria-label="Q3.3, go to answer A3.3">Q3.3</a></b><figcaption>Find the first move. After …Kc3, which job is already done, and what does White play?</figcaption></figure>
 </div>
-<details><summary>Answers · Build a valid quarter cage</summary>
+<details><summary>Answers · 3. Build a valid quarter cage</summary>
 <div class="grid">
-<figure data-pos="b3 b2 a1" data-turn="white" data-moves="b2c2"><figcaption><b>F</b><span class="notation">Rc2</span>The kings are offset. Rc2 builds a three-by-two cage towards a1, with b1 available to Black. After …Kb1 both white pieces are already on their lock squares.</figcaption></figure>
-<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><figcaption><b>G</b><span class="notation">Rc6 or Re6</span>Step the rook off the shared file. After 1.Rc6 Ke2, play 2.Rc4. The king guards c4 from d5 and Black is inside the rectangle towards h1.</figcaption></figure>
-<figure data-pos="b1 a1 d2" data-turn="white" data-moves="a1a2"><figcaption><b>H</b><span class="notation">1.Ra2+ Kc3 2.Rb2</span>After …Kc3 the rook on a2 already encloses Black towards h8. Rb2 is the first shrink.</figcaption></figure>
+<figure data-pos="b3 b2 a1" data-turn="white" data-moves="b2c2"><b class="exercise-number"><a id="a3-1" href="#q3-1" aria-label="A3.1, return to question Q3.1">A3.1</a></b><figcaption><span class="notation">Rc2</span>The kings are offset. Rc2 builds a three-by-two cage towards a1, with b1 available to Black. After …Kb1 both white pieces are already on their lock squares.</figcaption></figure>
+<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><b class="exercise-number"><a id="a3-2" href="#q3-2" aria-label="A3.2, return to question Q3.2">A3.2</a></b><figcaption><span class="notation">Rc6 or Re6</span>Step the rook off the shared file. After 1.Rc6 Ke2, play 2.Rc4. The king guards c4 from d5 and Black is inside the rectangle towards h1.</figcaption></figure>
+<figure data-pos="b1 a1 d2" data-turn="white" data-moves="a1a2"><b class="exercise-number"><a id="a3-3" href="#q3-3" aria-label="A3.3, return to question Q3.3">A3.3</a></b><figcaption><span class="notation">1.Ra2+ Kc3 2.Rb2</span>After …Kc3 the rook on a2 already encloses Black towards h8. Rb2 is the first shrink.</figcaption></figure>
 </div></details>
 </section>
-<section id="practice-shrink"><h3>Approach the shrink targets and reduce the cage</h3>
+<section id="practice-shrink"><h3>4. Approach the shrink targets and reduce the cage</h3>
+<h4>Questions</h4>
 <div class="grid">
-<figure data-pos="e5 d4 g2" data-turn="white"><figcaption><b>I</b>Find the two king shrink targets. Compare the guarded rook cuts before choosing White’s move.</figcaption></figure>
-<figure data-pos="c4 d3 f1" data-turn="white"><figcaption><b>J</b>Name both targets and find both approaches. Try each against …Ke2. Then try each against …Kf2. Which piece moves next?</figcaption></figure>
-<figure data-pos="c5 c4 d3" data-turn="white"><figcaption><b>K</b>Which target is one step away? Play White’s move, then find White’s continuation after each legal Black reply.</figcaption></figure>
-<figure data-pos="d5 c4 d3" data-turn="white"><figcaption><b>L</b>Only our king has moved since the previous diagram. What changes? Try all Black replies again.</figcaption></figure>
-<figure data-pos="e3 d3 b4" data-turn="white"><figcaption><b>M</b>Choose White’s first move and name every legal Black reply. Does the rook’s destination depend on which reply Black chooses?</figcaption></figure>
-<figure data-pos="e5 d4 c5" data-turn="white"><figcaption><b>N</b>The kings face each other across a rank. After your first move, compare …Kb5 with …Kc6 and …Kb6. Which replies give the rook a direct cut?</figcaption></figure>
-<figure data-pos="d4 c4 d1" data-turn="white"><figcaption><b>O</b>Our king just stepped from c5 to d4, and Black replied …Kd1. Which move is due? Would …Ke1 or …Ke2 have changed it?</figcaption></figure>
+<figure data-pos="e5 d4 g2" data-turn="white"><b class="exercise-number"><a id="q4-1" href="#a4-1" aria-label="Q4.1, go to answer A4.1">Q4.1</a></b><figcaption>Find the two king shrink targets. Compare the guarded rook cuts before choosing White’s move.</figcaption></figure>
+<figure data-pos="c4 d3 f1" data-turn="white"><b class="exercise-number"><a id="q4-2" href="#a4-2" aria-label="Q4.2, go to answer A4.2">Q4.2</a></b><figcaption>Name both targets and find both approaches. Try each against …Ke2. Then try each against …Kf2. Which piece moves next?</figcaption></figure>
+<figure data-pos="c5 c4 d3" data-turn="white"><b class="exercise-number"><a id="q4-3" href="#a4-3" aria-label="Q4.3, go to answer A4.3">Q4.3</a></b><figcaption>Which target is one step away? Play White’s move, then find White’s continuation after each legal Black reply.</figcaption></figure>
+<figure data-pos="d5 c4 d3" data-turn="white"><b class="exercise-number"><a id="q4-4" href="#a4-4" aria-label="Q4.4, go to answer A4.4">Q4.4</a></b><figcaption>Only our king has moved since the previous diagram. What changes? Try all Black replies again.</figcaption></figure>
+<figure data-pos="e3 d3 b4" data-turn="white"><b class="exercise-number"><a id="q4-5" href="#a4-5" aria-label="Q4.5, go to answer A4.5">Q4.5</a></b><figcaption>Choose White’s first move and name every legal Black reply. Does the rook’s destination depend on which reply Black chooses?</figcaption></figure>
+<figure data-pos="e5 d4 c5" data-turn="white"><b class="exercise-number"><a id="q4-6" href="#a4-6" aria-label="Q4.6, go to answer A4.6">Q4.6</a></b><figcaption>The kings face each other across a rank. After your first move, compare …Kb5 with …Kc6 and …Kb6. Which replies give the rook a direct cut?</figcaption></figure>
+<figure data-pos="d4 c4 d1" data-turn="white"><b class="exercise-number"><a id="q4-7" href="#a4-7" aria-label="Q4.7, go to answer A4.7">Q4.7</a></b><figcaption>Our king just stepped from c5 to d4, and Black replied …Kd1. Which move is due? Would …Ke1 or …Ke2 have changed it?</figcaption></figure>
 </div>
-<details><summary>Answers · Approach the shrink targets and reduce the cage</summary>
+<details><summary>Answers · 4. Approach the shrink targets and reduce the cage</summary>
 <div class="grid">
-<figure data-pos="e5 d4 g2" data-turn="white" data-corner="h1" data-targets="e4 d3" data-moves="d4f4"><figcaption><b>I</b><span class="notation">Rf4</span>The targets are e4 and d3. Re4 would leave four files, while Rf4 leaves three. The king on e5 still guards f4, so take both files at once.</figcaption></figure>
-<figure data-pos="c4 d3 f1" data-turn="white" data-corner="h1" data-targets="e3 d2" data-moves="c4c3 c4d4"><figcaption><b>J</b><span class="notation">Kc3 or Kd4</span>The targets are e3 and d2, each two king steps away. After 1.Kc3 Ke2, take opposition with 2.Kc2. After 1.Kd4 Ke2, take it with 2.Ke4.<span class="variation">Against …Kf2 the choice matters differently. After 1.Kc3 Kf2, play 2.Kd2 onto the target. After 1.Kd4 Kf2, play 2.Re3 and shrink immediately.</span></figcaption></figure>
-<figure data-pos="c5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d5"><figcaption><b>K</b><span class="notation">Kd5</span>Black guards d4. Kd5 takes opposition. After …Ke3 or …Ke2, play Rd4. After …Kd2, play Kd4 instead. Then play Rc3 after any Black reply to complete the two-move shrink.</figcaption></figure>
-<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="d5c5"><figcaption><b>L</b><span class="notation">Kc5</span>The kings already face each other across d4. Kc5 breaks opposition and still guards c4. After …Ke3 or …Ke2, shrink with Rd4. After …Kd2, step onto d4 with the king, then play Rc3 after Black replies.</figcaption></figure>
-<figure data-pos="e3 d3 b4" data-turn="white" data-corner="a8" data-targets="c3 d4" data-moves="e3d4"><figcaption><b>M</b><span class="notation">Kd4</span>Our king reaches d4 on the rook’s file. After …Ka4, …Ka5 or …Kb5, play Rc3. The rook moves across one file because its king now guards c3.</figcaption></figure>
-<figure data-pos="e5 d4 c5" data-turn="white" data-corner="a8" data-targets="c4 d5" data-moves="e5e4"><figcaption><b>N</b><span class="notation">Ke4</span>Ke4 steps out of opposition and keeps d4 guarded. After …Kc6 or …Kb6, play Rd5. After …Kb5, play Kd5. Then Rc4 completes the shrink after any Black reply.</figcaption></figure>
-<figure data-pos="d4 c4 d1" data-turn="white" data-moves="c4c3"><figcaption><b>O</b><span class="notation">Rc3</span>Our king stands on the rook’s rank. Move the rook one square down its file. Rc3 completes the same manoeuvre after all three replies, with our king outside the new cage.</figcaption></figure>
+<figure data-pos="e5 d4 g2" data-turn="white" data-corner="h1" data-targets="e4 d3" data-moves="d4f4"><b class="exercise-number"><a id="a4-1" href="#q4-1" aria-label="A4.1, return to question Q4.1">A4.1</a></b><figcaption><span class="notation">Rf4</span>The targets are e4 and d3. Re4 would leave four files, while Rf4 leaves three. The king on e5 still guards f4, so take both files at once.</figcaption></figure>
+<figure data-pos="c4 d3 f1" data-turn="white" data-corner="h1" data-targets="e3 d2" data-moves="c4c3 c4d4"><b class="exercise-number"><a id="a4-2" href="#q4-2" aria-label="A4.2, return to question Q4.2">A4.2</a></b><figcaption><span class="notation">Kc3 or Kd4</span>The targets are e3 and d2, each two king steps away. After 1.Kc3 Ke2, take opposition with 2.Kc2. After 1.Kd4 Ke2, take it with 2.Ke4.<span class="variation">Against …Kf2 the choice matters differently. After 1.Kc3 Kf2, play 2.Kd2 onto the target. After 1.Kd4 Kf2, play 2.Re3 and shrink immediately.</span></figcaption></figure>
+<figure data-pos="c5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d5"><b class="exercise-number"><a id="a4-3" href="#q4-3" aria-label="A4.3, return to question Q4.3">A4.3</a></b><figcaption><span class="notation">Kd5</span>Black guards d4. Kd5 takes opposition. After …Ke3 or …Ke2, play Rd4. After …Kd2, play Kd4 instead. Then play Rc3 after any Black reply to complete the two-move shrink.</figcaption></figure>
+<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="d5c5"><b class="exercise-number"><a id="a4-4" href="#q4-4" aria-label="A4.4, return to question Q4.4">A4.4</a></b><figcaption><span class="notation">Kc5</span>The kings already face each other across d4. Kc5 breaks opposition and still guards c4. After …Ke3 or …Ke2, shrink with Rd4. After …Kd2, step onto d4 with the king, then play Rc3 after Black replies.</figcaption></figure>
+<figure data-pos="e3 d3 b4" data-turn="white" data-corner="a8" data-targets="c3 d4" data-moves="e3d4"><b class="exercise-number"><a id="a4-5" href="#q4-5" aria-label="A4.5, return to question Q4.5">A4.5</a></b><figcaption><span class="notation">Kd4</span>Our king reaches d4 on the rook’s file. After …Ka4, …Ka5 or …Kb5, play Rc3. The rook moves across one file because its king now guards c3.</figcaption></figure>
+<figure data-pos="e5 d4 c5" data-turn="white" data-corner="a8" data-targets="c4 d5" data-moves="e5e4"><b class="exercise-number"><a id="a4-6" href="#q4-6" aria-label="A4.6, return to question Q4.6">A4.6</a></b><figcaption><span class="notation">Ke4</span>Ke4 steps out of opposition and keeps d4 guarded. After …Kc6 or …Kb6, play Rd5. After …Kb5, play Kd5. Then Rc4 completes the shrink after any Black reply.</figcaption></figure>
+<figure data-pos="d4 c4 d1" data-turn="white" data-moves="c4c3"><b class="exercise-number"><a id="a4-7" href="#q4-7" aria-label="A4.7, return to question Q4.7">A4.7</a></b><figcaption><span class="notation">Rc3</span>Our king stands on the rook’s rank. Move the rook one square down its file. Rc3 completes the same manoeuvre after all three replies, with our king outside the new cage.</figcaption></figure>
 </div></details>
 </section>
-<section id="practice-target"><h3>From a one-line cage to the target cage</h3>
+<section id="practice-target"><h3>5. From a one-line cage to the target cage</h3>
+<h4>Questions</h4>
 <div class="grid">
-<figure data-pos="c3 d2 c1" data-turn="white"><figcaption><b>P</b>Find the two lock squares. Play both sides until White occupies them. Why must the king step away first?</figcaption></figure>
-<figure data-pos="a2 b2 c1" data-turn="white"><figcaption><b>Q</b>The cage points towards h1. Which king step leaves room to shrink? If Black replies …Kd1, use the opening.</figcaption></figure>
-<figure data-pos="f3 g4 h3" data-turn="white"><figcaption><b>R</b>Solve the same task on the h-file. Play through to the target cage and say which move places the last piece.</figcaption></figure>
+<figure data-pos="c3 d2 c1" data-turn="white"><b class="exercise-number"><a id="q5-1" href="#a5-1" aria-label="Q5.1, go to answer A5.1">Q5.1</a></b><figcaption>Find the two lock squares. Play both sides until White occupies them. Why must the king step away first?</figcaption></figure>
+<figure data-pos="a2 b2 c1" data-turn="white"><b class="exercise-number"><a id="q5-2" href="#a5-2" aria-label="Q5.2, go to answer A5.2">Q5.2</a></b><figcaption>The cage points towards h1. Which king step leaves room to shrink? If Black replies …Kd1, use the opening.</figcaption></figure>
+<figure data-pos="f3 g4 h3" data-turn="white"><b class="exercise-number"><a id="q5-3" href="#a5-3" aria-label="Q5.3, go to answer A5.3">Q5.3</a></b><figcaption>Solve the same task on the h-file. Play through to the target cage and say which move places the last piece.</figcaption></figure>
 </div>
-<details><summary>Answers · From a one-line cage to the target cage</summary>
+<details><summary>Answers · 5. From a one-line cage to the target cage</summary>
 <div class="grid">
-<figure data-pos="c3 d2 c1" data-turn="white" data-corner="a1" data-locks="c2 b3" data-moves="c3d3"><figcaption><b>P</b><span class="notation">1.Kd3 Kb1 2.Rc2 Ka1 3.Kc3 Kb1 4.Kb3</span>The lock squares are c2 for the rook and b3 for the king. Kd3 leaves opposition while guarding d2. After …Kb1 the rook can take c2. From d3 the king needs two steps to reach b3.</figcaption></figure>
-<figure data-pos="a2 b2 c1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="a2b3"><figcaption><b>Q</b><span class="notation">1.Kb3 Kd1 2.Rc2</span>The lock squares are f2 and g3. From the rook’s rank the king steps diagonally outside the cage. It now guards c2 for the rook.</figcaption></figure>
-<figure data-pos="f3 g4 h3" data-turn="white" data-corner="h1" data-locks="g3 f2" data-moves="f3f4"><figcaption><b>R</b><span class="notation">1.Kf4 Kh2 2.Rg3 Kh1 3.Kf3 Kh2 4.Kf2</span>The rook reaches g3 first. The king must approach along the f-file to reach f2. Those two squares stay fixed throughout.</figcaption></figure>
+<figure data-pos="c3 d2 c1" data-turn="white" data-corner="a1" data-locks="c2 b3" data-moves="c3d3"><b class="exercise-number"><a id="a5-1" href="#q5-1" aria-label="A5.1, return to question Q5.1">A5.1</a></b><figcaption><span class="notation">1.Kd3 Kb1 2.Rc2 Ka1 3.Kc3 Kb1 4.Kb3</span>The lock squares are c2 for the rook and b3 for the king. Kd3 leaves opposition while guarding d2. After …Kb1 the rook can take c2. From d3 the king needs two steps to reach b3.</figcaption></figure>
+<figure data-pos="a2 b2 c1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="a2b3"><b class="exercise-number"><a id="a5-2" href="#q5-2" aria-label="A5.2, return to question Q5.2">A5.2</a></b><figcaption><span class="notation">1.Kb3 Kd1 2.Rc2</span>The lock squares are f2 and g3. From the rook’s rank the king steps diagonally outside the cage. It now guards c2 for the rook.</figcaption></figure>
+<figure data-pos="f3 g4 h3" data-turn="white" data-corner="h1" data-locks="g3 f2" data-moves="f3f4"><b class="exercise-number"><a id="a5-3" href="#q5-3" aria-label="A5.3, return to question Q5.3">A5.3</a></b><figcaption><span class="notation">1.Kf4 Kh2 2.Rg3 Kh1 3.Kf3 Kh2 4.Kf2</span>The rook reaches g3 first. The king must approach along the f-file to reach f2. Those two squares stay fixed throughout.</figcaption></figure>
 </div></details>
 </section>
-<section id="practice-mate"><h3>Mate from the target cage</h3>
+<section id="practice-mate"><h3>6. Mate from the target cage</h3>
+<h4>Questions</h4>
 <div class="grid">
-<figure data-pos="g6 f7 g8" data-turn="white"><figcaption><b>S</b>Play both sides to mate on the eighth rank. How does the answer change if Black starts on h8?</figcaption></figure>
-<figure data-pos="c2 b3 a1" data-turn="white"><figcaption><b>T</b>Give mate on the a-file. Now move Black’s king to a2 and find the whole line from there.</figcaption></figure>
+<figure data-pos="g6 f7 g8" data-turn="white"><b class="exercise-number"><a id="q6-1" href="#a6-1" aria-label="Q6.1, go to answer A6.1">Q6.1</a></b><figcaption>Play both sides to mate on the eighth rank. How does the answer change if Black starts on h8?</figcaption></figure>
+<figure data-pos="c2 b3 a1" data-turn="white"><b class="exercise-number"><a id="q6-2" href="#a6-2" aria-label="Q6.2, go to answer A6.2">Q6.2</a></b><figcaption>Give mate on the a-file. Now move Black’s king to a2 and find the whole line from there.</figcaption></figure>
 </div>
-<details><summary>Answers · Mate from the target cage</summary>
+<details><summary>Answers · 6. Mate from the target cage</summary>
 <div class="grid">
-<figure data-pos="g6 f7 g8" data-turn="white" data-corner="h8" data-locks="f7 g6" data-moves="f7f6"><figcaption><b>S</b><span class="notation">1.Rf6 Kh8 2.Rf8#</span>With Black on g8, an immediate Rf8+ allows …Kxf8. Rf6 leaves Black only h8. If Black starts on h8, play Rf8# immediately.</figcaption></figure>
-<figure data-pos="g6 f8 h8" data-turn="mate" data-closed="g7 h7 g8 h8"><figcaption><b>S · Final position</b>Checkmate on the eighth rank.</figcaption></figure>
-<figure data-pos="c2 b3 a1" data-turn="white" data-corner="a1" data-locks="b3 c2" data-moves="b3a3"><figcaption><b>T</b><span class="notation">Ra3#</span>With Black on a2, wait with 1.Rc3. After the forced …Ka1, play 2.Ra3#. The king on c2 covers b1 and b2 in both finishes.</figcaption></figure>
-<figure data-pos="c2 a3 a1" data-turn="mate" data-closed="a1 a2 b1 b2"><figcaption><b>T · Final position</b>Checkmate on the a-file.</figcaption></figure>
+<figure data-pos="g6 f7 g8" data-turn="white" data-corner="h8" data-locks="f7 g6" data-moves="f7f6"><b class="exercise-number"><a id="a6-1" href="#q6-1" aria-label="A6.1, return to question Q6.1">A6.1</a></b><figcaption><span class="notation">1.Rf6 Kh8 2.Rf8#</span>With Black on g8, an immediate Rf8+ allows …Kxf8. Rf6 leaves Black only h8. If Black starts on h8, play Rf8# immediately.</figcaption></figure>
+<figure data-pos="g6 f8 h8" data-turn="mate" data-closed="g7 h7 g8 h8"><b class="exercise-number"><a href="#q6-1" aria-label="A6.1, return to question Q6.1">A6.1</a></b><figcaption><b>Final position</b>Checkmate on the eighth rank.</figcaption></figure>
+<figure data-pos="c2 b3 a1" data-turn="white" data-corner="a1" data-locks="b3 c2" data-moves="b3a3"><b class="exercise-number"><a id="a6-2" href="#q6-2" aria-label="A6.2, return to question Q6.2">A6.2</a></b><figcaption><span class="notation">Ra3#</span>With Black on a2, wait with 1.Rc3. After the forced …Ka1, play 2.Ra3#. The king on c2 covers b1 and b2 in both finishes.</figcaption></figure>
+<figure data-pos="c2 a3 a1" data-turn="mate" data-closed="a1 a2 b1 b2"><b class="exercise-number"><a href="#q6-2" aria-label="A6.2, return to question Q6.2">A6.2</a></b><figcaption><b>Final position</b>Checkmate on the a-file.</figcaption></figure>
 </div></details>
 </section>
 </article>
@@ -691,7 +699,7 @@ function makeBoard(figure) {
   for (const m of words(moves)) if (m !== chosen) arrow(svg,m,"white",Boolean(chosen));
   if (chosen) arrow(svg,chosen);
   for (const m of words(replies)) arrow(svg,m,"black");
-  figure.prepend(svg);
+  figure.insertBefore(svg, figure.querySelector("figcaption"));
 }
 document.querySelectorAll("figure[data-pos]").forEach(makeBoard);
 const openedForPrint = new Set();
