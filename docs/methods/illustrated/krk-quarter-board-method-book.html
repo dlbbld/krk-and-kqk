@@ -32,7 +32,10 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .legend-icon {width:1.2em;height:1.2em;vertical-align:-.2em}
 .variation {display:block;margin-top:.4em}
 .exercise-number {display:block;width:fit-content;margin-bottom:1mm;font-size:15px;line-height:1.2}
-@media print {.exercise-number a {display:block;width:fit-content}}
+@media print {
+  .exercise-number a {display:block;width:fit-content}
+  .chapter[aria-labelledby="chapter-test"] :is(h3,h4,summary) {break-after:avoid}
+}
 .branches {grid-template-columns:repeat(3,minmax(0,1fr))}
 .board-note {min-width:0;break-inside:avoid}
 .board-note .note {margin:.5em 0 0}
@@ -52,9 +55,9 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </style></head>
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KRK Quarter-Board Method Book</h1>
-<p class="lead">This book shows how to checkmate a lone king with your king and rook. It is an illustrated companion to the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">KRK quarter-board method instructions</a>.</p>
+<p class="lead">This book shows how to checkmate a lone king with your king and rook. It serves as an illustrative companion to the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">KRK quarter-board method instructions</a>.</p>
 <p>Those instructions define the method. A computer checked an implementation from every legal starting position with White to move, no castling rights and a fresh fifty-move count. It followed every move the method permits White and every legal Black reply. Every line ended in checkmate within 50 White moves.</p>
-<p>This is the first version of the guide. I have worked through the explanations, diagrams and exercises with the assistance of AI. I may revise the guide later or leave it as it stands.</p>
+<p>This is the first version. I have worked through the explanations, diagrams and exercises with the assistance of AI. I may revise the book later or leave it as it stands.</p>
 <nav class="book-contents" aria-labelledby="contents-title">
 <h2 id="contents-title">Table of contents</h2>
 <ol>
