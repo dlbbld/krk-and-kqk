@@ -121,9 +121,9 @@ pre {overflow-wrap:anywhere}
 </head><body>
 <section id="start"><header>Written by Daniel Bächli</header>
 <h1>The KRK Half-Board Method Book</h1>
-<p class="lead">This book gives you step-by-step playing instructions for checkmating a lone king with your king and rook.</p>
-<p>The instructions work from every legal starting position with White to move and no castling rights. Start with a fresh fifty-move count and follow the instructions. You will give mate within 50 White moves, whatever Black plays. The diagrams and worked games show how to play each stage and explain why the method works.</p>
-<p>This is the first version of a practical guide to playing the method at the board. I have worked through the explanations, diagrams and exercises with care. I may revise the guide later or leave it as it stands.</p>
+<p class="lead">This book shows how to checkmate a lone king with your king and rook. It is an illustrated companion to the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">KRK half-board method instructions</a>.</p>
+<p>Those instructions define the method. A computer checked an implementation from every legal starting position with White to move, no castling rights and a fresh fifty-move count. It followed every move the method permits White and every legal Black reply. Every line ended in checkmate within 50 White moves.</p>
+<p>This is the first version of the guide. I have worked through the explanations, diagrams and exercises with care to help you play the method at the board. I may revise the guide later or leave it as it stands.</p>
 <nav class="book-contents" aria-labelledby="contents-title">
 <h2 id="contents-title">Table of contents</h2>
 <ol>
@@ -438,7 +438,6 @@ pre {overflow-wrap:anywhere}
 <li><strong>Already there?</strong> Wait with the rook along the fence at the end farthest from Black, or one square inward if already there.</li>
 </ol>
 <aside class="why remember"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you miss a step</p><p>Outside a manoeuvre, you can read the playing instructions again from the beginning. If you have already chosen rank play or file play, keep that direction. During a manoeuvre, carry on with its next move. Finish the three rook moves of a rare corner start, or, if Black comes forward into the mate trap, play the rook’s waiting move and then give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></aside>
-<aside class="why remember"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · Using the playing instructions</p><p>You can play straight from this chapter. Use the illustrated lessons to practise a step, or look up its exact wording in the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">standalone KRK half-board instructions</a>.</p></aside>
 <div class="why"><svg class="bulb" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><p class="tip-title">How it works · How do we know the method gives mate?</p>
 <p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">formal KRK half-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after Black comes forward into the mate trap, the rook still owes its waiting move.</p>
 <p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
