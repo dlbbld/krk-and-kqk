@@ -35,6 +35,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .exercise-number {display:block;width:fit-content;margin-bottom:1mm;font-size:15px;line-height:1.2}
 @media print {
   .exercise-number a {display:block;width:fit-content}
+  #guide li {break-inside:avoid}
   .chapter[aria-labelledby="chapter-test"] :is(h3,h4,summary) {break-after:avoid}
   .chapter[aria-labelledby="chapter-play"] :is(h3,h4,h5), #guide :is(h3,h4) {break-after:avoid}
 }
@@ -269,63 +270,90 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </article>
 <article class="chapter" id="guide" aria-labelledby="chapter-guide">
 <h2 id="chapter-guide">The playing instructions</h2>
-<p>Start from any legal position with White to move and no castling rights. Check the five phases in order. Skip a phase if its work is already done. The phases go forward only. Steps can repeat within a phase. Within each phase, take the first action you can play. If it offers several moves, choose any one. Black replies after each White move. Once you begin a manoeuvre, finish its moves in order.</p>
-<p><strong>Look for the cage.</strong> Imagine a rectangle with the rook at one corner and a board corner at the other end of its diagonal. Include the rook’s rank and file in the rectangle. Black’s king must be inside it, off the rook’s rank and file, and our king must be outside it. This is a <em>valid quarter cage</em> unless it measures exactly two squares by two. Count all its squares when comparing sizes. Our king <em>guards</em> any square one king step away, including diagonally.</p>
-<h3>Phase 1 · Connect our king and rook</h3>
-<p>If our king already guards the rook, go straight to phase 2. Otherwise try these in order.</p>
+<p>Play White’s king and rook against Black’s lone king, from any legal position with White to move and no castling rights. For the fifty-move guarantee, start the count at zero. Begin with <a href="#guide-phase-1">Phase 1 · Connect our king and rook</a>. Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one.</p>
+<p>The phases go forward only. When a rule sends you to a phase, read its opening condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
+<p><strong>Look for the cage.</strong> Imagine a rectangle with the rook at one corner and a board corner at the other end of its diagonal. Include every square along the rectangle’s edges. Its board corner is the cage corner. Black’s king must be inside it, off the rook’s rank and file, and our king must be outside it. This is a <em>valid quarter cage</em> unless it measures exactly two squares by two. Count all its squares when comparing sizes. Our king <em>guards</em> any square next to it, including diagonally. Our king and rook are <em>connected</em> when our king guards the rook. Black’s king attacks every square next to it, including diagonally.</p>
+<h3 id="guide-phase-1">Phase 1 · Connect our king and rook</h3>
+<p>Enter this phase if our king and rook are unconnected. If our king already guards the rook, go straight to <a href="#guide-phase-2">Phase 2 · Build a valid quarter cage</a>.</p>
 <ol>
-<li>If Black’s king is in a corner and the kings face each other with one square between them, play the corner finish below.</li>
-<li>If the rook can move to a guarded square and make a valid quarter cage, do so. After Black replies, go to phase 3.</li>
-<li>If the rook can move to any square our king guards, do so. After Black replies, go to phase 2.</li>
-<li>Otherwise move the rook onto our king’s rank or a neighbouring rank, or onto our king’s file or a neighbouring file. Choose a square Black’s king does not attack. After Black replies, try phase 1 again, starting with the corner finish check.</li>
+<li id="guide-1-1"><strong>Check for the rare corner start.</strong> If Black’s king is in a corner and the kings face each other on the same rank or file with one square between them, play the <a href="#guide-corner">corner finish</a> through to mate.</li>
+<li id="guide-1-2"><strong>Connect and build a cage.</strong> If the rook can move to a square our king guards and make a valid quarter cage, do so. After Black replies, go to <a href="#guide-phase-3">Phase 3 · Shrink the cage to one line</a>.</li>
+<li id="guide-1-3"><strong>Connect the rook.</strong> If the rook can move to a square our king guards, do so. After Black replies, go to <a href="#guide-phase-2">Phase 2 · Build a valid quarter cage</a>.</li>
+<li id="guide-1-4"><strong>Prepare the connection.</strong> Move the rook onto our king’s rank or a neighbouring rank, or onto our king’s file or a neighbouring file. Choose a square Black’s king does not attack. After Black replies, start again at <a href="#guide-1-1">Check for the rare corner start</a> in phase 1.</li>
 </ol>
-<h4>Corner finish for phases 1 and 2</h4>
-<p>Keep our king still. Look at the line the two kings share.</p>
-<p><strong>Kings on the same file.</strong> If the rook is more than one file away from the kings’ file, move it onto Black’s rank for mate now. Otherwise play three rook moves:</p>
-<ol><li>Move to the c-file if the kings are on a, or to the f-file if they are on h.</li><li>After Black replies, move one square along the rook’s file away from Black’s rank. If that would take the rook off the board, move one square the other way.</li><li>After Black replies, move onto Black’s rank for mate.</li></ol>
-<p><strong>Kings on the same rank.</strong> If the rook is more than one rank away from the kings’ rank, move it onto Black’s file for mate now. Otherwise play three rook moves:</p>
-<ol><li>Move to rank 3 if the kings are on rank 1, or to rank 6 if they are on rank 8.</li><li>After Black replies, move one square along the rook’s rank away from Black’s file. If that would take the rook off the board, move one square the other way.</li><li>After Black replies, move onto Black’s file for mate.</li></ol>
-<h3>Phase 2 · Build a valid quarter cage</h3>
-<p>If there is already a valid quarter cage, go to phase 3. Otherwise try these in order.</p>
+<h4 id="guide-corner">Corner finish for phases 1 and 2</h4>
+<p>Keep our king still. Choose the instructions for the line the kings share.</p>
+<h5>Kings on the same file</h5>
+<ul><li><strong>Mate in one.</strong> If the rook is more than one file from the kings’ file, move it onto Black’s rank. This is checkmate.</li></ul>
+<p>If the rook is on the kings’ file or a neighbouring file, play these three rook moves in order.</p>
 <ol>
-<li>If Black’s king is in a corner and the kings face each other with one square between them, play the corner finish described above for phases 1 and 2.</li>
-<li>If the rook can move to a square our king guards and build a valid quarter cage, do so. After Black replies, go to phase 3.</li>
-<li>Otherwise move the rook to a square diagonally next to our king. After Black replies, go to phase 3 if there is a valid quarter cage. If there is none, try phase 2 again, starting with the corner finish check.</li>
+<li id="guide-corner-file-prepare"><strong>Prepare the rook’s waiting move.</strong> Move the rook to the c-file if the kings are on the a-file, or to the f-file if they are on the h-file. After Black replies, play <a href="#guide-corner-file-wait">Wait along the file</a>.</li>
+<li id="guide-corner-file-wait"><strong>Wait along the file.</strong> Move the rook one square along its file away from Black’s rank. If that would take it off the board, move one square the other way. After Black replies, play <a href="#guide-corner-file-mate">Mate on Black’s rank</a>.</li>
+<li id="guide-corner-file-mate"><strong>Mate on Black’s rank.</strong> Move the rook onto Black’s rank. This is checkmate.</li>
 </ol>
-<h3>Phase 3 · Shrink the cage to one line</h3>
-<p>When the rectangle covers just two ranks, Black has one rank to walk on. When it covers just two files, Black has one file to walk on. In either case go to phase 4. With a wider cage, try these in order.</p>
+<h5>Kings on the same rank</h5>
+<ul><li><strong>Mate in one.</strong> If the rook is more than one rank from the kings’ rank, move it onto Black’s file. This is checkmate.</li></ul>
+<p>If the rook is on the kings’ rank or a neighbouring rank, play these three rook moves in order.</p>
 <ol>
-<li><strong>Shrink with the rook.</strong> If a rook move to a square our king guards can make a smaller valid cage around the same corner, play the move that leaves the fewest squares.</li>
-<li><strong>Shrink with king and rook.</strong> From the rook, look one square towards the cage corner along its rank and one square towards the corner along its file. These are the two king shrink targets. If our king can step onto a target, do so. After Black replies, complete the manoeuvre. If our king now shares the rook’s rank, move the rook one square along its file towards Black’s rank. If our king shares the rook’s file, move the rook one square along its rank towards Black’s file.</li>
-<li><strong>Approach.</strong> If both targets are two king steps from our king (count diagonals), move our king along its rank onto the rook’s file, or along its file onto the rook’s rank. Either move is allowed.</li>
-<li><strong>Wait with the king.</strong> If the kings face each other on a rank or file with one square between them, they are in opposition. Make the king move that breaks opposition and keeps the rook guarded. Otherwise move our king into opposition.</li>
+<li id="guide-corner-rank-prepare"><strong>Prepare the rook’s waiting move.</strong> Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if they are on rank 8. After Black replies, play <a href="#guide-corner-rank-wait">Wait along the rank</a>.</li>
+<li id="guide-corner-rank-wait"><strong>Wait along the rank.</strong> Move the rook one square along its rank away from Black’s file. If that would take it off the board, move one square the other way. After Black replies, play <a href="#guide-corner-rank-mate">Mate on Black’s file</a>.</li>
+<li id="guide-corner-rank-mate"><strong>Mate on Black’s file.</strong> Move the rook onto Black’s file. This is checkmate.</li>
 </ol>
-<p>After either rook shrink, look at the cage immediately. If it has one line left for Black, go to phase 4 after Black replies. Otherwise try phase 3 again after the reply. After an approach or a king waiting move, try phase 3 again after Black replies.</p>
-<h3>Phase 4 · Build the target cage</h3>
-<p>From the cage corner, count two squares along one edge and one square in. Do the same along the other edge. These are the two squares a knight’s move from the corner. The one inside the rectangle is the <em>rook cage lock square</em>. The one outside is the <em>king cage lock square</em>. Keep these two squares for this phase. If both pieces already occupy their own lock squares, go straight to phase 5.</p>
-<p>For either type of cage, try these moves in order.</p>
+<h3 id="guide-phase-2">Phase 2 · Build a valid quarter cage</h3>
+<p>Enter this phase if there is no valid quarter cage. If one is already on the board, go to <a href="#guide-phase-3">Phase 3 · Shrink the cage to one line</a>.</p>
 <ol>
-<li><strong>Shrink the cage towards the rook’s lock.</strong> If the rook is off its lock and can make a smaller valid cage around the same corner on a square our king guards, play the rook move that leaves the fewest squares. After Black replies, try this rook move again, using the same locks.</li>
-<li><strong>Put our king on its lock.</strong> If the rook is on its lock and our king can step onto the king lock, do so. After Black replies, go to phase 5.</li>
+<li id="guide-2-1"><strong>Check for the rare corner start.</strong> If Black’s king is in a corner and the kings face each other on the same rank or file with one square between them, play the <a href="#guide-corner">corner finish</a> through to mate.</li>
+<li id="guide-2-2"><strong>Build a valid quarter cage.</strong> If the rook can move to a square our king guards and build a valid quarter cage, do so. After Black replies, go to <a href="#guide-phase-3">Phase 3 · Shrink the cage to one line</a>.</li>
+<li id="guide-2-3"><strong>Step the rook off the shared line.</strong> Move the rook to a square diagonally next to our king. After Black replies, look for a valid quarter cage. If one is on the board, go to <a href="#guide-phase-3">Phase 3 · Shrink the cage to one line</a>. Otherwise start again at <a href="#guide-2-1">Check for the rare corner start</a> in phase 2.</li>
 </ol>
-<p>If neither move works, use the list for Black’s remaining line. Play its first applicable king move, then return to “Bring the rook closer” after Black replies.</p>
+<h3 id="guide-phase-3">Phase 3 · Shrink the cage to one line</h3>
+<p>Enter this phase if Black still has more than one line to walk on. A cage covering just two ranks leaves Black one rank. A cage covering just two files leaves Black one file. If Black already has just one line, go to <a href="#guide-phase-4">Phase 4 · Build the target cage</a>.</p>
+<ol>
+<li id="guide-3-1"><strong>Shrink the cage with the rook.</strong> If a rook move to a square our king guards can make a smaller valid cage around the same corner, play the move that leaves the fewest squares. Immediately after the rook move, check whether the cage leaves Black one line. If it does, go to <a href="#guide-phase-4">Phase 4 · Build the target cage</a> after Black replies. Otherwise, after Black replies, start again at <a href="#guide-3-1">Shrink the cage with the rook</a>.</li>
+<li id="guide-3-2"><strong>Shrink the cage with king and rook.</strong> From the rook, look one square towards the cage corner along its rank and one square towards the corner along its file. These are the two king shrink targets. If our king can step onto a target, play these two moves in order.
+<ol type="a">
+<li id="guide-3-2-king"><strong>Step onto the shrink target.</strong> Move our king onto that target. After Black replies, play <a href="#guide-3-2-rook">Complete the shrink with the rook</a>.</li>
+<li id="guide-3-2-rook"><strong>Complete the shrink with the rook.</strong> If our king shares the rook’s rank, move the rook one square along its file towards Black’s rank. Otherwise move it one square along its rank towards Black’s file. Immediately after the rook move, check whether the cage leaves Black one line. If it does, go to <a href="#guide-phase-4">Phase 4 · Build the target cage</a> after Black replies. Otherwise, after Black replies, start again at <a href="#guide-3-1">Shrink the cage with the rook</a>.</li>
+</ol></li>
+<li id="guide-3-3"><strong>Approach a shrink target.</strong> If each target is exactly two king steps from our king on an empty board, counting diagonal steps, move our king along its rank onto the rook’s file, or along its file onto the rook’s rank. Either move is allowed. After Black replies, start again at <a href="#guide-3-1">Shrink the cage with the rook</a>.</li>
+<li id="guide-3-4"><strong>Wait with the king.</strong> If the kings face each other on a rank or file with one square between them, they are in opposition. Make the only king move that breaks opposition and keeps the rook guarded. Otherwise move our king into opposition. After Black replies, start again at <a href="#guide-3-1">Shrink the cage with the rook</a>.</li>
+</ol>
+<h3 id="guide-phase-4">Phase 4 · Build the target cage</h3>
+<p>From the cage corner, count two squares along one edge and one square in. Do the same along the other edge. These are the two squares a knight’s move from the corner. The one inside the rectangle is the <em>rook cage lock square</em>. The one outside is the <em>king cage lock square</em>. These two squares stay fixed for this phase. The <em>target cage</em> is the one-line cage with both white pieces on their own lock squares. If you already have it, go straight to <a href="#guide-phase-5">Phase 5 · Give mate from the target cage</a>. Otherwise enter this phase and use the list for Black’s remaining line.</p>
 <h4>Black has one rank left</h4>
 <ol>
-<li>If the kings face each other on a file with one square between them, move our king onto the rook’s file, keeping the rook guarded.</li>
-<li>If our king is on the king lock’s rank, step along that rank towards the lock.</li>
-<li>If our king is on the rook’s rank, step diagonally to the square outside the cage that guards the rook.</li>
-<li>Otherwise step along our king’s file onto the rook’s rank.</li>
+<li id="guide-4-r1"><strong>Shrink the cage towards the rook’s lock.</strong> If the rook is off its lock and can shrink the cage around the same corner on a square our king guards, play the rook move that leaves the fewest squares in a valid cage. After Black replies, start again at <a href="#guide-4-r1">Shrink the cage towards the rook’s lock</a>.</li>
+<li id="guide-4-r2"><strong>Put our king on its lock.</strong> If the rook is on its lock and our king can step onto its own lock, play that king move. After Black replies, start at <a href="#guide-5-r1">Mate along the rank</a> in phase 5.</li>
+<li id="guide-4-r3"><strong>Step back in opposition.</strong> If the kings share a file with one square between them, move our king onto the rook’s file, keeping the rook guarded. After Black replies, start again at <a href="#guide-4-r1">Shrink the cage towards the rook’s lock</a>.</li>
+<li id="guide-4-r4"><strong>Approach the king’s lock.</strong> If our king is on its lock’s rank, move one square along that rank towards the lock. Otherwise, if our king is on the rook’s rank, step diagonally to the square outside the cage that guards the rook. Otherwise, step one square along the king’s file onto the rook’s rank. After Black replies, start again at <a href="#guide-4-r1">Shrink the cage towards the rook’s lock</a>.</li>
 </ol>
 <h4>Black has one file left</h4>
 <ol>
-<li>If the kings face each other on a rank with one square between them, move our king onto the rook’s rank, keeping the rook guarded.</li>
-<li>If our king is on the king lock’s file, step along that file towards the lock.</li>
-<li>If our king is on the rook’s file, step diagonally to the square outside the cage that guards the rook.</li>
-<li>Otherwise step along our king’s rank onto the rook’s file.</li>
+<li id="guide-4-f1"><strong>Shrink the cage towards the rook’s lock.</strong> If the rook is off its lock and can shrink the cage around the same corner on a square our king guards, play the rook move that leaves the fewest squares in a valid cage. After Black replies, start again at <a href="#guide-4-f1">Shrink the cage towards the rook’s lock</a>.</li>
+<li id="guide-4-f2"><strong>Put our king on its lock.</strong> If the rook is on its lock and our king can step onto its own lock, play that king move. After Black replies, start at <a href="#guide-5-f1">Mate along the file</a> in phase 5.</li>
+<li id="guide-4-f3"><strong>Step back in opposition.</strong> If the kings share a rank with one square between them, move our king onto the rook’s rank, keeping the rook guarded. After Black replies, start again at <a href="#guide-4-f1">Shrink the cage towards the rook’s lock</a>.</li>
+<li id="guide-4-f4"><strong>Approach the king’s lock.</strong> If our king is on its lock’s file, move one square along that file towards the lock. Otherwise, if our king is on the rook’s file, step diagonally to the square outside the cage that guards the rook. Otherwise, step one square along the king’s rank onto the rook’s file. After Black replies, start again at <a href="#guide-4-f1">Shrink the cage towards the rook’s lock</a>.</li>
 </ol>
-<h3>Phase 5 · Give mate from the target cage</h3>
-<p><strong>Black has one rank left.</strong> If Black is in the cage corner, move the rook onto Black’s rank for mate. Otherwise wait with the rook: move it one square along its file to the square our king guards. After Black replies, move the rook onto Black’s rank for mate.</p>
-<p><strong>Black has one file left.</strong> If Black is in the cage corner, move the rook onto Black’s file for mate. Otherwise wait with the rook: move it one square along its rank to the square our king guards. After Black replies, move the rook onto Black’s file for mate.</p>
+<h3 id="guide-phase-5">Phase 5 · Give mate from the target cage</h3>
+<p>Enter this phase whenever you reach it. Follow the rules for Black’s remaining rank or file.</p>
+<h4>Black has one rank left</h4>
+<ol>
+<li id="guide-5-r1"><strong>Mate along the rank.</strong> If Black’s king is in the cage corner, move the rook onto Black’s rank. This is checkmate.</li>
+<li id="guide-5-r2"><strong>Wait with the rook, then mate.</strong> If Black’s king is beside the corner, play these two moves in order.
+<ol type="a">
+<li id="guide-5-r2-wait"><strong>Wait with the rook.</strong> Move the rook one square along its file to the square our king guards. After Black replies, play <a href="#guide-5-r2-mate">Mate after the rook waits</a>.</li>
+<li id="guide-5-r2-mate"><strong>Mate after the rook waits.</strong> Move the rook onto Black’s rank. This is checkmate.</li>
+</ol></li>
+</ol>
+<h4>Black has one file left</h4>
+<ol>
+<li id="guide-5-f1"><strong>Mate along the file.</strong> If Black’s king is in the cage corner, move the rook onto Black’s file. This is checkmate.</li>
+<li id="guide-5-f2"><strong>Wait with the rook, then mate.</strong> If Black’s king is beside the corner, play these two moves in order.
+<ol type="a">
+<li id="guide-5-f2-wait"><strong>Wait with the rook.</strong> Move the rook one square along its rank to the square our king guards. After Black replies, play <a href="#guide-5-f2-mate">Mate after the rook waits</a>.</li>
+<li id="guide-5-f2-mate"><strong>Mate after the rook waits.</strong> Move the rook onto Black’s file. This is checkmate.</li>
+</ol></li>
+</ol>
 <aside id="lose-your-place" class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move. Finish the rare corner start mate once you begin it. After the king steps onto a shrink target, complete the shrink with the rook. After the rook waits in the target cage, give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b>
 <p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">formal KRK quarter-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after the king steps onto a shrink target, the rook still owes the second move.</p>

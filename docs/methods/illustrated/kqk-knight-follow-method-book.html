@@ -242,11 +242,11 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 </section>
 </article>
 <article class="chapter" aria-labelledby="guide"><h2 id="guide">The playing instructions</h2>
-<p>Start from any legal position with White to move. Check the phases in order and skip any you do not need. The phases go forward only. A step may repeat after Black replies. Within each phase, play the first instruction that gives a move. If it offers several moves, choose any one.</p>
+<p>Play White’s king and queen against Black’s lone king, from any legal position with White to move. For the fifty-move guarantee, start the count at zero. Begin at phase 0. The phases go forward only. When a rule sends you to a phase, check its opening condition. When it names a step, start checking at that step. Check the rules in order. Play the first rule that gives a move, then follow its continuation. If that rule offers several moves, choose any one.</p>
 <h3>Phase 0 · Look for the corner mate</h3>
-<p>Before your first move only, look at Black’s king. If it stands in a corner, our king guards the square diagonally next to that corner and the queen can move there, move her there for mate. Otherwise go to <a href="#phase-build">phase 1</a>.</p>
+<ol><li><strong>Give the corner mate.</strong> Before your first move only, check whether Black’s king is in a corner. If it is, look at the square diagonally next to it. If our king is one king step from that square and the queen can move there, play that queen move for checkmate. In every other starting position, go to <a href="#phase-build">phase 1</a>.</li></ol>
 <h3 id="phase-build">Phase 1 · Build a valid quarter cage</h3>
-<p>Imagine a rectangle with the queen and a board corner at opposite ends of its diagonal. Include the queen’s rank and file. Black’s king must be inside the rectangle, off the queen’s rank and file, and our king must be outside the whole rectangle. For a <em>valid</em> cage, the queen must be neither diagonally next to the cage corner nor a knight’s move from it. A knight’s move is two squares in one direction and one across. A king guards or attacks the squares next to it, including diagonally.</p>
+<p>Imagine a rectangle with the queen and a board corner at opposite ends of its diagonal. Include the squares along its edges. Black’s king must be inside the rectangle, off the queen’s rank and file, and our king must be outside the whole rectangle. For a <em>valid quarter cage</em>, the queen must be neither diagonally next to the cage corner nor a knight’s move from it. Two squares are at <em>knight distance</em> if they are two squares apart in one direction and one across. A king guards or attacks the squares next to it, including diagonally.</p>
 <p>If there is already a valid cage, go straight to <a href="#phase-distance">phase 2</a>. Otherwise start at step 1 below.</p>
 <ol>
 <li id="build-cage-now"><strong>Build the cage.</strong> If the queen can build a valid quarter cage on a square our king guards or Black’s king does not attack, make any such move. After Black replies, go to <a href="#phase-distance">phase 2</a>.</li>
@@ -262,14 +262,18 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <li><strong>Move to an adjacent rank or file.</strong> Move the queen onto a rank next to Black’s rank or a file next to Black’s file, keeping a valid cage towards the same corner. She may move along such a line if already on it. Choose a square our king guards or Black’s king does not attack. After Black replies, if the queen is outside knight distance, return to <a href="#move-to-knight-distance">step 1 (Move to knight distance)</a>. If she is at knight distance, go to <a href="#phase-mate">phase 4</a> with a target cage or <a href="#phase-follow">phase 3</a> without one.</li>
 </ol>
 <h3 id="phase-follow">Phase 3 · Follow at knight distance until you reach the target cage</h3>
-<ol><li><strong>Black is in a corner.</strong> Move the queen to the reachable lock for Black’s corner. After Black replies, go to phase 4.</li>
-<li><strong>Invert from an edge.</strong> If the queen is at knight distance on rank 1 or 8, move her along her file to knight distance from Black. If she is at knight distance on file a or h instead, move her along her rank to knight distance. After Black replies, start again at the first step of phase 3.</li>
-<li><strong>Follow with the queen.</strong> If you can, move her to knight distance from Black, keeping a valid cage towards the same corner. Try this even if she is already at knight distance. Look at the cage as soon as you move her. If you have built the target cage, go to phase 4 after Black replies. Otherwise start again at the first step of phase 3 after the reply.</li>
-<li><strong>Wait with our king.</strong> Leave the queen where she is. Move our king to any legal square outside the cage. After Black replies, start again at the first step of phase 3.</li></ol>
-<h3 id="phase-mate">Phase 4 · Support and mate</h3>
-<p>Count diagonally inwards from the cage corner. The first square is the queen’s <em>mating square</em>. The second is our king’s <em>support mating square</em>. Start at step 1 below.</p>
+<p>If the target cage is already there, go to <a href="#phase-mate">phase 4</a>. Otherwise start at step 1 below.</p>
 <ol>
-<li id="mate-with-support"><strong>Give mate.</strong> If our king is on the support mating square, move the queen to the mating square. This is checkmate.</li>
+<li id="lock-blacks-corner"><strong>Lock Black’s corner.</strong> If Black’s king is in a corner, move the queen to the reachable lock square for that corner. After Black replies, start at <a href="#mate-with-support">phase 4, step 1 (Give mate)</a>.</li>
+<li><strong>Invert from an edge rank.</strong> If the queen is at knight distance on rank 1 or 8, move her along her file to knight distance from Black. After Black replies, return to <a href="#lock-blacks-corner">step 1 (Lock Black’s corner)</a>.</li>
+<li><strong>Invert from an edge file.</strong> If the queen is at knight distance on the a-file or h-file, move her along her rank to knight distance from Black. After Black replies, return to <a href="#lock-blacks-corner">step 1 (Lock Black’s corner)</a>.</li>
+<li><strong>Follow with the queen.</strong> If you can, move her to knight distance from Black, keeping a valid cage towards the same corner. Try this even if she is already at knight distance. As soon as you move her, check whether you have built the target cage. If so, after Black replies start at <a href="#mate-with-support">phase 4, step 1 (Give mate)</a>. Otherwise, after the reply return to <a href="#lock-blacks-corner">step 1 (Lock Black’s corner)</a>.</li>
+<li><strong>Wait with our king.</strong> Leave the queen where she is. Move our king to any legal square outside the cage. After Black replies, return to <a href="#lock-blacks-corner">step 1 (Lock Black’s corner)</a>.</li>
+</ol>
+<h3 id="phase-mate">Phase 4 · Support and mate</h3>
+<p>Enter this phase whenever you reach it. Start at step 1 below.</p>
+<ol>
+<li id="mate-with-support"><strong>Give mate.</strong> From the cage corner, count diagonally inwards. The first square is the queen’s <em>mating square</em>, and the second is our king’s <em>support mating square</em>. If our king is on that second square, move the queen to the first. This is checkmate.</li>
 <li><strong>Approach along a rank or file.</strong> If our king shares the support mating square’s rank or file, take one king step towards it along that line. After Black replies, return to <a href="#mate-with-support">step 1 (Give mate)</a>.</li>
 <li><strong>Walk around the queen.</strong> If our king stands on the edge diagonally next to the queen, move the king one square straight off that edge. After Black replies, return to <a href="#mate-with-support">step 1 (Give mate)</a>.</li>
 <li><strong>Approach diagonally.</strong> Move our king one square diagonally, closer to both the rank and the file of the support mating square. After Black replies, return to <a href="#mate-with-support">step 1 (Give mate)</a>.</li>

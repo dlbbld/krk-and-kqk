@@ -11,6 +11,12 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Rule continuations in the method books, 2026-12-03
+
+Daniel chose an explicit continuation for every rule in all three method books, including the separate rank-play and file-play instructions. A player looking up a single rule should be able to play the move and see where to continue. A short bold green label gives the action. The rule then names the next phase, numbered step or prescribed move for each outcome, or says that the move gives checkmate. Sending the player to a phase calls for its entry check. Sending the player to a step starts there directly.
+
+The playing instructions in each book are a self-contained excerpt for use at the board. They give the moves, conditions and order for each procedure, including the direct and multi-step cage builds. Other chapters explain these instructions and illustrate them. A reader can use the excerpt on its own.
+
 ## Method instructions, books and annotated games, 2026-12-03
 
 Daniel retired the separate illustrated Markdown companions and their PDF editions for all three methods. Each method has two reader documents. Its playing instructions define the procedure. Their explanations give a short phase overview, an annotated game chosen for rule coverage, a rare corner start, a longest defence and a reference example for each rule. The method book teaches the player with diagrams and links to the technical instructions. The explanations point directly to the illustrated game in the book.
