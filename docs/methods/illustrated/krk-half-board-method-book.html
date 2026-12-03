@@ -144,6 +144,7 @@ pre {overflow-wrap:anywhere}
 <li><a href="#practice">Questions</a></li>
 <li><a href="#practice-answers">Answers</a></li>
 </ol></li>
+<li><a href="#rank-reference">Appendix · The seven cage-play steps in rank play</a></li>
 <li><a href="#file-reference">Appendix · The seven cage-play steps in file play</a></li>
 <li><a href="#chapter-comparison">A longest defense</a></li>
 <li><a href="#why-the-method-works">Why the method works</a></li>
@@ -231,7 +232,7 @@ pre {overflow-wrap:anywhere}
 <h4 id="why-keep-direction">Why keep the same direction?</h4>
 <p>White has a rank cage. The rook on g3 separates the kings along the third rank. Here White could also play Rb3 to build a file cage. How much difference would switching make?</p>
 <div class="grid">
-<figure data-pos="c2 g3 a4" data-cage="rank" data-fence><figcaption><b>The starting position</b><span class="notation">White to move · Kc2 and Rg3 against Ka4</span>The method keeps the rank fence and plays <strong>1.Rg4+</strong>. Following the <a href="#reference">rank-play instructions</a>, White mates in at most <strong>20 White moves</strong>, including Rg4+.</figcaption></figure>
+<figure data-pos="c2 g3 a4" data-cage="rank" data-fence><figcaption><b>The starting position</b><span class="notation">White to move · Kc2 and Rg3 against Ka4</span>The method keeps the rank fence and plays <strong>1.Rg4+</strong>. Following the <a href="#rank-reference">rank-play instructions</a>, White mates in at most <strong>20 White moves</strong>, including Rg4+.</figcaption></figure>
 <figure data-pos="c2 b3 a4" data-turn="black" data-cage="file" data-fence data-exits="a5"><figcaption><b>After switching to a file cage</b><span class="notation">After 1.Rb3 · Black to move</span>The rook now holds the b-file. Black’s only reply is …Ka5. Following the <a href="#file-reference">file-play instructions</a> from there, White mates in at most <strong>10 White moves</strong>, including Rb3.</figcaption></figure>
 </div>
 <p>Switching cuts the longest game in half here. The method keeps the same direction because it is easier to play that way. Once you have chosen a fence, you can concentrate on shrinking the cage in that direction without comparing two possible fences on every turn.</p>
@@ -266,7 +267,7 @@ pre {overflow-wrap:anywhere}
 </article>
 <article class="chapter" aria-labelledby="chapter-rank-play">
 <h2 id="chapter-rank-play">Rank play</h2>
-<p>You have a rank cage. The rook’s rank is the fence you have chosen to keep. After each Black reply, look for the first move that applies in the <a href="#reference">playing instructions</a>. If you have begun the trap mate, finish its prescribed moves.</p>
+<p>You have a rank cage. The rook’s rank is the fence you have chosen to keep. After each Black reply, look for the first move that applies in the <a href="#rank-reference">seven steps of rank play</a>. If you have begun the trap mate, finish its prescribed moves.</p>
 <h3 id="rook-moves">Rook moves</h3>
 <p>First look for room to tighten. If the rook cannot tighten directly, check whether it needs to move to the far edge. Then look for the two rook checks, in the order shown below.</p>
 <section id="rook"><h4>Can the rook take more room?</h4>
@@ -373,7 +374,7 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="c3 h5 c6" data-cage="rank" data-approach="d4" data-moves="c3d4"><figcaption><b>Walk diagonally</b><span class="notation">(Kd4)</span>From c3 both coordinates need to change. One diagonal step brings both closer. Here it reaches d4.</figcaption></figure>
 <figure data-pos="d4 h5 c6" data-cage="rank" data-approach="d4" data-moves="h5g5"><figcaption><b>Wait on the king approach square</b><span class="notation">(Rg5)</span>Our king already occupies d4. Leave it there and pass the move to Black with the rook. Wait at the edge farthest from Black, or one square inward if the rook is already there. Here it goes from h5 to g5.</figcaption></figure>
 </div>
-<p>After every Black move, look at the new position. First check the <a href="#reference">rook actions in their usual order</a>. An attack on the rook, for example, can mean the rook must move away before the king can approach. If Black stays on the rank next to the fence and it is the king’s turn to approach, find the king approach square again from Black’s new square.</p>
+<p>After every Black move, look at the new position. First check the <a href="#rank-reference">rook actions in their usual order</a>. An attack on the rook, for example, can mean the rook must move away before the king can approach. If Black stays on the rank next to the fence and it is the king’s turn to approach, find the king approach square again from Black’s new square.</p>
 <div class="grid">
 <figure data-pos="e4 h5 b6" data-cage="rank" data-approach="c4" data-moves="e4d4"><figcaption><b>Find the king approach square again</b><span class="notation">Kd4</span>Black is now on b6. From b6 the L crosses the fence to b4 and turns towards the centre to c4. Our king starts on e4 and takes one step to d4. Look at Black’s next move before deciding on a second step.</figcaption></figure>
 </div>
@@ -416,13 +417,14 @@ pre {overflow-wrap:anywhere}
 </article>
 <article class="chapter" id="reference" aria-labelledby="chapter-instructions">
 <h2 id="chapter-instructions">The playing instructions</h2>
+<p>These are the combined instructions for rank and file play. Once you have chosen a direction, you can follow the seven cage-play steps in the <a href="#rank-reference">rank-play appendix</a> or the <a href="#file-reference">file-play appendix</a>.</p>
 <p>Start here from any legal position with White to move and no castling rights.</p>
 <p><strong>Before your first move, check for the <a href="#zero">rare corner start</a>.</strong> Black’s king must be in a corner, with the kings facing each other on a rank or file with one square between them. Look where the rook stands:</p>
 <ul><li><strong>Kings on the same file, rook on the neighbouring file.</strong> Move the rook to the c-file if the kings are on a, or the f-file if they are on h. After Black replies, move the rook one square along its file away from Black’s rank. If that would take it off the board, move one square the other way. After Black replies, move the rook onto Black’s rank for mate.</li>
 <li><strong>Kings on the same rank, rook on the neighbouring rank.</strong> Move the rook to rank 3 if the kings are on rank 1, or rank 6 if they are on rank 8. After Black replies, move the rook one square along its rank away from Black’s file. If that would take it off the board, move one square the other way. After Black replies, move the rook onto Black’s file for mate.</li></ul>
 <p>In every other start, look for a rook rank or file that separates the kings. When the kings stand on opposite sides of the rook’s rank, you have a rank cage. When they stand on opposite sides of its file, you have a file cage.</p>
 <p><strong>If there is no cage, build one.</strong> Try the <a href="#build">direct cage build</a>. Make the smallest rank cage or smallest file cage you can on an unattacked square or one your king guards. Either direction is allowed if both can be built. If the direct cage build is blocked, use the <a href="#multi-step">multi-step cage build</a>. If the rook is off the edge, move it to any edge square Black’s king does not attack. Otherwise go to an unattacked corner if outside a corner, or another unattacked corner if already in one. After every preparation and Black reply, try the direct cage build again.</p>
-<p><strong>If there is a cage, choose once.</strong> Once you have checked for the rare corner start, or after Black replies to the build, play in the only cage direction present, or choose either if both exist. Keep it. In the list below, the <em>fence</em> is the rook’s rank in rank play, its file in file play. Sliding along it leaves its depth unchanged. For file play you can also use <a href="#file-reference">the seven steps written for a vertical fence</a>.</p>
+<p><strong>If there is a cage, choose once.</strong> Once you have checked for the rare corner start, or after Black replies to the build, play in the only cage direction present, or choose either if both exist. Keep it. In the list below, the <em>fence</em> is the rook’s rank in rank play, its file in file play. Sliding along it leaves its depth unchanged.</p>
 <p>On each turn use the <strong>first action that applies</strong>. After Black replies, start again at 1 in the same direction, unless you are completing a prescribed finish.</p>
 <ol>
 <li><strong>Tighten directly.</strong> Move the rook towards Black as far as the fence can advance to an unattacked square while still separating the kings.</li>
@@ -445,7 +447,7 @@ pre {overflow-wrap:anywhere}
 <article class="chapter" aria-labelledby="chapter-rank-game">
 <h2 id="chapter-rank-game">A complete game with rank play</h2>
 <section id="game"><h3>Build the first rank cage</h3>
-<p>White has <strong>Kc3 and Rc2</strong> against <strong>Kb5</strong>. About half of all legal starts already have a cage. In most of the rest the rook can build one immediately. This game shows the <a href="#multi-step">longer route</a>: the rook goes to the edge, visits two corners and builds the cage on its fourth move. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. The darker orange arrow shows White’s game move. Lighter arrows show other permitted moves. Black’s game moves are in bold.</p>
+<p>White has <strong>Kc3 and Rc2</strong> against <strong>Kb5</strong>. About half of all legal starts already have a cage. In most of the rest the rook can build one immediately. This game shows the <a href="#multi-step">longer route</a>: the rook goes to the edge, visits two corners and builds the cage on its fourth move. You can follow the <a href="#rank-reference">seven rank-play steps</a> once the cage is built. Black’s first eight replies are chosen so that the game includes every cage-play step. From move 9, Black defends as long as possible. The darker orange arrow shows White’s game move. Lighter arrows show other permitted moves. Black’s game moves are in bold.</p>
 <div class="grid">
 <figure data-pos="c3 c2 b5" data-alternatives="c2h2 c2a2" data-moves="c2c1"><figcaption><b>Reach the edge</b><span class="notation">1.Rc1 <strong>1…Kc5</strong></span>Our king on c3 blocks the rook’s path to the fourth rank. The rook can reach c1, a2 or h2 safely. In the game it goes to c1.</figcaption></figure>
 <figure data-pos="c3 c1 c5" data-alternatives="c1h1" data-moves="c1a1"><figcaption><b>Go to a corner</b><span class="notation">2.Ra1 <strong>2…Kb5</strong></span>Black’s king has moved to c5. Our king still blocks the way up the c-file. Either corner on rank 1 is available. White chooses a1.</figcaption></figure>
@@ -684,6 +686,20 @@ Kg5 10. Rf1 { Wait on the king approach square. } 10... Kg6 11. Ke5
 <figure data-pos="d6 c5 b7" data-state="file" data-cage="file" data-moves="c5b5"><b class="exercise-number"><a id="answer-f10" href="#exercise-f10" aria-label="Return to exercise F10">F10</a></b><figcaption><b>Check, wait and mate</b><span class="practice-line"><span class="notation">Rb5+</span> <span class="continuation">Kc8 Rb1 Kd8 Rb8#</span></span>After …Kc8, the rook waits on b1 and keeps the b-file closed. Our king on d6 guards c7 and d7. Black must play …Kd8, and the rook mates along the eighth rank.</figcaption></figure>
 </div>
 </section>
+</article>
+<article class="chapter" aria-labelledby="rank-reference">
+<h2 id="rank-reference">Appendix · The seven cage-play steps in rank play</h2>
+<p>Use this list once you have chosen rank play. For the starting decisions, see <a href="#reference">the playing instructions</a>. On each White turn, play the first step that applies. After Black replies, start again at step 1 unless you are completing the two-move finish in step 5.</p>
+<ol>
+<li><strong>Tighten directly.</strong> Can the rook take a rank closer to Black’s king? Move the rook along its file as far towards Black as you can while its new rank still separates the kings and its new square is unattacked.</li>
+<li><strong>The tightening square is attacked.</strong> Look for Black’s king a knight’s move from the rook, with one rank between them. If you see this shape, slide the rook along its own rank to the edge file farthest from Black’s king. That is the h-file if Black is on files a–d, or the a-file if Black is on files e–h.</li>
+<li><strong>Is the rook itself attacked?</strong> Slide it along its rank to the edge file farthest from Black’s king, even if your king guards the rook.</li>
+<li><strong>Are the kings in opposition?</strong> The kings face each other on the same file with one square between them. Move the rook onto Black’s rank to give check. On the first or eighth rank, this is mate.</li>
+<li><strong>Check with mate trap.</strong> Look for our king, the rook and Black’s king on three consecutive ranks, with the rook on the middle rank. Black’s king must be off the first and eighth ranks. If our king is on the c-file and Black’s king on a or b, or our king is on the f-file and Black’s king on g or h, check on Black’s rank.
+<p>If the rook’s rank still separates the kings after Black replies, start again at step 1. Otherwise finish the trap in two moves. First move the rook along its rank to the edge file farthest from Black’s king, or one square inward if it is already on that file. After Black’s forced reply, move the rook onto Black’s file to give mate.</p></li>
+<li><strong>Approach with the king.</strong> Find the king approach square from Black’s current position. From Black’s king, go two squares along its file, crossing the rook’s rank. Then go one square towards the h-file if Black is on files a–d, or towards the a-file if Black is on files e–h. If your king already stands on that square, go to step 7. Otherwise take one step towards it along a shared rank or file, diagonally otherwise.</li>
+<li><strong>Already there?</strong> Leave your king on the king approach square. Move the rook along its rank to the edge file farthest from Black’s king. If the rook already stands on that file, move it one square inward.</li>
+</ol>
 </article>
 <article class="chapter" aria-labelledby="file-reference">
 <h2 id="file-reference">Appendix · The seven cage-play steps in file play</h2>
