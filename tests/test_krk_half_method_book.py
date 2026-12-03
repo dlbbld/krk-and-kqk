@@ -23,6 +23,7 @@ class BookBoards(HTMLParser):
         self.figures = []
         self.lesson_figures = {"chapter-rank-play": [], "chapter-directions": []}
         self.chapter = None
+        self.in_caption = False
         self.in_notation = False
         self.scores = {}
         self.score_id = None
@@ -35,7 +36,9 @@ class BookBoards(HTMLParser):
         if tag == "figure":
             self.figures.append(attrs)
             if self.chapter in self.lesson_figures:
-                self.lesson_figures[self.chapter].append((attrs, []))
+                self.lesson_figures[self.chapter].append((attrs, [], []))
+        if tag == "figcaption":
+            self.in_caption = True
         if tag == "span" and attrs.get("class") == "notation":
             self.in_notation = True
         if tag == "pre":
@@ -46,6 +49,8 @@ class BookBoards(HTMLParser):
         self.text.append(data)
         if self.in_notation and self.chapter in self.lesson_figures:
             self.lesson_figures[self.chapter][-1][1].append(data)
+        if self.in_caption and self.chapter in self.lesson_figures:
+            self.lesson_figures[self.chapter][-1][2].append(data)
         if self.score_id:
             self.scores[self.score_id] += data
 
@@ -54,6 +59,8 @@ class BookBoards(HTMLParser):
             self.chapter = None
         if tag == "span":
             self.in_notation = False
+        if tag == "figcaption":
+            self.in_caption = False
         if tag == "pre":
             self.score_id = None
 
@@ -111,7 +118,8 @@ class MethodBookTests(unittest.TestCase):
         def transpose(text):
             return re.sub(r"[a-h][1-8]", transpose_square, text)
 
-        for (rank, rank_notation), (file, file_notation) in zip(rank_figures, file_figures, strict=True):
+        for (rank, rank_notation, rank_caption), (file, file_notation, file_caption) in zip(
+                rank_figures, file_figures, strict=True):
             with self.subTest(rank_position=rank["data-pos"], file_position=file["data-pos"]):
                 expected = {}
                 for key, value in rank.items():
@@ -125,6 +133,9 @@ class MethodBookTests(unittest.TestCase):
                 san = r"[KR]x?[a-h][1-8][+#]?"
                 self.assertEqual(re.findall(san, transpose("".join(rank_notation))),
                                  re.findall(san, "".join(file_notation)))
+                square_or_move = r"(?:[KR]x?)?[a-h][1-8][+#]?"
+                self.assertEqual(re.findall(square_or_move, transpose(" ".join(rank_caption))),
+                                 re.findall(square_or_move, " ".join(file_caption)))
 
     def test_arrows_checks_and_escape_squares(self):
         book = BookBoards()

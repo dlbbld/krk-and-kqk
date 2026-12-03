@@ -21,6 +21,8 @@ The formal playing instructions supply the rule names for each method book. For 
 
 Daniel placed the direction choice after both ways to build the cage. If the starting position already has a cage and the rare corner start does not apply, White chooses immediately. After a rook move builds a cage, White chooses after Black’s reply. The choice uses no move. Rank play and file play each get a complete illustrated chapter, with corresponding rules, positions and replies reflected across the a1–h8 diagonal. A player learning file play can stay in that chapter through the mating and waiting moves.
 
+On 4 December Daniel clarified that the wording mirrors the positions, too. When a rank-play example changes, update the corresponding file-play example at the same time. Use the rank-play explanation as written, adapting the squares, moves and directional language to the reflected board.
+
 ## Rule continuations in the method books, 2026-12-03
 
 Daniel chose an explicit continuation for every rule in all three method books, including the separate rank-play and file-play instructions. A player looking up a single rule should be able to play the move and see where to continue. A short bold green label gives the action. The rule then names the next phase, numbered step or prescribed move for each outcome, or says that the move gives checkmate. Sending the player to a phase calls for its entry check. Sending the player to a step starts there directly.
