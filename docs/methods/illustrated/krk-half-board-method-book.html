@@ -92,6 +92,7 @@ pre {overflow-wrap:anywhere}
   body {font-size:11pt}
   #start,.chapter {margin:0;padding:0;width:auto;break-before:page}
   .chapter section {padding:3mm 0}
+  #opposition, #mate {break-inside:avoid}
   h2,h3,h4,h5,.why-label,summary {break-after:avoid}
   .grid {margin:2mm 0 4mm}
   #early-check pre, .score pre {font-size:9pt;line-height:1.35}
@@ -271,25 +272,21 @@ pre {overflow-wrap:anywhere}
 <div class="lesson-pair"><figure data-pos="c3 a4 b6" data-cage="rank" data-unsafe="a4a5" data-moves="a4h4"><figcaption><b>Tightening square attacked</b><span class="notation">(Rh4)</span>The king on b6 is a knight’s move from the rook on a4, with rank 5 between them. Ra5 would take a rank, but Black attacks a5. The rook on a4 is safe where it stands. Slide along the fence to h4, the edge file farthest from Black.</figcaption></figure><div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Make a safe check possible</p><p>Imagine Kb3 facing Kb5 with the rook still on a4. Even in opposition, Ra5+ loses the rook to …Kxa5. From h4 the rook can tighten if Black gives ground, or check safely from a distance when our king reaches opposition.</p></div></div>
 <div class="lesson-pair"><figure data-pos="e4 h5 g6" data-cage="rank" data-moves="h5a5"><figcaption><b>Evade the attack on the rook</b><span class="notation">(Ra5)</span>Black’s king on g6 attacks the rook on h5. Slide along the fifth rank to a5, on the edge file farthest from Black. The cage stays four ranks deep. Use this escape even if your own king guards the rook.</figcaption></figure><div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Free our king</p><p>On the far edge the rook is safe by itself. If we relied on our king to guard it, the king would have to stay nearby. After Ra5 our king on e4 is free to follow Black along the fence.</p></div></div>
 </section>
-<h4>Check in opposition</h4>
+<section id="opposition"><h4>Check in opposition</h4>
 <p>When the kings face each other on the same file with one square between them, move the rook onto Black’s rank and give check.</p>
-<section id="opposition" class="why-page"><div class="why-label"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>How it works</div>
-<h5>Why the opposition check wins a rank</h5>
-<p class="lead">With the kings facing each other on the d-file, the rook can force Black from the sixth rank to the seventh.</p>
-
-<div class="grid large">
-<figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in opposition</b><span class="notation">(Rh6+)</span>Our rook cuts across the fifth rank. Our king stands on d4 and Black’s on d6. Move the rook up one square to h6. It now checks along the sixth rank. Where can Black go?</figcaption></figure>
-<figure data-pos="d4 h6 d6" data-turn="black" data-control="rank" data-exits="c7 d7 e7"><figcaption><b>Black must give up the rank</b><span class="notation">(…Kc7, …Kd7 or …Ke7)</span>Amber shows the rook’s checking rank and the squares our king guards. The dark gray outline marks d6, where the king is in check, and its five closed escapes. The rook closes c6 and e6, and our king covers c5, d5 and e5. The three blue arrows show every legal reply. All go to rank 7.</figcaption></figure>
-</div>
-<p>Whichever square Black chooses, the rook now holds the sixth rank and can stay there. At the edge, the same check has a different result.</p>
+<figure class="lesson-pair" data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Win the sixth rank</b><span class="notation">(Rh6+)</span>Our king on d4 faces Black’s king on d6. Play Rh6+. Black must retreat to the seventh rank, and the rook now holds the sixth.</figcaption></figure>
 </section>
-<section id="mate" class="why-page"><div class="why-label"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>How it works</div>
-<h5>The same check at the edge</h5>
-<p class="lead">On the sixth rank Black had three ways back. On the eighth rank there is no rank left to retreat to.</p>
-<div class="grid large">
-<figure data-pos="g6 b7 g8" data-cage="rank" data-moves="b7b8"><figcaption><b>Check on the last rank</b><span class="notation">(Rb8#)</span>The kings face each other on the g-file with one square between them. Our rook can step from b7 to b8 and give check along the last rank.</figcaption></figure>
-<figure data-pos="g6 b8 g8" data-turn="mate" data-control="rank"><figcaption><b>All five escapes are closed</b><span class="notation">(After Rb8#)</span>The king on g6 covers f7, g7 and h7. The rook closes f8 and h8. The hatching beneath Black’s king marks checkmate.</figcaption></figure>
-</div>
+<section id="opposition-replies" class="why-page"><div class="why-label"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>How it works</div>
+<h5>Why the opposition check wins a rank</h5>
+<figure class="lesson-pair" data-pos="d4 h6 d6" data-turn="black" data-control="rank" data-exits="c7 d7 e7"><figcaption><b>Black must give up the rank</b><span class="notation">(…Kc7, …Kd7 or …Ke7)</span>The rook on h6 covers c6 and e6. Our king on d4 guards c5, d5 and e5. The three blue arrows show every legal reply. All go to the seventh rank.</figcaption></figure>
+</section>
+<section id="mate"><h4>King at the edge</h4>
+<p>When the kings are in opposition and Black’s king is on the first or eighth rank, move the rook onto that rank to give mate.</p>
+<figure class="lesson-pair" data-pos="g6 b7 g8" data-cage="rank" data-moves="b7b8"><figcaption><b>Mate on the eighth rank</b><span class="notation">(Rb8#)</span>Our king on g6 faces Black’s king on g8. Play Rb8#. The rook checks along the eighth rank, and our king keeps Black off the seventh.</figcaption></figure>
+</section>
+<section id="mate-escapes" class="why-page"><div class="why-label"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>How it works</div>
+<h5>Why the same check at the edge mates</h5>
+<figure class="lesson-pair" data-pos="g6 b8 g8" data-turn="mate" data-control="rank"><figcaption><b>All five escapes are closed</b><span class="notation">(After Rb8#)</span>The rook on b8 closes f8 and h8. Our king on g6 guards f7, g7 and h7. Black has no rank behind it to retreat to.</figcaption></figure>
 </section>
 <aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Can Black keep chasing the rook?</p><p>Return to the <a href="#far-edge">far-edge example</a>. After Ra5, Black can head towards the rook with <strong>…Kf6</strong>. Our king on e4 already holds the king approach square, so the rook waits with <strong>Rb5</strong>. If Black keeps walking towards it with <strong>…Ke6</strong>, the kings face each other across e5. Now <strong>Rb6+</strong> forces Black onto the seventh rank. White has gained a rank by letting Black chase the rook.</p></aside>
 <section id="trap"><h4>Shrink the cage with the check with mate trap</h4>
