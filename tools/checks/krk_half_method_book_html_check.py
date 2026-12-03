@@ -163,14 +163,19 @@ class PracticeBoards(HTMLParser):
             return
         if tag == 'figure':
             self.figure = {k[5:]: v for k, v in attrs.items() if k.startswith('data-')}
-            self.figure.update(title='', notation='')
+            self.figure.update(title='', notation='', continuations=[])
         elif self.figure is not None and tag == 'b' and not self.figure['title']:
             self.capture = ('b', 'title')
         elif self.figure is not None and 'notation' in attrs.get('class', '').split():
             self.capture = (tag, 'notation')
+        elif self.figure is not None and tag == 'span' and 'continuation' in attrs.get('class', '').split():
+            self.figure['continuations'].append('')
+            self.capture = (tag, 'continuations')
 
     def handle_data(self, text):
-        if self.capture:
+        if self.capture and self.capture[1] == 'continuations':
+            self.figure['continuations'][-1] += text
+        elif self.capture:
             self.figure[self.capture[1]] += text
 
     def handle_endtag(self, tag):
@@ -189,6 +194,44 @@ class PracticeBoards(HTMLParser):
             self.sections.pop()
 
 
+def practice_move_rules(graph, node, move):
+    rule = graph['labels'][node, move].split()[0]
+    if rule in ('2.R4', '2.F4'):
+        return {rule, rule + (' mate' if '-' in graph['edges'][node][move] else ' check')}
+    return {rule}
+
+
+def continuation_rules(graph, node, position, first_move, text):
+    """Follow a printed Black reply and the remaining play to White's mate."""
+    board = position.copy()
+    replies = graph['edges'][node][first_move]
+    board.push(chess.Move.from_uci(first_move))
+    rules = set()
+    # Accept plain SAN, optional correct move numbers, and an ellipsis before Black's move.
+    tokens = re.sub(r'(?<=\.)\s+', '', text.strip().replace('…', '...')).split()
+    if not tokens or len(tokens) % 2:
+        raise ValueError('expected a Black reply and a White move in each pair')
+    for token in tokens:
+        san = re.sub(r'^(?:\d+\.{1,3}|\.{3})', '', token)
+        move = board.parse_san(san)
+        canonical = board.san(move)
+        dots = '.' if board.turn == chess.WHITE else '...'
+        forms = {canonical, f'{board.fullmove_number}{dots}{canonical}'}
+        if board.turn == chess.BLACK:
+            forms.add('...' + canonical)
+        if token not in forms:
+            raise ValueError('incorrect move number or SAN: ' + token)
+        if board.turn == chess.BLACK:
+            node = replies[move.uci()]
+        else:
+            replies = graph['edges'][node][move.uci()]
+            rules.update(practice_move_rules(graph, node, move.uci()))
+        board.push(move)
+    if not board.is_checkmate() or '-' not in replies:
+        raise ValueError("continuation must finish with White's checkmate")
+    return rules
+
+
 def check_practice(html, graph):
     parser = PracticeBoards()
     parser.feed(html)
@@ -196,10 +239,17 @@ def check_practice(html, graph):
     questions, answers = parser.groups['practice'], parser.groups['practice-answers']
     report(questions.keys() == answers.keys(),
            'practice: each question has a matching answer; unmatched labels %s' % sorted(questions.keys() ^ answers.keys()))
+    questions_by_placement = collections.defaultdict(set)
+    for label, q in questions.items():
+        try:
+            questions_by_placement[board(*q['pos'].split()).board_fen()].add(label)
+        except (AssertionError, ValueError, KeyError, TypeError) as exc:
+            report(False, '%s: invalid question position: %s' % (label, exc))
+    overlaps = []
     coverage = collections.defaultdict(set)
     for label, q in questions.items():
         cues = {'moves', 'alternatives', 'exits', 'approach', 'cage', 'fences', 'fence', 'control', 'unsafe'} & q.keys()
-        report(not cues and not q['notation'], '%s question: no move or board hints' % label)
+        report(not cues and not q['notation'] and not q['continuations'], '%s question: no move or board hints' % label)
         if label not in answers:
             continue
         a = answers[label]
@@ -222,21 +272,40 @@ def check_practice(html, graph):
             continue
         allowed = graph['edges'][node]
         arrows = (a.get('moves', '') + ' ' + a.get('alternatives', '')).split()
-        report(sorted(arrows) == sorted(allowed),
+        arrows_match = sorted(arrows) == sorted(allowed)
+        report(arrows_match,
                '%s %s: permitted moves %s; answer arrows %s' % (label, kind, sorted(allowed), arrows))
         expected_san = sorted(position.san(chess.Move.from_uci(move)) for move in allowed)
         printed = [m for m in re.split(r'[\s,;/·()]+|\bor\b', a['notation'].strip()) if m]
-        report(sorted(printed) == expected_san, '%s: printed notation %s; expected %s' % (label, printed, expected_san))
+        notation_matches = sorted(printed) == expected_san
+        report(notation_matches, '%s: printed notation %s; expected %s' % (label, printed, expected_san))
+        if not (same and valid_state and arrows_match and notation_matches):
+            continue
         for move, replies in allowed.items():
-            rule = graph['labels'][node, move].split()[0]
-            coverage[group].add(rule)
-            if rule in ('2.R4', '2.F4'):
-                coverage[group].add(rule + (' mate' if '-' in replies else ' check'))
+            coverage[group].update(practice_move_rules(graph, node, move))
+            for reply, successor in replies.items():
+                if reply == '-':
+                    continue
+                placement = graph['nodes'][successor]['fen'].split()[0]
+                for other in questions_by_placement.get(placement, set()) - {label}:
+                    line = position.variation_san([chess.Move.from_uci(move), chess.Move.from_uci(reply)])
+                    overlaps.append('%s -> %s (%s)' % (label, other, line))
+        if a['continuations']:
+            try:
+                if len(allowed) != 1 or len(a['continuations']) != 1:
+                    raise ValueError('expected one first move and one continuation')
+                rules = continuation_rules(graph, node, position, next(iter(allowed)), a['continuations'][0])
+            except (KeyError, ValueError) as exc:
+                report(False, '%s: invalid printed continuation: %s' % (label, exc))
+            else:
+                coverage[group].update(rules)
+                report(True, '%s: printed continuation follows the method to checkmate' % label)
         if group == 'S' and kind in ('start', 'choose') and all(graph['labels'][node, m].startswith('2.') for m in allowed):
             axes = [axis for i, axis in enumerate(('file', 'rank'))
                     if min(wk[i], bk[i]) < rook[i] < max(wk[i], bk[i])]
             if axes:
                 coverage['S'].add(' and '.join(axes))
+    report(not overlaps, 'practice: questions showing another question after a White move and Black reply: %s' % sorted(overlaps))
     setup = {'1.1', '1.2', '1.3', '1.4', 'rank', 'file', 'file and rank'}
     setup.update('0.%d(%d)' % (orientation, step) for orientation in (1, 2) for step in (1, 2, 3))
     required = {'S': setup}
