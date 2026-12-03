@@ -20,7 +20,9 @@ The audit reviewed commit `718be43c` and runtime source `443117dacc17f82e`. The 
 
 ## Decisions following the review
 
-- **S1 and S2.** Daniel subsequently chose to keep formal rule identifiers out of the method books. A player uses the action name throughout each book and follows its local phase and step numbers. Practice pairs questions with answers by topic and number. See the [decision on method book names and rule numbers](../../decisions/development/project-decisions.md#method-book-names-and-rule-numbers-2026-12-03).
+- **S1 and S2.** Daniel chose the rule names in the formal playing instructions as the names to use throughout the method books. The playing steps, illustrated examples, game annotations and practice answers now use those names. For example, **Evade rook** identifies the same rule in both half-board orientations. The quarter-board answer A2.3 now names **Rare corner start** when it explains the continuation. The books use local phase and step numbers and pair questions with answers by topic and number. See the [decision on method book names and rule numbers](../../decisions/development/project-decisions.md#method-book-names-and-rule-numbers-2026-12-03).
+- **S5 and K10.** Half-board A1.8 describes Black attacking h8, and quarter-board A4.3 describes Black’s king attacking d4. The replacement Knight Follow Q3.1 starts with White Ka2 and Qd5 against Black Kf6. Its answer explains why **Follow** gives Qe4 and ends there, so the next topic’s exercises can introduce inversion.
+- **H7.** The two 47-move historical scores use the names in that edition’s instructions. Their annotations distinguish the older rule **Enter an empty edge line** from **Reach the edge** in the current method.
 - **Knight Follow F22.** Daniel’s naming decision also applies to files. The [Knight Follow method book game](../../docs/methods/examples/kqk-knight-follow-method-book.pgn) now carries the same name as the book.
 
 ## Points for editorial discussion

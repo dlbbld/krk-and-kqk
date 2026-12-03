@@ -12,6 +12,11 @@ import chess.pgn
 METHODS = Path(__file__).resolve().parents[1] / "docs" / "methods"
 
 
+def file_play_comment(rank_comment):
+    """Reflect the two directional rule names used in the rank-game comments."""
+    return rank_comment.replace("Tighten the rank cage", "Tighten the file cage").replace("File mate", "Rank mate")
+
+
 class BookBoards(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -80,7 +85,7 @@ class MethodBookTests(unittest.TestCase):
             for rank_node, file_node in zip([rank_game, *rank_game.mainline()],
                                             [file_game, *file_game.mainline()], strict=True):
                 self.assertEqual(rank_node.board().transform(chess.flip_diagonal), file_node.board())
-                self.assertEqual(rank_node.comment, file_node.comment)
+                self.assertEqual(file_play_comment(rank_node.comment), file_node.comment)
         for key, filename in (("rank-pgn", "krk-half-method-book-game.pgn"),
                               ("file-pgn", "krk-half-method-book-file-game.pgn")):
             self.assertEqual(book.scores[key].strip(), (METHODS / "examples" / filename).read_text(encoding="utf-8").strip())
@@ -153,7 +158,7 @@ class MethodBookTests(unittest.TestCase):
         def compare(rank, file):
             self.assertEqual(rank.board().transform(chess.flip_diagonal).board_fen(),
                              file.board().board_fen())
-            self.assertEqual(rank.comment, file.comment)
+            self.assertEqual(file_play_comment(rank.comment), file.comment)
             if rank.is_end():
                 self.assertTrue(rank.board().is_checkmate())
             for r, f in zip(rank.variations, file.variations, strict=True):

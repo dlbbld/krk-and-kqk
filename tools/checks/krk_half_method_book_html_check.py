@@ -7,7 +7,8 @@ the edition at 6d10a0a7 (mean, and the 20-against-10 comparison). Every board wi
 White arrow is compared with the complete set of moves the program permits
 in that position and state; Black's replies are checked with python-chess.
 The game scores are followed move by move: every White move must be
-permitted. Black must play a longest defence from move 9 of the teaching
+permitted and its annotation must use the rule name from that method version.
+Black must play a longest defence from move 9 of the teaching
 games and throughout the current and earlier longest-defence scores. The
 boards and the score that show the earlier method are compared with the
 earlier method's own graph.
@@ -452,21 +453,27 @@ def follow(g, game, first_kind, name, length, longest_from=1):
     report(b.is_checkmate() and moves == length, '%s: ends in checkmate on White move %d' % (name, length))
 
 def variations(g, game, first_kind, name):
-    """Each variation: White moves permitted; report its length from the branch point."""
+    """Check rule names throughout the score and collect reply lengths at each branch."""
     out = []
+    mismatches = []
     def walk(node, n, b):
-        # node: position with White to move; n graph node
-        if not node.variations: return
-        w = node.variations[0]
-        assert w.move.uci() in g['edges'][n], (name, w.move.uci())
-        replies = g['edges'][n][w.move.uci()]
-        b2 = b.copy(); b2.push(w.move)
-        for r in w.variations:
-            t = replies[r.move.uci()]
-            b3 = b2.copy(); b3.push(r.move)
-            out.append((b2.fullmove_number, r.move.uci(), g['nodes'][t]['value'], w.variations.index(r) == 0))
-            walk(r, t, b3)
+        for white in node.variations:
+            move = white.move.uci()
+            assert move in g['edges'][n], (name, move)
+            rule_name = g['labels'][n, move].split(' ', 1)[1]
+            if white.comment.rstrip('.') != rule_name:
+                mismatches.append((b.fullmove_number, b.san(white.move), white.comment, rule_name))
+            replies = g['edges'][n][move]
+            after_white = b.copy()
+            after_white.push(white.move)
+            for index, black in enumerate(white.variations):
+                target = replies[black.move.uci()]
+                after_black = after_white.copy()
+                after_black.push(black.move)
+                out.append((b.fullmove_number, black.move.uci(), g['nodes'][target]['value'], index == 0))
+                walk(black, target, after_black)
     walk(game, find(g, game.board(), first_kind), game.board())
+    report(not mismatches, f'{name}: rule-name differences in PGN annotations: {mismatches}')
     return out
 
 def main():
@@ -484,8 +491,11 @@ def main():
     if old:
         for key in ('old-pgn', 'file-old-pgn'):
             follow(old, games[key], 'start', f'47-move game (earlier method, {key})', 47)
-    for key in ('rank-pgn', 'file-pgn'):
-        for move, reply, value, main in variations(cur, games[key], 'start', key):
+    for key, game in games.items():
+        graph = old if key in ('old-pgn', 'file-old-pgn') else cur
+        if graph is None:
+            continue
+        for move, reply, value, main in variations(graph, game, 'start', key):
             if not main:
                 print('      %s after White move %d, reply %s: %d White moves remain%s' % (key, move, reply, value, ' (main line)' if main else ''))
     print('\n== counts over all starts')

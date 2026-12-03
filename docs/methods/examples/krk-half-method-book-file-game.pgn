@@ -10,16 +10,16 @@
 [WhiteMoveCount "19"]
 
 1. Ra3 { Reach the edge. } 1... Ke3 2. Ra1 { Go to a corner. } 2... Ke2 3. Rh1
-{ Use a second corner. } 3... Ke3 4. Rd1 { Build the cage. } 4... Kf2 5. Rd8
-{ The tightening square is attacked. } 5... Ke1 6. Re8+
-{ Check with mate trap. } 6... Kf2 ( 6... Kd1 7. Re7 { Wait with the rook. }
-7... Kc1 8. Re1# { Give mate. } ) 7. Kd3 { Approach with the king. } 7... Kf3
-8. Rf8+ { Check in opposition. } 8... Kg4 9. Ke4 { Approach diagonally. } 9...
-Kg5 10. Rf1 { Wait on the king approach square. } 10... Kg6 11. Ke5
-{ Follow Black. } 11... Kh5 12. Rg1 { Tighten directly. } 12... Kh4 13. Kf5
-{ Take the king approach square. } 13... Kh3 14. Kf4
-{ Follow along the fence. } 14... Kh2 15. Rg8 { Evade the attack on the rook. }
-15... Kh1 16. Kf3 { Close in on the corner. } 16... Kh2 17. Rg7
-{ Wait one square inward. } 17... Kh1 18. Kf2
-{ Take the king approach square. } 18... Kh2 19. Rh7# { Mate in opposition. }
+{ Go to another corner. } 3... Ke3 4. Rd1 { Half cage now. } 4... Kf2 5. Rd8
+{ Tightening square attacked. } 5... Ke1 6. Re8+
+{ Check with mate trap. } 6... Kf2 ( 6... Kd1 7. Re7 { Rook waiting move. }
+7... Kc1 8. Re1# { Rank mate. } ) 7. Kd3 { King approach. } 7... Kf3
+8. Rf8+ { Check in king opposition. } 8... Kg4 9. Ke4 { King approach. } 9...
+Kg5 10. Rf1 { Rook waiting move. } 10... Kg6 11. Ke5
+{ King approach. } 11... Kh5 12. Rg1 { Tighten the file cage. } 12... Kh4 13. Kf5
+{ King approach. } 13... Kh3 14. Kf4
+{ King approach. } 14... Kh2 15. Rg8 { Evade rook. }
+15... Kh1 16. Kf3 { King approach. } 16... Kh2 17. Rg7
+{ Rook waiting move. } 17... Kh1 18. Kf2
+{ King approach. } 18... Kh2 19. Rh7# { Check in king opposition. }
 1-0

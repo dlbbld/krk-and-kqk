@@ -58,7 +58,7 @@ white_boards = reply_boards = total = 0
 for sec in re.split(r'(?=<section[^>]*id=")', text):
     name = re.search(r'id="([^"]+)"', sec[:200])
     name = name.group(1) if name else '-'
-    for i, fig in enumerate(re.findall(r'<figure ([^>]*)>', sec), 1):
+    for i, (fig, body) in enumerate(re.findall(r'<figure ([^>]*)>(.*?)</figure>', sec, re.S), 1):
         a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', fig))
         if 'pos' not in a:
             continue
@@ -74,8 +74,12 @@ for sec in re.split(r'(?=<section[^>]*id=")', text):
             report(bool(hits), '%s: book shows %s; program %s' % (tag, ' '.join(sorted(shown)), '; '.join('[%s] %s' % e for e in every)))
             if 'rule' in a:
                 expected = a['rule']
-                report(any(all(labels[n, m].split()[0] == expected for m in shown) for n in hits),
-                       f'{tag}: the illustrated moves follow rule {expected}')
+                hits = [n for n in hits if all(labels[n, m].split()[0] == expected for m in shown)]
+                report(bool(hits), f'{tag}: the illustrated moves follow rule {expected}')
+            caption = re.search(r'<figcaption>(.*?)</figcaption>', body, re.S)
+            names = set(re.findall(r'<(?:b|em)>([^<]+)</(?:b|em)>', caption[1])) if caption else set()
+            report(any(all(labels[n, m].split(' ', 1)[1] in names for m in shown) for n in hits),
+                   f'{tag}: the caption names the White move’s rule')
         if a.get('replies'):
             b = board(a['pos'], white=False)
             reply_boards += 1
@@ -120,8 +124,12 @@ print('boards: %d; with White arrows: %d; with Black replies: %d' % (total, whit
 
 
 def check_teaching_diagrams(chapter, game, event):
-    figures = [dict(re.findall(r'data-([a-z]+)="([^"]*)"', tag))
-               for tag in re.findall(r'<figure ([^>]*)>', chapter)]
+    figures = []
+    for tag, body in re.findall(r'<figure ([^>]*)>(.*?)</figure>', chapter, re.S):
+        figure = dict(re.findall(r'data-([a-z]+)="([^"]*)"', tag))
+        title = re.search(r'<figcaption><b>([^<]+)</b>', body)
+        figure['title'] = html.unescape(title[1]) if title else ''
+        figures.append(figure)
     if event == 'file finish':
         # The comparison beside the final board starts with Black already in the corner.
         comparison = figures.pop() if figures and figures[-1].get('example') == 'corner-mate' else {}
@@ -131,17 +139,20 @@ def check_teaching_diagrams(chapter, game, event):
                'file finish: the separate target cage shows direct mate from b6 with Black on a8')
     expected = []
     position = game.board()
-    for move in game.mainline_moves():
+    for move_node in game.mainline():
+        move = move_node.move
         if position.turn == chess.WHITE:
-            expected.append((position.board_fen(), 'white', move.uci()))
+            expected.append((position.board_fen(), 'white', move.uci(), move_node.comment))
         position.push(move)
-    expected.append((position.board_fen(), 'mate', None))
+    expected.append((position.board_fen(), 'mate', None, None))
     report(len(figures) == len(expected), f'{event}: one board per White move followed by the final position')
-    for number, (figure, (fen, turn, chosen)) in enumerate(zip(figures, expected), 1):
+    for number, (figure, (fen, turn, chosen, comment)) in enumerate(zip(figures, expected), 1):
         matches = (board(figure['pos']).board_fen() == fen and figure.get('turn') == turn
                    and figure.get('chosen') == chosen)
         if chosen:
             matches = matches and chosen in figure.get('moves', '').split()
+            report(comment.startswith(figure['title'] + '.'),
+                   f'{event}: board {number} and the PGN use the same rule name')
         report(matches, f'{event}: board {number} matches the score and its played move')
 
 
@@ -164,6 +175,8 @@ for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
         report(permitted, '%s %d.%s is permitted (%s)' % (ev, moves, b.san(node.move), labels.get((n, wm), '-')))
         if not permitted:
             break
+        name = labels[n, wm].split(' ', 1)[1]
+        report(node.comment.startswith(name + '.'), f'{ev} {moves}.{b.san(node.move)} names {name}')
         b.push(node.move)
         if not node.variations:
             report(b.is_checkmate(), '%s: ends in mate after %d White moves; the start is worth %d' % (ev, moves, start_value))
@@ -172,7 +185,12 @@ for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
         prev_n, prev_m = n, wm
         for var in node.variations[1:]:      # a variation on Black's move: the reply and White's answer
             reply, ans = var.move.uci(), var.variations[0].move.uci()
-            report(ans in edges[edges[n][wm][reply]], '%s: variation %d...%s %s is permitted' % (ev, moves, reply, ans))
+            reply_node = edges[n][wm][reply]
+            report(ans in edges[reply_node], '%s: variation %d...%s %s is permitted' % (ev, moves, reply, ans))
+            if ans in edges[reply_node]:
+                name = labels[reply_node, ans].split(' ', 1)[1]
+                report(var.variations[0].comment.startswith(name + '.'),
+                       f'{ev}: the variation after {moves}...{reply} names {name}')
         nxt_node = node.variations[0]
         reply = nxt_node.move.uci()
         longest &= nodes[edges[n][wm][reply]]['value'] == best

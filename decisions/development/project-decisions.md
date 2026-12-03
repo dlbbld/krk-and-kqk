@@ -15,7 +15,7 @@ without a link; they are kept in
 
 Daniel chose **method book** as the name for the player’s book throughout the project, including internal notes, filenames and review materials. The [three books](../../docs/methods/book/README.md) and their [editorial requirements](../../docs/methods/book/method-book-requirements.md) live in `docs/methods/book/`. This decision supersedes the internal naming exception of 2 December.
 
-The method books use action names for the playing rules. Formal rule identifiers such as 2.R3 belong in the technical method instructions. The books retain their own phase and step numbers for directing play and paired question and answer numbers for practice.
+The formal playing instructions supply the rule names for each method book. For example, the half-board rule for moving an attacked rook is called **Evade rook** in both rank play and file play. Use that name wherever the book identifies the rule, including in lesson headings, diagram captions, game annotations and practice answers. The accompanying explanation can describe what happens in that particular position. Formal rule identifiers such as 2.R3 belong in the technical method instructions. The books retain their own phase and step numbers for directing play and paired question and answer numbers for practice.
 
 ## Rank and file play in the half-board book, 2026-12-03
 
