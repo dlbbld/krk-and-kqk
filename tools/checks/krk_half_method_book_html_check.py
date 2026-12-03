@@ -11,6 +11,8 @@ permitted. Black must play a longest defence from move 9 of the teaching
 games and throughout the two longest-defence scores. The
 boards and the score that show the earlier method are compared with the
 earlier method's own graph.
+Practice questions are paired with answers by exercise label. The answer's
+declared state selects the graph node for checking its arrows and printed SAN.
 
 Run from the repository root:
     target/release/krk_daniel --half graph > /tmp/half-graph.tsv
@@ -23,6 +25,7 @@ e17384b026dc40841afead8103995a4635c69dd0 in a separate folder (its build-id is
 earlier-method boards and the 47-move score are not checked.
 """
 import collections, io, re, sys
+from html.parser import HTMLParser
 import chess, chess.pgn
 
 def load(path):
@@ -87,7 +90,6 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'file-start': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
  'file-checks': {1: 'choose', 2: 'file', 4: 'file-reply', 5: 'file'},
  'file-edge': {i: 'file' for i in range(1, 5)}, 'file-finish': {i: 'file' for i in range(1, 8)},
- 'practice-answers': {1: 'rank', 3: 'rank', 4: 'rank-reply', 5: 'file', 6: 'start', 7: 'start'},
 }
 OLD = {('early-check', 1): 'rank', ('early-check', 7): 'rank'}
 
@@ -99,6 +101,8 @@ def boards(html):
 def check_boards(html, cur, old):
     n_white = n_black = 0
     for page, sid, i, d in boards(html):
+        if sid in ('practice', 'practice-answers'):
+            continue  # checked by exercise label, including boards without arrows
         wk, rook, bk = d['pos'].split()
         tag = '%s board %d (%s)' % (sid, i, d['pos'])
         if 'turn' in d:
@@ -138,6 +142,109 @@ def check_boards(html, cur, old):
             # the ringed square is where the program's king walk ends if Black passes
             pass
     print('boards with White arrows compared: %d; Black reply checks: %d' % (n_white, n_black))
+
+
+class PracticeBoards(HTMLParser):
+    """Read labelled figures in the two practice sections, including nested elements."""
+    def __init__(self):
+        super().__init__()
+        self.groups = {'practice': {}, 'practice-answers': {}}
+        self.sections = []
+        self.figure = None
+        self.capture = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'section':
+            group = attrs.get('id')
+            parent = self.sections[-1] if self.sections else None
+            self.sections.append(group if group in self.groups else parent)
+        if not self.sections or not self.sections[-1]:
+            return
+        if tag == 'figure':
+            self.figure = {k[5:]: v for k, v in attrs.items() if k.startswith('data-')}
+            self.figure.update(title='', notation='')
+        elif self.figure is not None and tag == 'b' and not self.figure['title']:
+            self.capture = ('b', 'title')
+        elif self.figure is not None and 'notation' in attrs.get('class', '').split():
+            self.capture = (tag, 'notation')
+
+    def handle_data(self, text):
+        if self.capture:
+            self.figure[self.capture[1]] += text
+
+    def handle_endtag(self, tag):
+        if self.capture and tag == self.capture[0]:
+            self.capture = None
+        if tag == 'figure' and self.figure is not None:
+            group = self.sections[-1]
+            items = self.groups[group]
+            match = re.match(r'^([SRF][1-9]\d*)(?:\s*·|$)', self.figure['title'].strip())
+            if not match or match[1] in items:
+                report(False, '%s: missing or duplicate exercise label in %r' % (group, self.figure['title']))
+            else:
+                items[match[1]] = self.figure
+            self.figure = None
+        if tag == 'section':
+            self.sections.pop()
+
+
+def check_practice(html, graph):
+    parser = PracticeBoards()
+    parser.feed(html)
+    parser.close()
+    questions, answers = parser.groups['practice'], parser.groups['practice-answers']
+    report(questions.keys() == answers.keys(),
+           'practice: each question has a matching answer; unmatched labels %s' % sorted(questions.keys() ^ answers.keys()))
+    coverage = collections.defaultdict(set)
+    for label, q in questions.items():
+        cues = {'moves', 'alternatives', 'exits', 'approach', 'cage', 'fences', 'fence', 'control', 'unsafe'} & q.keys()
+        report(not cues and not q['notation'], '%s question: no move or board hints' % label)
+        if label not in answers:
+            continue
+        a = answers[label]
+        same = q.get('pos') == a.get('pos') and q.get('turn', 'white') == a.get('turn', 'white') == 'white'
+        report(same, '%s: question and answer show the same position with White to move' % label)
+        kind = a.get('state')
+        if kind not in KIND and kind != 'start':
+            report(False, '%s: unknown answer state %r' % (label, kind))
+            continue
+        group = label[0]
+        axis = {'R': 'rank', 'F': 'file'}.get(group)
+        valid_state = kind.split('-')[0] == axis if axis else kind in ('start', 'none', 'choose', 'corner2', 'corner3')
+        report(valid_state, '%s: declared state %s belongs to the exercise group' % (label, kind))
+        try:
+            wk, rook, bk = a['pos'].split()
+            position = board(wk, rook, bk)
+            node = find(graph, position, kind)
+        except (AssertionError, ValueError, KeyError, TypeError) as exc:
+            report(False, '%s: invalid answer position or state (%s, %s): %s' % (label, a.get('pos'), kind, exc))
+            continue
+        allowed = graph['edges'][node]
+        arrows = (a.get('moves', '') + ' ' + a.get('alternatives', '')).split()
+        report(sorted(arrows) == sorted(allowed),
+               '%s %s: permitted moves %s; answer arrows %s' % (label, kind, sorted(allowed), arrows))
+        expected_san = sorted(position.san(chess.Move.from_uci(move)) for move in allowed)
+        printed = [m for m in re.split(r'[\s,;/·()]+|\bor\b', a['notation'].strip()) if m]
+        report(sorted(printed) == expected_san, '%s: printed notation %s; expected %s' % (label, printed, expected_san))
+        for move, replies in allowed.items():
+            rule = graph['labels'][node, move].split()[0]
+            coverage[group].add(rule)
+            if rule in ('2.R4', '2.F4'):
+                coverage[group].add(rule + (' mate' if '-' in replies else ' check'))
+        if group == 'S' and kind in ('start', 'choose') and all(graph['labels'][node, m].startswith('2.') for m in allowed):
+            axes = [axis for i, axis in enumerate(('file', 'rank'))
+                    if min(wk[i], bk[i]) < rook[i] < max(wk[i], bk[i])]
+            if axes:
+                coverage['S'].add(' and '.join(axes))
+    setup = {'1.1', '1.2', '1.3', '1.4', 'rank', 'file', 'file and rank'}
+    setup.update('0.%d(%d)' % (orientation, step) for orientation in (1, 2) for step in (1, 2, 3))
+    required = {'S': setup}
+    for axis in ('R', 'F'):
+        required[axis] = {'2.' + axis + step for step in ('1', '2', '3', '4 check', '4 mate', '5', '5(1)', '5(2)', '6', '7')}
+    for group, rules in required.items():
+        missing = sorted(rules - coverage[group])
+        report(not missing, '%s exercises: missing cases %s' % (group, missing))
 
 # ---- 2. game scores ----------------------------------------------------
 def follow(g, game, first_kind, name, length, longest_from=1):
@@ -236,21 +343,7 @@ def main():
     if old: report(max(old['nodes'][n]['value'] for n in old['nodes'] if old['nodes'][n]['root']) == 47, 'longest: longest game of the earlier method is 47 White moves')
 
     print('\n== practice: the printed answers')
-    ANSWERS = [  # name, state, White king, rook, Black king, the complete permitted set
-     ('practice A Ra5', 'rank', 'h1', 'a2', 'e6', ['a2a5']),
-     ('practice B Ra6+', 'rank', 'e4', 'a5', 'e6', ['a5a6']),
-     ('practice C Ra5+', 'rank', 'f3', 'a4', 'g5', ['a4a5']),
-     ('practice D Rb5', 'rank-reply', 'f3', 'a5', 'h4', ['a5b5']),
-     ('practice D Rh5#', 'rank-finish', 'f3', 'b5', 'h3', ['b5h5']),
-     ('practice E Ke4', 'file', 'f3', 'd8', 'c3', ['f3e4']),
-     ('practice F Rh3, Rg1 or Rg8', 'start', 'f3', 'g3', 'd2', ['g3h3', 'g3g1', 'g3g8']),
-     ('practice G Rf6', 'start', 'h3', 'g6', 'h1', ['g6f6']),
-     ('practice G Rf7', 'corner2', 'h3', 'f6', 'g1', ['f6f7']),
-     ('practice G Rf1#', 'corner3', 'h3', 'f7', 'h1', ['f7f1']),
-    ]
-    for nm, kind, wk, rook, bk, want in ANSWERS:
-        got = sorted(cur['edges'][find(cur, board(wk, rook, bk), kind)])
-        report(got == sorted(want), '%s: program permits %s' % (nm, got))
+    check_practice(html, cur)
     print('\n== single claims')
     # four: every legal reply to 3.Rh1 permits a direct build
     b = board('c3', 'h1', 'e2', white=False); ok = True; seen = []
@@ -297,4 +390,6 @@ def main():
             print('         after Kb4 and ...K%s: %d more' % (bk, val('b4', 'h5', bk, 'rank', g)))
     print('\ndifferences:', bad)
 
-main()
+if __name__ == '__main__':
+    main()
+    sys.exit(bool(bad))
