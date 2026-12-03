@@ -110,6 +110,13 @@ print('boards: %d; with White arrows: %d; with Black replies: %d' % (total, whit
 def check_teaching_diagrams(chapter, game, event):
     figures = [dict(re.findall(r'data-([a-z]+)="([^"]*)"', tag))
                for tag in re.findall(r'<figure ([^>]*)>', chapter)]
+    if event == 'file finish':
+        # The comparison beside the final board starts with Black already in the corner.
+        comparison = figures.pop() if figures and figures[-1].get('example') == 'corner-mate' else {}
+        expected_comparison = dict(pos='c7 b6 a8', turn='white', corner='a8', locks='b6 c7',
+                                   rule='5.F1', moves='b6a6', chosen='b6a6')
+        report(all(comparison.get(key) == value for key, value in expected_comparison.items()),
+               'file finish: the separate target cage shows direct mate from b6 with Black on a8')
     expected = []
     position = game.board()
     for move in game.mainline_moves():
