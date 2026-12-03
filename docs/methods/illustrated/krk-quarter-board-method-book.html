@@ -57,8 +57,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <ol>
 <li><a href="#reading-diagrams">Reading the diagrams</a></li>
 <li><a href="#chapter-idea">The idea behind the method</a></li>
-<li><a href="#chapter-play">Playing with a quarter cage</a></li>
 <li><a href="#chapter-begin">Before the first move</a></li>
+<li><a href="#chapter-play">Playing with a quarter cage</a></li>
 <li><a href="#chapter-guide">The playing instructions</a></li>
 <li><a href="#chapter-game">A complete game from an unconnected rook to mate</a></li>
 <li><a href="#chapter-appendix">The same game reflected across the diagonal</a></li>
@@ -102,9 +102,68 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg><div><b>To remember · Recognize a valid cage</b><p>A quarter cage contains Black off both rook lines and leaves our king outside the whole rectangle. A two-by-two cage is invalid. A rook can draw the right rectangle before it is guarded. If the pieces still need to connect, attend to that first.</p></div></aside>
 </section>
 </article>
+<article class="chapter" aria-labelledby="chapter-begin">
+<h2 id="chapter-begin">Before the first move</h2>
+<p>Look at your starting position. Does our king already guard the rook? Do the rook’s two walls enclose Black in a <a href="#rectangle">valid quarter cage</a>? These questions tell you where to begin.</p>
+<section id="entry"><h3>What does the starting position need?</h3>
+<p>In roughly 89% of legal starts, the first job is to connect the rook to its king. In roughly 5%, the rook is already guarded and White needs to build a valid cage. In roughly 6%, the guarded cage is already there. There is also the rare corner start mate, about once in 400 positions, where White can finish immediately or in three moves.</p>
+<p>If connection or cage building is still needed, first check for the <a href="#corner">rare corner start mate</a>. If that mate does not apply, <a href="#connect">connect the rook</a> when our king does not guard it, or <a href="#build">build the cage</a> when the rook is already guarded.</p>
+<p><strong>Already have a guarded, valid cage?</strong> Skip the setup examples and go straight to <a href="#chapter-play">Playing with a quarter cage</a>.</p>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Counting the starts</b><p>Among all 175,168 legal starts, 155,112 begin with connection, 8,472 with cage building and 11,152 with a guarded, valid cage ready for play. The remaining 432 begin with the rare corner start mate. Each position counts once, according to White’s first job. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">Read the opening conditions in the formal instructions.</a></p></div></aside></section>
+<section id="connect"><h3>Connect the rook</h3>
+<p>The rook is connected when it stands on a square next to our king. Before connecting or building, check for the <a href="#corner">rare corner start mate</a>. Otherwise look first for a rook move that both connects and builds a valid cage.</p>
+<div class="grid">
+<figure data-pos="a3 b5 c2" data-turn="white" data-corner="h1" data-moves="b5b4 b5b3"><figcaption><b>Connect and build in one move</b><span class="notation">Rb4</span>On b4 the rook is next to a3. Its two lines put Black in the rectangle towards h1. Rb3 also builds a valid cage. Either completes both jobs.</figcaption></figure>
+<figure data-pos="d5 f6 e3" data-turn="white" data-moves="f6d6 f6c6 f6e6"><figcaption><b>Connect now, build later</b><span class="notation">Rd6</span>The rook can reach the king’s guard on rank 6, but none of the guarded destinations makes a valid cage. Choose Rd6. After Black moves, look again for a cage. Also permitted: Rc6, Re6+.</figcaption></figure>
+<div class="board-note"><figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8h1 h8h2 h8b8 h8c8"><figcaption><b>Too far away to connect</b><span class="notation">Ra8</span>The rook on h8 cannot reach any neighbour of b1 in one move. Ra8 brings it onto a file next to our king’s. The other arrows show every permitted preparation. Also permitted: Rh1, Rh2, Rb8, Rc8.</figcaption></figure>
+<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg><div><b>To remember · Prepare the connection</b><p>Choose an unattacked square on our king’s rank or either neighbouring rank, or on its file or either neighbouring file. After Black replies, check for the rare corner start mate again, then look for a guarded cage build or a connection.</p></div></aside></div>
+<figure data-pos="b1 a8 d2" data-turn="white" data-moves="a8a1 a8a2"><figcaption><b>Try again after Black replies</b><span class="notation">Ra1</span>After Ra8 Kd2 the rook can reach our king in one move. We choose Ra1. Black’s next move will help determine where the cage can be built. Also permitted: Ra2+.</figcaption></figure>
+</div>
+
+</section>
+<section id="build"><h3>Build the cage</h3>
+<p>Our king already guards the rook. Look for a rook move that builds a valid cage on a square our king guards. In the first diagram that move is blocked. The rook steps off the line it shares with our king so it can try again after Black’s reply.</p>
+<div class="grid">
+<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><figcaption><b>Step off the shared file</b><span class="notation">Rc6</span>The kings stand on the d-file. With the rook on d6, a guarded build is impossible. Step the rook to a square diagonally next to our king. Both marked squares qualify. Also permitted: Re6.</figcaption></figure>
+<figure data-pos="d5 c6 e2" data-turn="white" data-moves="c6c4"><figcaption><b>Now build the rectangle</b><span class="notation">Rc4</span>After …Ke2, the rook can go down the c-file to c4. White’s king guards it there. The new cage points towards h1.</figcaption></figure>
+<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1"><figcaption><b>See what Black’s reply leaves</b>After …Kd3 the 24-square cage is on the board. The opening is over. From here look for a guarded shrink.</figcaption></figure>
+</div>
+<p>If the pieces share a rank, the two squares diagonally next to our king lie one step up and one step down the rook’s file instead. Either square is allowed. After Black replies, use the valid cage if one has appeared. Otherwise check for the rare corner start mate again, then try the guarded build.</p>
+<h4>Sometimes Black’s reply completes the cage</h4>
+<div class="grid">
+<figure data-pos="b1 a1 d2" data-turn="white" data-moves="a1a2"><figcaption><b>Step off the shared rank</b><span class="notation">Ra2+</span>Ra2+ keeps the rook next to b1. While Black stands on rank 2 it is on the rook’s line. Look again after the reply.</figcaption></figure>
+<figure data-pos="b1 a2 c3" data-turn="white" data-corner="h8" data-moves="a2b2"><figcaption><b>Black has stepped inside</b><span class="notation">Rb2</span>After …Kc3 the rook on a2 and the corner h8 define a valid cage. White can go straight to shrinking it with Rb2.</figcaption></figure>
+</div>
+</section>
+<section id="corner"><h3>Rare corner start mate</h3>
+<p>The rare corner start mate can apply on the first turn or later, when Black steps into a corner while White is still preparing the connection or the cage. Look for the kings facing each other along a file or rank with one square between them. Our king stays still. The rook’s distance from the line the kings share decides whether it mates at once or needs three moves.</p>
+<h4>When the kings share a file</h4>
+<p>If the rook is two or more files from the kings, move it straight to Black’s rank for mate. If it is on the kings’ file or the next file, use the three-move sequence shown after the first diagram.</p>
+<div class="grid">
+<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><figcaption><b>Far enough away to mate at once</b><span class="notation">Rd1#</span>The kings share the a-file. The rook is beyond the neighbouring b-file. Go straight to Black’s rank.</figcaption></figure>
+<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare the rook waiting move</b><span class="notation">Rc2</span>The rook is close to the kings’ file. The kings stand on the a-file, so put it on the c-file, on c2. Black can now leave a1 only for b1.</figcaption></figure>
+<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Step along the c-file away from Black’s rank. After Rc3 the only reply is …Ka1. If the rook started this step on c8 it would go inward to c7 instead.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
+</div>
+<h4>When the kings share a rank</h4>
+<p>If the rook is two or more ranks from the kings, move it straight to Black’s file for mate. If it is on the kings’ rank or the next rank, use the three-move sequence shown after the first diagram.</p>
+<div class="grid">
+<figure data-pos="c1 e4 a1" data-turn="white" data-moves="e4a4"><figcaption><b>Far enough away to mate at once</b><span class="notation">Ra4#</span>The kings share rank 1. From e4 the rook can go straight to a4 and check down the a-file. Our king on c1 covers b1 and b2.</figcaption></figure>
+<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare across the ranks</b><span class="notation">Rb3</span>The kings share rank 1. Take the rook to rank 3. Black has only …Ka2.</figcaption></figure>
+<figure data-pos="c1 c3 a2" data-turn="black" data-replies="a2a1" data-control="b1 d1 b2 c2 d2 a3 b3 d3 e3 f3 g3 h3" data-closed="b1 b2 a3 b3"><figcaption><b>The waiting move leaves only the corner</b><span class="notation">After Rc3 · …Ka1</span>White has moved the rook from b3 to c3, one file farther from Black. If it started this step on h3, it would go inward to g3 instead. Our king guards b1 and b2. The rook shuts off rank 3, leaving only a1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>The rook comes to a3, two squares from the corner. It checks down the a-file. Our king keeps b1 and b2 covered.</figcaption></figure>
+</div>
+
+<h4>When the rare corner start mate applies during preparation</h4>
+<p>In the first diagram White is trying to connect the rook. Black’s reply to Re2+ brings the kings into opposition with Black in the corner, so White can begin the rare corner start mate. In the second diagram Black is also in the corner, but the kings do not face each other. White continues building the cage.</p>
+<div class="grid">
+<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3"><figcaption><b>Black can enter the corner later</b><span class="notation">Re2+ Ka1</span>Choose Re2+ from the four preparation moves. If Black replies …Ka1, the kings face each other along rank 1. The rare corner start mate now applies. The rook on e2 is one rank from the kings.</figcaption></figure>
+<figure data-pos="b3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Look at the kings as well as the cage</b><span class="notation">Rc2</span>The kings are offset. The two-by-two rectangle alone does not trigger the rare corner start mate. Rc2 builds a valid cage. After …Kb1 the ordinary rook wait forces mate.</figcaption></figure>
+</div></section>
+</article>
 <article class="chapter" aria-labelledby="chapter-play">
 <h2 id="chapter-play">Playing with a quarter cage</h2>
-<p>Start with a valid cage and a connected rook. Our king stands next to the rook and guards it. First see how White shrinks the cage and finishes the mate. Then <a href="#chapter-begin">Before the first move</a> shows how to get a guarded cage when the pieces start apart or have yet to form a cage.</p>
+<p>Our king guards the rook, and the rook encloses Black in a valid quarter cage. Shrink the rectangle until Black has just one rank or file to walk on. If Black is already confined to one line, go straight to <a href="#target-cage">Build the target cage</a>. If our rook and king already occupy their lock squares, go straight to <a href="#finish">Give mate from the target cage</a>.</p>
 <section id="shrink"><h3>Can the rook make the rectangle smaller?</h3>
 <p>Keep the same board corner. Look for a guarded rook move that builds a smaller valid rectangle. If you can make more than one depth of cut, take the smallest rectangle you can reach. The king can stay where it is.</p>
 <div class="grid">
@@ -197,64 +256,6 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="c2 a3 a1" data-turn="mate" data-control="a1 b1 c1 d1 a2 b2 d2 b3 c3 d3 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>The same mate in both lines</b><span class="notation">Ra3#</span>Both lines end here. The outlines show the checked king on a1 and its three closed escapes.</figcaption></figure>
 </div>
 </section></section>
-</article>
-<article class="chapter" aria-labelledby="chapter-begin">
-<h2 id="chapter-begin">Before the first move</h2>
-<p>Now look at a fresh position. Does our king already guard the rook? Do its two walls already enclose Black? These questions tell us how much preparation White needs.</p>
-<section id="entry"><h3>What does the starting position need?</h3>
-<p>In roughly 89% of legal starts, the first job is to connect the rook to its king. In roughly 5%, the rook is already guarded and White needs to build a valid cage. In roughly 6%, the guarded cage is already there. There is also the rare corner start mate, about once in 400 positions, where White can finish immediately or in three moves.</p>
-<p>The next two lessons show how to <a href="#connect">connect the rook</a> and <a href="#build">build the cage</a>. In play, if either job is still needed, check first for the <a href="#corner">rare corner start mate</a>. With a guarded, valid cage already on the board, go straight to <a href="#guide">the playing instructions</a>.</p>
-<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Counting the starts</b><p>Among all 175,168 legal starts, 155,112 begin with connection, 8,472 with cage building and 11,152 with a guarded, valid cage ready for play. The remaining 432 begin with the rare corner start mate. Each position counts once, according to White’s first job. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">Read the opening conditions in the formal instructions.</a></p></div></aside></section>
-<section id="connect"><h3>Connect the rook</h3>
-<p>The rook is connected when it stands on a square next to our king. Before connecting or building, check for the <a href="#corner">rare corner start mate</a>. Otherwise look first for a rook move that both connects and builds a valid cage.</p>
-<div class="grid">
-<figure data-pos="a3 b5 c2" data-turn="white" data-corner="h1" data-moves="b5b4 b5b3"><figcaption><b>Connect and build in one move</b><span class="notation">Rb4</span>On b4 the rook is next to a3. Its two lines put Black in the rectangle towards h1. Rb3 also builds a valid cage. Either completes both jobs.</figcaption></figure>
-<figure data-pos="d5 f6 e3" data-turn="white" data-moves="f6d6 f6c6 f6e6"><figcaption><b>Connect now, build later</b><span class="notation">Rd6</span>The rook can reach the king’s guard on rank 6, but none of the guarded destinations makes a valid cage. Choose Rd6. After Black moves, look again for a cage. Also permitted: Rc6, Re6+.</figcaption></figure>
-<div class="board-note"><figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8h1 h8h2 h8b8 h8c8"><figcaption><b>Too far away to connect</b><span class="notation">Ra8</span>The rook on h8 cannot reach any neighbour of b1 in one move. Ra8 brings it onto a file next to our king’s. The other arrows show every permitted preparation. Also permitted: Rh1, Rh2, Rb8, Rc8.</figcaption></figure>
-<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg><div><b>To remember · Prepare the connection</b><p>Choose an unattacked square on our king’s rank or either neighbouring rank, or on its file or either neighbouring file. After Black replies, check for the rare corner start mate again, then look for a guarded cage build or a connection.</p></div></aside></div>
-<figure data-pos="b1 a8 d2" data-turn="white" data-moves="a8a1 a8a2"><figcaption><b>Try again after Black replies</b><span class="notation">Ra1</span>After Ra8 Kd2 the rook can reach our king in one move. We choose Ra1. Black’s next move will help determine where the cage can be built. Also permitted: Ra2+.</figcaption></figure>
-</div>
-
-</section>
-<section id="build"><h3>Build the cage</h3>
-<p>Sometimes the pieces already touch, yet no guarded rook move can put Black inside a valid rectangle. Moving the rook sideways off the line it shares with its king gives it a new route.</p>
-<div class="grid">
-<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><figcaption><b>Step off the shared file</b><span class="notation">Rc6</span>The kings stand on the d-file. With the rook on d6, a guarded build is impossible. Step the rook to a square diagonally next to our king. Both marked squares qualify. Also permitted: Re6.</figcaption></figure>
-<figure data-pos="d5 c6 e2" data-turn="white" data-moves="c6c4"><figcaption><b>Now build the rectangle</b><span class="notation">Rc4</span>After …Ke2, the rook can go down the c-file to c4. White’s king guards it there. The new cage points towards h1.</figcaption></figure>
-<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1"><figcaption><b>See what Black’s reply leaves</b>After …Kd3 the 24-square cage is on the board. The opening is over. From here look for a guarded shrink.</figcaption></figure>
-</div>
-<p>If the pieces share a rank, the two squares diagonally next to our king lie one step up and one step down the rook’s file instead. Either square is allowed. After Black replies, use the valid cage if one has appeared. Otherwise check for the rare corner start mate again, then try the guarded build.</p>
-<h4>Sometimes Black’s reply completes the cage</h4>
-<div class="grid">
-<figure data-pos="b1 a1 d2" data-turn="white" data-moves="a1a2"><figcaption><b>Step off the shared rank</b><span class="notation">Ra2+</span>Ra2+ keeps the rook next to b1. While Black stands on rank 2 it is on the rook’s line. Look again after the reply.</figcaption></figure>
-<figure data-pos="b1 a2 c3" data-turn="white" data-corner="h8" data-moves="a2b2"><figcaption><b>Black has stepped inside</b><span class="notation">Rb2</span>After …Kc3 the rook on a2 and the corner h8 define a valid cage. White can go straight to shrinking it with Rb2.</figcaption></figure>
-</div>
-</section>
-<section id="corner"><h3>Rare corner start mate</h3>
-<p>The rare corner start mate can apply on the first turn or later, when Black steps into a corner while White is still preparing the connection or the cage. Look for the kings facing each other along a file or rank with one square between them. Our king stays still. The rook’s distance from the line the kings share decides whether it mates at once or needs three moves.</p>
-<h4>When the kings share a file</h4>
-<p>If the rook is two or more files from the kings, move it straight to Black’s rank for mate. If it is on the kings’ file or the next file, use the three-move sequence shown after the first diagram.</p>
-<div class="grid">
-<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><figcaption><b>Far enough away to mate at once</b><span class="notation">Rd1#</span>The kings share the a-file. The rook is beyond the neighbouring b-file. Go straight to Black’s rank.</figcaption></figure>
-<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare the rook waiting move</b><span class="notation">Rc2</span>The rook is close to the kings’ file. The kings stand on the a-file, so put it on the c-file, on c2. Black can now leave a1 only for b1.</figcaption></figure>
-<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Step along the c-file away from Black’s rank. After Rc3 the only reply is …Ka1. If the rook started this step on c8 it would go inward to c7 instead.</figcaption></figure>
-<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
-</div>
-<h4>When the kings share a rank</h4>
-<p>If the rook is two or more ranks from the kings, move it straight to Black’s file for mate. If it is on the kings’ rank or the next rank, use the three-move sequence shown after the first diagram.</p>
-<div class="grid">
-<figure data-pos="c1 e4 a1" data-turn="white" data-moves="e4a4"><figcaption><b>Far enough away to mate at once</b><span class="notation">Ra4#</span>The kings share rank 1. From e4 the rook can go straight to a4 and check down the a-file. Our king on c1 covers b1 and b2.</figcaption></figure>
-<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare across the ranks</b><span class="notation">Rb3</span>The kings share rank 1. Take the rook to rank 3. Black has only …Ka2.</figcaption></figure>
-<figure data-pos="c1 c3 a2" data-turn="black" data-replies="a2a1" data-control="b1 d1 b2 c2 d2 a3 b3 d3 e3 f3 g3 h3" data-closed="b1 b2 a3 b3"><figcaption><b>The waiting move leaves only the corner</b><span class="notation">After Rc3 · …Ka1</span>White has moved the rook from b3 to c3, one file farther from Black. If it started this step on h3, it would go inward to g3 instead. Our king guards b1 and b2. The rook shuts off rank 3, leaving only a1.</figcaption></figure>
-<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>The rook comes to a3, two squares from the corner. It checks down the a-file. Our king keeps b1 and b2 covered.</figcaption></figure>
-</div>
-
-<h4>When the rare corner start mate applies during preparation</h4>
-<p>In the first diagram White is trying to connect the rook. Black’s reply to Re2+ brings the kings into opposition with Black in the corner, so White can begin the rare corner start mate. In the second diagram Black is also in the corner, but the kings do not face each other. White continues building the cage.</p>
-<div class="grid">
-<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3"><figcaption><b>Black can enter the corner later</b><span class="notation">Re2+ Ka1</span>Choose Re2+ from the four preparation moves. If Black replies …Ka1, the kings face each other along rank 1. The rare corner start mate now applies. The rook on e2 is one rank from the kings.</figcaption></figure>
-<figure data-pos="b3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Look at the kings as well as the cage</b><span class="notation">Rc2</span>The kings are offset. The two-by-two rectangle alone does not trigger the rare corner start mate. Rc2 builds a valid cage. After …Kb1 the ordinary rook wait forces mate.</figcaption></figure>
-</div></section>
 </article>
 <article class="chapter" id="guide" aria-labelledby="chapter-guide">
 <h2 id="chapter-guide">The playing instructions</h2>
