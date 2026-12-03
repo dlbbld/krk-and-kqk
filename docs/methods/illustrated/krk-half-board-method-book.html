@@ -60,6 +60,7 @@ small { font-size:12px; color:var(--muted) }
 #start, .chapter {width:min(100%,210mm);margin:20px auto;background:var(--paper);padding:12mm 14mm}
 .chapter > h2 {color:var(--ink);font-size:38px;margin:0;padding-bottom:4mm;border-bottom:2px solid var(--teal)}
 .chapter section {padding:7mm 0 3mm}
+.chapter h3 + section {padding-top:0}
 .chapter section + section {border-top:1px solid #c9d6ce;margin-top:4mm}
 .chapter h3 {font-size:28px;margin:0 0 .4em;color:#195950}
 .chapter h4, .chapter h5 {font:600 18px/1.25 "Segoe UI",Arial,sans-serif;color:#254749;margin:1em 0 .4em}
@@ -219,12 +220,12 @@ pre {overflow-wrap:anywhere}
 <svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>
 <p class="tip-title">How it works</p>
 <h4 id="why-keep-direction">Why keep the same direction?</h4>
-<p>White has a king on c2 and a rook on g3 against Black’s king on a4. It is White’s move. Only the rook’s rank separates the kings, so the method calls for rank play. Each diagram shows the position after a different first move. In both, Black is to move.</p>
+<p>White has a rank cage. The rook on g3 separates the kings along the third rank. Here White could also play Rb3 to build a file cage. How much difference would switching make?</p>
 <div class="grid">
-<figure data-pos="c2 g4 a4" data-turn="black" data-control="rank" data-exits="a3 a5 b5"><figcaption><b>Keep the rank fence</b><span class="notation">1.Rg4+</span>This is the method’s <a href="#trap">check with mate trap</a>. Stepping forward to a3 falls into the trap, but Black can retreat to a5 or b5. With White following the <a href="#reference">rank-play instructions</a>, the longest game takes <strong>20 White moves</strong>, counting Rg4+.</figcaption></figure>
-<figure data-pos="c2 b3 a4" data-turn="black" data-cage="file" data-fence data-exits="a5"><figcaption><b>Switch to a file fence</b><span class="notation">1.Rb3</span>This move departs from the method. The rook closes the b-file, cuts off a3 and is guarded by the king on c2. Black has only …Ka5. From there White can follow the <a href="#file-reference">file-play instructions</a>. The longest game takes <strong>10 White moves</strong>, counting Rb3.</figcaption></figure>
+<figure data-pos="c2 g3 a4" data-cage="rank" data-fence><figcaption><b>The starting position</b><span class="notation">White to move · Kc2 and Rg3 against Ka4</span>The method keeps the rank fence and plays <strong>1.Rg4+</strong>. Following the <a href="#reference">rank-play instructions</a>, White mates in at most <strong>20 White moves</strong>, including Rg4+.</figcaption></figure>
+<figure data-pos="c2 b3 a4" data-turn="black" data-cage="file" data-fence data-exits="a5"><figcaption><b>After switching to a file cage</b><span class="notation">After 1.Rb3 · Black to move</span>The rook now holds the b-file. Black’s only reply is …Ka5. Following the <a href="#file-reference">file-play instructions</a> from there, White mates in at most <strong>10 White moves</strong>, including Rb3.</figcaption></figure>
 </div>
-<p>Switching saves ten moves here. Keeping the direction means you can concentrate on shrinking the cage without comparing two fences on every turn.</p>
+<p>Switching cuts the longest game in half here. The method keeps the same direction because it is easier to play that way. Once you have chosen a fence, you can concentrate on shrinking the cage in that direction without comparing two possible fences on every turn.</p>
 </aside>
 
 </section>

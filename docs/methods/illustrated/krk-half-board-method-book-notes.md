@@ -8,7 +8,7 @@ The remaining notes describe the earlier review of commit `19ded6263ec066e8e3dad
 
 ## Review the 20-versus-10 comparison
 
-Start from `8/8/8/8/k7/6R1/2K5/8 w - - 0 1`. Can a reader tell why the method chooses rank play, why the two boards have Black to move, and which line to play when following the book?
+Start from `8/8/8/8/k7/6R1/2K5/8 w - - 0 1`. Does the first board show White to move in the original rank cage, and the second Black to move after the alternative 1.Rb3? Can a reader tell which line the method plays and why it keeps the same direction?
 
 - Replay **1.Rg4+**. Verify the three legal replies. In the rank-play graph the continuations after **…Ka3**, **…Ka5** and **…Kb5** take at most 2, 19 and 18 further White moves respectively. Including the check gives a maximum of **20**.
 - Replay **1.Rb3 Ka5**. Verify that Black has only that reply and that the file-play instructions apply to the resulting b-file cage. Its maximum is 9 further White moves. Including the switch gives **10**.
