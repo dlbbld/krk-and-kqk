@@ -89,7 +89,7 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'file-checks': {1: 'choose', 2: 'file', 4: 'file-reply', 5: 'file'},
  'file-edge': {i: 'file' for i in range(1, 5)}, 'file-finish': {i: 'file' for i in range(1, 8)},
 }
-RANK_LESSONS = {'rook', 'opposition', 'mate', 'trap', 'early-check', 'approach', 'approach-why', 'approach-edge'}
+RANK_LESSONS = {'rook', 'opposition', 'mate', 'trap', 'early-check', 'approach', 'approach-why', 'approach-inward', 'approach-edge'}
 LESSON_AXIS = {section: 'rank' for section in RANK_LESSONS}
 LESSON_AXIS.update({'file-' + section: 'file' for section in RANK_LESSONS})
 LESSON_AXIS.update({'rank-rook-wait': 'rank', 'file-rook-wait': 'file'})
