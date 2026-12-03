@@ -205,12 +205,12 @@ pre {overflow-wrap:anywhere}
 <figure data-pos="a3 b8 a1" data-turn="stalemate" data-control="file" data-exits=""><figcaption><b>A move to the edge</b><span class="notation">After Rb8</span>Black to move. The rook still covers b1, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure></div></aside>
 <h4>Kings sharing a rank</h4>
 <div class="grid three">
-<figure data-pos="c1 f2 a1" data-moves="f2f3"><figcaption><b>Prepare rook waiting move</b><span class="notation">(1. Rf3)</span>Move the rook to rank 3. Black has only …Ka2.</figcaption></figure>
-<figure data-pos="c1 f3 a2" data-moves="f3g3"><figcaption><b>Rook waiting move</b><span class="notation">(2. Rg3)</span>Wait along the rook’s rank, one square farther from Black’s file. If the edge prevents that step, go one square the other way. Black must play …Ka1.</figcaption></figure>
-<figure data-pos="c1 a3 a1" data-turn="mate" data-control="file"><figcaption><b>File mate</b><span class="notation">(3. Ra3#)</span>From g3, check on Black’s file. Our king on c1 seals b1 and b2.</figcaption></figure>
+<figure data-pos="c1 f2 a1" data-moves="f2f3"><figcaption><b>Prepare rook waiting move</b><span class="notation">(1. Rf3)</span>White must open a2. Rb2 leaves Black with no legal move and no check, which is stalemate, a draw. Move the rook to the third rank instead. Black must come out with …Ka2.</figcaption></figure>
+<figure data-pos="c1 f3 a2" data-moves="f3g3"><figcaption><b>Rook waiting move</b><span class="notation">(2. Rg3)</span>Wait one square along the rook’s rank away from Black’s file. If that step goes off the board, step one square the other way. Black must return with …Ka1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="file"><figcaption><b>File mate</b><span class="notation">(3. Ra3#)</span>From g3, bring the rook onto Black’s file. The king on c1 seals the b-file.</figcaption></figure>
 </div>
 <aside class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Leave Black a move</p>
-<p>With the kings on the same rank, the usual cage build with Rb2 and the edge move Rh2 would both stalemate Black. Here the mating manoeuvre starts with Rf3 to open a2. After …Ka2, the rook’s waiting move forces the king back to a1 for mate.</p>
+<p>The usual cage build with Rb2 would stalemate Black. So would the edge move Rh2. The mating manoeuvre starts with Rf3 instead. It opens a2 for Black’s only reply, and the rook’s waiting move then forces the king back to a1 for mate.</p>
 <div class="grid three">
 <figure data-pos="c1 f2 a1" data-control="rank"><figcaption><b>Before White moves</b>The rook covers the second rank. Amber also marks the squares our king guards. Black has no escape. It is White’s turn.</figcaption></figure>
 <figure data-pos="c1 b2 a1" data-turn="stalemate" data-control="rank" data-exits=""><figcaption><b>An immediate cage</b><span class="notation">After Rb2</span>Black to move. The rook closes a2, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure>
