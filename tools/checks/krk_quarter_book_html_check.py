@@ -28,7 +28,8 @@ for line in open(sys.argv[2]):
         labels[(p[1], p[3])] = p[6]
     elif p[0] == 'source':
         source = p[1]
-text = open(sys.argv[1]).read()
+with open(sys.argv[1], encoding='utf-8') as book:
+    text = book.read()
 bad = 0
 
 
@@ -71,6 +72,10 @@ for sec in re.split(r'(?=<section[^>]*id=")', text):
             every = sorted({('/'.join(sorted({labels[(n, m)] for m in edges[n]})), ' '.join(sorted(edges[n]))) for n in by_fen[b.board_fen()]})
             white_boards += 1
             report(bool(hits), '%s: book shows %s; program %s' % (tag, ' '.join(sorted(shown)), '; '.join('[%s] %s' % e for e in every)))
+            if 'rule' in a:
+                expected = a['rule']
+                report(any(all(labels[n, m].split()[0] == expected for m in shown) for n in hits),
+                       f'{tag}: the illustrated moves follow rule {expected}')
         if a.get('replies'):
             b = board(a['pos'], white=False)
             reply_boards += 1

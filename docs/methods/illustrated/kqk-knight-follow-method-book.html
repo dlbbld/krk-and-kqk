@@ -224,26 +224,26 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 </section>
 </article>
 <article class="chapter" aria-labelledby="guide"><h2 id="guide">The playing instructions</h2>
-<p>Start from any legal position with White to move. Work through the jobs in order, keeping your place after each Black reply. Within a job, play the first instruction that gives a move. If it offers several moves, choose any one.</p>
-<h3>Look for the corner mate</h3>
+<p>Start from any legal position with White to move. Check the phases in order and skip any you do not need. The phases go forward only. A step may repeat after Black replies. Within each phase, play the first instruction that gives a move. If it offers several moves, choose any one.</p>
+<h3>Phase 0 · Look for the corner mate</h3>
 <p>Before your first move only, look at Black’s king. If it stands in a corner, our king guards the square diagonally next to that corner and the queen can move there, move her there for mate. Otherwise continue.</p>
-<h3>Build a valid quarter cage</h3>
+<h3>Phase 1 · Build a valid quarter cage</h3>
 <p>Imagine a rectangle with the queen and a board corner at opposite ends of its diagonal. Include the queen’s rank and file. Black’s king must be inside the rectangle, off the queen’s rank and file, and our king must be outside the whole rectangle. For a <em>valid</em> cage, the queen must be neither diagonally next to the cage corner nor a knight’s move from it. A knight’s move is two squares in one direction and one across. A king guards or attacks the squares next to it, including diagonally.</p>
-<p>If there is already a valid cage, go straight to “Reach knight distance”. Otherwise try these in order:</p>
-<ol><li>If the queen can build a valid cage on a square our king guards or Black’s king does not attack, make any such move. After Black replies, go to “Reach knight distance”.</li>
-<li>If the queen is off the edge, move her to any edge square Black’s king does not attack. A corner is allowed. If this gives mate, the game is over. After a reply, go to “Reach knight distance” if there is a valid cage. Otherwise try the direct build again.</li>
+<p>If there is already a valid cage, go straight to phase 2. Otherwise try these in order:</p>
+<ol><li>If the queen can build a valid cage on a square our king guards or Black’s king does not attack, make any such move. After Black replies, go to phase 2.</li>
+<li>If the queen is off the edge, move her to any edge square Black’s king does not attack. A corner is allowed. If this gives mate, the game is over. After a reply, go to phase 2 if there is a valid cage. Otherwise try the direct build again.</li>
 <li>Move the queen to any unoccupied corner Black’s king does not attack. If she is already in a corner, choose another. After Black replies, try the direct build again.</li></ol>
-<h3>Reach knight distance</h3>
+<h3>Phase 2 · Establish knight distance</h3>
 <p>First look for the <em>target cage</em>. This is a valid cage with the queen on either lock square for its corner. To find a lock, count three squares from the cage corner along one edge, then one square in. Use the other edge to find the second lock. From a1, for example, the locks are d2 and b4.</p>
-<p>If the target cage is already there, go straight to “Support and mate”. Otherwise, if the queen is already a knight’s move from Black’s king, go to “Follow”. If neither is true, try these in order:</p>
-<ol><li>If the queen can move to knight distance from Black’s king while keeping a valid cage towards the same corner, do so. After Black replies, go to “Support and mate” if the target cage is there. Otherwise begin “Follow”, even if Black has moved out of knight distance.</li>
-<li>Move the queen onto a rank next to Black’s rank or a file next to Black’s file, keeping a valid cage towards the same corner. She may move along such a line if already on it. Choose a square our king guards or Black’s king does not attack. After Black replies, try the first move in this list again if the queen is outside knight distance. If she is at knight distance, go to “Support and mate” if the target cage is there, or to “Follow” otherwise.</li></ol>
-<h3>Follow</h3>
-<ol><li><strong>Black is in a corner.</strong> Move the queen to the reachable lock for Black’s corner. After Black replies, go to “Support and mate”.</li>
-<li><strong>Invert from an edge.</strong> If the queen is at knight distance on rank 1 or 8, move her along her file to knight distance from Black. If she is at knight distance on file a or h instead, move her along her rank to knight distance. After Black replies, start “Follow” again.</li>
-<li><strong>Follow with the queen.</strong> If you can, move her to knight distance from Black, keeping a valid cage towards the same corner. Try this even if she is already at knight distance. Look at the cage as soon as you move her. If you have built the target cage, go to “Support and mate” after Black replies. Otherwise start “Follow” again after the reply.</li>
-<li><strong>Wait with our king.</strong> Leave the queen where she is. Move our king to any legal square outside the cage. After Black replies, start “Follow” again.</li></ol>
-<h3>Support and mate</h3>
+<p>If the target cage is already there, go straight to phase 4. Otherwise, if the queen is already a knight’s move from Black’s king, go to phase 3. If neither is true, try these in order:</p>
+<ol><li>If the queen can move to knight distance from Black’s king while keeping a valid cage towards the same corner, do so. After Black replies, go to phase 4 if the target cage is there. Otherwise begin phase 3, even if Black has moved out of knight distance.</li>
+<li>Move the queen onto a rank next to Black’s rank or a file next to Black’s file, keeping a valid cage towards the same corner. She may move along such a line if already on it. Choose a square our king guards or Black’s king does not attack. After Black replies, try the first move in this list again if the queen is outside knight distance. If she is at knight distance, go to phase 4 if the target cage is there, or to phase 3 otherwise.</li></ol>
+<h3>Phase 3 · Follow at knight distance until you reach the target cage</h3>
+<ol><li><strong>Black is in a corner.</strong> Move the queen to the reachable lock for Black’s corner. After Black replies, go to phase 4.</li>
+<li><strong>Invert from an edge.</strong> If the queen is at knight distance on rank 1 or 8, move her along her file to knight distance from Black. If she is at knight distance on file a or h instead, move her along her rank to knight distance. After Black replies, start again at the first step of phase 3.</li>
+<li><strong>Follow with the queen.</strong> If you can, move her to knight distance from Black, keeping a valid cage towards the same corner. Try this even if she is already at knight distance. Look at the cage as soon as you move her. If you have built the target cage, go to phase 4 after Black replies. Otherwise start again at the first step of phase 3 after the reply.</li>
+<li><strong>Wait with our king.</strong> Leave the queen where she is. Move our king to any legal square outside the cage. After Black replies, start again at the first step of phase 3.</li></ol>
+<h3>Phase 4 · Support and mate</h3>
 <p>Count diagonally inwards from the cage corner. The first square is the queen’s <em>mating square</em>. The second is our king’s <em>support mating square</em>. Try these in order on each turn until mate:</p>
 <ol><li>If our king is on the support mating square, move the queen to the mating square. This is mate.</li><li>If our king shares the support square’s rank or file, take one king step towards it along that line.</li><li>If our king stands on the edge diagonally next to our queen, step straight off that edge with our king.</li><li>Otherwise take one diagonal king step closer to both the support square’s rank and its file.</li></ol>
 <aside id="lose-your-place" class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>If you lose your place, read the playing instructions from the beginning on your next turn. Knight Follow has no manoeuvre with a second move to remember, so you can work out what to play from the position on the board. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
