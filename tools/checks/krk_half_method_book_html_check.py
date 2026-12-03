@@ -275,15 +275,18 @@ def main():
     report(all(x[0] == ['h6h7'] for x in got.values()), 'early-check board 5: after Kb5 every reply is answered by Rh7 %s' % got)
     got = {bk: (permits('c5', 'h6', bk, 'rank'), cur['labels'][(find(cur, board('c5', 'h6', bk), 'rank'), 'h6h7')]) for bk in ('c7', 'a7', 'a8', 'b8', 'c8')}
     report(all(x[0] == ['h6h7'] for x in got.values()) and 'opposition' in got['c7'][1] and 'trap' in got['a7'][1], 'early-check board 6: after Kc5 every reply is answered by Rh7 %s' % got)
-    # In the rook-chase example Black heads towards the rook from g8, then crosses into opposition.
-    b = board('e6', 'h7', 'g8')
+    # Black chases the rook along rank six until the kings face each other.
+    b = board('e4', 'h5', 'g6')
     n = find(cur, b, 'rank')
-    for white, black in [('Ra7', 'Kf8'), ('Rb7', 'Ke8')]:
+    for white, black in [('Ra5', 'Kf6'), ('Rb5', 'Ke6')]:
         w = b.push_san(white).uci()
         r = b.push_san(black).uci()
         n = cur['edges'][n][w][r]
-    mate = b.push_san('Rb8#').uci()
-    report(set(cur['edges'][n]) == {mate} and b.is_checkmate(), 'rook: Ra7 Kf8 Rb7 Ke8 Rb8# ends the chase')
+    check = b.push_san('Rb6+').uci()
+    retreats = {'e6d7', 'e6e7', 'e6f7'}
+    report(set(cur['edges'][n]) == {check} and set(cur['edges'][n][check]) == retreats
+           and b.is_check() and {move.uci() for move in b.legal_moves} == retreats,
+           'rook: Ra5 Kf6 Rb5 Ke6 Rb6+ forces Black onto rank seven')
     # early-check comparison, see the review text
     def val(wk, rook, bk, kind, graph):
         return graph['nodes'][find(graph, board(wk, rook, bk), kind)]['value']
