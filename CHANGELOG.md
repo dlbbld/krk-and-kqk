@@ -9,6 +9,9 @@
   declares the licence. No source file changed, so the runtime source
   identity is the same
   ([decision](decisions/development/project-decisions.md#licences-2026-12-05)).
+  Each method book states CC BY 4.0 above its artwork credit, so the PDF made
+  from the HTML carries it too, and the paper states both licences under
+  “Availability and reproducibility”.
 - KRK half-board explanations, 2026-12-05: Daniel had Grok's three points
   fixed. The preparation example ends with 2.Rh8 Kd2 and says that 3.Rh3 is
   then the 1.1 move. The tied 1.1 example is printed once, under one
