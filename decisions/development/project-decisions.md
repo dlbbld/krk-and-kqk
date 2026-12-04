@@ -35,6 +35,8 @@ The playing instructions in each book are a self-contained excerpt for use at th
 
 Daniel retired the separate illustrated Markdown companions and their PDF editions for all three methods. Each method has two reader documents. Its playing instructions define the procedure. Their explanations give a short phase overview, an annotated game chosen for rule coverage, a rare corner start, a longest defence and a reference example for each rule. The method book teaches the player with diagrams and links to the technical instructions. The explanations point directly to the illustrated game in the book.
 
+On 4 December Daniel asked that each book open with the plan on the board, a brief mention of the computer check and the purpose of the illustrated lessons for the player. The first optional timing box gives the number of starting positions, the maximum and the average.
+
 Keep the annotated PGNs and index the supplementary games by method and playing situation. A reader can ask an AI with access to the version 1.0.0 repository to generate a further example and check its moves and rule labels. The paper keeps the sources of the diagrams it uses. An optional fourth-stage review reads the method book alongside the explanations.
 
 ## Method book display and print, 2026-12-03
