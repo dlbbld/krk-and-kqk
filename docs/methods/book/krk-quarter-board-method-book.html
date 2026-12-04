@@ -42,7 +42,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   #guide li, #guide .note {break-inside:avoid}
   #chapter-idea, #chapter-idea + p {break-after:avoid}
   #counting-starts {break-inside:avoid}
-  .setup h3, .setup h3 + p {break-after:avoid}
+  .setup :is(h3,h4), .setup h3 + p {break-after:avoid}
   .chapter.setup h3 {font-size:22px;margin:.65em 0 .3em}
   .setup .grid {gap:3mm 6mm;margin:2mm 0 3mm}
   .setup figure > svg {max-width:41mm}
@@ -294,7 +294,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
 <p>Every connection from b5 or b8 (Rb2, Rb3 or Rb4) keeps b1 covered. Our king guards a2 and b2, so connecting would stalemate Black. Moving the rook to the c-file gives Black b1.</p></div></aside>
 <div class="connected-rook">
-<h5>Three-move manoeuvre · Rook already connected (b2)</h5>
+<h5 id="corner-file-connected">Three-move manoeuvre · Rook already connected (b2)</h5>
 <div class="grid corner-sequence">
 <figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc2</span>Our king already guards b2, so this corner mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kb3 would stalemate Black. Keep the king on a3 and play Rc2. Black can now leave a1 only for b1.</figcaption></figure>
 <figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
@@ -328,7 +328,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
 <p>Every connection from e2 or h2 (Rb2, Rc2 or Rd2) keeps a2 covered. Our king guards b1 and b2, so connecting would stalemate Black. Moving the rook to the third rank gives Black a2.</p></div></aside>
 <div class="connected-rook">
-<h5>Three-move manoeuvre · Rook already connected (b2)</h5>
+<h5 id="corner-rank-connected">Three-move manoeuvre · Rook already connected (b2)</h5>
 <div class="grid corner-sequence">
 <figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rb3</span>Our king already guards b2, so this corner mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kc2 would stalemate Black. Keep the king on c1 and play Rb3. Black can now leave a1 only for a2.</figcaption></figure>
 <figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
@@ -368,14 +368,15 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <p id="lesson-1-4"><strong>1.4 Prepare the connection.</strong> Move the rook to our king's file or an adjacent file, or to our king's rank or an adjacent rank, to a square not <a href="#def-square-attacked-by-blacks-king">attacked by Black's king</a> - Then after any Black move, continue with <a href="#lesson-1-1">1.1</a>.</p>
 <!-- /formal -->
 </div>
+<h4>Connect after …Kd2</h4>
 <div class="grid">
-<figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8h1 h8h2 h8b8 h8c8"><figcaption><b>Prepare the connection</b><span class="notation">Ra8</span>The rook on h8 cannot reach any neighbour of b1 in one move. Ra8 brings it onto a file next to our king’s. The other arrows show every permitted preparation. Also permitted: Rh1, Rh2, Rb8, Rc8.</figcaption></figure>
-<figure data-pos="b1 a8 d2" data-turn="white" data-moves="a8a1 a8a2"><figcaption><b>Connect</b><span class="notation">Ra1</span>After Ra8 Kd2 the rook can move to a square our king guards. We choose Ra1. Black’s next move will help determine where the cage can be built. Also permitted: Ra2+.</figcaption></figure>
+<figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8h1 h8h2 h8b8 h8c8" data-chosen="h8a8"><figcaption><b>Prepare the connection</b><span class="notation">1.Ra8 Kd2</span>The rook on h8 cannot reach any neighbour of b1 in one move. Ra8 brings it onto a file next to our king’s. The other arrows show the four alternatives, Rh1, Rh2, Rb8 and Rc8.</figcaption></figure>
+<figure data-pos="b1 a8 d2" data-turn="white" data-moves="a8a1 a8a2" data-chosen="a8a1" data-rule="1.3"><figcaption><b>Connect</b><span class="notation">2.Ra1</span>After …Kd2, Black is away from the corner. Neither guarded square builds a cage, so <a href="#example-1-3">1.3 Connect</a> gives Ra1 or Ra2+. Choose Ra1. After Black replies, go to <a href="#build">Phase 2</a>.</figcaption></figure>
 </div>
-<h3>Check again after preparation</h3>
+<h4>Rare corner start after …Ka1</h4>
 <div class="grid">
-<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3" data-chosen="e3e2"><figcaption><b>Prepare the connection</b><span class="notation">1.Re2+ Ka1</span>Choose Re2+ from the four rook moves. If Black replies …Ka1, check <a href="#lesson-1-1">1.1 Rare corner start</a> again. The kings now face each other on rank 1.</figcaption></figure>
-<figure data-pos="c1 e2 a1" data-turn="white" data-moves="e2e3"><figcaption><b>Prepare rook waiting move</b><span class="notation">2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#</span>The rook is on e2. Play Re3 to open a2 for Black, then wait with Rf3. Black must return to a1, and Ra3 gives mate.</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3" data-chosen="e3e2"><figcaption><b>Prepare the connection</b><span class="notation">1.Re2+ Ka1</span>Choose Re2+ from the four rook moves. After …Ka1, Black is in the corner. Our king on c1 faces it across b1.</figcaption></figure>
+<figure data-pos="c1 e2 a1" data-turn="white" data-moves="e2e3" data-rule="1.1(1)"><figcaption><b>Prepare rook waiting move</b><span class="notation">2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#</span>We have reached <a href="#example-1-1">1.1 Rare corner start</a>. Play Re3 to give Black its only escape, a2. After …Ka2, wait with Rf3. Black must return to a1, and Ra3 gives mate.</figcaption></figure>
 </div>
 <aside class="note" id="quicker-mate"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div>
 <b>How it works · Why connect when Ra3 is mate?</b>
@@ -393,17 +394,22 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <p><strong>Exit state:</strong> a valid quarter cage, or checkmate.</p>
 <!-- /formal -->
 <!-- formal:overview phase-2 -->
-<p><strong><a href="#lesson-2-1">2.1 Rare corner start.</a></strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
-<p><strong><a href="#lesson-2-2">2.2 Build a valid quarter cage.</a></strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which builds a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
-<p><strong><a href="#lesson-2-3">2.3 Step the rook off the shared line.</a></strong> Move the rook to a square diagonally next to our king - Then after Black's move, if there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, proceed to <a href="#chapter-play">phase three</a>. Otherwise, continue with <a href="#lesson-2-1">2.1</a>.</p>
+<p><strong><a href="#example-2-1">2.1 Rare corner start.</a></strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
+<p><strong><a href="#example-2-2">2.2 Build a valid quarter cage.</a></strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which builds a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
+<p><strong><a href="#example-2-3">2.3 Step the rook off the shared line.</a></strong> Move the rook to a square diagonally next to our king - Then after Black's move, if there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, proceed to <a href="#chapter-play">phase three</a>. Otherwise, continue with <a href="#lesson-2-1">2.1</a>.</p>
 <p><strong>Note:</strong> <a href="#lesson-2-3">2.3</a> is played at most once. After Black's reply there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, or <a href="#lesson-2-1">2.1</a> or <a href="#lesson-2-2">2.2</a> supplies the move.</p>
 <!-- /formal -->
 </div>
 <p>If a <a href="#def-valid-quarter-cage">valid quarter cage</a> is already on the board, go straight to <a href="#chapter-play">Phase 3 · Reduce the quarter cage to one line</a>.</p>
+<h3 id="example-2-1">2.1 Rare corner start</h3>
 <div class="method-excerpt">
 <!-- formal:lesson 2.1 -->
 <p id="lesson-2-1"><strong>2.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
 <!-- /formal -->
+</div>
+<p>In the two examples with our rook on b2, our king already guards the rook and Black is in the corner on a1. With our king on a3, the kings face each other along the a-file. <a href="#corner-file-connected">Start the corner mate with Rc2.</a> With our king on c1, the kings face each other along rank 1. <a href="#corner-rank-connected">Start the corner mate with Rb3.</a></p>
+<h3 id="example-2-2">2.2 Build a valid quarter cage</h3>
+<div class="method-excerpt">
 <!-- formal:lesson 2.2 -->
 <p id="lesson-2-2"><strong>2.2 Build a valid quarter cage.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which builds a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
 <!-- /formal -->
@@ -413,20 +419,20 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="d5 c6 e2" data-turn="white" data-moves="c6c4"><figcaption><b>Build a valid quarter cage</b><span class="notation">Rc4</span>Play Rc4. Our king on d5 guards the rook there. Black’s king on e2 is inside the rectangle from c4 to h1, and our king is outside.</figcaption></figure>
 <figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1"><figcaption><b>See what Black’s reply leaves</b>After Rc4 and …Kd3, the cage runs from c4 to h1. Our king guards the rook and Black is inside. Now look for a guarded shrink.</figcaption></figure>
 </div>
-<h3>When the rectangle is two squares by two</h3>
+<h4>When the rectangle is two squares by two</h4>
 <div class="grid">
 <figure data-pos="b3 b2 a1" data-turn="white" data-candidate="a1" data-example="two-by-two" data-moves="b2c2"><figcaption><b>Build a valid quarter cage</b><span class="notation">Rc2</span>The kings are offset, so the rare corner start mate does not apply. The dashed rectangle is only two squares by two. Play Rc2. The rook is still guarded, and the cage now extends from c2 to a1. After …Kb1, play the <em>Rook waiting move</em>, Rc3. Black must return to a1, and Rc1# gives mate.</figcaption></figure>
 </div>
-<h3>Step the rook off the shared line</h3>
+<h3 id="example-2-3">2.3 Step the rook off the shared line</h3>
 <div class="method-excerpt">
 <!-- formal:lesson 2.3 -->
 <p id="lesson-2-3"><strong>2.3 Step the rook off the shared line.</strong> Move the rook to a square diagonally next to our king - Then after Black's move, if there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, proceed to <a href="#chapter-play">phase three</a>. Otherwise, continue with <a href="#lesson-2-1">2.1</a>.</p>
 <!-- /formal -->
 </div>
 <div class="grid">
-<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><figcaption><b>Step the rook off the shared line</b><span class="notation">Rc6 or Re6</span>Our king and rook share the d-file. From d6 the rook has no guarded move that builds a valid cage. Either marked square is diagonally next to our king. After Rc6 and …Ke2 we reach the first diagram in this chapter and can play Rc4.</figcaption></figure>
+<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><figcaption><b>Step the rook off the shared line</b><span class="notation">Rc6 or Re6</span>Our king and rook share the d-file. From d6 the rook has no guarded move that builds a valid cage. Either marked square is diagonally next to our king. After Rc6 and …Ke2 we reach the position in <a href="#example-2-2">2.2 Build a valid quarter cage</a> and can play Rc4.</figcaption></figure>
 </div>
-<h3>When Black’s reply completes the cage</h3>
+<h4>When Black’s reply completes the cage</h4>
 <div class="grid">
 <figure data-pos="b1 a1 d2" data-turn="white" data-moves="a1a2"><figcaption><b>Step the rook off the shared line</b><span class="notation">Ra2+</span>Here our king and rook share rank 1. Ra2+ keeps the rook next to our king on b1. While Black is on rank 2 it is on the rook’s line. Look again after the reply.</figcaption></figure>
 <figure data-pos="b1 a2 c3" data-turn="white" data-corner="h8" data-moves="a2b2"><figcaption><b>Shrink</b><span class="notation">Rb2</span>After …Kc3 the rook on a2 and the corner h8 define a valid cage. White can go straight to shrinking it with Rb2.</figcaption></figure>

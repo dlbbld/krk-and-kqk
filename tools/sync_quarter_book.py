@@ -153,7 +153,7 @@ class Renderer:
             if bold and self.view == "overview":
                 number = label.partition(" ")[0]
                 if re.fullmatch(RULE_NUMBER, number):
-                    target = "example-" if number.startswith("1.") else "lesson-"
+                    target = "example-" if number.startswith(("1.", "2.")) else "lesson-"
                     value = f'<a href="#{target}{slug(number)}">{value}</a>'
             result.append(f"<strong>{value}</strong>" if bold else value)
         return "".join(result)
@@ -281,6 +281,16 @@ class QuotationLinks(HTMLParser):
                 or not order.index("formal:lesson 1.1") < corner < first_board < order.index("formal:lesson 1.2")):
             raise ValueError("Expected the complete rare corner manoeuvre under rule 1.1 before its diagrams")
 
+    def check_rule_lessons(self, rule_order):
+        order = self.reading_order
+        for index, rule in enumerate(rule_order):
+            start = order.index(f"formal:lesson {rule}") + 1
+            end = order.index("/article", start)
+            if index + 1 < len(rule_order):
+                end = min(end, order.index(f"formal:lesson {rule_order[index + 1]}"))
+            if not any(tag in ("p", "figcaption") for tag in order[start:end]):
+                raise ValueError(f"Expected an explanation or captioned example after illustrated rule {rule}")
+
 
 def synchronized(book, source_excerpts):
     blocks, overviews = source_excerpts
@@ -320,6 +330,7 @@ def synchronized(book, source_excerpts):
     links.feed(updated)
     links.close()
     links.check_phase_openings()
+    links.check_rule_lessons(rule_order)
     invalid = sorted(target for target in links.targets if links.ids[target] != 1)
     if invalid:
         raise ValueError("Expected one destination for each quotation link: " + ", ".join(invalid))
