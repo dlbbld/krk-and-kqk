@@ -48,10 +48,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   #one-line-cage {break-inside:avoid}
 }
 .branches, .corner-sequence {grid-template-columns:repeat(3,minmax(0,1fr))}
-.corner-examples .direct-mate {border-top:1px solid #c9d6ce;padding-top:.4em}
-@media screen {
-  .corner-examples .direct-mate figure {display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);align-items:start;gap:1.2rem}
-}
+.corner-examples > div + div {border-top:1px solid #c9d6ce;padding-top:.4em}
+.corner-examples .direct-mate figure {display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);align-items:start;gap:1.2rem}
 .board-note {min-width:0;break-inside:avoid}
 .board-note .note {margin:.5em 0 0}
 .remember {background:#eef4f1;border-color:#b6cdc7}
@@ -93,13 +91,11 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   .glossary-text h3 {margin:.7em 0 .3em}
   #chapter-begin .method-excerpt {line-height:1.35}
   #chapter-begin .method-excerpt li {margin:.1em 0}
-  #chapter-begin figure > svg {max-width:38mm}
-  .corner-examples {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4mm;break-inside:avoid}
-  .corner-examples > :first-child {grid-column:span 3}
-  .corner-examples .corner-sequence {column-gap:4mm}
-  .corner-examples h5 {margin:0 0 2mm}
-  .corner-examples .direct-mate {padding:0 0 0 2.5mm;border-top:0;border-left:1px solid #c9d6ce}
-  .corner-examples .direct-mate figure {margin-top:2mm}
+  #chapter-begin figure > svg {max-width:43mm}
+  .corner-examples > div {break-inside:avoid}
+  .corner-examples .corner-sequence {column-gap:5mm}
+  .corner-examples h5 {margin:2mm 0}
+  .corner-examples .direct-mate figure {grid-template-columns:43mm 1fr;gap:5mm}
   #paired .grid:has(> .board-note) > .board-note {display:contents}
   #paired .grid:has(> .board-note) .note {grid-column:1/-1;grid-row:2;break-inside:avoid}
   .rule-example {break-inside:avoid}
@@ -215,14 +211,22 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </ol>
 <!-- /formal -->
 </div>
-<p>In both examples the kings start on a3 and a1. The rook’s starting square determines which finish to play.</p>
+<p>In all three examples the kings start on a3 and a1. Watch how the rook’s starting square changes its play.</p>
 <div class="corner-examples">
 <div>
-<h5>Three-move manoeuvre</h5>
+<h5>Three-move manoeuvre · Rook away from the edge (b2)</h5>
 <div class="grid corner-sequence">
 <figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc2</span>In this two-by-two rectangle, a quiet king move such as Kb3 would stalemate Black. Keep the king on a3 and move the rook to c2. Black can now leave a1 only for b1.</figcaption></figure>
-<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. If the rook started this step on c8, it would go inward to c7 instead. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
 <figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
+</div>
+</div>
+<div>
+<h5>Three-move manoeuvre · Rook at the edge (b8)</h5>
+<div class="grid corner-sequence">
+<figure data-pos="a3 b8 a1" data-turn="white" data-moves="b8c8"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc8</span>From b8, move the rook to the c-file. It stays on the edge at c8. Black’s only reply is …Kb1.</figcaption></figure>
+<figure data-pos="a3 c8 b1" data-turn="white" data-moves="c8c7"><figcaption><b>Rook waiting move</b><span class="notation">Rc7</span>The rook is on the eighth rank. It cannot go one rank farther from Black’s king on b1, so it moves one square inward, from c8 to c7. Black must return to a1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>From c7, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
 </div>
 </div>
 <div class="direct-mate">
@@ -245,14 +249,22 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </ol>
 <!-- /formal -->
 </div>
-<p>In both examples the kings start on c1 and a1. The rook’s starting square determines which finish to play.</p>
+<p>In all three examples the kings start on c1 and a1. Watch how the rook’s starting square changes its play.</p>
 <div class="corner-examples">
 <div>
-<h5>Three-move manoeuvre</h5>
+<h5>Three-move manoeuvre · Rook away from the edge (b2)</h5>
 <div class="grid corner-sequence">
 <figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rb3</span>In this two-by-two rectangle, a quiet king move such as Kc2 would stalemate Black. Keep the king on c1 and move the rook to b3. Black can now leave a1 only for a2.</figcaption></figure>
-<figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. If the rook started this step on h3, it would go inward to g3 instead. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
 <figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>The rook has come across to Black’s file. The white king seals b1 and b2.</figcaption></figure>
+</div>
+</div>
+<div>
+<h5>Three-move manoeuvre · Rook at the edge (h2)</h5>
+<div class="grid corner-sequence">
+<figure data-pos="c1 h2 a1" data-turn="white" data-moves="h2h3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rh3</span>From h2, move the rook to the third rank. It stays on the edge at h3. Black’s only reply is …Ka2.</figcaption></figure>
+<figure data-pos="c1 h3 a2" data-turn="white" data-moves="h3g3"><figcaption><b>Rook waiting move</b><span class="notation">Rg3</span>The rook is on the h-file. It cannot go one file farther from Black’s king on a2, so it moves one square inward, from h3 to g3. Black must return to a1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>From g3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
 </div>
 </div>
 <div class="direct-mate">
