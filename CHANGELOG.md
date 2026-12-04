@@ -6,6 +6,8 @@
   now `main.tex`) and its compiled PDF is committed beside it as
   `paper/paper.pdf`. The copy `output/pdf/paper-draft.pdf` is removed, and
   the front page links to the new place. The text of the paper is unchanged.
+  The front page calls it the paper, and the release procedure gains the
+  step to compile the PDF from its source last.
 - Method books, 2026-12-04: the playing instructions of each book hold the
   playing instructions alone. **Tip · If you spot a mate** stands once, in
   the illustrated **How this is organized** section, followed there by

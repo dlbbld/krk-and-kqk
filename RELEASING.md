@@ -98,8 +98,12 @@ name in the changelog and release notes.
    - Check that the internal table of contents works in each PDF and that external
      links point to the release tag. The technical examples and their annotated
      PGNs are part of the [method instructions](README.md).
+   - **Paper.** As the last of these steps, compile `paper/paper.pdf` from
+     `paper/paper.tex` as the [paper notes](paper/README.md) describe, so that the
+     committed PDF corresponds to the source of the release (Daniel, 2026-12-04).
+     The front page links to this PDF.
 
-   Commit every file under `docs/methods/book/` and `output/pdf/` that changed.
+   Commit every file under `docs/methods/book/`, `output/pdf/` and `paper/` that changed.
 5. Verify the branch with the commands `README.md` documents. They are not repeated here,
    so the two cannot drift apart.
 6. Commit and push the release branch.

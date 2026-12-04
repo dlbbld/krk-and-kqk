@@ -10,4 +10,4 @@ Gemini and Grok independently reviewed the written instructions for playability 
 | KRK quarter-board | [Instructions](docs/methods/krk-quarter-board-method.md) | [Book](docs/methods/book/krk-quarter-board-method-book.html) |
 | KQK Knight Follow | [Instructions](docs/methods/kqk-knight-follow-method.md) | [Book](docs/methods/book/kqk-knight-follow-method-book.html) |
 
-Download a book and open the HTML file in a browser to work through its diagrams, games and exercises. The [paper (draft PDF)](paper/paper.pdf) describes all three methods and how they were verified.
+Download a book and open the HTML file in a browser to work through its diagrams, games and exercises. The [paper](paper/paper.pdf) describes all three methods and how they were verified.
