@@ -11,6 +11,10 @@ states the domain, zero halfmove clock and mating guarantee. The common
 reading guidance presents the move-availability guarantees as ordinary text.
 Within a rule, only its number and name are bold.
 
+Open **Playing instructions** with **How this is organized**, immediately
+before the first phase. Name the starting phase and explain in one short
+paragraph how the player follows the current phase and when it can be set aside.
+
 KRK quarter-board 4.R4/4.F4 now give three exhaustive geometric cases. Their
 initial If selects a movement within an unconditional final rule, as in 2.3.
 The king shrink targets are determined at phase level before checking 3.2-3.4.

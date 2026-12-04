@@ -22,7 +22,8 @@ class BookBoards(HTMLParser):
         super().__init__()
         self.figures = []
         self.lesson_figures = {"chapter-rank-play": [], "chapter-directions": []}
-        self.chapter = None
+        self.lesson = None
+        self.parent_lessons = []
         self.in_caption = False
         self.in_notation = False
         self.scores = {}
@@ -31,12 +32,15 @@ class BookBoards(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "article":
-            self.chapter = attrs.get("aria-labelledby")
+        if tag == "section":
+            self.parent_lessons.append(self.lesson)
+            label = attrs.get("aria-labelledby")
+            if label in self.lesson_figures:
+                self.lesson = label
         if tag == "figure":
             self.figures.append(attrs)
-            if self.chapter in self.lesson_figures:
-                self.lesson_figures[self.chapter].append((attrs, [], []))
+            if self.lesson:
+                self.lesson_figures[self.lesson].append((attrs, [], []))
         if tag == "figcaption":
             self.in_caption = True
         if tag == "span" and attrs.get("class") == "notation":
@@ -47,16 +51,16 @@ class BookBoards(HTMLParser):
 
     def handle_data(self, data):
         self.text.append(data)
-        if self.in_notation and self.chapter in self.lesson_figures:
-            self.lesson_figures[self.chapter][-1][1].append(data)
-        if self.in_caption and self.chapter in self.lesson_figures:
-            self.lesson_figures[self.chapter][-1][2].append(data)
+        if self.in_notation and self.lesson:
+            self.lesson_figures[self.lesson][-1][1].append(data)
+        if self.in_caption and self.lesson:
+            self.lesson_figures[self.lesson][-1][2].append(data)
         if self.score_id:
             self.scores[self.score_id] += data
 
     def handle_endtag(self, tag):
-        if tag == "article":
-            self.chapter = None
+        if tag == "section":
+            self.lesson = self.parent_lessons.pop()
         if tag == "span":
             self.in_notation = False
         if tag == "figcaption":

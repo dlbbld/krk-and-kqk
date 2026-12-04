@@ -136,6 +136,19 @@ says so in its exit state. It adds no check for the player.
 
 ## Playing instructions
 
+### How this is organized
+
+Start with phase 1. If its entry condition does not apply, go on to the next
+phase. On each turn, concentrate on the rules of your current phase. Steps
+can repeat, but the phases go forward only. Once you leave or skip a phase,
+you can set it aside for the rest of the game.
+
+**Tip · If you spot a mate**
+Each phase gives you one task to concentrate on. The method can take several
+moves even when you could mate at once. If you spot a mate in one or a forced
+mate in two, you can leave the method and play it. Following the instructions
+guarantees checkmate without having to look for a quicker finish.
+
 ### Phase one: connect king and rook
 
 **Enter if:** our king and rook are not connected.

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The KRK Quarter-Board Method Book · Daniel Bächli</title>
 <style>
+.phase-intro {break-inside:avoid;break-after:avoid}
+.phase-intro h2 {font:600 20px/1.25 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:0}
 :root {color-scheme:light; --ink:#152e30; --teal:#1d6059; --paper:#fffef9}
 * {box-sizing:border-box}
 body {margin:0;background:#dfdfd7;color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
@@ -21,6 +23,8 @@ figcaption b {display:block;color:var(--teal);font-size:16px}
 .notation {display:block;font-size:13px;margin:.12em 0 .28em}.notation strong {color:var(--ink)}
 .note {display:flex;align-items:flex-start;gap:.75em;background:#fff5cf;border:1px solid #dfc670;border-radius:6px;padding: .75em 1em;margin:1em 0}
 .note svg {width:23px;flex:none}.note p {margin:.2em 0 0}
+#quicker-mate {break-inside:avoid}
+#quicker-mate figure > svg {width:100%}
 ol {padding-left:1.6em} li {margin:.6em 0} li strong {color:var(--teal)}
 summary {cursor:pointer;font-weight:600}
 pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;background:#eef2e9;padding:1em;user-select:all}
@@ -117,7 +121,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
 <p>Your rook closes two sides of a rectangle, and the board edges close the other two. Your king guards the rook as you shrink the cage until Black has just one rank or file left. Then bring your pieces closer until Black has only the corner and the square beside it. From there your king and rook can force mate.</p>
-<p>Learn the method one phase at a time. At the board you need only the rules for your current phase. You may repeat steps within it until the instructions send you forward. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
+<p>You can learn the method one phase at a time.</p>
 <nav class="book-contents" aria-labelledby="contents-title">
 <h2 id="contents-title">Table of contents</h2>
 <ol>
@@ -125,6 +129,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <li><a href="#definitions">Definitions</a></li>
 <li><a href="#reading-diagrams">Reading the diagrams</a></li>
 <li><a href="#chapter-idea">Four example positions</a></li>
+<li><a href="#how-this-is-organized">How this is organized</a></li>
 <li><a href="#connect">Phase 1 · Connect king and rook</a></li>
 <li><a href="#build">Phase 2 · Build a valid quarter cage</a></li>
 <li><a href="#chapter-play">Phase 3 · Reduce the quarter cage to one line</a></li>
@@ -196,6 +201,13 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>With White to move, no castling rights and the fifty-move count at zero, the method gives mate from all <strong>175,168 legal starting positions</strong>. Taking the longest game from each start gives a maximum of <strong>36 White moves</strong> and an average of <strong>24.91 White moves</strong>.</p><p>For each start, the computer followed every move the method allows White and every legal reply for Black. Each starting position counts once. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#verification-and-scope">Read the measurements in the KRK quarter-board method instructions.</a></p></div></aside>
 </section>
 <article class="chapter setup" aria-labelledby="connect">
+<div class="phase-intro">
+<h2 id="how-this-is-organized">How this is organized</h2>
+<!-- formal:lesson organization -->
+<p>Start with phase 1. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
+<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or a forced mate in two, you can leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
+<!-- /formal -->
+</div>
 <h2 id="connect">Phase 1 · Connect king and rook</h2>
 <div class="method-excerpt">
 <!-- formal:lesson phase-1-entry -->
@@ -353,9 +365,16 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </div>
 <h3>Check again after preparation</h3>
 <div class="grid">
-<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3"><figcaption><b>Black can enter the corner later</b><span class="notation">Re2+ Ka1</span><em>Prepare the connection</em> gives four moves. Choose Re2+. If Black replies …Ka1, the kings face each other along rank 1. The rare corner start mate now applies. From e2 the rook starts the three-move manoeuvre with Re3.</figcaption></figure>
-<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg><div><b>To remember · Prepare the connection</b><p>Look again after Black replies. Here …Ka1 gives White a forced mate while our pieces are still unconnected.</p></div></aside>
+<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3" data-chosen="e3e2"><figcaption><b>Prepare the connection</b><span class="notation">1.Re2+ Ka1</span>Choose Re2+ from the four rook moves. If Black replies …Ka1, check <a href="#lesson-1-1">1.1 Rare corner start</a> again. The kings now face each other on rank 1.</figcaption></figure>
+<figure data-pos="c1 e2 a1" data-turn="white" data-moves="e2e3"><figcaption><b>Prepare rook waiting move</b><span class="notation">2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#</span>The rook is on e2. Play Re3 to open a2 for Black, then wait with Rf3. Black must return to a1, and Ra3 gives mate.</figcaption></figure>
 </div>
+<aside class="note" id="quicker-mate"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div>
+<b>How it works · Why connect when Ra3 is mate?</b>
+<p>Here is a different position. Our king is on c2. Our rook has just moved from e4 to e3, forcing …Ka1. Now White has a choice between following the method and finishing the game immediately.</p>
+<div class="grid">
+<figure data-pos="c2 e3 a1" data-turn="white" data-moves="e3b3" data-rule="1.2"><figcaption><b>Connect with a valid quarter cage</b><span class="notation">2.Rb3</span>The kings are offset, so the rare corner start does not apply. Rule 1.2 gives Rb3. Our king guards the rook on b3, and the rook builds a cage towards a1. You can find this move without searching for mate.</figcaption></figure>
+<figure data-pos="c2 a3 a1" data-turn="mate" data-control="a1 a2 b1 b2" data-closed="a1 a2 b1 b2"><figcaption><b>Mate in one outside the method</b><span class="notation">2.Ra3#</span>From e3 the rook can also go straight to a3. It checks down the a-file and covers a2. Our king guards b1 and b2. Black has no escape.</figcaption></figure>
+</div></div></aside>
 </article>
 <article class="chapter setup" aria-labelledby="build">
 <h2 id="build">Phase 2 · Build a valid quarter cage</h2>
@@ -699,9 +718,14 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </article>
 <article class="chapter" id="guide" aria-labelledby="chapter-guide">
 <h2 id="chapter-guide">The playing instructions</h2>
-<p>Play White’s king and rook against Black’s lone king, from any legal position with White to move and no castling rights. For the fifty-move guarantee, start the count at zero. Begin with <a href="#guide-phase-1">Phase 1 · Connect king and rook</a>. Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one.</p>
-<p>The phases go forward only. You may repeat steps within your current phase. Once you leave or skip a phase, continue without returning to it. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
+<p>Play White’s king and rook against Black’s lone king, from any legal position with White to move and no castling rights. For the fifty-move guarantee, start the count at zero.</p>
+<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
 <p>Use the <a href="#definitions">definitions at the beginning of the book</a> to look up a term. The numbered links in the rules take you to their continuations. An asterisk marks an instruction with exactly one permitted move when it applies.</p>
+<h3>How this is organized</h3>
+<!-- formal:reference organization -->
+<p>Start with phase 1. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
+<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or a forced mate in two, you can leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
+<!-- /formal -->
 <h3 id="guide-phase-1">Phase 1 · Connect king and rook</h3>
 <div class="method-excerpt">
 <!-- formal:reference phase-1-entry -->

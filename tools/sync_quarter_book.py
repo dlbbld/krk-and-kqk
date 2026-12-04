@@ -62,8 +62,12 @@ def excerpts(markdown):
     playing = section(markdown, "## Playing instructions", "## Explanations")
     phases, corner = playing.split("\n### Rare corner start mate\n", 1)
     items = re.split(r"(?m)^### Phase (\w+): [^\n]+\n", phases)
-    if items[0].strip() or items[1::2] != list(PHASES):
+    title, _, introduction = items[0].strip().partition("\n\n")
+    if title != "### How this is organized" or not introduction:
+        raise ValueError("Expected the phase introduction before phase one")
+    if items[1::2] != list(PHASES):
         raise ValueError("Expected the five phase headings from the quarter-board method")
+    blocks["organization"] = introduction
     for number, body in enumerate(items[2::2], 1):
         for key, passage in phase_blocks(number, body):
             if not passage or key in blocks:
@@ -150,7 +154,14 @@ class Renderer:
         used_terms = set()
         for paragraph in markdown.split("\n\n"):
             paragraph = paragraph.strip()
-            if paragraph.startswith("### "):
+            if key == "organization" and paragraph.startswith("**Tip · "):
+                title, body = paragraph[2:].split("**\n", 1)
+                result.append(
+                    '<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24">'
+                    f'<use href="#tip-compass"/></svg><div><b>{html.escape(title)}</b>'
+                    f'<p>{self.inline(body, key, used_terms)}</p></div></aside>'
+                )
+            elif paragraph.startswith("### "):
                 result.append(f"<h3>{html.escape(paragraph[4:])}</h3>")
             elif paragraph.startswith("#### "):
                 result.append(f'<h4 id="{self.prefix}{key}">{html.escape(paragraph[5:])}</h4>')

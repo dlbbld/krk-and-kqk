@@ -19,7 +19,8 @@ PAPER_METHODS = ('krk-half', 'krk-quarter', 'kqk-knight-follow')
 OUT = ROOT / 'paper' / 'generated'
 LEVELS = {2: 'subsection*', 3: 'subsubsection*', 4: 'apphead', 5: 'appsubhead'}
 SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#',
-           '_': r'\_', '{': r'\{', '}': r'\}', '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}
+           '_': r'\_', '{': r'\{', '}': r'\}', '~': r'\textasciitilde{}', '^': r'\textasciicircum{}',
+           '·': r'\ensuremath{\cdot}'}
 
 
 def escape(text):
@@ -75,6 +76,12 @@ def convert(markdown):
             blank = True
             continue
         was_blank, blank = blank, False
+        tip = re.fullmatch(r'\*\*(Tip · [^*]+)\*\*', line)
+        if tip:
+            flush_para()
+            close_lists()
+            out.append(r'\apphead{%s}' % escape(tip[1]))
+            continue
         heading = re.match(r'^(#{1,5}) (.*)$', line)
         if heading:
             flush_para()
