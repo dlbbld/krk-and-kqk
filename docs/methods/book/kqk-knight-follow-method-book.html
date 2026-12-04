@@ -184,10 +184,12 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <h2 id="how-this-is-organized">How this is organized</h2>
 <p>On a first reading, start with the <a href="#game">complete game from an open board to mate</a>. Watch the queen follow Black’s king from a knight’s move away until Black has only two squares left. Then see our king come up for the mate. Come back to the phases below to learn how to find those moves yourself.</p>
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
+<div class="method-excerpt">
 <!-- formal:lesson organization -->
 <p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or a forced mate in two, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
 <!-- /formal -->
+</div>
 </div>
 <h2 id="corner-mate">Phase zero: corner mate</h2>
 <div class="method-excerpt phase-overview">
@@ -206,7 +208,9 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 </div>
 <div class="grid">
 <figure data-pos="c6 d7 a8" data-turn="white" data-moves="d7b7"><figcaption><b><a href="#lesson-0-1">0.1 Corner mate</a></b><span class="notation">Qb7#</span>Black’s king is on a8. The square diagonally next to it is b7. Our king on c6 guards b7, and the queen reaches it from d7. Qb7 is mate.</figcaption></figure>
+<figure data-pos="c6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>The resulting mate</b><span class="notation">After Qb7#</span>The queen checks on the diagonal and covers a7 and b8. Our king guards b7, so Black cannot take her.</figcaption></figure>
 <figure data-pos="c1 c2 a1" data-at-knight data-turn="white" data-moves="c2b2"><figcaption><b><a href="#lesson-0-1">0.1 Corner mate</a></b><span class="notation">Qb2#</span>Our king on c1 guards b2, the square diagonally next to a1. Qb2 is mate. A careless queen move such as Qh2 would stalemate Black here.</figcaption></figure>
+<figure data-pos="c1 b2 a1" data-turn="mate" data-control="a1 b1 a2 b2" data-closed="a1 b1 a2 b2"><figcaption><b>The resulting mate</b><span class="notation">After Qb2#</span>The queen checks on the diagonal and covers a2 and b1. Our king guards b2, so Black cannot take her.</figcaption></figure>
 </div>
 </article>
 <article class="chapter" aria-labelledby="build"><h2 id="build">Phase one: build a valid quarter cage</h2>
@@ -233,7 +237,7 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <div class="grid">
 <figure data-pos="c2 a3 c4" data-at-knight data-turn="white" data-corner="h8"><figcaption><b>The walls belong to the cage</b>The rectangle runs from a3 to h8: eight files and six ranks, with the queen’s rank and file as its walls. Our king on c2 stands outside it.</figcaption></figure>
 <div class="board-note"><figure data-pos="b6 c7 a8" data-at-knight data-turn="white" data-control="b8 c8 a7 b7" data-closed="a7 b7 b8"><figcaption><b>Recognize the six-square trap</b>From c7 the queen covers the four amber squares. Three of them border the black king on a8. Its own square is outside the queen’s attack. If White now plays Kb5, the queen still closes every exit and Black is stalemated.</figcaption></figure>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · The mate from this diagram</b><p>From this same diagram White can play <strong>Qb7#</strong>. The king on b6 guards b7, so this is the <a href="#corner-mate">corner mate</a> you look for at the start.</p></div></aside></div>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · The mate from this diagram</b><p>From this same diagram White can play <strong>Qb7#</strong>. The king on b6 guards b7, so this is <a href="#lesson-0-1">0.1 Corner mate</a>, the mate you look for at the start.</p></div></aside></div>
 </div>
 <p>A valid cage excludes this three-by-two rectangle in either orientation. It also excludes the two-by-two square with the queen diagonally next to the corner: the queen goes there only to give mate. Always measure the queen’s distance to the <strong>board corner</strong> for this test. Later, in Knight Follow, you will measure her distance to the <strong>black king</strong>. Those squares can be different.</p>
 <h4>1.1 · Build the cage in one move</h4>
@@ -406,7 +410,7 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <h4 id="same-corner">3.4 · Which knight-distance square keeps the cage?</h4>
 <div class="grid">
 <figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-cross="d3" data-knight="a4" data-at-knight><figcaption><b><a href="#lesson-3-4">3.4 Follow</a></b><span class="notation">Qa4</span>From a4 the queen sees Black’s king on c5 above and to her right. The cage still points to h8. The orange cross marks d3. Qd3 would also put the queen a knight’s move from c5, but across the c-file. That would put Black on her left and change the cage corner to a8. Only Qa4 keeps the h8 corner.</figcaption></figure>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why keep the corner?</b><p>If White could switch corners freely on an ordinary follow, the queen and the black king could return to this very position. The same choices could then repeat. Keeping the corner rules out this loop. During the chase, the queen changes the cage corner only when the instructions say to <a href="#inversion">invert from an edge</a>.</p>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why keep the corner?</b><p>If White could switch corners freely on an ordinary follow, the queen and the black king could return to this very position. The same choices could then repeat. Keeping the corner rules out this loop. During the chase, the queen changes the cage corner only when the instructions say to invert from an edge (<a href="#lesson-3-2">3.2 Invert from edge rank</a> or <a href="#lesson-3-3">3.3 Invert from edge file</a>).</p>
 <details><summary>See the repeating line</summary><p>Suppose White chooses Qd3 here and can change corners on later follows as well. One possible line is <strong>1.Qd3 Kb6 2.Qd5 Kc7 3.Qb5 Kd6 4.Qc4 Ke5 5.Qd3 Kf4 6.Qh3 Ke5 7.Qf3 Kd4 8.Qb3 Kc5</strong>. White again has Kd2 and Qb3 against Kc5, with White to move.</p></details></div></aside>
 </div>
 </section>
@@ -425,7 +429,7 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 </section>
 <section id="target-cage"><h3>Reach the target cage</h3>
 <p>In the <a href="#distance">3.4 Follow</a> example, Qb5 locks the cage around a8. In the <a href="#lock-the-corner">3.1 Corner finish</a> example, Qb4 locks the cage around a1. In both positions Black has only the corner and one neighbouring edge square. After Black replies, continue with <a href="#example-4-1">4.1 Mate</a>.</p>
-<aside class="note" id="why-reach-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why does the queen always reach a lock square?</b><p>In the <a href="#why-the-method-works">final chapter</a>, follow the queen through a diagonal run to see why Black cannot keep the chase going forever. With White to move and the fifty-move count at zero, the computer followed every permitted White choice and every legal Black reply from all 144,508 legal starting positions. Every game ended in mate. In every game that came to following, the queen reached a lock square.</p></div></aside>
+<aside class="note" id="why-reach-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · Why does the queen always reach a lock square?</b><p>In <a href="#why-the-method-works">Why the method works</a>, follow the queen through a diagonal run to see why Black cannot keep the chase going forever. With White to move and the fifty-move count at zero, the computer followed every permitted White choice and every legal Black reply from all 144,508 legal starting positions. Every game ended in mate. In every game that came to following, the queen reached a lock square.</p></div></aside>
 </section>
 </article>
 <article class="chapter" aria-labelledby="finish"><h2 id="finish">Phase four: mate</h2>
@@ -506,12 +510,15 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <article class="chapter" aria-labelledby="guide"><h2 id="guide">The playing instructions</h2>
 <p>Play White’s king and queen against Black’s lone king, from any legal position with White to move. For the fifty-move guarantee, start the count at zero.</p>
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase.</p>
+<p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
 <p>Use the <a href="#definitions">definitions at the beginning of the book</a> to look up a term. The numbered links in the rules take you to their continuations. An asterisk marks an instruction with exactly one permitted move when it applies.</p>
 <h3>How this is organized</h3>
+<div class="method-excerpt">
 <!-- formal:reference organization -->
 <p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or a forced mate in two, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
 <!-- /formal -->
+</div>
 <h3 id="guide-phase-0">Phase zero: corner mate</h3>
 <div class="method-excerpt">
 <!-- formal:reference phase-0-entry -->
