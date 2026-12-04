@@ -78,13 +78,21 @@ def caption_heading(body):
     return title[1] if title else ''
 
 
+PRACTICE_BLOCKS = {1: ['The rare corner start mate', 'Connecting the pieces']}  # phase -> answer blocks
+
+
 def check_practice_topics(chapter):
     phases = re.findall(r'<h3 id="guide-phase-\d+">([^<]+)</h3>', guide[1])
     topics = re.findall(r'<section id="practice-[^"]+"><h3>([^<]+)</h3>(.*?)</section>', chapter, re.S)
     report([title for title, _ in topics] == phases, 'practice follows the five formal phases in order')
     for phase, (title, section) in enumerate(topics, 1):
-        questions, _, answers = section.partition('<details')
-        report(f'<summary>Answers · {title}</summary>' in answers, f'{title}: answers follow the questions')
+        # Each block of questions is followed directly by its own answers.
+        blocks = re.findall(r'(.*?)<details\b[^>]*><summary>Answers · ([^<]+)</summary>(.*?)</details>', section, re.S)
+        names = [name for _, name, _ in blocks]
+        report(names == PRACTICE_BLOCKS.get(phase, [title])
+               and all(re.findall(r'<a id="q([^"]+)"', q) == re.findall(r'<a id="a([^"]+)"', a) for q, _, a in blocks),
+               f'{title}: each block of questions is followed by its answers ({", ".join(names)})')
+        questions, answers = ''.join(q for q, _, _ in blocks), ''.join(a for _, _, a in blocks)
         question_ids = re.findall(r'<a id="q([^"]+)"', questions)
         ids = [f'{phase}-{i}' for i in range(1, len(question_ids) + 1)]
         report(bool(ids) and question_ids == ids and re.findall(r'<a id="a([^"]+)"', answers) == ids,

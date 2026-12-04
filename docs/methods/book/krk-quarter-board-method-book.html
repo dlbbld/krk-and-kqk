@@ -124,6 +124,8 @@ details figure:has(> .exercise-number) .notation, details figure:has(> .exercise
 details figure:has(> .exercise-number) .notation::before, details figure:has(> .exercise-number) .practice-line::before {content:"";flex:none;width:1.05em;height:1.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231d6059'/%3E%3Cpath d='M6.8 12.6l3.3 3.3 7.1-7.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 details figure:has(> .exercise-number) .practice-line .notation {display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit}
 details figure:has(> .exercise-number) .practice-line .notation::before {content:none}
+/* Practice answers sit in a light grey section, apart from the questions. */
+details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em .9em .8em;margin:.9em 0 1.2em}
 </style></head>
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KRK Quarter-Board Method Book</h1>
@@ -1270,25 +1272,24 @@ Ka7 19. Rc6 { 5.F2(1) Rook waiting move. } 19... Ka8 20. Ra6# { 5.F2(2) File mat
 <h2 id="chapter-test">Practice</h2>
 <div id="test"><p>In each position below, White is to move. Which move or moves does the method allow? For a line with several moves, play Black’s replies on your board before you open the answers.</p></div>
 <section id="practice-connect"><h3>Phase one: connect king and rook</h3>
-<h4>Questions</h4>
-<h5 id="practice-corner">The rare corner start mate</h5>
+<h4 id="practice-corner">The rare corner start mate</h4>
 <div class="grid">
 <figure data-pos="a3 d5 a1" data-turn="white"><b class="exercise-number"><a id="q1-1" href="#a1-1" aria-label="Q1.1, go to answer A1.1">Q1.1</a></b></figure>
 <figure data-pos="h6 g1 h8" data-turn="white"><b class="exercise-number"><a id="q1-2" href="#a1-2" aria-label="Q1.2, go to answer A1.2">Q1.2</a></b><figcaption><b>Play the full manoeuvre</b>Work out the rook moves and Black’s replies.</figcaption></figure>
 </div>
-<h5>Connecting the pieces</h5>
+<details id="answers"><summary>Answers · The rare corner start mate</summary>
+<div class="grid">
+<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><b class="exercise-number"><a id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a></b><figcaption><b>1.1(1) Rank mate</b><span class="notation">Rd1#</span>Play Rd1#. Black’s king is in the corner and the kings face each other along the a-file, so <em>1.1 Rare corner start</em> applies. The rook stands away from the a- and b-files, so it mates at once along rank 1. The king on a3 covers a2 and b2.</figcaption></figure>
+<figure data-pos="h6 g1 h8" data-turn="white" data-moves="g1f1"><b class="exercise-number"><a id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a></b><figcaption><b>1.1(1) Prepare rook waiting move</b><span class="notation">1.Rf1 Kg8 2.Rf2 Kh8 3.Rf8#</span>Play Rf1. Black’s king is in the corner, the kings face each other along the h-file and the rook stands on the adjacent g-file, so <em>1.1 Rare corner start</em> first moves the rook to the f-file. Both Black replies are forced. After …Kg8, the rook is already on rank 1, so <em>1.1(2) Rook waiting move</em> takes it one square inward to f2. After …Kh8, <em>1.1(3) Rank mate</em> gives Rf8#.</figcaption></figure>
+</div>
+</details>
+<h4>Connecting the pieces</h4>
 <div class="grid">
 <figure data-pos="d4 f3 e2" data-turn="white"><b class="exercise-number"><a id="q1-3" href="#a1-3" aria-label="Q1.3, go to answer A1.3">Q1.3</a></b><figcaption>Which moves both connect the rook and build a cage?</figcaption></figure>
 <figure data-pos="b1 h8 e3" data-turn="white"><b class="exercise-number"><a id="q1-4" href="#a1-4" aria-label="Q1.4, go to answer A1.4">Q1.4</a></b><figcaption>Find all the preparations.</figcaption></figure>
 <figure data-pos="c1 e3 a2" data-turn="white"><b class="exercise-number"><a id="q1-5" href="#a1-5" aria-label="Q1.5, go to answer A1.5">Q1.5</a></b><figcaption>Find all the preparations.</figcaption></figure>
 </div>
-<details id="answers"><summary>Answers · Phase one: connect king and rook</summary>
-<h5>The rare corner start mate</h5>
-<div class="grid">
-<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><b class="exercise-number"><a id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a></b><figcaption><b>1.1(1) Rank mate</b><span class="notation">Rd1#</span>Play Rd1#. Black’s king is in the corner and the kings face each other along the a-file, so <em>1.1 Rare corner start</em> applies. The rook stands away from the a- and b-files, so it mates at once along rank 1. The king on a3 covers a2 and b2.</figcaption></figure>
-<figure data-pos="h6 g1 h8" data-turn="white" data-moves="g1f1"><b class="exercise-number"><a id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a></b><figcaption><b>1.1(1) Prepare rook waiting move</b><span class="notation">1.Rf1 Kg8 2.Rf2 Kh8 3.Rf8#</span>Play Rf1. Black’s king is in the corner, the kings face each other along the h-file and the rook stands on the adjacent g-file, so <em>1.1 Rare corner start</em> first moves the rook to the f-file. Both Black replies are forced. After …Kg8, the rook is already on rank 1, so <em>1.1(2) Rook waiting move</em> takes it one square inward to f2. After …Kh8, <em>1.1(3) Rank mate</em> gives Rf8#.</figcaption></figure>
-</div>
-<h5>Connecting the pieces</h5>
+<details><summary>Answers · Connecting the pieces</summary>
 <div class="grid">
 <figure data-pos="d4 f3 e2" data-turn="white" data-moves="f3c3 f3d3"><b class="exercise-number"><a id="a1-3" href="#q1-3" aria-label="A1.3, return to question Q1.3">A1.3</a></b><figcaption><b>1.2 Connect with a valid quarter cage</b><span class="notation">Rc3 or Rd3</span>Play Rc3 or Rd3. Both moves leave the king guarding the rook and Black inside a valid quarter cage towards h1, so <em>1.2 Connect with a valid quarter cage</em> applies. On e3 the rook would check along Black’s file, so Re3+ would leave Black outside any quarter cage.</figcaption></figure>
 <figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8b8 h8c8 h8h1 h8h2"><b class="exercise-number"><a id="a1-4" href="#q1-4" aria-label="A1.4, return to question Q1.4">A1.4</a></b><figcaption><b>1.4 Prepare the connection</b><span class="notation">Ra8, Rb8, Rc8, Rh1 or Rh2</span>Play Ra8, Rb8, Rc8, Rh1 or Rh2. No rook move reaches a square guarded by our king, so <em>1.4 Prepare the connection</em> applies. These five moves put the rook on the a-, b- or c-file or on rank 1 or 2, on squares Black’s king does not attack.</figcaption></figure>

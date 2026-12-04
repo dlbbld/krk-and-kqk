@@ -90,6 +90,8 @@ details figure:has(> .exercise-number) .notation, details figure:has(> .exercise
 details figure:has(> .exercise-number) .notation::before, details figure:has(> .exercise-number) .practice-line::before {content:"";flex:none;width:1.05em;height:1.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231d6059'/%3E%3Cpath d='M6.8 12.6l3.3 3.3 7.1-7.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 details figure:has(> .exercise-number) .practice-line .notation {display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit}
 details figure:has(> .exercise-number) .practice-line .notation::before {content:none}
+/* Practice answers sit in a light grey section, apart from the questions. */
+details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em .9em .8em;margin:.9em 0 1.2em}
 </style></head>
 
 <body>
