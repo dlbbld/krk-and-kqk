@@ -3,10 +3,14 @@ from html.parser import HTMLParser
 from io import StringIO
 from pathlib import Path
 import re
+import sys
 import unittest
 
 import chess
 import chess.pgn
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import sync_method_book  # noqa: E402
 
 
 METHODS = Path(__file__).resolve().parents[1] / "docs" / "methods"
@@ -73,7 +77,6 @@ class MethodBookTests(unittest.TestCase):
     def test_copyable_games_and_the_teaching_main_lines(self):
         book = BookBoards()
         book.feed((METHODS / "book/krk-half-board-method-book.html").read_text(encoding="utf-8"))
-        self.assertNotRegex(" ".join(book.text), r"\b2\.[RF][1-7]\b|\(rule [01]\.\d\)")
         games = {}
         for key, plies in (("pgn", 73), ("longest-file-pgn", 73), ("old-pgn", 93), ("file-old-pgn", 93),
                            ("rank-pgn", 37), ("file-pgn", 37)):
@@ -106,6 +109,41 @@ class MethodBookTests(unittest.TestCase):
             teaching = games[f"{axis}-pgn"]
             self.assertEqual(teaching.board(), source.board())
             self.assertEqual(list(teaching.mainline_moves()), list(source.mainline_moves()))
+
+    def test_formal_identifiers_in_source_order_and_place(self):
+        html = (METHODS / "book/krk-half-board-method-book.html").read_text(encoding="utf-8")
+        source = sync_method_book.Source(sync_method_book.HALF,
+                                         (METHODS / "krk-half-board-method.md").read_text(encoding="utf-8"))
+        _, stale = sync_method_book.synchronized(html, source)
+        self.assertEqual(stale, [], "run tools/sync_method_book.py --write")
+        names = {rule: re.match(r"\*\*(\S+) (.+?)\.\*\*", source.blocks[rule])[2] for rule in source.rules}
+        self.assertEqual(len(names), 20)
+
+        def chapter(label):
+            return re.search(r'<article\b[^>]*aria-labelledby="' + label + r'"[^>]*>(.*?)</article>', html, re.S)[1]
+
+        def labelled(text, prefix):
+            return re.findall(r'<p id="' + prefix + r'[^"]+"><strong>(\d\.[RF]?\d) ([^<]+)\.</strong>', text)
+
+        # The playing instructions quote every rule with its identifier and name in source order.
+        self.assertEqual(labelled(chapter("chapter-instructions"), "guide-"), list(names.items()))
+        # Each phase opens with its complete rules; the overview links each rule to its lesson.
+        for number, heading in enumerate(sync_method_book.HALF.phase_ids):
+            opening = html.split(f'<h2 id="{heading}">', 1)[1].split("<!-- /formal -->", 1)[0]
+            expected = [(rule, names[rule]) for rule in source.rules if rule.startswith(f"{number}.")]
+            self.assertEqual(re.findall(r'<strong><a href="#example-[^"]+">(\d\.[RF]?\d) ([^<]+)\.</a></strong>',
+                                        opening), expected)
+        # Each lesson heading names one rule; its quotation follows at once, in the order of the lessons.
+        lessons = re.findall(r'<h[3-6] id="example-([^"]+)">(\d\.[RF]?\d) ([^<]+)</h[3-6]>\s*'
+                             r'<div class="method-excerpt">\s*<!-- formal:lesson (\S+) -->', html)
+        self.assertEqual([(rule, name) for _, rule, name, _ in lessons],
+                         [(rule, names[rule]) for rule in sync_method_book.piece_order(source.rules)])
+        self.assertTrue(all(slug == rule.lower().replace(".", "-") and quoted == rule
+                            for slug, rule, _, quoted in lessons))
+        # The appendices repeat the rank and the file instructions with their identifiers.
+        for side, axis in (("rank", "R"), ("file", "F")):
+            self.assertEqual(labelled(chapter(f"{side}-reference"), f"{side}-ref-"),
+                             [(rule, names[rule]) for rule in source.rules if rule.startswith(f"2.{axis}")])
 
     def test_file_lesson_mirrors_every_rank_diagram_and_printed_move(self):
         book = BookBoards()

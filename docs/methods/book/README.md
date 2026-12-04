@@ -32,6 +32,15 @@ python tools/sync_quarter_book.py --check
 
 Edit the explanations and captions directly in the HTML.
 
+## Keep the half-board and Knight Follow quotations in sync
+
+The KRK half-board and KQK Knight Follow books take their definitions, phases and manoeuvres from their own formal instructions, [half-board](../krk-half-board-method.md) and [Knight Follow](../kqk-knight-follow-method.md). The same source supplies each phase opening, the rule beside each lesson, the collected playing instructions and the half-board rank and file appendices. The tool also checks the placement. The definitions follow the contents and each phase block follows its heading. Every quoted rule is explained before the next, and each trap mate is quoted in the lesson of the rule that calls it. Every quotation link must have exactly one destination. To refresh both books after a change to a source, run these commands from the repository root.
+
+```text
+python tools/sync_method_book.py --write
+python tools/sync_method_book.py --check
+```
+
 ## Check the examples against the current methods
 
 The focused checker independently replays chess legality, checks the final
@@ -74,6 +83,12 @@ python3 tools/checks/krk_half_method_book_html_check.py docs/methods/book/krk-ha
 python3 tools/checks/krk_quarter_book_html_check.py docs/methods/book/krk-quarter-board-method-book.html target/krk-quarter-graph.tsv
 python3 tools/checks/kqk_knight_follow_book_html_check.py docs/methods/book/kqk-knight-follow-method-book.html target/kqk-knight-follow-graph.tsv
 ```
+
+The half-board and Knight Follow checkers also read every caption heading in
+the phase lessons and complete games. A board that shows White's method move
+must link the exact graph label of that move, in a lesson to the quoted rule
+or step and in a complete game to the playing instructions. Other boards
+there need descriptive headings, except the mating board of a manoeuvre.
 
 The half-board checker takes the earlier method's graph as an optional third
 argument and then also checks the book's 47-move comparison; its header says

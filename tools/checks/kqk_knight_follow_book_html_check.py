@@ -104,6 +104,67 @@ print('boards with White arrows: %d; boards with Black replies: %d' % (white_boa
 report(not wrong_outlines, 'queen outlines match knight distance outside the practice questions'
        + (': ' + ', '.join(wrong_outlines) if wrong_outlines else ''))
 
+print('== captions')
+# In the phase lessons and the complete game, a board that shows White playing a method move
+# names that move's rule as one link: in a lesson to the rule quoted there, in the game to the
+# rule in the playing instructions. Other boards there, including the line without the
+# inversions, have descriptive headings.
+RULE_CHAPTERS = {'corner-mate', 'build', 'approach', 'follow', 'finish', 'game'}
+reference = re.search(r'<article\b[^>]*aria-labelledby="guide"[^>]*>(.*?)</article>', text, re.S)[1]
+targets = dict(re.findall(r'<p id="(guide-[^"]+)"><strong>([^<>]+)\.</strong>', reference))
+targets.update(re.findall(r'<p id="(lesson-[^"]+)"><strong>([^<>]+)\.</strong>', text))
+articles = [(m.start(), m[1]) for m in re.finditer(r'<article\b[^>]*aria-labelledby="([^"]+)"', text)]
+# The complete game fixes the phase of every board: follow its score through the graph.
+teaching = chess.pgn.read_game(io.StringIO(html.unescape(
+    re.search(r'<article\b[^>]*aria-labelledby="game"[^>]*>.*?<pre>(.*?)</pre>', text, re.S)[1])))
+played_labels = {}
+position = teaching.board()
+current, = [n for n in by_fen[position.board_fen()] if nodes[n]['root']]
+for ply in teaching.mainline():
+    if position.turn == chess.WHITE:
+        white_move = ply.move.uci()
+        played_labels[(position.board_fen(), white_move)] = labels[(current, white_move)]
+    else:
+        current = edges[current][white_move][ply.move.uci()]
+    position.push(ply.move)
+checked = 0
+for fig in re.finditer(r'<figure ([^>]*)>(.*?)</figure>', text, re.S):
+    chapter = None
+    for start, name in articles:
+        if start < fig.start():
+            chapter = name
+    if chapter not in RULE_CHAPTERS:
+        continue
+    a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', fig[1]))
+    heading = re.search(r'<figcaption>\s*<b>(.*?)</b>', fig[2], re.S)
+    heading = heading[1].strip() if heading else ''
+    tag = '%s board (%s)' % (chapter, a['pos'])
+    checked += 1
+    without_inversion = NO_INVERSION and NO_INVERSION.start() <= fig.start() < NO_INVERSION.end()
+    if not a.get('moves') or a.get('turn') != 'white' or without_inversion:
+        report(bool(heading) and '<a ' not in heading and not re.match(r'\d\.\d', heading),
+               f'{tag}: a board without a White method move has a descriptive heading ({heading})')
+        continue
+    shown = a['moves'].split()
+    played = a.get('chosen') or (shown[0] if len(shown) == 1 else None)
+    b = board(a['pos'])
+    if chapter == 'game':
+        names = {played_labels.get((b.board_fen(), played), 'not on the played line')}
+    else:
+        # Each state of this position whose permitted moves are exactly the arrows offers a reading;
+        # all arrows must share one rule there.
+        names = set()
+        for n in by_fen[b.board_fen()]:
+            rules = {labels[(n, m)] for m in ([played] if played else shown)}
+            if set(edges[n]) == set(shown) and len(rules) == 1:
+                names |= rules
+    link = re.fullmatch(r'<a href="#([^"]+)">([^<>]+)</a>', heading)
+    prefix = 'guide-' if chapter == 'game' else 'lesson-'
+    ok = bool(link) and link[2] in names and link[1] == prefix + link[2].split()[0].replace('.', '-') \
+        and targets.get(link[1]) == link[2]
+    report(ok, f'{tag}: the caption links the played move to one of {" / ".join(sorted(names))} ({heading})')
+print('caption headings checked: %d' % checked)
+
 print('== play without the inversions')
 if NO_INVERSION:
     figs = [dict(re.findall(r'data-([a-z]+)="([^"]*)"', f)) for f in re.findall(r'<figure ([^>]*)>', NO_INVERSION.group(0))]

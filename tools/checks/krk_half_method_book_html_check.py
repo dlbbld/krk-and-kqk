@@ -82,14 +82,15 @@ MODE = {  # section -> state of each White-to-move board that carries arrows (by
  'last': {i: 'rank' for i in range(1, 5)}, 'finish': {i: 'rank' for i in range(1, 8)},
  'build': {1: 'start', 2: 'start'},
  'direction-examples': {2: 'start', 3: 'start'},
- 'edge': {1: 'start', 3: 'none', 4: 'none', 5: 'none'}, 'four': {1: 'none', 3: 'none'},
- 'zero': {1: 'start', 2: 'corner2', 7: 'start', 8: 'corner2'},
- 'corner-edge-wait': {1: 'corner2', 2: 'corner2'},
+ 'edge': {1: 'start', 3: 'none'}, 'corner-route': {1: 'none', 2: 'none'}, 'four': {1: 'none', 3: 'none'},
+ 'zero': {1: 'start', 2: 'corner2', 7: 'corner2'},
+ 'zero-rank': {1: 'start', 2: 'corner2', 7: 'corner2'},
  'file-start': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
  'file-checks': {1: 'choose', 2: 'file', 4: 'file-reply', 5: 'file'},
  'file-edge': {i: 'file' for i in range(1, 5)}, 'file-finish': {i: 'file' for i in range(1, 8)},
 }
-RANK_LESSONS = {'rook', 'opposition', 'mate', 'trap', 'early-check', 'approach', 'approach-why', 'approach-inward', 'approach-edge'}
+RANK_LESSONS = {'rook', 'far-edge', 'evade', 'opposition', 'mate', 'trap', 'early-check', 'approach', 'approach-why',
+                'approach-inward', 'approach-edge'}
 LESSON_AXIS = {section: 'rank' for section in RANK_LESSONS}
 LESSON_AXIS.update({'file-' + section: 'file' for section in RANK_LESSONS})
 LESSON_AXIS.update({'rank-rook-wait': 'rank', 'file-rook-wait': 'file'})
@@ -122,15 +123,94 @@ class SectionDiagrams(HTMLParser):
         if tag in ('article', 'section', 'aside'):
             self.sections.pop()
 
+FIGURE = re.compile(r'<figure ([^>]*)>(.*?)</figure>', re.S)
+RULE_LINK = re.compile(r'<a href="#([^"]+)">([^<>]+)</a>')
+# Chapters whose boards follow the method: the three phases, both complete games and both longest defences.
+RULE_CHAPTERS = {'chapter-begin', 'cage-build', 'cage-play', 'chapter-rank-game', 'chapter-file-game',
+                 'chapter-comparison', 'longest-file'}
+# Lesson captions link to the rule quoted in its lesson, game captions to the playing instructions.
+GAME_CHAPTERS = {'chapter-rank-game', 'chapter-file-game'}
+
+
+def rule_anchor(label, prefix):
+    """The anchor of a rule or manoeuvre step such as 2.R5(1) in the lessons or the playing instructions."""
+    number = label.split(' ', 1)[0]
+    phase, axis, rule, step = re.fullmatch(r'(\d)\.([RF]?)(\d)(?:\((\d)\))?', number).groups()
+    if step and phase == '0':
+        return f'{prefix}0-{rule}-' + ('prepare', 'wait', 'mate')[int(step) - 1]
+    if step:
+        return f'{prefix}trap-' + {'R': 'rank', 'F': 'file'}[axis] + '-' + ('wait', 'mate')[int(step) - 1]
+    return prefix + number.lower().replace('.', '-')
+
+
+def figure_captions(html):
+    """Caption heading and enclosing chapter of every figure, in document order."""
+    articles = [(m.start(), m[1]) for m in re.finditer(r'<article\b[^>]*aria-labelledby="([^"]+)"', html)]
+    reference = re.search(r'<article\b[^>]*\bid="reference"[^>]*>(.*?)</article>', html, re.S)[1]
+    targets = {}
+    for element_id, label in re.findall(r'<(?:p|li) id="(guide-[^"]+)"><strong>([^<>]+)\.</strong>', reference):
+        targets[element_id] = label
+    for element_id, label in re.findall(r'<(?:p|li) id="(lesson-[^"]+)"><strong>([^<>]+)\.</strong>', html):
+        targets[element_id] = label
+    result = []
+    for figure in FIGURE.finditer(html):
+        chapter = None
+        for start, name in articles:
+            if start < figure.start():
+                chapter = name
+        heading = re.search(r'<figcaption>\s*<b>(.*?)</b>', figure[2], re.S)
+        result.append((chapter, heading[1] if heading else '', dict(re.findall(r'data-([a-z]+)="([^"]*)"', figure[1]))))
+    return result, targets
+
+
+def linked_rule(heading, label, targets, chapter):
+    """The heading is one link with the exact label: in a lesson to the rule or step quoted there,
+    in a complete game to that rule or step in the playing instructions."""
+    link = RULE_LINK.fullmatch(heading.strip())
+    prefix = 'guide-' if chapter in GAME_CHAPTERS else 'lesson-'
+    if not link or link[2] != label or link[1] != rule_anchor(label, prefix):
+        return False
+    number, name = label.split(' ', 1)
+    return targets.get(link[1]) == (name if '(' in number else label)
+
+
+def descriptive(heading):
+    return bool(heading) and '<a ' not in heading and not re.match(r'\d\.[RF]?\d', heading)
+
+
+def mating_label(g, previous, mate):
+    """The rule of the move that leads from the last White-arrow board to the mate board."""
+    n, move, position = previous
+    after = position.copy()
+    after.push_uci(move)
+    if after.board_fen() == mate.board_fen():
+        return g['labels'][n, move]
+    for reply, target in g['edges'][n][move].items():
+        if target == '-':
+            continue
+        reply_board = after.copy()
+        reply_board.push_uci(reply)
+        for white in g['edges'][target]:
+            final = reply_board.copy()
+            final.push_uci(white)
+            if final.board_fen() == mate.board_fen():
+                return g['labels'][target, white]
+    return None
+
+
 def check_boards(html, cur, old):
-    n_white = n_black = 0
+    n_white = n_black = n_captions = 0
     parser = SectionDiagrams()
     parser.feed(html)
-    for sid, i, d in parser.diagrams:
+    captions, targets = figure_captions(html)
+    assert [c[2].get('pos') for c in captions] == [d.get('pos') for _, _, d in parser.diagrams]
+    previous = None
+    for (sid, i, d), (chapter, heading, _) in zip(parser.diagrams, captions):
         if sid in PRACTICE_TOPICS:
             continue  # checked by exercise label, including boards without arrows
         wk, rook, bk = d['pos'].split()
         tag = '%s board %d (%s)' % (sid, i, d['pos'])
+        rule_chapter = chapter in RULE_CHAPTERS
         if 'turn' in d:
             b = board(wk, rook, bk, white=False)
             legal = {m.uci() for m in b.legal_moves}
@@ -142,17 +222,41 @@ def check_boards(html, cur, old):
                 report(m in legal, tag + ': reply %s is legal' % m)
             report(b.is_checkmate() == (d['turn'] == 'mate'), tag + ': mate marking')
             report(b.is_stalemate() == (d['turn'] == 'stalemate'), tag + ': stalemate marking')
+            if rule_chapter:
+                label = mating_label(cur, previous, b) if d['turn'] == 'mate' and previous else None
+                n_captions += 1
+                if label and '(' in label.split()[0]:
+                    report(linked_rule(heading, label, targets, chapter), f'{tag}: the mate completes the manoeuvre and links {label}')
+                else:
+                    report(descriptive(heading), f'{tag}: the board after a move has a descriptive heading ({heading})')
             continue
         shown = set((d.get('moves', '') + ' ' + d.get('alternatives', '')).split())
-        if not shown: continue
+        if not shown:
+            if rule_chapter:
+                n_captions += 1
+                report(descriptive(heading), f'{tag}: a board without a White move has a descriptive heading')
+            continue
         g, kind, which = cur, MODE.get(sid, {}).get(i, LESSON_AXIS.get(sid)), 'current'
         if (sid, i) in OLD: g, kind, which = old, OLD[(sid, i)], 'earlier'
+        if rule_chapter and which == 'earlier':
+            n_captions += 1
+            report(descriptive(heading), f'{tag}: a move of the earlier method has a descriptive heading')
         if g is None:
             print('skip  ' + tag + ': earlier method, no earlier graph given'); continue
         if kind is None:
             report(False, tag + ': no state assigned'); continue
         b = board(wk, rook, bk)
         n = find(g, b, kind)
+        if which == 'current':
+            played = d.get('moves', '').split()
+            if len(played) == 1:
+                previous = (n, played[0], b)
+                if rule_chapter:
+                    n_captions += 1
+                    label = g['labels'][n, played[0]]
+                    report(linked_rule(heading, label, targets, chapter), f'{tag}: the caption links the played move to {label}')
+            elif rule_chapter:
+                report(False, f'{tag}: a lesson or game board shows exactly one played move')
         prog = set(g['edges'][n])
         if sid == 'direction-examples' and i in (2, 3):
             # The two boards show the moves after choosing a direction at the same root.
@@ -171,7 +275,8 @@ def check_boards(html, cur, old):
         if 'approach' in d and kind in ('rank', 'file', 'start'):
             # the ringed square is where the program's king walk ends if Black passes
             pass
-    print('boards with White arrows compared: %d; Black reply checks: %d' % (n_white, n_black))
+    print('boards with White arrows compared: %d; Black reply checks: %d; caption headings checked: %d'
+          % (n_white, n_black, n_captions))
 
 
 class PracticeBoards(HTMLParser):

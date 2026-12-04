@@ -48,34 +48,22 @@ class RuleNumbers(unittest.TestCase):
                             ('krk-quarter-board', 'chapter-guide'), ('kqk-knight-follow', 'guide')):
             document = (methods / f'{stem}-method.md').read_text(encoding='utf-8')
             instructions = document.split('## Playing instructions\n', 1)[1].split('## Explanations\n', 1)[0]
-            rules = dict(re.findall(r'^- \*\*(\d+\.[RF]?\d+) (.+?)\.\*\*', instructions, re.M))
+            rules = re.findall(r'^- \*\*(\d+\.[RF]?\d+) (.+?)\.\*\*', instructions, re.M)
             book = (methods / 'book' / f'{stem}-method-book.html').read_text(encoding='utf-8')
-            prose = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', book, flags=re.S)
-            prose = re.sub(r'<[^>]+>', ' ', prose)
-            for key in rules:
-                # Q2.1, A2.1 and version 1.0.0 are legitimate reader-facing numbers.
-                self.assertNotRegex(prose, r'(?<![\w.])' + re.escape(key) + r'(?!\w|\.\d)', stem)
-            chapters = {guide: list(rules)}
+            # Each book quotes every formal rule with its identifier and exact name, in source order.
+            chapters = {guide: rules}
             if stem == 'krk-half-board':
-                # The combined guide names both ways to tighten; steps 2–7 share names.
-                rank = [key for key in rules if key.startswith('2.R')]
-                file = [key for key in rules if key.startswith('2.F')]
-                chapters = {
-                    guide: [key for key in rules if not key.startswith('2.')] + rank[:1] + file[:1] + rank[1:],
-                    'rank-reference': rank,
-                    'file-reference': file,
-                }
-            for chapter, keys in chapters.items():
+                # The rank and file appendices each repeat one set of phase 2 instructions.
+                chapters['rank-reference'] = [rule for rule in rules if rule[0].startswith('2.R')]
+                chapters['file-reference'] = [rule for rule in rules if rule[0].startswith('2.F')]
+            for chapter, expected in chapters.items():
                 with self.subTest(book=stem, chapter=chapter):
-                    self.assertTrue(keys)
+                    self.assertTrue(expected)
                     article = re.search(r'<article\b[^>]*aria-labelledby="' + chapter
                                         + r'"[^>]*>(.*?)</article>', book, re.S)
                     self.assertIsNotNone(article)
-                    labels = re.findall(r'<li\b[^>]*>\s*<strong>(.*?)</strong>', article[1], re.S)
-                    titles = (name for label in labels
-                              for name in re.sub(r'<[^>]+>', '', label).strip().rstrip('.').split(' / '))
-                    for key in keys:
-                        self.assertIn(rules[key], titles, f'Expected {key} {rules[key]} in playing order')
+                    quoted = re.findall(r'<p id="[^"]+"><strong>(\d+\.[RF]?\d+) ([^<]+?)\.</strong>', article[1])
+                    self.assertEqual(quoted, expected, 'Expected every formal rule in playing order')
 
     def test_graph_boundary_decodes_labels_and_keeps_other_columns(self):
         text = 'source\tidentity\nnode\t0\t1\t0\t1\tfen\tmemory\nedge\t0\t0\ta1a2\t-\t-\t2.R2 Reach knight distance\n'
