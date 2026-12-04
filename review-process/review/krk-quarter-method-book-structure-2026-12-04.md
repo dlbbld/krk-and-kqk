@@ -269,6 +269,8 @@ this file finds all passages identical. The project checker reports 0 difference
 (806 checks, graph `443117dacc17f82e`). All internal links resolve and no id is repeated. The
 changed sections were inspected at 1366 × 768.
 
-The half-board and Knight Follow books still place the chess-rules sentence after their
-definitions and end Why the method works without the separating sentence (findings 11 and 13).
-They were not changed.
+At Daniel's request, findings 11 and 13 were then fixed in the half-board and Knight Follow
+books in the same way. Their chess-rules sentence now stands in the opening, and Why the method
+works ends with the separating sentence. In Knight Follow it refers to "the argument", as that
+chapter does. `tools/sync_method_book.py --check` and both book tests pass. The half-board and
+Knight Follow checkers report 0 differences against fresh graph exports.

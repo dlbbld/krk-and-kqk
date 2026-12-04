@@ -163,6 +163,7 @@ pre {overflow-wrap:anywhere}
 <h1>The KRK Half-Board Method Book</h1>
 <p class="lead">This book shows how to checkmate a lone king with your king and rook.</p>
 <p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">KRK half-board method instructions</a>. From every starting position the method covers, a computer tried every permitted move and every legal reply. Every line ended in mate. The diagrams, a complete game and practice positions show you how to use those steps at the board, one decision at a time. The rook divides the board in two along a rank or file, hence the name <em>half-board</em>.</p>
+<p>This book assumes you know the rules of chess. You play White and move first.</p>
 <p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
 <p>Your rook makes a fence between the kings along a rank or file. With your king’s help, the rook shrinks Black’s cage until it can give mate at the edge.</p>
@@ -236,7 +237,6 @@ pre {overflow-wrap:anywhere}
 <!-- /formal -->
 </div>
 </section>
-<p>This book assumes you know the rules of chess. You play White and move first.</p>
 <div class="diagram-key">
 <h2 id="reading-diagrams" class="legend-title">Reading the diagrams</h2>
 <p>We use standard chess notation. <strong>K</strong> means king and <strong>R</strong> means rook. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
@@ -1519,6 +1519,7 @@ Kg5 26. Ke4 { King approach } 26... Kh6 27. Rf1
 <p>Once Black is on the last rank and the rook holds the rank beside it, there is nowhere left to retreat. Our king approaches and, if needed, the rook waits to force Black into opposition. This time the check is mate. Turn the board a quarter turn and the same argument works on a file.</p>
 <h3>Mate within fifty moves</h3>
 <p>We used a computer to play through all 175,168 legal starting positions with White to move, no castling rights and a fresh fifty-move count. Whenever the instructions gave White a choice, the computer tried each move. After each one it tried every legal reply for Black and followed each continuation to the end. Every line ended in checkmate. We counted the longest game from each starting position once. The maximum was <a href="#chapter-comparison"><strong>37 White moves</strong></a> and the average was <strong>18.14 White moves</strong>.</p>
+<p>The overview above explains why each phase brings mate closer. The guarantee of mate within fifty moves rests on this exhaustive check, not on the overview.</p>
 <p><small>Chess-piece artwork by Colin M. L. Burnett, via python-chess, available under the GFDL, BSD and GPL licences.</small></p>
 <p>If you see a way to improve the method or make these instructions clearer, I&rsquo;d be glad to hear from you at <a href="mailto:daniel.baechli.chess@gmail.com">daniel.baechli.chess@gmail.com</a>.</p>
 </article>
