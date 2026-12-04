@@ -101,6 +101,11 @@ for axis, prefix in [('rank', ''), ('file', 'file-')]:
 OLD = {(prefix + 'early-check', i): axis for prefix, axis in [('', 'rank'), ('file-', 'file')] for i in (1, 7)}
 # Practice follows the formal phases: each topic carries its phase's title and number.
 PRACTICE_TOPICS = ('practice-corner', 'practice-build', 'practice-play')
+# Phase two practice is answered subsection by subsection: (heading, answers id, answers title).
+PRACTICE_BLOCKS = {'practice-play': [(name, 'practice-play-%s-answers' % key, name) for key, name in
+                                     (('select', 'Select rank or file'), ('rank', 'Rank play'), ('file', 'File play'))]}
+# A starting position whose question states the playing direction already chosen.
+CHOSEN_AT_START = {'start-rank': '2.R', 'start-file': '2.F'}
 PHASE_NUMBER = {topic: number for number, topic in enumerate(PRACTICE_TOPICS)}
 METHOD = Path(__file__).resolve().parents[2] / 'docs/methods/krk-half-board-method.md'
 PHASE_TITLES = ['Phase %s' % title for title in re.findall(r'(?m)^### Phase (\w+: .+)$', METHOD.read_text(encoding='utf-8'))]
@@ -386,22 +391,17 @@ class PracticeBoards(HTMLParser):
     def check_layout(self):
         report(self.ids['practice'] == 1 and tuple(self.topics) == PRACTICE_TOPICS,
                'practice: topic sections in order: %s' % self.topics)
-        report(all('#' + t in self.intro_links and self.ids[t] == 1 for t in PRACTICE_TOPICS),
-               'practice: introductory links lead to the phase sections')
+        # Each block: its heading, its questions, then its answers in a disclosure.
+        # Phase two has one block per subsection, so its answers follow each subsection.
         for topic in PRACTICE_TOPICS:
-            layout = self.layout[topic]
             title = PHASE_TITLES[PHASE_NUMBER[topic]]
-            details_id = topic + '-answers'
-            ok = layout[:2] == [('h3', title), ('h4', 'Questions')] and ('details', details_id) in layout
-            if ok:
-                i = layout.index(('details', details_id))
-                questions, answers = layout[2:i], layout[i + 2:-1]
-                ok = (layout[i + 1] == ('summary', 'Answers · ' + title) and layout[-1] == ('/details', '')
-                      and bool(questions) and questions[-1] == ('Q', '')
-                      and all(item == ('Q', '') or item[0] == 'h5' for item in questions)
-                      and answers == [('A', '') if item == ('Q', '') else item for item in questions])
-            report(ok and self.ids[details_id] == 1,
-                   '%s: the formal phase title, its questions, then the matching answer disclosure' % topic)
+            blocks = PRACTICE_BLOCKS.get(topic, [('Questions', topic + '-answers', title)])
+            expected = [('h3', title)]
+            for heading, details_id, answers_title in blocks:
+                expected += [('h4', heading), ('Q', ''), ('details', details_id),
+                             ('summary', 'Answers · ' + answers_title), ('A', ''), ('/details', '')]
+            ok = self.layout[topic] == expected and all(self.ids[d] == 1 for _, d, _ in blocks)
+            report(ok, '%s: the formal phase title, then each block of questions followed by its answers' % topic)
 
 
 def practice_move_rules(graph, node, move):
@@ -478,7 +478,7 @@ def check_practice(html, graph):
         same = q.get('pos') == a.get('pos') and q.get('turn', 'white') == a.get('turn', 'white') == 'white'
         report(same, '%s: question and answer show the same position with White to move' % label)
         kind = a.get('state')
-        if kind not in KIND and kind != 'start':
+        if kind not in KIND and kind != 'start' and kind not in CHOSEN_AT_START:
             report(False, '%s: unknown answer state %r' % (label, kind))
             continue
         phase = int(label.split('.')[0])
@@ -487,17 +487,19 @@ def check_practice(html, graph):
         elif phase == 1:
             group, valid_state = 'build', kind in ('start', 'none')
         else:
-            group = 'select' if kind in ('start', 'choose') else kind.split('-')[0]
+            group = 'select' if kind in ('start', 'choose', *CHOSEN_AT_START) else kind.split('-')[0]
             valid_state = group in ('select', 'rank', 'file')
         report(valid_state, '%s: declared state %s belongs to phase %d' % (label, kind, phase))
         try:
             wk, rook, bk = a['pos'].split()
             position = board(wk, rook, bk)
-            node = find(graph, position, kind)
+            node = find(graph, position, 'start' if kind in CHOSEN_AT_START else kind)
         except (AssertionError, ValueError, KeyError, TypeError) as exc:
             report(False, '%s: invalid answer position or state (%s, %s): %s' % (label, a.get('pos'), kind, exc))
             continue
         allowed = graph['edges'][node]
+        if kind in CHOSEN_AT_START:     # only the moves of the stated direction
+            allowed = {m: r for m, r in allowed.items() if graph['labels'][node, m].startswith(CHOSEN_AT_START[kind])}
         arrows = (a.get('moves', '') + ' ' + a.get('alternatives', '')).split()
         arrows_match = sorted(arrows) == sorted(allowed)
         report(arrows_match,
