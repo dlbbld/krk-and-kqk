@@ -521,7 +521,7 @@ inspected, and only when Black's king is in a corner.
 
 ## Why the rook methods work, 2026-11-23
 
-Facts counted for a chapter "why the method always works" in each KRK island
+Facts counted for a chapter "why the method always works" in each KRK method
 book. Daniel decided on 2026-11-23 that the two books do not carry this
 explanation; the chapters are in the books at commit `06e1c68a`. The facts
 were counted again on 2026-11-26 on today's graphs (runtime source identity

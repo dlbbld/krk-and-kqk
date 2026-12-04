@@ -10,7 +10,7 @@ recommend them and check them within the task's scope. Isolated experimental
 variants do not need prior agreement; label them clearly as experiments.
 If checking a proposal reveals
 unresolved cases requiring an additional playing rule or correction, prominently
-say **"Method correction proposed!!!!!!"**, explain a concrete failure and the
+say **"Method correction proposed!"**, explain a concrete failure and the
 proposed correction, and explicitly ask whether Daniel agrees to adopt it. Make
 that request prominent enough that he notices the proposed change and decision.
 Wait for his explicit agreement before changing the adopted instructions or

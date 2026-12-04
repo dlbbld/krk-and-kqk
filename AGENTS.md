@@ -18,7 +18,7 @@ is needed to investigate or test an isolated experimental variant. Clearly
 distinguish experiments and recommendations from the adopted method.
 
 If checking his proposal reveals unresolved cases or a need for an additional
-playing instruction, prominently say **"Method correction proposed!!!!!!"**.
+playing instruction, prominently say **"Method correction proposed!"**.
 Explain the failure with a concrete example, the proposed correction and the
 rules it would affect. Explicitly and prominently ask whether he agrees to
 adopt it, so the decision cannot be missed, then wait for his explicit agreement

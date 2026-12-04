@@ -102,7 +102,7 @@ python tools/checks/krk_quarter_explicit_corner_mate_check.py
 
 ## Integration remains a proposed correction
 
-**Method correction proposed!!!!!!** A startup-only phase zero, even with
+**Method correction proposed!** A startup-only phase zero, even with
 the rook anywhere, still does not replace the checks for traps that arise
 later. The previous witnesses start with Black away from the corner:
 

@@ -2,6 +2,15 @@
 
 ## Unreleased development work
 
+- Method books, 2026-12-04: Daniel restated the goal of the method books.
+  They are written so that anyone who wants to learn these mating methods
+  can try to do so, at every chess level and mainly for beginners. This
+  replaces the goal recorded on 2026-11-19, and two book notes follow
+  ([decision](decisions/development/project-decisions.md#the-goal-of-the-method-books-2026-12-04)).
+  One sentence of the author's own experience is removed from the closing
+  chapter of the Knight Follow book. The announcement of a proposed method
+  correction is written with one exclamation mark. No playing instruction
+  changed.
 - KRK quarter-board explanations, 2026-12-04: Daniel had the sentence
   “Either piece may move” removed from the explanations of phases three and
   four. Grok's review had pointed out that on a single turn only one piece

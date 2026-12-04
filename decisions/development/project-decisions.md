@@ -446,25 +446,16 @@ Superseded on 2026-11-27: each book now closes with an optional chapter on
 why its method works. See
 [Method books close with "Why the method works"](#method-books-close-with-why-the-method-works-2026-11-27).
 
-## The book to take to an island: Daniel's manifest, 2026-11-19
+## The goal of the method books, 2026-12-04
 
-Daniel's goal for the method book, dictated on 2026-11-19 and lightly edited:
-
-> A player can take this book onto an island where he or she is all alone,
-> and can learn the method without any help from outside.
->
-> This mirrors a deep experience of my own. I wrote instructions for my team
-> in Java programming on how to set up the development environment. Several
-> times I saw how happy they were when they could do it on their own and did
-> not need any help. They were proud that they had learned it and could stand
-> on their own. They could follow the documentation, it gave them everything,
-> and it gave them independence. I felt I had done a good thing. I want to
-> repeat that with this chess.
+Daniel's goal for the method books, stated on 2026-12-04: write them so that
+anyone who wants to learn these mating methods can try to do so. The books
+are for players of every chess level, mainly beginners. This replaces the
+goal recorded on 2026-11-19.
 
 The playing instructions are the basis on which the book is built. They are
 known to work; the book is written from them, not the other way round. Review
-the book against the island goal: can a reader who is alone learn the method
-from it?
+the book against this goal: can a reader learn the method from it?
 
 ## Book editions, 2026-11-20
 
@@ -1400,7 +1391,7 @@ experimental variants within the task's scope, without prior agreement.
 Keep recommendations and experiments distinct from the adopted method. The
 approval boundary is adoption, not investigation.
 
-If a proposal leaves cases unresolved, say **"Method correction proposed!!!!!!"**
+If a proposal leaves cases unresolved, say **"Method correction proposed!"**
 prominently, describe a concrete failure, the proposed correction and affected
 rules, and explicitly ask whether Daniel agrees to adopt it. Make that decision
 request prominent enough that he notices and understands the proposed change.

@@ -111,7 +111,7 @@ that ending. This is the same type of continuation mismatch previously
 identified and explicitly resolved for A1 in the
 [early-mate assessment](kqk-early-mate-assessment.md).
 
-**Method correction proposed!!!!!!** Give 2.R6 and 2.F6 the explicit ending:
+**Method correction proposed!** Give 2.R6 and 2.F6 the explicit ending:
 "Then if this move produces mate, we are finished. Otherwise, after any Black
 move, continue with 2.R1" (2.F1 in file play).
 
