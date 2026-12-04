@@ -54,10 +54,19 @@ def start_node(b):
 
 FIGURE = re.compile(r'<figure ([^>]*)>(.*?)</figure>', re.S)
 RULE_LINK = re.compile(r'<a href="#([^"]+)">([^<>]+)</a>')
-RULE_CHAPTERS = {'connect', 'build', 'chapter-play', 'chapter-target', 'finish',
-                 'chapter-game', 'chapter-appendix', 'chapter-longest'}
-guide = re.search(r'<article\b[^>]*\bid="guide"[^>]*>(.*?)</article>', text, re.S)[1]
-guide_labels = dict(re.findall(r'<(?:p|li) id="([^"]+)"><strong>([^<>]+)\.</strong>', guide))
+PHASE_CHAPTERS = {'connect', 'build', 'chapter-play', 'chapter-target', 'finish'}
+RULE_CHAPTERS = PHASE_CHAPTERS | {'chapter-game', 'chapter-appendix', 'chapter-longest'}
+guide = re.search(r'<article\b[^>]*\bid="guide"[^>]*>(.*?)</article>', text, re.S)
+lessons = text[:guide.start()]
+instruction_labels = {}
+for prefix, passage in (('lesson', lessons), ('guide', guide[1])):
+    instruction_labels.update(re.findall(
+        rf'<(?:p|li) id="({prefix}-[^"]+)"><strong>([^<>]+)\.</strong>', passage))
+# A lesson link can land above a rule to include its prerequisite (3.2 and 3.3).
+for target, block in re.findall(r'<div class="method-excerpt" id="(lesson-[^"]+)">(.*?)</div>', lessons, re.S):
+    title = re.search(r'<p><strong>([^<>]+)\.</strong>', block)
+    if title:
+        instruction_labels[target] = title[1]
 
 
 def attributes(tag):
@@ -69,24 +78,24 @@ def caption_heading(body):
     return title[1] if title else ''
 
 
-def correct_rule_link(heading, label, wk):
+def correct_rule_link(heading, label, wk, prefix):
     link = RULE_LINK.fullmatch(heading)
     if not link or html.unescape(link[2]) != label:
         return False
     number, name = label.split(' ', 1)
     rule, _, step = number.rstrip(')').partition('(')
-    target = 'guide-' + rule.lower().replace('.', '-')
+    target = prefix + '-' + rule.lower().replace('.', '-')
     if step and rule in ('1.1', '2.1'):
         # The white king stays on the same edge throughout the manoeuvre.
         orientation = 'file' if F(wk) in (0, 7) else 'rank'
         action = {'Prepare rook waiting move': 'prepare', 'Rook waiting move': 'wait'}.get(name)
         if not action:
             action = 'direct' if step == '1' else 'mate'
-        target = f'guide-corner-{orientation}-{action}'
+        target = f'{prefix}-corner-{orientation}-{action}'
     elif step:
         actions = ('king', 'rook') if rule == '3.2' else ('wait', 'mate')
         target += '-' + actions[int(step) - 1]
-    return link[1] == target and guide_labels.get(target) == (name if step else label)
+    return link[1] == target and instruction_labels.get(target) == (name if step else label)
 
 
 def mating_sequence_labels(chapter):
@@ -137,6 +146,7 @@ white_boards = reply_boards = total = 0
 for chapter in re.split(r'(?=<article\b)', text):
     chapter_heading = re.match(r'<article\b[^>]*aria-labelledby="([^"]+)"', chapter)
     name = chapter_heading[1] if chapter_heading else 'introduction'
+    prefix = 'lesson' if name in PHASE_CHAPTERS else 'guide'
     sequence_labels = mating_sequence_labels(chapter)
     for i, figure in enumerate(FIGURE.finditer(chapter), 1):
         a, body = attributes(figure[1]), figure[2]
@@ -148,7 +158,7 @@ for chapter in re.split(r'(?=<article\b)', text):
         heading = caption_heading(body)
         if figure.start() in sequence_labels:
             label = sequence_labels[figure.start()]
-            report(correct_rule_link(heading, label, wk), f'{tag}: the illustrated manoeuvre gives {label}')
+            report(correct_rule_link(heading, label, wk, prefix), f'{tag}: the illustrated manoeuvre gives {label}')
         elif name in RULE_CHAPTERS and not a.get('moves'):
             report(bool(heading) and '<a ' not in heading and not re.match(r'\d+\.[RF]?\d+', heading),
                    f'{tag}: the position has a descriptive heading')
@@ -164,8 +174,8 @@ for chapter in re.split(r'(?=<article\b)', text):
                 hits = [n for n in hits if all(labels[n, m].split()[0] == expected for m in shown)]
                 report(bool(hits), f'{tag}: the illustrated moves follow rule {expected}')
             if name in RULE_CHAPTERS or RULE_LINK.fullmatch(heading):
-                report(any(all(correct_rule_link(heading, labels[n, m], wk) for m in shown) for n in hits),
-                       f'{tag}: the caption links the exact move label to its playing instruction')
+                report(any(all(correct_rule_link(heading, labels[n, m], wk, prefix) for m in shown) for n in hits),
+                       f'{tag}: the caption links the exact move label to its {prefix} instruction')
             else:
                 caption = re.search(r'<figcaption>(.*?)</figcaption>', body, re.S)
                 names = set(re.findall(r'<(?:b|em)>([^<]+)</(?:b|em)>', caption[1])) if caption else set()
@@ -238,7 +248,7 @@ def check_game_diagrams(chapter, expected, event):
         if chosen:
             matches = matches and chosen in figure.get('moves', '').split()
             wk = chess.parse_square(figure['pos'].split()[0])
-            report(correct_rule_link(figure['heading'], label, wk),
+            report(correct_rule_link(figure['heading'], label, wk, 'guide'),
                    f'{event}: board {number} links to {label} on the played line')
         report(matches, f'{event}: board {number} matches the score and its played move')
 
