@@ -38,7 +38,7 @@ retain their original wording.
 | --- | --- | --- |
 | KRK half-board | [Complete, 2026-11-18](gemini-krk-half-review-2026-11-18.md), candidate `8cd7d8c8` | [Complete, 2026-11-18](grok-krk-half-review-2026-11-18.md), candidate `737b6eb8`. In progress when this record was written. |
 | KRK quarter-board | [Complete, 2026-11-18](gemini-krk-quarter-review-2026-11-18.md), candidate `c9922e39` | [Complete, 2026-11-18](grok-krk-quarter-review-2026-11-18.md), candidate `f3520fc3`. |
-| KQK Knight Follow | [Complete, 2026-11-18](gemini-kqk-knight-follow-review-2026-11-18.md), candidate `db07505a` | [Complete, 2026-11-18](grok-kqk-knight-follow-review-2026-11-18.md), candidate `063a1e81`. |
+| KQK Knight Follow | Complete, 2026-11-18 (`gemini-kqk-knight-follow-review-2026-11-18.md`, removed on 2026-12-04), candidate `db07505a` | Complete, 2026-11-18 (`grok-kqk-knight-follow-review-2026-11-18.md`, removed on 2026-12-04), candidate `063a1e81`. |
 
 Daniel initially understood that both reviewers had finished all three
 methods. The local inventory contained the November 11 Grok half-board

@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "legal_roots": 144508,
-  "root_square_bytes_sha256": "e45051c6817adca6571fda18b1409f61a24d952b54baceb89103d236a06e1d5e",
-  "successful_roots": 144508,
-  "successful_cohort_exact_sum": 2127892,
-  "scope": "Exact root set, coverage, and aggregate accounting. No move selection."
-}

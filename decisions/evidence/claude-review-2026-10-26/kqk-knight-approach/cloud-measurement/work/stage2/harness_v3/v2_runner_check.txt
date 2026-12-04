@@ -1,2 +1,0 @@
-harness_v2: exit 0; categories ['instruction gap | F1', 'one-move claim | applies']; FAIL (non-(*) labels ['one-move claim | applies'])
-harness_v3: exit 0; categories ['instruction gap | F1', 'one-move claim | F1']; PASS (non-(*) labels [])

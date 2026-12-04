@@ -1,5 +1,0 @@
-{"chunk": "(3, 19)", "starts": 1, "nodes": 20, "W": 10, "B": 10, "multi_groups": 1, "rep_pairs": 0, "cyclic_components": 0, "explore_s": 0.0, "analyse_s": 0.0, "total_s": 0.01, "node_findings": {}}
-{"chunk": "(0, 10)", "starts": 1, "nodes": 68, "W": 29, "B": 39, "multi_groups": 0, "rep_pairs": 0, "cyclic_components": 0, "explore_s": 0.06, "analyse_s": 0.0, "total_s": 0.06, "node_findings": {}}
-{"chunk": "(25, 28)", "starts": 1, "nodes": 1028, "W": 524, "B": 504, "multi_groups": 118, "rep_pairs": 8, "cyclic_components": 0, "explore_s": 0.31, "analyse_s": 0.01, "total_s": 0.32, "node_findings": {}}
-{"chunk": "(8, 2)", "starts": 1, "nodes": 902, "W": 467, "B": 435, "multi_groups": 139, "rep_pairs": 6, "cyclic_components": 0, "explore_s": 0.36, "analyse_s": 0.01, "total_s": 0.37, "node_findings": {}}
-{"chunk": "(35, 0)", "starts": 1, "nodes": 4066, "W": 2067, "B": 1999, "multi_groups": 272, "rep_pairs": 4, "cyclic_components": 0, "explore_s": 0.97, "analyse_s": 0.04, "total_s": 1.03, "node_findings": {}}

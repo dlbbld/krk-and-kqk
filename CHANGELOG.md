@@ -2,6 +2,14 @@
 
 ## Unreleased development work
 
+- Superseded review rounds, 2026-12-04: Daniel had the review reports and
+  transcripts older than each method's preceding independent review round
+  removed: 20 records and 5,260 evidence files, about 447 MB. The current
+  and the preceding round of every method stay, with the inputs of the
+  shared-checker pilot. The paper's section on the independent reviews now
+  cites the six reviews of 1 and 2 December, whose instruction text is the
+  text of Appendices A–C. No method, controller or measurement changed
+  ([record](decisions/superseded-review-rounds-removed-2026-12-04.md)).
 - Method books, 2026-12-04: Daniel restated the goal of the method books.
   They are written so that anyone who wants to learn these mating methods
   can try to do so, at every chess level and mainly for beginners. This
@@ -24,7 +32,8 @@
   (`freeze-cloud-measurement.py` and `freeze-cloud-comparison.py` under
   `decisions/evidence/claude-review-2026-10-26/kqk-knight-approach/`). The
   scripts as they ran are in commits `01393e1c` and `b1b9397a`. No record
-  stores a hash of either script, and no stored result changed.
+  stores a hash of either script, and no stored result changed. The folder
+  went with the superseded review rounds later the same day.
 - Review exchange, 2026-12-04: removed 42 files of the review exchange whose
   findings are fixed or carried by a permanent record under `decisions/`.
   The exchange keeps the quarter-board method book review of 4 December with
@@ -182,7 +191,7 @@
   [TASKS.md](TASKS.md), the measurements that were not adopted in an
   [experiments record](decisions/experiments-not-adopted-2026-11-23-to-25.md)
   with their patches and scripts, the Grok high-level runs in a
-  [record of their own](decisions/grok-high-level-reviews-2026-11-15-to-17.md),
+  record of their own (`grok-high-level-reviews-2026-11-15-to-17.md`, removed on 2026-12-04),
   and the three checkers that compare the method books with the program's
   graph in `tools/checks/`. The Knight Follow book checker was brought up to
   the current edition. No method, controller or measurement changed.
@@ -306,7 +315,7 @@ not cleared for scientific publication and creates no archival deposit.
   names the selection of file play, and a short entry case shows an interior
   opposition check (White king c5, rook a6, Black king c7). No permitted
   move changed. See the
-  [review record](decisions/gemini-high-level-krk-half-2026-11-16.md).
+  review record (`gemini-high-level-krk-half-2026-11-16.md`, removed on 2026-12-04).
 - KRK quarter-board, 2026-11-17, approved by Daniel: "How to follow the
   instructions" no longer explains **3.2(2)** and **1.1(2)**. No instruction
   refers to a single manoeuvre step; the companion and the rule-numbering
@@ -354,7 +363,7 @@ not cleared for scientific publication and creates no archival deposit.
   decision. The Exit state definition changed in `c9922e39` while the review
   ran; Grok reviewed the earlier wording. No instruction changed by the
   review; publication status is unchanged. See the
-  [record](decisions/grok-kqk-knight-follow-review-2026-11-18.md).
+  record (`grok-kqk-knight-follow-review-2026-11-18.md`, removed on 2026-12-04).
 - Independent review, 2026-11-18: Grok 4.7 reviewed KRK half-board
   instruction-first at commit `737b6eb`, as an independent review of the
   publication gate, with the current Exit state wording. Its own program

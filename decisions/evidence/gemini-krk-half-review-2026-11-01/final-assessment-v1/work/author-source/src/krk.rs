@@ -1,9 +1,0 @@
-//! The king-and-rook methods, grouped by piece set.
-//!
-//! `half` and `quarter` are the two human-playable KRK methods;
-//! `half_one_strip` is an experimental variant of the half-board method and is
-//! not a published method. KQK methods live under `kqk`.
-
-pub mod half;
-pub mod half_one_strip;
-pub mod quarter;

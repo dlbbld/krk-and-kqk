@@ -1,8 +1,0 @@
-[package]
-name = "author_adapter_v1"
-version = "0.1.0"
-edition = "2024"
-
-# Read-only use of the unmodified author library through its public API.
-[dependencies]
-krk-and-kqk = { path = "/home/user/author-source" }

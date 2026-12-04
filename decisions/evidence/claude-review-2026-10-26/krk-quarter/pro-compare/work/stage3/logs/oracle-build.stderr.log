@@ -1,4 +1,0 @@
-     Locking 1 package to latest Rust 1.96.0 compatible version
-   Compiling krk-and-kqk v0.4.0 (/author)
-   Compiling quarter-oracle v0.1.0 (/work/stage3/oracle)
-    Finished `release` profile [optimized] target(s) in 6.64s

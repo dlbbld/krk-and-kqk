@@ -1,7 +1,0 @@
-{
- "command": "/usr/bin/python3 harness/krk_harness.py full --out /work/full-v4",
- "started": "2026-10-26T04:06:29Z",
- "ended": "2026-10-26T04:07:20Z",
- "exit_status": 0,
- "complete": true
-}

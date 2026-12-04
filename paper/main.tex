@@ -599,40 +599,57 @@ does not show that a fresh reader derives the same moves from the text.
 Each procedure is therefore reviewed by AI systems that were not involved
 in its development, in isolated stages. In stage one the reviewer receives
 only the definitions and playing instructions. It must implement the
-method from them and record every gap or ambiguity it meets. In stage two
-it measures its own implementation over the full domain. Only in stage
-three does it receive the author's source code and compare the two,
-position by position, including candidate sets and continuations. Each
-stage is frozen with checksums before the next begins. Reviewer accounts,
-web access and memory are isolated from the project.
+method from them as a move selector and record every gap or ambiguity it
+meets. In stage two that selector is frozen and played over the full
+domain, every permitted White choice against every legal Black reply, and
+the reviewer assesses the result before it sees any material of the
+author. Only in stage three does it receive the author's source code. The
+selector and the author's program are then compared position by position,
+including candidate sets, rule numbers and continuations. Each stage is
+frozen with checksums before the next begins. Reviewer accounts, web
+access and memory are isolated from the project.
 
-Gemini (Google) and Grok (xAI) each reviewed all three methods from
-frozen instruction texts. The
-\href{https://github.com/dlbbld/krk-and-kqk/blob/dd962a8acfeb5b4cc488eedac5e514e602e5d304/decisions/two-independent-reviews-2026-11-19.md}{review records}
-identify the inputs and comparisons. One KRK half-board comparison agreed on
-moves and continuations but assigned a different selecting rule in 23{,}056
-cases. Both half-board reviews predate rule 1.2 (Reach the edge)
-and the knight's-move wording of rules 2.R2 and 2.F2 in Appendix~A. They
-also predate the present wording of rules 2.R5 and 2.F5, the separate trap
-mate section, the names of phase zero and its rules, and the rook moves
-described by their destination line alone. Both quarter-board reviews predate the present
-wording of rule 2.3 and the revised phase-two heading and entry, as well as the headings of rules 1.2 and 2.2 in Appendix~B.
-They also predate the present order and wording of rules 3.3 and 3.4, the
-name and first step of the rare corner start mate, and the note on rule 3.1.
-None of these later changes alters a permitted move.
+Gemini (Google) and Grok (xAI) each reviewed all three methods in December
+2026. For each method both reviewers received the same instruction text,
+byte for byte, and it is the text reproduced in Appendices~A--C. Every
+selector mates from every start of its domain, with the longest lines of
+37, 36 and 31 White moves and the means of Table~\ref{tab:results}. The
+comparisons found no difference in permitted moves, rule numbers, Black
+replies or successors on any paired state. The number of paired states
+depends on what a selector remembers between moves.
 
-For KQK Knight Follow, both reviewers independently derived the rules from
-the same earlier version of the instructions. The comparisons found
-agreement on permitted moves, rule numbers, Black replies and successors
-throughout the reachable graph.
-\href{https://github.com/dlbbld/krk-and-kqk/blob/781f949fd03e83f6f545653e349d1961eee15071/decisions/grok-kqk-knight-follow-review-2026-11-26.md}{Grok's comparison}
-covered 288{,}656 paired White-to-move states.
-\href{https://github.com/dlbbld/krk-and-kqk/blob/53f0251b87575b41b06f63c4e7d3e5f86865fefc/decisions/gemini-kqk-knight-follow-strict-2026-11-26.md}{Gemini's comparison}
-covered 299{,}216, retaining the last rule in its state for labelling.
-Both reviews predate the subsequent revisions to cage preparation,
-following and the finish, including the wording of rules 3.1 and 4.3 in
-Appendix~C. Independent comparisons of the revised
-instructions remain outstanding.
+\begin{itemize}
+\item \textbf{KRK half-board.}
+\href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/gemini-krk-half-instruction-first-2026-12-01.md}{Gemini's comparison}
+covered 384{,}936 paired states and
+\href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/grok-krk-half-shared-2026-12-02.md}{Grok's comparison}
+313{,}984.
+\item \textbf{KRK quarter-board.}
+\href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/gemini-krk-quarter-shared-2026-12-02.md}{Gemini's comparison}
+and
+\href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/grok-krk-quarter-shared-2026-12-02.md}{Grok's comparison}
+each covered 288{,}928 paired states.
+\item \textbf{KQK Knight Follow.}
+\href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/gemini-knight-follow-shared-2026-12-02.md}{Gemini's comparison}
+and
+\href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/grok-knight-follow-shared-2026-12-02.md}{Grok's comparison}
+each covered 288{,}280 paired states.
+\end{itemize}
+
+In five of the six reviews the coordinator measured and compared the
+frozen selector with shared programs that contain ordinary chess and no
+rule of any method. In Gemini's half-board review the reviewer still wrote
+its own measuring and comparing programs. The shared programs later
+\href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/shared-review-checker-2026-12-01.md}{reproduced}
+its result at all 175{,}168 starts. The reviewers also recorded wording
+observations on positions or remembered states that play never reaches.
+The review records list them with the author's decisions.
+
+An earlier round in November 2026 reviewed previous versions of the three
+texts and led to revisions. In that round one KRK half-board comparison
+agreed on moves and continuations but assigned a different selecting rule
+in 23{,}056 cases. The knight's-move wording of rules 2.R2 and 2.F2 in
+Appendix~A answers that finding.
 
 \subsection{Formal verification in Lean}
 \label{sec:lean}

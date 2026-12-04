@@ -11,6 +11,11 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+Review reports older than the round before the current independent AI reviews
+were removed on 2026-12-04. Entries that cite them name the file without a
+link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
+says where each one can still be read.
+
 ## Exact alignment for all three method books, 2026-12-04
 
 Daniel extended the quarter-board book’s structure to KRK half-board and KQK Knight Follow. For all three books, use the respective method’s complete definitions, its formal phase and rule identifiers, and its exact instructions in both the phase openings and the playing reference. The complete phase block, including its notes, precedes the first example. Explanations teach how to recognize and play the position. This supersedes the earlier book-only numbering and plain-language reference conventions.
@@ -770,8 +775,8 @@ reviews: correct the two quarter-board alternative-move check signs, name
 the fixed cage lock squares at phase-four entry in both main games, and make
 the Knight Follow green-ring legend specific to the support mating square.
 Keep all discussion points as they are and add no examples. No playing-rule
-change is adopted. The [quarter-board record](../gemini-high-level-krk-quarter-2026-11-17.md)
-and [Knight Follow record](../gemini-high-level-kqk-knight-follow-2026-11-17.md)
+change is adopted. The quarter-board record (`gemini-high-level-krk-quarter-2026-11-17.md`, removed on 2026-12-04)
+and Knight Follow record (`gemini-high-level-kqk-knight-follow-2026-11-17.md`, removed on 2026-12-04)
 record implementation and verification.
 
 ## Manoeuvre step naming alignment, 2026-11-17
@@ -798,7 +803,7 @@ Keep the existing corner-move captions and opposition overview. Daniel also
 approved replacing "axis" with "playing direction" in the half-board
 explanations, keeping rook fence and cage distinct, and publishing all approved
 changes. No playing-rule change is adopted.
-The [review record](../gemini-high-level-krk-half-2026-11-16.md)
+The review record (`gemini-high-level-krk-half-2026-11-16.md`, removed on 2026-12-04)
 records the findings and their disposition.
 
 ## Article feedback after development release 0.7.0, 2026-11-16
@@ -913,7 +918,7 @@ a later step.
 Later on 2026-11-01 Daniel explicitly requested the independent KRK half-board
 review through Gemini using the existing AGY setup, confirming the transcribed
 method/tool names. This is a separate task from the completed technical
-preparation. The [review record](../gemini-krk-half-review-2026-11-01.md)
+preparation. The review record (`gemini-krk-half-review-2026-11-01.md`, removed on 2026-12-04)
 pins the core instruction candidate, isolated reading, retained revisions and
 later comparison. It does not authorize a new playing instruction or certify
 publication readiness.

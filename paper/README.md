@@ -80,19 +80,16 @@ For arXiv, supply the LaTeX source, generated instruction excerpts, figures
 and bibliography. The compiled PDF is the reading copy. See the
 [arXiv instructions for TeX submissions](https://info.arxiv.org/help/submit_tex.html).
 
-The [six-review reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
-identifies the inputs to the instruction-first reviews and records their
-findings, including the half-board rule-attribution discrepancy. The paper
-distinguishes those reviews from coverage of the exact Knight Follow text.
+Gemini and Grok reviewed the text of Appendices A–C on 1 and 2 December 2026.
+The paper cites their six records; the
+[publication status](../publication-readiness.md) lists them. The
+[six-review reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
+covers the earlier round of November, including the half-board
+rule-attribution discrepancy.
 
 ## Open items before the gate
 
 - Confirm the author name and affiliation with Daniel.
-- Obtain instruction-first comparisons of the revised Knight Follow instructions.
-  [Gemini](../decisions/gemini-kqk-knight-follow-strict-2026-11-26.md) and
-  [Grok](../decisions/grok-kqk-knight-follow-review-2026-11-26.md) both
-  completed their comparisons of an earlier frozen text. Appendix C includes
-  the revised wording of rules 3.1 and 4.3.
 - Finish the bibliographic checks noted in `references.bib`, including the
   ICGA Journal page range. The related-work section now cites teaching
   examples and research on programmed strategies and verified tablebases.

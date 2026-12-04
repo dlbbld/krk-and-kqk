@@ -17,7 +17,7 @@ mating square per corner, one rule 3.4 Follow, the corner mate of phase zero,
 the changed valid quarter cage, the phase two that establishes knight
 distance, the definition of a square attacked by Black's king and the
 shorter first sentence of 4.1. The
-[review of 2026-11-18](grok-kqk-knight-follow-review-2026-11-18.md) covers
+review of 2026-11-18 (`grok-kqk-knight-follow-review-2026-11-18.md`, removed on 2026-12-04) covers
 the text before these changes.
 
 ## Candidate and inputs

@@ -1,7 +1,0 @@
-[package]
-name = "author_policy_dump"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-krk-and-kqk = { path = "../author-workspace" }

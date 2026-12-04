@@ -1,5 +1,0 @@
-[1/4] Enumerated 144508 legal starting positions in 0.86s
-[2/4] Built reachable graph: 285848 states, 144508 White boards (45.11s)
-[3/4] Solved DP, repetition checks, and ancestor propagation (62.21s)
-[4/4] Wrote /work/per-start.tsv, /work/reached.tsv, and /work/summary.json (66.332s)
-Real seconds: 66.893

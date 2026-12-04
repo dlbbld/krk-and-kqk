@@ -85,8 +85,8 @@ The initial AI review round is diagnostic, not final confirmation. Review the
 revised instructions in a further round. After replacement results are received
 and recorded, Daniel permits removing superseded first-round results rather
 than keeping a historical collection. Preserve information still needed for
-the current candidate and update affected references. No deletion is requested
-now. See the iterative-review policy in the
+the current candidate and update affected references. On 2026-12-04 he had the
+rounds older than the immediately preceding one removed. See the iterative-review policy in the
 [project decision log](decisions/development/project-decisions.md) and
 [Publication readiness](publication-readiness.md).
 

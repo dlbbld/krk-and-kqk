@@ -1,6 +1,0 @@
-8/8/8/4k3/R7/8/4K3/8 w - - 0 1 | phase=one continue_at=B1 | [('a4b4', 'B1', 'phase=one proceed_to=phase two'), ('a4c4', 'B1', 'phase=one proceed_to=phase two'), ('a4g4', 'B1', 'phase=one proceed_to=phase two'), ('a4h4', 'B1', 'phase=one proceed_to=phase two')]
-k1K5/7R/8/8/8/8/8/8 w - - 0 1 | phase=one continue_at=B1 | [('h7b7', 'B1', 'phase=one proceed_to=phase two')]
-k7/8/K7/8/8/8/8/1R6 w - - 0 1 | phase=one continue_at=B1 | [('b1b7', 'B1', 'phase=one proceed_to=phase two')]
-8/8/8/4k3/8/8/4K3/R7 w - - 0 1 | phase=two play=rank continue_at=FR1 | GAP FR1 no rank cage exists, so 'rank cage' instructions have no object
-8/8/8/8/8/k7/8/KR6 w - - 0 1 | phase=one proceed_to=phase two | GAP B1 told to proceed to phase two but its entry condition fails and there is no later phase
-8/8/8/8/8/8/2k5/KR6 w - - 0 1 | phase=two play=rank continue_at=FR1 | GAP FR1 no rank cage exists, so 'rank cage' instructions have no object

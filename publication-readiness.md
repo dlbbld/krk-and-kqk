@@ -78,7 +78,9 @@ superseded first-round results and redundant review artifacts may be removed
 from the current repository. Daniel does not require a permanent historical
 collection of those results. Preserve current decisions, unresolved findings
 and evidence still needed for the current candidate, and update affected
-references/dependencies when cleaning up. No cleanup is requested yet. Freezing
+references/dependencies when cleaning up. On 2026-12-04 Daniel had the rounds older than the immediately
+preceding one removed; the [removal record](decisions/superseded-review-rounds-removed-2026-12-04.md)
+lists them. Freezing
 inputs and findings during an active round remains required; it is not a
 requirement to retain every superseded round indefinitely.
 

@@ -16,7 +16,7 @@ For the current instructions and results, start with the [three article methods]
 | Did Grok independently reproduce KRK quarter-board from the same instructions as Gemini? | [Four-stage review with the shared checker, checked findings, open proposals, time and token use](grok-krk-quarter-shared-2026-12-02.md) |
 | Did Grok independently reproduce KQK Knight Follow from the same instructions as Gemini? | [Four-stage review with the shared checker, the coordinator’s checks of each finding, open proposals, time and token use](grok-knight-follow-shared-2026-12-02.md) |
 | Did Gemini independently reproduce Knight Follow from the revised wording of 3.1 and 4.3? | [Frozen Knight Follow review, author decision and full token accounting](gemini-knight-follow-shared-2026-12-02.md) |
-| Which reviews cover the publication candidate? | [Publication status](../publication-readiness.md). The [Gemini high-level Knight Follow report](gemini-high-level-kqk-knight-follow-2026-11-26.md) is a development review. |
+| Which reviews cover the publication candidate? | [Publication status](../publication-readiness.md). |
 | Did Gemini independently reproduce the three November 30 methods and check their companions? | [Three-method high-level review, with frozen evidence and positional corrections](gemini-high-level-three-methods-2026-11-30.md) |
 | Did Grok independently reproduce the three methods after the November 30 companion corrections? | [Three-method high-level review, with frozen evidence, checked positions and wording proposals](grok-high-level-three-methods-2026-11-30.md) |
 
@@ -27,6 +27,7 @@ Measured data, frozen inputs and transcripts live in [evidence](evidence/). Reco
 - [How many games reach each method’s maximum?](longest-games-up-to-symmetry-2026-12-03.md) counts starting positions and complete games up to rotation and reflection.
 - [Full project decision log](development/project-decisions.md), [publication review history](development/publication-review-history.md) and [implementation verification history](development/implementation-verification-history.md)
 - [Earlier releases](../CHANGELOG.md), [axis-switch comparison](krk-half-switching-comparison.md) and [experimental drafts](drafts/)
-- [Potential improvements to the methods](experiments-not-adopted-2026-11-23-to-25.md), including the November 27 Follow and rook-preparation results and the earlier scan of free choices, and the [Grok high-level reviews of 2026-11-15 and 2026-11-17](grok-high-level-reviews-2026-11-15-to-17.md)
+- [Potential improvements to the methods](experiments-not-adopted-2026-11-23-to-25.md), including the November 27 Follow and rook-preparation results and the earlier scan of free choices
 - [Teaching-material editorial requirements](../docs/methods/book/method-book-requirements.md) the [check of the closing chapters “Why the method works”](method-books-why-the-method-works-check-2026-11-28.md), and book review notes for [half-board](../docs/methods/book/krk-half-board-method-book-notes.md), [quarter-board](../docs/methods/book/krk-quarter-board-method-book-notes.md) and [Knight Follow](../docs/methods/book/kqk-knight-follow-method-book-notes.md)
+- [Superseded review rounds removed on 2026-12-04](superseded-review-rounds-removed-2026-12-04.md): what was removed, what was kept and where the removed files can still be read.
 - [Remaining development work](../TASKS.md). Temporary correspondence belongs in `review-process/`; lasting findings have their own records here.

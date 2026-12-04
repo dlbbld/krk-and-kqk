@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/tools/checks/independent_measurement_output_check.py", line 182, in <module>
-    result = check(args.progress, args.summary, args.snapshot)
-  File "/mnt/c/Users/danie/Documents/Codex/2026-10-06/so-just-made-a-release-on/work/repo/tools/checks/independent_measurement_output_check.py", line 113, in check
-    assert not terminal.is_game_over(), ('Gap prefix ends game', reason, fen)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ('Gap prefix ends game', 'INSTRUCTION_GAP', '8/8/8/8/8/8/R7/K2k4 w - - 0 1')

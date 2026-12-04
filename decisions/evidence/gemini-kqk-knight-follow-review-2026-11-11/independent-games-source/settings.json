@@ -1,1 +1,0 @@
-{"permissions":{"allow":["read_file(/review)","write_file(/review)"],"deny":["command(*)","run_command(*)","search_web(*)","unsandboxed(*)","read_url(*)","execute_url(*)","download_url(*)","mcp(*)","read_file(/profile)","read_file(/usr)","read_file(/proc)","read_file(/etc)","read_file(/dev)","read_file(/tmp)"]}}

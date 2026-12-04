@@ -1,3 +1,0 @@
-Continue the same independent high-level review from the existing conversation and files. The previous request stopped producing tool events after reading the supplied materials. No new project material is supplied. Keep the same isolation and derive from the packet.
-
-Do the next deliverable in short checkpoints. First write a concise access.md and reading.md immediately. Then save the independent move selector and small smoke tests. Use compact separate writes so an interruption preserves useful work. Stop after the selector and smoke tests if necessary so the harness and companion audit can continue in a later turn. Do not start the exhaustive run. Do not reload full SVG bodies in this checkpoint. A later turn can audit them programmatically.
