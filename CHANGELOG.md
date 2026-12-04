@@ -2,6 +2,14 @@
 
 ## Unreleased development work
 
+- Evidence scripts, 2026-12-04: two storing scripts of the Claude cloud
+  review of 26 October checked that a private account e-mail address did not
+  occur in the stored files, and so contained the address themselves. A
+  placeholder replaces it in both
+  (`freeze-cloud-measurement.py` and `freeze-cloud-comparison.py` under
+  `decisions/evidence/claude-review-2026-10-26/kqk-knight-approach/`). The
+  scripts as they ran are in commits `01393e1c` and `b1b9397a`. No record
+  stores a hash of either script, and no stored result changed.
 - Review exchange, 2026-12-04: removed 42 files of the review exchange whose
   findings are fixed or carried by a permanent record under `decisions/`.
   The exchange keeps the quarter-board method book review of 4 December with

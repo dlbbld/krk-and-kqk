@@ -33,7 +33,7 @@ hashes={}
 for name in files:
     data=(clone/name).read_bytes();row=manifest['files'][name]
     assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256'],name
-    assert b'daniel.baechli@gmail.com' not in data.lower(),name
+    assert b'[private account e-mail removed]' not in data.lower(),name
     saved=name;storage='raw';stored=data
     if len(data)>1024*1024 and not name.endswith('.gz'):
         saved=name+'.gz';storage='gzip';stored=gzip.compress(data,mtime=0)
@@ -56,7 +56,7 @@ with tarfile.open(downloads/'stage3-comparison-evidence.tar','r:') as archive:
 with tarfile.open(downloads/'session-transcript-continuation-redacted.tar.gz','r:gz') as archive:
     for member in archive.getmembers():
         assert not Path(member.name).is_absolute() and '..' not in Path(member.name).parts
-        if member.isfile():assert b'daniel.baechli@gmail.com' not in archive.extractfile(member).read().lower(),member.name
+        if member.isfile():assert b'[private account e-mail removed]' not in archive.extractfile(member).read().lower(),member.name
 for name in [*expected,'SHA256SUMS.txt','session-transcript-continuation-redacted.tar.gz.sha256']:
     (target/name).write_bytes((downloads/name).read_bytes())
 for source,name in [(windows/'coordinator/cloud-compare-message.md','code-comparison-handoff.md'),

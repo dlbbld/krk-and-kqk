@@ -32,7 +32,7 @@ hashes={}
 for name in files:
     data=(work/name).read_bytes();row=manifest['files'][name]
     assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256'],name
-    assert b'daniel.baechli@gmail.com' not in data.lower(),name
+    assert b'[private account e-mail removed]' not in data.lower(),name
     saved=name;storage='raw';stored=data
     if len(data)>1024*1024 and not name.endswith('.gz'):
         saved=name+'.gz';storage='gzip';stored=gzip.compress(data,mtime=0)
@@ -45,7 +45,7 @@ with tarfile.open(downloads/'session-transcript-redacted.tar.gz','r:gz') as arch
         assert not Path(member.name).is_absolute() and '..' not in Path(member.name).parts
         if member.isfile():
             data=archive.extractfile(member).read()
-            assert b'daniel.baechli@gmail.com' not in data.lower(),'Private account email in redacted trace'
+            assert b'[private account e-mail removed]' not in data.lower(),'Private account email in redacted trace'
 for source,name in [(base/'coordinator/run-measurement.json','run-measurement-request.json'),
                     (windows/'cloud-trial-proof/completed-measurement-state.txt','browser-state.txt'),
                     (windows/'coordinator/freeze-cloud-measurement.py','freeze-cloud-measurement.py')]:
