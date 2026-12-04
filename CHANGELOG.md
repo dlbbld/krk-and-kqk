@@ -2,6 +2,12 @@
 
 ## Unreleased development work
 
+- Dated checker removed, 2026-12-04: `tools/checks/article_wording_check.py`
+  belonged to the wording refinements of 16 November. It last passed at
+  commit `df98729e`; three wording changes adopted from 28 to 30 November
+  replaced phrases it looked for. Its comparison of the quarter-board move
+  sets still passed. No test and no live check ran it
+  ([record](decisions/article-presentation-cage-lock-2026-11-16.md)).
 - Superseded review rounds, 2026-12-04: Daniel had the review reports and
   transcripts older than each method's preceding independent review round
   removed: 20 records and 5,260 evidence files, about 447 MB. The current
