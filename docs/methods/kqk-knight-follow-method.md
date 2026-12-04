@@ -136,7 +136,7 @@ you can set it aside for the rest of the game.
 **Tip · If you spot a mate**
 Each phase gives you one task to concentrate on. The method can take several
 moves even when you could mate at once. If you spot a mate in one or a forced
-mate in two, you can leave the method and play it. Following the instructions
+mate in two, you can of course always leave the method and play it. Following the instructions
 guarantees checkmate without having to look for a quicker finish.
 
 ### Phase zero: corner mate
