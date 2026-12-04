@@ -48,7 +48,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   #one-line-cage {break-inside:avoid}
 }
 .branches, .corner-sequence {grid-template-columns:repeat(3,minmax(0,1fr))}
-.corner-examples > div + div {border-top:1px solid #c9d6ce;padding-top:.4em}
+.corner-examples > div ~ div {border-top:1px solid #c9d6ce;padding-top:.4em}
 .corner-examples .direct-mate figure {display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);align-items:start;gap:1.2rem}
 .board-note {min-width:0;break-inside:avoid}
 .board-note .note {margin:.5em 0 0}
@@ -93,9 +93,19 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   #chapter-begin .method-excerpt li {margin:.1em 0}
   #chapter-begin figure > svg {max-width:43mm}
   .corner-examples > div {break-inside:avoid}
+  .corner-examples > .note {break-inside:avoid;break-before:avoid}
   .corner-examples .corner-sequence {column-gap:5mm}
   .corner-examples h5 {margin:2mm 0}
-  .corner-examples .direct-mate figure {grid-template-columns:43mm 1fr;gap:5mm}
+  .corner-examples {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:3mm;align-items:start}
+  .corner-examples > * {grid-column:1/-1}
+  .corner-examples > .connected-rook {grid-column:span 3}
+  .corner-examples > .direct-mate {grid-column:span 1;border-left:1px solid #c9d6ce;padding-left:2.5mm;align-self:stretch}
+  .corner-examples > .direct-mate figure {display:block}
+  .corner-examples > .connected-rook .corner-sequence {column-gap:3mm}
+  #chapter-begin .corner-examples figcaption {font-size:13px;line-height:1.34}
+  #chapter-begin .corner-examples figcaption b {font-size:15px;line-height:1.25}
+  #chapter-begin .corner-examples > .note {margin:1.5mm 0;padding:.5em .75em}
+  #chapter-begin .corner-examples > .connected-rook figure > svg, #chapter-begin .corner-examples > .direct-mate figure > svg {max-width:38mm}
   #paired .grid:has(> .board-note) > .board-note {display:contents}
   #paired .grid:has(> .board-note) .note {grid-column:1/-1;grid-row:2;break-inside:avoid}
   .rule-example {break-inside:avoid}
@@ -211,14 +221,14 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </ol>
 <!-- /formal -->
 </div>
-<p>In all three examples the kings start on a3 and a1. Watch how the rook’s starting square changes its play.</p>
+<p>Each example begins with our king on a3 and Black’s king on a1. Only the rook’s starting square changes.</p>
 <div class="corner-examples">
 <div>
-<h5>Three-move manoeuvre · Rook away from the edge (b2)</h5>
+<h5>Three-move manoeuvre · Rook away from the edge (b5)</h5>
 <div class="grid corner-sequence">
-<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc2</span>In this two-by-two rectangle, a quiet king move such as Kb3 would stalemate Black. Keep the king on a3 and move the rook to c2. Black can now leave a1 only for b1.</figcaption></figure>
-<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
-<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
+<figure data-pos="a3 b5 a1" data-turn="white" data-control="a2 b4 b3 b2 b1" data-moves="b5c5"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc5</span>From b5 the rook covers b1. Our king guards a2. Rc5 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
+<figure data-pos="a3 c5 b1" data-turn="white" data-control="a2 b2 c4 c3 c2 c1" data-moves="c5c6"><figcaption><b>Rook waiting move</b><span class="notation">Rc6</span>From c5 the rook has room to move one square farther from Black’s king. Rc6 keeps the c-file closed. Our king guards a2 and b2, so Black must return to a1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>From c6, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
 </div>
 </div>
 <div>
@@ -228,8 +238,16 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="a3 c8 b1" data-turn="white" data-control="a2 b2 c7 c6 c5 c4 c3 c2 c1" data-moves="c8c7"><figcaption><b>Rook waiting move</b><span class="notation">Rc7</span>From c8 the rook controls the c-file down to c1. Our king guards a2 and b2. The rook is already on the eighth rank, so it waits by moving one square inward to c7. Black must return to a1.</figcaption></figure>
 <figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>From c7, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
 </div>
+</div>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
-<p>Normally we want to <a href="#connect">connect our king and rook</a>. Here all three connecting moves (Rb2, Rb3 and Rb4) would stalemate Black. Handling this rare corner first keeps the usual connection rules simple.</p></div></aside>
+<p>With the rook on b5 or b8, our king does not yet guard it. Every move that would connect them (Rb2, Rb3 or Rb4) would stalemate Black. Handling this rare corner first keeps the usual <a href="#connect">connection rules</a> simple.</p></div></aside>
+<div class="connected-rook">
+<h5>Three-move manoeuvre · Rook already connected (b2)</h5>
+<div class="grid corner-sequence">
+<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc2</span>Our king already guards the rook on b2, right next to Black’s king. A quiet king move such as Kb3 would stalemate Black. Keep the king on a3 and move the rook to c2. Black can now leave a1 only for b1.</figcaption></figure>
+<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
+</div>
 </div>
 <div class="direct-mate">
 <h5>Mate in one</h5>
@@ -251,14 +269,14 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </ol>
 <!-- /formal -->
 </div>
-<p>In all three examples the kings start on c1 and a1. Watch how the rook’s starting square changes its play.</p>
+<p>Each example begins with our king on c1 and Black’s king on a1. Only the rook’s starting square changes.</p>
 <div class="corner-examples">
 <div>
-<h5>Three-move manoeuvre · Rook away from the edge (b2)</h5>
+<h5>Three-move manoeuvre · Rook away from the edge (e2)</h5>
 <div class="grid corner-sequence">
-<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rb3</span>In this two-by-two rectangle, a quiet king move such as Kc2 would stalemate Black. Keep the king on c1 and move the rook to b3. Black can now leave a1 only for a2.</figcaption></figure>
-<figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
-<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>The rook has come across to Black’s file. The white king seals b1 and b2.</figcaption></figure>
+<figure data-pos="c1 e2 a1" data-turn="white" data-control="b1 d2 c2 b2 a2" data-moves="e2e3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Re3</span>From e2 the rook covers a2. Our king guards b1. Re3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white" data-control="b1 b2 d3 c3 b3 a3" data-moves="e3f3"><figcaption><b>Rook waiting move</b><span class="notation">Rf3</span>From e3 the rook has room to move one square farther from Black’s king. Rf3 keeps rank 3 closed. Our king guards b1 and b2, so Black must return to a1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>From f3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
 </div>
 </div>
 <div>
@@ -268,8 +286,16 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="c1 h3 a2" data-turn="white" data-control="b1 b2 g3 f3 e3 d3 c3 b3 a3" data-moves="h3g3"><figcaption><b>Rook waiting move</b><span class="notation">Rg3</span>From h3 the rook controls rank 3 across to a3. Our king guards b1 and b2. The rook is already on the h-file, so it waits by moving one square inward to g3. Black must return to a1.</figcaption></figure>
 <figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>From g3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
 </div>
+</div>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
-<p>Normally we want to <a href="#connect">connect our king and rook</a>. Here all three connecting moves (Rb2, Rc2 and Rd2) would stalemate Black. Handling this rare corner first keeps the usual connection rules simple.</p></div></aside>
+<p>With the rook on e2 or h2, our king does not yet guard it. Every move that would connect them (Rb2, Rc2 or Rd2) would stalemate Black. Handling this rare corner first keeps the usual <a href="#connect">connection rules</a> simple.</p></div></aside>
+<div class="connected-rook">
+<h5>Three-move manoeuvre · Rook already connected (b2)</h5>
+<div class="grid corner-sequence">
+<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rb3</span>Our king already guards the rook on b2, right next to Black’s king. A quiet king move such as Kc2 would stalemate Black. Keep the king on c1 and move the rook to b3. Black can now leave a1 only for a2.</figcaption></figure>
+<figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>The rook has come across to Black’s file. The white king seals b1 and b2.</figcaption></figure>
+</div>
 </div>
 <div class="direct-mate">
 <h5>Mate in one</h5>
