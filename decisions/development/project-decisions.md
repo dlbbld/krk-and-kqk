@@ -22,12 +22,18 @@ Daniel decided that **The playing instructions** in each method book are the
 playing instructions and nothing else: a reference without tips or
 explanation boxes. Advice and explanation belong where the book explains.
 
-In all three books the illustrated **How this is organized** section now ends
-with **Tip · If you spot a mate**, **Tip · If you miss a step** and
+In all three books **Tip · If you spot a mate** follows the opening key’s
+explanation of the Tip icon. The illustrated **How this is organized**
+section ends with **Tip · If you miss a step** and
 **How it works · How do we know the method gives mate?**, in that order. Each
 stands once. The second copy of the mate tip and the two boxes that closed the
 playing instructions are gone from that chapter. The copy of **How this is
 organized** in the playing instructions keeps its one paragraph on the phases.
+
+Daniel chose a short answer for the verification box in all three books. Give
+the scope of the exhaustive check and its result: every line ended in mate
+within 50 White moves with a fresh fifty-move count. Link directly to the paper
+for the verification details.
 
 This replaces two earlier placements: the mate tip at the end of both copies
 of the introduction, and the tip on a missed step and the verification box at
@@ -79,11 +85,11 @@ During the quarter-board read-through, Daniel asked for a short **How this is or
 
 The opening **Plan overview** still describes the plan on the board. Readers can concentrate on the current phase for as many turns as needed. Steps can repeat, and a phase left or skipped can be set aside. Quarter-board starts with phase 1. Half-board and Knight Follow start with phase 0. In half-board the choice of direction and its two mirrored sets of lessons belong to phase 2.
 
-End the illustrated phase introduction with **Tip · If you spot a mate**; since the [decision on tips](#tips-and-the-verification-box-in-the-method-books-2026-12-04) it stands there only. Daniel wanted players to know they may take a mate in one or a forced mate in two they recognize. On 4 December he widened it to a mate in one or another forced mate: the player is always free to leave the method, which is there to help. Following the method still guarantees mate and lets players concentrate on the current phase without searching for a quicker finish.
+The mate tip originally closed the illustrated phase introduction. The [decision on tips](#tips-and-the-verification-box-in-the-method-books-2026-12-04) places it directly after the icon key. Daniel wanted players to know they may take a mate in one or a forced mate in two they recognize. On 4 December he widened it to a mate in one or another forced mate: the player is always free to leave the method, which is there to help. Following the method still guarantees mate and lets players concentrate on the current phase without searching for a quicker finish.
 
 Daniel chose the complete illustrated game as the recommended first reading. Open the book’s illustrated **How this is organized** section with a link to that game, then explain how the phases work. The game links back so the player can learn the detailed instructions after seeing how the method reaches mate.
 
-In the KRK quarter-board book, the five phases organize the illustrated lessons. Daniel asked for the complete rules 1.1–1.4 together at the start of phase 1, after its entry and exit state, so the player sees the order of play before looking at an example. The lessons then explain each rule in order, starting with 1.1 Rare corner start. On a first reading the player may skip its examples and continue with 1.2. Rule 2.1 points back to the same manoeuvre. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
+In the KRK quarter-board book, the five phases organize the illustrated lessons. Daniel asked for the complete rules 1.1–1.4 together at the start of phase 1, after its entry and exit state, so the player sees the order of play before looking at an example. The lessons then explain each rule in order, starting with 1.1 Rare corner start. Daniel recommends skipping the entire 1.1 lesson on a first reading because this corner start is rare. Put the link to 1.2 before the detailed lesson. At the board the player checks 1.1 first in this phase. Rule 2.1 points back to the same manoeuvre. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
 
 ## Rank and file play in the half-board book, 2026-12-03
 

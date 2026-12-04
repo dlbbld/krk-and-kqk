@@ -243,10 +243,11 @@ start_values = {node['fen'].split()[0]: node['value'] for node in nodes.values()
 restart_cost = max(start_values[node['fen'].split()[0]] - node['value'] for node in nodes.values())
 report(restart_cost == 1, 'restart tip: a single restart adds at most one White move to the longest remaining game')
 roots = [d['value'] for d in nodes.values() if d['root']]
-plain = html.unescape(re.sub(r'<[^>]+>', '', text))
-figures = re.search(r'all ([\d,]+) legal starting positions led to mate\. The longest game took (\d+) White moves\. The mean is ([\d.]+) White moves', plain)
-report(bool(figures) and figures.groups() == ('{:,}'.format(len(roots)), str(max(roots)), '%.2f' % (sum(roots) / len(roots))),
-       'starts %d, longest %d, mean %.4f (book: %s)' % (len(roots), max(roots), sum(roots) / len(roots), ', '.join(figures.groups()) if figures else 'not found'))
+timing = re.search(r'How long does mate take\?</b><p>(.*?)</p>', text, re.S)
+figures = re.findall(r'<strong>([\d,.]+)(?: White moves)?</strong>', timing[1]) if timing else []
+expected = [f'{len(roots):,}', str(max(roots)), f'{sum(roots) / len(roots):.2f}']
+report(figures == expected,
+       'starts %d, longest %d, mean %.4f (book: %s)' % (len(roots), max(roots), sum(roots) / len(roots), ', '.join(figures) or 'not found'))
 corner = [n for n in nodes if nodes[n]['root'] and any(labels[(n, m)].startswith('0.1') for m in edges[n])]
 report(all(len(edges[n]) == 1 and set(next(iter(edges[n].values())).values()) == {'-'} for n in corner),
        'corner mate first: %d starts, each with one move, and that move is mate' % len(corner))

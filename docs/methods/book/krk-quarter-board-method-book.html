@@ -135,10 +135,11 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 </style></head>
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KRK Quarter-Board Method Book</h1>
+<p><small>First edition &middot; Version 1.0.0 &middot; <time datetime="2026-12-05">5 December 2026</time> (planned)</small></p>
 <p class="lead">This book shows how to checkmate a lone king with your king and rook.</p>
 <p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">KRK quarter-board method instructions</a>. The book explains each step in detail with diagrams and examples. The rook’s rank and file divide the board into four regions, hence the name <em>quarter-board</em>.</p>
 <p>This book assumes you know the rules of chess. You play White and move first.</p>
-<p><strong>First edition &middot; Version 1.0.0</strong><br>I used AI assistance to create and revise this method book. In a work of this size, small inaccuracies may remain in the explanations, diagrams or exercises. A computer checked the formal playing instructions from every starting position the method covers. Every permitted line ended in mate.</p>
+<p>I used AI assistance to create and revise this method book. In a work of this size, small inaccuracies may remain in the explanations, diagrams or exercises. A computer checked the formal playing instructions from every starting position the method covers. Every permitted line ended in mate.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
 <p>Your rook closes two sides of a rectangle, and the board edges close the other two. Your king guards the rook as you shrink the cage until Black has just one rank or file left. Then bring your pieces closer until Black has only the corner and the square beside it. From there your king and rook can force mate.</p>
 <p>You can see the plan in the <a href="#chapter-game">complete example game</a> and then learn it one phase at a time.</p>
@@ -199,6 +200,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg> <strong>To remember</strong> marks a point to keep in mind during play.</p>
 <p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg> <strong>Tip</strong> gives practical advice.</p>
 </div>
+<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>The method gives you patterns to follow. Spot a mate in one or another forced mate the pattern misses? Go ahead and play it! If you stick with the pattern, you get to mate another way.</p></div></aside>
 <h3 class="method-key-title">Additional diagram markings</h3>
 <p>The two amber walls lie on the rook’s rank and file. Green rings mark the two squares where our king can help the rook shrink the cage. These are the <a href="#def-king-shrink-targets">king shrink targets</a>. Count the shortest route for a king on an empty board, including diagonal steps. The nearer target has a solid ring and the farther target a dashed ring. Equally near targets both have solid rings. Plum rings mark the lock squares for the <a href="#def-rook-cage-lock-square">rook</a> and <a href="#def-king-cage-lock-square">king</a> in the finish. On a mating board, amber shows the rook’s checking line and the squares our king guards.</p>
 <h3 id="reading-rules" class="method-key-title">Reading the rules</h3>
@@ -218,7 +220,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <figure data-pos="g3 f1 h1" data-turn="mate" data-control="a1 b1 c1 d1 e1 g1 h1 f2 g2 h2 f3 h3 f4 g4 h4" data-closed="g1 h1 g2 h2"><figcaption><b>Give mate along the edge</b>The rook covers g1 and the king covers g2 and h2. Those are all three neighbours of h1. Black is in check, with nowhere to go.</figcaption></figure>
 </div>
 
-<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>With White to move, no castling rights and the fifty-move count at zero, the method gives mate from all <strong>175,168 legal starting positions</strong>. Taking the longest game from each start gives a maximum of <strong>36 White moves</strong> and an average of <strong>24.91 White moves</strong>.</p><p>For each start, the computer followed every move the method allows White and every legal reply for Black. Each starting position counts once. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#verification-and-scope">Read the measurements in the KRK quarter-board method instructions.</a></p></div></aside>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>A computer checked all <strong>175,168</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>36 White moves</strong>. On average, the longest game from a starting position took <strong>24.91 White moves</strong>.</p><p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/output/pdf/paper-draft.pdf">See the results in the paper (PDF).</a></p></div></aside>
 </section>
 <article class="chapter setup" aria-labelledby="connect">
 <div class="phase-intro">
@@ -226,12 +228,9 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>On a first reading, start with the <a href="#chapter-game">complete game from an unconnected rook to mate</a>. Watch the space around Black’s king get smaller until only two squares are left. Then come back to the phases below to learn how to find those moves yourself.</p>
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
 <p>Start with phase 1. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
-<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move. Finish the rare corner start mate once you begin it. After the king steps onto a shrink target, complete the shrink with the rook. After the rook waits in the target cage, give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
+<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move.</p></div></aside>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b>
-<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">formal KRK quarter-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after the king steps onto a shrink target, the rook still owes the second move.</p>
-<p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/1.0.0">Explore this version of the project</a>.</p></div></aside>
+<p>A computer checked every permitted White move and every legal Black reply from every starting position covered by this method. With a fresh fifty-move count, every line ended in checkmate within 50 White moves. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/output/pdf/paper-draft.pdf">Read the paper (PDF).</a></p></div></aside>
 </div>
 <h2 id="connect">Phase one: connect king and rook</h2>
 <div class="method-excerpt phase-overview">
@@ -249,13 +248,13 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>If our pieces are already <a href="#def-connected">connected</a>, go straight to <a href="#build">Phase two: build a valid quarter cage</a>.</p>
 <section id="chapter-begin" aria-labelledby="rare-corner-start">
 <h3 id="example-1-1"><span id="rare-corner-start">1.1 Rare corner start</span></h3>
+<p id="entry">On your first reading, skip rule 1.1 and go straight to <a href="#connect-with-cage">1.2 Connect with a valid quarter cage</a>. Only about 0.25% of legal starting positions begin with this corner mate. At the board, check 1.1 first in this phase.</p>
 <div class="method-excerpt">
 <!-- formal:lesson 1.1 -->
 <p id="lesson-1-1"><strong>1.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
 <!-- /formal -->
 </div>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate first?</b><p>Here the rook can give mate in one move or by a forced three-move manoeuvre. Handling this corner start separately keeps the rules for connecting the rook simple.</p></div></aside>
-<p id="entry">At the board, check 1.1 first in this phase. Only about 0.25% of legal starting positions begin with this mate, so on a first reading you can skip the examples and go straight to <a href="#connect-with-cage">1.2 Connect with a valid quarter cage</a>.</p>
 <h4 id="corner">Rare corner start mate</h4>
 <p>Our king stays still throughout the mate. <a href="#lesson-2-1">Rule 2.1</a> uses the same manoeuvre in phase 2.</p>
 <div class="method-excerpt phase-overview">

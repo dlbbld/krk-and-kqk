@@ -82,16 +82,21 @@ name in the changelog and release notes.
 1. Start from the released `main`, then make and verify the intended changes on a
    development branch. A branch that predates the last release merges the released `main`
    into itself and resolves the conflicts first.
-2. Set `version` in `Cargo.toml`. That is the only place to edit: nothing else in the
-   source carries the release version. `build_id()` identifies the source files, not the
-   release, and is never edited by hand.
+2. Set the software release version in `Cargo.toml`. The method-book title pages
+   are updated in step 4. `build_id()` identifies the source files and is never
+   edited by hand.
 3. Add a changelog entry headed `VERSION — NAME — DATE` and link to it from
    `README.md`. Check that the link resolves. Create `CHANGELOG.md` for the first
    release under this procedure; earlier releases need not be backfilled.
 4. Build the PDFs of the release. During development the PDFs are not rebuilt after
    every change, and a release must not go out with an older one (Daniel, 2026-12-02).
-   - **Method books.** Generate each book's PDF from the release-candidate HTML and check
-     the diagrams, captions, complete game scores and page fit. The decisions on
+   - **Method books.** Immediately before the final Windows PDF build, set the
+     title line in all three HTML books to the release version and actual release
+     date. Update both the printed date and the `datetime` attribute and remove
+     any “(planned)” qualifier. Generate the three PDFs and confirm the version
+     and date on the first page of each. If the release date changes, update the
+     HTML and rebuild the PDFs. Check the diagrams, captions, complete game
+     scores and page fit. The decisions on
      [book editions](decisions/development/project-decisions.md#book-editions-2026-11-20) and on
      [companion PDFs at release only](decisions/development/project-decisions.md#companion-pdfs-at-release-only-2026-12-02)
      govern this.
