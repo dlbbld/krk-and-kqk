@@ -62,7 +62,10 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .book-contents ol {margin:0;padding-left:1.8em}
 .book-contents li {margin:.18em 0;padding-left:.18em}
 .book-contents a {color:var(--teal);text-decoration:underline}
-@media print {.book-contents {break-after:page}}
+@media print {
+  .book-contents {margin:1em 0 0;break-after:page}
+  .book-contents li {margin:.08em 0}
+}
 </style></head>
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KRK Quarter-Board Method Book</h1>
@@ -71,6 +74,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
 <p>Your rook closes two sides of a rectangle, and the board edges close the other two. Your king guards the rook as you shrink the cage until Black has just one rank or file left. Then bring your pieces closer until Black has only the corner and the square beside it. From there your king and rook can force mate.</p>
+<p>Learn the method one phase at a time. At the board you need only the rules for your current phase. You may repeat steps within it until the instructions send you forward. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <nav class="book-contents" aria-labelledby="contents-title">
 <h2 id="contents-title">Table of contents</h2>
 <ol>
@@ -317,7 +321,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <article class="chapter" id="guide" aria-labelledby="chapter-guide">
 <h2 id="chapter-guide">The playing instructions</h2>
 <p>Play White’s king and rook against Black’s lone king, from any legal position with White to move and no castling rights. For the fifty-move guarantee, start the count at zero. Begin with <a href="#guide-phase-1">Phase 1 · Connect king and rook</a>. Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one.</p>
-<p>The phases go forward only. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
+<p>The phases go forward only. You may repeat steps within your current phase. Once you leave or skip a phase, continue without returning to it. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
 <p><strong>Look for the cage.</strong> Imagine a rectangle with the rook at one corner and a board corner at the other end of its diagonal. Include every square along the rectangle’s edges. Its board corner is the cage corner. Black’s king must be inside it, off the rook’s rank and file, and our king must be outside it. This is a <em>valid quarter cage</em> unless it measures exactly two squares by two. Count all its squares when comparing sizes. Our king <em>guards</em> any square next to it, including diagonally. Our king and rook are <em>connected</em> when our king guards the rook. Black’s king attacks every square next to it, including diagonally.</p>
 <h3 id="guide-phase-1">Phase 1 · Connect king and rook</h3>
 <p>Enter this phase if our king and rook are unconnected. If our king already guards the rook, go straight to <a href="#guide-phase-2">Phase 2 · Build a valid quarter cage</a>.</p>

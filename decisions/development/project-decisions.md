@@ -21,6 +21,8 @@ The formal playing instructions supply the rule names for each method book. For 
 
 Daniel chose the formal phase titles as the names a player learns and recalls at the board. Use the same wording whenever a book names a phase, including in the contents, illustrated lessons and playing instructions. This applies equally to the short **Mate** title and the longer Knight Follow phase 3 title. Give the details in the lesson beneath the title.
 
+Explain the forward-only progression at the beginning of all three books, before the contents. Readers can learn one phase at a time and follow its steps for as many turns as needed. Once a phase has been left or skipped, they can set its rules aside. The illustrated lessons follow the numbered phases before the self-contained playing instructions. In half-board the choice of direction and its two mirrored sets of lessons belong to phase 2.
+
 In the KRK quarter-board book, the five phases organize the illustrated lessons. The rare corner finish can be read separately at the start and applies during phases 1 and 2. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
 
 ## Rank and file play in the half-board book, 2026-12-03
