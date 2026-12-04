@@ -10,13 +10,13 @@ Download a method book and open the HTML in a browser. Each book teaches the met
 
 The [annotated game index](../examples/README.md) groups further examples by the decision you want to practise. To print the current book, open its HTML and choose **Print** or **Save as PDF**. The [half-board print edition](../../../output/pdf/krk-half-board-method-book.pdf) is an earlier edition. The project's print editions are generated from the HTML during release preparation.
 
-## Keep the Phase 3 quotations in sync
+## Keep the quarter-board quotations in sync
 
-The KRK quarter-board book quotes the [formal instructions](../krk-quarter-board-method.md) in its Phase 3 lessons and playing instructions. After a change to the formal text, run these commands from the repository root to update and then check the marked passages.
+The KRK quarter-board book takes its opening definitions, all five phases and the rare corner start mate from the [formal instructions](../krk-quarter-board-method.md). The rules appear in both the illustrated lessons and the collected playing instructions. To refresh both copies after a change to the source, run these commands from the repository root.
 
 ```text
-python tools/sync_quarter_book_phase.py --write
-python tools/sync_quarter_book_phase.py --check
+python tools/sync_quarter_book.py --write
+python tools/sync_quarter_book.py --check
 ```
 
 Edit the explanations and captions directly in the HTML.

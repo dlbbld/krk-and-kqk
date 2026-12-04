@@ -11,11 +11,17 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Formal wording throughout the KRK quarter-board book, 2026-12-04
+
+After reading the phase 3 pilot, Daniel approved the use of the reviewed wording throughout the KRK quarter-board book. Put the complete formal definitions, including their headings and notes, together at the beginning. Later rules and diagrams can link to individual terms. Readers can start with the diagrams and return to a definition when needed.
+
+Give each rule and manoeuvre verbatim in its illustrated lesson, with its original identifiers, conditions, permitted choices and continuation. The diagrams and captions explain how to apply it in a position. Collect the exact instructions again, in formal order, in the playing reference. Generate the passages from the [quarter-board method document](../../docs/methods/krk-quarter-board-method.md) so an edit to the source can update the whole book.
+
 ## Formal wording in quarter-board phase 3, 2026-12-04
 
 Daniel chose **Reduce the quarter cage to one line** in the KRK quarter-board book as a pilot. Use the reviewed definitions, rules and manoeuvre steps in their original wording. Introduce definitions where the player needs them, then use the diagrams and captions to explain what the words mean on the board. Bring the instructions together again in the playing chapter so it can be used on its own.
 
-Keep the rule identifiers and continuations inside the quotations so the reader can follow references such as “continue with 3.1”. Use the rule names in the surrounding lessons, games and exercises. The [formal instructions](../../docs/methods/krk-quarter-board-method.md) supply the quotations. The [book maintenance instructions](../../docs/methods/book/README.md#keep-the-phase-3-quotations-in-sync) explain how to update and check them.
+Keep the rule identifiers and continuations inside the quotations so the reader can follow references such as “continue with 3.1”. Use the rule names in the surrounding lessons, games and exercises. The [formal instructions](../../docs/methods/krk-quarter-board-method.md) supply the quotations. The [book maintenance instructions](../../docs/methods/book/README.md#keep-the-quarter-board-quotations-in-sync) explain how to update and check them.
 
 ## Method book names and rule numbers, 2026-12-03
 
