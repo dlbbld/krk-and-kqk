@@ -79,7 +79,7 @@ def report(ok, text):
 MODE = {  # section -> state of each White-to-move board that carries arrows (by board number)
  'start': {2: 'rank', 3: 'rank'},
  'game': {1: 'start', 2: 'none', 3: 'none', 4: 'none'},
- 'game-checks': {1: 'choose', 2: 'rank', 4: 'rank-reply', 5: 'rank'},
+ 'game-checks': {1: 'choose', 2: 'rank'}, 'game-sixth': {1: 'rank-reply', 2: 'rank'},
  'last': {i: 'rank' for i in range(1, 5)}, 'finish': {i: 'rank' for i in range(1, 8)},
  'build': {1: 'start', 2: 'start'},
  'direction-examples': {2: 'start', 3: 'start'},

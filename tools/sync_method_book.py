@@ -290,7 +290,8 @@ class Renderer:
         used_terms = set()
         heading = self.source.headings.get(key)
         if heading:
-            level = 6 if self.view == "lesson" else 3
+            # In a lesson a manoeuvre heading sits at the level of the lesson's cases.
+            level = 5 if self.view == "lesson" else 3
             attribute = "" if self.view == "overview" else f' id="{self.manoeuvre_target(key)}"'
             result.append(f"<h{level}{attribute}>{html.escape(heading)}</h{level}>")
         for paragraph in passage.split("\n\n"):
