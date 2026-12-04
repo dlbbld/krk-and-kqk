@@ -10,6 +10,17 @@ Download a method book and open the HTML in a browser. Each book teaches the met
 
 The [annotated game index](../examples/README.md) groups further examples by the decision you want to practise. To print the current book, open its HTML and choose **Print** or **Save as PDF**. The [half-board print edition](../../../output/pdf/krk-half-board-method-book.pdf) is an earlier edition. The project's print editions are generated from the HTML during release preparation.
 
+## Adapting half-board and Knight Follow
+
+Adapt the existing [half-board book](krk-half-board-method-book.html) and [Knight Follow book](kqk-knight-follow-method-book.html) on `codex/post-0.8.0`. Use the [shared requirements for exact alignment](method-book-requirements.md#exact-alignment-with-the-method-instructions). The quarter-board book at commit `d8902c67` demonstrates the structure. Each book takes its actual text, numbering and order from its own formal method.
+
+- **KRK half-board** has phases 0–2. Preserve both numbered constructions of the king approach square in the definitions and both three-move corner manoeuvres in phase 0. The complete phase 2 block includes **Select rank or file** followed by the seven rank rules and the seven file rules. Link 2.R5 and 2.F5 to their respective two-move trap mates inside the book. Keep **King approach** sixth and **Rook waiting move** seventh in playing order. Preserve the mirrored rank/file lessons and the self-contained appendices. [Half-board source](../krk-half-board-method.md)
+- **Knight Follow** has phases 0–4. Reproduce the eight-row finishing-square table as a table. Preserve the phase 2 exit that can send play directly to phase 4, the note between 3.1 and 3.2, the target-cage check immediately after White’s Follow move, and the shared continuation after the phase 4 king moves. Show every permitted Follow choice. [Knight Follow source](../kqk-knight-follow-method.md)
+
+Keep the formal method documents as the source. Retain the existing checked examples, games and exercises where they illustrate the rule in context. Check the phase entry, rule priority, prescribed next move and Black’s replies when placing an example. Keep the current game-caption convention while Daniel considers linked rule numbers.
+
+Extend the source-text checks to both books. In the [half-board test](../../../tests/test_krk_half_method_book.py), replace the obsolete assertion that forbids formal identifiers with positive checks of the source identifiers, their order and placement. Retain the game, board and reflection checks. Run the matching [book and graph checks](#check-the-method-books-against-the-current-methods), verify internal links, and inspect the standalone HTML at notebook size and in A4 print preview.
+
 ## Keep the quarter-board quotations in sync
 
 The KRK quarter-board book takes its opening definitions, all five phases and the rare corner start mate from the [formal instructions](../krk-quarter-board-method.md). Each illustrated phase opens with its complete formal text, including notes. The same source supplies the quotations beside the examples and the collected playing instructions. To refresh the book after a change to the source, run these commands from the repository root.

@@ -11,6 +11,12 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Exact alignment for all three method books, 2026-12-04
+
+Daniel extended the quarter-board book’s structure to KRK half-board and KQK Knight Follow. For all three books, use the respective method’s complete definitions, its formal phase and rule identifiers, and its exact instructions in both the phase openings and the playing reference. The complete phase block, including its notes, precedes the first example. Explanations teach how to recognize and play the position. This supersedes the earlier book-only numbering and plain-language reference conventions. The method-specific phase structures and the books’ exercise numbers still apply.
+
+Whether to link a rule number and name in a complete-game caption remains open for discussion. The [shared requirements](../../docs/methods/book/method-book-requirements.md#exact-alignment-with-the-method-instructions) and the [adaptation brief](../../docs/methods/book/README.md#adapting-half-board-and-knight-follow) govern the work on the other two books.
+
 ## Formal wording throughout the KRK quarter-board book, 2026-12-04
 
 After reading the phase 3 pilot, Daniel approved the use of the reviewed wording throughout the KRK quarter-board book. Put the complete formal definitions, including their headings and notes, together at the beginning. Later rules and diagrams can link to individual terms. Readers can start with the diagrams and return to a definition when needed.
