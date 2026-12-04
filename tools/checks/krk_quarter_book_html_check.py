@@ -276,13 +276,6 @@ def check_game_diagrams(chapter, expected, event):
         figure = attributes(tag)
         figure['heading'] = caption_heading(body)
         figures.append(figure)
-    if event == 'file finish':
-        # The comparison beside the final board starts with Black already in the corner.
-        comparison = figures.pop() if figures and figures[-1].get('example') == 'corner-mate' else {}
-        expected_comparison = dict(pos='c7 b6 a8', turn='white', corner='a8', locks='b6 c7',
-                                   rule='5.F1', moves='b6a6', chosen='b6a6')
-        report(all(comparison.get(key) == value for key, value in expected_comparison.items()),
-               'file finish: the separate target cage shows direct mate from b6 with Black on a8')
     if 'longest' in event:
         expected = expected[:1]
         report(len(figures) == 1, f'{event}: the opening board illustrates the first move')

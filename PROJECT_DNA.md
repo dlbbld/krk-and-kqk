@@ -20,7 +20,7 @@ proofs and publications are checked against those instructions.
 - Keep the technical examples with the playing instructions and the illustrated lessons in the HTML method book. The technical examples give a rule-rich game, a rare corner start, a longest defence and a reference by rule. Keep the supplementary annotated PGNs indexed by method. See the [decision on examples](decisions/development/project-decisions.md#method-instructions-books-and-annotated-games-2026-12-03).
 - In the half-board book, teach the direction choice after cage construction, then illustrate [rank play and file play in full](decisions/development/project-decisions.md#rank-and-file-play-in-the-half-board-book-2026-12-03).
 - End each method book with an optional explanation of why the method works. Give the verified fifty-move bound separately from the chess argument. The rook books show the longest defence as the last game. Knight Follow links its annotated PGN beside the maximum. See the [book requirements](docs/methods/book/method-book-requirements.md).
-- Experimental alternatives have separate scopes and results. The three queen methods frozen on 2026-11-15 were removed on 2026-11-30; the [README](README.md#development-records) names their last complete version.
+- Experimental alternatives have separate scopes and results. The three queen methods frozen on 2026-11-15 were removed on 2026-11-30. Their last complete version is [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
 ## Detailed decisions
 
