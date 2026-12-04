@@ -35,7 +35,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .exercise-number {display:block;width:fit-content;margin-bottom:1mm;font-size:15px;line-height:1.2}
 @media print {
   .exercise-number a {display:block;width:fit-content}
-  #guide li {break-inside:avoid}
+  #guide li, #guide .note {break-inside:avoid}
   #chapter-idea, #chapter-idea + p {break-after:avoid}
   #counting-starts {break-inside:avoid}
   .setup h3, .setup h3 + p {break-after:avoid}
@@ -91,6 +91,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   #chapter-begin .method-excerpt li {margin:.1em 0}
   #chapter-begin figure > svg {max-width:38mm}
   #chapter-begin .grid {grid-template-columns:repeat(4,minmax(0,1fr));column-gap:4mm}
+  #paired .grid:has(> .board-note) > .board-note {display:contents}
+  #paired .grid:has(> .board-note) .note {grid-column:1/-1;grid-row:2;break-inside:avoid}
   .rule-example {break-inside:avoid}
 }
 </style></head>
