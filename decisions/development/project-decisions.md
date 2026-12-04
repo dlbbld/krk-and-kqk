@@ -55,7 +55,7 @@ Daniel chose the formal phase titles as the names a player learns and recalls at
 
 During the quarter-board read-through, Daniel asked for a short **How this is organized** immediately before the first phase in all three methods and books. In each book it introduces both the illustrated phases and the self-contained playing reference. The opening **Plan overview** still describes the plan on the board. Readers can concentrate on the current phase for as many turns as needed. Steps can repeat, and a phase left or skipped can be set aside. Quarter-board starts with phase 1. Half-board and Knight Follow start with phase 0. In half-board the choice of direction and its two mirrored sets of lessons belong to phase 2.
 
-End the phase introduction with **Tip · If you spot a mate**. Daniel wanted players to know they may take a mate in one or a forced mate in two they recognize. Following the method still guarantees mate and lets players concentrate on the current phase without searching for a quicker finish.
+End the phase introduction with **Tip · If you spot a mate**. Daniel wanted players to know they may take a mate in one or a forced mate in two they recognize. On 4 December he widened it to a mate in one or another forced mate: the player is always free to leave the method, which is there to help. Following the method still guarantees mate and lets players concentrate on the current phase without searching for a quicker finish.
 
 Daniel chose the complete illustrated game as the recommended first reading. Open the book’s illustrated **How this is organized** section with a link to that game, then explain how the phases work. The game links back so the player can learn the detailed instructions after seeing how the method reaches mate.
 
