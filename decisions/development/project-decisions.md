@@ -11,6 +11,12 @@ records those entries cite were removed with the methods and are named here
 without a link; they are kept in
 [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
 
+## Formal wording in quarter-board phase 3, 2026-12-04
+
+Daniel chose **Reduce the quarter cage to one line** in the KRK quarter-board book as a pilot. Use the reviewed definitions, rules and manoeuvre steps in their original wording. Introduce definitions where the player needs them, then use the diagrams and captions to explain what the words mean on the board. Bring the instructions together again in the playing chapter so it can be used on its own.
+
+Keep the rule identifiers and continuations inside the quotations so the reader can follow references such as “continue with 3.1”. Use the rule names in the surrounding lessons, games and exercises. The [formal instructions](../../docs/methods/krk-quarter-board-method.md) supply the quotations. The [book maintenance instructions](../../docs/methods/book/README.md#keep-the-phase-3-quotations-in-sync) explain how to update and check them.
+
 ## Method book names and rule numbers, 2026-12-03
 
 Daniel chose **method book** as the name for the player’s book throughout the project, including internal notes, filenames and review materials. The [three books](../../docs/methods/book/README.md) and their [editorial requirements](../../docs/methods/book/method-book-requirements.md) live in `docs/methods/book/`. This decision supersedes the internal naming exception of 2 December.
