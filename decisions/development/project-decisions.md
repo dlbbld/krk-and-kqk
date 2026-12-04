@@ -23,12 +23,14 @@ playing instructions and nothing else: a reference without tips or
 explanation boxes. Advice and explanation belong where the book explains.
 
 In all three books **Tip · If you spot a mate** follows the opening key’s
-explanation of the Tip icon. The illustrated **How this is organized**
-section ends with **Tip · If you miss a step** and
-**How it works · How do we know the method gives mate?**, in that order. Each
-stands once. The second copy of the mate tip and the two boxes that closed the
-playing instructions are gone from that chapter. The copy of **How this is
-organized** in the playing instructions keeps its one paragraph on the phases.
+explanation of the Tip icon in **How to read the explanations**, the first
+section after the contents. Readers then see the four example positions and
+**How this is organized**. End that explanation of the phases with
+**Tip · If you miss a step**. After the formal **Definitions**, place
+**How it works · How do we know the method gives mate?** before the first illustrated chapter. Put the formal explanation of (*) immediately before its phase heading. Each
+stands once. In **The playing instructions**, the first phase immediately
+follows the chapter title. Half-board and Knight Follow start with phase zero.
+Quarter-board starts with phase one.
 
 Daniel chose a short answer for the verification box in all three books. Give
 the scope of the exhaustive check and its result: every line ended in mate
@@ -81,7 +83,7 @@ The formal playing instructions supply the rule names for each method book. For 
 
 Daniel chose the formal phase titles as the names a player learns and recalls at the board. Use the same wording whenever a book names a phase, including in the contents, illustrated lessons and playing instructions. This applies equally to the short **Mate** title and the longer Knight Follow phase 3 title. Give the details in the lesson beneath the title.
 
-During the quarter-board read-through, Daniel asked for a short **How this is organized** in all three method books. He clarified on 4 December that he always intended this introduction and its mate tip for the books alone. In each book the introduction appears before the first illustrated phase and again before the first phase in the self-contained playing reference. Edit both copies as book prose in the HTML. The formal instructions open with the first phase under **Playing instructions**, as in the excerpts reviewed by Gemini and Grok.
+During the quarter-board read-through, Daniel asked for a short **How this is organized** in all three method books. He clarified on 4 December that he always intended this introduction and its mate tip for the books alone. Daniel later kept this introduction only before the illustrated phases. The playing reference begins with its first phase. The formal instructions open with the first phase under **Playing instructions**, as in the excerpts reviewed by Gemini and Grok.
 
 The opening **Plan overview** still describes the plan on the board. Readers can concentrate on the current phase for as many turns as needed. Steps can repeat, and a phase left or skipped can be set aside. Quarter-board starts with phase 1. Half-board and Knight Follow start with phase 0. In half-board the choice of direction and its two mirrored sets of lessons belong to phase 2.
 

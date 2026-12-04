@@ -1,7 +1,7 @@
 """Sync the formal quotations in the KRK half-board and KQK Knight Follow method books.
 
-Each book quotes its own formal method word for word: the definitions after
-the contents, the complete phase below each illustrated phase heading, each
+Each book quotes its own formal method word for word: the definitions before
+the first illustrated phase, the complete phase below each illustrated phase heading, each
 rule beside its lesson and the whole procedure again in the playing
 instructions. The half-board book also collects its rank and file
 instructions, with their trap mates, in two appendices.
@@ -331,6 +331,8 @@ class Renderer:
             raise ValueError(f"Expected {len(actions)} manoeuvre steps in {key}")
         yield f"<{tag}>"
         for index, item in enumerate(items):
+            # In the books, a step's uniqueness marker sits beside its own name.
+            item = re.sub(r"^(\*\*[^*]+\*\*)\s+(.+?) \*\s*$", r"\1 * \2", item, flags=re.S)
             attribute = ""
             if actions:
                 attribute = self.anchor(f"{slug(key)}-{actions[index]}")
@@ -392,12 +394,12 @@ class Reading(HTMLParser):
 def check_structure(source, reading):
     method = source.method
     order = reading.order
-    # The definitions follow the table of contents.
-    start = order.index("/nav") + 1
-    while order[start] == "text":
-        start += 1
-    if order[start] != "definitions-section" or "formal:front definitions" not in order[start:order.index("/section", start)]:
-        raise ValueError("The complete Definitions section must follow the table of contents")
+    start = order.index("definitions-section")
+    end = order.index("/section", start)
+    if not (order.index("/nav") < order.index("h2#reading-diagrams")
+            < order.index("h2#how-this-is-organized") < start
+            and "formal:front definitions" in order[start:end]):
+        raise ValueError("The complete Definitions section must follow the illustrated introduction")
     lesson_start = None
     # Every illustrated phase opens with its complete formal block.
     previous = -1

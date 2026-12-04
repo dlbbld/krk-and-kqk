@@ -32,11 +32,11 @@ python tools/sync_quarter_book.py --write
 python tools/sync_quarter_book.py --check
 ```
 
-Edit the explanations and captions directly in the HTML. In all three books, both copies of **How this is organized** are book prose. Edit them directly in the illustrated lessons and in the playing reference. The two tips and the verification box stand only in the illustrated copy.
+Edit the explanations and captions directly in the HTML. In all three books, **How this is organized** appears once in the illustrated introduction. The playing reference opens directly with the first formal phase. Place the mate tip beside the opening icon key. End the phase introduction with the tip on a missed step. Place the verification box after the definitions. Put the formal explanation of (*) immediately before the first illustrated phase heading.
 
 ## Keep the half-board and Knight Follow quotations in sync
 
-The KRK half-board and KQK Knight Follow books take their definitions, phases and manoeuvres from their own formal instructions, [half-board](../krk-half-board-method.md) and [Knight Follow](../kqk-knight-follow-method.md). The same source supplies each phase opening, the rule beside each lesson, the collected playing instructions and the half-board rank and file appendices. The tool also checks the placement. The definitions follow the contents and each phase block follows its heading. Every quoted rule is explained before the next, and each trap mate is quoted in the lesson of the rule that calls it. Every quotation link must have exactly one destination. To refresh both books after a change to a source, run these commands from the repository root.
+The KRK half-board and KQK Knight Follow books take their definitions, phases and manoeuvres from their own formal instructions, [half-board](../krk-half-board-method.md) and [Knight Follow](../kqk-knight-follow-method.md). The same source supplies each phase opening, the rule beside each lesson, the collected playing instructions and the half-board rank and file appendices. The tool also checks the placement. The definitions follow the illustrated phase introduction and each phase block follows its heading. Every quoted rule is explained before the next, and each trap mate is quoted in the lesson of the rule that calls it. Every quotation link must have exactly one destination. To refresh both books after a change to a source, run these commands from the repository root.
 
 ```text
 python tools/sync_method_book.py --write

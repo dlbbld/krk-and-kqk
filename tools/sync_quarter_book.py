@@ -196,6 +196,8 @@ class Renderer:
         tag = "ol" if ordered else "ul"
         yield f"<{tag}>"
         for index, item in enumerate(items):
+            # In the books, a step's uniqueness marker sits beside its own name.
+            item = re.sub(r"^(\*\*[^*]+\*\*)\s+(.+?) \*\s*$", r"\1 * \2", item, flags=re.S)
             anchor = ""
             if key == "3.2":
                 anchor = ("king", "rook")[index]

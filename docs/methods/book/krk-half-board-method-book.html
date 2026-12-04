@@ -66,6 +66,7 @@ small { font-size:12px; color:var(--muted) }
 .chapter h3 + section, #rook, #file-rook {padding-top:0}
 .chapter section + section {border-top:1px solid #c9d6ce;margin-top:4mm}
 .chapter h3 {font-size:28px;margin:0 0 .4em;color:#195950}
+#chapter-instructions + h3 {margin-top:1em}
 .chapter h4, .chapter h5 {font:600 18px/1.25 "Segoe UI",Arial,sans-serif;color:#254749;margin:1em 0 .4em}
 .chapter > .phase-path {border-top:2px solid var(--teal);margin:8mm 0 0;padding-top:5mm}
 #start .legend-title {font:600 20px/1.25 "Segoe UI",Arial,sans-serif;color:#195950}
@@ -153,7 +154,6 @@ pre {overflow-wrap:anywhere}
   .phase-overview :is(h4,p:has(+ ol),p:has(+ ul)) {break-after:avoid}
   .book-definitions h3 {break-after:avoid}
   .book-definitions p {break-inside:avoid}
-  .book-definitions {break-after:page}
   .glossary-text {line-height:1.35}
   .glossary-text p {margin:.25em 0}
   .glossary-text h3 {margin:.7em 0 .3em}
@@ -172,7 +172,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h1>The KRK Half-Board Method Book</h1>
 <p><small>First edition &middot; Version 1.0.0 &middot; <time datetime="2026-12-05">5 December 2026</time> (planned)</small></p>
 <p class="lead">This book shows how to checkmate a lone king with your king and rook.</p>
-<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">KRK half-board method instructions</a>. The diagrams, a complete game and practice positions show you how to use those steps at the board, one decision at a time. The rook divides the board in two along a rank or file, hence the name <em>half-board</em>.</p>
+<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">KRK half-board method instructions</a>. The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">accompanying paper (PDF)</a> describes the method and how it was checked. This book explains how to play it step by step and can be read on its own. The rook divides the board in two along a rank or file, hence the name <em>half-board</em>.</p>
 <p>This book assumes you know the rules of chess. You play White and move first.</p>
 <p>I used AI assistance to create and revise this method book. In a work of this size, small inaccuracies may remain in the explanations, diagrams or exercises. A computer checked the formal playing instructions from every starting position the method covers. Every permitted line ended in mate.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
@@ -182,10 +182,10 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h2 id="contents-title">Table of contents</h2>
 <ol>
 <li><a href="#plan-overview">Plan overview</a></li>
-<li><a href="#definitions">Definitions</a></li>
-<li><a href="#reading-diagrams">Reading the diagrams</a></li>
+<li><a href="#reading-diagrams">How to read the explanations</a></li>
 <li><a href="#chapter-idea">Four example positions</a></li>
 <li><a href="#how-this-is-organized">How this is organized</a></li>
+<li><a href="#definitions">Definitions</a></li>
 <li><a href="#chapter-begin">Phase zero: rare corner start</a></li>
 <li><a href="#cage-build">Phase one: build a half cage</a></li>
 <li><a href="#cage-play">Phase two: shrink the half cage and mate</a>
@@ -204,9 +204,42 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <li><a href="#why-the-method-works">Why the method works</a></li>
 </ol>
 </nav>
+<div class="diagram-key">
+<h2 id="reading-diagrams" class="legend-title">How to read the explanations</h2>
+<p>We use standard chess notation. <strong>K</strong> means king and <strong>R</strong> means rook. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
+<p>Orange arrows show White’s moves. If White has a choice, the darker arrow shows the move played and lighter arrows show the other permitted moves. Blue arrows show Black’s replies. Green shading shows the cage. Amber highlights a line or squares controlled by White. On reply diagrams, dark outlines mark closed escape squares. In a mating diagram they enclose every escape, and diagonal hatching marks the mated king.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg> <strong>How it works</strong> explains why a move works. You can read it after trying the move.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg> <strong>To remember</strong> marks a point to keep in mind during play.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg> <strong>Tip</strong> gives practical advice.</p>
+</div>
+<aside class="why tip"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you spot a mate</p><p>The method gives you patterns to follow. Spot a mate in one or another forced mate the pattern misses? Go ahead and play it! If you stick with the pattern, you get to mate another way.</p></aside>
+<h3 class="method-key-title">Additional diagram markings</h3>
+<p>When a diagram highlights the rook’s fence, an amber line marks the rank or file separating the kings. When our king approaches, a shaded L leads from Black’s king to the green ring marking the king approach square. Follow the L two squares across the fence and one square parallel to it, towards the centre.</p>
+<h3 id="reading-rules" class="method-key-title">Reading the rules</h3>
+<p>A green line in the margin marks a passage from the method instructions. Rule numbers give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In phase 2, R marks rank play and F marks file play, so <a href="#lesson-2-r3">2.R3</a> and <a href="#lesson-2-f3">2.F3</a> are the same rule in the two directions. In <a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a>, (2) means the second step of the manoeuvre. In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games and the practice answers, it links to that move in <a href="#chapter-instructions">The playing instructions</a>.</p>
+<p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
+<h2 id="chapter-idea">Four example positions</h2>
+<p>Each diagram shows a separate position.</p>
+<div class="grid">
+<figure data-pos="d3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kd3 and Rh5 against Kc6</span>The rook controls the amber fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
+<figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b><a href="#lesson-2-r4">2.R4 Check in king opposition</a></b><span class="notation">(Rh6+)</span>White’s king on d4 and Black’s on d6 face each other with one square between them. That is <strong>opposition</strong>. Rh6+ moves the fence up. Black must retreat.</figcaption></figure>
+<figure data-pos="c4 h5 b6" data-cage="rank" data-moves="h5h6"><figcaption><b><a href="#lesson-2-r5">2.R5 Check with mate trap</a></b><span class="notation">(Rh6+)</span>Here the kings are offset. After the same Rh6+, Black can retreat to the seventh rank or step forward to a5 and fall into the mate trap.</figcaption></figure>
+<figure data-pos="g6 b8 g8" data-turn="mate" data-control="rank"><figcaption><b>Mate at the edge</b><span class="notation">(Rb8#)</span>At the edge the same check is mate. Amber marks the rook’s rank and the squares our king guards. Thin dark gray lines outline the checked king’s square and its five closed escapes. Our king guards the three on rank 7.</figcaption></figure>
+</div>
+<div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>
+<p class="tip-title">How it works · How long does mate take?</p>
+<p>A computer checked all <strong>175,168</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>37 White moves</strong>. On average, the longest game from a starting position took <strong>18.14 White moves</strong>.</p>
+<p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper about the methods contains more details.</a></p>
+</div>
+<div class="phase-intro">
+<h2 id="how-this-is-organized">How this is organized</h2>
+<p>On a first reading, start with the <a href="#chapter-rank-game">complete game with rank play</a>. Watch the rook’s fence move closer to Black’s king, one rank at a time, until the rook gives mate on the edge. Then come back to the phases below to learn how to find those moves yourself.</p>
+<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
+<p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
+<aside class="why tip"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you miss a step</p><p>Outside a manoeuvre, you can read the playing instructions again from the beginning. If you have already chosen rank play or file play, keep that direction. During a manoeuvre, carry on with its next move.</p></aside>
+</div>
 <section class="book-definitions" aria-labelledby="definitions">
 <h2 id="definitions">Definitions</h2>
-<p>These are the definitions used throughout the method. You can <a href="#reading-diagrams">start with the diagrams</a> and return to a term when you need it.</p>
 <div class="glossary-text">
 <!-- formal:front definitions -->
 <h3>Distances and squares</h3>
@@ -236,48 +269,14 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <!-- /formal -->
 </div>
 </section>
-<div class="diagram-key">
-<h2 id="reading-diagrams" class="legend-title">Reading the diagrams</h2>
-<p>We use standard chess notation. <strong>K</strong> means king and <strong>R</strong> means rook. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
-<p>Orange arrows show White’s moves. If White has a choice, the darker arrow shows the move played and lighter arrows show the other permitted moves. Blue arrows show Black’s replies. Green shading shows the cage. Amber highlights a line or squares controlled by White. On reply diagrams, dark outlines mark closed escape squares. In a mating diagram they enclose every escape, and diagonal hatching marks the mated king.</p>
-<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg> <strong>How it works</strong> explains why a move works. You can read it after trying the move.</p>
-<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg> <strong>To remember</strong> marks a point to keep in mind during play.</p>
-<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg> <strong>Tip</strong> gives practical advice.</p>
-</div>
-<aside class="why tip"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you spot a mate</p><p>The method gives you patterns to follow. Spot a mate in one or another forced mate the pattern misses? Go ahead and play it! If you stick with the pattern, you get to mate another way.</p></aside>
-<h3 class="method-key-title">Additional diagram markings</h3>
-<p>When a diagram highlights the rook’s fence, an amber line marks the rank or file separating the kings. When our king approaches, a shaded L leads from Black’s king to the green ring marking the king approach square. Follow the L two squares across the fence and one square parallel to it, towards the centre.</p>
-<h3 id="reading-rules" class="method-key-title">Reading the rules</h3>
-<p>A green line in the margin marks a passage from the method instructions. Rule numbers give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In phase 2, R marks rank play and F marks file play, so <a href="#lesson-2-r3">2.R3</a> and <a href="#lesson-2-f3">2.F3</a> are the same rule in the two directions. In <a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a>, (2) means the second step of the manoeuvre. In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games and the practice answers, it links to that move in <a href="#chapter-instructions">The playing instructions</a>.</p>
-<p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
+<div class="why"><svg class="bulb" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><p class="tip-title">How it works · How do we know the method gives mate?</p>
+<p>A computer checked every permitted White move and every legal Black reply from every starting position covered by this method. With a fresh fifty-move count, every line ended in checkmate within 50 White moves. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper explains this in detail.</a></p></div>
+</section>
+<article class="chapter" aria-labelledby="chapter-begin">
 <div class="method-excerpt">
 <!-- formal:front asterisk -->
 <p>An instruction marked (*) allows exactly one move when it applies. This applies to positions reached by following the method and adds no check for the player.</p>
 <!-- /formal -->
-</div>
-<h2 id="chapter-idea">Four example positions</h2>
-<p>Each diagram shows a separate position.</p>
-<div class="grid">
-<figure data-pos="d3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kd3 and Rh5 against Kc6</span>The rook controls the amber fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
-<figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b><a href="#lesson-2-r4">2.R4 Check in king opposition</a></b><span class="notation">(Rh6+)</span>White’s king on d4 and Black’s on d6 face each other with one square between them. That is <strong>opposition</strong>. Rh6+ moves the fence up. Black must retreat.</figcaption></figure>
-<figure data-pos="c4 h5 b6" data-cage="rank" data-moves="h5h6"><figcaption><b><a href="#lesson-2-r5">2.R5 Check with mate trap</a></b><span class="notation">(Rh6+)</span>Here the kings are offset. After the same Rh6+, Black can retreat to the seventh rank or step forward to a5 and fall into the mate trap.</figcaption></figure>
-<figure data-pos="g6 b8 g8" data-turn="mate" data-control="rank"><figcaption><b>Mate at the edge</b><span class="notation">(Rb8#)</span>At the edge the same check is mate. Amber marks the rook’s rank and the squares our king guards. Thin dark gray lines outline the checked king’s square and its five closed escapes. Our king guards the three on rank 7.</figcaption></figure>
-</div>
-<div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>
-<p class="tip-title">How it works · How long does mate take?</p>
-<p>A computer checked all <strong>175,168</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>37 White moves</strong>. On average, the longest game from a starting position took <strong>18.14 White moves</strong>.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">See the results in the paper (PDF).</a></p>
-</div>
-</section>
-<article class="chapter" aria-labelledby="chapter-begin">
-<div class="phase-intro">
-<h2 id="how-this-is-organized">How this is organized</h2>
-<p>On a first reading, start with the <a href="#chapter-rank-game">complete game with rank play</a>. Watch the rook’s fence move closer to Black’s king, one rank at a time, until the rook gives mate on the edge. Then come back to the phases below to learn how to find those moves yourself.</p>
-<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
-<p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside class="why tip"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you miss a step</p><p>Outside a manoeuvre, you can read the playing instructions again from the beginning. If you have already chosen rank play or file play, keep that direction. During a manoeuvre, carry on with its next move.</p></aside>
-<div class="why"><svg class="bulb" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><p class="tip-title">How it works · How do we know the method gives mate?</p>
-<p>A computer checked every permitted White move and every legal Black reply from every starting position covered by this method. With a fresh fifty-move count, every line ended in checkmate within 50 White moves. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">Read the paper (PDF).</a></p></div>
 </div>
 <h2 id="chapter-begin">Phase zero: rare corner start</h2>
 <div class="method-excerpt phase-overview">
@@ -286,15 +285,15 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p><strong>Exit state:</strong> checkmate.</p>
 <p><strong><a href="#example-0-1">0.1 Kings sharing a file.</a></strong> If the kings share a file, perform this three-move manoeuvre:</p>
 <ol>
-  <li><strong>Prepare rook waiting move.</strong> Move the rook to file c if the kings are on file a, or to file f if the kings are on file h. *</li>
-  <li><strong>Rook waiting move.</strong> After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead. *</li>
-  <li><strong>Rank mate.</strong> After Black's reply, move the rook onto Black's king's rank: mate. *</li>
+  <li><strong>Prepare rook waiting move.</strong> * Move the rook to file c if the kings are on file a, or to file f if the kings are on file h.</li>
+  <li><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead.</li>
+  <li><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank: mate.</li>
 </ol>
 <p><strong><a href="#example-0-2">0.2 Kings sharing a rank.</a></strong> Perform this three-move manoeuvre:</p>
 <ol>
-  <li><strong>Prepare rook waiting move.</strong> Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8. *</li>
-  <li><strong>Rook waiting move.</strong> After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead. *</li>
-  <li><strong>File mate.</strong> After Black's reply, move the rook onto Black's king's file: mate. *</li>
+  <li><strong>Prepare rook waiting move.</strong> * Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8.</li>
+  <li><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead.</li>
+  <li><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -307,9 +306,9 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <!-- formal:lesson 0.1 -->
 <p id="lesson-0-1"><strong>0.1 Kings sharing a file.</strong> If the kings share a file, perform this three-move manoeuvre:</p>
 <ol>
-  <li id="lesson-0-1-prepare"><strong>Prepare rook waiting move.</strong> Move the rook to file c if the kings are on file a, or to file f if the kings are on file h. *</li>
-  <li id="lesson-0-1-wait"><strong>Rook waiting move.</strong> After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead. *</li>
-  <li id="lesson-0-1-mate"><strong>Rank mate.</strong> After Black's reply, move the rook onto Black's king's rank: mate. *</li>
+  <li id="lesson-0-1-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to file c if the kings are on file a, or to file f if the kings are on file h.</li>
+  <li id="lesson-0-1-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead.</li>
+  <li id="lesson-0-1-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -337,9 +336,9 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <!-- formal:lesson 0.2 -->
 <p id="lesson-0-2"><strong>0.2 Kings sharing a rank.</strong> Perform this three-move manoeuvre:</p>
 <ol>
-  <li id="lesson-0-2-prepare"><strong>Prepare rook waiting move.</strong> Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8. *</li>
-  <li id="lesson-0-2-wait"><strong>Rook waiting move.</strong> After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead. *</li>
-  <li id="lesson-0-2-mate"><strong>File mate.</strong> After Black's reply, move the rook onto Black's king's file: mate. *</li>
+  <li id="lesson-0-2-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8.</li>
+  <li id="lesson-0-2-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead.</li>
+  <li id="lesson-0-2-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -573,8 +572,8 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h5 id="lesson-trap-rank">Trap mate in rank play (2.R5)</h5>
 <p>Perform this two-move manoeuvre:</p>
 <ol>
-  <li id="lesson-trap-rank-wait"><strong>Rook waiting move.</strong> Move the rook to the edge file farthest from Black's king's file. If it is already on that file, move it one square <a href="#def-inward">inward</a> instead. *</li>
-  <li id="lesson-trap-rank-mate"><strong>File mate.</strong> After Black's reply, move the rook onto Black's king's file: mate. *</li>
+  <li id="lesson-trap-rank-wait"><strong>Rook waiting move.</strong> * Move the rook to the edge file farthest from Black's king's file. If it is already on that file, move it one square <a href="#def-inward">inward</a> instead.</li>
+  <li id="lesson-trap-rank-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -786,8 +785,8 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h5 id="lesson-trap-file">Trap mate in file play (2.F5)</h5>
 <p>Perform this two-move manoeuvre:</p>
 <ol>
-  <li id="lesson-trap-file-wait"><strong>Rook waiting move.</strong> Move the rook to the edge rank farthest from Black's king's rank. If it is already on that rank, move it one square <a href="#def-inward">inward</a> instead. *</li>
-  <li id="lesson-trap-file-mate"><strong>Rank mate.</strong> After Black's reply, move the rook onto Black's king's rank: mate. *</li>
+  <li id="lesson-trap-file-wait"><strong>Rook waiting move.</strong> * Move the rook to the edge rank farthest from Black's king's rank. If it is already on that rank, move it one square <a href="#def-inward">inward</a> instead.</li>
+  <li id="lesson-trap-file-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -926,12 +925,6 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 </article>
 <article class="chapter" id="reference" aria-labelledby="chapter-instructions">
 <h2 id="chapter-instructions">The playing instructions</h2>
-<p>Play White’s king and rook against Black’s lone king, from any legal position with White to move and no castling rights. For the fifty-move guarantee, start the count at zero.</p>
-<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
-<p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
-<p>Use the <a href="#definitions">definitions at the beginning of the book</a> to look up a term. The numbered links in the rules take you to their continuations. An asterisk marks an instruction with exactly one permitted move when it applies. Once you have chosen a direction in phase 2, the <a href="#rank-reference">rank appendix</a> and the <a href="#file-reference">file appendix</a> each collect one set of instructions on a single page.</p>
-<h3>How this is organized</h3>
-<p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <h3 id="guide-phase-0">Phase zero: rare corner start</h3>
 <div class="method-excerpt">
 <!-- formal:reference phase-0-entry -->
@@ -943,9 +936,9 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <!-- formal:reference 0.1 -->
 <p id="guide-0-1"><strong>0.1 Kings sharing a file.</strong> If the kings share a file, perform this three-move manoeuvre:</p>
 <ol>
-  <li id="guide-0-1-prepare"><strong>Prepare rook waiting move.</strong> Move the rook to file c if the kings are on file a, or to file f if the kings are on file h. *</li>
-  <li id="guide-0-1-wait"><strong>Rook waiting move.</strong> After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead. *</li>
-  <li id="guide-0-1-mate"><strong>Rank mate.</strong> After Black's reply, move the rook onto Black's king's rank: mate. *</li>
+  <li id="guide-0-1-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to file c if the kings are on file a, or to file f if the kings are on file h.</li>
+  <li id="guide-0-1-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead.</li>
+  <li id="guide-0-1-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -953,9 +946,9 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <!-- formal:reference 0.2 -->
 <p id="guide-0-2"><strong>0.2 Kings sharing a rank.</strong> Perform this three-move manoeuvre:</p>
 <ol>
-  <li id="guide-0-2-prepare"><strong>Prepare rook waiting move.</strong> Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8. *</li>
-  <li id="guide-0-2-wait"><strong>Rook waiting move.</strong> After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead. *</li>
-  <li id="guide-0-2-mate"><strong>File mate.</strong> After Black's reply, move the rook onto Black's king's file: mate. *</li>
+  <li id="guide-0-2-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8.</li>
+  <li id="guide-0-2-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead.</li>
+  <li id="guide-0-2-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -1086,8 +1079,8 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h3 id="guide-trap-rank">Trap mate in rank play (2.R5)</h3>
 <p>Perform this two-move manoeuvre:</p>
 <ol>
-  <li id="guide-trap-rank-wait"><strong>Rook waiting move.</strong> Move the rook to the edge file farthest from Black's king's file. If it is already on that file, move it one square <a href="#def-inward">inward</a> instead. *</li>
-  <li id="guide-trap-rank-mate"><strong>File mate.</strong> After Black's reply, move the rook onto Black's king's file: mate. *</li>
+  <li id="guide-trap-rank-wait"><strong>Rook waiting move.</strong> * Move the rook to the edge file farthest from Black's king's file. If it is already on that file, move it one square <a href="#def-inward">inward</a> instead.</li>
+  <li id="guide-trap-rank-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -1096,8 +1089,8 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h3 id="guide-trap-file">Trap mate in file play (2.F5)</h3>
 <p>Perform this two-move manoeuvre:</p>
 <ol>
-  <li id="guide-trap-file-wait"><strong>Rook waiting move.</strong> Move the rook to the edge rank farthest from Black's king's rank. If it is already on that rank, move it one square <a href="#def-inward">inward</a> instead. *</li>
-  <li id="guide-trap-file-mate"><strong>Rank mate.</strong> After Black's reply, move the rook onto Black's king's rank: mate. *</li>
+  <li id="guide-trap-file-wait"><strong>Rook waiting move.</strong> * Move the rook to the edge rank farthest from Black's king's rank. If it is already on that rank, move it one square <a href="#def-inward">inward</a> instead.</li>
+  <li id="guide-trap-file-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -1379,8 +1372,8 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 <h3 id="rank-ref-trap">Trap mate in rank play (2.R5)</h3>
 <p>Perform this two-move manoeuvre:</p>
 <ol>
-  <li id="rank-ref-trap-wait"><strong>Rook waiting move.</strong> Move the rook to the edge file farthest from Black's king's file. If it is already on that file, move it one square <a href="#def-inward">inward</a> instead. *</li>
-  <li id="rank-ref-trap-mate"><strong>File mate.</strong> After Black's reply, move the rook onto Black's king's file: mate. *</li>
+  <li id="rank-ref-trap-wait"><strong>Rook waiting move.</strong> * Move the rook to the edge file farthest from Black's king's file. If it is already on that file, move it one square <a href="#def-inward">inward</a> instead.</li>
+  <li id="rank-ref-trap-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file: mate.</li>
 </ol>
 <!-- /formal -->
 </div>
@@ -1428,8 +1421,8 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 <h3 id="file-ref-trap">Trap mate in file play (2.F5)</h3>
 <p>Perform this two-move manoeuvre:</p>
 <ol>
-  <li id="file-ref-trap-wait"><strong>Rook waiting move.</strong> Move the rook to the edge rank farthest from Black's king's rank. If it is already on that rank, move it one square <a href="#def-inward">inward</a> instead. *</li>
-  <li id="file-ref-trap-mate"><strong>Rank mate.</strong> After Black's reply, move the rook onto Black's king's rank: mate. *</li>
+  <li id="file-ref-trap-wait"><strong>Rook waiting move.</strong> * Move the rook to the edge rank farthest from Black's king's rank. If it is already on that rank, move it one square <a href="#def-inward">inward</a> instead.</li>
+  <li id="file-ref-trap-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank: mate.</li>
 </ol>
 <!-- /formal -->
 </div>

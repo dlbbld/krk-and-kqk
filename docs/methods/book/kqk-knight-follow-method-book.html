@@ -86,7 +86,6 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
   .phase-overview p {break-inside:avoid}
   .book-definitions h3 {break-after:avoid}
   .book-definitions :is(p,table) {break-inside:avoid}
-  .book-definitions {break-after:page}
   .glossary-text {line-height:1.35}
   .glossary-text p {margin:.25em 0}
   .glossary-text h3 {margin:.7em 0 .3em}
@@ -104,7 +103,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KQK Knight Follow Method Book</h1>
 <p><small>First edition &middot; Version 1.0.0 &middot; <time datetime="2026-12-05">5 December 2026</time> (planned)</small></p>
 <p class="lead">This book shows how to checkmate a lone king with your king and queen.</p>
-<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>. The diagrams, a complete game and practice positions show you how to use those steps at the board, one decision at a time. The queen follows Black’s king from a knight’s move away, hence the name <em>Knight Follow</em>.</p>
+<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>. The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">accompanying paper (PDF)</a> describes the method and how it was checked. This book explains how to play it step by step and can be read on its own. The queen follows Black’s king from a knight’s move away, hence the name <em>Knight Follow</em>.</p>
 <p>This book assumes you know the rules of chess. You play White and move first.</p>
 <p>I used AI assistance to create and revise this method book. In a work of this size, small inaccuracies may remain in the explanations, diagrams or exercises. A computer checked the formal playing instructions from every starting position the method covers. Every permitted line ended in mate.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
@@ -114,10 +113,10 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h2 id="contents-title">Table of contents</h2>
 <ol>
 <li><a href="#plan-overview">Plan overview</a></li>
-<li><a href="#definitions">Definitions</a></li>
-<li><a href="#reading-diagrams">Reading the diagrams</a></li>
+<li><a href="#reading-diagrams">How to read the explanations</a></li>
 <li><a href="#plan">Four example positions</a></li>
 <li><a href="#how-this-is-organized">How this is organized</a></li>
+<li><a href="#definitions">Definitions</a></li>
 <li><a href="#corner-mate">Phase zero: corner mate</a></li>
 <li><a href="#build">Phase one: build a valid quarter cage</a></li>
 <li><a href="#approach">Phase two: establish knight distance</a></li>
@@ -129,9 +128,39 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <li><a href="#why-the-method-works">Why the method works</a></li>
 </ol>
 </nav>
+<div class="diagram-key">
+<h2 id="reading-diagrams" class="legend-title">How to read the explanations</h2>
+<p>We use standard chess notation. <strong>K</strong> means king and <strong>Q</strong> means queen. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
+<p>Orange arrows show White’s moves. Blue arrows show Black’s replies. Green shading shows the cage. Amber highlights a line or squares controlled by White. Dark outlines mark closed squares. In mating diagrams, diagonal hatching marks Black’s king.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg> <strong>How it works</strong> explains why a move works. You can read it after trying the move.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg> <strong>To remember</strong> marks a point to keep in mind during play.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg> <strong>Tip</strong> gives practical advice.</p>
+</div>
+<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>The method gives you patterns to follow. Spot a mate in one or another forced mate the pattern misses? Go ahead and play it! If you stick with the pattern, you get to mate another way.</p></div></aside>
+<h3 class="method-key-title">Additional diagram markings</h3>
+<p>Amber marks the queen’s cage walls. Light blue squares trace the L of a knight’s move from Black’s king. In lessons and answers, a blue outline around the queen shows she is already at <a href="#def-knight-distance">knight distance</a>. In a practice question, find that distance yourself. A plum ring marks a <a href="#def-queen-cage-lock-squares">queen cage lock square</a>, where the queen can hold Black to the corner and one neighbouring edge square. Once the queen stands there, a second plum ring marks the king’s <a href="#def-support-mating-square">support mating square</a>, where our king will guard the mating move.</p>
+<p>When the caption chooses one of several queen or king moves, the darker orange arrow shows that choice. Blue replies have their own board. White is to move unless the diagram shows Black’s replies or mate.</p>
+<h3 id="reading-rules" class="method-key-title">Reading the rules</h3>
+<p>A green line in the margin marks a passage from the method instructions. Rule numbers give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In the phase lessons, a caption links to the rule where you learn the move. In the complete game and the practice answers, it links to that move in <a href="#guide">The playing instructions</a>.</p>
+<p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
+<h2 id="plan">Four example positions</h2>
+<p>Each diagram shows a separate position.</p>
+<div class="grid">
+<figure data-pos="c2 a3 c4" data-at-knight data-turn="white" data-corner="h8"><figcaption><b>A valid quarter cage</b>The black king is above and to the right of a3. The queen’s lines and the board edges enclose that rectangle. The white king is outside.</figcaption></figure>
+<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-knight="a4" data-at-knight><figcaption><b><a href="#lesson-3-4">3.4 Follow</a></b><span class="notation">Qa4</span>Both b3 and a4 are at knight distance from Black’s king on c5. By moving from b3 to a4, the queen stays at knight distance and keeps the h8 cage.</figcaption></figure>
+<figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 c6" data-control="c8"><figcaption><b>Leave Black two squares</b>The queen’s diagonal from d7 closes c8, the amber square beside b8. Only a8 and b8 remain for Black. Our king can walk to c6 while she holds the cage.</figcaption></figure>
+<figure data-pos="c6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>A supported mate</b><span class="notation">Qb7#</span>Our king guards b7. The queen checks on the diagonal and covers a7 and b8.</figcaption></figure>
+</div>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>A computer checked all <strong>144,508</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>31 White moves</strong>. On average, the longest game from a starting position took <strong>14.38 White moves</strong>.</p><p><a id="longest" href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/examples/kqk-knight-follow-illustrated-longest.pgn">Replay a 31-move defence (PGN)</a>. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper about the methods contains more details.</a></p></div></aside>
+<div class="phase-intro">
+<h2 id="how-this-is-organized">How this is organized</h2>
+<p>On a first reading, start with the <a href="#game">complete game from an open board to mate</a>. Watch the queen follow Black’s king from a knight’s move away until Black has only two squares left. Then see our king come up for the mate. Come back to the phases below to learn how to find those moves yourself.</p>
+<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
+<p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
+<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Remember your phase, because the same board can give different moves during the chase and at the start of a game. If you lose your place, read the instructions from the beginning on your next turn.</p></div></aside>
+</div>
 <section class="book-definitions" aria-labelledby="definitions">
 <h2 id="definitions">Definitions</h2>
-<p>These are the definitions used throughout the method. You can <a href="#reading-diagrams">start with the diagrams</a> and return to a term when you need it.</p>
 <div class="glossary-text">
 <!-- formal:front definitions -->
 <h3>Distances and squares</h3>
@@ -164,44 +193,13 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <!-- /formal -->
 </div>
 </section>
-<div class="diagram-key">
-<h2 id="reading-diagrams" class="legend-title">Reading the diagrams</h2>
-<p>We use standard chess notation. <strong>K</strong> means king and <strong>Q</strong> means queen. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
-<p>Orange arrows show White’s moves. Blue arrows show Black’s replies. Green shading shows the cage. Amber highlights a line or squares controlled by White. Dark outlines mark closed squares. In mating diagrams, diagonal hatching marks Black’s king.</p>
-<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg> <strong>How it works</strong> explains why a move works. You can read it after trying the move.</p>
-<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg> <strong>To remember</strong> marks a point to keep in mind during play.</p>
-<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg> <strong>Tip</strong> gives practical advice.</p>
-</div>
-<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>The method gives you patterns to follow. Spot a mate in one or another forced mate the pattern misses? Go ahead and play it! If you stick with the pattern, you get to mate another way.</p></div></aside>
-<h3 class="method-key-title">Additional diagram markings</h3>
-<p>Amber marks the queen’s cage walls. Light blue squares trace the L of a knight’s move from Black’s king. In lessons and answers, a blue outline around the queen shows she is already at <a href="#def-knight-distance">knight distance</a>. In a practice question, find that distance yourself. A plum ring marks a <a href="#def-queen-cage-lock-squares">queen cage lock square</a>, where the queen can hold Black to the corner and one neighbouring edge square. Once the queen stands there, a second plum ring marks the king’s <a href="#def-support-mating-square">support mating square</a>, where our king will guard the mating move.</p>
-<p>When the caption chooses one of several queen or king moves, the darker orange arrow shows that choice. Blue replies have their own board. White is to move unless the diagram shows Black’s replies or mate.</p>
-<h3 id="reading-rules" class="method-key-title">Reading the rules</h3>
-<p>A green line in the margin marks a passage from the method instructions. Rule numbers give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In the phase lessons, a caption links to the rule where you learn the move. In the complete game and the practice answers, it links to that move in <a href="#guide">The playing instructions</a>.</p>
-<p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b><p>A computer checked every permitted White move and every legal Black reply from every starting position covered by this method. With a fresh fifty-move count, every line ended in checkmate within 50 White moves. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper explains this in detail.</a></p></div></aside>
+</section>
+<article class="chapter" aria-labelledby="corner-mate">
 <div class="method-excerpt">
 <!-- formal:front asterisk -->
 <p>Whenever you enter a phase or resume at a specified rule, one pass through the applicable rules supplies a move. When you reach a rule whose condition holds, it supplies at least one move. An instruction marked (*) allows exactly one move when it applies. These guarantees add no check for the player.</p>
 <!-- /formal -->
-</div>
-<h2 id="plan">Four example positions</h2>
-<p>Each diagram shows a separate position.</p>
-<div class="grid">
-<figure data-pos="c2 a3 c4" data-at-knight data-turn="white" data-corner="h8"><figcaption><b>A valid quarter cage</b>The black king is above and to the right of a3. The queen’s lines and the board edges enclose that rectangle. The white king is outside.</figcaption></figure>
-<figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-knight="a4" data-at-knight><figcaption><b><a href="#lesson-3-4">3.4 Follow</a></b><span class="notation">Qa4</span>Both b3 and a4 are at knight distance from Black’s king on c5. By moving from b3 to a4, the queen stays at knight distance and keeps the h8 cage.</figcaption></figure>
-<figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 c6" data-control="c8"><figcaption><b>Leave Black two squares</b>The queen’s diagonal from d7 closes c8, the amber square beside b8. Only a8 and b8 remain for Black. Our king can walk to c6 while she holds the cage.</figcaption></figure>
-<figure data-pos="c6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>A supported mate</b><span class="notation">Qb7#</span>Our king guards b7. The queen checks on the diagonal and covers a7 and b8.</figcaption></figure>
-</div>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>A computer checked all <strong>144,508</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>31 White moves</strong>. On average, the longest game from a starting position took <strong>14.38 White moves</strong>.</p><p><a id="longest" href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/examples/kqk-knight-follow-illustrated-longest.pgn">Replay a 31-move defence (PGN)</a>. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">See the results in the paper (PDF).</a></p></div></aside>
-</section>
-<article class="chapter" aria-labelledby="corner-mate">
-<div class="phase-intro">
-<h2 id="how-this-is-organized">How this is organized</h2>
-<p>On a first reading, start with the <a href="#game">complete game from an open board to mate</a>. Watch the queen follow Black’s king from a knight’s move away until Black has only two squares left. Then see our king come up for the mate. Come back to the phases below to learn how to find those moves yourself.</p>
-<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
-<p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Remember your phase, because the same board can give different moves during the chase and at the start of a game. If you lose your place, read the instructions from the beginning on your next turn.</p></div></aside>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b><p>A computer checked every permitted White move and every legal Black reply from every starting position covered by this method. With a fresh fifty-move count, every line ended in checkmate within 50 White moves. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">Read the paper (PDF).</a></p></div></aside>
 </div>
 <h2 id="corner-mate">Phase zero: corner mate</h2>
 <div class="method-excerpt phase-overview">
@@ -521,12 +519,6 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 </section>
 </article>
 <article class="chapter" aria-labelledby="guide"><h2 id="guide">The playing instructions</h2>
-<p>Play White’s king and queen against Black’s lone king, from any legal position with White to move. For the fifty-move guarantee, start the count at zero.</p>
-<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase.</p>
-<p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
-<p>Use the <a href="#definitions">definitions at the beginning of the book</a> to look up a term. The numbered links in the rules take you to their continuations. An asterisk marks an instruction with exactly one permitted move when it applies.</p>
-<h3>How this is organized</h3>
-<p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <h3 id="guide-phase-0">Phase zero: corner mate</h3>
 <div class="method-excerpt">
 <!-- formal:reference phase-0-entry -->
