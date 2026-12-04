@@ -85,20 +85,8 @@ KNIGHT_FOLLOW = Method(
 )
 
 
-def piece_order(rules):
-    """Group the phase 2 lessons by piece: the rook waiting move (7) closes the
-    rook moves and king approach (6) follows on its own, in rank and file play."""
-    ordered = []
-    for rule in rules:
-        if rule.startswith("2.") and rule.endswith("6"):
-            continue
-        ordered.append(rule)
-        if rule.startswith("2.") and rule.endswith("7"):
-            ordered.append(rule[:-1] + "6")
-    return ordered
-
-
-HALF.lesson_order = piece_order
+# Both books teach the rules in their formal order.
+HALF.lesson_order = lambda rules: list(rules)
 BOOKS = {"half-board": HALF, "knight-follow": KNIGHT_FOLLOW}
 
 

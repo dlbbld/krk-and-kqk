@@ -67,7 +67,7 @@ Daniel placed the direction choice after both ways to build the cage. If the sta
 
 On 4 December Daniel clarified that the wording mirrors the positions, too. When a rank-play example changes, update the corresponding file-play example at the same time. Use the rank-play explanation as written, adapting the squares, moves and directional language to the reflected board.
 
-In both illustrated chapters, group the lessons by the piece that moves. Place **Rook waiting move** last under **Rook moves** and link to it from **King moves**. At the board, **King approach** is still the sixth check and **Rook waiting move** the seventh. The two waiting examples are separate positions with the kings on the same squares so the player can see how the rook’s starting square determines its move.
+In both illustrated chapters, group the lessons by the piece that moves. Place **Rook waiting move** last under **Rook moves** and link to it from **King moves**. At the board, **King approach** is still the sixth check and **Rook waiting move** the seventh. The two waiting examples are separate positions with the kings on the same squares so the player can see how the rook’s starting square determines its move. On 4 December Daniel removed the grouping by piece: the lessons now follow the formal order, 2.R1 to 2.R7 and 2.F1 to 2.F7.
 
 ## Rule continuations in the method books, 2026-12-03
 

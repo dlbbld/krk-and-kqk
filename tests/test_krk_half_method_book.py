@@ -134,11 +134,11 @@ class MethodBookTests(unittest.TestCase):
             expected = [(rule, names[rule]) for rule in source.rules if rule.startswith(f"{number}.")]
             self.assertEqual(re.findall(r'<strong><a href="#example-[^"]+">(\d\.[RF]?\d) ([^<]+)\.</a></strong>',
                                         opening), expected)
-        # Each lesson heading names one rule; its quotation follows at once, in the order of the lessons.
+        # Each lesson heading names one rule; its quotation follows at once, in the formal order of the rules.
         lessons = re.findall(r'<h[3-6] id="example-([^"]+)">(\d\.[RF]?\d) ([^<]+)</h[3-6]>\s*'
                              r'<div class="method-excerpt">\s*<!-- formal:lesson (\S+) -->', html)
         self.assertEqual([(rule, name) for _, rule, name, _ in lessons],
-                         [(rule, names[rule]) for rule in sync_method_book.piece_order(source.rules)])
+                         [(rule, names[rule]) for rule in source.rules])
         self.assertTrue(all(slug == rule.lower().replace(".", "-") and quoted == rule
                             for slug, rule, _, quoted in lessons))
         # The appendices repeat the rank and the file instructions with their identifiers.
