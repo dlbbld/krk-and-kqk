@@ -228,6 +228,9 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="a3 c8 b1" data-turn="white" data-control="a2 b2 c7 c6 c5 c4 c3 c2 c1" data-moves="c8c7"><figcaption><b>Rook waiting move</b><span class="notation">Rc7</span>From c8 the rook controls the c-file down to c1. Our king guards a2 and b2. The rook is already on the eighth rank, so it waits by moving one square inward to c7. Black must return to a1.</figcaption></figure>
 <figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>From c7, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
 </div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
+<p>From b8, the quiet move <strong>Rb2</strong> would connect the rook to our king on a3. Our king would guard a2 and b2, and the rook would cover b1. Black’s king on a1 would have no legal move and would not be in check. That is stalemate.</p>
+<p><strong>Rc8</strong> leaves b1 open and starts the forced mate. Checking for this corner mate first keeps the <a href="#lesson-1-3">Connect</a> rule simple. When you reach it, you only need to ask whether the rook can move to a square our king guards.</p></div></aside>
 </div>
 <div class="direct-mate">
 <h5>Mate in one</h5>
@@ -266,6 +269,9 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="c1 h3 a2" data-turn="white" data-control="b1 b2 g3 f3 e3 d3 c3 b3 a3" data-moves="h3g3"><figcaption><b>Rook waiting move</b><span class="notation">Rg3</span>From h3 the rook controls rank 3 across to a3. Our king guards b1 and b2. The rook is already on the h-file, so it waits by moving one square inward to g3. Black must return to a1.</figcaption></figure>
 <figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>From g3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
 </div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
+<p>From h2, the quiet move <strong>Rb2</strong> would connect the rook to our king on c1. Our king would guard b1 and b2, and the rook would cover a2. Black’s king on a1 would have no legal move and would not be in check. That is stalemate.</p>
+<p><strong>Rh3</strong> leaves a2 open and starts the forced mate. Checking for this corner mate first keeps the <a href="#lesson-1-3">Connect</a> rule simple. When you reach it, you only need to ask whether the rook can move to a square our king guards.</p></div></aside>
 </div>
 <div class="direct-mate">
 <h5>Mate in one</h5>
