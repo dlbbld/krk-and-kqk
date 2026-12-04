@@ -63,14 +63,17 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KQK Knight Follow Method Book</h1>
-<p class="lead">This book shows how to checkmate a lone king with your king and queen. Your queen fences in Black’s king, then follows it from a knight’s move away. The magic is where that chase ends. Black has just two squares left, a corner and the square beside it. Your queen stands still while your king comes up to help her give mate.</p>
-<p>This book serves as an illustrative companion to the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>. Starting with White to move, a computer played through the steps and confirmed that they lead to mate against every Black reply. The lessons spell out one decision at a time, with diagrams showing what to look for on your turn. You can follow the steps through a complete game, then choose the moves yourself in the exercises.</p>
+<p class="lead">This book shows how to checkmate a lone king with your king and queen.</p>
+<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>. From every starting position the method covers, a computer tried every permitted move and every legal reply. Every line ended in mate. The diagrams, a complete game and practice positions show you how to use those steps at the board, one decision at a time.</p>
 <p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
+<h2 id="plan-overview" class="legend-title">Plan overview</h2>
+<p>Your queen fences in Black’s king, then follows it from a knight’s move away. The magic is where that chase ends. Black has just two squares left, a corner and the square beside it. Your queen stands still while your king comes up to help her give mate.</p>
 <nav class="book-contents" aria-labelledby="contents-title">
 <h2 id="contents-title">Table of contents</h2>
 <ol>
+<li><a href="#plan-overview">Plan overview</a></li>
 <li><a href="#reading-diagrams">Reading the diagrams</a></li>
-<li><a href="#plan">The plan</a></li>
+<li><a href="#plan">Four example positions</a></li>
 <li><a href="#build">Build a cage and reach knight distance</a></li>
 <li><a href="#follow">Follow the black king at knight distance</a></li>
 <li><a href="#finish">Reach the target cage</a></li>
@@ -80,7 +83,7 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <li><a href="#why-the-method-works">Why the method works</a></li>
 </ol>
 </nav>
-<p>This book assumes you know the rules of chess.</p>
+<p>This book assumes you know the rules of chess. You play White and move first.</p>
 <div class="diagram-key">
 <h2 id="reading-diagrams" class="legend-title">Reading the diagrams</h2>
 <p>We use standard chess notation. <strong>K</strong> means king and <strong>Q</strong> means queen. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
@@ -92,7 +95,8 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 <h3 class="method-key-title">Additional diagram markings</h3>
 <p>Amber marks the queen’s cage walls. Light blue squares trace the L of a knight’s move from Black’s king. In lessons and answers, a blue outline around the queen shows she is already at knight distance. In a practice question, find that distance yourself. A plum ring marks a queen cage lock square, where the queen can hold Black to the corner and one neighbouring edge square. Once the queen stands there, a second plum ring marks the king’s support mating square, where our king will guard the mating move.</p>
 <p>When the caption chooses one of several queen or king moves, the darker orange arrow shows that choice. Blue replies have their own board. White is to move unless the diagram shows Black’s replies or mate.</p>
-<h2 id="plan">The plan</h2>
+<h2 id="plan">Four example positions</h2>
+<p>Each diagram shows a separate position.</p>
 <div class="grid">
 <figure data-pos="c2 a3 c4" data-at-knight data-turn="white" data-corner="h8"><figcaption><b>Build a valid quarter cage</b>The black king is above and to the right of a3. The queen’s lines and the board edges enclose that rectangle. The white king is outside.</figcaption></figure>
 <figure data-pos="d2 b3 c5" data-turn="white" data-corner="h8" data-moves="b3a4" data-knight="a4" data-at-knight><figcaption><b>Follow</b><span class="notation">Qa4</span>Both b3 and a4 are at knight distance from Black’s king on c5. By moving from b3 to a4, the queen stays at knight distance and keeps the h8 cage.</figcaption></figure>

@@ -123,14 +123,17 @@ pre {overflow-wrap:anywhere}
 </head><body>
 <section id="start"><header>Written by Daniel Bächli</header>
 <h1>The KRK Half-Board Method Book</h1>
-<p class="lead">This book shows how to checkmate a lone king with your king and rook. Your rook makes a fence between the kings along a rank or file. With your king’s help, the rook shrinks Black’s cage until it can give mate at the edge.</p>
-<p>This book serves as an illustrative companion to the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">KRK half-board method instructions</a>. Starting with White to move, a computer played through the steps and confirmed that they lead to mate against every Black reply. The lessons spell out one decision at a time, with diagrams showing what to look for on your turn. You can follow the steps through a complete game, then choose the moves yourself in the exercises.</p>
+<p class="lead">This book shows how to checkmate a lone king with your king and rook.</p>
+<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">KRK half-board method instructions</a>. From every starting position the method covers, a computer tried every permitted move and every legal reply. Every line ended in mate. The diagrams, a complete game and practice positions show you how to use those steps at the board, one decision at a time.</p>
 <p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
+<h2 id="plan-overview" class="legend-title">Plan overview</h2>
+<p>Your rook makes a fence between the kings along a rank or file. With your king’s help, the rook shrinks Black’s cage until it can give mate at the edge.</p>
 <nav class="book-contents" aria-labelledby="contents-title">
 <h2 id="contents-title">Table of contents</h2>
 <ol>
+<li><a href="#plan-overview">Plan overview</a></li>
 <li><a href="#reading-diagrams">Reading the diagrams</a></li>
-<li><a href="#chapter-idea">The idea behind the method</a></li>
+<li><a href="#chapter-idea">Four example positions</a></li>
 <li><a href="#chapter-begin">Starting play</a></li>
 <li><a href="#choose-direction">Choose the playing direction</a></li>
 <li><a href="#chapter-rank-play">Rank play</a>
@@ -156,7 +159,7 @@ pre {overflow-wrap:anywhere}
 <li><a href="#why-the-method-works">Why the method works</a></li>
 </ol>
 </nav>
-<p>This book assumes you know the rules of chess.</p>
+<p>This book assumes you know the rules of chess. You play White and move first.</p>
 <div class="diagram-key">
 <h2 id="reading-diagrams" class="legend-title">Reading the diagrams</h2>
 <p>We use standard chess notation. <strong>K</strong> means king and <strong>R</strong> means rook. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
@@ -167,8 +170,8 @@ pre {overflow-wrap:anywhere}
 </div>
 <h3 class="method-key-title">Additional diagram markings</h3>
 <p>When a diagram highlights the rook’s fence, an amber line marks the rank or file separating the kings. When our king approaches, a shaded L leads from Black’s king to the green ring marking the king approach square. Follow the L two squares across the fence and one square parallel to it, towards the centre.</p>
-<h2 id="chapter-idea">The idea behind the method</h2>
-<p>Once the rook separates the kings, it holds the fence and takes more room whenever it can. Our king helps push Black towards the edge, where the rook can give mate. These four diagrams show separate examples of the plan.</p>
+<h2 id="chapter-idea">Four example positions</h2>
+<p>Each diagram shows a separate position.</p>
 <div class="grid">
 <figure data-pos="d3 h5 c6" data-cage="rank" data-fence><figcaption><b>The rook creates a fence</b><span class="notation">White Kd3 and Rh5 against Kc6</span>The rook controls the amber fifth rank. Black’s king cannot step across it. The fence and the board edges enclose the shaded area, the cage. White’s king can approach from below.</figcaption></figure>
 <figure data-pos="d4 h5 d6" data-cage="rank" data-moves="h5h6"><figcaption><b>Check in king opposition</b><span class="notation">(Rh6+)</span>White’s king on d4 and Black’s on d6 face each other with one square between them. That is <strong>opposition</strong>. Rh6+ moves the fence up. Black must retreat.</figcaption></figure>
