@@ -224,8 +224,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <div>
 <h5>Three-move manoeuvre · Rook at the edge (b8)</h5>
 <div class="grid corner-sequence">
-<figure data-pos="a3 b8 a1" data-turn="white" data-moves="b8c8"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc8</span>From b8, move the rook to the c-file. It stays on the edge at c8. Black’s only reply is …Kb1.</figcaption></figure>
-<figure data-pos="a3 c8 b1" data-turn="white" data-moves="c8c7"><figcaption><b>Rook waiting move</b><span class="notation">Rc7</span>The rook is on the eighth rank. It cannot go one rank farther from Black’s king on b1, so it moves one square inward, from c8 to c7. Black must return to a1.</figcaption></figure>
+<figure data-pos="a3 b8 a1" data-turn="white" data-control="a2 b7 b6 b5 b4 b3 b2 b1" data-moves="b8c8"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc8</span>Even from b8, the rook controls the b-file all the way down to b1. Our king guards a2. Rc8 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
+<figure data-pos="a3 c8 b1" data-turn="white" data-control="a2 b2 c7 c6 c5 c4 c3 c2 c1" data-moves="c8c7"><figcaption><b>Rook waiting move</b><span class="notation">Rc7</span>From c8 the rook controls the c-file down to c1. Our king guards a2 and b2. The rook is already on the eighth rank, so it waits by moving one square inward to c7. Black must return to a1.</figcaption></figure>
 <figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>From c7, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
 </div>
 </div>
@@ -262,8 +262,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <div>
 <h5>Three-move manoeuvre · Rook at the edge (h2)</h5>
 <div class="grid corner-sequence">
-<figure data-pos="c1 h2 a1" data-turn="white" data-moves="h2h3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rh3</span>From h2, move the rook to the third rank. It stays on the edge at h3. Black’s only reply is …Ka2.</figcaption></figure>
-<figure data-pos="c1 h3 a2" data-turn="white" data-moves="h3g3"><figcaption><b>Rook waiting move</b><span class="notation">Rg3</span>The rook is on the h-file. It cannot go one file farther from Black’s king on a2, so it moves one square inward, from h3 to g3. Black must return to a1.</figcaption></figure>
+<figure data-pos="c1 h2 a1" data-turn="white" data-control="b1 g2 f2 e2 d2 c2 b2 a2" data-moves="h2h3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rh3</span>Even from h2, the rook controls rank 2 all the way across to a2. Our king guards b1. Rh3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
+<figure data-pos="c1 h3 a2" data-turn="white" data-control="b1 b2 g3 f3 e3 d3 c3 b3 a3" data-moves="h3g3"><figcaption><b>Rook waiting move</b><span class="notation">Rg3</span>From h3 the rook controls rank 3 across to a3. Our king guards b1 and b2. The rook is already on the h-file, so it waits by moving one square inward to g3. Black must return to a1.</figcaption></figure>
 <figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>From g3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
 </div>
 </div>
