@@ -42,7 +42,6 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   .chapter.setup h3 {font-size:22px;margin:.65em 0 .3em}
   .setup .grid {gap:3mm 6mm;margin:2mm 0 3mm}
   .setup figure > svg {max-width:41mm}
-  #corner-rank {break-before:page}
   .chapter[aria-labelledby="chapter-test"] :is(h3,h4,summary) {break-after:avoid}
   .cage-play :is(h3,h4,h5), #guide :is(h3,h4) {break-after:avoid}
   #one-line-cage {break-inside:avoid}
@@ -126,7 +125,6 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <li><a href="#definitions">Definitions</a></li>
 <li><a href="#reading-diagrams">Reading the diagrams</a></li>
 <li><a href="#chapter-idea">Four example positions</a></li>
-<li><a href="#corner">Rare corner start mate</a></li>
 <li><a href="#connect">Phase 1 · Connect king and rook</a></li>
 <li><a href="#build">Phase 2 · Build a valid quarter cage</a></li>
 <li><a href="#chapter-play">Phase 3 · Reduce the quarter cage to one line</a></li>
@@ -197,10 +195,24 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>With White to move, no castling rights and the fifty-move count at zero, the method gives mate from all <strong>175,168 legal starting positions</strong>. Taking the longest game from each start gives a maximum of <strong>36 White moves</strong> and an average of <strong>24.91 White moves</strong>.</p><p>For each start, the computer followed every move the method allows White and every legal reply for Black. Each starting position counts once. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#verification-and-scope">Read the measurements in the KRK quarter-board method instructions.</a></p></div></aside>
 </section>
-<article class="chapter setup" id="chapter-begin" aria-labelledby="corner">
-<h2 id="corner">Rare corner start mate</h2>
-<p id="entry">This finish can occur during phases 1 and 2 when Black’s king is in a corner and the kings are in <a href="#def-opposition">opposition</a>. Our king stays still throughout.</p>
-<p>This finish applies in about 0.25% of legal starting positions. On a first reading, you can skip the examples and go straight to <a href="#connect">Phase 1 · Connect king and rook</a>.</p>
+<article class="chapter setup" aria-labelledby="connect">
+<h2 id="connect">Phase 1 · Connect king and rook</h2>
+<div class="method-excerpt">
+<!-- formal:lesson phase-1-entry -->
+<p><strong>Enter if:</strong> our king and rook are not <a href="#def-connected">connected</a>.</p>
+<p><strong>Exit state:</strong> our king and rook connected, or checkmate.</p>
+<!-- /formal -->
+</div>
+<p>If our pieces are already <a href="#def-connected">connected</a>, go straight to <a href="#build">Phase 2 · Build a valid quarter cage</a>.</p>
+<section id="chapter-begin" aria-labelledby="rare-corner-start">
+<h3 id="rare-corner-start">Rare corner start</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 1.1 -->
+<p id="lesson-1-1"><strong>1.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
+<!-- /formal -->
+</div>
+<p id="entry">At the board, check 1.1 first in this phase. Only about 0.25% of legal starting positions begin with this mate, so on a first reading you can skip the examples and go straight to <a href="#connect-with-cage">1.2 Connect with a valid quarter cage</a>.</p>
+<p id="corner">Our king stays still throughout the mate. <a href="#lesson-2-1">Rule 2.1</a> uses the same manoeuvre in phase 2.</p>
 <div class="method-excerpt">
 <!-- formal:lesson corner-intro -->
 <p>Follow <a href="#lesson-corner-file">A</a> if the kings share a file; follow <a href="#lesson-corner-rank">B</a> if the kings share a rank.</p>
@@ -240,11 +252,11 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </div>
 </div>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
-<p>With the rook on b5 or b8, our king does not yet guard it. Every move that would connect them (Rb2, Rb3 or Rb4) would stalemate Black. Handling this rare corner first keeps the usual <a href="#connect">connection rules</a> simple.</p></div></aside>
+<p>Every connection from b5 or b8 (Rb2, Rb3 or Rb4) keeps b1 covered. Our king guards a2 and b2, so connecting would stalemate Black. Moving the rook to the c-file gives Black b1.</p></div></aside>
 <div class="connected-rook">
 <h5>Three-move manoeuvre · Rook already connected (b2)</h5>
 <div class="grid corner-sequence">
-<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc2</span>Our king already guards the rook on b2, right next to Black’s king. A quiet king move such as Kb3 would stalemate Black. Keep the king on a3 and move the rook to c2. Black can now leave a1 only for b1.</figcaption></figure>
+<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rc2</span>Our king already guards b2, so this corner mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kb3 would stalemate Black. Keep the king on a3 and play Rc2. Black can now leave a1 only for b1.</figcaption></figure>
 <figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
 <figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>Rank mate</b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
 </div>
@@ -288,11 +300,11 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 </div>
 </div>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate before connecting?</b>
-<p>With the rook on e2 or h2, our king does not yet guard it. Every move that would connect them (Rb2, Rc2 or Rd2) would stalemate Black. Handling this rare corner first keeps the usual <a href="#connect">connection rules</a> simple.</p></div></aside>
+<p>Every connection from e2 or h2 (Rb2, Rc2 or Rd2) keeps a2 covered. Our king guards b1 and b2, so connecting would stalemate Black. Moving the rook to the third rank gives Black a2.</p></div></aside>
 <div class="connected-rook">
 <h5>Three-move manoeuvre · Rook already connected (b2)</h5>
 <div class="grid corner-sequence">
-<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rb3</span>Our king already guards the rook on b2, right next to Black’s king. A quiet king move such as Kc2 would stalemate Black. Keep the king on c1 and move the rook to b3. Black can now leave a1 only for a2.</figcaption></figure>
+<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b>Prepare rook waiting move</b><span class="notation">Rb3</span>Our king already guards b2, so this corner mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kc2 would stalemate Black. Keep the king on c1 and play Rb3. Black can now leave a1 only for a2.</figcaption></figure>
 <figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b>Rook waiting move</b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
 <figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>File mate</b><span class="notation">Ra3#</span>The rook has come across to Black’s file. The white king seals b1 and b2.</figcaption></figure>
 </div>
@@ -307,20 +319,9 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <p><strong>Note:</strong> In either three-move manoeuvre, Black has exactly one legal reply after the first move and exactly one after the second. No mating search is required.</p>
 <!-- /formal -->
 </div>
-</article>
-<article class="chapter setup" aria-labelledby="connect">
-<h2 id="connect">Phase 1 · Connect king and rook</h2>
+</section>
+<h3 id="connect-with-cage">Connect with a valid quarter cage</h3>
 <div class="method-excerpt">
-<!-- formal:lesson phase-1-entry -->
-<p><strong>Enter if:</strong> our king and rook are not <a href="#def-connected">connected</a>.</p>
-<p><strong>Exit state:</strong> our king and rook connected, or checkmate.</p>
-<!-- /formal -->
-</div>
-<p>If our pieces are already <a href="#def-connected">connected</a>, go straight to <a href="#build">Phase 2 · Build a valid quarter cage</a>.</p>
-<div class="method-excerpt">
-<!-- formal:lesson 1.1 -->
-<p id="lesson-1-1"><strong>1.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
-<!-- /formal -->
 <!-- formal:lesson 1.2 -->
 <p id="lesson-1-2"><strong>1.2 Connect with a valid quarter cage.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> so that there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
 <!-- /formal -->

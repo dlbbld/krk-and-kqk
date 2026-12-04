@@ -35,7 +35,7 @@ Daniel chose the formal phase titles as the names a player learns and recalls at
 
 Explain the forward-only progression at the beginning of all three books, before the contents. Readers can learn one phase at a time and follow its steps for as many turns as needed. Once a phase has been left or skipped, they can set its rules aside. The illustrated lessons follow the numbered phases before the self-contained playing instructions. In half-board the choice of direction and its two mirrored sets of lessons belong to phase 2.
 
-In the KRK quarter-board book, the five phases organize the illustrated lessons. The rare corner finish can be read separately at the start and applies during phases 1 and 2. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
+In the KRK quarter-board book, the five phases organize the illustrated lessons. In the section-by-section review Daniel placed the rare corner start inside phase 1, under rule 1.1, after the phase entry and exit state. On a first reading the player may skip its examples and continue with 1.2. Rule 2.1 points back to the same manoeuvre. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
 
 ## Rank and file play in the half-board book, 2026-12-03
 
