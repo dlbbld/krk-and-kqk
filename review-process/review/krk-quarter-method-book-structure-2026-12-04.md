@@ -230,3 +230,45 @@ question concerns the one-to-one principle itself (D1).
 The moves, arrows, rings and counts, apart from the project checker's run in step 2. The layout on
 a notebook screen and in print preview, apart from the print CSS cited above. The half-board and
 Knight Follow books, which are being adapted in the working tree and were not part of this review.
+
+## Fixes, 4 December 2026
+
+Daniel asked for all 14 findings to be fixed. Codex had already applied his decisions D1–D7
+(`755c9ab0`), which also fixed the phase-name parts of finding 10. The remaining fixes were made
+on top of that version:
+
+1. Reading the diagrams explains the darker and lighter orange arrows.
+2. The two 1.1 mates in one, 5.R1 and 5.F1 are each followed by a board of the resulting mate
+   with its closed squares. The extra 5.F1 position in the reflected game points to the final
+   position just before it, which is the same mate.
+3. The 3.3 caption and the four 3.4 captions say why the rook cannot shrink.
+4. The board after 2.3 Ra2+ …Kc3 now shows the position Black's reply leaves and sends the
+   player to phase three.
+5. The definitions and both copies of *How this is organized* have the green margin line.
+6. The rare corner start mate has one name throughout. The guide heading is "Rare corner start
+   mate", and 3.2 is called *3.2 Shrink with king and rook*. Under 1.1 the manoeuvre has its own
+   heading, which the links from 1.1 and 2.1 now reach.
+7. The 1.3 and 2.2 captions and the phase 4 examples name what follows Black's reply.
+8. The 4.F1, 4.F2 and 4.F3 boards and the file lock board are a1–h8 reflections of the rank
+   boards, with mirrored captions and the 4.R3 box mirrored for 4.F3. The phase 5 file captions
+   mirror the rank captions.
+9. The 1.3 board marks its chosen move. The phase 3 reply boards show their closed squares, and
+   the board after Rd4 shows the position before Black's reply.
+10. "Shrink the cage" replaces "shrink the rectangle", and the second stage of both games is
+    titled "Shrink the cage with king and rook, then with the rook alone".
+11. The chess-rules sentence stands in the opening, after the paragraph on the method
+    instructions.
+12. "smaller" in 3.1, 4.R1 and 4.F1 links to Quarter cage size, in all three views.
+13. Why the method works ends by separating the chess overview from the exhaustive check.
+14. `tools/sync_quarter_book.py` checks that each lesson or game example comes after the
+    quotation its caption links to. Run against the book at `4ec9ad97`, it rejects the old 3.1
+    example.
+
+Checks after the fixes: `tools/sync_quarter_book.py --check` passes. The verbatim checker beside
+this file finds all passages identical. The project checker reports 0 differences on 171 boards
+(806 checks, graph `443117dacc17f82e`). All internal links resolve and no id is repeated. The
+changed sections were inspected at 1366 × 768.
+
+The half-board and Knight Follow books still place the chess-rules sentence after their
+definitions and end Why the method works without the separating sentence (findings 11 and 13).
+They were not changed.

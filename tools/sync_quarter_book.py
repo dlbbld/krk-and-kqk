@@ -103,6 +103,8 @@ def term_links(definitions):
     links["king shrink target"] = links["king shrink targets"]
     links["attacked by black's king"] = links["square attacked by black's king"]
     links["guarded by our king"] = links["square guarded by our king"]
+    # "smaller" compares quarter cages by the size defined under Quarter cage size.
+    links["smaller"] = links["quarter cage size"]
     return links
 
 
@@ -178,7 +180,9 @@ class Renderer:
             elif paragraph.startswith("### "):
                 result.append(f"<h3>{html.escape(paragraph[4:])}</h3>")
             elif paragraph.startswith("#### "):
-                result.append(f'<h4{self.anchor(key)}>{html.escape(paragraph[5:])}</h4>')
+                # Under 1.1 the manoeuvre has its own h4, so its two cases are one level lower.
+                level = "h5" if self.view == "lesson" else "h4"
+                result.append(f'<{level}{self.anchor(key)}>{html.escape(paragraph[5:])}</{level}>')
             elif re.match(r"^(?:1\. |\- )", paragraph):
                 result.extend(self.list_items(paragraph, key, used_terms))
             else:
@@ -296,6 +300,15 @@ class QuotationLinks(HTMLParser):
                 raise ValueError(f"Expected an explanation or captioned example after illustrated rule {rule}")
 
 
+def check_examples_follow_quotations(book):
+    """A caption links to the quotation that teaches its move, so that quotation comes first."""
+    positions = {match[1]: match.start() for match in re.finditer(r'\bid="([^"]+)"', book)}
+    caption = re.compile(r'<figure\b[^>]*>\s*<figcaption>\s*<b>\s*<a href="#((?:lesson|guide)-[^"]+)"')
+    for figure in caption.finditer(book):
+        if positions.get(figure[1], len(book)) > figure.start():
+            raise ValueError(f"Expected the quotation #{figure[1]} before the example that links to it")
+
+
 def synchronized(book, source_excerpts):
     blocks, overviews, phase_titles = source_excerpts
     front = {"definitions", "asterisk"}
@@ -348,7 +361,8 @@ def synchronized(book, source_excerpts):
     links.close()
     links.check_phase_openings()
     links.check_rule_lessons(rule_order)
-    invalid = sorted(target for target in links.targets if links.ids[target] != 1)
+    check_examples_follow_quotations(updated)
+    invalid =sorted(target for target in links.targets if links.ids[target] != 1)
     if invalid:
         raise ValueError("Expected one destination for each quotation link: " + ", ".join(invalid))
     return updated, stale
