@@ -12,11 +12,11 @@
 - [ ] After the paper review and all other reviews are complete, generate all three method-book PDFs on Windows from the final HTML. Check the A4 editions and add their download links to the book index.
 - [ ] Once the `1.0.0` tag exists, open the standalone-instructions link in the KRK half-board print edition and verify its destination before distribution. Check the measurement and project links against the same tag when preparing the release edition.
 
-- [ ] Decide whether the worked answers are shown the same way in all three method books. The half-board and quarter-board books print them open below the questions; the Knight Follow book folds them behind “Worked answers”. A reader who wants to try the exercises first can do so only in the third.
+- [x] Decide whether the worked answers are shown the same way in all three method books. Done: all three books now fold the answers of each practice section behind a closed “Answers” heading, so a reader can try the exercises first in every book.
 - [ ] Give the king approach much more weight in the KRK half-board method book. Daniel on 2026-11-29: it is a core element of the method. The book now treats it in the sections [A knight’s move across the fence](docs/methods/book/krk-half-board-method-book.html#approach), “Why a knight’s move?” and “The approach square on the last two ranks”. This follows once the playing instructions are finished.
 - [ ] Decide the remaining editorial suggestions from the 4 December quarter-board book review. The separate 5.F1 diagram after the reflected game was removed at Daniel’s request. All 23 rule links in the phase openings reach the corresponding lesson. Phases 1–2 link to its heading and phases 3–5 to its quoted rule.
   - Daniel confirmed that the question links open the closed answers. All 20 links and their return links also worked in Chrome and Edge.
-  - Daniel and Claude Code are handling the placement of **If you miss a step** and the duplicated tip.
+  - [x] The placement of **If you miss a step** and the duplicated tip. Done on 4 December: each tip stands once, and the playing instructions hold no tip.
 - [ ] Arrange an HTML-only reading of the current three method books, including the new closing chapters. The requests are the book notes for [half-board](docs/methods/book/krk-half-board-method-book-notes.md), [quarter-board](docs/methods/book/krk-quarter-board-method-book-notes.md) and [Knight Follow](docs/methods/book/kqk-knight-follow-method-book-notes.md). The notes name the editions at commit `19ded626`, which hold the closing chapters with their corrections of 2026-11-28.
 
 ## Deferred questions
