@@ -17,6 +17,8 @@ After reading the phase 3 pilot, Daniel approved the use of the reviewed wording
 
 Give each rule and manoeuvre verbatim in its illustrated lesson, with its original identifiers, conditions, permitted choices and continuation. The diagrams and captions explain how to apply it in a position. Collect the exact instructions again, in formal order, in the playing reference. Generate the passages from the [quarter-board method document](../../docs/methods/krk-quarter-board-method.md) so an edit to the source can update the whole book.
 
+Daniel extended the phase 1 overview to all five illustrated phases. Immediately after the phase heading, give the entire formal phase in source order, including its preliminary directions, entry and exit states, both orientations where applicable, manoeuvre steps, continuations and notes. Under 1.1, give the entire shared rare corner start mate, including the note about Black’s forced replies, before its diagrams. Readers can then work through the examples one rule at a time. Whether to repeat individual rules beside their examples is a separate editorial decision.
+
 ## Formal wording in quarter-board phase 3, 2026-12-04
 
 Daniel chose **Reduce the quarter cage to one line** in the KRK quarter-board book as a pilot. Use the reviewed definitions, rules and manoeuvre steps in their original wording. Introduce definitions where the player needs them, then use the diagrams and captions to explain what the words mean on the board. Bring the instructions together again in the playing chapter so it can be used on its own.

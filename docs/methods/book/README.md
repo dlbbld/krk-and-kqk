@@ -12,7 +12,7 @@ The [annotated game index](../examples/README.md) groups further examples by the
 
 ## Keep the quarter-board quotations in sync
 
-The KRK quarter-board book takes its opening definitions, all five phases and the rare corner start mate from the [formal instructions](../krk-quarter-board-method.md). The rules appear in both the illustrated lessons and the collected playing instructions. To refresh both copies after a change to the source, run these commands from the repository root.
+The KRK quarter-board book takes its opening definitions, all five phases and the rare corner start mate from the [formal instructions](../krk-quarter-board-method.md). Each illustrated phase opens with its complete formal text, including notes. The same source supplies the quotations beside the examples and the collected playing instructions. To refresh the book after a change to the source, run these commands from the repository root.
 
 ```text
 python tools/sync_quarter_book.py --write

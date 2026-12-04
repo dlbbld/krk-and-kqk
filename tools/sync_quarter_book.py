@@ -68,8 +68,12 @@ def excerpts(markdown):
     if items[1::2] != list(PHASES):
         raise ValueError("Expected the five phase headings from the quarter-board method")
     blocks["organization"] = introduction
+    overviews = {}
     for number, body in enumerate(items[2::2], 1):
-        for key, passage in phase_blocks(number, body):
+        passages = list(phase_blocks(number, body))
+        # The entry is quoted separately at the beginning of the same block.
+        overviews[f"phase-{number}"] = [key for key, _ in passages[1:]]
+        for key, passage in passages:
             if not passage or key in blocks:
                 raise ValueError(f"Empty or duplicate source passage: {key}")
             blocks[key] = passage
@@ -77,7 +81,7 @@ def excerpts(markdown):
     second, note = second.split("\n\n**Note:** ", 1)
     blocks.update({"corner-intro": intro.strip(), "corner-file": first.strip(),
                    "corner-rank": second.strip(), "corner-note": "**Note:** " + note.strip()})
-    return blocks
+    return blocks, overviews
 
 
 def slug(text):
@@ -149,9 +153,13 @@ class Renderer:
             if bold and self.view == "overview":
                 number = label.partition(" ")[0]
                 if re.fullmatch(RULE_NUMBER, number):
-                    value = f'<a href="#example-{slug(number)}">{value}</a>'
+                    target = "example-" if number.startswith("1.") else "lesson-"
+                    value = f'<a href="#{target}{slug(number)}">{value}</a>'
             result.append(f"<strong>{value}</strong>" if bold else value)
         return "".join(result)
+
+    def anchor(self, suffix):
+        return "" if self.view == "overview" else f' id="{self.prefix}{suffix}"'
 
     def render(self, markdown, key):
         result = []
@@ -168,13 +176,13 @@ class Renderer:
             elif paragraph.startswith("### "):
                 result.append(f"<h3>{html.escape(paragraph[4:])}</h3>")
             elif paragraph.startswith("#### "):
-                result.append(f'<h4 id="{self.prefix}{key}">{html.escape(paragraph[5:])}</h4>')
+                result.append(f'<h4{self.anchor(key)}>{html.escape(paragraph[5:])}</h4>')
             elif re.match(r"^(?:1\. |\- )", paragraph):
                 result.extend(self.list_items(paragraph, key, used_terms))
             else:
                 anchor = ""
                 if not result and re.fullmatch(RULE_NUMBER, key):
-                    anchor = f' id="{self.prefix}{slug(key)}"'
+                    anchor = self.anchor(slug(key))
                 if key == "definitions":
                     term = re.match(r"^\*\*([^*]+)\.\*\* ", paragraph)
                     if term:
@@ -196,13 +204,13 @@ class Renderer:
                 anchor = ("wait", "mate")[index]
             elif key in ("corner-file", "corner-rank") and len(items) == 3:
                 anchor = ("prepare", "wait", "mate")[index]
-            attr = f' id="{self.prefix}{slug(key)}-{anchor}"' if anchor else ""
+            attr = self.anchor(f"{slug(key)}-{anchor}") if anchor else ""
             yield f"  <li{attr}>{self.inline(item, key, used_terms)}</li>"
         yield f"</{tag}>"
 
 
 class QuotationLinks(HTMLParser):
-    """Check the glossary's location and the destinations used by the formal text."""
+    """Record where the quotations appear and where their links lead."""
 
     def __init__(self):
         super().__init__()
@@ -211,6 +219,7 @@ class QuotationLinks(HTMLParser):
         self.in_quotation = False
         self.ids = Counter()
         self.targets = set()
+        self.reading_order = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -221,10 +230,23 @@ class QuotationLinks(HTMLParser):
         href = attrs.get("href", "")
         if self.in_quotation and href.startswith("#"):
             self.targets.add(href[1:])
+        if not self.in_quotation:
+            if tag == "h2" and attrs.get("id") in PHASES.values():
+                self.reading_order.append("phase-heading " + attrs["id"])
+            elif tag == "div" and {"phase-overview", "method-excerpt"} <= set(attrs.get("class", "").split()):
+                self.reading_order.append("phase-overview")
+            else:
+                self.reading_order.append(tag)
 
     def handle_endtag(self, tag):
         if tag == "section" and self.sections:
             self.sections.pop()
+        if not self.in_quotation:
+            self.reading_order.append("/" + tag)
+
+    def handle_data(self, data):
+        if data.strip() and not self.in_quotation:
+            self.reading_order.append("text")
 
     def handle_comment(self, comment):
         marker = comment.strip()
@@ -236,18 +258,38 @@ class QuotationLinks(HTMLParser):
             raise ValueError("The formal glossary must precede the lessons and playing reference")
         if marker.startswith("formal:"):
             self.in_quotation = True
+            self.reading_order.append(marker)
         elif marker == "/formal":
             self.in_quotation = False
 
+    def check_phase_openings(self):
+        order = self.reading_order
+        preceding = -1
+        for number, heading in enumerate(PHASES.values(), 1):
+            start = order.index("phase-heading " + heading)
+            content = order.index("/h2", start) + 1
+            expected = ["phase-overview", f"formal:lesson phase-{number}-entry",
+                        f"formal:overview phase-{number}", "/div"]
+            if start <= preceding or order[content:content + len(expected)] != expected:
+                raise ValueError(f"Expected the complete phase {number} block immediately after its heading")
+            preceding = start
+        corner = order.index("formal:lesson corner-intro")
+        manoeuvre = ["phase-overview", "formal:lesson corner-intro", "formal:lesson corner-file",
+                     "formal:lesson corner-rank", "formal:lesson corner-note", "/div"]
+        first_board = order.index("figure", order.index("phase-heading " + PHASES["one"]))
+        if (order[corner - 1:corner - 1 + len(manoeuvre)] != manoeuvre
+                or not order.index("formal:lesson 1.1") < corner < first_board < order.index("formal:lesson 1.2")):
+            raise ValueError("Expected the complete rare corner manoeuvre under rule 1.1 before its diagrams")
 
-def synchronized(book, blocks):
+
+def synchronized(book, source_excerpts):
+    blocks, overviews = source_excerpts
     front = {"definitions", "asterisk"}
     expected = {("front", key) for key in front}
-    expected.add(("overview", "phase-1"))
+    expected.update(("overview", key) for key in overviews)
     expected.update((view, key) for view in ("lesson", "reference") for key in blocks.keys() - front)
     renderers = {view: Renderer(blocks["definitions"], view) for view in ("front", "overview", "lesson", "reference")}
     rule_order = [key for key in blocks if re.fullmatch(RULE_NUMBER, key)]
-    phase_one_rules = "\n\n".join(blocks[key] for key in rule_order if key.startswith("1."))
     found = []
     stale = []
 
@@ -257,8 +299,9 @@ def synchronized(book, blocks):
             raise ValueError(f"Duplicate or unknown formal block: {view} {key}")
         found.append(pair)
         newline = "\r\n" if match["body"].startswith("\r\n") else "\n"
-        passage = phase_one_rules if view == "overview" else blocks[key]
-        content = newline + renderers[view].render(passage, key).replace("\n", newline) + newline
+        keys = overviews[key] if view == "overview" else [key]
+        rendered = "\n".join(renderers[view].render(blocks[k], k) for k in keys)
+        content = newline + rendered.replace("\n", newline) + newline
         if content != match["body"]:
             stale.append(f"{view} {key}")
         return match["open"] + content + match["close"]
@@ -271,14 +314,12 @@ def synchronized(book, blocks):
         raise ValueError("Missing formal blocks: " + ", ".join(f"{view} {key}" for view, key in missing))
     if [key for view, key in found if view == "reference"] != [key for key in blocks if key not in front]:
         raise ValueError("The collected playing instructions must follow the formal source order")
-    after_entry = found.index(("lesson", "phase-1-entry")) + 1
-    if found[after_entry:after_entry + 2] != [("overview", "phase-1"), ("lesson", "1.1")]:
-        raise ValueError("The phase one rule overview must follow the entry and precede the first illustrated rule")
     if [key for view, key in found if view == "lesson" and key in rule_order] != rule_order:
         raise ValueError("The illustrated rules must follow the formal rule order")
     links = QuotationLinks()
     links.feed(updated)
     links.close()
+    links.check_phase_openings()
     invalid = sorted(target for target in links.targets if links.ids[target] != 1)
     if invalid:
         raise ValueError("Expected one destination for each quotation link: " + ", ".join(invalid))
