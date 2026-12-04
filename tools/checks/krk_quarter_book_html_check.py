@@ -78,6 +78,24 @@ def caption_heading(body):
     return title[1] if title else ''
 
 
+def check_practice_topics(chapter):
+    phases = re.findall(r'<h3 id="guide-phase-\d+">([^<]+)</h3>', guide[1])
+    topics = re.findall(r'<section id="practice-[^"]+"><h3>([^<]+)</h3>(.*?)</section>', chapter, re.S)
+    report([title for title, _ in topics] == phases, 'practice follows the five formal phases in order')
+    for phase, (title, section) in enumerate(topics, 1):
+        questions, _, answers = section.partition('<details')
+        report(f'<summary>Answers · {title}</summary>' in answers, f'{title}: answers follow the questions')
+        question_ids = re.findall(r'<a id="q([^"]+)"', questions)
+        ids = [f'{phase}-{i}' for i in range(1, len(question_ids) + 1)]
+        report(bool(ids) and question_ids == ids and re.findall(r'<a id="a([^"]+)"', answers) == ids,
+               f'{title}: questions and answers are numbered from {phase}.1')
+        for anchor in ids:
+            number = anchor.replace('-', '.')
+            report(f'id="q{anchor}" href="#a{anchor}"' in questions and f'>Q{number}</a>' in questions
+                   and f'id="a{anchor}" href="#q{anchor}"' in answers and f'>A{number}</a>' in answers,
+                   f'Q{number} and A{number} link to each other')
+
+
 def correct_rule_link(heading, label, wk, prefix):
     link = RULE_LINK.fullmatch(heading)
     if not link or html.unescape(link[2]) != label:
@@ -147,6 +165,8 @@ for chapter in re.split(r'(?=<article\b)', text):
     chapter_heading = re.match(r'<article\b[^>]*aria-labelledby="([^"]+)"', chapter)
     name = chapter_heading[1] if chapter_heading else 'introduction'
     prefix = 'lesson' if name in PHASE_CHAPTERS else 'guide'
+    if name == 'chapter-test':
+        check_practice_topics(chapter)
     sequence_labels = mating_sequence_labels(chapter)
     for i, figure in enumerate(FIGURE.finditer(chapter), 1):
         a, body = attributes(figure[1]), figure[2]
@@ -176,6 +196,11 @@ for chapter in re.split(r'(?=<article\b)', text):
             if name in RULE_CHAPTERS or RULE_LINK.fullmatch(heading):
                 report(any(all(correct_rule_link(heading, labels[n, m], wk, prefix) for m in shown) for n in hits),
                        f'{tag}: the caption links the exact move label to its {prefix} instruction')
+            elif name == 'chapter-test':
+                answer_phase = re.search(r'<a id="a(\d+)-\d+"', body)
+                report(answer_phase and heading.startswith(answer_phase[1] + '.')
+                       and any(all(heading == labels[n, m] for m in shown) for n in hits),
+                       f'{tag}: the answer gives the full rule or step label for its phase and move')
             else:
                 caption = re.search(r'<figcaption>(.*?)</figcaption>', body, re.S)
                 names = set(re.findall(r'<(?:b|em)>([^<]+)</(?:b|em)>', caption[1])) if caption else set()
@@ -271,7 +296,7 @@ for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
         if not permitted:
             break
         expected.append((b.board_fen(), 'white', wm, labels[n, wm]))
-        name = labels[n, wm].split(' ', 1)[1]
+        name = labels[n, wm]
         report(node.comment.startswith(name + '.'), f'{ev} {moves}.{b.san(node.move)} names {name}')
         b.push(node.move)
         if not node.variations:
@@ -285,7 +310,7 @@ for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
             reply_node = edges[n][wm][reply]
             report(ans in edges[reply_node], '%s: variation %d...%s %s is permitted' % (ev, moves, reply, ans))
             if ans in edges[reply_node]:
-                name = labels[reply_node, ans].split(' ', 1)[1]
+                name = labels[reply_node, ans]
                 report(var.variations[0].comment.startswith(name + '.'),
                        f'{ev}: the variation after {moves}...{reply} names {name}')
         nxt_node = node.variations[0]

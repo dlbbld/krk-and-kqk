@@ -13,11 +13,21 @@ without a link; they are kept in
 
 ## Exact alignment for all three method books, 2026-12-04
 
-Daniel extended the quarter-board book’s structure to KRK half-board and KQK Knight Follow. For all three books, use the respective method’s complete definitions, its formal phase and rule identifiers, and its exact instructions in both the phase openings and the playing reference. The complete phase block, including its notes, precedes the first example. Explanations teach how to recognize and play the position. This supersedes the earlier book-only numbering and plain-language reference conventions. The method-specific phase structures and the books’ exercise numbers still apply.
+Daniel extended the quarter-board book’s structure to KRK half-board and KQK Knight Follow. For all three books, use the respective method’s complete definitions, its formal phase and rule identifiers, and its exact instructions in both the phase openings and the playing reference. The complete phase block, including its notes, precedes the first example. Explanations teach how to recognize and play the position. This supersedes the earlier book-only numbering and plain-language reference conventions.
 
 In the illustrated lessons, give each rule its own explanation or worked example before introducing the next rule. If the reader has already seen the manoeuvre, a brief explanation can point directly to the relevant boards. In quarter-board, rule 2.1 refers back to the two b2 examples with the rook already connected.
 
 Daniel adopted linked rule captions for the phase lessons and complete games in all three books. In each caption the number and exact name of White’s rule or manoeuvre step form one link. Daniel chose the destination according to how the reader uses the diagram. In a phase lesson the rule has already been quoted beside its explanation, so the caption links to that passage. A complete-game caption links to the corresponding rule or step in the playing reference. In the quarter-board preparation lesson, the first diagram links to **1.4 Prepare the connection** and the next links to the lesson for **1.3 Connect**. Boards that show Black’s reply or the position it leaves keep descriptive captions. See the [shared requirements](../../docs/methods/book/method-book-requirements.md#boards-games-and-exercises) and the [adaptation brief](../../docs/methods/book/README.md#adapting-half-board-and-knight-follow).
+
+### Daniel’s decisions on reading conventions, headings and practice
+
+1. The books may paraphrase **How to follow the instructions**. Its formal wording provides detail for independent review. Readers can learn the conventions in brief explanations where they need them. The definitions and playing procedure retain their exact wording.
+2. Daniel chose the indefinite article because several games attain the maximum length. The heading **A longest defence** follows the British spelling already used in the book. Use that spelling throughout the books.
+3. Reproduce phase titles literally, including the spelled-out phase number, punctuation and capitalization.
+4. Give each rule lesson its number and exact name. Orientation headings may group several rules. Give distinct cases short headings and teach them in formal order. For quarter-board 3.4, break opposition first, then move into opposition. For 4.R4, the king moves along the rank, diagonally, or onto the rook’s rank. Use the corresponding file wording for 4.F4.
+5. Give the rule or manoeuvre step number and its exact name in practice answers and the book’s PGN comments. This identifies moves such as **Rank mate** even when several rules use the same name.
+6. Practice follows the formal phases. Use the phase number followed by the exercise number in question and answer labels. In quarter-board the rare corner start taught under 1.1 belongs to phase one practice.
+7. Put “Check the rules in order. Play the first rule that gives a move, then follow its continuation.” in the illustrated **How this is organized** section so the reader encounters it before any phase can be skipped.
 
 ## Formal wording throughout the KRK quarter-board book, 2026-12-04
 

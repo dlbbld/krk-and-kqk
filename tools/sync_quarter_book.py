@@ -62,11 +62,12 @@ def excerpts(markdown):
     blocks = {"definitions": definitions, "asterisk": asterisk}
     playing = section(markdown, "## Playing instructions", "## Explanations")
     phases, corner = playing.split("\n### Rare corner start mate\n", 1)
-    items = re.split(r"(?m)^### Phase (\w+): [^\n]+\n", phases)
+    items = re.split(r"(?m)^### (Phase \w+: [^\n]+)\n", phases)
     title, _, introduction = items[0].strip().partition("\n\n")
     if title != "### How this is organized" or not introduction:
         raise ValueError("Expected the phase introduction before phase one")
-    if items[1::2] != list(PHASES):
+    phase_titles = items[1::2]
+    if [title.partition(":")[0] for title in phase_titles] != [f"Phase {word}" for word in PHASES]:
         raise ValueError("Expected the five phase headings from the quarter-board method")
     blocks["organization"] = introduction
     overviews = {}
@@ -82,7 +83,7 @@ def excerpts(markdown):
     second, note = second.split("\n\n**Note:** ", 1)
     blocks.update({"corner-intro": intro.strip(), "corner-file": first.strip(),
                    "corner-rank": second.strip(), "corner-note": "**Note:** " + note.strip()})
-    return blocks, overviews
+    return blocks, overviews, phase_titles
 
 
 def slug(text):
@@ -296,7 +297,7 @@ class QuotationLinks(HTMLParser):
 
 
 def synchronized(book, source_excerpts):
-    blocks, overviews = source_excerpts
+    blocks, overviews, phase_titles = source_excerpts
     front = {"definitions", "asterisk"}
     expected = {("front", key) for key in front}
     expected.update(("overview", key) for key in overviews)
@@ -324,6 +325,15 @@ def synchronized(book, source_excerpts):
         return match["open"] + content + match["close"]
 
     updated = BLOCK.sub(replace, book)
+    for number, (anchor, title) in enumerate(zip(PHASES.values(), phase_titles, strict=True), 1):
+        title = html.escape(title, quote=False)
+        for opening in (f'<h2 id="{anchor}">', f'<h3 id="guide-phase-{number}">', f'<li><a href="#{anchor}">'):
+            pattern = re.escape(opening) + r"[^<]*(?=<)"
+            updated, count = re.subn(pattern, lambda _: opening + title, updated)
+            if count != 1:
+                raise ValueError(f"Expected one phase title after {opening}")
+            if opening + title + "<" not in book:
+                stale.append(f"phase {number} title after {opening}")
     if len(found) != book.count("<!-- formal:") or len(found) != book.count("<!-- /formal -->"):
         raise ValueError("Unmatched or malformed formal block markers")
     missing = sorted(expected.difference(found))
