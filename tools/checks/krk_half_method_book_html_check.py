@@ -103,9 +103,7 @@ OLD = {(prefix + 'early-check', i): axis for prefix, axis in [('', 'rank'), ('fi
 PRACTICE_TOPICS = ('practice-corner', 'practice-build', 'practice-play')
 # Phase two practice is answered subsection by subsection: (heading, answers id, answers title).
 PRACTICE_BLOCKS = {'practice-play': [(name, 'practice-play-%s-answers' % key, name) for key, name in
-                                     (('select', 'Select rank or file'), ('rank', 'Rank play'), ('file', 'File play'))]}
-# A starting position whose question states the playing direction already chosen.
-CHOSEN_AT_START = {'start-rank': '2.R', 'start-file': '2.F'}
+                                     (('rank', 'Rank play'), ('file', 'File play'))]}
 PHASE_NUMBER = {topic: number for number, topic in enumerate(PRACTICE_TOPICS)}
 METHOD = Path(__file__).resolve().parents[2] / 'docs/methods/krk-half-board-method.md'
 PHASE_TITLES = ['Phase %s' % title for title in re.findall(r'(?m)^### Phase (\w+: .+)$', METHOD.read_text(encoding='utf-8'))]
@@ -478,7 +476,7 @@ def check_practice(html, graph):
         same = q.get('pos') == a.get('pos') and q.get('turn', 'white') == a.get('turn', 'white') == 'white'
         report(same, '%s: question and answer show the same position with White to move' % label)
         kind = a.get('state')
-        if kind not in KIND and kind != 'start' and kind not in CHOSEN_AT_START:
+        if kind not in KIND and kind != 'start':
             report(False, '%s: unknown answer state %r' % (label, kind))
             continue
         phase = int(label.split('.')[0])
@@ -487,19 +485,17 @@ def check_practice(html, graph):
         elif phase == 1:
             group, valid_state = 'build', kind in ('start', 'none')
         else:
-            group = 'select' if kind in ('start', 'choose', *CHOSEN_AT_START) else kind.split('-')[0]
+            group = 'select' if kind in ('start', 'choose') else kind.split('-')[0]
             valid_state = group in ('select', 'rank', 'file')
         report(valid_state, '%s: declared state %s belongs to phase %d' % (label, kind, phase))
         try:
             wk, rook, bk = a['pos'].split()
             position = board(wk, rook, bk)
-            node = find(graph, position, 'start' if kind in CHOSEN_AT_START else kind)
+            node = find(graph, position, kind)
         except (AssertionError, ValueError, KeyError, TypeError) as exc:
             report(False, '%s: invalid answer position or state (%s, %s): %s' % (label, a.get('pos'), kind, exc))
             continue
         allowed = graph['edges'][node]
-        if kind in CHOSEN_AT_START:     # only the moves of the stated direction
-            allowed = {m: r for m, r in allowed.items() if graph['labels'][node, m].startswith(CHOSEN_AT_START[kind])}
         arrows = (a.get('moves', '') + ' ' + a.get('alternatives', '')).split()
         arrows_match = sorted(arrows) == sorted(allowed)
         report(arrows_match,
@@ -546,7 +542,6 @@ def check_practice(html, graph):
     report(not overlaps, 'practice: questions showing another question after a White move and Black reply: %s' % sorted(overlaps))
     required = {
         'build': {'1.1', '1.2', '1.3', '1.4'},
-        'select': {'rank', 'file', 'file and rank'},
         'corner': {'0.%d(%d)' % (orientation, step) for orientation in (1, 2) for step in (1, 2, 3)},
     }
     for group, axis in (('rank', 'R'), ('file', 'F')):
