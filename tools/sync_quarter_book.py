@@ -18,7 +18,7 @@ PHASES = {"one": "connect", "two": "build", "three": "chapter-play",
           "four": "chapter-target", "five": "finish"}
 RULE_NUMBER = r"[1-5]\.[RF]?[1-9]\d*"
 BLOCK = re.compile(
-    r"(?P<open><!-- formal:(?P<view>front|lesson|reference) (?P<key>[^<>\r\n]+?) -->)"
+    r"(?P<open><!-- formal:(?P<view>front|overview|lesson|reference) (?P<key>[^<>\r\n]+?) -->)"
     r"(?P<body>.*?)(?P<close><!-- /formal -->)",
     re.DOTALL,
 )
@@ -146,6 +146,10 @@ class Renderer:
                 value = html.escape(label, quote=False)
             else:
                 value = self.text(label, used_terms, key)
+            if bold and self.view == "overview":
+                number = label.partition(" ")[0]
+                if re.fullmatch(RULE_NUMBER, number):
+                    value = f'<a href="#example-{slug(number)}">{value}</a>'
             result.append(f"<strong>{value}</strong>" if bold else value)
         return "".join(result)
 
@@ -239,8 +243,11 @@ class QuotationLinks(HTMLParser):
 def synchronized(book, blocks):
     front = {"definitions", "asterisk"}
     expected = {("front", key) for key in front}
+    expected.add(("overview", "phase-1"))
     expected.update((view, key) for view in ("lesson", "reference") for key in blocks.keys() - front)
-    renderers = {view: Renderer(blocks["definitions"], view) for view in ("front", "lesson", "reference")}
+    renderers = {view: Renderer(blocks["definitions"], view) for view in ("front", "overview", "lesson", "reference")}
+    rule_order = [key for key in blocks if re.fullmatch(RULE_NUMBER, key)]
+    phase_one_rules = "\n\n".join(blocks[key] for key in rule_order if key.startswith("1."))
     found = []
     stale = []
 
@@ -250,7 +257,8 @@ def synchronized(book, blocks):
             raise ValueError(f"Duplicate or unknown formal block: {view} {key}")
         found.append(pair)
         newline = "\r\n" if match["body"].startswith("\r\n") else "\n"
-        content = newline + renderers[view].render(blocks[key], key).replace("\n", newline) + newline
+        passage = phase_one_rules if view == "overview" else blocks[key]
+        content = newline + renderers[view].render(passage, key).replace("\n", newline) + newline
         if content != match["body"]:
             stale.append(f"{view} {key}")
         return match["open"] + content + match["close"]
@@ -263,7 +271,9 @@ def synchronized(book, blocks):
         raise ValueError("Missing formal blocks: " + ", ".join(f"{view} {key}" for view, key in missing))
     if [key for view, key in found if view == "reference"] != [key for key in blocks if key not in front]:
         raise ValueError("The collected playing instructions must follow the formal source order")
-    rule_order = [key for key in blocks if re.fullmatch(RULE_NUMBER, key)]
+    after_entry = found.index(("lesson", "phase-1-entry")) + 1
+    if found[after_entry:after_entry + 2] != [("overview", "phase-1"), ("lesson", "1.1")]:
+        raise ValueError("The phase one rule overview must follow the entry and precede the first illustrated rule")
     if [key for view, key in found if view == "lesson" and key in rule_order] != rule_order:
         raise ValueError("The illustrated rules must follow the formal rule order")
     links = QuotationLinks()

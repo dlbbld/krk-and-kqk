@@ -37,7 +37,7 @@ During the quarter-board read-through, Daniel asked for a short **How this is or
 
 End the phase introduction with **Tip · If you spot a mate**. Daniel wanted players to know they may take a mate in one or a forced mate in two they recognize. Following the method still guarantees mate and lets players concentrate on the current phase without searching for a quicker finish.
 
-In the KRK quarter-board book, the five phases organize the illustrated lessons. In the section-by-section review Daniel placed the rare corner start inside phase 1, under rule 1.1, after the phase entry and exit state. On a first reading the player may skip its examples and continue with 1.2. Rule 2.1 points back to the same manoeuvre. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
+In the KRK quarter-board book, the five phases organize the illustrated lessons. Daniel asked for the complete rules 1.1–1.4 together at the start of phase 1, after its entry and exit state, so the player sees the order of play before looking at an example. The lessons then explain each rule in order, starting with 1.1 Rare corner start. On a first reading the player may skip its examples and continue with 1.2. Rule 2.1 points back to the same manoeuvre. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
 
 ## Rank and file play in the half-board book, 2026-12-03
 

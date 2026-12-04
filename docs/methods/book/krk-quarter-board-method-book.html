@@ -216,8 +216,17 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <!-- /formal -->
 </div>
 <p>If our pieces are already <a href="#def-connected">connected</a>, go straight to <a href="#build">Phase 2 · Build a valid quarter cage</a>.</p>
+<p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
+<div class="method-excerpt">
+<!-- formal:overview phase-1 -->
+<p><strong><a href="#example-1-1">1.1 Rare corner start.</a></strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
+<p><strong><a href="#example-1-2">1.2 Connect with a valid quarter cage.</a></strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> so that there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
+<p><strong><a href="#example-1-3">1.3 Connect.</a></strong> If the rook can move to a square guarded by our king, do so - Then after any Black move, proceed to <a href="#build">phase two</a>.</p>
+<p><strong><a href="#example-1-4">1.4 Prepare the connection.</a></strong> Move the rook to our king's file or an adjacent file, or to our king's rank or an adjacent rank, to a square not <a href="#def-square-attacked-by-blacks-king">attacked by Black's king</a> - Then after any Black move, continue with <a href="#lesson-1-1">1.1</a>.</p>
+<!-- /formal -->
+</div>
 <section id="chapter-begin" aria-labelledby="rare-corner-start">
-<h3 id="rare-corner-start">Rare corner start</h3>
+<h3 id="example-1-1"><span id="rare-corner-start">1.1 Rare corner start</span></h3>
 <div class="method-excerpt">
 <!-- formal:lesson 1.1 -->
 <p id="lesson-1-1"><strong>1.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
@@ -332,7 +341,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <!-- /formal -->
 </div>
 </section>
-<h3 id="connect-with-cage">Connect with a valid quarter cage</h3>
+<h3 id="example-1-2"><span id="connect-with-cage">1.2 Connect with a valid quarter cage</span></h3>
 <div class="method-excerpt">
 <!-- formal:lesson 1.2 -->
 <p id="lesson-1-2"><strong>1.2 Connect with a valid quarter cage.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> so that there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
@@ -343,7 +352,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="a3 b5 c2" data-turn="white" data-corner="h1" data-moves="b5b4 b5b3" data-chosen="b5b4"><figcaption><b>Connect with a valid quarter cage</b><span class="notation">Rb4 or Rb3</span>Play Rb4. Our king guards the rook on b4, and the rook fences in Black’s king on c2. Rb3 also does both jobs.</figcaption></figure>
 <figure data-pos="a3 b4 c2" data-turn="black" data-corner="h1" id="rectangle"><figcaption><b>A valid quarter cage</b><span class="notation">After Rb4</span>Trace the rectangle from the rook on b4 to the corner h1, including the rook’s rank and file. Black’s king is inside, off both rook lines. Our king is outside the whole rectangle. A rectangle just two squares by two is too small. After Black replies, go to <a href="#chapter-play">Phase 3 · Reduce the quarter cage to one line</a>.</figcaption></figure>
 </div>
-<h3>Connect</h3>
+<h3 id="example-1-3">1.3 Connect</h3>
 <div class="method-excerpt">
 <!-- formal:lesson 1.3 -->
 <p id="lesson-1-3"><strong>1.3 Connect.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a>, do so - Then after any Black move, proceed to <a href="#build">phase two</a>.</p>
@@ -353,7 +362,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 <figure data-pos="d5 f6 e3" data-turn="white" data-moves="f6d6 f6c6 f6e6"><figcaption><b>Connect</b><span class="notation">Rd6</span>The rook can reach the king’s guard on rank 6, but none of the guarded destinations makes a valid cage. After Rd6 or Rc6 our king on d5 is inside the rectangle towards h1. Re6+ checks on Black’s file. Choose Rd6. After Black replies, look for a guarded cage build. Also permitted: Rc6, Re6+.</figcaption></figure>
 <figure data-pos="d5 d6 e3" data-turn="black" data-candidate="h1" data-example="king-inside"><figcaption><b>Our king is inside</b>After Rd6, look from the rook on d6 to h1. The dashed rectangle includes our king on d5, right on its d-file boundary. This rook move connects the pieces but leaves White without a valid cage.</figcaption></figure>
 </div>
-<h3>Prepare the connection</h3>
+<h3 id="example-1-4">1.4 Prepare the connection</h3>
 <div class="method-excerpt">
 <!-- formal:lesson 1.4 -->
 <p id="lesson-1-4"><strong>1.4 Prepare the connection.</strong> Move the rook to our king's file or an adjacent file, or to our king's rank or an adjacent rank, to a square not <a href="#def-square-attacked-by-blacks-king">attacked by Black's king</a> - Then after any Black move, continue with <a href="#lesson-1-1">1.1</a>.</p>
