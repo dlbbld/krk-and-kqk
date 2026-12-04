@@ -2,6 +2,12 @@
 
 ## Unreleased development work
 
+- Review exchange, 2026-12-04: removed 42 files of the review exchange whose
+  findings are fixed or carried by a permanent record under `decisions/`.
+  The exchange keeps the quarter-board method book review of 4 December with
+  its reply and two checkers, and the working document of open review
+  findings. `TASKS.md` states the two points that were still open in the
+  removed files. No method, controller or measurement changed.
 - Independent AI review, 2026-12-02: Daniel removed the separate high-level
   review procedure with its request and its packet command. There is one
   review again, called the independent AI review; the optional fourth stage
