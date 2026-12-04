@@ -52,19 +52,95 @@ def start_node(b):
     return next(n for n in by_fen[b.board_fen()] if nodes[n]['root'])
 
 
+FIGURE = re.compile(r'<figure ([^>]*)>(.*?)</figure>', re.S)
+RULE_LINK = re.compile(r'<a href="#([^"]+)">([^<>]+)</a>')
+RULE_CHAPTERS = {'connect', 'build', 'chapter-play', 'chapter-target', 'finish',
+                 'chapter-game', 'chapter-appendix', 'chapter-longest'}
+guide = re.search(r'<article\b[^>]*\bid="guide"[^>]*>(.*?)</article>', text, re.S)[1]
+guide_labels = dict(re.findall(r'<(?:p|li) id="([^"]+)"><strong>([^<>]+)\.</strong>', guide))
+
+
+def attributes(tag):
+    return dict(re.findall(r'data-([a-z]+)="([^"]*)"', tag))
+
+
+def caption_heading(body):
+    title = re.search(r'<figcaption>\s*<b>(.*?)</b>', body, re.S)
+    return title[1] if title else ''
+
+
+def correct_rule_link(heading, label, wk):
+    link = RULE_LINK.fullmatch(heading)
+    if not link or html.unescape(link[2]) != label:
+        return False
+    number, name = label.split(' ', 1)
+    rule, _, step = number.rstrip(')').partition('(')
+    target = 'guide-' + rule.lower().replace('.', '-')
+    if step and rule in ('1.1', '2.1'):
+        # The white king stays on the same edge throughout the manoeuvre.
+        orientation = 'file' if F(wk) in (0, 7) else 'rank'
+        action = {'Prepare rook waiting move': 'prepare', 'Rook waiting move': 'wait'}.get(name)
+        if not action:
+            action = 'direct' if step == '1' else 'mate'
+        target = f'guide-corner-{orientation}-{action}'
+    elif step:
+        actions = ('king', 'rook') if rule == '3.2' else ('wait', 'mate')
+        target += '-' + actions[int(step) - 1]
+    return link[1] == target and guide_labels.get(target) == (name if step else label)
+
+
+def corner_sequence_labels(chapter):
+    """Recover the initiating rule even when different histories reach the same board."""
+    expected = {}
+    for group in re.finditer(r'<div class="grid corner-sequence">(.*?)</div>', chapter, re.S):
+        figures = list(FIGURE.finditer(group[1]))
+        if len(figures) != 3:
+            report(False, 'a three-move rare corner example has three boards')
+            continue
+        position = board(attributes(figures[0][1])['pos'])
+        current = start_node(position)
+        for index, figure in enumerate(figures):
+            if len(edges[current]) != 1:
+                report(False, 'the rare corner example has a prescribed White move at every step')
+                break
+            move, replies = next(iter(edges[current].items()))
+            expected[group.start(1) + figure.start()] = labels[current, move]
+            displayed = board(attributes(figure[1])['pos']).board_fen()
+            before = position.board_fen()
+            position.push_uci(move)
+            if index == 2:
+                report(position.is_checkmate() and position.board_fen() == displayed,
+                       'the last rare corner board shows the prescribed mating move')
+                break
+            if not (before == displayed and len(replies) == 1):
+                report(False, 'the rare corner example follows the forced line from its starting board')
+                break
+            reply, current = next(iter(replies.items()))
+            position.push_uci(reply)
+    return expected
+
+
 print('source', source)
 print('== boards')
 white_boards = reply_boards = total = 0
-for sec in re.split(r'(?=<section[^>]*id=")', text):
-    name = re.search(r'id="([^"]+)"', sec[:200])
-    name = name.group(1) if name else '-'
-    for i, (fig, body) in enumerate(re.findall(r'<figure ([^>]*)>(.*?)</figure>', sec, re.S), 1):
-        a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', fig))
+for chapter in re.split(r'(?=<article\b)', text):
+    chapter_heading = re.match(r'<article\b[^>]*aria-labelledby="([^"]+)"', chapter)
+    name = chapter_heading[1] if chapter_heading else 'introduction'
+    corner_labels = corner_sequence_labels(chapter)
+    for i, figure in enumerate(FIGURE.finditer(chapter), 1):
+        a, body = attributes(figure[1]), figure[2]
         if 'pos' not in a:
             continue
         total += 1
         tag = '%s board %d (%s)' % (name, i, a['pos'])
         wk, rk, bk = (chess.parse_square(s) for s in a['pos'].split())
+        heading = caption_heading(body)
+        if figure.start() in corner_labels:
+            label = corner_labels[figure.start()]
+            report(correct_rule_link(heading, label, wk), f'{tag}: the illustrated corner sequence gives {label}')
+        elif name in RULE_CHAPTERS and not a.get('moves'):
+            report(bool(heading) and '<a ' not in heading and not re.match(r'\d+\.[RF]?\d+', heading),
+                   f'{tag}: the position has a descriptive heading')
         if a.get('moves'):
             b = board(a['pos'])
             shown = set(a['moves'].split())
@@ -76,10 +152,14 @@ for sec in re.split(r'(?=<section[^>]*id=")', text):
                 expected = a['rule']
                 hits = [n for n in hits if all(labels[n, m].split()[0] == expected for m in shown)]
                 report(bool(hits), f'{tag}: the illustrated moves follow rule {expected}')
-            caption = re.search(r'<figcaption>(.*?)</figcaption>', body, re.S)
-            names = set(re.findall(r'<(?:b|em)>([^<]+)</(?:b|em)>', caption[1])) if caption else set()
-            report(any(all(labels[n, m].split(' ', 1)[1] in names for m in shown) for n in hits),
-                   f'{tag}: the caption names the White move’s rule')
+            if name in RULE_CHAPTERS or RULE_LINK.fullmatch(heading):
+                report(any(all(correct_rule_link(heading, labels[n, m], wk) for m in shown) for n in hits),
+                       f'{tag}: the caption links the exact move label to its playing instruction')
+            else:
+                caption = re.search(r'<figcaption>(.*?)</figcaption>', body, re.S)
+                names = set(re.findall(r'<(?:b|em)>([^<]+)</(?:b|em)>', caption[1])) if caption else set()
+                report(any(all(labels[n, m].split(' ', 1)[1] in names for m in shown) for n in hits),
+                       f'{tag}: the caption names the White move’s rule')
         if a.get('replies'):
             b = board(a['pos'], white=False)
             reply_boards += 1
@@ -123,12 +203,11 @@ for sec in re.split(r'(?=<section[^>]*id=")', text):
 print('boards: %d; with White arrows: %d; with Black replies: %d' % (total, white_boards, reply_boards))
 
 
-def check_teaching_diagrams(chapter, game, event):
+def check_game_diagrams(chapter, expected, event):
     figures = []
-    for tag, body in re.findall(r'<figure ([^>]*)>(.*?)</figure>', chapter, re.S):
-        figure = dict(re.findall(r'data-([a-z]+)="([^"]*)"', tag))
-        title = re.search(r'<figcaption><b>([^<]+)</b>', body)
-        figure['title'] = html.unescape(title[1]) if title else ''
+    for tag, body in FIGURE.findall(chapter):
+        figure = attributes(tag)
+        figure['heading'] = caption_heading(body)
         figures.append(figure)
     if event == 'file finish':
         # The comparison beside the final board starts with Black already in the corner.
@@ -137,22 +216,19 @@ def check_teaching_diagrams(chapter, game, event):
                                    rule='5.F1', moves='b6a6', chosen='b6a6')
         report(all(comparison.get(key) == value for key, value in expected_comparison.items()),
                'file finish: the separate target cage shows direct mate from b6 with Black on a8')
-    expected = []
-    position = game.board()
-    for move_node in game.mainline():
-        move = move_node.move
-        if position.turn == chess.WHITE:
-            expected.append((position.board_fen(), 'white', move.uci(), move_node.comment))
-        position.push(move)
-    expected.append((position.board_fen(), 'mate', None, None))
-    report(len(figures) == len(expected), f'{event}: one board per White move followed by the final position')
-    for number, (figure, (fen, turn, chosen, comment)) in enumerate(zip(figures, expected), 1):
+    if 'longest' in event:
+        expected = expected[:1]
+        report(len(figures) == 1, f'{event}: the opening board illustrates the first move')
+    else:
+        report(len(figures) == len(expected), f'{event}: one board per White move followed by the final position')
+    for number, (figure, (fen, turn, chosen, label)) in enumerate(zip(figures, expected), 1):
         matches = (board(figure['pos']).board_fen() == fen and figure.get('turn') == turn
                    and figure.get('chosen') == chosen)
         if chosen:
             matches = matches and chosen in figure.get('moves', '').split()
-            report(comment.startswith(figure['title'] + '.'),
-                   f'{event}: board {number} and the PGN use the same rule name')
+            wk = chess.parse_square(figure['pos'].split()[0])
+            report(correct_rule_link(figure['heading'], label, wk),
+                   f'{event}: board {number} links to {label} on the played line')
         report(matches, f'{event}: board {number} matches the score and its played move')
 
 
@@ -164,9 +240,7 @@ for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
     start_value = nodes[n]['value']
     node = game
     ev = game.headers['Event'].split(' - ')[-1]
-    if ev in ('rank finish', 'file finish'):
-        chapter = text[text.rindex('<article ', 0, pre.start()):pre.start()]
-        check_teaching_diagrams(chapter, game, ev)
+    expected = []
     while node.variations:
         node = node.variations[0]
         wm = node.move.uci()
@@ -175,11 +249,13 @@ for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
         report(permitted, '%s %d.%s is permitted (%s)' % (ev, moves, b.san(node.move), labels.get((n, wm), '-')))
         if not permitted:
             break
+        expected.append((b.board_fen(), 'white', wm, labels[n, wm]))
         name = labels[n, wm].split(' ', 1)[1]
         report(node.comment.startswith(name + '.'), f'{ev} {moves}.{b.san(node.move)} names {name}')
         b.push(node.move)
         if not node.variations:
             report(b.is_checkmate(), '%s: ends in mate after %d White moves; the start is worth %d' % (ev, moves, start_value))
+            expected.append((b.board_fen(), 'mate', None, None))
             break
         best = max(nodes[t]['value'] for t in edges[n][wm].values() if t != '-')
         prev_n, prev_m = n, wm
@@ -198,6 +274,8 @@ for pre in re.finditer(r'<pre[^>]*>(.*?)</pre>', text, re.S):
         b.push(nxt_node.move)
         node = nxt_node
         n = n_next
+    chapter = text[text.rindex('<article ', 0, pre.start()):pre.start()]
+    check_game_diagrams(chapter, expected, ev)
     if 'longest' in ev:
         report(longest and moves == start_value == 36, 'longest defence: every Black reply keeps the longest continuation; 36 moves')
     else:

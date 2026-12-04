@@ -202,8 +202,8 @@ class Renderer:
                 anchor = ("king", "rook")[index]
             elif key in ("5.R2", "5.F2"):
                 anchor = ("wait", "mate")[index]
-            elif key in ("corner-file", "corner-rank") and len(items) == 3:
-                anchor = ("prepare", "wait", "mate")[index]
+            elif key in ("corner-file", "corner-rank"):
+                anchor = "direct" if len(items) == 1 else ("prepare", "wait", "mate")[index]
             attr = self.anchor(f"{slug(key)}-{anchor}") if anchor else ""
             yield f"  <li{attr}>{self.inline(item, key, used_terms)}</li>"
         yield f"</{tag}>"
