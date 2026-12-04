@@ -89,33 +89,44 @@ def correct_rule_link(heading, label, wk):
     return link[1] == target and guide_labels.get(target) == (name if step else label)
 
 
-def corner_sequence_labels(chapter):
-    """Recover the initiating rule even when different histories reach the same board."""
+def mating_sequence_labels(chapter):
+    """Follow the prescribed moves from the example's start, retaining method memory."""
     expected = {}
-    for group in re.finditer(r'<div class="grid corner-sequence">(.*?)</div>', chapter, re.S):
-        figures = list(FIGURE.finditer(group[1]))
-        if len(figures) != 3:
-            report(False, 'a three-move rare corner example has three boards')
+    groups = re.finditer(r'<div class="grid (corner|wait-mate)-sequence">(.*?)</div>', chapter, re.S)
+    for group in groups:
+        figures = list(FIGURE.finditer(group[2]))
+        show_reply = group[1] == 'wait-mate'
+        turns = ['white', 'black' if show_reply else 'white', 'mate']
+        if [attributes(fig[1]).get('turn') for fig in figures] != turns:
+            report(False, f'{group[1]}: expected the boards in {", ".join(turns)} order')
             continue
         position = board(attributes(figures[0][1])['pos'])
         current = start_node(position)
-        for index, figure in enumerate(figures):
+        white_steps = [figures[0], figures[2]] if show_reply else figures
+        for figure in white_steps:
             if len(edges[current]) != 1:
-                report(False, 'the rare corner example has a prescribed White move at every step')
+                report(False, f'{group[1]}: a single White move is prescribed at each step')
                 break
             move, replies = next(iter(edges[current].items()))
-            expected[group.start(1) + figure.start()] = labels[current, move]
+            expected[group.start(2) + figure.start()] = labels[current, move]
             displayed = board(attributes(figure[1])['pos']).board_fen()
             before = position.board_fen()
+            notation = position.san(chess.Move.from_uci(move))
             position.push_uci(move)
-            if index == 2:
-                report(position.is_checkmate() and position.board_fen() == displayed,
-                       'the last rare corner board shows the prescribed mating move')
+            if figure is figures[-1]:
+                report(position.is_checkmate() and position.board_fen() == displayed
+                       and f'<span class="notation">{notation}</span>' in figure[2],
+                       f'{group[1]}: the last board shows the prescribed {notation} and the resulting mate')
                 break
             if not (before == displayed and len(replies) == 1):
-                report(False, 'the rare corner example follows the forced line from its starting board')
+                report(False, f'{group[1]}: the waiting move follows the forced line from the starting board')
                 break
             reply, current = next(iter(replies.items()))
+            if show_reply:
+                reply_board = attributes(figures[1][1])
+                report(board(reply_board['pos']).board_fen() == position.board_fen()
+                       and reply_board.get('replies') == reply,
+                       f'{group[1]}: the middle board shows the forced reply to {notation}')
             position.push_uci(reply)
     return expected
 
@@ -126,7 +137,7 @@ white_boards = reply_boards = total = 0
 for chapter in re.split(r'(?=<article\b)', text):
     chapter_heading = re.match(r'<article\b[^>]*aria-labelledby="([^"]+)"', chapter)
     name = chapter_heading[1] if chapter_heading else 'introduction'
-    corner_labels = corner_sequence_labels(chapter)
+    sequence_labels = mating_sequence_labels(chapter)
     for i, figure in enumerate(FIGURE.finditer(chapter), 1):
         a, body = attributes(figure[1]), figure[2]
         if 'pos' not in a:
@@ -135,9 +146,9 @@ for chapter in re.split(r'(?=<article\b)', text):
         tag = '%s board %d (%s)' % (name, i, a['pos'])
         wk, rk, bk = (chess.parse_square(s) for s in a['pos'].split())
         heading = caption_heading(body)
-        if figure.start() in corner_labels:
-            label = corner_labels[figure.start()]
-            report(correct_rule_link(heading, label, wk), f'{tag}: the illustrated corner sequence gives {label}')
+        if figure.start() in sequence_labels:
+            label = sequence_labels[figure.start()]
+            report(correct_rule_link(heading, label, wk), f'{tag}: the illustrated manoeuvre gives {label}')
         elif name in RULE_CHAPTERS and not a.get('moves'):
             report(bool(heading) and '<a ' not in heading and not re.match(r'\d+\.[RF]?\d+', heading),
                    f'{tag}: the position has a descriptive heading')

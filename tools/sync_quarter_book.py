@@ -17,6 +17,7 @@ BOOK = METHODS / "book" / "krk-quarter-board-method-book.html"
 PHASES = {"one": "connect", "two": "build", "three": "chapter-play",
           "four": "chapter-target", "five": "finish"}
 RULE_NUMBER = r"[1-5]\.[RF]?[1-9]\d*"
+SHRINK_TARGET_RULES = ("3.2", "3.3")
 BLOCK = re.compile(
     r"(?P<open><!-- formal:(?P<view>front|overview|lesson|reference) (?P<key>[^<>\r\n]+?) -->)"
     r"(?P<body>.*?)(?P<close><!-- /formal -->)",
@@ -182,7 +183,9 @@ class Renderer:
             else:
                 anchor = ""
                 if not result and re.fullmatch(RULE_NUMBER, key):
-                    anchor = self.anchor(slug(key))
+                    # These lesson links land on the container, before its shared instruction.
+                    if self.view != "lesson" or key not in SHRINK_TARGET_RULES:
+                        anchor = self.anchor(slug(key))
                 if key == "definitions":
                     term = re.match(r"^\*\*([^*]+)\.\*\* ", paragraph)
                     if term:
@@ -298,6 +301,8 @@ def synchronized(book, source_excerpts):
     expected = {("front", key) for key in front}
     expected.update(("overview", key) for key in overviews)
     expected.update((view, key) for view in ("lesson", "reference") for key in blocks.keys() - front)
+    # In the lessons, this passage opens each of the two rules it applies to.
+    expected.remove(("lesson", "targets-check"))
     renderers = {view: Renderer(blocks["definitions"], view) for view in ("front", "overview", "lesson", "reference")}
     rule_order = [key for key in blocks if re.fullmatch(RULE_NUMBER, key)]
     found = []
@@ -310,6 +315,8 @@ def synchronized(book, source_excerpts):
         found.append(pair)
         newline = "\r\n" if match["body"].startswith("\r\n") else "\n"
         keys = overviews[key] if view == "overview" else [key]
+        if view == "lesson" and key in SHRINK_TARGET_RULES:
+            keys = ["targets-check", key]
         rendered = "\n".join(renderers[view].render(blocks[k], k) for k in keys)
         content = newline + rendered.replace("\n", newline) + newline
         if content != match["body"]:
