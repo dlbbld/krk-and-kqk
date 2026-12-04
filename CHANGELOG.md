@@ -2,6 +2,12 @@
 
 ## Unreleased development work
 
+- KRK quarter-board explanations, 2026-12-04: Daniel had the sentence
+  “Either piece may move” removed from the explanations of phases three and
+  four. Grok's review had pointed out that on a single turn only one piece
+  has a permitted move. The playing instructions are unchanged: the
+  instruction excerpt has the same SHA-256 as in both independent reviews
+  ([record](decisions/grok-krk-quarter-shared-2026-12-02.md#proposals-and-daniels-decision)).
 - Evidence scripts, 2026-12-04: two storing scripts of the Claude cloud
   review of 26 October checked that a private account e-mail address did not
   occur in the stored files, and so contained the address themselves. A

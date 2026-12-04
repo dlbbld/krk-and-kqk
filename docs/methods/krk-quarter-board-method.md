@@ -352,7 +352,7 @@ rook on d1 against Black's king on a2, 2.3 permits **1.Rd2+**. After
 
 ### Phase three: reduce the quarter cage to one line
 
-Either piece may move. This phase takes at most 30 White moves.
+This phase takes at most 30 White moves.
 
 In 3.2 our king reaches a shrink target on a quarter cage wall. The valid quarter
 cage temporarily disappears. After Black replies, the pending rook step
@@ -365,7 +365,7 @@ on **d5** instead, the same rule plays **Ke5**, taking the opposition.
 
 ### Phase four: build the target cage
 
-Either piece may move. This phase takes at most 12 White moves.
+This phase takes at most 12 White moves.
 
 With our king on c3 and rook on d2 against Black's king on c1, the quarter cage
 corner is a1. The rook's lock square is c2 and our king's is b3. **Rc2+**

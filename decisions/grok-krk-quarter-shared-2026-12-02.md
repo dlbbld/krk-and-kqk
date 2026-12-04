@@ -127,13 +127,17 @@ Grok names. In the fourth, the program permits both `Kc4` and `Kd5` under
 
 **Decision of 2 December 2026:** Daniel asked for all of Grok's comments on
 the companion to be taken up. The playing instructions are unchanged. Q2
-concerns the method document's explanations and stays open.
+concerns the method document's explanations and stayed open that day.
+
+**Decision of 4 December 2026:** Daniel had the sentence of Q2 removed from
+both phase explanations. The instruction excerpt is unchanged, with the same
+SHA-256 as above.
 
 | Proposal | Status |
 | --- | --- |
 | Playing instructions: state the empty and tied cases of the starred rules. | Not adopted; no such case occurs in play. |
 | Q1: game `b4`, move 2. | Done, in the words of game `b3`: "It is a one-rank quarter cage, so after Black replies phase three is skipped." |
-| Q2: "Either piece may move" in the method document. | Open. |
+| Q2: "Either piece may move" in the method document. | Done on 4 December: the sentence is removed from the explanations of phases three and four. |
 | Q3: "Black must move away" at move 11 of both main games. | Done: "Black's only legal reply leaves the shared file, which allows further shrinking. The king move is not a check." The file game says "shared rank". |
 | Q4: game `b4`, move 4. | Done: "Our king is now on the rook's rank. Move it diagonally to c3, the square that guards the rook and is outside the valid quarter cage." |
 | Q5: game `b4`, move 3, "shares neither rank". | Done: "Our king on d1 is on neither the lock square's rank nor the rook's rank, so it steps one square along the d-file to d2, onto the rook's rank." |
