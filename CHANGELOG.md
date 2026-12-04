@@ -2,6 +2,13 @@
 
 ## Unreleased development work
 
+- Licences, 2026-12-05: the software is licensed under GPL-3.0-only and the
+  written material under CC BY 4.0. The new `LICENSE` states the split and
+  names the chess-piece artwork by Colin M. L. Burnett, which keeps its own
+  licences; `LICENSES/GPL-3.0-only.txt` holds the GPL text. The package
+  declares the licence. No source file changed, so the runtime source
+  identity is the same
+  ([decision](decisions/development/project-decisions.md#licences-2026-12-05)).
 - KRK half-board explanations, 2026-12-05: Daniel had Grok's three points
   fixed. The preparation example ends with 2.Rh8 Kd2 and says that 3.Rh3 is
   then the 1.1 move. The tied 1.1 example is printed once, under one

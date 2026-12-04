@@ -16,6 +16,27 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## Licences, 2026-12-05
+
+Daniel chose two licences for the repository before release 1.0.0, on
+Codex's recommendation for the split.
+
+- **Software: GPL-3.0-only.** The Rust programs, the Python tools and
+  checkers, the tests and the Lean proofs.
+- **Written material: CC BY 4.0.** The paper, the method instructions, the
+  method books, the example games, the diagrams and the other documents. A
+  chess teacher may share or translate a chapter, also commercially, with
+  credit, a link to the licence and a note of any changes.
+- **Material by others keeps its own terms.** The chess pieces in the
+  diagrams are by Colin M. L. Burnett, from python-chess, under the GFDL,
+  BSD and GPL licences.
+
+The [licence notice](../../LICENSE) states the split, and the package
+declares `GPL-3.0-only`. The source files carry no licence header: a header
+would change the runtime source identity that the reviews and the pinned
+games cite. For a Zenodo deposit of the repository list both licences; for
+the paper alone, CC BY 4.0.
+
 ## Tips and the verification box in the method books, 2026-12-04
 
 Daniel decided that **The playing instructions** in each method book are the

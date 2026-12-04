@@ -11,3 +11,5 @@ Gemini and Grok independently reviewed the written instructions for playability 
 | KQK Knight Follow | [Instructions](docs/methods/kqk-knight-follow-method.md) | [Book](docs/methods/book/kqk-knight-follow-method-book.html) |
 
 Download a book and open the HTML file in a browser to work through its diagrams, games and exercises. The [paper](paper/paper.pdf) describes all three methods and how they were verified.
+
+The software is licensed under GPL-3.0-only and the written material under CC BY 4.0. See the [licence notice](LICENSE).

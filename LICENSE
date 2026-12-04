@@ -1,0 +1,58 @@
+Licences for this repository
+============================
+
+Copyright (C) 2026 Daniel Bächli
+
+This repository holds software and written material. They have different
+licences.
+
+
+1. Software: GPL-3.0-only
+-------------------------
+
+The Rust programs, the Python tools and checkers, the tests and the Lean
+proofs are free software. You can redistribute and modify them under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, version 3.
+
+They are distributed in the hope that they will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+Its text is in LICENSES/GPL-3.0-only.txt.
+
+This covers every program file in the repository: src/, tools/, tests/,
+proof/, paper/tools/, the build configuration, and the scripts written for
+this project under decisions/evidence/.
+
+
+2. Written material: CC BY 4.0
+------------------------------
+
+The paper, the method instructions, the method books, the example games, the
+diagrams and the other documents are licensed under the Creative Commons
+Attribution 4.0 International licence:
+
+    https://creativecommons.org/licenses/by/4.0/
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this material, also commercially, if you give credit
+to Daniel Bächli, link to the licence and say whether you changed anything.
+
+This covers paper/ apart from paper/tools/, docs/, the PDFs under output/,
+and the documents at the top level and under decisions/.
+
+
+3. Material by others
+---------------------
+
+The chess pieces in the diagrams of the method books and the paper are by
+Colin M. L. Burnett. They come from python-chess, which documents them as
+available under the GFDL, BSD and GPL licences. They keep those licences;
+the CC BY 4.0 licence above does not apply to them.
+
+Files under decisions/evidence/ that AI reviewers or their tools produced
+are kept as records of the reviews. The licences above apply to them only as
+far as the author holds rights in them.
+
+
+SPDX-License-Identifier: GPL-3.0-only AND CC-BY-4.0
