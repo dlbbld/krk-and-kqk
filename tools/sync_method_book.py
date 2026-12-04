@@ -322,10 +322,10 @@ class Renderer:
 
     def tip(self, title, body):
         if self.method.tip == "why":
-            return ('<aside class="why remember"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true">'
+            return ('<aside class="why tip"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true">'
                     f'<use href="#tip-compass"/></svg><p class="tip-title">{html.escape(title)}</p>'
                     f'<p>{body}</p></aside>')
-        return ('<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24">'
+        return ('<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24">'
                 f'<use href="#tip-compass"/></svg><div><b>{html.escape(title)}</b><p>{body}</p></div></aside>')
 
     def table(self, paragraph):

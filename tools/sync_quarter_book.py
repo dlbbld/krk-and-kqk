@@ -173,7 +173,7 @@ class Renderer:
             if key == "organization" and paragraph.startswith("**Tip · "):
                 title, body = paragraph[2:].split("**\n", 1)
                 result.append(
-                    '<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24">'
+                    '<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24">'
                     f'<use href="#tip-compass"/></svg><div><b>{html.escape(title)}</b>'
                     f'<p>{self.inline(body, key, used_terms)}</p></div></aside>'
                 )

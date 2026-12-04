@@ -22,7 +22,7 @@ figcaption {font-size:14px;line-height:1.42;margin-top:.35em}
 figcaption b {display:block;color:var(--teal);font-size:16px}
 .notation {display:block;font-size:13px;margin:.12em 0 .28em}.notation strong {color:var(--ink)}
 .note {display:flex;align-items:flex-start;gap:.75em;background:#fff5cf;border:1px solid #dfc670;border-radius:6px;padding: .75em 1em;margin:1em 0}
-.note svg {width:23px;flex:none}.note p {margin:.2em 0 0}
+.note > svg {width:8mm;height:8mm;flex:none}
 #quicker-mate {break-inside:avoid}
 #quicker-mate figure > svg {width:100%}
 ol {padding-left:1.6em} li {margin:.6em 0} li strong {color:var(--teal)}
@@ -55,7 +55,12 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .corner-examples .direct-mate figure {display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);align-items:start;gap:1.2rem}
 .board-note {min-width:0;break-inside:avoid}
 .board-note .note {margin:.5em 0 0}
+.note.tip {display:block;position:relative;break-inside:avoid;margin:4mm 0;padding:2.5mm 4mm 1mm 14.5mm;border-radius:2.5mm;background:#FFCC00;border-color:#deb885}
+.note.tip > svg {position:absolute;left:3.5mm;top:2.5mm}
+.note > div > b:first-child {display:block;margin:0 0 1.2mm;font:700 12px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#7a5600}
+.note p {margin:0 0 1.5mm;font-size:14px;line-height:1.4}
 .remember {background:#eef4f1;border-color:#b6cdc7}
+.note.remember > div > b:first-child {color:#195950}
 @media screen and (max-width:620px){#start,.chapter{padding:22px 17px 18px;margin:0 auto 8px}.grid{gap:1rem}h1{font-size:35px}h2{font-size:29px}.chapter h3{font-size:24px}}
 @media screen and (max-width:620px){.branches{grid-template-columns:1fr}}
 @media screen and (max-width:480px){.grid{grid-template-columns:1fr}figure{display:grid;grid-template-columns:minmax(108px,.9fr) minmax(0,1fr);align-items:start;gap:10px}figcaption{margin:0}}
@@ -76,7 +81,8 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .glossary-text h3 {font:600 1.1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
 .glossary-text p {margin:.4em 0}
 .glossary-text strong {color:var(--teal)}
-.method-excerpt {border-left:3px solid var(--teal);background:#f1f6f4;padding:.65em 1em;margin:.7em 0 1em}
+.glossary-text, .method-excerpt {background:#f1f6f4}
+.method-excerpt {border-left:3px solid var(--teal);padding:.65em 1em;margin:.7em 0 1em}
 .method-excerpt p {margin:0 0 .45em}
 .method-excerpt p:last-child {margin-bottom:0}
 .method-excerpt strong {color:var(--teal)}
@@ -86,7 +92,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .method-excerpt a[href^="#def-"] {text-decoration-style:dotted;text-underline-offset:.15em}
 .rule-example {align-items:start}
 @media print {
-  .method-excerpt {break-inside:avoid;background:white;border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
+  .method-excerpt {break-inside:avoid;border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
   .phase-overview {break-inside:auto}
   .phase-overview :is(p,ol,ul) {break-inside:avoid}
   .phase-overview :is(h4,h5,p:has(+ ol),p:has(+ ul)) {break-after:avoid}
@@ -130,9 +136,9 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KRK Quarter-Board Method Book</h1>
 <p class="lead">This book shows how to checkmate a lone king with your king and rook.</p>
-<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">KRK quarter-board method instructions</a>. A computer verified that following them leads to checkmate from every starting position the method covers. The book explains each step in detail with diagrams and examples. The rook’s rank and file divide the board into four regions, hence the name <em>quarter-board</em>.</p>
+<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">KRK quarter-board method instructions</a>. The book explains each step in detail with diagrams and examples. The rook’s rank and file divide the board into four regions, hence the name <em>quarter-board</em>.</p>
 <p>This book assumes you know the rules of chess. You play White and move first.</p>
-<p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
+<p><strong>First edition &middot; Version 1.0.0</strong><br>I used AI assistance to create and revise this method book. In a work of this size, small inaccuracies may remain in the explanations, diagrams or exercises. A computer checked the formal playing instructions from every starting position the method covers. Every permitted line ended in mate.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
 <p>Your rook closes two sides of a rectangle, and the board edges close the other two. Your king guards the rook as you shrink the cage until Black has just one rank or file left. Then bring your pieces closer until Black has only the corner and the square beside it. From there your king and rook can force mate.</p>
 <p>You can see the plan in the <a href="#chapter-game">complete example game</a> and then learn it one phase at a time.</p>
@@ -196,7 +202,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h3 class="method-key-title">Additional diagram markings</h3>
 <p>The two amber walls lie on the rook’s rank and file. Green rings mark the two squares where our king can help the rook shrink the cage. These are the <a href="#def-king-shrink-targets">king shrink targets</a>. Count the shortest route for a king on an empty board, including diagonal steps. The nearer target has a solid ring and the farther target a dashed ring. Equally near targets both have solid rings. Plum rings mark the lock squares for the <a href="#def-rook-cage-lock-square">rook</a> and <a href="#def-king-cage-lock-square">king</a> in the finish. On a mating board, amber shows the rook’s checking line and the squares our king guards.</p>
 <h3 id="reading-rules" class="method-key-title">Reading the rules</h3>
-<p>A green line in the margin marks a passage from the method instructions. Rule numbers give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In <a href="#lesson-3-2-king">3.2(1) King to shrink target</a>, (1) means the first step of the manoeuvre. In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games, it links to that move in <a href="#chapter-guide">The playing instructions</a>.</p>
+<p>A green line in the margin marks a passage from the method instructions. Rule numbers give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In <a href="#lesson-3-2-king">3.2(1) King to shrink target</a>, (1) means the first step of the manoeuvre. In a rare corner start mate label, A means the kings start on the same file and B means they start on the same rank. In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games, it links to that move in <a href="#chapter-guide">The playing instructions</a>.</p>
 <p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
 <div class="method-excerpt">
 <!-- formal:front asterisk -->
@@ -219,12 +225,10 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h2 id="how-this-is-organized">How this is organized</h2>
 <p>On a first reading, start with the <a href="#chapter-game">complete game from an unconnected rook to mate</a>. Watch the space around Black’s king get smaller until only two squares are left. Then come back to the phases below to learn how to find those moves yourself.</p>
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
-<div class="method-excerpt">
 <!-- formal:lesson organization -->
 <p>Start with phase 1. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
+<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
 <!-- /formal -->
-</div>
 </div>
 <h2 id="connect">Phase one: connect king and rook</h2>
 <div class="method-excerpt phase-overview">
@@ -247,6 +251,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p id="lesson-1-1"><strong>1.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
 <!-- /formal -->
 </div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate first?</b><p>Here the rook can give mate in one move or by a forced three-move manoeuvre. Handling this corner start separately keeps the rules for connecting the rook simple.</p></div></aside>
 <p id="entry">At the board, check 1.1 first in this phase. Only about 0.25% of legal starting positions begin with this mate, so on a first reading you can skip the examples and go straight to <a href="#connect-with-cage">1.2 Connect with a valid quarter cage</a>.</p>
 <h4 id="corner">Rare corner start mate</h4>
 <p>Our king stays still throughout the mate. <a href="#lesson-2-1">Rule 2.1</a> uses the same manoeuvre in phase 2.</p>
@@ -289,34 +294,34 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>Each example begins with our king on a3 and Black’s king on a1. Only the rook’s starting square changes.</p>
 <div class="corner-examples">
 <div>
-<h5>Three-move manoeuvre · Rook away from the edge (b5)</h5>
+<h5>Three-move manoeuvre · Rook away from the edge</h5>
 <div class="grid corner-sequence">
-<figure data-pos="a3 b5 a1" data-turn="white" data-control="a2 b4 b3 b2 b1" data-moves="b5c5"><figcaption><b><a href="#lesson-corner-file-prepare">1.1(1) Prepare rook waiting move</a></b><span class="notation">Rc5</span>From b5 the rook covers b1. Our king guards a2. Rc5 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
-<figure data-pos="a3 c5 b1" data-turn="white" data-control="a2 b2 c4 c3 c2 c1" data-moves="c5c6"><figcaption><b><a href="#lesson-corner-file-wait">1.1(2) Rook waiting move</a></b><span class="notation">Rc6</span>From c5 the rook has room to move one square farther from Black’s king. Rc6 keeps the c-file closed. Our king guards a2 and b2, so Black must return to a1.</figcaption></figure>
-<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">1.1(3) Rank mate</a></b><span class="notation">Rc1#</span>From c6, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
+<figure data-pos="a3 b5 a1" data-turn="white" data-control="a2 b4 b3 b2 b1" data-moves="b5c5"><figcaption><b><a href="#lesson-corner-file-prepare">1.1.A(1) Prepare rook waiting move</a></b><span class="notation">Rc5</span>From b5 the rook covers b1. Our king guards a2. Rc5 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
+<figure data-pos="a3 c5 b1" data-turn="white" data-control="a2 b2 c4 c3 c2 c1" data-moves="c5c6"><figcaption><b><a href="#lesson-corner-file-wait">1.1.A(2) Rook waiting move</a></b><span class="notation">Rc6</span>From c5 the rook has room to move one square farther from Black’s king. Rc6 keeps the c-file closed. Our king guards a2 and b2, so Black must return to a1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">1.1.A(3) Rank mate</a></b><span class="notation">Rc1#</span>From c6, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
 </div>
 </div>
 <div>
-<h5>Three-move manoeuvre · Rook at the edge (b8)</h5>
+<h5>Three-move manoeuvre · Rook at the edge</h5>
 <div class="grid corner-sequence">
-<figure data-pos="a3 b8 a1" data-turn="white" data-control="a2 b7 b6 b5 b4 b3 b2 b1" data-moves="b8c8"><figcaption><b><a href="#lesson-corner-file-prepare">1.1(1) Prepare rook waiting move</a></b><span class="notation">Rc8</span>Even from b8, the rook controls the b-file all the way down to b1. Our king guards a2. A quiet move along the same file, such as <strong>Rb4</strong>, would stalemate Black. Rc8 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
-<figure data-pos="a3 c8 b1" data-turn="white" data-control="a2 b2 c7 c6 c5 c4 c3 c2 c1" data-moves="c8c7"><figcaption><b><a href="#lesson-corner-file-wait">1.1(2) Rook waiting move</a></b><span class="notation">Rc7</span>From c8 the rook controls the c-file down to c1. Our king guards a2 and b2. The rook is already on the eighth rank, so it waits by moving one square inward to c7. Black must return to a1.</figcaption></figure>
-<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">1.1(3) Rank mate</a></b><span class="notation">Rc1#</span>From c7, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
+<figure data-pos="a3 b8 a1" data-turn="white" data-control="a2 b7 b6 b5 b4 b3 b2 b1" data-moves="b8c8"><figcaption><b><a href="#lesson-corner-file-prepare">1.1.A(1) Prepare rook waiting move</a></b><span class="notation">Rc8</span>Even from b8, the rook controls the b-file all the way down to b1. Our king guards a2. A quiet move along the same file, such as <strong>Rb4</strong>, would stalemate Black. Rc8 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
+<figure data-pos="a3 c8 b1" data-turn="white" data-control="a2 b2 c7 c6 c5 c4 c3 c2 c1" data-moves="c8c7"><figcaption><b><a href="#lesson-corner-file-wait">1.1.A(2) Rook waiting move</a></b><span class="notation">Rc7</span>From c8 the rook controls the c-file down to c1. Our king guards a2 and b2. The rook is already on the eighth rank, so it waits by moving one square inward to c7. Black must return to a1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">1.1.A(3) Rank mate</a></b><span class="notation">Rc1#</span>From c7, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
 </div>
 </div>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the rare corner start mate before connecting?</b>
 <p>Every connection from b5 or b8 (Rb2, Rb3 or Rb4) keeps b1 covered. Our king guards a2 and b2, so connecting would stalemate Black. Moving the rook to the c-file gives Black b1.</p></div></aside>
 <div class="connected-rook">
-<h5 id="corner-file-connected">Three-move manoeuvre · Rook already connected (b2)</h5>
+<h5 id="corner-file-connected">Three-move manoeuvre · Rook already connected</h5>
 <div class="grid corner-sequence">
-<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b><a href="#lesson-corner-file-prepare">2.1(1) Prepare rook waiting move</a></b><span class="notation">Rc2</span>Our king already guards b2, so this rare corner start mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kb3 would stalemate Black. Keep the king on a3 and play Rc2. Black can now leave a1 only for b1.</figcaption></figure>
-<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b><a href="#lesson-corner-file-wait">2.1(2) Rook waiting move</a></b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
-<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">2.1(3) Rank mate</a></b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
+<figure data-pos="a3 b2 a1" data-turn="white" data-corner="a1" data-moves="b2c2"><figcaption><b><a href="#lesson-corner-file-prepare">2.1.A(1) Prepare rook waiting move</a></b><span class="notation">Rc2</span>Our king already guards b2, so this rare corner start mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kb3 would stalemate Black. Keep the king on a3 and play Rc2. Black can now leave a1 only for b1.</figcaption></figure>
+<figure data-pos="a3 c2 b1" data-turn="white" data-corner="a1" data-moves="c2c3"><figcaption><b><a href="#lesson-corner-file-wait">2.1.A(2) Rook waiting move</a></b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">2.1.A(3) Rank mate</a></b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
 </div>
 </div>
 <div class="direct-mate">
 <h5>Mate in one</h5>
-<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><figcaption><b><a href="#lesson-corner-file-direct">1.1(1) Rank mate</a></b><span class="notation">Rd1#</span>The kings share the a-file. Here the rook starts on d5, beyond the neighbouring b-file. Go straight to Black’s rank.</figcaption></figure>
+<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><figcaption><b><a href="#lesson-corner-file-direct">1.1.A(1) Rank mate</a></b><span class="notation">Rd1#</span>The kings share the a-file. Here the rook starts on d5, beyond the neighbouring b-file. Go straight to Black’s rank.</figcaption></figure>
 <figure data-pos="a3 d1 a1" data-turn="mate" data-control="a1 b1 c1 e1 f1 g1 h1 a2 b2 b3 a4 b4" data-closed="a1 b1 a2 b2"><figcaption><b>The resulting mate</b><span class="notation">After Rd1#</span>The rook checks along rank 1 and covers b1. Our king guards a2 and b2.</figcaption></figure>
 </div>
 </div>
@@ -324,34 +329,34 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>Each example begins with our king on c1 and Black’s king on a1. Only the rook’s starting square changes.</p>
 <div class="corner-examples">
 <div>
-<h5>Three-move manoeuvre · Rook away from the edge (e2)</h5>
+<h5>Three-move manoeuvre · Rook away from the edge</h5>
 <div class="grid corner-sequence">
-<figure data-pos="c1 e2 a1" data-turn="white" data-control="b1 d2 c2 b2 a2" data-moves="e2e3"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1(1) Prepare rook waiting move</a></b><span class="notation">Re3</span>From e2 the rook covers a2. Our king guards b1. Re3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
-<figure data-pos="c1 e3 a2" data-turn="white" data-control="b1 b2 d3 c3 b3 a3" data-moves="e3f3"><figcaption><b><a href="#lesson-corner-rank-wait">1.1(2) Rook waiting move</a></b><span class="notation">Rf3</span>From e3 the rook has room to move one square farther from Black’s king. Rf3 keeps rank 3 closed. Our king guards b1 and b2, so Black must return to a1.</figcaption></figure>
-<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">1.1(3) File mate</a></b><span class="notation">Ra3#</span>From f3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
+<figure data-pos="c1 e2 a1" data-turn="white" data-control="b1 d2 c2 b2 a2" data-moves="e2e3"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1.B(1) Prepare rook waiting move</a></b><span class="notation">Re3</span>From e2 the rook covers a2. Our king guards b1. Re3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white" data-control="b1 b2 d3 c3 b3 a3" data-moves="e3f3"><figcaption><b><a href="#lesson-corner-rank-wait">1.1.B(2) Rook waiting move</a></b><span class="notation">Rf3</span>From e3 the rook has room to move one square farther from Black’s king. Rf3 keeps rank 3 closed. Our king guards b1 and b2, so Black must return to a1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">1.1.B(3) File mate</a></b><span class="notation">Ra3#</span>From f3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
 </div>
 </div>
 <div>
-<h5>Three-move manoeuvre · Rook at the edge (h2)</h5>
+<h5>Three-move manoeuvre · Rook at the edge</h5>
 <div class="grid corner-sequence">
-<figure data-pos="c1 h2 a1" data-turn="white" data-control="b1 g2 f2 e2 d2 c2 b2 a2" data-moves="h2h3"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1(1) Prepare rook waiting move</a></b><span class="notation">Rh3</span>Even from h2, the rook controls rank 2 all the way across to a2. Our king guards b1. A quiet move along the same rank, such as <strong>Rd2</strong>, would stalemate Black. Rh3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
-<figure data-pos="c1 h3 a2" data-turn="white" data-control="b1 b2 g3 f3 e3 d3 c3 b3 a3" data-moves="h3g3"><figcaption><b><a href="#lesson-corner-rank-wait">1.1(2) Rook waiting move</a></b><span class="notation">Rg3</span>From h3 the rook controls rank 3 across to a3. Our king guards b1 and b2. The rook is already on the h-file, so it waits by moving one square inward to g3. Black must return to a1.</figcaption></figure>
-<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">1.1(3) File mate</a></b><span class="notation">Ra3#</span>From g3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
+<figure data-pos="c1 h2 a1" data-turn="white" data-control="b1 g2 f2 e2 d2 c2 b2 a2" data-moves="h2h3"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1.B(1) Prepare rook waiting move</a></b><span class="notation">Rh3</span>Even from h2, the rook controls rank 2 all the way across to a2. Our king guards b1. A quiet move along the same rank, such as <strong>Rd2</strong>, would stalemate Black. Rh3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
+<figure data-pos="c1 h3 a2" data-turn="white" data-control="b1 b2 g3 f3 e3 d3 c3 b3 a3" data-moves="h3g3"><figcaption><b><a href="#lesson-corner-rank-wait">1.1.B(2) Rook waiting move</a></b><span class="notation">Rg3</span>From h3 the rook controls rank 3 across to a3. Our king guards b1 and b2. The rook is already on the h-file, so it waits by moving one square inward to g3. Black must return to a1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">1.1.B(3) File mate</a></b><span class="notation">Ra3#</span>From g3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
 </div>
 </div>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the rare corner start mate before connecting?</b>
 <p>Every connection from e2 or h2 (Rb2, Rc2 or Rd2) keeps a2 covered. Our king guards b1 and b2, so connecting would stalemate Black. Moving the rook to the third rank gives Black a2.</p></div></aside>
 <div class="connected-rook">
-<h5 id="corner-rank-connected">Three-move manoeuvre · Rook already connected (b2)</h5>
+<h5 id="corner-rank-connected">Three-move manoeuvre · Rook already connected</h5>
 <div class="grid corner-sequence">
-<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b><a href="#lesson-corner-rank-prepare">2.1(1) Prepare rook waiting move</a></b><span class="notation">Rb3</span>Our king already guards b2, so this rare corner start mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kc2 would stalemate Black. Keep the king on c1 and play Rb3. Black can now leave a1 only for a2.</figcaption></figure>
-<figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b><a href="#lesson-corner-rank-wait">2.1(2) Rook waiting move</a></b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
-<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">2.1(3) File mate</a></b><span class="notation">Ra3#</span>The rook has come across to Black’s file. The white king seals b1 and b2.</figcaption></figure>
+<figure data-pos="c1 b2 a1" data-turn="white" data-corner="a1" data-moves="b2b3"><figcaption><b><a href="#lesson-corner-rank-prepare">2.1.B(1) Prepare rook waiting move</a></b><span class="notation">Rb3</span>Our king already guards b2, so this rare corner start mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kc2 would stalemate Black. Keep the king on c1 and play Rb3. Black can now leave a1 only for a2.</figcaption></figure>
+<figure data-pos="c1 b3 a2" data-turn="white" data-corner="a1" data-moves="b3c3"><figcaption><b><a href="#lesson-corner-rank-wait">2.1.B(2) Rook waiting move</a></b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">2.1.B(3) File mate</a></b><span class="notation">Ra3#</span>The rook has come across to Black’s file. The white king seals b1 and b2.</figcaption></figure>
 </div>
 </div>
 <div class="direct-mate">
 <h5>Mate in one</h5>
-<figure data-pos="c1 e4 a1" data-turn="white" data-moves="e4a4"><figcaption><b><a href="#lesson-corner-rank-direct">1.1(1) File mate</a></b><span class="notation">Ra4#</span>The kings share rank 1. Here the rook starts on e4, beyond the neighbouring second rank. Go straight to Black’s file.</figcaption></figure>
+<figure data-pos="c1 e4 a1" data-turn="white" data-moves="e4a4"><figcaption><b><a href="#lesson-corner-rank-direct">1.1.B(1) File mate</a></b><span class="notation">Ra4#</span>The kings share rank 1. Here the rook starts on e4, beyond the neighbouring second rank. Go straight to Black’s file.</figcaption></figure>
 <figure data-pos="c1 a4 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a3 a5 a6 a7 a8" data-closed="a1 b1 a2 b2"><figcaption><b>The resulting mate</b><span class="notation">After Ra4#</span>The rook checks along the a-file and covers a2. Our king guards b1 and b2.</figcaption></figure>
 </div>
 </div>
@@ -391,7 +396,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h4>Rare corner start after …Ka1</h4>
 <div class="grid">
 <figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3" data-chosen="e3e2"><figcaption><b><a href="#lesson-1-4">1.4 Prepare the connection</a></b><span class="notation">1.Re2+ Ka1</span>Choose Re2+ from the four rook moves. After …Ka1, Black is in the corner. Our king on c1 faces it across b1.</figcaption></figure>
-<figure data-pos="c1 e2 a1" data-turn="white" data-moves="e2e3" data-rule="1.1(1)"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1(1) Prepare rook waiting move</a></b><span class="notation">2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#</span>We have reached <a href="#example-1-1">1.1 Rare corner start</a>. Play Re3 to give Black its only escape, a2. After …Ka2, wait with Rf3. Black must return to a1, and Ra3 gives mate.</figcaption></figure>
+<figure data-pos="c1 e2 a1" data-turn="white" data-moves="e2e3" data-rule="1.1.B(1)"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1.B(1) Prepare rook waiting move</a></b><span class="notation">2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#</span>We have reached <a href="#example-1-1">1.1 Rare corner start</a>. Play Re3 to give Black its only escape, a2. After …Ka2, wait with Rf3. Black must return to a1, and Ra3 gives mate.</figcaption></figure>
 </div>
 <aside class="note" id="quicker-mate"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div>
 <b>How it works · Why connect when Ra3 is mate?</b>
@@ -422,6 +427,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p id="lesson-2-1"><strong>2.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
 <!-- /formal -->
 </div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · The same corner mate</b><p>With the rook already connected, handling the <a href="#example-1-1">same corner mate</a> first keeps the cage-building rules simple.</p></div></aside>
 <p>In the two examples with our rook on b2, our king already guards the rook and Black is in the corner on a1. With our king on a3, the kings face each other along the a-file. <a href="#corner-file-connected">Start the rare corner start mate with Rc2.</a> With our king on c1, the kings face each other along rank 1. <a href="#corner-rank-connected">Start the rare corner start mate with Rb3.</a></p>
 <h3 id="example-2-2">2.2 Build a valid quarter cage</h3>
 <div class="method-excerpt">
@@ -858,12 +864,10 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h3>How this is organized</h3>
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
 <p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
-<div class="method-excerpt">
 <!-- formal:reference organization -->
 <p>Start with phase 1. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
+<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
 <!-- /formal -->
-</div>
 <h3 id="guide-phase-1">Phase one: connect king and rook</h3>
 <div class="method-excerpt">
 <!-- formal:reference phase-1-entry -->
@@ -1115,7 +1119,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p><strong>Note:</strong> In either three-move manoeuvre, Black has exactly one legal reply after the first move and exactly one after the second. No mating search is required.</p>
 <!-- /formal -->
 </div>
-<aside id="lose-your-place" class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move. Finish the rare corner start mate once you begin it. After the king steps onto a shrink target, complete the shrink with the rook. After the rook waits in the target cage, give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
+<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move. Finish the rare corner start mate once you begin it. After the king steps onto a shrink target, complete the shrink with the rook. After the rook waits in the target cage, give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
 <aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b>
 <p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">formal KRK quarter-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after the king steps onto a shrink target, the rook still owes the second move.</p>
 <p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
@@ -1279,8 +1283,8 @@ Ka7 19. Rc6 { 5.F2(1) Rook waiting move. } 19... Ka8 20. Ra6# { 5.F2(2) File mat
 </div>
 <details id="answers"><summary>Answers · The rare corner start mate</summary>
 <div class="grid">
-<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><b class="exercise-number"><a id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a></b><figcaption><b>1.1(1) Rank mate</b><span class="notation">Rd1#</span>Play Rd1#. Black’s king is in the corner and the kings face each other along the a-file, so <em>1.1 Rare corner start</em> applies. The rook stands away from the a- and b-files, so it mates at once along rank 1. The king on a3 covers a2 and b2.</figcaption></figure>
-<figure data-pos="h6 g1 h8" data-turn="white" data-moves="g1f1"><b class="exercise-number"><a id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a></b><figcaption><b>1.1(1) Prepare rook waiting move</b><span class="notation">1.Rf1 Kg8 2.Rf2 Kh8 3.Rf8#</span>Play Rf1. Black’s king is in the corner, the kings face each other along the h-file and the rook stands on the adjacent g-file, so <em>1.1 Rare corner start</em> first moves the rook to the f-file. Both Black replies are forced. After …Kg8, the rook is already on rank 1, so <em>1.1(2) Rook waiting move</em> takes it one square inward to f2. After …Kh8, <em>1.1(3) Rank mate</em> gives Rf8#.</figcaption></figure>
+<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><b class="exercise-number"><a id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a></b><figcaption><b>1.1.A(1) Rank mate</b><span class="notation">Rd1#</span>Play Rd1#. Black’s king is in the corner and the kings face each other along the a-file, so <em>1.1 Rare corner start</em> applies. The rook stands away from the a- and b-files, so it mates at once along rank 1. The king on a3 covers a2 and b2.</figcaption></figure>
+<figure data-pos="h6 g1 h8" data-turn="white" data-moves="g1f1"><b class="exercise-number"><a id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a></b><figcaption><b>1.1.A(1) Prepare rook waiting move</b><span class="notation">1.Rf1 Kg8 2.Rf2 Kh8 3.Rf8#</span>Play Rf1. Black’s king is in the corner, the kings face each other along the h-file and the rook stands on the adjacent g-file, so <em>1.1 Rare corner start</em> first moves the rook to the f-file. Both Black replies are forced. After …Kg8, the rook is already on rank 1, so <em>1.1.A(2) Rook waiting move</em> takes it one square inward to f2. After …Kh8, <em>1.1.A(3) Rank mate</em> gives Rf8#.</figcaption></figure>
 </div>
 </details>
 <h4>Connecting the pieces</h4>

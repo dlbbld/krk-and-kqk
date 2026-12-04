@@ -22,7 +22,7 @@ figcaption {font-size:14px;line-height:1.42;margin-top:.35em}
 figcaption b {display:block;color:var(--teal);font-size:16px}
 .notation {display:block;font-size:13px;margin:.12em 0 .28em}.notation strong {color:var(--ink)}
 .note {display:flex;align-items:flex-start;gap:.75em;background:#fff5cf;border:1px solid #dfc670;border-radius:6px;padding: .75em 1em;margin:1em 0}
-.note svg {width:23px;flex:none}.note p {margin:.2em 0 0}
+.note > svg {width:8mm;height:8mm;flex:none}
 ol {padding-left:1.6em} li {margin:.6em 0} li strong {color:var(--teal)}
 summary {cursor:pointer;font-weight:600}
 pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;background:#eef2e9;padding:1em;user-select:all}
@@ -39,7 +39,12 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .note figure {margin:.6em 0}
 .note figure > svg {width:100%}
 .note table {border-collapse:collapse;margin:.7em 0;font-size:14px}.note th,.note td {border-bottom:1px solid #dfc670;padding:.15em .9em .15em 0;text-align:right}.note th:first-child {text-align:left}
+.note.tip {display:block;position:relative;break-inside:avoid;margin:4mm 0;padding:2.5mm 4mm 1mm 14.5mm;border-radius:2.5mm;background:#FFCC00;border-color:#deb885}
+.note.tip > svg {position:absolute;left:3.5mm;top:2.5mm}
+.note > div > b:first-child {display:block;margin:0 0 1.2mm;font:700 12px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#7a5600}
+.note p {margin:0 0 1.5mm;font-size:14px;line-height:1.4}
 .remember {background:#eef4f1;border-color:#b6cdc7}
+.note.remember > div > b:first-child {color:#195950}
 @media screen and (max-width:620px){#start,.chapter{padding:22px 17px 18px;margin:0 auto 8px}.grid{gap:1rem}h1{font-size:35px}h2{font-size:29px}.chapter h3{font-size:24px}}
 @media screen and (max-width:620px){.branches{grid-template-columns:1fr}}
 @media screen and (max-width:480px){.grid{grid-template-columns:1fr}figure{display:grid;grid-template-columns:minmax(108px,.9fr) minmax(0,1fr);align-items:start;gap:10px}figcaption{margin:0}}
@@ -66,7 +71,7 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 .glossary-text p {margin:.4em 0}
 .glossary-text strong {color:var(--teal)}
 .glossary-text table {margin:.6em 0 .9em}
-.method-excerpt {border-left:3px solid var(--teal);background:#f1f6f4;padding:.65em 1em;margin:.7em 0 1em}
+.glossary-text, .method-excerpt {border-left:3px solid var(--teal);background:#f1f6f4;padding:.65em 1em;margin:.7em 0 1em}
 .method-excerpt p {margin:0 0 .45em}
 .method-excerpt p:last-child {margin-bottom:0}
 .method-excerpt strong {color:var(--teal)}
@@ -75,7 +80,8 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 .case > h4 {margin:0 0 .4em}
 @media print {
   .case {break-inside:avoid}
-  .method-excerpt {break-inside:avoid;background:white;border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
+  .glossary-text, .method-excerpt {border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
+  .method-excerpt {break-inside:avoid}
   .phase-overview {break-inside:auto}
   .phase-overview p {break-inside:avoid}
   .book-definitions h3 {break-after:avoid}
@@ -97,9 +103,9 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KQK Knight Follow Method Book</h1>
 <p class="lead">This book shows how to checkmate a lone king with your king and queen.</p>
-<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>. From every starting position the method covers, a computer tried every permitted move and every legal reply. Every line ended in mate. The diagrams, a complete game and practice positions show you how to use those steps at the board, one decision at a time. The queen follows Black’s king from a knight’s move away, hence the name <em>Knight Follow</em>.</p>
+<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>. The diagrams, a complete game and practice positions show you how to use those steps at the board, one decision at a time. The queen follows Black’s king from a knight’s move away, hence the name <em>Knight Follow</em>.</p>
 <p>This book assumes you know the rules of chess. You play White and move first.</p>
-<p>This is the first version. I used AI assistance both to create and to revise the explanations, diagrams and exercises. I may revise the book later or leave it as it stands.</p>
+<p><strong>First edition &middot; Version 1.0.0</strong><br>I used AI assistance to create and revise this method book. In a work of this size, small inaccuracies may remain in the explanations, diagrams or exercises. A computer checked the formal playing instructions from every starting position the method covers. Every permitted line ended in mate.</p>
 <h2 id="plan-overview" class="legend-title">Plan overview</h2>
 <p>Your queen fences in Black’s king, then follows it from a knight’s move away. The magic is where that chase ends. Black has just two squares left, a corner and the square beside it. Your queen stands still while your king comes up to help her give mate.</p>
 <p>You can learn the method one phase at a time.</p>
@@ -191,12 +197,10 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h2 id="how-this-is-organized">How this is organized</h2>
 <p>On a first reading, start with the <a href="#game">complete game from an open board to mate</a>. Watch the queen follow Black’s king from a knight’s move away until Black has only two squares left. Then see our king come up for the mate. Come back to the phases below to learn how to find those moves yourself.</p>
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
-<div class="method-excerpt">
 <!-- formal:lesson organization -->
 <p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
+<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
 <!-- /formal -->
-</div>
 </div>
 <h2 id="corner-mate">Phase zero: corner mate</h2>
 <div class="method-excerpt phase-overview">
@@ -206,6 +210,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p><strong><a href="#example-0-1">0.1 Corner mate.</a></strong> * Move the queen to that guarded square diagonally next to Black's king. This is mate.</p>
 <!-- /formal -->
 </div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why a phase for a mate in one?</b><p>A whole phase may seem like a lot for one queen move. Taking this corner mate at the start keeps the later instructions for building the cage simple.</p></div></aside>
 <p>At the start, look at Black’s king. If it stands in a corner, find the square diagonally next to it. If our king guards that square and the queen can move there, play the move. It is mate. In every other starting position, go on to <a href="#build">Phase one: build a valid quarter cage</a>.</p>
 <h3 id="example-0-1">0.1 Corner mate</h3>
 <div class="method-excerpt">
@@ -520,12 +525,10 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
 <p>Use the <a href="#definitions">definitions at the beginning of the book</a> to look up a term. The numbered links in the rules take you to their continuations. An asterisk marks an instruction with exactly one permitted move when it applies.</p>
 <h3>How this is organized</h3>
-<div class="method-excerpt">
 <!-- formal:reference organization -->
 <p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
+<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
 <!-- /formal -->
-</div>
 <h3 id="guide-phase-0">Phase zero: corner mate</h3>
 <div class="method-excerpt">
 <!-- formal:reference phase-0-entry -->
@@ -657,7 +660,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>After each king move and Black's reply, continue with <a href="#guide-4-1">4.1</a>.</p>
 <!-- /formal -->
 </div>
-<aside id="lose-your-place" class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Remember your phase, because the same board can give different moves during the chase and at the start of a game. If you lose your place, read the instructions from the beginning on your next turn. Restarting once can add at most one White move to the longest remaining game. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
+<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Remember your phase, because the same board can give different moves during the chase and at the start of a game. If you lose your place, read the instructions from the beginning on your next turn. Restarting once can add at most one White move to the longest remaining game. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
 <aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b><p>The written instructions tell you when the queen follows and when the king waits. During the chase in phase three, if no queen rule supplies a move, the king makes the prescribed waiting move, <a href="#guide-3-5">3.5 Keep the queen in place</a>. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">Read the formal Knight Follow instructions.</a></p><p>A program implements those instructions. It records both the board and the phase reached. Starting with a fresh fifty-move count, the computer followed every permitted White choice and every legal Black reply from every legal White-to-move start. Every continuation ended in mate. Separate comparisons checked the program’s move choices against the written procedure. <a href="https://github.com/dlbbld/krk-and-kqk/tree/1.0.0">Explore this project version.</a></p></div></aside>
 </article>
 <article class="chapter" aria-labelledby="game"><h2 id="game">A complete game from an open board to mate</h2>
@@ -699,7 +702,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 </article>
 <article class="chapter" aria-labelledby="test"><h2 id="test">Practice</h2>
 <p>In each position below, White is to move. Which move or moves does the method allow?</p>
-<aside class="note remember"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><div><b>Tip · Practise the chase on its own</b><p>To practise following, start with a valid cage and the queen already at knight distance, as in <a href="#q3-1">Q3.1</a>. In a game you can enter the chase there too, once you have checked for the opening corner mate and the target cage. When building a cage, you may also spot a queen move that builds it and reaches knight distance at once. Try the two choices in <a href="#q1-1">Q1.1</a>.</p></div></aside>
+<aside class="note tip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><div><b>Tip · Practise the chase on its own</b><p>To practise following, start with a valid cage and the queen already at knight distance, as in <a href="#q3-1">Q3.1</a>. In a game you can enter the chase there too, once you have checked for the opening corner mate and the target cage. When building a cage, you may also spot a queen move that builds it and reaches knight distance at once. Try the two choices in <a href="#q1-1">Q1.1</a>.</p></div></aside>
 <section id="practice-corner-mate"><h3>Phase zero: corner mate</h3>
 <h4>Questions</h4>
 <div class="grid">

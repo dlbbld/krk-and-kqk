@@ -28,6 +28,15 @@ for line in open(sys.argv[2]):
         labels[(p[1], p[3])] = p[6]
     elif p[0] == 'source':
         source = p[1]
+
+# The graph names the step. The book also gives the formal corner case.
+# White's king stays on the original edge through all three rook moves.
+for (node, move), label in labels.items():
+    if label.startswith(('1.1(', '2.1(')):
+        wk = chess.Board(nodes[node]['fen']).king(chess.WHITE)
+        case = 'A' if chess.square_file(wk) in (0, 7) else 'B'
+        labels[node, move] = label.replace('(', f'.{case}(', 1)
+
 with open(sys.argv[1], encoding='utf-8') as book:
     text = book.read()
 bad = 0
@@ -104,16 +113,15 @@ def check_practice_topics(chapter):
                    f'Q{number} and A{number} link to each other')
 
 
-def correct_rule_link(heading, label, wk, prefix):
+def correct_rule_link(heading, label, prefix):
     link = RULE_LINK.fullmatch(heading)
     if not link or html.unescape(link[2]) != label:
         return False
     number, name = label.split(' ', 1)
     rule, _, step = number.rstrip(')').partition('(')
     target = prefix + '-' + rule.lower().replace('.', '-')
-    if step and rule in ('1.1', '2.1'):
-        # The white king stays on the same edge throughout the manoeuvre.
-        orientation = 'file' if F(wk) in (0, 7) else 'rank'
+    if step and rule in ('1.1.A', '2.1.A', '1.1.B', '2.1.B'):
+        orientation = 'file' if rule.endswith('.A') else 'rank'
         action = {'Prepare rook waiting move': 'prepare', 'Rook waiting move': 'wait'}.get(name)
         if not action:
             action = 'direct' if step == '1' else 'mate'
@@ -186,7 +194,7 @@ for chapter in re.split(r'(?=<article\b)', text):
         heading = caption_heading(body)
         if figure.start() in sequence_labels:
             label = sequence_labels[figure.start()]
-            report(correct_rule_link(heading, label, wk, prefix), f'{tag}: the illustrated manoeuvre gives {label}')
+            report(correct_rule_link(heading, label, prefix), f'{tag}: the illustrated manoeuvre gives {label}')
         elif name in RULE_CHAPTERS and not a.get('moves'):
             report(bool(heading) and '<a ' not in heading and not re.match(r'\d+\.[RF]?\d+', heading),
                    f'{tag}: the position has a descriptive heading')
@@ -202,13 +210,18 @@ for chapter in re.split(r'(?=<article\b)', text):
                 hits = [n for n in hits if all(labels[n, m].split()[0] == expected for m in shown)]
                 report(bool(hits), f'{tag}: the illustrated moves follow rule {expected}')
             if name in RULE_CHAPTERS or RULE_LINK.fullmatch(heading):
-                report(any(all(correct_rule_link(heading, labels[n, m], wk, prefix) for m in shown) for n in hits),
+                report(any(all(correct_rule_link(heading, labels[n, m], prefix) for m in shown) for n in hits),
                        f'{tag}: the caption links the exact move label to its {prefix} instruction')
             elif name == 'chapter-test':
                 answer_phase = re.search(r'<a id="a(\d+)-\d+"', body)
                 report(answer_phase and heading.startswith(answer_phase[1] + '.')
                        and any(all(heading == labels[n, m] for m in shown) for n in hits),
                        f'{tag}: the answer gives the full rule or step label for its phase and move')
+                if heading.startswith(('1.1.', '2.1.')):
+                    case = 'A' if F(wk) in (0, 7) else 'B'
+                    cases = re.findall(r'\b[12]\.1(?:\.([AB]))?\(\d+\)', body)
+                    report(cases and all(c == case for c in cases),
+                           f'{tag}: every rare corner step in the answer gives case {case}')
             else:
                 caption = re.search(r'<figcaption>(.*?)</figcaption>', body, re.S)
                 names = set(re.findall(r'<(?:b|em)>([^<]+)</(?:b|em)>', caption[1])) if caption else set()
@@ -280,8 +293,7 @@ def check_game_diagrams(chapter, expected, event):
                    and figure.get('chosen') == chosen)
         if chosen:
             matches = matches and chosen in figure.get('moves', '').split()
-            wk = chess.parse_square(figure['pos'].split()[0])
-            report(correct_rule_link(figure['heading'], label, wk, 'guide'),
+            report(correct_rule_link(figure['heading'], label, 'guide'),
                    f'{event}: board {number} links to {label} on the played line')
         report(matches, f'{event}: board {number} matches the score and its played move')
 
