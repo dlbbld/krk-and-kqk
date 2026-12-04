@@ -17,6 +17,12 @@ Daniel chose **method book** as the name for the player’s book throughout the 
 
 The formal playing instructions supply the rule names for each method book. For example, the half-board rule for moving an attacked rook is called **Evade rook** in both rank play and file play. Use that name wherever the book identifies the rule, including in lesson headings, diagram captions, game annotations and practice answers. The accompanying explanation can describe what happens in that particular position. Formal rule identifiers such as 2.R3 belong in the technical method instructions. The books retain their own phase and step numbers for directing play and paired question and answer numbers for practice.
 
+## Phase names in the method books, 2026-12-04
+
+Daniel chose the formal phase titles as the names a player learns and recalls at the board. Use the same wording whenever a book names a phase, including in the contents, illustrated lessons and playing instructions. This applies equally to the short **Mate** title and the longer Knight Follow phase 3 title. Give the details in the lesson beneath the title.
+
+In the KRK quarter-board book, the five phases organize the illustrated lessons. The rare corner finish can be read separately at the start and applies during phases 1 and 2. The end of phase 3 shows the one-rank and one-file cages side by side. Finding the lock squares opens phase 4.
+
 ## Rank and file play in the half-board book, 2026-12-03
 
 Daniel placed the direction choice after both ways to build the cage. If the starting position already has a cage and the rare corner start does not apply, White chooses immediately. After a rook move builds a cage, White chooses after Black’s reply. The choice uses no move. Rank play and file play each get a complete illustrated chapter, with corresponding rules, positions and replies reflected across the a1–h8 diagonal. A player learning file play can stay in that chapter through the mating and waiting moves.
