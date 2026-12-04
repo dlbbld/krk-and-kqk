@@ -227,6 +227,11 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
 <p>Start with phase 1. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
+<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move. Finish the rare corner start mate once you begin it. After the king steps onto a shrink target, complete the shrink with the rook. After the rook waits in the target cage, give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b>
+<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">formal KRK quarter-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after the king steps onto a shrink target, the rook still owes the second move.</p>
+<p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
+<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/1.0.0">Explore this version of the project</a>.</p></div></aside>
 </div>
 <h2 id="connect">Phase one: connect king and rook</h2>
 <div class="method-excerpt phase-overview">
@@ -863,7 +868,6 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation. If it gives several moves, choose any one. When a rule sends you to a phase, read its entry condition to see whether to enter it or go on to the next phase. When it sends you to a named rule, skip the phase entry check and resume at that rule, even if it is in a later phase. Once you begin a manoeuvre, play its remaining moves in order, with a Black reply between each pair of White moves.</p>
 <p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
 <p>Start with phase 1. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
-<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>Each phase gives you one task to concentrate on. The method can take several moves even when you could mate at once. If you spot a mate in one or another forced mate, you can of course always leave the method and play it. Following the instructions guarantees checkmate without having to look for a quicker finish.</p></div></aside>
 <h3 id="guide-phase-1">Phase one: connect king and rook</h3>
 <div class="method-excerpt">
 <!-- formal:reference phase-1-entry -->
@@ -1115,11 +1119,6 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <p><strong>Note:</strong> In either three-move manoeuvre, Black has exactly one legal reply after the first move and exactly one after the second. No mating search is required.</p>
 <!-- /formal -->
 </div>
-<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move. Finish the rare corner start mate once you begin it. After the king steps onto a shrink target, complete the shrink with the rook. After the rook waits in the target cage, give mate. The fifty-move count continues, and earlier positions still count towards repetition.</p></div></aside>
-<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b>
-<p>The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">formal KRK quarter-board instructions</a> specify which moves White may choose and when to continue a manoeuvre. For example, after the king steps onto a shrink target, the rook still owes the second move.</p>
-<p>A program implements those instructions. Starting from every legal position with White to move and the fifty-move count at zero, the computer checked every permitted White move and every legal Black reply. It kept track of any move still due. Every continuation ended in checkmate. Separate checks compared the program’s choices with the written procedure.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/tree/1.0.0">Explore this version of the project</a>.</p></div></aside>
 </article>
 <article class="chapter" aria-labelledby="chapter-game">
 <h2 id="chapter-game">A complete game from an unconnected rook to mate</h2>

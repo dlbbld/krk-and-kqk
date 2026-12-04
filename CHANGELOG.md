@@ -2,6 +2,13 @@
 
 ## Unreleased development work
 
+- Method books, 2026-12-04: the playing instructions of each book hold the
+  playing instructions alone. **Tip · If you spot a mate** stands once, in
+  the illustrated **How this is organized** section, followed there by
+  **Tip · If you miss a step** and **How it works · How do we know the method
+  gives mate?**, which no longer close the playing instructions. All three
+  books; no playing instruction changed
+  ([decision](decisions/development/project-decisions.md#tips-and-the-verification-box-in-the-method-books-2026-12-04)).
 - Dated checker removed, 2026-12-04: `tools/checks/article_wording_check.py`
   belonged to the wording refinements of 16 November. It last passed at
   commit `df98729e`; three wording changes adopted from 28 to 30 November
