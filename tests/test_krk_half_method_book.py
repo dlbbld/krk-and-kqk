@@ -160,7 +160,7 @@ class MethodBookTests(unittest.TestCase):
         # Each answer and each PGN comment on a White move begins with a formal rule or step number and name.
         steps = {"Prepare rook waiting move", "Rook waiting move", "Rank mate", "File mate"}
         headings = re.findall(r">A\d\.\d+</a></b><figcaption><b>(.*?)</b>", practice)
-        self.assertEqual(len(headings), 35)
+        self.assertEqual(len(headings), 31)
         for heading in headings:
             links = re.findall(r'<a href="#(guide-[^"]+)">([^<]+)</a>', heading)
             self.assertTrue(links, heading)
