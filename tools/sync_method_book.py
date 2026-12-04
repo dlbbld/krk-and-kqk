@@ -60,7 +60,6 @@ HALF = Method(
     manoeuvres={"Trap mate in rank play (2.R5)": "trap-rank", "Trap mate in file play (2.F5)": "trap-file"},
     steps={"0.1": ("prepare", "wait", "mate"), "0.2": ("prepare", "wait", "mate"),
            "trap-rank": ("wait", "mate"), "trap-file": ("wait", "mate")},
-    tip="why",
     appendices={"rank": ("2.R", "trap-rank"), "file": ("2.F", "trap-file")},
     # A manoeuvre belongs to the lesson of the rule that calls it.
     manoeuvre_rules={"trap-rank": "2.R5", "trap-file": "2.F5"},
@@ -78,7 +77,6 @@ KNIGHT_FOLLOW = Method(
              "our king guards": "square guarded by our king"},
     manoeuvres={},
     steps={},
-    tip="note",
     lesson_order=lambda rules: list(rules),
     appendices={},
     manoeuvre_rules={},
@@ -148,11 +146,7 @@ class Source:
         expected_phase = 0
         for heading, body in zip(parts[1::2], parts[2::2]):
             phase = re.fullmatch(r"Phase (\w+): .+", heading)
-            if heading == "How this is organized":
-                if self.phases:
-                    raise ValueError("The phase introduction must precede phase zero")
-                self.add("organization", body.strip())
-            elif phase:
+            if phase:
                 number = NUMBERS.index(phase[1])
                 if number != expected_phase:
                     raise ValueError(f"Expected phase {NUMBERS[expected_phase]}, found {heading}")
@@ -191,7 +185,7 @@ class Source:
         """Rules, notes, closing directions, sub-procedures and manoeuvres quoted beside lessons."""
         keys = []
         for key in self.playing_keys():
-            if key == "organization" or key.endswith("-entry") or self.is_heading(key):
+            if key.endswith("-entry") or self.is_heading(key):
                 continue
             keys.append(key)
         return keys
@@ -296,10 +290,7 @@ class Renderer:
             result.append(f"<h{level}{attribute}>{html.escape(heading)}</h{level}>")
         for paragraph in passage.split("\n\n"):
             paragraph = paragraph.strip()
-            if key == "organization" and paragraph.startswith("**Tip · "):
-                title, body = paragraph[2:].split("**\n", 1)
-                result.append(self.tip(title, self.inline(body, used_terms)))
-            elif paragraph.startswith("### "):
+            if paragraph.startswith("### "):
                 result.append(f"<h3>{html.escape(paragraph[4:])}</h3>")
             elif paragraph.startswith("#### "):
                 if self.view == "lesson":
@@ -319,14 +310,6 @@ class Renderer:
                         anchor = f' id="def-{slug(term[1].partition(" (")[0])}"'
                 result.append(f"<p{anchor}>{self.inline(paragraph, used_terms)}</p>")
         return "\n".join(result)
-
-    def tip(self, title, body):
-        if self.method.tip == "why":
-            return ('<aside class="why tip"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true">'
-                    f'<use href="#tip-compass"/></svg><p class="tip-title">{html.escape(title)}</p>'
-                    f'<p>{body}</p></aside>')
-        return ('<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24">'
-                f'<use href="#tip-compass"/></svg><div><b>{html.escape(title)}</b><p>{body}</p></div></aside>')
 
     def table(self, paragraph):
         rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
@@ -437,7 +420,7 @@ def check_structure(source, reading):
 
     for index, marker in enumerate(lessons):
         key = marker.split(" ", 1)[1]
-        if key == "organization" or attached(key) or key in source.headings:
+        if attached(key) or key in source.headings:
             continue
         following = [item for item in lessons[index + 1:] if not attached(item.split(" ", 1)[1])]
         start = order.index(marker) + 1
@@ -476,7 +459,6 @@ def synchronized(book, source):
     expected = {("front", key) for key in FRONT}
     expected |= {("overview", f"phase-{number}") for number in source.phases}
     expected |= {("lesson", key) for key in source.lesson_keys()}
-    expected.add(("lesson", "organization"))
     expected |= {("reference", key) for key in source.playing_keys()}
     for side in method.appendices:
         expected |= {(f"appendix-{side}", key) for key in source.appendix_keys(side)}

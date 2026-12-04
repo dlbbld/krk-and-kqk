@@ -32,7 +32,7 @@ python tools/sync_quarter_book.py --write
 python tools/sync_quarter_book.py --check
 ```
 
-Edit the explanations and captions directly in the HTML.
+Edit the explanations and captions directly in the HTML. In all three books, both copies of **How this is organized**, including **Tip · If you spot a mate**, are book prose. Edit them directly in the illustrated lessons and in the playing reference.
 
 ## Keep the half-board and Knight Follow quotations in sync
 
