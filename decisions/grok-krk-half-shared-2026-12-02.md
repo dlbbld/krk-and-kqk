@@ -153,15 +153,19 @@ and `a1h1` under 1.4 from Grok's corner example Kc2, Ra1 against Kb4.
 
 **Decision of 2 December 2026:** Daniel asked for all of Grok's comments on
 the companion to be taken up. The playing instructions are unchanged. The
-points on the method document's explanations, E1 to E3, are not part of this
-decision and stay open.
+points on the method document's explanations, E1 to E3, were not part of this
+decision and stayed open that day.
+
+**Decision of 5 December 2026:** Daniel had all three points on the
+explanations fixed. The instruction excerpt is unchanged, with the same
+SHA-256 as above.
 
 | Proposal | Status |
 | --- | --- |
 | Playing instructions: findings A to D ask that the sentences of phase two be limited to boards that still have the cage of the chosen direction, and that GH1 and GH2 be stated. | Not adopted. Daniel declined GH1 and GH2 on 30 November; none of the cited states is reached. |
-| E1: end the preparation line at Rh3; Rc8 and Rh8 resume at 1.1, Rh3 is the 1.1 move and proceeds to phase two. | Open. |
-| E2: one shared heading for the tied 1.1 example. | Open. |
-| E3: name phase zero in the informal plan. | Open. |
+| E1: end the preparation line at Rh3; Rc8 and Rh8 resume at 1.1, Rh3 is the 1.1 move and proceeds to phase two. | Done on 5 December: the preparation ends with 2.Rh8 Kd2, and the text says that 3.Rh3 is then the 1.1 move. |
+| E2: one shared heading for the tied 1.1 example. | Done on 5 December: one example, “1.1: choose the smallest rank cage or the smallest file cage”. Both example games stay. |
+| E3: name phase zero in the informal plan. | Done on 5 December: a note under the plan names the rare corner start. |
 | C4, C6: mating line and orange king. | Done. All seven mating diagrams shade the mating line. The legend now reads: "Pale squares show the mating line, and the square of Black's king is light orange." |
 | C5: caption of the second overview. | Done, with Grok's sentence: "After 5...Kc6 the rank cage has depth four. The refusal 5...Ka4 mates on move 7." |
 | C7: "Build a fence. Keep it." | Done: "Build a fence, then move it closer. Drive Black to the edge." |

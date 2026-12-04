@@ -23,6 +23,9 @@ Playing instructions.
 1. Build a half cage.
 2. Shrink it until mate.
 
+**Note:** One rare corner start comes before this plan. There the rook mates
+in three moves.
+
 ## Definitions
 
 ### Distances and squares
@@ -296,7 +299,8 @@ rook on rank 7 confining Black to rank 8 gives a rank cage of depth two.
 An attacked square can serve for 1.1 when our king guards it. In 1.2 the
 destination must be unattacked. With our king on c4 and rook on c5 against
 Black's king on b2, our king blocks Rc3. One permitted preparation is
-**1.Rc8 Kc1 2.Rh8 Kd2 3.Rh3**. After each preparation, play resumes at 1.1.
+**1.Rc8 Kc1 2.Rh8 Kd2**. After each preparation, play resumes at 1.1, and
+**3.Rh3** is then the 1.1 move.
 
 ### Phase two: shrink the half cage and mate
 
@@ -460,15 +464,7 @@ White king C1, White rook F2, Black king A1.
 
 White plays **1.Rf3 Ka2 2.Rg3 Ka1 3.Ra3#**.
 
-**Example — 1.1: choose the smallest rank cage**
-
-White king C4, White rook D1, Black king A6.
-
-[FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"].
-
-White may play **Rb1** or **Rd5**.
-
-**Example — 1.1: choose the smallest file cage**
+**Example — 1.1: choose the smallest rank cage or the smallest file cage**
 
 White king C4, White rook D1, Black king A6.
 

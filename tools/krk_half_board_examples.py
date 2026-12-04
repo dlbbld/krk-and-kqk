@@ -23,8 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BIN = Path(os.environ.get('METHOD_BINARY_DIR', ROOT / 'target/release')) / ('krk_multi.exe' if os.name == 'nt' else 'krk_multi')
 
 
-def example(key, title, position, hold=0, first=None, note=''):
-    return dict(id=key, title=title, fen=position+' w - - 0 1', hold=hold,
+def example(key, title, position, hold=0, first=None, note='', heading=None):
+    """heading: the document heading this example is printed under, when it shares one with another example."""
+    return dict(id=key, title=title, heading=heading, fen=position+' w - - 0 1', hold=hold,
                 first=first, note=note)
 
 
@@ -46,6 +47,9 @@ def transpose(spec):
     return result
 
 
+B1_TIED = 'B1: choose the smallest rank cage or the smallest file cage'
+
+
 def specifications():
     q = example('z1-rank', 'Z1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f3', note="Step 1 moves the rook along its file, one square further from the kings' rank.")
     file_q = transpose(q)
@@ -54,8 +58,9 @@ def specifications():
     file_q['note'] = "Step 1 moves the rook along its rank, one square further from the kings' file."
     out = [q, file_q]
     out += [
-        example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
-        example('b1-file', 'B1: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', note='This is the other permitted B1 choice from the preceding starting position. B1 does not require comparing the two depths to choose the smaller axis.'),
+        # The two B1 games start from one position, so the method document prints them as one example.
+        example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', heading=B1_TIED, note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
+        example('b1-file', 'B1: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', heading=B1_TIED, note='This is the other permitted B1 choice from the preceding starting position. B1 does not require comparing the two depths to choose the smaller axis.'),
         example('b1-protected', 'B1: an attacked but guarded half cage square', '8/8/8/8/8/8/3k4/1K5R', first='h1c1', note='The rook arrives on a square attacked by the black king, but our king guards it. B1 permits this because the rook cannot be captured.'),
         example('b2', 'B2: reach the edge', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is still in the interior. The first move illustrates one of the permitted choices.'),
         example('b3-edge', 'B3: from the edge to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on the edge, but it cannot make a cage. Choose a reachable corner where the black king does not attack the rook.'),
@@ -84,6 +89,8 @@ def specifications():
                             "rook's file between them, and our king is on rank 3 with Black on rank 1.")
     for spec in specs:
         spec['title'] = translate(spec['title'], 'krk-half')
+        if spec['heading']:
+            spec['heading'] = translate(spec['heading'], 'krk-half')
         spec['note'] = translate(spec['note'], 'krk-half')
     return specs
 
@@ -333,7 +340,7 @@ def check_published(result, folder, document):
         path=folder/(s['id']+'.pgn')
         if path.read_text(encoding='utf-8').strip()!=s['pgn'].strip():
             raise SystemExit(f'Stale or altered example: {path.name}')
-        heading=f"**Example — {s['title']}**\n"
+        heading=f"**Example — {s['heading'] or s['title']}**\n"
         if text.count(heading)!=1:
             raise SystemExit(f'Missing or duplicated example heading: {s["id"]}')
         section=re.split(r'\n(?:#{1,6} |\*\*Example — )',text.split(heading,1)[1],maxsplit=1)[0]

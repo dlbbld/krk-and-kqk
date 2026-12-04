@@ -2,7 +2,6 @@
 
 ## Article candidate
 
-- [ ] Decide the three points on the explanations of the KRK half-board method document from [Grok’s review](decisions/grok-krk-half-shared-2026-12-02.md): the sentence “After each preparation, play resumes at 1.1”, the duplicated 1.1 example and phase zero in the plan of play. Grok reproduced the method from the same instruction excerpt that [Gemini reviewed at 3323d740](decisions/gemini-krk-half-instruction-first-2026-12-01.md), with complete equivalence on all 175,168 starts. Its comments on the companion are taken up; the playing instructions are unchanged.
 - [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md).
 - [ ] Check one count in the [proof notes](proof/README.md). The Knight Follow comparison section says the same script compares 313,336 pairs on the half-board files. The half-board table in the same document gives 313,984, and Codex’s review of 30 November found that both comparison scripts give 313,984 with 1,405,240 edges.
 - [ ] Finish the bibliography checks against the original publications, including the ICGA Journal page range. Check precedents before claiming historical priority for systematic use of the mate trap.

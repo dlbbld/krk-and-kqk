@@ -2,6 +2,14 @@
 
 ## Unreleased development work
 
+- KRK half-board explanations, 2026-12-05: Daniel had Grok's three points
+  fixed. The preparation example ends with 2.Rh8 Kd2 and says that 3.Rh3 is
+  then the 1.1 move. The tied 1.1 example is printed once, under one
+  heading; both example games stay, and the example generator lets two
+  games share a heading. A note under the plan of play names the rare corner
+  start. The playing instructions are unchanged: the instruction excerpt has
+  the same SHA-256 as in both independent reviews
+  ([record](decisions/grok-krk-half-shared-2026-12-02.md#proposals-and-daniels-decision)).
 - Paper files, 2026-12-04: the paper's source is `paper/paper.tex` (until
   now `main.tex`) and its compiled PDF is committed beside it as
   `paper/paper.pdf`. The copy `output/pdf/paper-draft.pdf` is removed, and
