@@ -2,6 +2,10 @@
 
 ## Unreleased development work
 
+- Paper files, 2026-12-04: the paper's source is `paper/paper.tex` (until
+  now `main.tex`) and its compiled PDF is committed beside it as
+  `paper/paper.pdf`. The copy `output/pdf/paper-draft.pdf` is removed, and
+  the front page links to the new place. The text of the paper is unchanged.
 - Method books, 2026-12-04: the playing instructions of each book hold the
   playing instructions alone. **Tip · If you spot a mate** stands once, in
   the illustrated **How this is organized** section, followed there by

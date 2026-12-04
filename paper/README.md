@@ -30,7 +30,8 @@ in moves. Prescribed early mates remain part of the methods.
 
 | File | Content |
 | --- | --- |
-| `main.tex` | The paper. `\todo{...}` marks every place still to complete. |
+| `paper.tex` | The paper. `\todo{...}` marks every place still to complete. |
+| `paper.pdf` | The compiled paper, committed beside its source. |
 | `references.bib` | Bibliography. Each entry records how far it has been checked. |
 | `generated/instructions-*.tex` | Appendix: the exact instruction excerpts, generated. |
 | `figures/source/*.svg` | The 13 diagrams used by the paper. The chess-piece artwork is by Colin M. L. Burnett, as credited in the article. |
@@ -57,15 +58,17 @@ on the iMac with Homebrew); it runs BibTeX itself:
 
 ```text
 cd paper
-tectonic main.tex
+tectonic paper.tex
 ```
 
-With TeX Live instead: `pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+With TeX Live instead: `pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper`.
 Tectonic uses the XeTeX engine, while arXiv uses pdfLaTeX; compile once with
 pdfLaTeX before submission. The source is ASCII-only, which keeps the two
-engines close. The [PDF reading copy](../output/pdf/paper-draft.pdf) is compiled
-from the paper sources (`main.tex`, `references.bib`,
-`generated/` and `figures/`). The reading copy uses Tectonic. The KRK half-board measurement at `9bce7c72` (runtime identity
+engines close. The [PDF](paper.pdf) is compiled
+from the paper sources (`paper.tex`, `references.bib`,
+`generated/` and `figures/`) with Tectonic and committed in this folder.
+Every compile gives the file a new creation time, so commit it after a
+change to the paper and not after a compile that changed nothing. The KRK half-board measurement at `9bce7c72` (runtime identity
 `e12c53eb938e0188`), the KRK quarter-board measurement at `b18c781`
 (runtime identity `c2ae5cb5aed561e8`) and the KQK Knight Follow measurement
 at `2db6041f` (runtime identity `893b5879864c4c90`) give longest lines of
@@ -103,4 +106,4 @@ rule-attribution discrepancy.
 ## Instructions for printing
 
 For a printed copy of the three methods, use appendices A–C of the
-[paper PDF](../output/pdf/paper-draft.pdf). Knight Follow is in appendix C.
+[paper PDF](paper.pdf). Knight Follow is in appendix C.
