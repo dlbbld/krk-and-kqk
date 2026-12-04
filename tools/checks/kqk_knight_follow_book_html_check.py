@@ -109,7 +109,10 @@ print('== captions')
 # names that move's rule as one link: in a lesson to the rule quoted there, in the game to the
 # rule in the playing instructions. Other boards there, including the line without the
 # inversions, have descriptive headings.
-RULE_CHAPTERS = {'corner-mate', 'build', 'approach', 'follow', 'finish', 'game'}
+RULE_CHAPTERS = {'corner-mate', 'build', 'approach', 'follow', 'finish', 'game',
+                 None, 'why-the-method-works', 'test'}  # None: the opening with the four example positions
+# The complete game and the practice answers link to the playing instructions; every other board to the lesson.
+GUIDE_CHAPTERS = {'game', 'test'}
 reference = re.search(r'<article\b[^>]*aria-labelledby="guide"[^>]*>(.*?)</article>', text, re.S)[1]
 targets = dict(re.findall(r'<p id="(guide-[^"]+)"><strong>([^<>]+)\.</strong>', reference))
 targets.update(re.findall(r'<p id="(lesson-[^"]+)"><strong>([^<>]+)\.</strong>', text))
@@ -136,6 +139,8 @@ for fig in re.finditer(r'<figure ([^>]*)>(.*?)</figure>', text, re.S):
     if chapter not in RULE_CHAPTERS:
         continue
     a = dict(re.findall(r'data-([a-z]+)="([^"]*)"', fig[1]))
+    if chapter == 'test' and 'id="q' in fig[2][:200]:
+        continue  # a practice question shows no move
     heading = re.search(r'<figcaption>\s*<b>(.*?)</b>', fig[2], re.S)
     heading = heading[1].strip() if heading else ''
     tag = '%s board (%s)' % (chapter, a['pos'])
@@ -159,7 +164,7 @@ for fig in re.finditer(r'<figure ([^>]*)>(.*?)</figure>', text, re.S):
             if set(edges[n]) == set(shown) and len(rules) == 1:
                 names |= rules
     link = re.fullmatch(r'<a href="#([^"]+)">([^<>]+)</a>', heading)
-    prefix = 'guide-' if chapter == 'game' else 'lesson-'
+    prefix = 'guide-' if chapter in GUIDE_CHAPTERS else 'lesson-'
     ok = bool(link) and link[2] in names and link[1] == prefix + link[2].split()[0].replace('.', '-') \
         and targets.get(link[1]) == link[2]
     report(ok, f'{tag}: the caption links the played move to one of {" / ".join(sorted(names))} ({heading})')
@@ -213,6 +218,9 @@ for score in scores:
         moves += 1
         permitted = wm in edges[n]
         report(permitted, '%s %d.%s is permitted (%s) "%s"' % (game.headers['Event'][:30], moves, b.san(node.move), labels.get((n, wm), '-'), node.comment.strip()))
+        if permitted and 'teaching game' in game.headers['Event']:
+            report(node.comment.strip().startswith(labels[(n, wm)] + '.'),
+                   '%s %d: the comment gives the rule number and name %s' % (game.headers['Event'][:30], moves, labels[(n, wm)]))
         if not permitted:
             break
         b.push(node.move)

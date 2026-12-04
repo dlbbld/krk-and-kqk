@@ -27,6 +27,7 @@ earlier-method boards and the 47-move score are not checked.
 """
 import collections, io, re, sys
 from html.parser import HTMLParser
+from pathlib import Path
 import chess, chess.pgn
 
 def load(path):
@@ -98,7 +99,11 @@ for axis, prefix in [('rank', ''), ('file', 'file-')]:
     MODE[prefix + 'trap'] = {4: axis + '-reply'}  # first rook move after Black enters the trap
     MODE[prefix + 'trap-other-side'] = {1: axis, 2: axis + '-reply'}
 OLD = {(prefix + 'early-check', i): axis for prefix, axis in [('', 'rank'), ('file-', 'file')] for i in (1, 7)}
-PRACTICE_TOPICS = ('practice-start', 'practice-corner', 'practice-rank', 'practice-file')
+# Practice follows the formal phases: each topic carries its phase's title and number.
+PRACTICE_TOPICS = ('practice-corner', 'practice-build', 'practice-play')
+PHASE_NUMBER = {topic: number for number, topic in enumerate(PRACTICE_TOPICS)}
+METHOD = Path(__file__).resolve().parents[2] / 'docs/methods/krk-half-board-method.md'
+PHASE_TITLES = ['Phase %s' % title for title in re.findall(r'(?m)^### Phase (\w+: .+)$', METHOD.read_text(encoding='utf-8'))]
 
 class SectionDiagrams(HTMLParser):
     """Locate every diagram in its nearest named section, including optional explanations."""
@@ -127,7 +132,7 @@ FIGURE = re.compile(r'<figure ([^>]*)>(.*?)</figure>', re.S)
 RULE_LINK = re.compile(r'<a href="#([^"]+)">([^<>]+)</a>')
 # Chapters whose boards follow the method: the three phases, both complete games and both longest defences.
 RULE_CHAPTERS = {'chapter-begin', 'cage-build', 'cage-play', 'chapter-rank-game', 'chapter-file-game',
-                 'chapter-comparison', 'longest-file'}
+                 'chapter-comparison', None}  # None: the opening section with the four example positions
 # Lesson captions link to the rule quoted in its lesson, game captions to the playing instructions.
 GAME_CHAPTERS = {'chapter-rank-game', 'chapter-file-game'}
 
@@ -304,7 +309,7 @@ class PracticeBoards(HTMLParser):
         if tag == 'article':
             self.in_practice = element_id == 'practice'
         if not self.in_practice:
-            if tag == 'a' and re.fullmatch(r'(?:exercise|answer)-[srf]\d+', element_id):
+            if tag == 'a' and re.fullmatch(r'[qa]\d-\d+', element_id):
                 report(False, 'exercise number outside the practice chapter: ' + element_id)
             return
         if tag == 'div':
@@ -321,7 +326,7 @@ class PracticeBoards(HTMLParser):
         if tag == 'details':
             self.in_answers = True
             self.layout[self.topic].append(('details', element_id))
-        elif tag in ('h3', 'h4', 'summary'):
+        elif tag in ('h3', 'h4', 'h5', 'summary'):
             self.heading = (tag, [])
         elif tag == 'figure':
             side = 'A' if self.in_answers else 'Q'
@@ -363,7 +368,7 @@ class PracticeBoards(HTMLParser):
         if tag == 'figure' and self.figure is not None:
             side = 'A' if self.in_answers else 'Q'
             items = self.groups[side]
-            number = PRACTICE_TOPICS.index(self.topic) + 1
+            number = PHASE_NUMBER[self.topic]
             match = re.fullmatch(rf'{side}({number}\.[1-9]\d*)', self.figure['title'].strip())
             if not match or match[1] in items:
                 report(False, '%s: misplaced, missing or duplicate exercise label %r' % (self.topic, self.figure['title']))
@@ -382,15 +387,21 @@ class PracticeBoards(HTMLParser):
         report(self.ids['practice'] == 1 and tuple(self.topics) == PRACTICE_TOPICS,
                'practice: topic sections in order: %s' % self.topics)
         report(all('#' + t in self.intro_links and self.ids[t] == 1 for t in PRACTICE_TOPICS),
-               'practice: introductory links lead to the four topic sections')
-        for number, topic in enumerate(PRACTICE_TOPICS, 1):
+               'practice: introductory links lead to the phase sections')
+        for topic in PRACTICE_TOPICS:
             layout = self.layout[topic]
-            title = layout[0][1] if layout else ''
-            details_id = 'practice-answers' if number == 1 else topic + '-answers'
-            expected = [('h3', title), ('h4', 'Questions'), ('Q', ''), ('details', details_id),
-                        ('summary', 'Answers · ' + title), ('A', ''), ('/details', '')]
-            report(layout == expected and title.startswith(f'{number}. ') and self.ids[details_id] == 1,
-                   '%s: numbered heading, questions, then matching answer disclosure' % topic)
+            title = PHASE_TITLES[PHASE_NUMBER[topic]]
+            details_id = topic + '-answers'
+            ok = layout[:2] == [('h3', title), ('h4', 'Questions')] and ('details', details_id) in layout
+            if ok:
+                i = layout.index(('details', details_id))
+                questions, answers = layout[2:i], layout[i + 2:-1]
+                ok = (layout[i + 1] == ('summary', 'Answers · ' + title) and layout[-1] == ('/details', '')
+                      and bool(questions) and questions[-1] == ('Q', '')
+                      and all(item == ('Q', '') or item[0] == 'h5' for item in questions)
+                      and answers == [('A', '') if item == ('Q', '') else item for item in questions])
+            report(ok and self.ids[details_id] == 1,
+                   '%s: the formal phase title, its questions, then the matching answer disclosure' % topic)
 
 
 def practice_move_rules(graph, node, move):
@@ -439,7 +450,7 @@ def check_practice(html, graph):
     questions, answers = parser.groups['Q'], parser.groups['A']
     for section, items in parser.groups.items():
         counts = collections.Counter(label.split('.')[0] for label in items)
-        expected = [f'{topic}.{item}' for topic in ('1', '2', '3', '4') for item in range(1, counts[topic] + 1)]
+        expected = [f'{topic}.{item}' for topic in ('0', '1', '2') for item in range(1, counts[topic] + 1)]
         report(list(items) == expected, '%s: consecutive numbering in reading order' % section)
     report(questions.keys() == answers.keys(),
            'practice: each question has a matching answer; unmatched labels %s' % sorted(questions.keys() ^ answers.keys()))
@@ -470,15 +481,15 @@ def check_practice(html, graph):
         if kind not in KIND and kind != 'start':
             report(False, '%s: unknown answer state %r' % (label, kind))
             continue
-        topic = label.split('.')[0]
-        group = {'1': 'start', '2': 'corner', '3': 'rank', '4': 'file'}[topic]
-        if group in ('rank', 'file'):
-            valid_state = kind.split('-')[0] == group
-        elif group == 'corner':
-            valid_state = kind in ('start', 'corner2', 'corner3')
+        phase = int(label.split('.')[0])
+        if phase == 0:
+            group, valid_state = 'corner', kind in ('start', 'corner2', 'corner3')
+        elif phase == 1:
+            group, valid_state = 'build', kind in ('start', 'none')
         else:
-            valid_state = kind in ('start', 'none', 'choose')
-        report(valid_state, '%s: declared state %s belongs to the exercise group' % (label, kind))
+            group = 'select' if kind in ('start', 'choose') else kind.split('-')[0]
+            valid_state = group in ('select', 'rank', 'file')
+        report(valid_state, '%s: declared state %s belongs to phase %d' % (label, kind, phase))
         try:
             wk, rook, bk = a['pos'].split()
             position = board(wk, rook, bk)
@@ -497,6 +508,15 @@ def check_practice(html, graph):
         report(notation_matches, '%s: printed notation %s; expected %s' % (label, printed, expected_san))
         if not (same and valid_state and arrows_match and notation_matches):
             continue
+        rules = []
+        for move in arrows:
+            if graph['labels'][node, move] not in rules:
+                rules.append(graph['labels'][node, move])
+        report(all(rule.startswith(f'{phase}.') for rule in rules), '%s: the method plays a rule of phase %d' % (label, phase))
+        heading = re.search(r'<a id="a%d-%s"[^>]*>A%s</a></b><figcaption><b>(.*?)</b>' % (phase, label.split('.')[1], label), html, re.S)
+        expected_heading = ' or '.join('<a href="#%s">%s</a>' % (rule_anchor(rule, 'guide-'), rule) for rule in rules)
+        report(bool(heading) and heading[1] == expected_heading,
+               '%s: the answer names and links %s in the playing instructions' % (label, ' or '.join(rules)))
         for move, replies in allowed.items():
             coverage[group].update(practice_move_rules(graph, node, move))
             for reply, successor in replies.items():
@@ -516,14 +536,15 @@ def check_practice(html, graph):
             else:
                 coverage[group].update(rules)
                 report(True, '%s: printed continuation follows the method to checkmate' % label)
-        if group == 'start' and kind in ('start', 'choose') and all(graph['labels'][node, m].startswith('2.') for m in allowed):
+        if group == 'select' and all(graph['labels'][node, m].startswith('2.') for m in allowed):
             axes = [axis for i, axis in enumerate(('file', 'rank'))
                     if min(wk[i], bk[i]) < rook[i] < max(wk[i], bk[i])]
             if axes:
                 coverage[group].add(' and '.join(axes))
     report(not overlaps, 'practice: questions showing another question after a White move and Black reply: %s' % sorted(overlaps))
     required = {
-        'start': {'1.1', '1.2', '1.3', '1.4', 'rank', 'file', 'file and rank'},
+        'build': {'1.1', '1.2', '1.3', '1.4'},
+        'select': {'rank', 'file', 'file and rank'},
         'corner': {'0.%d(%d)' % (orientation, step) for orientation in (1, 2) for step in (1, 2, 3)},
     }
     for group, axis in (('rank', 'R'), ('file', 'F')):
@@ -557,15 +578,15 @@ def follow(g, game, first_kind, name, length, longest_from=1):
     report(ok_black, '%s: Black plays a longest defence from move %d' % (name, longest_from))
     report(b.is_checkmate() and moves == length, '%s: ends in checkmate on White move %d' % (name, length))
 
-def variations(g, game, first_kind, name):
-    """Check rule names throughout the score and collect reply lengths at each branch."""
+def variations(g, game, first_kind, name, numbered=True):
+    """Check rule numbers and names throughout the score and collect reply lengths at each branch."""
     out = []
     mismatches = []
     def walk(node, n, b):
         for white in node.variations:
             move = white.move.uci()
             assert move in g['edges'][n], (name, move)
-            rule_name = g['labels'][n, move].split(' ', 1)[1]
+            rule_name = g['labels'][n, move] if numbered else g['labels'][n, move].split(' ', 1)[1]
             if white.comment.rstrip('.') != rule_name:
                 mismatches.append((b.fullmove_number, b.san(white.move), white.comment, rule_name))
             replies = g['edges'][n][move]
@@ -600,7 +621,7 @@ def main():
         graph = old if key in ('old-pgn', 'file-old-pgn') else cur
         if graph is None:
             continue
-        for move, reply, value, main in variations(graph, game, 'start', key):
+        for move, reply, value, main in variations(graph, game, 'start', key, numbered=graph is cur):
             if not main:
                 print('      %s after White move %d, reply %s: %d White moves remain%s' % (key, move, reply, value, ' (main line)' if main else ''))
     print('\n== counts over all starts')

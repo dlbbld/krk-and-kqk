@@ -17,8 +17,9 @@ METHODS = Path(__file__).resolve().parents[1] / "docs" / "methods"
 
 
 def file_play_comment(rank_comment):
-    """Reflect the two directional rule names used in the rank-game comments."""
-    return rank_comment.replace("Tighten the rank cage", "Tighten the file cage").replace("File mate", "Rank mate")
+    """Reflect the rank-play rule numbers and the two directional rule names used in the rank-game comments."""
+    return (rank_comment.replace("Tighten the rank cage", "Tighten the file cage").replace("File mate", "Rank mate")
+            .replace("2.R", "2.F"))
 
 
 class BookBoards(HTMLParser):
@@ -144,6 +145,42 @@ class MethodBookTests(unittest.TestCase):
         for side, axis in (("rank", "R"), ("file", "F")):
             self.assertEqual(labelled(chapter(f"{side}-reference"), f"{side}-ref-"),
                              [(rule, names[rule]) for rule in source.rules if rule.startswith(f"2.{axis}")])
+        # Practice follows the phases: their literal titles, then Q0.1, Q1.1, Q2.1 ... in reading order.
+        practice = chapter("chapter-practice-chapter")
+        self.assertEqual(re.findall(r"<section id=\"practice-[a-z]+\"><h3>([^<]+)</h3>", practice),
+                         list(source.phase_titles.values()))
+        for side in ("Q", "A"):
+            found = re.findall(r">" + side + r"(\d)\.(\d+)</a>", practice)
+            expected, count = [], {}
+            for phase, number in found:
+                count[phase] = count.get(phase, 0) + 1
+                expected.append((phase, str(count[phase])))
+            self.assertEqual(found, expected)
+            self.assertEqual(sorted({phase for phase, _ in found}), ["0", "1", "2"])
+        # Each answer and each PGN comment on a White move begins with a formal rule or step number and name.
+        steps = {"Prepare rook waiting move", "Rook waiting move", "Rank mate", "File mate"}
+        headings = re.findall(r">A\d\.\d+</a></b><figcaption><b>(.*?)</b>", practice)
+        self.assertEqual(len(headings), 35)
+        for heading in headings:
+            links = re.findall(r'<a href="#(guide-[^"]+)">([^<]+)</a>', heading)
+            self.assertTrue(links, heading)
+            for target, label in links:
+                number, name = label.split(" ", 1)
+                self.assertTrue(names.get(number) == name or ("(" in number and name in steps), label)
+                self.assertIn(f'id="{target}"', chapter("chapter-instructions"))
+        book = BookBoards()
+        book.feed(html)
+        for key in ("rank-pgn", "file-pgn", "pgn", "longest-file-pgn"):
+            game = chess.pgn.read_game(StringIO(book.scores[key]))
+            nodes = [game]
+            while nodes:
+                node = nodes.pop()
+                for child in node.variations:
+                    nodes.append(child)
+                    if not child.turn():  # a White move: Black is to move after it
+                        number, name = child.comment.strip().rstrip(".").split(" ", 1)
+                        self.assertTrue(names.get(number) == name or ("(" in number and name in steps),
+                                        f"{key}: {child.comment!r}")
 
     def test_file_lesson_mirrors_every_rank_diagram_and_printed_move(self):
         book = BookBoards()

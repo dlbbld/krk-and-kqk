@@ -44,6 +44,35 @@ class KnightFollowBookTests(unittest.TestCase):
         # The shared continuation closes the lessons of phase 4.
         self.assertRegex(html, r'(?s)<!-- formal:lesson 4\.4 -->.*?<!-- formal:lesson phase-4-after -->'
                                r'(?:(?!<!-- formal:lesson).)*?</section>\s*</article>')
+        # Practice follows the phases: their literal titles, then Q0.1, Q1.1 ... Q4.n in reading order.
+        practice = re.search(r'<article\b[^>]*aria-labelledby="test"[^>]*>(.*?)</article>', html, re.S)[1]
+        self.assertEqual(re.findall(r'<section id="practice-[a-z-]+"><h3>([^<]+)</h3>', practice),
+                         list(source.phase_titles.values()))
+        for side in ("Q", "A"):
+            found = re.findall(r">" + side + r"(\d)\.(\d+)</a>", practice[practice.index("<section"):])
+            expected, count = [], {}
+            for phase, number in found:
+                count[phase] = count.get(phase, 0) + 1
+                expected.append((phase, str(count[phase])))
+            self.assertEqual(found, expected)
+            self.assertEqual(sorted({phase for phase, _ in found}), ["0", "1", "2", "3", "4"])
+        # Each answer names its rule with number and name, linked to the playing instructions.
+        headings = re.findall(r">A\d\.\d+</a><figcaption><b>(.*?)</b>", practice)
+        self.assertEqual(len(headings), 18)
+        for heading in headings:
+            link = re.fullmatch(r'<a href="#(guide-\d-\d)">(\d\.\d) ([^<]+)</a>', heading)
+            self.assertIsNotNone(link, heading)
+            self.assertEqual(names[link[2]], link[3])
+            self.assertEqual(link[1], "guide-" + link[2].replace(".", "-"))
+        # The teaching game's comments give the number and name of every White move's rule.
+        score = re.search(r"<pre>(\[Event &quot;KQK Knight Follow method book teaching game.*?)</pre>", html, re.S)[1]
+        comments = re.findall(r"\d+\. \S+ \{ ([^}]*) \}", score.replace("&quot;", '"'))
+        self.assertEqual(len(comments), 12)
+        for comment in comments:
+            number, rest = comment.split(" ", 1)
+            self.assertTrue(rest.startswith(names[number] + "."), comment)
+        self.assertEqual(score.replace("&quot;", '"').strip(),
+                         (METHODS / "examples/kqk-knight-follow-method-book.pgn").read_text(encoding="utf-8").strip())
 
 
 if __name__ == "__main__":

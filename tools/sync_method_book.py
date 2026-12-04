@@ -147,6 +147,7 @@ class Source:
         self.blocks = {}
         self.headings = {}
         self.phases = {}
+        self.phase_titles = {}
         definitions = section(markdown, "## Definitions", "## How to follow the instructions")
         overview = section(markdown, "## How to follow the instructions", "## Playing instructions")
         asterisk, = [p for p in overview.split("\n\n") if p.startswith(method.asterisk)]
@@ -168,6 +169,7 @@ class Source:
                 if number != expected_phase:
                     raise ValueError(f"Expected phase {NUMBERS[expected_phase]}, found {heading}")
                 expected_phase += 1
+                self.phase_titles[number] = heading
                 keys = []
                 for key, passage in phase_passages(number, body, method.rule):
                     self.add(key, passage)
@@ -468,6 +470,18 @@ def check_structure(source, reading):
         raise ValueError("Expected one destination for each quotation link: " + ", ".join(invalid))
 
 
+def check_phase_titles(source, book):
+    """The contents, the lessons and the playing instructions copy each formal phase title literally."""
+    contents = re.search(r'<nav class="book-contents".*?</nav>', book, re.S)[0]
+    for number, title in source.phase_titles.items():
+        heading = source.method.phase_ids[number]
+        for pattern, text in ((rf'<a href="#{heading}">([^<]*)</a>', contents), (rf'<h2 id="{heading}">([^<]*)</h2>', book),
+                              (rf'<h3 id="guide-phase-{number}">([^<]*)</h3>', book)):
+            found = re.findall(pattern, text)
+            if found != [title]:
+                raise ValueError(f"Expected the phase title {title!r} once, found {found}")
+
+
 def synchronized(book, source):
     method = source.method
     expected = {("front", key) for key in FRONT}
@@ -517,6 +531,7 @@ def synchronized(book, source):
     reading.feed(updated)
     reading.close()
     check_structure(source, reading)
+    check_phase_titles(source, updated)
     return updated, stale
 
 
