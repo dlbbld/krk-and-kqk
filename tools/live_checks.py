@@ -10,8 +10,8 @@ into target/live/graphs/, then runs:
 - continuation texts, rule forms (If-conditions), move-choice markers,
   the finishing table and queen terminal choices;
 - the optional KRK half-board optimization replay and all example games;
-- per method: exit states, skipped conditions, and third-occurrence board
-  history for both turns.
+- per method: exit states, skipped conditions, mating rules, and
+  third-occurrence board history for both turns.
 
 Every run writes its logs, checker receipts and summary.json into a fresh
 directory target/live/runs/<UTC time>-<process id>/, so a second run never
@@ -71,6 +71,7 @@ def checker_commands(run_dir):
         graph = str(GRAPHS / f"{m}.tsv")
         commands.append((f"exit-state-{m}", [PY, c + "exit_state_check.py", m, graph, "--json", out(f"exit-state-{m}")]))
         commands.append((f"skipped-condition-{m}", [PY, c + "skipped_condition_check.py", m, graph]))
+        commands.append((f"mating-rules-{m}", [PY, c + "mating_rules_check.py", m, graph, "--json", out(f"mating-rules-{m}")]))
     return commands
 
 

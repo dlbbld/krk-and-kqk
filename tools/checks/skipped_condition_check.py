@@ -102,6 +102,20 @@ def fr5(wk, p, bk, queen):
     return wk != target
 
 
+def half_fr7(wk, p, bk, queen):
+    """2.R5 Check with mate trap: three consecutive ranks with the rook on the
+    middle one, Black's king off ranks 1 and 8, and our king on file c with
+    Black's king on file a or b, or on file f with Black's king on g or h."""
+    consecutive = abs(wk[1] - p[1]) == 1 and abs(bk[1] - p[1]) == 1 and wk[1] != bk[1]
+    wing = (wk[0] == 2 and bk[0] in (0, 1)) or (wk[0] == 5 and bk[0] in (6, 7))
+    return consecutive and bk[1] not in (0, 7) and wing
+
+
+def kings_share_file(wk, p, bk, group):
+    """0.1 Kings sharing a file; 0.2 follows without a condition."""
+    return wk[0] == bk[0]
+
+
 def piece_not_in_corner(wk, p, bk, queen):
     return not in_corner(p)
 
@@ -130,6 +144,20 @@ def krk_approach(wk, p, bk, group):
     shrink targets."""
     targets = [(p[0], p[1] + sign(bk[1] - p[1])), (p[0] + sign(bk[0] - p[0]), p[1])]
     return all(cheb(wk, t) == 2 for t in targets)
+
+
+def black_in_cage_corner(wk, p, bk, group):
+    """5.R1 / 5.F1 Mate: Black's king is in the quarter cage's corner."""
+    cage = quarter_cage(wk, p, bk)
+    return None if cage is None else bk == cage[0]
+
+
+def corner_mate_manoeuvre(wk, p, bk):
+    """Rare corner start mate, A and B: the rook is on the kings' file or an
+    adjacent file (kings sharing a file), or on their rank or an adjacent rank
+    (kings sharing a rank). Then the three-move manoeuvre, otherwise the mate."""
+    axis = 0 if wk[0] == bk[0] else 1
+    return abs(p[axis] - wk[axis]) <= 1
 
 
 def krk_fr4(wk, p, bk, group):
@@ -220,9 +248,13 @@ def half_fact(fn, queen):
 
 METHODS = {
     "krk-half": {
+        # Since 2026-12-05 every rule is scanned: phase zero (0.1 is Z2, 0.2 is
+        # Z1) and 2.R5 / 2.F5 (FR7 / FF7), which stands between 2.R4 and 2.R6.
+        "Z": [("Z2.1", kings_share_file), ("Z1.1", NONE)],
         "B": [("B1", AV), ("B2", rook_off_edge), ("B3", half_fact(piece_not_in_corner, False)), ("B4", NONE)],
         "FR": [("FR1", AV), ("FR2", half_fact(half_fr2, False)), ("FR3", half_fact(krk_fr3, False)),
-               ("FR4", half_fact(fr4, False)), ("FR5", half_fact(fr5, False)), ("FR6", NONE)],
+               ("FR4", half_fact(fr4, False)), ("FR7", half_fact(half_fr7, False)),
+               ("FR5", half_fact(fr5, False)), ("FR6", NONE)],
     },
     "krk-quarter": {
         "C": [("C1", krk_corner_opposition), ("C2", AV), ("C3", AV), ("C4", NONE)],
@@ -231,6 +263,11 @@ METHODS = {
         # condition, then 3.4 King waiting move (R3) without one.
         "R": [("R1", AV), ("R2", AV), ("R4", krk_approach), ("R3", NONE)],
         "FR": [("FR1", AV), ("FR2", AV), ("FR3", AV), ("FR4", krk_fr4), ("FR5", NONE)],
+        # Since 2026-12-05 phase five is scanned too: 5.R1 / 5.F1 (MR1 / MF1)
+        # before 5.R2 / 5.F2 (MR2 / MF2). The branch inside the rare corner
+        # start mate is checked in main() from the full labels.
+        "MR": [("MR1", black_in_cage_corner), ("MR2", NONE)],
+        "MF": [("MF1", black_in_cage_corner), ("MF2", NONE)],
     },
     "kqk-knight-follow": {
         # Since 2026-11-28: 1.2 off the edge, 1.3 not in a corner, 1.4 without
@@ -265,7 +302,7 @@ def group_of(method, rule):
 
 def main():
     method, path = sys.argv[1], sys.argv[2]
-    fens, chosen = {}, collections.defaultdict(set)
+    fens, chosen, titles = {}, collections.defaultdict(set), collections.defaultdict(set)
     with open(path) as fh:
         for line in fh:
             f = line.rstrip("\n").split("\t")
@@ -273,6 +310,7 @@ def main():
                 fens[f[1]] = f[5]
             elif f[0] == "edge":
                 chosen[f[1]].add(legacy(method, f[6].split()[0]))
+                titles[f[1]].add(f[6])
 
     stats = collections.Counter()
     findings = collections.defaultdict(list)
@@ -309,6 +347,20 @@ def main():
                     counts[f"{shown} condition true while {rule} was used"] += 1
                     if len(findings[shown]) < 3:
                         findings[shown].append((fens[node], rule))
+    branch = collections.Counter()
+    if method == "krk-quarter":
+        for node, labels in titles.items():
+            for label in labels:
+                number, title = label.split(" ", 1)
+                if number not in ("1.1(1)", "2.1(1)"):
+                    continue
+                manoeuvre = corner_mate_manoeuvre(*parse(fens[node]))
+                expected = "Prepare rook waiting move" if manoeuvre else ("Rank mate", "File mate")
+                agrees = title == expected or title in expected and not manoeuvre
+                branch[("agrees: " if agrees else "DIFFERS: ") + title] += 1
+                if not agrees:
+                    counts["rare corner start mate: wrong branch"] += 1
+                    findings["rare corner start mate"].append((fens[node], label))
     report = {
         "method": method,
         "decisions": sum(v for k, v in stats.items()),
@@ -316,6 +368,7 @@ def main():
         "undefined conditions": dict(undefined),
         "positive control (a rule's own condition where it is chosen)": dict(sorted(control.items())),
         "passed-over evaluations per rule": dict(sorted(evaluated.items())),
+        "rare corner start mate, branch by the rook's line": dict(sorted(branch.items())),
         "examples": dict(findings),
     }
     print(json.dumps(report, indent=1))
