@@ -1,0 +1,47 @@
+{
+ "method": "krk-quarter",
+ "notes": 7,
+ "claims": {
+  "Two times two quarter cage, rook guarded, Black in the corner: stalemate": {
+   "cases": 20,
+   "exceptions": [],
+   "holds": true
+  },
+  "Target cage: the corner and one square next to it, Black confined to them": {
+   "cases": 16,
+   "exceptions": [],
+   "holds": true
+  },
+  "Phases go forward only": {
+   "cases": 2611264,
+   "exceptions": [],
+   "holds": true
+  },
+  "2.3 is played at most once": {
+   "cases": 2392,
+   "exceptions": [],
+   "holds": true
+  },
+  "After the reply to 2.3: a valid quarter cage, or 2.1 or 2.2 supplies the move": {
+   "cases": 10920,
+   "exceptions": [],
+   "holds": true
+  },
+  "When 3.1 applies, the rook moves at most two squares": {
+   "cases": 6720,
+   "exceptions": [],
+   "holds": true
+  },
+  "The lock squares do not change while the one-line quarter cage keeps its corner": {
+   "cases": 1264,
+   "exceptions": [],
+   "holds": true
+  },
+  "Rare corner start mate: exactly one legal reply after the first and after the second move": {
+   "cases": 152,
+   "exceptions": [],
+   "holds": true
+  }
+ },
+ "problems": []
+}

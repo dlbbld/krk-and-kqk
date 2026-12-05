@@ -2,6 +2,12 @@
 
 ## Unreleased development work
 
+- Claims in the Notes, 2026-12-05: Daniel decided that the facts stated in
+  the Notes of the method documents are checked. One check reads the 13 Notes
+  of KRK half-board, KRK quarter-board and KQK Knight Follow, refuses a Note
+  it does not know, and tests each claim on the complete graphs or on every
+  placement it speaks of. All hold; 27 of 27 live checks pass. The
+  [record](decisions/note-claims-2026-12-05.md) lists the claims and cases.
 - The same general checks for all three methods, 2026-12-05: the
   rule-priority check now scans every rule of both rook methods, a Lean
   kernel replay covers the 36-move quarter-board game, one mating-rules check

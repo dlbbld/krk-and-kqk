@@ -1,0 +1,17 @@
+{
+ "method": "krk-half",
+ "notes": 2,
+ "claims": {
+  "The king approach square is a knight's move from Black's king": {
+   "cases": 1536,
+   "exceptions": [],
+   "holds": true
+  },
+  "Phases go forward only": {
+   "cases": 1099864,
+   "exceptions": [],
+   "holds": true
+  }
+ },
+ "problems": []
+}
