@@ -1,0 +1,10 @@
+# Stage-two access addendum
+
+- **Session date.** 2026-12-06, as supplied by the workspace environment, Europe/Zurich.
+- **Provider and model.** OpenAI Codex assistant. The session identifies the agent as based on GPT-6. The exact model identifier, build, and routing are unknown.
+- **New instruction and data files accessed.** `02-measure.md` and `blind-result/summary.json` were read. The two relevant rows were read from `blind-result/per-start.tsv` and `blind-result/reached.tsv`. `blind-result/findings.jsonl` was checked and found empty. The checker path and hash were taken from the summary.
+- **Frozen files accessed.** `selector.py`, `reading.md`, and `instructions.md` were hashed. The selector was imported for replay and relevant passages of all three files were inspected. The first-stage prompt, selector interface, and first-stage work remained available from the preceding conversation. The first-stage artifacts, including `access.md`, stayed frozen.
+- **Stage-two outputs.** `measurement.md` and this addendum were written and read back for verification.
+- **Tools and libraries.** Shell commands, `shasum`, `rg`, `sed`, `wc`, Python 3.12.8 with its standard library, and the installed `python-chess` 1.999 distribution with module `chess` 1.11.1. Python replayed the supplied longest line and one constructed line showing the reported repeated White board. It checked legality, selector entries, memory transitions, and mate on those lines. No measuring program was written or run.
+- **Automatically supplied context.** System and developer instructions, tool and skill descriptions, the workspace context from stage one, and the preceding conversation. No new project skill or environment document was loaded. The full context-injection history is unknown.
+- **Additional inputs and clarifications.** The user's stage-two request, the new instruction file, and the coordinator's result files above. There were no further clarifications. I did not read the checker's implementation, the author's code or results, or any external source.

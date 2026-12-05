@@ -1,0 +1,10 @@
+account check 2026-12-05T23:08:58Z
+ok   reviewer cannot list the coordinator's home: ls: /Users/claudecode: Permission denied
+ok   CLI sessions, memory and logs: none
+     CLI configuration file: none
+ok   reviewer entries in the shared temp folders: []
+ok   /Users/reviewer/cross-check-2026-12-05/codex/krk-half: absent
+ok   /Users/reviewer/coordinator-2026-12-05/krk-half: absent
+ok   files with method terms or program names: []
+ok   CLI sign-in: Logged in using ChatGPT
+     CLI version: codex-cli 0.174.0-alpha.17

@@ -4,6 +4,11 @@ Packet candidate `ab28d64bb15e685ca68fbb1d95ebd2e226e1cd67` on
 `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`.
 Prepared by Claude Code as coordinator.
 
+**Later:** after Codex cleared the repaired scripts, the review ran on
+5 December from 23:08 to 23:31 UTC; see the
+[review record](codex-krk-half-shared-2026-12-05.md). The rest of this record
+describes the state before the launch.
+
 **The review has not started.** No review material was sent to Codex and no
 review workspace exists. Six requests without any method content were sent
 to Codex to test the launch path; they are described below.

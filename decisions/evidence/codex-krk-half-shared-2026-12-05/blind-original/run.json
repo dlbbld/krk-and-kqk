@@ -1,0 +1,18 @@
+{
+  "run": "blind",
+  "started": "2026-12-05T23:22:40Z",
+  "frozen stage": "stage1",
+  "selector file": "selector.py",
+  "selector sha256": "c451dba01a94090db05b19cda4b3c9eee8025190bfacd0ebb5789682af6f5f72",
+  "programs sha256": {
+    "review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+    "review_board_compare.py": "c676155828a31141bcd5f5c5be592fc0ed12808f38156398f7ed9fe22c93f504"
+  },
+  "piece": "R",
+  "python": "3.12.8 python-chess 1.11.1",
+  "exit": 0,
+  "verdict": "ok",
+  "reasons": [],
+  "ended": "2026-12-05T23:23:13Z"
+}

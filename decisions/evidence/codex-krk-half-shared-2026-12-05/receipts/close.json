@@ -1,0 +1,34 @@
+{
+  "closed": "2026-12-05T23:32:41Z",
+  "reason": "complete: three stages frozen",
+  "cli state archived": [
+    ".codex/goals_1.sqlite",
+    ".codex/logs_2.sqlite",
+    ".codex/memories_1.sqlite",
+    ".codex/queue_1.sqlite",
+    ".codex/sessions",
+    ".codex/shell_snapshots",
+    ".codex/state_5.sqlite",
+    ".codex/state_5.sqlite-shm",
+    ".codex/state_5.sqlite-wal",
+    ".codex/thread_history_1.sqlite"
+  ],
+  "cli state files": 9,
+  "temp entries archived and removed": [],
+  "temp files": 0,
+  "removed": [
+    "/Users/reviewer/cross-check-2026-12-05/codex/krk-half",
+    "/Users/reviewer/coordinator-2026-12-05/krk-half",
+    "/Users/reviewer/.codex/goals_1.sqlite",
+    "/Users/reviewer/.codex/logs_2.sqlite",
+    "/Users/reviewer/.codex/memories_1.sqlite",
+    "/Users/reviewer/.codex/queue_1.sqlite",
+    "/Users/reviewer/.codex/sessions",
+    "/Users/reviewer/.codex/shell_snapshots",
+    "/Users/reviewer/.codex/state_5.sqlite",
+    "/Users/reviewer/.codex/state_5.sqlite-shm",
+    "/Users/reviewer/.codex/state_5.sqlite-wal",
+    "/Users/reviewer/.codex/thread_history_1.sqlite"
+  ],
+  "proxy stopped": 81558
+}

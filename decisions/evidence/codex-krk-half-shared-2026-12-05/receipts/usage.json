@@ -1,0 +1,36 @@
+{
+  "source": "per-turn token_usage_record of the Codex CLI's session file (archived by the coordinator, not published); time from the driver's launch records",
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "stages": {
+    "stage1": {
+      "input_tokens": 564754,
+      "cached_input_tokens": 528384,
+      "output_tokens": 36938,
+      "reasoning_output_tokens": 15012,
+      "minutes": "12:40"
+    },
+    "stage2": {
+      "input_tokens": 640759,
+      "cached_input_tokens": 626304,
+      "output_tokens": 8644,
+      "reasoning_output_tokens": 2373,
+      "minutes": "3:05"
+    },
+    "stage3": {
+      "input_tokens": 974672,
+      "cached_input_tokens": 946688,
+      "output_tokens": 12600,
+      "reasoning_output_tokens": 4588,
+      "minutes": "4:26"
+    }
+  },
+  "session total": {
+    "input_tokens": 2180185,
+    "cached_input_tokens": 2101376,
+    "output_tokens": 58182,
+    "reasoning_output_tokens": 21973,
+    "total_tokens": 2238367
+  },
+  "weekly Codex allowance used after the last response": "54.0% (52.0% before the probes of 2026-12-05)"
+}

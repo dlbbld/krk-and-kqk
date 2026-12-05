@@ -1,0 +1,23 @@
+Coordinator check of the boards Codex cites with a substituted memory, against the paired comparison
+Source: paired-original/comparison-states.jsonl (every paired state reached from the 175,168 starts)
+
+8/8/7R/k7/2K5/8/8/8 w | Codex substituted ('phase', 2) and ('rule', '2.R1'): no cage on phase-two entry or at a tightening referral
+    reached with selector memory ('step', '2.R5', 1), author memory Half(Play { axis: Some(Rank), optimized: false, phase: PushReply }): h6g6:2.R5 (same moves)
+    reached with selector memory ('phase', 0), author memory Half(Play { axis: None, optimized: false, phase: Build }): h6h1:1.3, h6h8:1.3 (same moves)
+
+8/4k3/8/8/R7/8/1K6/8 w | Codex substituted ('rule', '1.1'): 1.1 with an existing rank cage, where the program also offers a4a6
+    reached with selector memory ('rule', '2.R1'), author memory Half(Play { axis: Some(Rank), optimized: false, phase: Reduce }): a4a6:2.R1 (same moves)
+    reached with selector memory ('phase', 0), author memory Half(Play { axis: Some(Rank), optimized: false, phase: Reduce }): a4a6:2.R1 (same moves)
+
+8/8/K7/8/2R5/8/8/1k6 w | Codex substituted ('step', '0.1', 2): the waiting step off the corner picture, where the program returns nothing
+    reached with selector memory ('rule', '2.R1'), author memory Half(Play { axis: Some(Rank), optimized: false, phase: Reduce }): c4c3:2.R1 (same moves)
+    reached with selector memory ('phase', 2), author memory Half(Play { axis: None, optimized: false, phase: Reduce }): c4c3:2.R1 (same moves)
+    reached with selector memory ('phase', 0), author memory Half(Play { axis: Some(Rank), optimized: false, phase: Reduce }): c4c3:2.R1 (same moves)
+
+8/4k3/8/8/8/8/1K6/R7 w | Codex example of the tied 1.1 choice
+    reached with selector memory ('phase', 0), author memory Half(Play { axis: None, optimized: false, phase: Build }): a1a6:1.1, a1d1:1.1 (same moves)
+
+8/k7/8/1R6/3K4/8/8/8 w | Codex example of the direction choice
+    reached with selector memory ('rule', '2.F1'), author memory Half(Play { axis: Some(File), optimized: false, phase: Reduce }): d4c5:2.F6 (same moves)
+    reached with selector memory ('phase', 0), author memory Half(Play { axis: None, optimized: false, phase: Reduce }): b5h5:2.R2, d4c5:2.F6 (same moves)
+

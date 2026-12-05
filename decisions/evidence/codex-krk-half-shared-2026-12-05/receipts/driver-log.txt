@@ -1,0 +1,14 @@
+00:08:57 settings codex-krk-half-2026-12-05.json sha256 ddb607ee40589887578fe06a26dd2f05afd2ec8891e628ba7de348bd781d699d
+00:08:58 sandbox self-test: 16 of 16 as required
+00:08:59 reviewer account check: clean
+00:08:59 stage1: 3 files given
+00:21:39 krk-half stage1 frozen: 20 files
+00:21:39 STOPPED: stage1 is frozen, and its access audit has 2 points to read before the next stage: web address in the stream: https://github.com/niklasf/python-chess; path outside the workspace: /Users/reviewer/Library/Caches/pip. Read /Users/claudecode/review-krk-half-codex-2026-12-05/krk-half/codex/stage1-frozen/access-audit.txt, then record the reading with --access-reviewed stage1 "<why no breach>".
+00:22:39 settings codex-krk-half-2026-12-05.json sha256 ddb607ee40589887578fe06a26dd2f05afd2ec8891e628ba7de348bd781d699d
+00:23:13 frozen blind-original: 7 files, ok
+00:23:14 stage2: 5 files given
+00:26:19 krk-half stage2 frozen: 27 files
+00:27:01 frozen paired-original: 9 files, ok
+00:27:01 stage3: 5 files given
+00:31:27 krk-half stage3 frozen: 34 files
+00:31:27 krk-half: all three stages frozen; the workspace is kept until the coordinator has reviewed them
