@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "method": "KRK half-board",
+  "purpose": "Fresh instruction-only review preparation; no AI run performed.",
+  "source_commit": "d10c686dd9c6eecfe97698f1930fc01ef740e329",
+  "runtime_source_identity": "443117dacc17f82e",
+  "runtime_source_files_in_hash_order": [
+    "src/lib.rs",
+    "src/board.rs",
+    "src/core.rs",
+    "src/krk.rs",
+    "src/krk/half.rs",
+    "src/krk/quarter.rs",
+    "src/kqk.rs",
+    "src/kqk/knight_follow.rs",
+    "src/kqk/position.rs",
+    "src/bin/support/measurement.rs",
+    "src/bin/support/cli.rs",
+    "src/bin/krk_daniel.rs",
+    "src/bin/krk_multi.rs",
+    "src/bin/kqk_daniel.rs",
+    "src/krk/half_one_strip.rs",
+    "src/bin/krk_one_strip_experiment.rs",
+    "src/kqk/geometry.rs"
+  ],
+  "source_document": "docs/methods/krk-half-board-method.md",
+  "source_document_sha256_lf": "2fe9d88208a3e40fdc467d60c8aa66e688d0e31ae9ce3df00f97e31526948611",
+  "extraction_start": "## Definitions",
+  "excluded_end": "## Explanations",
+  "initial_access": [
+    "instructions.md",
+    "prompt.md",
+    "selector-interface.md"
+  ],
+  "initial_inputs_sha256_lf": {
+    "instructions.md": "2be3ea6db90f9e6a342ea10007eccb246f9ee9f3f362136bdb9950e810dc2e8c",
+    "prompt.md": "9228139db5c6099e72b69b8e52e18e322dfce044a1720c8975906388d0c484ee",
+    "selector-interface.md": "21d52e505e856f7938a3c9b76c5b059a7f01f4baa69d98e7fec711ab43087ddb"
+  },
+  "templates_sha256_lf": {
+    "01-implement.md": "1185c0c73d7cd0f06f073bddf63a9aa7a462a7c2a7a9e5c9fef401bc50f86bb9",
+    "02-measure.md": "feb7b639f3fb0815909e76228e2d25e728e236c026b61eb97e12abc81ca10a9c"
+  },
+  "review_programs_sha256_lf": {
+    "tools/review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "tools/review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7"
+  },
+  "builder_path": "tools/prepare_independent_review.py",
+  "builder_sha256_lf": "65166f01d1c50080f54b04b1e35e58d97bd330da7fa0aab2373b4506ccf04db8",
+  "excerpt_zip_builder_path": "tools/make_instruction_litmus.py",
+  "excerpt_zip_builder_sha256_lf": "e88b20759d8fa67e08d7ed1b0ea1b8ea569ac2a9f74cdc643489a00aeca8527e",
+  "file_sha256_raw": {
+    "01-initial.zip": "8f5b75b34c31775a9915d97e5ecb2ade70b6345a13018dbf003f0a06394a12e9",
+    "02-measure.md": "821fd6ff8bb3598f7eb8b2d04c9b228b4ee5e61023ddc206d2cb07c830237e35",
+    "03-compare.md": "74b03bc2c4f802f2c0d802dded81ac5596e921f4ce89676d8849955284efa531",
+    "03-author-source.zip": "ce0da2c5324cf2a06042a152aa2d646ffcc27bc1a831f65d81d0f34f241aeca9",
+    "README.md": "69a1cf0a0a89396711e6295ae2aa3df10122fd0d46ddfb5f385987103ee2550d"
+  },
+  "comparison_source_list_git_command": [
+    "git",
+    "ls-tree",
+    "-r",
+    "--name-only",
+    "d10c686dd9c6eecfe97698f1930fc01ef740e329",
+    "Cargo.toml",
+    "Cargo.lock",
+    "src"
+  ],
+  "comparison_source_sha256_raw": {
+    "Cargo.lock": "711b2811639187aa32bf83b1eda29d409fbf01060fe65d4840daa5a138fb8b72",
+    "Cargo.toml": "9158ffd866fbf778297752dbf1b516300a4c74e653e4ef1d9cbcd6bc783bdcde",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/bin/support/cli.rs": "7eec662d470d58ef2b81dea5f62988feb6c93cf92bfcaed0868e0a9795c37a84",
+    "src/bin/support/measurement.rs": "b212d0db472c94a3cbac709c7ddb3b9a2a9300487bd9287da24032805ffa30a9",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/kqk.rs": "471f0f2d1ef4750308d6008564e4a11449b5c74f3d6523282d307c93adffdb3f",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "src/kqk/knight_follow.rs": "6c6dbc4793b02cb0e4efa79b51340abac888a872386698d98dedf59451187ceb",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/krk.rs": "f3fcf5122dc7e51234313c0adddf2710e08a1270e87bebea05995553d1e2e041",
+    "src/krk/half.rs": "06b50233b3ef3174d0aa97a09c731a966dc2463c5c52e61590d0c8d018357c28",
+    "src/krk/half_one_strip.rs": "31159b92eca19882f051e89b21c51bc2538940822b5bf602d972c268782dfbbe",
+    "src/krk/quarter.rs": "f5e762b27b1b9f229ce0df8b3e278132280a1865c2a79467f884923b99d97531",
+    "src/krk/quarter_edge_opposition.rs": "7aa589a57c20bc2d53d2f677504304083ba1881295fcbe5e4c91ecc5b585e39c",
+    "src/krk/quarter_final_rank.rs": "25da1c428bd085ea2641c86374396c0fb03149198b74878e72b91d369d79151c",
+    "src/krk/quarter_fixed_play.rs": "5c7c27fcc5249fed54ed22097b8dd54612e384d3687256c622be696fe23fa278",
+    "src/krk/quarter_half_finish.rs": "c6000ef02113957a8aa8326244f5ecae0f7d0b3ae67a37b0832d783d19fa550e",
+    "src/krk/quarter_opposition_mate.rs": "096559d8e8469ce6bfbb1c8ccdfd0a01e0d284ea10d4d2949a47abdd4e9f6c44",
+    "src/krk/quarter_rank_chase.rs": "4db9eea07ff151a9c8c475625cab378d323acc588eecfae4e7cf78137d57ffe7",
+    "src/lib.rs": "a43d8e6449a2fd081ad8c82c6a54a13c78b4d251060f0c8801bc919708e952d1"
+  },
+  "hash_convention": "Instruction/prompt text UTF-8 LF; archives use exact Git blob bytes and deterministic ZIP metadata."
+}
