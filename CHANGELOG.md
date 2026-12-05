@@ -10,6 +10,10 @@
   checkers require the new form, and the
   [book requirements](docs/methods/book/method-book-requirements.md#boards-games-and-exercises)
   state it. No move, position or wording of an answer changed.
+- Method books, 2026-12-05: Daniel keeps the hints under the half-board
+  practice questions. The
+  [book requirements](docs/methods/book/method-book-requirements.md#boards-games-and-exercises)
+  now allow a short hint beside the facts a question states.
 - Whole-method verification, 2026-12-05: on a clean checkout of `d1ed7c9a`,
   runtime source identity `443117dacc17f82e`, all Rust and Python tests, the
   evidence harness, the audits, all 20 live checks and the Lean proofs pass.
