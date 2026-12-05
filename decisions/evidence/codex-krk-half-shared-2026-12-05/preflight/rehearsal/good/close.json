@@ -1,5 +1,5 @@
 {
-  "closed": "2026-12-05T20:28:42Z",
+  "closed": "2026-12-05T21:05:30Z",
   "reason": "complete: three stages frozen",
   "cli state archived": [
     ".codex/sessions"
@@ -12,5 +12,5 @@
     "/Users/reviewer/rehearsal/good/coordinator/krk-quarter",
     "/Users/reviewer/.codex/sessions"
   ],
-  "proxy stopped": 76665
+  "proxy stopped": 78746
 }

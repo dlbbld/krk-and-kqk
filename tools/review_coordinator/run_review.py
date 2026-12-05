@@ -29,6 +29,8 @@ Exit codes: 1 precondition, 3-6 from coordinator_run.py, 7 corrected selector, 8
 13 the CLI's own session files record another model, another effort or a tool beyond the local ones, or
 lack the record of a completed request. After exit 13 the run is disqualified: no further request is sent and
 no stage of it is frozen, also not by hand. A qualifying run needs a new settings file with a new folder.
+14 a stage cannot be frozen by hand: its baseline is missing, or the CLI's record shows no answered turn of the
+stage. Nothing is against the settings, so the run may go on: a restart resumes the stage as after exit 8.
 """
 import json
 import os
@@ -530,9 +532,13 @@ def access_gate(run, stage):
 
 def run_stage(run, stage):
     cfg = run.cfg
-    offset = run.out / f'{stage}-proxy-offset.txt'
+    offset, baseline = run.out / f'{stage}-proxy-offset.txt', run.out / f'{stage}-baseline.json'
     if not offset.is_file():
+        baseline.write_text(json.dumps({'stage': stage, 'written': now(), 'recorded turns before':
+                                        sorted(run.cli.turns()) if run.cli.records else []}, indent=2) + '\n')
         offset.write_text(str(run.proxy_records()[1]))
+    elif not baseline.is_file():
+        stop(1, f'{stage} was started without a saved baseline of the CLI\'s record; its evidence cannot be told from an earlier stage\'s')
     done = len(list(run.out.glob(f'{stage}*-launch.json')))
     prompt, notes, failed, asked = (PROMPTS[stage] if done == 0 else RECOVERY), [], 0, 0
     while True:
@@ -600,15 +606,19 @@ def freeze_reviewed(cfg, stage, note):
         stop(1, f'{stage} cannot be frozen now')
     if not (run.out / f'{stage}-proxy-offset.txt').is_file():
         stop(1, f'{stage} was never started')
-    settings_gate(run)
+    settings_gate(run)                   # anything against the settings: exit 13, and the run stays disqualified
     if run.cli.records:
-        launches = sorted((json.loads(path.read_text()) for path in run.out.glob(f'{stage}*-launch.json')), key=lambda item: item['started'])
+        baseline = run.out / f'{stage}-baseline.json'
+        if not baseline.is_file():
+            stop(14, f'{stage} is not frozen: no baseline of the CLI\'s record was saved before the stage, so no turn can be '
+                     'shown to be of this stage. The run may go on.')
         session_file = run.out / 'session-id.txt'
         lines, problems = run.cli.recorded(session=session_file.read_text().strip() if session_file.is_file() else None,
-                                           before=launches[0]['recorded turns before'] if launches else None, final=True, answered='one')
+                                           before=json.loads(baseline.read_text())['recorded turns before'], final=True, answered='one')
         write_recorded(run, f'{stage}-manual-freeze-recorded.txt', lines, problems)
         if problems:
-            stop(13, f'{stage} is not frozen: the CLI\'s record of the stage is incomplete or against the settings: ' + '; '.join(problems[:6]))
+            stop(14, f'{stage} is not frozen: the CLI\'s record of the stage is incomplete: ' + '; '.join(problems[:6])
+                     + '. Nothing in it is against the settings, so the run may go on: a restart resumes the stage.')
     candidate = workspace_copy(run, f'{stage}-candidate-{len(list(run.out.glob(f"{stage}-candidate-*"))) + 1}')
     missing, violations, changed = check_candidate(run, stage, candidate)
     if missing:

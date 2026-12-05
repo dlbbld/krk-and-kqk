@@ -179,7 +179,7 @@ class Codex:
         absent, so every file in it is of this run."""
         found = {'paths': [path for path in account.files(self.session_store) if path.endswith('.jsonl')], 'sessions': set(),
                  'turns': {}, 'responses': collections.defaultdict(list), 'top': set(), 'nested': set(),
-                 'foreign': collections.Counter(), 'limit': None}
+                 'foreign': collections.Counter(), 'limit': None, 'unidentified turns': [], 'unidentified responses': []}
         for path in found['paths']:
             for line in account.read(path).splitlines():
                 try:
@@ -193,9 +193,16 @@ class Codex:
                 if kind == 'session_meta':
                     found['sessions'].add(str(payload.get('id')))
                 elif kind == 'turn_context':
-                    found['turns'][str(payload.get('turn_id'))] = (str(payload.get('model')), str(payload.get('effort')))
+                    settings = (str(payload.get('model')), str(payload.get('effort')))
+                    if turn_id(payload):
+                        found['turns'][turn_id(payload)] = settings
+                    else:
+                        found['unidentified turns'].append(settings)
                 elif kind == 'token_usage_record':
-                    found['responses'][str(payload.get('turn_id'))].append(str(payload.get('model')))
+                    if turn_id(payload):
+                        found['responses'][turn_id(payload)].append(str(payload.get('model')))
+                    else:
+                        found['unidentified responses'].append(str(payload.get('model')))
                 elif kind == 'world_state':
                     listed = (payload.get('state') or {}).get('top_level_tools') or {}
                     found['top'].update(name for name, value in listed.items() if '.' in name and value is not None)
@@ -243,6 +250,12 @@ class Codex:
         for turn, models in sorted(responses.items()):
             for model in sorted(set(models) - {cfg.model}):
                 problems.append(f'{models.count(model)} responses of turn {turn} are recorded from model {model}, not {cfg.model}')
+        for model, effort in found['unidentified turns']:
+            if model != cfg.model or effort != cfg.effort:
+                problems.append(f'a turn without a turn id is recorded with model {model} and effort {effort}, not {cfg.model} and {cfg.effort}')
+        for model in found['unidentified responses']:
+            if model != cfg.model:
+                problems.append(f'a response without a turn id is recorded from model {model}, not {cfg.model}')
         for name in sorted(found['top'] - self.TOP_TOOLS):
             problems.append(f'a tool beyond the local ones was offered: {name}')
         for name in sorted(found['nested'] - self.NESTED_TOOLS):
@@ -257,6 +270,9 @@ class Codex:
                 problems.append('the session files record no session')
             if session is None:
                 problems.append('the launched session is not known')
+            if found['unidentified turns'] or found['unidentified responses']:
+                problems.append(f'{len(found["unidentified turns"])} turn settings and {len(found["unidentified responses"])} responses '
+                                'are recorded without a turn id')
             if not found.get('tools listed'):
                 problems.append('the session files record no list of offered tools')
             if not added:
@@ -300,6 +316,12 @@ class Codex:
 
     def after_removal(self):
         pass
+
+
+def turn_id(payload):
+    """The record's turn id, or None if it has none: a missing, empty or non-text id identifies no turn."""
+    value = payload.get('turn_id')
+    return value if isinstance(value, str) and value.strip() else None
 
 
 def tool_names(tools):

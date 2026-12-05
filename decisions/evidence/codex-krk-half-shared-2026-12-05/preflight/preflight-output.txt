@@ -1,4 +1,4 @@
-21:29:41 settings codex-krk-half-2026-12-05.json sha256 ddb607ee40589887578fe06a26dd2f05afd2ec8891e628ba7de348bd781d699d
-21:29:41 sandbox self-test: 16 of 16 as required
-21:29:42 reviewer account check: clean
-21:29:42 preflight complete; no request was sent to the reviewer
+22:06:29 settings codex-krk-half-2026-12-05.json sha256 ddb607ee40589887578fe06a26dd2f05afd2ec8891e628ba7de348bd781d699d
+22:06:30 sandbox self-test: 16 of 16 as required
+22:06:30 reviewer account check: clean
+22:06:30 preflight complete; no request was sent to the reviewer

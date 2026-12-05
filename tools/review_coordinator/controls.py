@@ -159,6 +159,8 @@ class Stand:
         work = Path(self.cfg.workspace)
         for name, content in self.behaviour(stage, attempt).items():
             write(work, {name: content})
+        if stage in self.behaviour.__dict__.get('killed', ()):
+            raise SystemExit(99)                 # the driver is killed while the CLI runs: no stream, no launch record, no turn
         event = {'type': 'tool_call', 'command': self.behaviour.__dict__.get('command', {}).get(stage, 'python3 selector.py')}
         Path(run.out, f'{tag}-stream.jsonl').write_text(json.dumps(event) + '\n' + json.dumps({'type': 'end', 'stopReason': 'end_turn'}) + '\n')
         normal = stage not in self.behaviour.__dict__.get('abnormal', ())
@@ -435,6 +437,13 @@ def cli_controls(tmp):
     control('Codex record: a session other than the launched one is a problem (Codex C1)',
             bool(recorded(good, session='another')) and bool(recorded(good, **{**final, 'session': 'another'})))
     control('Codex record: an unknown launched session fails the final check', bool(recorded(good, **{**final, 'session': None})))
+    nameless = [{**row, 'payload': {key: value for key, value in row['payload'].items() if key != 'turn_id'}} for row in good]
+    control('Codex record: a turn and a response without turn ids fail the final check (Codex C1a)', bool(recorded(nameless, **final)))
+    empty = [{**row, 'payload': {**row['payload'], 'turn_id': ''}} if 'turn_id' in row['payload'] else row for row in good]
+    control('Codex record: empty turn ids fail the final check (Codex C1a)', bool(recorded(empty, **final)))
+    control('Codex record: records without turn ids are passed over while the request still runs', recorded(nameless) == [])
+    wrong = [{**row, 'payload': {**row['payload'], 'model': 'gpt-6.2-astra'}} if 'model' in row['payload'] else row for row in nameless]
+    control('Codex record: another model is a problem also without a turn id', bool(recorded(wrong)))
 
     def loads(**changes):
         entries = {'root': 'r', 'method': 'm', 'piece': 'R', 'workspace': '/Users/reviewer/w', 'run_folder': '/Users/reviewer/c', 'packet': 'p',
@@ -516,8 +525,25 @@ def codex_flow_controls(tmp):
     interrupted.abnormal, interrupted.recorded = ('stage1',), {'stage1': {'response': False}}
     run = stand(interrupted)
     run.drive()
-    control('flow, Codex: a stage whose requests left no response record cannot be frozen by hand',
-            run.freeze('stage1') == 13 and not run.frozen('stage1'))
+    control('flow, Codex: a stage whose requests left no response record cannot be frozen by hand, with exit 14 (Codex C2a)',
+            run.freeze('stage1') == 14 and not run.frozen('stage1') and not (run.out / run_review.FAILED_SETTINGS).exists())
+    launches = len(run.launches)
+    interrupted.abnormal, interrupted.recorded = (), {}
+    control('flow, Codex: after exit 14 a restart resumes the stage, and its complete record lets the run go on (Codex C2a)',
+            run.drive() == 0 and len(run.launches) == launches + 3 and all(run.frozen(s) for s in gates.STAGES[:3]))
+
+    killed = lambda stage, attempt: GOOD[stage]
+    killed.killed = ('stage2',)
+    run = stand(killed)
+    run.drive()
+    control('flow, Codex: the baseline of a stage is saved before its first request is sent (Codex C1b)',
+            json.loads((run.out / 'stage2-baseline.json').read_text())['recorded turns before'] == ['turn-1']
+            and not list(run.out.glob('stage2*-launch.json')))
+    control('flow, Codex: a stage killed before its request left a turn cannot be frozen by hand with an earlier stage\'s turn (Codex C1b)',
+            run.freeze('stage2') == 14 and not run.frozen('stage2'))
+    (run.out / 'stage2-baseline.json').unlink()
+    control('flow, Codex: a stage without a saved baseline cannot be frozen by hand (Codex C1b)', run.freeze('stage2') == 14 and not run.frozen('stage2'))
+    control('flow, Codex: a started stage without a saved baseline is not resumed', run.drive() == 1 and not run.frozen('stage2'))
 
     run = stand(lambda stage, attempt: {} if stage == 'stage2' else GOOD[stage])
     code = run.drive()

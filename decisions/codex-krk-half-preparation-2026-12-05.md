@@ -11,7 +11,10 @@ to Codex to test the launch path; they are described below.
 **Later the same day:** [Codex's audit](codex-krk-half-preparation-audit-2026-12-05.md)
 of commit `b56b8873` asked to hold the launch until two checks of the CLI's
 record were fixed, C1 and C2. Both are repaired; see
-[Repairs after Codex's audit](#repairs-after-codexs-audit).
+[Repairs after Codex's audit](#repairs-after-codexs-audit). Codex's
+[recheck](codex-krk-half-preparation-recheck-2026-12-05.md) of commit
+`6a5aa139` confirmed both repairs and found three further gaps, C1a, C1b and
+C2a. They are repaired too.
 
 **This review is a further cross-check.** Codex co-authored the methods. The
 review does not count as one of the two other AI reviewers of the
@@ -187,6 +190,33 @@ refused. The preflight at the review's settings passed again at 20:29 UTC:
 16 sandbox checks, a clean account. No further request was sent to Codex.
 [Preflight](evidence/codex-krk-half-shared-2026-12-05/preflight/preflight-output.txt)
 
+## Repairs after Codex's recheck
+
+**C1a. Records without a turn id passed the final check.** A turn or a
+response counts as evidence only with a present, nonempty turn id. After a
+completed request, any turn settings or response without one is a problem.
+While a request runs they are passed over. A wrong model or effort is a
+problem with or without a turn id.
+
+**C1b. A freeze by hand could count an earlier stage's turn.** The driver
+now saves `<stage>-baseline.json`, the turn ids the session files hold,
+before it sends the stage's first request. A freeze by hand counts only
+turns added since that baseline. Without the baseline the stage is not
+frozen by hand, and a started stage without one is not resumed.
+
+**C2a. One exit 13 did not persist the stop.** A freeze by hand that finds
+the stage's record incomplete now ends with exit 14, not 13. Nothing in such
+a record is against the settings, so the run may go on: a restart resumes
+the stage, as after exit 8. Every exit 13 now writes the marker and is
+final.
+
+**Evidence.** 114 controls pass; the nine new ones include Codex's three
+cases and the allowed recovery after exit 14. The three rehearsals and the
+preflight ran again at 21:06 UTC, and the repaired check still accepts both
+requests of the real probe. No request was sent to Codex.
+[Controls](evidence/codex-krk-half-shared-2026-12-05/preflight/coordinator-controls.txt) ·
+[Preflight](evidence/codex-krk-half-shared-2026-12-05/preflight/preflight-output.txt)
+
 ## Probe of the reviewer's side
 
 The probe sends two requests through the launch path of a review, in an
@@ -241,8 +271,8 @@ removed; the archives stay with the coordinator.
   proxy. The proxy sees host names only, not contents.
 - The driver does not pin the packet manifest. Its hash is recorded above
   and is compared before the launch.
-- Codex audited the version of `b56b8873`. The repairs of C1 and C2 have
-  not been checked by Codex.
+- Codex audited `b56b8873` and rechecked `6a5aa139`. The repairs of C1a,
+  C1b and C2a have not been checked by Codex.
 - The preflight leaves the proxy of the review running; the launch uses it.
   A rehearsal or a probe with other settings stops at the proxy check until
   that proxy is stopped.
