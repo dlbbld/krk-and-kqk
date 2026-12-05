@@ -501,7 +501,16 @@ def check_practice(html, graph):
         report(arrows_match,
                '%s %s: permitted moves %s; answer arrows %s' % (label, kind, sorted(allowed), arrows))
         expected_san = sorted(position.san(chess.Move.from_uci(move)) for move in allowed)
-        printed = [m for m in re.split(r'[\s,;/·()]+|\bor\b', a['notation'].strip()) if m]
+        notation = a['notation'].strip()
+        if a['continuations']:
+            # A line with several moves carries move numbers, as in the game scores.
+            first = re.fullmatch(r'1\.(\S+)', notation)
+            white = a['continuations'][0].split()[1::2]
+            numbered = bool(first) and [m.split('.')[0] for m in white] == [str(i) for i in range(2, len(white) + 2)]
+            report(numbered, '%s: the line with several moves numbers every White move' % label)
+            if first:
+                notation = first[1]
+        printed = [m for m in re.split(r'[\s,;/·()]+|\bor\b', notation) if m]
         notation_matches = sorted(printed) == expected_san
         report(notation_matches, '%s: printed notation %s; expected %s' % (label, printed, expected_san))
         if not (same and valid_state and arrows_match and notation_matches):

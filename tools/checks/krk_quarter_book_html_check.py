@@ -209,19 +209,24 @@ for chapter in re.split(r'(?=<article\b)', text):
                 expected = a['rule']
                 hits = [n for n in hits if all(labels[n, m].split()[0] == expected for m in shown)]
                 report(bool(hits), f'{tag}: the illustrated moves follow rule {expected}')
-            if name in RULE_CHAPTERS or RULE_LINK.fullmatch(heading):
-                report(any(all(correct_rule_link(heading, labels[n, m], prefix) for m in shown) for n in hits),
-                       f'{tag}: the caption links the exact move label to its {prefix} instruction')
-            elif name == 'chapter-test':
+            if name == 'chapter-test':
+                # An answer links its rule or step label to the playing instructions.
+                link = RULE_LINK.fullmatch(heading)
+                heading = html.unescape(link[2]) if link else ''
                 answer_phase = re.search(r'<a id="a(\d+)-\d+"', body)
                 report(answer_phase and heading.startswith(answer_phase[1] + '.')
                        and any(all(heading == labels[n, m] for m in shown) for n in hits),
                        f'{tag}: the answer gives the full rule or step label for its phase and move')
+                report(bool(link) and any(all(correct_rule_link(link[0], labels[n, m], prefix) for m in shown) for n in hits),
+                       f'{tag}: the answer links that label to its {prefix} instruction')
                 if heading.startswith(('1.1.', '2.1.')):
                     case = 'A' if F(wk) in (0, 7) else 'B'
                     cases = re.findall(r'\b[12]\.1(?:\.([AB]))?\(\d+\)', body)
                     report(cases and all(c == case for c in cases),
                            f'{tag}: every rare corner step in the answer gives case {case}')
+            elif name in RULE_CHAPTERS or RULE_LINK.fullmatch(heading):
+                report(any(all(correct_rule_link(heading, labels[n, m], prefix) for m in shown) for n in hits),
+                       f'{tag}: the caption links the exact move label to its {prefix} instruction')
             else:
                 caption = re.search(r'<figcaption>(.*?)</figcaption>', body, re.S)
                 names = set(re.findall(r'<(?:b|em)>([^<]+)</(?:b|em)>', caption[1])) if caption else set()

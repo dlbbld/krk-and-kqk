@@ -2,6 +2,14 @@
 
 ## Unreleased development work
 
+- Method books, 2026-12-05: Daniel decided that the worked answers are shown
+  the same way in all three books. The 20 rule and step labels above the
+  quarter-board answers now link to the playing instructions, as in the
+  other two books. The four half-board answers with a line of several moves
+  number White's moves, as the quarter-board answer does. Both book
+  checkers require the new form, and the
+  [book requirements](docs/methods/book/method-book-requirements.md#boards-games-and-exercises)
+  state it. No move, position or wording of an answer changed.
 - Whole-method verification, 2026-12-05: on a clean checkout of `d1ed7c9a`,
   runtime source identity `443117dacc17f82e`, all Rust and Python tests, the
   evidence harness, the audits, all 20 live checks and the Lean proofs pass.
