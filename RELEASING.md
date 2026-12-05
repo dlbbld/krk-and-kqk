@@ -88,6 +88,8 @@ name in the changelog and release notes.
 3. Add a changelog entry headed `VERSION — NAME — DATE` and link to it from
    `README.md`. Check that the link resolves. Create `CHANGELOG.md` for the first
    release under this procedure; earlier releases need not be backfilled.
+   Draft the GitHub release notes before the PR merge. Start with the release
+   name and the matching changelog entry. Add the full commit SHA after tagging.
 4. Build the PDFs of the release. During development the PDFs are not rebuilt after
    every change, and a release must not go out with an older one (Daniel, 2026-12-02).
    - **Method books.** Immediately before the final Windows PDF build, set the
@@ -107,12 +109,14 @@ name in the changelog and release notes.
      `paper/paper.tex` as the [paper notes](paper/README.md) describe, so that the
      committed PDF corresponds to the source of the release (Daniel, 2026-12-04).
      The front page links to this PDF.
-     The paper cites the release by its tag: its software reference and every
-     repository link use `VERSION`, not a commit hash, because a file cannot name
-     the commit that contains it (Daniel, 2026-12-05). Check that the runtime
+     Use `VERSION` for the paper's software reference and its links to versioned
+     repository files. The full release commit SHA goes in the release notes
+     after tagging (Daniel, 2026-12-05). Check that the runtime
      source identity printed in the paper is the `build-id` of the release source,
      and that the DOI in the software reference is the one reserved for this
-     version's archive record.
+     version's archive record. Before tagging, finish the manuscript review,
+     verify the arXiv source inputs with pdfLaTeX and BibTeX, and include the
+     reviewed sources and matching PDF in the release commit.
 
    Commit every file under `docs/methods/book/`, `output/pdf/` and `paper/` that changed.
 5. Verify the branch with the commands `README.md` documents. They are not repeated here,
@@ -129,14 +133,26 @@ name in the changelog and release notes.
 ## Publish
 
 1. Create the annotated `VERSION` tag from the merge commit and push it.
-2. Before publishing the release, check the paper's links, which resolve only now
-   that the tag exists. Open every repository link of `paper/paper.pdf` and confirm
-   that it reaches its file at the tag. The repository has immutable releases: once
-   the GitHub release is published, the tag can no longer be changed, so this is the
-   last moment for a correction. If a link fails, correct it through a further pull
-   request, delete the tag and create it again from the new merge commit
-   (Daniel, 2026-12-05).
-3. Publish a GitHub release titled `VERSION`. Begin its release notes with the heading
-   `NAME`, followed by the matching changelog entry's content.
-4. Delete obsolete remote development branches, and start the next branch from the newly
+2. Create a **draft** GitHub release titled `VERSION` against that tag. Use the
+   prepared release notes, add the full commit SHA from
+   `git rev-parse "VERSION^{commit}"` (substitute the tag name), and attach the
+   final release files.
+3. **Codex and Claude Code each check the tagged release before publication.**
+   Verify that the GitHub tag points to the verified merge commit, that its full
+   SHA matches the release notes, that release immutability is enabled, and that
+   the checks for this release type passed. Open the repository links in the
+   tagged paper PDF and the three Windows-built method-book PDFs. Check the
+   versioned destinations at the live tag and the books' edition dates. Compare
+   downloaded draft PDF assets byte for byte with the tagged files.
+   Each reviewer gives Daniel a verdict naming the tag and full commit SHA.
+   Keep the release in draft while either verdict is pending or a finding is open.
+   If a tagged file needs correction, merge the fix through another PR and
+   recreate the unpublished tag on the corrected merge commit. Update the draft
+   and have both reviewers recheck the affected items if the tag or draft changes.
+4. Publish the checked draft after both reviewers clear it and Daniel has
+   authorized publishing the GitHub release. For a separately authorized
+   archive deposit, use the tagged `paper/paper.pdf` byte for byte and record
+   the full commit SHA in the archive metadata. For arXiv, use the manuscript
+   sources and required build inputs from the same tag.
+5. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`.

@@ -74,7 +74,7 @@ change to the paper and not after a compile that changed nothing. The KRK half-b
 at `2db6041f` (runtime identity `893b5879864c4c90`) give longest lines of
 37, 36 and 31 White moves and means of 18.14, 24.91 and 14.38.
 The software reference cites release `1.0.0` by its tag and DOI, and every
-repository link of the paper uses that tag (Daniel, 2026-12-05). A file cannot
+link to a versioned repository file uses that tag (Daniel, 2026-12-05). A file cannot
 name the commit that contains it, so the paper names no commit of its own
 release. The links resolve once the tag is pushed;
 [the release procedure](../RELEASING.md#publish) has the check. The results
@@ -84,8 +84,9 @@ gives all three rows at that identity, as does the
 at `d1ed7c9a`. Recompile after
 changing the manuscript or regenerating the appendices.
 
-For arXiv, supply the LaTeX source, generated instruction excerpts, figures
-and bibliography. The compiled PDF is the reading copy. See the
+For the archive, use the exact PDF from the tag. For arXiv, supply the LaTeX
+source, generated instruction excerpts, figures and bibliography from that
+same tag. The compiled PDF is the reading copy. See the
 [arXiv instructions for TeX submissions](https://info.arxiv.org/help/submit_tex.html).
 
 Gemini and Grok reviewed the text of Appendices A–C on 1 and 2 December 2026.

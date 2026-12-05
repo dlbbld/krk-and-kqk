@@ -16,6 +16,15 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## Final check of the tagged GitHub release, 2026-12-05
+
+Daniel enabled GitHub release immutability and asked for a final check by
+both Codex and Claude Code. Once the tag exists, the two reviewers can test
+the published tag links and compare the actual draft attachments with the
+verified files. Both give their verdicts before the draft is published and
+its tag and assets are locked. The [release procedure](../../RELEASING.md#publish)
+sets out the order.
+
 ## Licences, 2026-12-05
 
 Daniel chose two licences for the repository before release 1.0.0, on
