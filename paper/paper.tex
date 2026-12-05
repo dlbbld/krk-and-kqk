@@ -706,10 +706,10 @@ KRK quarter-board & 175{,}168 / 175{,}168 & 176{,}672 & 36 & 24.91 \\
 KQK Knight Follow & 144{,}508 / 144{,}508 & 195{,}148 & 31 & 14.38 \\
 \bottomrule
 \end{tabular}
-\caption{Verification results. Lengths count White moves, including the
-mating move. Graph nodes are position-and-memory states. The KRK half-board measurement uses commit \texttt{9bce7c72}.
-The KRK quarter-board measurement uses commit \texttt{b18c781} and the
-KQK Knight Follow measurement commit \texttt{2db6041f}.}
+\caption{Verification results at the cited snapshot~\cite{projectSnapshot}
+(runtime source identity \texttt{443117dacc17f82e}). Lengths count White
+moves, including the mating move. Graph nodes are position-and-memory
+states.}
 \label{tab:results}
 \end{table}
 
@@ -721,9 +721,9 @@ position. The elapsed moves and earlier occurrences still count in the
 actual game, so recovery has no fixed allowance of mistakes. In uninterrupted play, the board-history check excludes a third occurrence
 of any position with the same side to move.
 
-At \texttt{b18c781}, the KRK quarter-board instruction-model pairing found
+At the cited snapshot, the KRK quarter-board instruction-model pairing found
 no difference in rule, candidate set or continuation over 289{,}888
-paired states, and the KQK Knight Follow pairing none over 288{,}744
+paired states, and the KQK Knight Follow pairing none over 288{,}336
 paired states. These are development-model comparisons, not blinded
 instruction-first reviews.
 
@@ -829,7 +829,10 @@ the three Lean formalisations and the independent reviewers' inputs,
 programs and comparison reports. The
 \href{https://github.com/dlbbld/krk-and-kqk/blob/c142babe518a4835e187718889d685501bea8ab8/proof/README.md}{proof guide}
 links the theorem sources, reproduction records and graph comparisons for
-all three methods. Table~\ref{tab:results} identifies the measurement commits.
+all three methods. Table~\ref{tab:results} identifies the measured source.
+The same figures were measured earlier at commits \texttt{9bce7c72} (KRK
+half-board), \texttt{b18c781} (KRK quarter-board) and \texttt{2db6041f}
+(KQK Knight Follow); permitted play has not changed since.
 
 The appendices are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
