@@ -480,7 +480,7 @@ def settings_gate(run):
         stop(13, f'this run was stopped by the check of the CLI\'s record ({marker.read_text().strip().splitlines()[0]}). '
                  'It stays disqualified: no request follows and no stage of it is frozen. '
                  'A qualifying run needs a new settings file with a new folder.')
-    if run.cli.records and any(run.out.glob('*-launch.json')):
+    if run.cli.records:                  # also when an interrupted request left no launch record (Codex C2b)
         session_file = run.out / 'session-id.txt'
         lines, problems = run.cli.recorded(session=session_file.read_text().strip() if session_file.is_file() else None)
         if problems:

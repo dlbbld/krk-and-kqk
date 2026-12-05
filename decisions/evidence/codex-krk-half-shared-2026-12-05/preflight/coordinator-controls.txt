@@ -110,6 +110,10 @@ ok   flow, Codex: the baseline of a stage is saved before its first request is s
 ok   flow, Codex: a stage killed before its request left a turn cannot be frozen by hand with an earlier stage's turn (Codex C1b)
 ok   flow, Codex: a stage without a saved baseline cannot be frozen by hand (Codex C1b)
 ok   flow, Codex: a started stage without a saved baseline is not resumed
+ok   flow, Codex: a wrong model recorded before the driver was killed stops a restart with exit 13 (Codex C2b)
+ok   flow, Codex: after that restart the other way on is closed too
+ok   flow, Codex: a wrong model recorded before the driver was killed stops a freeze by hand with exit 13 (Codex C2b)
+ok   flow, Codex: after that freeze by hand the other way on is closed too
 ok   flow, Codex: a normal end without the blind assessment never reaches the author's source
 ok   flow, Codex: a selector changed after its freeze stops the run before the comparison
-114 controls passed, 0 failed
+118 controls passed, 0 failed

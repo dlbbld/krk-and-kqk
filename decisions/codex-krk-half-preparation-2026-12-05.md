@@ -14,7 +14,10 @@ record were fixed, C1 and C2. Both are repaired; see
 [Repairs after Codex's audit](#repairs-after-codexs-audit). Codex's
 [recheck](codex-krk-half-preparation-recheck-2026-12-05.md) of commit
 `6a5aa139` confirmed both repairs and found three further gaps, C1a, C1b and
-C2a. They are repaired too.
+C2a. They are repaired too. Codex's
+[second recheck](codex-krk-half-preparation-second-recheck-2026-12-05.md) of
+`d9188179` confirmed those repairs and found one more gap, C2b, with a
+tested one-line fix. It is applied.
 
 **This review is a further cross-check.** Codex co-authored the methods. The
 review does not count as one of the two other AI reviewers of the
@@ -217,6 +220,22 @@ requests of the real probe. No request was sent to Codex.
 [Controls](evidence/codex-krk-half-shared-2026-12-05/preflight/coordinator-controls.txt) ·
 [Preflight](evidence/codex-krk-half-shared-2026-12-05/preflight/preflight-output.txt)
 
+## Repair after Codex's second recheck
+
+**C2b. A request interrupted before its launch record hid a wrong model.**
+The check before any request and any freeze by hand read the CLI's session
+files only when a launch record existed. If the driver was killed after
+Codex had recorded a wrong model but before the launch record was written,
+a freeze by hand ended with the recoverable exit 14 and a restart sent one
+more request. Codex's fix is applied unchanged: the check reads the session
+files whenever the CLI records them. Four new controls play the case with
+the restart first and with the freeze by hand first; both end with exit 13,
+write the marker and send no request. Without the fix the four controls
+fail. 118 controls pass. The three rehearsals and the preflight ran again
+at 21:37 UTC. No request was sent to Codex.
+[Controls](evidence/codex-krk-half-shared-2026-12-05/preflight/coordinator-controls.txt) ·
+[Preflight](evidence/codex-krk-half-shared-2026-12-05/preflight/preflight-output.txt)
+
 ## Probe of the reviewer's side
 
 The probe sends two requests through the launch path of a review, in an
@@ -271,8 +290,9 @@ removed; the archives stay with the coordinator.
   proxy. The proxy sees host names only, not contents.
 - The driver does not pin the packet manifest. Its hash is recorded above
   and is compared before the launch.
-- Codex audited `b56b8873` and rechecked `6a5aa139`. The repairs of C1a,
-  C1b and C2a have not been checked by Codex.
+- Codex audited `b56b8873` and rechecked `6a5aa139` and `d9188179`. The
+  fix of C2b is Codex's own, tested by Codex in a copy; Codex has not
+  checked it in the committed version.
 - The preflight leaves the proxy of the review running; the launch uses it.
   A rehearsal or a probe with other settings stops at the proxy check until
   that proxy is stopped.

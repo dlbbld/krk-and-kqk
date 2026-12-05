@@ -175,6 +175,8 @@ class Stand:
             self.sessions.mkdir(parents=True, exist_ok=True)
             with open(store, 'a') as stream:
                 stream.write(''.join(json.dumps(row) + '\n' for row in rows[0 if not before else 1:]))
+            if stage in self.behaviour.__dict__.get('killed_after_record', ()):
+                raise SystemExit(99)             # the driver is killed after the CLI recorded the request: no launch record
         Path(run.out, f'{tag}-launch.json').write_text(json.dumps({
             'tag': tag, 'started': f'{len(self.launches):04d}', 'exit': 0 if normal else 1, 'ended normally': normal, 'prompt': prompt,
             'session': 'stand-in', 'stream session': 'stand-in', 'recorded turns before': before}))
@@ -544,6 +546,19 @@ def codex_flow_controls(tmp):
     (run.out / 'stage2-baseline.json').unlink()
     control('flow, Codex: a stage without a saved baseline cannot be frozen by hand (Codex C1b)', run.freeze('stage2') == 14 and not run.frozen('stage2'))
     control('flow, Codex: a started stage without a saved baseline is not resumed', run.drive() == 1 and not run.frozen('stage2'))
+
+    for first in ('restart', 'freeze by hand'):
+        killed = lambda stage, attempt: GOOD[stage]
+        killed.killed_after_record, killed.recorded = ('stage1',), {'stage1': {'model': 'gpt-6.2-astra'}}
+        run = stand(killed)
+        run.drive()
+        launches = len(run.launches)
+        code = run.drive() if first == 'restart' else run.freeze('stage1')
+        control(f'flow, Codex: a wrong model recorded before the driver was killed stops a {first} with exit 13 (Codex C2b)',
+                code == 13 and len(run.launches) == launches and not run.frozen('stage1')
+                and (run.out / run_review.FAILED_SETTINGS).is_file() and not list(run.out.glob('stage1*-launch.json')))
+        control(f'flow, Codex: after that {first} the other way on is closed too',
+                (run.freeze('stage1') if first == 'restart' else run.drive()) == 13 and len(run.launches) == launches)
 
     run = stand(lambda stage, attempt: {} if stage == 'stage2' else GOOD[stage])
     code = run.drive()

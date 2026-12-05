@@ -81,7 +81,7 @@ any time: frozen stages are verified and reused.
 | [grok_sandbox.sb](grok_sandbox.sb), [codex_sandbox.sb](codex_sandbox.sb), [checker_sandbox.sb](checker_sandbox.sb) | The sandbox of each reviewer CLI and the sandbox of the selector. |
 | [probe.py](probe.py) | Before a launch: the reviewer runs fixed commands and names its tools, through the launch path of a review, in an empty folder. |
 | [after_review.py](after_review.py) | Archives the CLI's state and removes what the run created. |
-| [controls.py](controls.py) | 114 controls of the gates, of the driver's control flow and of what depends on the CLI, with stand-ins. |
+| [controls.py](controls.py) | 118 controls of the gates, of the driver's control flow and of what depends on the CLI, with stand-ins. |
 | [rehearsal.py](rehearsal.py), [stand_in_cli.py](stand_in_cli.py) | A whole run under the real reviewer account without any reviewer. |
 | [watch_stage.py](watch_stage.py) | Waits for a stage; reports a frozen stage, an ended driver or 45 minutes without change. |
 
@@ -179,7 +179,9 @@ found three more gaps: records without a turn id, a freeze by hand without
 the stage's own baseline, and a refusal with exit 13 that was not final.
 Each stage now saves its baseline before its first request, and a freeze by
 hand that finds the record incomplete ends with exit 14, after which the run
-may go on. 114 controls pass; the three rehearsals ran again. Codex has not
-checked these repairs.
+may go on. Codex's [second recheck](../../decisions/codex-krk-half-preparation-second-recheck-2026-12-05.md)
+confirmed these repairs and found that the check before a request skipped
+the session files when an interrupted request had left no launch record; its
+one-line fix is applied. 118 controls pass; the three rehearsals ran again.
 
 A reviewer is started only when Daniel names the reviewer and the method.
