@@ -2,6 +2,14 @@
 
 ## Unreleased development work
 
+- The same general checks for all three methods, 2026-12-05: the
+  rule-priority check now scans every rule of both rook methods, a Lean
+  kernel replay covers the 36-move quarter-board game, one mating-rules check
+  covers KRK half-board, KRK quarter-board and KQK Knight Follow, and the
+  quarter-board book has tests as the other two books have. 24 of 24 live
+  checks, 180 Python tests and the Lean build pass. The
+  [record](decisions/checks-for-all-three-methods-2026-12-05.md) has the
+  results. Codex has not audited the new files yet.
 - KRK half-board instruction-model pairing, 2026-12-05: Daniel decided that a
   general check which one method has, the other methods have too. KRK
   half-board now has a model written from its instruction document and a

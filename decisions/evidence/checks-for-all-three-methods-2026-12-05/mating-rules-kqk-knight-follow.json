@@ -1,0 +1,15 @@
+{
+ "method": "kqk-knight-follow",
+ "instructions that announce mate": {
+  "0.1 Corner mate": "always",
+  "1.2 Reach the edge": "sometimes",
+  "4.1 Mate": "always"
+ },
+ "choices": 531128,
+ "mating choices by instruction": {
+  "0.1 Corner mate": 192,
+  "1.2 Reach the edge": 8,
+  "4.1 Mate": 40
+ },
+ "problems": []
+}

@@ -1,0 +1,77 @@
+✔ [2/86] Built Chess (1.7s)
+ℹ [4/86] Built Probe (2.0s)
+info: Probe.lean:35:0: 175168
+✔ [7/86] Built Chess:c.o (366ms)
+✔ [8/86] Built Chess:dynlib (87ms)
+ℹ [9/86] Built Native (427ms)
+info: Native.lean:3:0: 'count_native' depends on axioms: [count_native._native.native_decide.ax_1_1]
+✔ [12/86] Built QuarterFinish (516ms)
+✔ [14/86] Built KqkChess (505ms)
+✔ [16/86] Built Method (567ms)
+✔ [18/86] Built KqkChess:c.o (99ms)
+✔ [19/86] Built QuarterFinish:c.o (130ms)
+✔ [20/86] Built QuarterFinish:dynlib (50ms)
+✔ [21/86] Built KqkChess:dynlib (51ms)
+✔ [22/86] Built Method:c.o (225ms)
+✔ [23/86] Built Method:dynlib (48ms)
+✔ [24/86] Built KnightFollow (460ms)
+✔ [26/86] Built Game (556ms)
+✔ [28/86] Built KnightFollow:c.o (254ms)
+✔ [29/86] Built KnightFollow:dynlib (50ms)
+✔ [30/86] Built Game:c.o (135ms)
+✔ [31/86] Built Game:dynlib (47ms)
+✔ [32/86] Built Table (696ms)
+✔ [34/86] Built Table:c.o (92ms)
+✔ [35/86] Built QuarterMethod (779ms)
+✔ [37/86] Built Table:dynlib (48ms)
+✔ [38/86] Built QuarterMethod:c.o (269ms)
+✔ [39/86] Built QuarterMethod:dynlib (50ms)
+✔ [40/86] Built History (710ms)
+✔ [42/86] Built KnightFollowGame (779ms)
+✔ [44/86] Built History:c.o (178ms)
+✔ [45/86] Built KnightFollowGame:c.o (152ms)
+✔ [46/86] Built QuarterGraph (751ms)
+✔ [48/86] Built KnightFollowGame:dynlib (51ms)
+✔ [49/86] Built QuarterGraph:c.o (217ms)
+✔ [50/86] Built KnightFollowHistory (434ms)
+✔ [52/86] Built KnightFollowHistory:c.o (166ms)
+✔ [53/86] Built Krk:shared (50ms)
+ℹ [54/86] Built QuarterTheorem (1.3s)
+info: QuarterTheorem.lean:28:0: 'Quarter.phase_five_mates' depends on axioms: [propext, Quot.sound, entries_checked._native.native_decide.ax_1_1]
+ℹ [57/86] Built HalfWitness (1.4s)
+info: HalfWitness.lean:69:0: 'HalfHistory.krk_half_attains_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [60/86] Built KnightFollowWitness (1.4s)
+info: KnightFollowWitness.lean:71:0: 'Kqk.KnightFollow.knight_follow_attains_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [63/86] Built QuarterCertificate (4.3s)
+ℹ [65/86] Built QuarterFullTheorem (305ms)
+info: QuarterFullTheorem.lean:128:0: 'Quarter.quarter_board_mates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ certified._native.native_decide.ax_1_1]
+info: QuarterFullTheorem.lean:129:0: 'Quarter.quarter_board_no_threefold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ certified._native.native_decide.ax_1_1]
+ℹ [68/86] Built QuarterWitness (764ms)
+info: QuarterWitness.lean:72:0: 'Quarter.quarter_board_attains_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [71/86] Built Theorem (15s)
+info: Theorem.lean:38:0: 'krk_half_board_mates' depends on axioms: [propext, Quot.sound, table_certified._native.native_decide.ax_1_1]
+✔ [74/86] Built HistoryCertificate (22s)
+ℹ [76/86] Built HistoryTheorem (190ms)
+info: HistoryTheorem.lean:73:0: 'HalfHistory.krk_half_no_threefold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ history_certified._native.native_decide.ax_1_1]
+✔ [79/86] Built KnightFollowHistoryCertificate (30s)
+ℹ [81/86] Built KnightFollowHistoryTheorem (182ms)
+info: KnightFollowHistoryTheorem.lean:75:0: 'Kqk.KnightFollow.knight_follow_no_threefold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ history_certified._native.native_decide.ax_1_1]
+ℹ [84/86] Built KnightFollowTheorem (35s)
+info: KnightFollowTheorem.lean:41:0: 'Kqk.KnightFollow.knight_follow_mates' depends on axioms: [propext,
+ Quot.sound,
+ table_certified._native.native_decide.ax_1_1]
+Build completed successfully (86 jobs).
+lake build  114.86s user 4.62s system 282% cpu 42.267 total
+lean exit 0

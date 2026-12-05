@@ -1,0 +1,65 @@
+# The same general checks for all three methods, 2026-12-05
+
+Measured commit: **`41da5faa7ba6106894582cd5a09fc06f26621175`** on `codex/post-0.8.0`. Runtime source
+identity: **`443117dacc17f82e`**. Git commits, runtime digests and raw file
+hashes are distinct identities.
+
+## Decision
+
+On 2026-12-05 Daniel decided that a general check which one method has, the
+other methods have too. A survey after the
+[half-board instruction-model pairing](krk-half-instruction-model-pairing-2026-12-05.md)
+found four more checks that did not cover KRK half-board, KRK quarter-board
+and KQK Knight Follow alike. Daniel chose to close all four.
+
+## What changed
+
+| Check | Before | Now |
+| --- | --- | --- |
+| Rule priority, [skipped_condition_check.py](../tools/checks/skipped_condition_check.py) | Half-board without 2.R5/2.F5 and phase zero; quarter-board without phase five and the rare corner start mate; Knight Follow complete | Every rule of all three methods. For half-board the condition of 2.R5/2.F5 is evaluated wherever 2.R6 or 2.R7 is played, and 0.1 comes before 0.2. For quarter-board 5.R1/5.F1 come before 5.R2/5.F2, and the branch inside the rare corner start mate follows the rook's line |
+| Lean kernel replay of a longest game | Half-board (37) and Knight Follow (31) | Also quarter-board: [QuarterWitness.lean](../proof/QuarterWitness.lean) replays the 36-move game from Kb1/Rh8 against Ke3, ending with 36.Rf8# |
+| Only an instruction that announces mate may mate | Own check for Knight Follow; for the rook methods only inside their pairings | [mating_rules_check.py](../tools/checks/mating_rules_check.py) for all three methods. It reads from each method document which rules and steps announce mate |
+| Tests of the method-book checks | Half-board and Knight Follow | Also quarter-board: [test_krk_quarter_method_book.py](../tests/test_krk_quarter_method_book.py) |
+
+No method document, controller or existing proof changed.
+
+## Results
+
+- **Live checks:** 24 of 24 pass on a clean checkout of the measured commit.
+  The three new ones are `mating-rules-krk-half`,
+  `mating-rules-krk-quarter` and `mating-rules-kqk-knight-follow`.
+- **Rule priority:** no rule is passed over while its condition holds.
+  Half-board: 254,960 decisions; the condition of 2.R5 and of 2.F5 was
+  evaluated at 25,960 decisions each where a later rule was played, and was
+  false every time. Quarter-board: 175,168 decisions; 96 starts of the rare
+  corner start mate take the three-move manoeuvre and 336 the direct mate,
+  each as the rook's line requires. Knight Follow: 195,148 decisions.
+- **Mating rules:** half-board mates only under 0.1(3), 0.2(3), 2.R4, 2.F4,
+  2.R5(2) and 2.F5(2); quarter-board only under the mating steps of the rare
+  corner start mate, 5.R1, 5.F1, 5.R2(2) and 5.F2(2); Knight Follow only
+  under 0.1, 1.2 and 4.1. Every instruction that announces mate without
+  condition mates at every choice.
+- **Lean:** a clean `lake build` with Lean 4.36.0 passes, 86 jobs.
+  `quarter_board_attains_36` depends on `propext`, `Classical.choice`
+  and `Quot.sound` only, so it uses no compiled evaluation. With the last
+  move changed to f6f7 the kernel rejects the replay.
+- **Tests:** all 180 Python tests pass. The 15 new ones are rejection
+  controls: a mate under a rule that announces none, an announced mate with a
+  reply, a label that is no rule of the document, a king approach played
+  where the mate trap applies, 0.2 played with the kings on one file, a
+  waiting move with Black's king in the corner, the wrong branch of the rare
+  corner start mate, a changed and a removed quotation in the quarter-board
+  book, and a program with another rule name against that book.
+
+The receipts and logs are in
+[the evidence folder](evidence/checks-for-all-three-methods-2026-12-05/).
+
+These are code-aware checks written by Claude Code, not independent AI
+reviews. By the mutual-audit rule Codex checks the new and changed files;
+that audit has not taken place yet.
+
+## Not examined
+
+The Notes of the method documents make claims such as "2.3 is played at most
+once". A keyword search found no check of such a claim for any method. This
+was not looked into further.
