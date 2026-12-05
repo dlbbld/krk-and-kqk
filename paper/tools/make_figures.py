@@ -13,20 +13,19 @@ BOOKS = ROOT / 'docs/methods/book'
 # data-pos is White king, White rook/queen, Black king, as in the HTML books.
 FIGURES = {
     'krk-half-board': {
+        'krk-half-board-game-start': dict(pos='f1 g2 a6', cage='rank', fence=''),
         'krk-half-board-overview-1': dict(pos='c3 a4 b6', cage='rank', fence=''),
         'krk-half-board-overview-2': dict(pos='c3 h5 c6', cage='rank', approach='d4', moves='c3d4'),
         'krk-half-board-overview-3': dict(pos='f6 b8 f8', turn='mate', control='rank'),
-        'krk-half-rank-06': dict(pos='e4 h3 g1', cage='rank', unsafe='h3h2', moves='h3a3'),
-        'krk-half-rank-07': dict(pos='e4 a3 f2', cage='rank', approach='e4', moves='a3b3'),
-        'krk-half-rank-08': dict(pos='e4 b3 e1', cage='rank', moves='b3b2'),
-        'krk-half-rank-12': dict(pos='e3 g1 e1', turn='mate', control='rank'),
     },
     'krk-quarter-board': {
+        'krk-quarter-board-game-start': dict(pos='f1 g2 a6', corner='a8'),
         'krk-quarter-board-overview-1': dict(pos='c5 d4 e2', corner='h1'),
         'krk-quarter-board-overview-2': dict(pos='d5 d4 e1', corner='h1', targets='e4 d3', moves='d5e4'),
         'krk-quarter-board-overview-3': dict(pos='e4 d4 e2', corner='h1', moves='d4d3'),
     },
     'kqk-knight-follow': {
+        'kqk-knight-follow-game-start': dict(pos='a8 d4 f5', corner='h8', atKnight=''),
         'kqk-knight-follow-overview-1': dict(pos='f1 c2 e3', corner='h8', atKnight=''),
         'kqk-knight-follow-overview-2': dict(pos='e1 a4 b6', corner='h8', atKnight='', knight='c4', moves='a4c4'),
         'kqk-knight-follow-overview-3': dict(pos='e1 d7 a8', corner='a8', locks='d7 c6', control='c8'),

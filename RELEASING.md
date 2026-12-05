@@ -156,3 +156,40 @@ name in the changelog and release notes.
    sources and required build inputs from the same tag.
 5. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`.
+
+## After a readiness release: submit the paper to arXiv
+
+Use this checklist when the tagged paper has passed the
+[publication-readiness gate](publication-readiness.md) and Daniel has authorized
+its arXiv submission. A development release ends with the GitHub steps above.
+
+1. **Prepare the source upload.** From the published tag, make a ZIP with
+   `paper.tex` and `references.bib` at its root, the included TeX files under
+   `generated/`, and the figure PDFs the manuscript uses under `figures/`.
+   Preserve relative paths and filename case. Unpack it into an empty directory
+   and run the [documented pdfLaTeX and BibTeX build](paper/README.md) there.
+   Check that all figures, citations and cross-references resolve. Keep the
+   tagged `paper/paper.pdf` handy as the reading copy.
+2. **Start the arXiv submission.** Sign in as Daniel, start a new submission
+   and select **Logic in Computer Science (cs.LO)**. Upload the ZIP as soon
+   as the form allows. Select `paper.tex` as the main file and pdfLaTeX as
+   the processor. If arXiv asks for endorsement before it allows the upload,
+   do step 3 first, then resume this same submission.
+3. **Send the endorsement request if arXiv requires one.** After selecting
+   the category, check Daniel’s inbox for arXiv’s endorsement email. Open the
+   prepared Gmail draft to **Dr. Ahmet Kara** and replace
+   `[INSERT ARXIV ENDORSEMENT LINK HERE]` with the personal link from that
+   email. Include a link to the tagged paper PDF so he can read the manuscript.
+   Once Daniel authorizes sending, send the completed draft. The
+   [arXiv endorser listing](https://arxiv.org/auth/show-endorsers/2306.14211)
+   identifies eligible authors; the personal link is the one Dr. Kara needs
+   to act on the request. See [arXiv’s endorsement instructions](https://info.arxiv.org/help/endorsement.html).
+4. **Check the preview and submit.** Once the category endorsement is in place
+   and the source has compiled, inspect arXiv’s PDF against the tagged reading
+   copy, including the figures, tables, appendices and references. Copy the
+   title, author and abstract from the tagged manuscript, confirm the category
+   and licence with Daniel, and check that the AI-assistance disclosure is
+   present. Recheck the gate for this candidate before choosing **Submit
+   Article**. Keep the submission confirmation and record the public arXiv
+   identifier and abstract-page link when announced.
+   [arXiv submission instructions](https://info.arxiv.org/help/submit/index.html)

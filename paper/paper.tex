@@ -19,6 +19,7 @@
 
 \setlist{itemsep=2pt,topsep=4pt}
 \graphicspath{{figures/}}
+\newcommand{\gameexcerpt}[1]{\hyperref[#1]{Illustrated game (Appendix~\ref*{#1})}}
 
 \newcommand{\todo}[1]{\textbf{[To complete: #1]}}
 % Display headings for the generated appendix (levels 4 and 5 of the Markdown).
@@ -314,6 +315,8 @@ of a manoeuvre are numbered, as in 3.2(2).
 
 \subsection{KRK half-board}
 
+\noindent\gameexcerpt{app:game-half}
+
 Phase zero handles one exceptional corner configuration with a prescribed
 rook manoeuvre. Ordinary play has two phases. Phase one builds a
 \emph{half cage} by placing the rook on a rank or file between the kings.
@@ -371,6 +374,8 @@ retreat, and how to continue if Black accepts it.
 
 \subsection{KRK quarter-board}
 
+\noindent\gameexcerpt{app:game-quarter}
+
 The rook and two board edges confine Black to a rectangle. The first two
 phases connect the white pieces and establish a valid quarter cage. A
 cornered king in opposition can trigger the prescribed rare corner start
@@ -418,6 +423,8 @@ rook and king to their respective lock squares. Phase five mates, using a
 rook waiting move first if Black is not yet in the corner.
 
 \subsection{KQK Knight Follow}
+
+\noindent\gameexcerpt{app:game-follow}
 
 KQK Knight Follow uses the queen to confine Black before bringing up the king
 (Figure~\ref{fig:follow}).
@@ -758,56 +765,6 @@ KRK half-board, 289{,}888 for KRK quarter-board and 288{,}336 for KQK
 Knight Follow. These are development-model comparisons, not blinded
 instruction-first reviews.
 
-\Needspace{0.45\textheight}
-\section{An illustrated game}
-\label{sec:example}
-
-Figure~\ref{fig:walk} follows four decisions in a KRK half-board game.
-At move 6 Black attacks the tightening square h2, so the rook goes to the far
-edge. At move 7 the king already occupies its approach square, so the rook
-waits one square inward. It tightens at move 8 and mates at move 12 with
-the kings in opposition.
-
-\begin{figure}[H]
-\centering
-\begin{minipage}{0.34\textwidth}\centering
-\includegraphics[width=\linewidth]{krk-half-rank-06}\\[2pt]
-\small 6.\,Ra3 (2.R2)
-\end{minipage}\hspace{1.5em}
-\begin{minipage}{0.34\textwidth}\centering
-\includegraphics[width=\linewidth]{krk-half-rank-07}\\[2pt]
-\small 7.\,Rb3 (2.R7)
-\end{minipage}\par\medskip
-\begin{minipage}{0.34\textwidth}\centering
-\includegraphics[width=\linewidth]{krk-half-rank-08}\\[2pt]
-\small 8.\,Rb2 (2.R1)
-\end{minipage}\hspace{1.5em}
-\begin{minipage}{0.34\textwidth}\centering
-\includegraphics[width=\linewidth]{krk-half-rank-12}\\[2pt]
-\small 12.\,Rg1\# (2.R4)
-\end{minipage}
-\caption{KRK half-board, a retained rank-play example (White king c4, rook c5;
-Black king b2). The first three diagrams are drawn before White's move.
-The orange arrow shows White's move. The cross on h2 marks the unsafe
-tightening square at move 6. The green ring on e4 marks the king approach
-square at move 7. The last
-diagram shows the position after mate.}
-\label{fig:walk}
-\end{figure}
-
-\noindent\textit{Complete game.} 1.\,Rc8 Kc1 2.\,Rh8 Kd2 3.\,Rh3 Ke2 4.\,Kd4 Kf2
-5.\,Ke4 Kg1 6.\,Ra3 Kf2 7.\,Rb3 Ke1 8.\,Rb2 Kd1 9.\,Ke3 Kc1 10.\,Rh2 Kd1
-11.\,Rg2 Ke1 12.\,Rg1\#.
-
-The diagrams use the board drawings of the three method books. The
-chess-piece artwork by Colin M.~L. Burnett comes via python-chess~\cite{python-chess}
-and is distributed here
-under the \hyperref[sec:artwork]{BSD licence reproduced after the references}.
-
-The illustrated games are explanations, not evidence: the full-domain
-result rests on the state graph. They are nevertheless checked: every move
-is replayed against the current controllers with its remembered state, and
-every rule label must match the rule the controller applies.
 
 \section{Limitations}
 \label{sec:limits}
@@ -851,7 +808,7 @@ links the theorem sources and describes the graph comparisons, and the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/whole-method-verification-2026-12-05.md}{verification record}
 holds their results for all three methods. Table~\ref{tab:results} identifies the measured source.
 
-The appendices are generated from the repository's instruction documents.
+Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
 evidence harness and live-check runner report the source identity, starts,
 states, rule decisions and rejection controls. Each method also has annotated games
@@ -878,6 +835,8 @@ for the content. AI systems are not authors.
 \bibliography{references}
 
 \section*{Chess-piece artwork notice}\label{sec:artwork}
+The diagrams use the method books' board drawings and Colin M.~L. Burnett's
+chess-piece artwork via python-chess~\cite{python-chess}, under the BSD licence below.
 {\small
 Copyright \textcopyright{} Colin M.~L. Burnett.
 Redistribution and use in source and binary forms, with or without
@@ -911,16 +870,218 @@ advised of the possibility of such damage.\par}
 
 \section{KRK half-board: definitions and instructions}
 \label{app:krk-half}
+\gameexcerpt{app:game-half}\par
 \input{generated/instructions-krk-half}
 
 \clearpage
 \section{KRK quarter-board: definitions and instructions}
 \label{app:krk-quarter}
+\gameexcerpt{app:game-quarter}\par
 \input{generated/instructions-krk-quarter}
 
 \clearpage
 \section{KQK Knight Follow: definitions and instructions}
 \label{app:kqk-knight-follow}
+\gameexcerpt{app:game-follow}\par
 \input{generated/instructions-kqk-knight-follow}
+
+\clearpage
+\section{Three complete games}
+\label{app:games}
+Each game begins with a cage already in place. Its length is the nearest whole
+number to the method's mean in Table~\ref{tab:results}, which averages the
+longest permitted line from each legal start. Each game follows a longest line
+from its own starting position. The two rook games start on the same squares.
+To replay a game, copy its entire PGN block, including the FEN tag.
+\subsection{KRK half-board}
+\label{app:game-half}
+\noindent\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
+\centering
+\includegraphics[width=0.97\linewidth]{krk-half-board-game-start}
+{\small White to move.\par}
+\medskip\raggedright
+White Kf1 and Rg2 against Black Ka6. The rook already separates the kings
+along the second rank. It takes three more ranks at once with 1.Rg5. After
+6.Kc4 Kc6 the kings face each other across the fifth rank. Now 7.Rg6+
+forces Black back. The same check in opposition gives mate on move 18.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Move & White & Black & White's rule \\
+\midrule
+1 & Rg5 & Kb6 & 2.R1 Tighten the rank cage \\
+2 & Ke2 & Kc6 & 2.R6 King approach \\
+3 & Kd3 & Kd6 & 2.R6 King approach \\
+4 & Ke4 & Kc6 & 2.R6 King approach \\
+5 & Kd4 & Kb6 & 2.R6 King approach \\
+6 & Kc4 & Kc6 & 2.R6 King approach \\
+7 & Rg6+ & Kd7 & 2.R4 Check in king opposition \\
+8 & Kd5 & Ke7 & 2.R6 King approach \\
+9 & Ra6 & Kf7 & 2.R7 Rook waiting move \\
+10 & Ke5 & Ke7 & 2.R6 King approach \\
+11 & Ra7+ & Kd8 & 2.R4 Check in king opposition \\
+12 & Ke6 & Kc8 & 2.R6 King approach \\
+13 & Kd6 & Kb8 & 2.R6 King approach \\
+14 & Rh7 & Ka8 & 2.R3 Evade rook \\
+15 & Kc6 & Kb8 & 2.R6 King approach \\
+16 & Rg7 & Ka8 & 2.R7 Rook waiting move \\
+17 & Kb6 & Kb8 & 2.R6 King approach \\
+18 & Rg8\# &  & 2.R4 Check in king opposition \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\medskip
+\textbf{PGN for replay}
+{\small
+\begin{verbatim}
+[Event "KRK half-board example"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KRK half-board"]
+[Black "?"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/k7/8/8/8/6R1/5K2 w - - 0 1"]
+
+1. Rg5 Kb6 2. Ke2 Kc6 3. Kd3 Kd6 4. Ke4 Kc6 5. Kd4 Kb6 6. Kc4 Kc6 7. Rg6+ {
+The kings are in opposition on the c-file. } 7... Kd7 8. Kd5 Ke7 9. Ra6 Kf7
+10. Ke5 Ke7 11. Ra7+ Kd8 12. Ke6 Kc8 13. Kd6 Kb8 14. Rh7 Ka8 15. Kc6 Kb8 16.
+Rg7 Ka8 17. Kb6 Kb8 18. Rg8# 1-0
+\end{verbatim}
+}
+
+\clearpage
+\subsection{KRK quarter-board}
+\label{app:game-quarter}
+\noindent\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
+\centering
+\includegraphics[width=0.97\linewidth]{krk-quarter-board-game-start}
+{\small White to move.\par}
+\medskip\raggedright
+White Kf1 and Rg2 against Black Ka6, as in the half-board game. Here the
+rook and the a8 corner define the cage. White opens with 1.Re2: the rook
+stays guarded and cuts off two files. On move 6 the king steps onto c2,
+the shrink target. After Black replies, 7.Rd3 completes the two-move
+shrink.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Move & White & Black & White's rule \\
+\midrule
+1 & Re2 & Ka5 & 3.1 Shrink \\
+2 & Ke1 & Ka4 & 3.3 Approach \\
+3 & Rd2 & Kb3 & 3.1 Shrink \\
+4 & Kd1 & Kc3 & 3.3 Approach \\
+5 & Kc1 & Kc4 & 3.4 King waiting move \\
+6 & Kc2 & Kb4 & 3.2(1) King to shrink target \\
+7 & Rd3 & Kc4 & 3.2(2) Shrink with rook \\
+8 & Kd2 & Kb4 & 3.4 King waiting move \\
+9 & Rc3 & Ka4 & 3.1 Shrink \\
+10 & Kc2 & Kb4 & 3.3 Approach \\
+11 & Kb2 & Kb5 & 3.4 King waiting move \\
+12 & Kb3 & Ka5 & 3.2(1) King to shrink target \\
+13 & Rc4 & Kb5 & 3.2(2) Shrink with rook \\
+14 & Kc3 & Kb6 & 3.4 King waiting move \\
+15 & Kb4 & Ka6 & 3.2(1) King to shrink target \\
+16 & Rc5 & Kb6 & 3.2(2) Shrink with rook \\
+17 & Kc4 & Kb7 & 3.4 King waiting move \\
+18 & Kb5 & Ka7 & 3.2(1) King to shrink target \\
+19 & Rc6 & Kb7 & 3.2(2) Shrink with rook \\
+20 & Kc5 & Ka8 & 3.4 King waiting move \\
+21 & Rb6 & Ka7 & 3.1 Shrink \\
+22 & Kc6 & Ka8 & 4.F4 Approach the king cage lock square \\
+23 & Kc7 & Ka7 & 4.F2 Build the target cage \\
+24 & Rc6 & Ka8 & 5.F2(1) Rook waiting move \\
+25 & Ra6\# &  & 5.F2(2) File mate \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\medskip
+\textbf{PGN for replay}
+{\small
+\begin{verbatim}
+[Event "KRK quarter-board example"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KRK quarter-board"]
+[Black "?"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/k7/8/8/8/6R1/5K2 w - - 0 1"]
+
+1. Re2 Ka5 2. Ke1 Ka4 3. Rd2 Kb3 4. Kd1 Kc3 5. Kc1 Kc4 6. Kc2 { The king
+steps onto the shrink target. } 6... Kb4 7. Rd3 { The rook completes the
+shrink. } 7... Kc4 8. Kd2 Kb4 9. Rc3 Ka4 10. Kc2 Kb4 11. Kb2 Kb5 12. Kb3 Ka5
+13. Rc4 Kb5 14. Kc3 Kb6 15. Kb4 Ka6 16. Rc5 Kb6 17. Kc4 Kb7 18. Kb5 Ka7 19.
+Rc6 Kb7 20. Kc5 Ka8 21. Rb6 Ka7 22. Kc6 Ka8 23. Kc7 Ka7 24. Rc6 Ka8 25. Ra6#
+1-0
+\end{verbatim}
+}
+
+\clearpage
+\subsection{KQK Knight Follow}
+\label{app:game-follow}
+\noindent\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
+\centering
+\includegraphics[width=0.97\linewidth]{kqk-knight-follow-game-start}
+{\small White to move.\par}
+\medskip\raggedright
+White Ka8 and Qd4 against Black Kf5. The queen is a knight's move from the
+black king, with the cage pointing to h8. For eight moves she follows
+Black, keeping that corner. On e7 she confines Black to g8 and h8, and
+stays there while her king walks from a8 to f6. From f6 the king guards g7
+for mate.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Move & White & Black & White's rule \\
+\midrule
+1 & Qe3 & Kg4 & 3.4 Follow \\
+2 & Qf2 & Kh5 & 3.4 Follow \\
+3 & Qf4 & Kg6 & 3.4 Follow \\
+4 & Qe5 & Kh6 & 3.4 Follow \\
+5 & Qf5 & Kg7 & 3.4 Follow \\
+6 & Qe6 & Kh7 & 3.4 Follow \\
+7 & Qf6 & Kg8 & 3.4 Follow \\
+8 & Qe7 & Kh8 & 3.4 Follow \\
+9 & Kb7 & Kg8 & 4.4 Approach diagonally \\
+10 & Kc6 & Kh8 & 4.4 Approach diagonally \\
+11 & Kd6 & Kg8 & 4.2 Approach along a rank or file \\
+12 & Ke6 & Kh8 & 4.2 Approach along a rank or file \\
+13 & Kf6 & Kg8 & 4.2 Approach along a rank or file \\
+14 & Qg7\# &  & 4.1 Mate \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\medskip
+\textbf{PGN for replay}
+{\small
+\begin{verbatim}
+[Event "KQK Knight Follow example"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KQK Knight Follow"]
+[Black "?"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "K7/8/8/5k2/3Q4/8/8/8 w - - 0 1"]
+
+1. Qe3 Kg4 2. Qf2 Kh5 3. Qf4 Kg6 4. Qe5 Kh6 5. Qf5 Kg7 6. Qe6 Kh7 7. Qf6 Kg8
+8. Qe7 { The queen holds e7 while the king comes up. } 8... Kh8 9. Kb7 Kg8
+10. Kc6 Kh8 11. Kd6 Kg8 12. Ke6 Kh8 13. Kf6 Kg8 14. Qg7# 1-0
+\end{verbatim}
+}
 
 \end{document}

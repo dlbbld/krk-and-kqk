@@ -38,7 +38,7 @@ in moves. Prescribed early mates remain part of the methods.
 | `paper.pdf` | The compiled paper, committed beside its source. |
 | `references.bib` | Bibliography. Each entry records how far it has been checked. |
 | `generated/instructions-*.tex` | Appendix: the exact instruction excerpts, generated. |
-| `figures/source/*.svg` | The 13 diagrams used by the paper. The chess-piece artwork is by Colin M. L. Burnett, as credited in the article. |
+| `figures/source/*.svg` | The diagrams used by the paper. The chess-piece artwork is by Colin M. L. Burnett, as credited in the article. |
 | `figures/*.pdf` | Vector PDFs rendered from the SVG sources. |
 | `tools/instructions_to_tex.py` | Writes the appendix from the method documents. |
 | `tools/make_figures.py` | Draws the paper's positions with each method book's renderer and exports SVG and vector PDF. |
@@ -60,9 +60,16 @@ python paper/tools/make_figures.py
 To regenerate the figures, install the Python packages `playwright` and
 `pypdf` and run `python -m playwright install chromium`. Alternatively,
 use an installed browser with `make_figures.py --channel msedge` or
-`--channel chrome`. The thirteen positions and their annotations are in
-`make_figures.py`. Board styling and piece drawings come from the method
-books. Compiling the manuscript alone uses the checked-in figure PDFs.
+`--channel chrome`. The nine overview positions and the three starting
+diagrams for Appendix D are specified in `make_figures.py`. Board styling
+and piece drawings come from the method books. Compiling the manuscript alone uses
+the checked-in figure PDFs.
+
+Each Appendix D score is a complete longest line from its FEN. The three
+lengths (18, 25 and 14 White moves) are the rounded full-domain means in the
+results table. The two rook methods use the same FEN. To check a game's
+length, pass its FEN to the controller's `game` command with `--half`,
+`--quarter` or `--knight-follow`. Tied longest lines can differ in moves.
 
 Compile with [Tectonic](https://tectonic-typesetting.github.io/) (installed
 on the iMac with Homebrew); it runs BibTeX itself:
