@@ -2,6 +2,14 @@
 
 ## Unreleased development work
 
+- Whole-method verification, 2026-12-05: on a clean checkout of `d1ed7c9a`,
+  runtime source identity `443117dacc17f82e`, all Rust and Python tests, the
+  evidence harness, the audits, all 20 live checks and the Lean proofs pass.
+  The three methods mate from every start within 37, 36 and 31 White moves,
+  as the paper's result table says. The Lean rules agree with the program
+  graphs in every compared pair. The instruction excerpts and the program
+  graphs are those of the December reviews
+  ([record](decisions/whole-method-verification-2026-12-05.md)).
 - Licences, 2026-12-05: the software is licensed under GPL-3.0-only and the
   written material under CC BY 4.0. The new `LICENSE` states the split and
   names the chess-piece artwork by Colin M. L. Burnett, which keeps its own

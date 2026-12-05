@@ -6,7 +6,7 @@ For the current instructions and results, start with the [three article methods]
 
 | Question | Where to look |
 | --- | --- |
-| Which domains, continuations and endings are checked? | [Verification methodology](../docs/verification-methodology.md) and [release 0.8.0 verification](release-0.8.0-verification.md) |
+| Which domains, continuations and endings are checked? | [Verification methodology](../docs/verification-methodology.md), the [whole-method verification of 2026-12-05](whole-method-verification-2026-12-05.md) and [release 0.8.0 verification](release-0.8.0-verification.md) |
 | What difference does the half-board check with mate trap make? | [Controlled comparison and per-start results](krk-half-edge-push-2026-11-01.md) and [integration into the method](krk-half-mate-trap-integration-2026-11-01.md) |
 | What was proved in Lean? | [Theorems, witnesses, trust assumptions and build commands](../proof/README.md) |
 | Who measures and compares in an independent AI review? | [Shared checker: pilot and adoption of 2026-12-01](shared-review-checker-2026-12-01.md) |

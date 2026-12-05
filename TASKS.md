@@ -2,7 +2,7 @@
 
 ## Article candidate
 
-- [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md).
+- [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md). The [run of 2026-12-05](decisions/whole-method-verification-2026-12-05.md) on commit `d1ed7c9a` passed. Before the release, repeat it on the final commit or show that no runtime source and no method document changed since.
 - [ ] Check one count in the [proof notes](proof/README.md). The Knight Follow comparison section says the same script compares 313,336 pairs on the half-board files. The half-board table in the same document gives 313,984, and Codex’s review of 30 November found that both comparison scripts give 313,984 with 1,405,240 edges.
 - [ ] Finish the bibliography checks against the original publications, including the ICGA Journal page range. Check precedents before claiming historical priority for systematic use of the mate trap.
 - [ ] Finalise author name and affiliation, arXiv category and AI-assistance disclosure. Record the final version tag, exact commit and version-specific archive DOI when available. Regenerate and inspect the paper and its three instruction appendices together. See the [manuscript notes](paper/README.md) and [publication plan](docs/authorship-and-publication.md).
