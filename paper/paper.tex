@@ -156,16 +156,27 @@ rectangle even when a faster mate exists. He chooses it for its ease
 of learning~\cite[pp.~10--11, 17]{silman2007}.
 
 \paragraph{Endgame tablebases.}
-Retrograde analysis computes exact game-theoretic values for small endgames
-and was applied to chess endgames from the
-1970s~\cite{stroehlein1970,thompson1986}; later tablebases index all
-positions with few pieces compactly~\cite{nalimov2000}. Tablebases give
-optimal moves for every position. They do not provide instructions a
-person could follow, and our procedures do not aim for optimal play.
+Retrograde analysis works backwards from terminal positions.
+Str\"ohlein reported that even the longest mate under optimal play takes
+only 16 White moves with a rook and 10 with a queen~\cite[pp.~60--61]{stroehlein1970}.
+Thompson applied retrograde analysis to further endings~\cite{thompson1986},
+and compact indexing made larger endgame tables practical~\cite{nalimov2000}.
 
 \paragraph{Verified playing strategies.}
-Early programs played elementary endgames by explicit
-strategies~\cite{huberman1968}. Bratko gave a KRK strategy built from
+Huberman translated textbook advice for the rook ending into criteria for
+judging whether a position had improved, and described the additional rules
+her program needed~\cite[ch.~4, pp.~38--53]{huberman1968}.
+Bramer's rook program ranks the positions White can reach in one move.
+Its nontechnical description illustrates the classes of position in order
+of preference~\cite[Appendix~1, pp.~251--255]{bramer1977}.
+To check a playing program, Bramer worked backwards from mate, retaining
+the move the program selects for White and accounting for every legal Black
+reply~\cite[pp.~92--93]{bramer1979}. He reported winning algorithms for
+both rook and queen against a lone king~\cite{bramer1982}. Our instructions
+tell the player which rule or manoeuvre step applies and which moves it
+permits. The check follows each permitted move and its prescribed continuation.
+
+Bratko gave a KRK strategy built from
 advice rules, with a pen-and-paper correctness proof~\cite{bratko1978}.
 Mari\'c, Jani\v{c}i\'c and Malikovi\'c formalised a variant of it and
 proved it correct~\cite{maric2015,janicic2019}. The 2019 version applies, in
@@ -190,8 +201,8 @@ $n \times n$ board with $n \geq 4$.
 
 Exhaustive verification of a written KRK strategy, and a machine-checked
 proof of one, therefore already exist, and our full-domain graph analysis
-is closely related to their retrograde analysis. Our work differs in four
-respects. First, the object is the complete natural-language text,
+is closely related to their retrograde analysis. Our work differs from
+that KRK formalisation in four respects. First, the object is the complete natural-language text,
 printed in full, with defined terms, phases and continuations; the
 verification addresses whether the program follows that text. Second, our
 rules supply explicit moves for the exceptional corner positions as well as
@@ -211,17 +222,24 @@ Our results concern the $8 \times 8$ board.
 
 For KQK, Zuidema's program evaluates each candidate by how many legal
 replies it leaves Black, with a preference for a central queen when
-breaking ties~\cite[sec.~5]{zuidema1976}. Hurd used HOL4 to construct
+breaking ties~\cite[sec.~5, p.~26]{zuidema1976}. Hurd used HOL4 to construct
 verified databases for pawnless endings up to four pieces, including KQK.
 His KQK result gives the distance when White chooses a fastest win. Here
 we fix a written policy and ask how long even its slowest permitted choice
-can take~\cite{hurd2005}. For king, bishop and knight against king, Guid
-and colleagues derived a hierarchy of teaching goals from a tablebase.
+can take~\cite{hurd2005}.
+
+\paragraph{From teaching goals to moves.}
+Sadikov and Bratko learned three stages of the rook ending from a tablebase.
+For example, one stage aims to drive the defending king to the edge.
+To choose a move, their program searches six plies ahead and evaluates
+positions with a function learned for that stage~\cite[pp.~332--333]{sadikov2006}.
+For king, bishop and knight against king, Guid and colleagues derived a
+hierarchy of teaching goals from a tablebase.
 Their search-based implementation mated against optimal defence in a
 sample of 100 difficult starting positions. Their instructions assume the
 player handles piece loss, stalemate and repetition~\cite{guid2010}.
-These are distinct ways of connecting a chess explanation to evidence
-about the play it generates.
+Our procedures specify which piece to move and how to find its permitted
+destination squares from the board.
 
 \paragraph{Concrete moves and prescribed endings.}
 For example, KRK quarter-board excludes a two-by-two quarter cage through
@@ -799,7 +817,7 @@ every rule label must match the rule the controller applies.
   by both sides KRK never needs more than 16 White moves to mate and KQK
   never more than 10; the procedures' longest permitted lines are 37, 36
   and 31 moves. Hurd's verified tablebases give both optimal maxima for
-  the same numbers of White-to-move placements~\cite{hurd2005}. The UCI
+  the same numbers of White-to-move placements~\cite[Table~1, p.~97]{hurd2005}. The UCI
   KRK dataset covers Black-to-move positions, including draws and
   positions already mated~\cite{bain1994}.
   A separate retrograde analysis included with the paper reproduces both
