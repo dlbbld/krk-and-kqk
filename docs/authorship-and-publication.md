@@ -86,6 +86,33 @@ as authors. See its [AI policy within moderation](https://info.arxiv.org/help/mo
 
 ## Zenodo
 
+### Proposed contents of the version 1.0.0 archive
+
+Reference [1] in the paper cites the reference implementation and verification
+artifacts. The proposed deposit gives a reader the material to play the three
+published methods and independently check the claims in the paper. Assemble it
+from an explicit list of files at the verified release tag. Preserve the
+repository paths used by build commands and scripts.
+
+| What the reader gets | What to select |
+| --- | --- |
+| Paper and playing instructions | The tagged `paper/paper.pdf` byte for byte, its TeX source, bibliography, generated appendices, diagrams and build inputs. Include the three instruction documents under `docs/methods/`, their cited game files, and the three release editions of the illustrated method books in HTML and PDF. |
+| Programs that play and check the methods | The Rust source under `src/`, Cargo build files, the Python tools and tests used for the published checks, and their local dependencies and required inputs. Include the material needed to regenerate the paper's examples, figures and reported tables. |
+| Evidence for the results | The three Lean proofs with their build inputs and comparison tools, the cited exhaustive measurements, and the release verification record. For each of the six independent readings, include the exact instruction input, frozen reviewer program, final report and recorded comparison with the author's program. Include the evidence needed to check those reports and the versions of the checkers that produced the cited figures. |
+| A way to reproduce and cite the work | An archive README with a route to each paper result, commands, tool versions and expected results. Include the file list with SHA-256 hashes, full tagged commit, measured source identities, citation information and the repository's licence and artwork notices. |
+
+Select evidence by following each published claim to its files. Include any
+older input or checker a cited result depends on, with its original identity.
+Internal correspondence, superseded experiments, Git history, local build
+output and third-party book copies are outside the proposed contents.
+
+At packaging time, inventory the actual paths at the tag and test the resulting
+ZIP after extracting it into an empty directory away from the checkout. Follow
+the archive README to build the programs and paper, run the reported checks
+and compare the results with the paper and the six review records. Record the
+final file list, archive size and checksums. The existing release procedure
+covers the separate decision to publish and the check of the reserved DOI.
+
 **Zenodo is the initial recommendation for the eventual archival record.** It
 supports publications, software and other research objects. Authors upload files,
 describe them with metadata such as title and creators, then publish. Publication
