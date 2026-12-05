@@ -55,7 +55,7 @@ Codex saved no corrected selector and no second reading.
 Codex found no instruction/continuation mismatch and no starred rule with
 several moves. Its reading lists three cases that the text does not cover,
 each tested with a memory Codex set by hand:
-[Codex's reading](evidence/codex-krk-half-shared-2026-12-05/initial/reading.md)
+[Codex's reading](evidence/codex-krk-half-shared-2026-12-05/workspace/reading.md)
 
 | Finding | What Codex states | In play |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ the program decides more or less than the text. None changed a move, rule
 number, step, reply or ending on a paired state. The coordinator found each
 quoted passage in the source at the packet commit and checked the three
 boards Codex cites in the paired states.
-[Codex's comparison](evidence/codex-krk-half-shared-2026-12-05/comparison-assessment/comparison.md)
+[Codex's comparison](evidence/codex-krk-half-shared-2026-12-05/workspace/comparison.md)
 
 | In the program | Codex's reading | Coordinator's note |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ confirms that the compared command does not use them.
 ## Player burden
 
 Codex's predictions, from reading only:
-[usability notes](evidence/codex-krk-half-shared-2026-12-05/initial/usability.md)
+[usability notes](evidence/codex-krk-half-shared-2026-12-05/workspace/usability.md)
 
 - **Phase zero:** recognizing the rare corner start before the cage rules is
   harder than its three moves; the board-edge reversal of the waiting move
@@ -181,7 +181,7 @@ Codex's access statement says that it checked for `AGENTS.md` files in its
 folder and the folders above, found none, and could not list the parent
 folder. It names its model only as "based on GPT-6"; the CLI's record names
 `gpt-6.2-sol`.
-[Access statement](evidence/codex-krk-half-shared-2026-12-05/initial/access.md)
+[Access statement](evidence/codex-krk-half-shared-2026-12-05/workspace/access.md)
 
 **Close.** The live workspace equalled the stage-three freeze file for file.
 Codex left no temp entry. The CLI's sessions, databases and logs were
@@ -194,6 +194,12 @@ again holds no Codex session or memory.
 - The coordinator did not replay Codex's five sample games on their own.
   They are lines of the frozen selector, which the checker followed from
   every start.
+- The folder `workspace` of the evidence is Codex's workspace as frozen after
+  stage three, without the 7.5 MB `blind-result/reached.tsv`, which is in
+  `blind-original` compressed. Every file in it has the hash the stage-three
+  freeze lists; the deliverables of the earlier stages are unchanged in it.
+  The folders `initial`, `blind-assessment` and `comparison-assessment` hold
+  each freeze's hash list, access audit, inputs record and the CLI's record.
 - The raw run streams and the archive of the CLI's state stay with the
   coordinator and are not published: the session files hold account
   identifiers. The stage folders hold the audits and records made from them.
