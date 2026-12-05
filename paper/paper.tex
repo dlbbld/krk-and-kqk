@@ -74,6 +74,12 @@ version of the strategy covers every board size from
 $4 \times 4$~\cite{maric2015,janicic2019}. Such rules are stated briefly in prose,
 while the proofs concern their formal encoding.
 
+AI assistance helped us turn familiar mating ideas into precise playing
+rules and develop the programs and formal proofs used to verify them.
+Even with only three pieces, our comparisons cover more than 280{,}000
+White decision states per method. At each we check every permitted White
+move and every legal Black reply.
+
 Our design objective is to make move selection as simple as we can while
 guaranteeing mate within the fifty-move limit. Each rule gives the player
 a destination, a choice among defined squares, or a short manoeuvre with
@@ -236,7 +242,7 @@ The methods give exceptional corner positions their own mating instructions
 where the player first needs them. KRK half-board recognises a particular
 corner opening in phase zero. KRK quarter-board can call its rare corner
 start mate while connecting the pieces or building the cage. KQK Knight Follow
-checks for a specified corner mate at the start. Handling each case
+checks for its specified corner mate in phase zero. Handling each case
 there lets the later cage rules concentrate on their ordinary task,
 without asking the player to look for the same exception on every move.
 
@@ -371,11 +377,12 @@ rook still guarded (Figure~\ref{fig:quarter}).
 \includegraphics[width=\linewidth]{krk-quarter-board-overview-3}\\[2pt]
 \small Rook shrinks the cage
 \end{minipage}
-\caption{KRK quarter-board. The guarded rook on d4 forms a 20-square cage.
-Only the 12 squares behind its rank and file are available to Black (left).
+\caption{KRK quarter-board. The guarded rook on d4 forms a 20-square quarter
+cage (left). This count includes the rook's lines, with 12 squares behind them.
 After the kings move, \mbox{7.\,Ke4} puts White's
 king on a shrink target (centre). After \mbox{7\ldots Ke2}, the prescribed
-\mbox{8.\,Rd3} reduces the cage to 15 squares (right). Orange arrows show
+\mbox{8.\,Rd3} reduces the quarter cage to 15 squares, eight behind the
+rook's lines (right). Orange arrows show
 White's move and blue arrows show Black's reply.}
 \label{fig:quarter}
 \end{figure}
