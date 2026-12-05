@@ -334,35 +334,46 @@ def knight_follow(graph, report):
                  cases, exceptions)
 
 
-# Each Note of a document, by its opening words, and the claims that cover it.
+# Complete Note texts, with whitespace normalized by notes(), and their checked claims.
+PHASE_NOTE = 'Phases go forward only. Once you leave or skip a phase, the instructions never lead you back to it.'
 KNOWN = {
     'krk-half': {
-        "The king approach square is a knight's move": ["The king approach square is a knight's move from Black's king"],
-        'Phases go forward only': ['Phases go forward only'],
+        "The king approach square is a knight's move from Black's king.":
+            ["The king approach square is a knight's move from Black's king"],
+        PHASE_NOTE: ['Phases go forward only'],
     },
     'krk-quarter': {
-        'If our king guards the rook in a quarter cage of two times two':
+        ("If our king guards the rook in a quarter cage of two times two squares and Black's king is in the corner, "
+         "Black has no legal move when it is Black's turn. This is stalemate."):
             ['Two times two quarter cage, rook guarded, Black in the corner: stalemate'],
-        'In the target cage, only two squares':
+        ("In the target cage, only two squares of the quarter cage are not on the rook's rank or file: "
+         "the quarter cage's corner and one square next to it. Black's king is confined to these two squares."):
             ['Target cage: the corner and one square next to it, Black confined to them'],
-        'Phases go forward only': ['Phases go forward only'],
-        '2.3 is played at most once': ['2.3 is played at most once',
-                                       'After the reply to 2.3: a valid quarter cage, or 2.1 or 2.2 supplies the move'],
-        'When 3.1 applies, the rook moves at most two squares': ['When 3.1 applies, the rook moves at most two squares'],
-        'They do not change while the one-line quarter cage keeps its corner':
+        PHASE_NOTE: ['Phases go forward only'],
+        ("2.3 is played at most once. After Black's reply there is a valid quarter cage, "
+         "or 2.1 or 2.2 supplies the move."):
+            ['2.3 is played at most once', 'After the reply to 2.3: a valid quarter cage, or 2.1 or 2.2 supplies the move'],
+        'When 3.1 applies, the rook moves at most two squares.': ['When 3.1 applies, the rook moves at most two squares'],
+        'They do not change while the one-line quarter cage keeps its corner.':
             ['The lock squares do not change while the one-line quarter cage keeps its corner'],
-        'In either three-move manoeuvre, Black has exactly one legal reply':
+        ('In either three-move manoeuvre, Black has exactly one legal reply after the first move and exactly one '
+         'after the second. No mating search is required.'):
             ['Rare corner start mate: exactly one legal reply after the first and after the second move'],
     },
     'kqk-knight-follow': {
-        "With the queen a knight's move from its corner":
+        ("With the queen a knight's move from its corner, the quarter cage consists of two times three or three "
+         "times two squares. With Black's king in its corner and Black to move, Black has no legal move. With the "
+         "queen diagonally next to its corner, the quarter cage consists of two times two squares, and Black's king "
+         "in its corner is in check. The rules therefore require a valid quarter cage."):
             ["Queen a knight's move from the corner: two by three squares and no legal move; "
              'diagonally next to it: two by two squares and check'],
-        'Phases go forward only': ['Phases go forward only'],
-        'Rules 1.3 and 1.4 are played at most once in total':
+        PHASE_NOTE: ['Phases go forward only'],
+        ('Rules 1.3 and 1.4 are played at most once in total. After either rule, 1.1 builds a valid quarter cage '
+         'on our next move.'):
             ['Rules 1.3 and 1.4 are played at most once in total',
              'After 1.3 or 1.4, 1.1 builds a valid quarter cage on our next move'],
-        'In positions reached here, the queen can reach exactly one':
+        ('In positions reached here, the queen can reach exactly one of the two queen cage lock squares, '
+         'and this move creates the target cage.'):
             ['At 3.1 the queen reaches exactly one of the two lock squares, and the move creates the target cage'],
     },
 }
@@ -373,18 +384,16 @@ def audit(method, lines, document=None):
     report = Report()
     CHECKS[method](Graph(lines), report)
     problems = []
-    covered = set()
-    for note in notes(method, document):
-        opening = next((key for key in KNOWN[method] if note.startswith(key)), None)
-        if opening is None:
-            problems.append(f'a Note that this check does not know: {note[:70]}')
+    document_notes = notes(method, document)
+    for note in document_notes:
+        if note not in KNOWN[method]:
+            problems.append(f'a Note that this check does not know: {note}')
             continue
-        covered.add(opening)
-        for name in KNOWN[method][opening]:
+        for name in KNOWN[method][note]:
             if not report.claims[name]['holds']:
                 problems.append(f'claim fails or was not exercised: {name}')
-    problems += [f'the document no longer has the Note: {key}' for key in KNOWN[method] if key not in covered]
-    return dict(method=method, notes=len(notes(method, document)), claims=report.claims, problems=sorted(set(problems)))
+    problems += [f'the document no longer has the Note: {note}' for note in KNOWN[method] if note not in document_notes]
+    return dict(method=method, notes=len(document_notes), claims=report.claims, problems=sorted(set(problems)))
 
 
 def main():

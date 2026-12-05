@@ -39,6 +39,19 @@ class NoteClaims(unittest.TestCase):
         self.assertTrue(any(p.startswith("the document no longer has the Note")
                             for p in check.audit("krk-half", [], removed)["problems"]))
 
+    def test_changing_the_piece_named_at_the_end_of_a_note_is_reported(self):
+        text = (ROOT / check.DOCUMENT["krk-half"]).read_text(encoding="utf-8")
+        original = "The king approach square is a knight's move from Black's king."
+        altered = "The king approach square is a knight's move from the rook."
+        self.assertEqual(text.count(original), 1)
+        lines = graph(("0", 2, "3k4/8/2K5/R7/8/8/8/8 w - - 0 1",
+                       [("1.1 Half cage now", "a5a7", [("d8c8", "1")])]),
+                      ("1", 1, "2k5/R7/2K5/8/8/8/8/8 w - - 0 2",
+                       [("2.R4 Mate", "a7a8", [("-", "-")])]))
+        self.assertEqual(check.audit("krk-half", lines, text)["problems"], [])
+        problems = check.audit("krk-half", lines, text.replace(original, altered))["problems"]
+        self.assertIn(f"a Note that this check does not know: {altered}", problems)
+
     def test_a_rook_shrink_of_three_squares_is_reported(self):
         name = "When 3.1 applies, the rook moves at most two squares"
         far = self.claims("krk-quarter", ("0", 2, self.QUARTER, [("3.1 Shrink", "a1a4", [("e3e2", "1")])]),

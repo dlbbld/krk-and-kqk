@@ -70,7 +70,9 @@ def read_graph(producer=None):
             f = raw.decode().rstrip('\n').split('\t')
             if f[0] == 'node':
                 assert f[3] == '0' and f[4] != '-'
-                nodes[int(f[1])] = (f[2] == '1', int(f[4]), position(f[5]))
+                node = int(f[1])
+                require(node not in nodes, 'duplicate node ID', node)
+                nodes[node] = (f[2] == '1', int(f[4]), position(f[5]))
             else:
                 assert f[0] == 'edge'
                 target = None if f[5] == '-' else int(f[5])
@@ -82,7 +84,9 @@ def read_graph(producer=None):
 def compare(nodes, edges):
     """Walk all pairs of a graph node and a model memory. Raise Difference at the first mismatch."""
     roots = {i for i, n in nodes.items() if n[0]}
-    require({nodes[i][2] for i in roots} == set(model.legal_starts()), 'starts')
+    start_boards = {nodes[i][2] for i in roots}
+    require(len(roots) == len(start_boards), 'duplicate start', len(roots), len(start_boards))
+    require(start_boards == set(model.legal_starts()), 'starts')
     start = [(i, ('start',)) for i in sorted(roots)]
     children, order, stack = {}, [], list(start)
     decisions, transitions = Counter(), 0
