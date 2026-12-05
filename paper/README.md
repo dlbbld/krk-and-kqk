@@ -10,6 +10,11 @@ Each method has an illustrated method book and annotated example games. The arti
 instructions for human play and verifies their mating guarantees for every
 legal White-to-move start in the stated domain.
 
+Apply the [primary editorial objective](../PROJECT_DNA.md#primary-editorial-objective)
+when drafting and reviewing the paper. Each passage should help the reader
+understand the procedures, assess a claim or reproduce a result. Keep
+internal development history in the decision and review records.
+
 The verification section follows
 [the verification methodology](../docs/verification-methodology.md).
 It also reports the [Lean results for all three methods](../proof/README.md).
@@ -36,7 +41,7 @@ in moves. Prescribed early mates remain part of the methods.
 | `figures/source/*.svg` | The 13 diagrams used by the paper. The chess-piece artwork is by Colin M. L. Burnett, as credited in the article. |
 | `figures/*.pdf` | Vector PDFs rendered from the SVG sources. |
 | `tools/instructions_to_tex.py` | Writes the appendix from the method documents. |
-| `tools/make_figures.py` | Renders the figures (svglib and reportlab; any platform). |
+| `tools/make_figures.py` | Draws the paper's positions with each method book's renderer and exports SVG and vector PDF. |
 | `tools/optimal_maxima.py` | Retrograde analysis of optimal play: KRK 16 and KQK 10 White moves at most. |
 
 The appendix uses the same instruction excerpt as the independent review
@@ -51,6 +56,13 @@ rendered as the rule's continuation, not as a sub-item.
 python paper/tools/instructions_to_tex.py
 python paper/tools/make_figures.py
 ```
+
+To regenerate the figures, install the Python packages `playwright` and
+`pypdf` and run `python -m playwright install chromium`. Alternatively,
+use an installed browser with `make_figures.py --channel msedge` or
+`--channel chrome`. The thirteen positions and their annotations are in
+`make_figures.py`. Board styling and piece drawings come from the method
+books. Compiling the manuscript alone uses the checked-in figure PDFs.
 
 Compile with [Tectonic](https://tectonic-typesetting.github.io/) (installed
 on the iMac with Homebrew); it runs BibTeX itself:

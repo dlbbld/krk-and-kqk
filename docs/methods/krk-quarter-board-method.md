@@ -1,5 +1,7 @@
 # The KRK quarter-board method
 
+© 2026 Daniel Bächli. Instructions licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 We play White's king and rook against Black's king, with White to move
 in any legal position without castling rights.
 

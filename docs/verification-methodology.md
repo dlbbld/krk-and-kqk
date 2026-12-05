@@ -153,10 +153,10 @@ The architecture developed through repeated implementation-and-review
 iterations involving Codex and Claude Code. Review findings led to stronger
 tests for instruction compliance, continuation memory, terminal behaviour,
 repetition, source identity and the checkers' own rejection behaviour. Report
-these roles in the methodology and AI-assistance disclosure. Daniel describes
-more than ten review iterations; use "repeated review iterations" in the paper
-until an exact count and its counting convention are reconstructed from the
-dated records.
+the relevant roles in the AI-assistance disclosure. In the paper, explain
+which checks exercise the published rules, what those checks found and what
+limits apply. A brief statement that review was repeated communicates the
+extent of the work. Keep the sequence of individual reviews in the dated records.
 
 These development exchanges are not the publication gate's independent AI
 reviews. The distinction between code-aware development review and a fresh

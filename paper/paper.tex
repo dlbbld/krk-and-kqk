@@ -28,7 +28,8 @@
 \title{Human-Readable Mating Procedures for KRK and KQK\\
 with Instruction-Aware Exhaustive Verification}
 \author{Daniel B\"achli\thanks{\href{mailto:daniel.baechli.chess@gmail.com}{\nolinkurl{daniel.baechli.chess@gmail.com}}}}
-\date{}
+\date{\small \textcopyright{} 2026 Daniel B\"achli. Paper licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 
 \begin{document}
 \maketitle
@@ -318,9 +319,11 @@ Phase two keeps the chosen direction and drives Black to the edge
 \includegraphics[width=\linewidth]{krk-half-board-overview-3}\\[2pt]
 \small Check at the edge
 \end{minipage}
-\caption{KRK half-board. The rook on a4 separates the kings (left).
+\caption{KRK half-board. The rook on a4 separates the kings along the
+amber rank. Green shading marks the cage (left).
 After a later rook check and retreat, White plays 6.\,Kd4 to reach the
-approach square for the black king on c6 (centre). Black's reply
+approach square for the black king on c6 (centre). The orange arrow shows
+White's move and the green ring marks its destination. Black's reply
 \mbox{6\ldots Kd6} brings the kings into opposition. The same game ends
 with a rook check on the edge (right).}
 \label{fig:half}
@@ -340,13 +343,13 @@ After \mbox{1\ldots Ka4}, White instead plays \mbox{2.\,Rg5}, forcing
 \mbox{2\ldots Ka3}, and mates with \mbox{3.\,Ra5\#}. The instructions
 call this two-move finish the \emph{trap mate}.
 
-Capablanca's second rook example ends with a check, a wait and mate.
-After \mbox{9.\,Ra4+ Kb1}, a waiting move along the a-file forces
-\mbox{10\ldots Kc1} and permits \mbox{11.\,Ra1\#}~\cite[ch.~I, Example~2]{capablanca1921}.
+In Capablanca's example, White has Kc3 and Rb4 against Ka2, with White to
+play move nine~\cite[ch.~I, Example~2, pp.~5--6]{capablanca1921}.
+After \mbox{9.\,Ra4+ Kb1}, White waits on the a-file, for example
+\mbox{10.\,Ra5 Kc1} \mbox{11.\,Ra1\#}.
 The KRK half-board rules specify when to offer this trap while Black can
 still retreat, which rook waiting move to play if Black declines the
-retreat, and how to continue if Black accepts it. Section~\ref{sec:results}
-measures the effect of including this rule.
+retreat, and how to continue if Black accepts it.
 
 \subsection{KRK quarter-board}
 
@@ -384,12 +387,11 @@ rook still guarded (Figure~\ref{fig:quarter}).
 \small Rook shrinks the cage
 \end{minipage}
 \caption{KRK quarter-board. The guarded rook on d4 forms a 20-square quarter
-cage (left). This count includes the rook's lines, with 12 squares behind them.
+cage (left). This count includes the rook's amber lines, with 12 squares behind them.
 After the kings move, \mbox{7.\,Ke4} puts White's
-king on a shrink target (centre). After \mbox{7\ldots Ke2}, the prescribed
+king on the nearer shrink target (solid green ring, centre). After \mbox{7\ldots Ke2}, the prescribed
 \mbox{8.\,Rd3} reduces the quarter cage to 15 squares, eight behind the
-rook's lines (right). Orange arrows show
-White's move and blue arrows show Black's reply.}
+rook's lines. The right panel shows the position before the rook moves.}
 \label{fig:quarter}
 \end{figure}
 
@@ -421,7 +423,8 @@ queen on c2 and Black's king on e3 (left). In the centre diagram, the queen on a
 and Black's king on b6 are a knight's move apart. The inversion
 \mbox{7.\,Qc4} keeps the same distance on the other side of Black's king
 and changes the cage corner from h8 to a8. Black replies \mbox{7\ldots Ka7}.
-At the lock square (right), the queen can wait for her king to approach.}
+At the lock square d7 (right), the queen covers c8 and can wait for her king
+to reach c6. The plum rings mark d7 and c6.}
 \label{fig:follow}
 \end{figure}
 
@@ -614,8 +617,9 @@ All listed checks pass at that source.}
 
 Agreement between a model and a controller written by the same developers
 does not show that a fresh reader derives the same moves from the text.
-As a cross-check, two other AI systems, Gemini (Google) and Grok (xAI),
-each implemented all three methods from the written text in December 2026.
+The instructions underwent repeated rounds of independent review. In the
+round reported here, Gemini (Google) and Grok (xAI) each implemented all
+three methods from the written text.
 Each reviewer received the definitions and playing instructions with a
 neutral request for a move selector. It saw no program, test or result of
 the author before its selector was fixed. For each method both reviewers
@@ -625,28 +629,30 @@ reproduced in Appendices~A--C.
 Every selector mates from every start of its domain, with the longest
 lines of 37, 36 and 31 White moves and the means of
 Table~\ref{tab:results}. Each selector was then compared with the author's
-program on every state reached in play. The comparisons found no
-difference in permitted moves, rule numbers, Black replies or successors
-on any paired state. The counts below compare paired White decision states.
+program on every state reached in play. All six comparisons agreed on
+which moves White could play, which rule selected each move, which replies
+Black could make and how play continued after each reply. The counts below
+give the number of White decision states checked by each reviewer. A state
+includes the board position and the place in the instructions at which
+White resumes play.
 
 \begin{itemize}
 \item \textbf{KRK half-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-half-instruction-first-2026-12-01.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-half-shared-2026-12-02.md}{Grok's comparison}
-each covered 313{,}984 White decision pairs. Gemini counted a further
-70{,}952 Black-reply pairs, giving its total of 384{,}936. Grok checked
-Black replies on the outgoing moves from each White decision.
+each covered 313{,}984 White decision states. Gemini's reported total of
+384{,}936 includes these states and 70{,}952 states with Black to reply.
 \item \textbf{KRK quarter-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-quarter-shared-2026-12-02.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-quarter-shared-2026-12-02.md}{Grok's comparison}
-each covered 288{,}928 paired states.
+each covered 288{,}928 White decision states.
 \item \textbf{KQK Knight Follow.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-knight-follow-shared-2026-12-02.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-knight-follow-shared-2026-12-02.md}{Grok's comparison}
-each covered 288{,}280 paired states.
+each covered 288{,}280 White decision states.
 \end{itemize}
 
 The comparisons were run by the project's development assistants with the
@@ -659,12 +665,6 @@ which a rule, applied in a position or remembered state that play never
 reaches, would supply no move, two moves or a stalemating move. None of
 the cited states is reached in play. The review records list them with
 the author's decisions.
-
-An earlier round in November 2026 reviewed previous versions of the three
-texts and led to revisions. In that round one KRK half-board comparison
-agreed on moves and continuations but assigned a different selecting rule
-in 23{,}056 cases. The knight's-move wording of rules 2.R2 and 2.F2 in
-Appendix~A answers that finding.
 
 \subsection{Formal verification in Lean}
 \label{sec:lean}
@@ -740,20 +740,6 @@ KRK half-board, 289{,}888 for KRK quarter-board and 288{,}336 for KQK
 Knight Follow. These are development-model comparisons, not blinded
 instruction-first reviews.
 
-\paragraph{Effect of the check with mate trap.}
-We compared two fixed-direction policies for KRK half-board on the same
-175{,}168 starts. The baseline (the core of release 0.6.0) could tighten
-the cage directly and check in opposition. The comparison policy added
-the check with mate trap in the specified edge configurations, before
-the king approach and waiting rules. Both policies kept the same finishing rules when
-Black was already on the target edge. For each start we computed the
-longest line over every permitted White choice and legal Black reply.
-The maximum fell from 47 to 37 White moves, increasing the margin to
-the fifty-move limit from three to thirteen. The longest line shortened
-at 136{,}848 starts and stayed the same at the other 38{,}320. The
-\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/krk-half-edge-push-2026-11-01.md}{comparison record}
-identifies both measured policies and supplies the per-start results.
-
 \Needspace{0.45\textheight}
 \section{An illustrated game}
 \label{sec:example}
@@ -784,8 +770,9 @@ the kings in opposition.
 \end{minipage}
 \caption{KRK half-board, a retained rank-play example (White king c4, rook c5;
 Black king b2). The first three diagrams are drawn before White's move.
-Orange shows White's move and blue the following Black reply. The green
-ring marks the king approach square and shading marks the cage. The last
+The orange arrow shows White's move. The cross on h2 marks the unsafe
+tightening square at move 6. The green ring on e4 marks the king approach
+square at move 7. The last
 diagram shows the position after mate.}
 \label{fig:walk}
 \end{figure}
@@ -794,8 +781,9 @@ diagram shows the position after mate.}
 5.\,Ke4 Kg1 6.\,Ra3 Kf2 7.\,Rb3 Ke1 8.\,Rb2 Kd1 9.\,Ke3 Kc1 10.\,Rh2 Kd1
 11.\,Rg2 Ke1 12.\,Rg1\#.
 
-The diagrams are drawn with python-chess~\cite{python-chess}; the
-chess-piece artwork is by Colin M.~L. Burnett and is distributed here
+The diagrams use the board drawings of the three method books. The
+chess-piece artwork by Colin M.~L. Burnett comes via python-chess~\cite{python-chess}
+and is distributed here
 under the \hyperref[sec:artwork]{BSD licence reproduced after the references}.
 
 The illustrated games are explanations, not evidence: the full-domain
@@ -831,10 +819,8 @@ every rule label must match the rule the controller applies.
 \label{sec:availability}
 
 The project repository is \url{https://github.com/dlbbld/krk-and-kqk}.
-This paper belongs to version \texttt{1.0.0}, which follows the
-development releases through \texttt{0.8.0}. The software reference
-identifies that release, which contains the printed instructions and
-their implementations~\cite{projectSnapshot}.
+Version \texttt{1.0.0} contains the printed instructions and their
+implementations~\cite{projectSnapshot}.
 Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} give the complete playing instructions. The accompanying
 Rust reference implementation accepts a board position, lists the moves
 the applicable rule permits, and can play a complete example game.
@@ -846,9 +832,6 @@ programs and comparison reports. The
 links the theorem sources and describes the graph comparisons, and the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/whole-method-verification-2026-12-05.md}{verification record of 5 December 2026}
 holds their results for all three methods. Table~\ref{tab:results} identifies the measured source.
-The same figures were measured earlier at commits \texttt{9bce7c72} (KRK
-half-board), \texttt{b18c781} (KRK quarter-board) and \texttt{2db6041f}
-(KQK Knight Follow); permitted play has not changed since.
 
 The appendices are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The

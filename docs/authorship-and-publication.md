@@ -32,8 +32,9 @@ scope and limitations, and what was independently verified. Include instructive
 positions and complete games, not just implementation results.
 
 Describe the contribution accurately against relevant earlier chess teaching
-literature. Preserve dated development history and describe significant AI use
-and review roles. A public record supports attribution and citation; it is not
+literature. Preserve dated development history in the repository's decision
+and review records. In the paper, describe significant AI use and the review
+roles that bear on the reported results. A public record supports attribution and citation; it is not
 by itself a determination of originality or priority of invention.
 
 Archive the final PDF together with its source, exact playing instructions,
@@ -45,8 +46,7 @@ invent a DOI, author identity or publication date for a draft.
 ## Verification methodology as part of the contribution
 
 Daniel requested this emphasis on 2026-10-29: the article must explain the
-layered, instruction-aware verification framework developed through repeated
-Codex and Claude Code reviews, alongside the mating procedures. Use
+layered, instruction-aware verification framework alongside the mating procedures. Use
 [the verification methodology](verification-methodology.md) as the publication
 note and source map for that section.
 
@@ -58,10 +58,9 @@ continuations, phase exits, terminal permissions, repetition on both turns,
 source identity and rejection controls. The point is to establish both mating
 and compliance with the defined instructions, beyond replaying selected games.
 
-Describe the particular verification architecture and its development as a
-contribution to assess against prior work. Do not assert first-ever novelty
-without that comparison, or give an exact review-round count without checking
-the history. Keep code-aware development review distinct from the qualifying
+Describe the verification architecture and assess its contribution against
+prior work. Substantiate any claim of novelty. Keep code-aware development
+review distinct from the qualifying
 independent instruction-first reviews. Report finite-domain graph verification
 for all three methods. Attribute additional Lean results to their specific
 method, theorem, starting domain and trust assumptions.

@@ -16,6 +16,25 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## Reader-facing methods, 2026-12-05
+
+Daniel made presentation of the finished methods the primary editorial
+objective for the paper and method books. Readers need the actual rules,
+examples, rationale on the board, scope, limitations and supporting
+verification. The choice of rules does not imply that another procedure
+could not work. Keep the development path, including discarded alternatives,
+old releases and findings on superseded texts, in the repository records.
+For example, say briefly that the instructions underwent repeated review,
+and publish the independent comparisons against the instructions in the
+appendices. Readers may benefit from knowing the extent of the effort.
+Specific review dates and intermediate findings belong in the project
+records. The November rule-attribution discrepancy belongs in
+the review record for the text to which it applied.
+
+Apply this distinction both while drafting and during manuscript review.
+Describe any limitation that affects a published claim directly where that
+claim is made. Give readers the source and evidence needed to check it.
+
 ## Final check of the tagged GitHub release, 2026-12-05
 
 Daniel enabled GitHub release immutability and asked for a final check by

@@ -4,6 +4,23 @@ The article covers KRK half-board, KRK quarter-board and KQK Knight Follow.
 The [playing instructions](README.md) define the methods. The programs,
 proofs and publications are checked against those instructions.
 
+## Primary editorial objective
+
+Write for the reader who wants to understand, play or verify the three
+published procedures. Present each procedure as a complete choice of rules.
+Explain what a rule achieves on the board, where its guarantee applies and
+what evidence supports it. Other choices of rules are possible.
+
+Give a brief account of the extent of verification, including repeated review
+rounds. Keep the project's development history in the decision log and review
+records. Omit round-by-round narratives, superseded discrepancies, abandoned
+variants and release chronology from the paper and method books. When
+editing or reviewing a passage, ask what the reader learns about the
+published procedure. If the passage only explains how the project arrived
+at it, remove it. Preserve findings that qualify a current claim, relevant
+chess literature, and the source identity needed to reproduce a result.
+See the [editorial decision](decisions/development/project-decisions.md#reader-facing-methods-2026-12-05).
+
 ## Standing decisions
 
 - After the release tag exists on GitHub, Codex and Claude Code each check the tagged commit and the completed draft release before its immutable publication. Follow the [release checklist](RELEASING.md#publish).

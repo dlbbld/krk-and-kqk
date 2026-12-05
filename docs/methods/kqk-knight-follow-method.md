@@ -1,5 +1,7 @@
 # The KQK Knight Follow method
 
+© 2026 Daniel Bächli. Instructions licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 We play White's king and queen against Black's king, with White to move
 in any legal position.
 
