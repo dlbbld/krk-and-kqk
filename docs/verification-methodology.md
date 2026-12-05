@@ -56,7 +56,7 @@ uses the longest permitted continuation, not optimal play.
 | Source and domain identity | The graph and executable correspond to the source being checked; roots are valid, distinct starting boards in the declared material/turn domain. | [Source identity](../tools/method_tools.py), [graph replay](../tools/method_graph.py) |
 | Independent chess replay | White moves are legal, every legal Black reply is present, successor boards agree, and a reported terminal result is checkmate. | [Graph verifier](../tools/method_graph.py), using python-chess |
 | Universal termination and bounds | A position succeeds only when all its permitted successors succeed; unresolved cycles or other failures cannot acquire a finite mating bound. | [Graph verifier](../tools/method_graph.py), [production graph analysis](../src/bin/support/measurement.rs) |
-| Instruction interpretation | Where a retained document model exists, its complete candidate sets, rule labels, ties and successor continuations are paired with the controller throughout reached play. | [Knight Follow model](../tools/checks/kqk_knight_document_model.py), [KRK quarter-board pairing](../tools/checks/krk_quarter_continuation_check.py) |
+| Instruction interpretation | For each method a retained document model exists. Its complete candidate sets, rule labels, ties and successor continuations are paired with the controller throughout reached play. | [Knight Follow model](../tools/checks/kqk_knight_document_model.py), [KRK quarter-board pairing](../tools/checks/krk_quarter_continuation_check.py), [KRK half-board pairing](../tools/checks/krk_half_pairing_check.py) |
 | Rule priority and availability | Earlier written factual conditions are not silently passed over for lack of a move; the rule forms distinguish a fact from a move-availability condition. | [Skipped conditions](../tools/checks/skipped_condition_check.py), [rule forms](../tools/checks/rule_form_check.py) |
 | Written continuations | Proceeding to a phase and resuming at a named rule are distinguished; conditional continuations are evaluated at the stated time, before or after Black's reply. | [Explicit continuations](../tools/checks/explicit_continuations_check.py) |
 | Phase exits | Leaving a phase, including ending in mate, satisfies the exit state stated in the instructions. | [Exit-state checker](../tools/checks/exit_state_check.py) |
@@ -98,9 +98,14 @@ the complete re-measurement and the focused checks for those starts.
 
 For half-board, the current coverage combines that play pairing with focused
 rule tests, full chess replay, continuation and exit checks, factual-condition
-checks and move-count markers. It does not use the same standalone
-document-model candidate-set pairing as the quarter-board method. Describe
-these scopes separately in the article. The half-board example validator
+checks and move-count markers. Since 2026-12-05 it also has a standalone
+document model, as the other two methods have: the
+[half-board instruction model](../tools/checks/krk_half_instruction_model.py)
+and its [pairing checker](../tools/checks/krk_half_pairing_check.py) compare
+rule numbers, candidate sets, Black replies, announced mates and longest lines
+throughout reached play. The
+[record](../decisions/krk-half-instruction-model-pairing-2026-12-05.md) has
+the result. The half-board example validator
 also carries the held axis; it cannot reselect an axis freely on every turn.
 
 ### KRK quarter-board

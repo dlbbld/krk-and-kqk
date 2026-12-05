@@ -2,6 +2,16 @@
 
 ## Unreleased development work
 
+- KRK half-board instruction-model pairing, 2026-12-05: Daniel decided that a
+  general check which one method has, the other methods have too. KRK
+  half-board now has a model written from its instruction document and a
+  pairing check, as KRK quarter-board and KQK Knight Follow have. On runtime
+  source identity `443117dacc17f82e` it compares 313,984 paired states
+  without a difference, and all 21 live checks pass. The
+  [record](decisions/krk-half-instruction-model-pairing-2026-12-05.md) has
+  the result and the five rejection controls. The paper's coverage table
+  reads "yes" in that row for all three methods. Codex has not audited the
+  two new files yet.
 - Method books, 2026-12-05: Daniel decided that the worked answers are shown
   the same way in all three books. The 20 rule and step labels above the
   quarter-board answers now link to the playing instructions, as in the

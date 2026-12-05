@@ -543,7 +543,7 @@ Universal termination & A node succeeds only when all its permitted
 successors succeed; cycles cannot acquire a value. \\
 Instruction model pairing & A separately written model of the text is
 walked with the controller over all reached play, comparing rule names,
-candidate sets and continuations (KQK Knight Follow, KRK quarter-board). \\
+candidate sets and continuations. \\
 Rule priority & No earlier rule whose stated condition holds is passed
 over for lack of a move. \\
 Written continuations & ``Proceed to phase'' and ``continue with rule''
@@ -568,11 +568,9 @@ address.}
 \label{tab:layers}
 \end{table}
 
-The layers do not apply identically to every procedure
-(Table~\ref{tab:coverage}). KRK quarter-board and KQK Knight Follow have
-complete pairings with separately written document models in the testing
-framework. For KRK half-board this framework uses focused rule tests and
-checks of priorities, continuations, phase exits and markers. The Lean
+Every layer applies to all three procedures
+(Table~\ref{tab:coverage}). Each procedure has a complete pairing with a
+separately written document model in the testing framework. The Lean
 formalisations provide a further check for all three
 (Section~\ref{sec:lean}).
 
@@ -584,7 +582,7 @@ formalisations provide a further check for all three
 Check on the complete graph & KRK half-board & KRK quarter-board & KQK Knight Follow \\
 \midrule
 Independent chess replay, universal termination & yes & yes & yes \\
-Instruction model pairing & no & yes & yes \\
+Instruction model pairing & yes & yes & yes \\
 Rule priority & yes & yes & yes \\
 Written continuations & yes & yes & yes \\
 Phase exits & yes & yes & yes \\
@@ -723,10 +721,10 @@ position. The elapsed moves and earlier occurrences still count in the
 actual game, so recovery has no fixed allowance of mistakes. In uninterrupted play, the board-history check excludes a third occurrence
 of any position with the same side to move.
 
-For the cited release, the KRK quarter-board instruction-model pairing found
-no difference in rule, candidate set or continuation over 289{,}888
-paired states, and the KQK Knight Follow pairing none over 288{,}336
-paired states. These are development-model comparisons, not blinded
+For the cited release, the instruction-model pairings found no difference
+in rule, candidate set or continuation: over 313{,}984 paired states for
+KRK half-board, 289{,}888 for KRK quarter-board and 288{,}336 for KQK
+Knight Follow. These are development-model comparisons, not blinded
 instruction-first reviews.
 
 \paragraph{Effect of the check with mate trap.}
