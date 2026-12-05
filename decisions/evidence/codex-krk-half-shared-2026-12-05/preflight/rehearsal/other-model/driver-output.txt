@@ -1,0 +1,9 @@
+20:37:39 sandbox self-test: 16 of 16 as required
+20:37:40 reviewer account check: clean
+20:37:40 stage1: 3 files given
+20:37:42 STOPPED: stage1: the CLI's session files do not show what the settings require: 1 turns are recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses are recorded from model stand-in-other-model, not gpt-6.2-sol. No request follows. Nothing of this stage is frozen.
+rehearsal other-model: the driver ended with exit 13
+workspace at the end: instructions.md prompt.md selector-interface.md
+frozen stages: none
+closed (partial, by the coordinator's decision: rehearsal of a session file that records another model); archives in /Users/claudecode/review-krk-half-codex-2026-12-05/rehearsal/other-model/krk-quarter/codex-after-review-archive
+rehearsal other-model: as expected

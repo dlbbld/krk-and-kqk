@@ -1,0 +1,7 @@
+exported: ./target/release/krk_daniel --half graph, from a fresh release build of a clean worktree at ab28d64bb15e685ca68fbb1d95ebd2e226e1cd67
+build-id: 443117dacc17f82e
+source	443117dacc17f82e
+method	KRK half-board
+lines and bytes: 1343162 83778233
+sha256: d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2
+record kinds: {'source': 1, 'method': 1, 'node': 242840, 'edge': 1100320}

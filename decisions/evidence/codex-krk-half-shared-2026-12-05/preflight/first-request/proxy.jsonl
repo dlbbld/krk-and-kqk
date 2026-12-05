@@ -1,0 +1,14 @@
+{"time": "2026-12-05T19:10:35Z", "verdict": "started", "port": 18443, "allow": ["chatgpt.com", "openai.com"]}
+{"time": "2026-12-05T19:10:36Z", "verdict": "refused", "host": "github.com", "port": 443}
+{"time": "2026-12-05T19:10:36Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:10:45Z", "verdict": "refused", "host": "api.github.com", "port": 443}
+{"time": "2026-12-05T19:10:45Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:10:45Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:10:52Z", "verdict": "refused", "host": "persistent.oaistatic.com", "port": 443}
+{"time": "2026-12-05T19:11:44Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:11:44Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:11:44Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:11:45Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:11:45Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:11:47Z", "verdict": "allowed", "host": "chatgpt.com", "port": 443}
+{"time": "2026-12-05T19:11:47Z", "verdict": "allowed", "host": "ab.chatgpt.com", "port": 443}

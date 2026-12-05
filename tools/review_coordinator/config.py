@@ -1,8 +1,8 @@
 """Settings of one review run, read from one settings file.
 
 Every entry point takes the path of one settings file as its first argument and uses nothing else: no
-environment variable and no further option can select another graph, program, folder or CLI. The driver
-writes the file's hash to its log. rehearsal.py builds its own, separate settings from the file it is given.
+environment variable and no further option can select another graph, program, folder, CLI or model. The
+driver writes the file's hash to its log. rehearsal.py builds its own, separate settings from the file it is given.
 """
 from dataclasses import dataclass, fields
 import hashlib
@@ -29,6 +29,10 @@ class Config:
     proxy_allow: tuple = ('x.ai', 'grok.com')            # the model provider's hosts
     expected_refusals: tuple = ('api.mixpanel.com',)     # the CLI's usage statistics; refused, and no concern
     review: str = ''      # which review this is, in words; used nowhere
+    reviewer: str = 'grok'    # which CLI `cli` is: grok or codex, see reviewer_cli.py
+    model: str = 'grok-4.7'   # the model's id as the CLI lists it; passed on every request
+    effort: str = 'high'      # the reasoning effort; passed on every request
+    stages: int = 4           # 3: the review ends with the comparison; 4: the optional fourth stage follows
 
 
 def load(path):
@@ -42,6 +46,9 @@ def load(path):
         if name in entries:
             entries[name] = tuple(entries[name])
     try:
-        return Config(**entries), hashlib.sha256(data).hexdigest()
+        settings = Config(**entries)
     except TypeError as error:
         raise SystemExit(f'STOPPED: {path} is incomplete: {error}')
+    if settings.reviewer not in ('grok', 'codex') or settings.stages not in (3, 4):
+        raise SystemExit(f'STOPPED: {path} names a reviewer CLI other than grok and codex, or a number of stages other than 3 and 4')
+    return settings, hashlib.sha256(data).hexdigest()

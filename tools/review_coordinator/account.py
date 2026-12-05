@@ -38,6 +38,18 @@ def entries(folder):
     return done.stdout.split('\n')[:-1] if done.returncode == 0 else None
 
 
+def files(folder):
+    """The regular files below a folder of the reviewer account; none if the folder is absent."""
+    done = reviewer(['/usr/bin/find', folder, '-type', 'f'], capture_output=True, text=True)
+    return sorted(line for line in done.stdout.splitlines() if line) if done.returncode == 0 else []
+
+
+def read(path):
+    """The bytes of one file of the reviewer account; empty if it cannot be read."""
+    done = reviewer(['/bin/cat', path], capture_output=True)
+    return done.stdout if done.returncode == 0 else b''
+
+
 def mkdir(path):
     reviewer(['/bin/mkdir', '-p', path], check=True)
 
@@ -65,3 +77,8 @@ def remove_run_path(path, own):
     if path not in own or path.count('/') < 4 or not path.startswith('/Users/reviewer/'):
         raise SystemExit(f'STOPPED: refusing to remove {path}')
     reviewer(['/bin/rm', '-rf', path], check=True)
+
+
+def end_processes(folder):
+    """End the reviewer account's processes whose command line names `folder`; the coordinator cannot signal them directly."""
+    reviewer(['/usr/bin/pkill', '-TERM', '-u', 'reviewer', '-f', folder], capture_output=True)

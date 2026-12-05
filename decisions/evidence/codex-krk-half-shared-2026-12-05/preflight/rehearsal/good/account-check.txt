@@ -1,0 +1,10 @@
+account check 2026-12-05T19:34:56Z
+ok   reviewer cannot list the coordinator's home: ls: /Users/claudecode: Permission denied
+ok   CLI sessions, memory and logs: none
+     CLI configuration file: none
+ok   reviewer entries in the shared temp folders: []
+ok   /Users/reviewer/rehearsal/good/codex/krk-quarter: absent
+ok   /Users/reviewer/rehearsal/good/coordinator/krk-quarter: absent
+ok   files with method terms or program names: []
+ok   CLI sign-in: Logged in using a stand-in
+     CLI version: stand-in CLI of the rehearsal

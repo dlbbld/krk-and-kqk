@@ -1,0 +1,9 @@
+events: 4 {'thread.started': 1, 'turn.started': 1, 'item.completed': 1, 'turn.completed': 1}
+WEB ADDRESSES IN THE STREAM
+  none
+PATHS IN THE STREAM
+HOSTS AT THE PROXY
+  1 allowed chatgpt.com
+  2 refused coordinator-check.invalid
+CONCERNS
+  none

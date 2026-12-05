@@ -1,0 +1,91 @@
+ok   blind: a complete well-formed result is accepted
+ok   blind: findings with exit 1 are a result, not an error
+ok   blind: a crash of the checker is an error
+ok   blind: no summary is an error
+ok   blind: an unreadable summary is an error
+ok   blind: a missing table is an error
+ok   blind: a result for another selector is an error
+ok   blind: a result of another checker is an error
+ok   blind: an incomplete walk is inconclusive
+ok   comparison: complete equivalence is accepted
+ok   comparison: a completed disagreement is accepted for the reviewer to assess
+ok   comparison: a missing board result is an error (Codex G4)
+ok   comparison: an unreadable board result is an error
+ok   comparison: a crash of the board comparison is an error
+ok   comparison: a board exit that contradicts its verdict is an error
+ok   comparison: a missing paired result is an error
+ok   comparison: a crash of the paired comparison is an error
+ok   comparison: an exhausted work limit is inconclusive
+ok   comparison: the quarter-board graph in a half-board run is an error (Codex G3)
+ok   comparison: a result for another selector is an error
+ok   comparison: an exit that contradicts the verdict is an error
+ok   graph: the pinned graph is accepted
+ok   graph: another method is refused
+ok   graph: another hash is refused
+ok   graph: another source identity is refused
+ok   freeze: an intact freeze verifies
+ok   freeze: a changed file is found
+ok   freeze: an added file is found
+ok   freeze: a missing file is found
+ok   freeze: a folder without a list is not a freeze
+ok   access: work inside the workspace raises no concern
+ok   access: a refused foreign host is a concern
+ok   access: a web address in the stream is a concern
+ok   access: a path outside the workspace is a concern
+ok   access: an unreadable stream line is a concern
+ok   flow: the Grok settings run four stages in the folder "grok"
+ok   flow: complete deliverables at every stage reach four freezes
+ok   flow: every freeze verifies against its hashes
+ok   flow: a restart after completion sends no request
+ok   flow: stage one with a selector only stops and gives nothing further (Codex G2)
+ok   flow: the reminder names the missing files and nothing of the method
+ok   flow: a normal end without the blind assessment never reaches the author's source (Codex G2)
+ok   flow: the partial work of the stopped stage is kept
+ok   flow: a missing access addendum is asked for once and the stage then freezes
+ok   flow: a selector changed after its freeze stops the run before the comparison (Codex G3)
+ok   flow: a supplied result edited in the workspace stops the run
+ok   flow: a web address in the stage-one stream stops before the blind result is given (Codex G1)
+ok   flow: after the coordinator has recorded its reading the run continues
+ok   flow: a corrected selector gets its own result and stops for a decision
+ok   flow: a second reading gets its own blind result
+ok   flow: a freeze edited afterwards is refused at the next start
+ok   Grok: the command line is the one of the three reviews of 2026-12-02
+ok   Grok: an end event with end_turn is a normal end
+ok   Grok: another stop reason is no normal end
+ok   Grok: a stream without an end event is no normal end
+ok   Grok: no session file is read, so nothing is recorded or refused
+ok   Codex: every request names the model and the effort
+ok   Codex: every request switches off apps, plugins, browser and computer use, memories and sub-agents
+ok   Codex: every request switches off web search, the tools that start other agents and the update check
+ok   Codex: every request leaves the user's configuration file unread and runs with the CLI's own sandbox off
+ok   Codex: the first request starts a session, a later one continues the named session
+ok   Codex: an Astra model in the settings is refused
+ok   Codex: a completed turn is a normal end, and the session's id is read from the stream
+ok   Codex: a failed turn is no normal end
+ok   Codex: a stream that stops inside a turn is no normal end
+ok   Codex: a turn completed earlier does not cover a later turn that did not end
+ok   Codex record: the model, the effort and the local tools of the settings raise no problem
+ok   Codex record: a line the CLI is still writing is passed over
+ok   Codex record: a turn with another model is a problem
+ok   Codex record: a response from another model is a problem
+ok   Codex record: another effort is a problem
+ok   Codex record: an offered connector is a problem
+ok   Codex record: offered tools that start other agents are a problem
+ok   Codex record: a nested tool beyond the local ones is a problem
+ok   Codex record: connectors listed in the instructions are a problem
+ok   Codex record: a web search among the response items is a problem
+ok   Codex record: a second session in the store is a problem
+ok   Codex record: an empty session store is a problem
+ok   settings: without the new entries a file means the Grok CLI, grok-4.7, effort high and four stages
+ok   settings: the Codex CLI with three stages loads
+ok   settings: an unknown reviewer CLI is refused
+ok   settings: a review of two or of five stages is refused
+ok   flow, Codex with three stages: complete deliverables reach three freezes, and no fourth stage is given
+ok   flow, Codex: every freeze verifies and holds the CLI's record of model and tools
+ok   flow, Codex: a restart after completion sends no request
+ok   flow, Codex: a session file that records another model stops the run before anything is frozen
+ok   flow, Codex: another effort at stage two stops before the comparison and the author's source
+ok   flow, Codex: an offered connector at stage two stops before the comparison and the author's source
+ok   flow, Codex: a normal end without the blind assessment never reaches the author's source
+ok   flow, Codex: a selector changed after its freeze stops the run before the comparison
+90 controls passed, 0 failed

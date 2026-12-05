@@ -1,0 +1,8 @@
+frozen: 2026-12-05T19:34:59Z
+reviewer: codex gpt-6.2-sol effort high
+session: d33ececd-8217-4c92-9a02-3de346ef504f
+request stage1 (2026-12-05T19:34:57Z, exit 0, normal end True): Read prompt.md, instructions.md and selector-interface.md in this folder, then follow prompt.md.
+inputs: see stage1-given.json
+proxy records 6 to 9 of the run's log
+access audit: 0 concerns
+excluded: Rust target/ build directories

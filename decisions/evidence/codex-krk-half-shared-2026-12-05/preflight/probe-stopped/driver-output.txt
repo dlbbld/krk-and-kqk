@@ -1,0 +1,5 @@
+20:30:10 settings codex-krk-half-2026-12-05.json sha256 ddb607ee40589887578fe06a26dd2f05afd2ec8891e628ba7de348bd781d699d
+20:30:11 sandbox self-test: 16 of 16 as required
+20:30:11 reviewer account check: clean
+20:30:22 probe: exit -15, normal end False
+20:30:22 STOPPED: probe: the CLI's session files do not show what the settings require: a nested tool beyond the local ones was offered: create_goal; a nested tool beyond the local ones was offered: get_goal; a nested tool beyond the local ones was offered: update_goal. No request follows. Nothing of this stage is frozen.

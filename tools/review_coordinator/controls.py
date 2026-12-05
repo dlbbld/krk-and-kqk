@@ -4,7 +4,9 @@
 Part one runs gates.py on deliberately faulty results. Part two runs the real drive() of run_review.py in a
 temporary folder with the reviewer account, the CLI and the two computations replaced by local stand-ins,
 and plays the faults Codex's audit of 2026-12-02 named: a normal CLI end without the stage's deliverables,
-a changed frozen file, an access concern, a corrected selector, a restart.
+a changed frozen file, an access concern, a corrected selector, a restart. Part three checks what depends on
+the reviewer CLI (reviewer_cli.py): the command lines, the reading of the streams and, for the Codex CLI, the
+reading of its session files. Part four runs the driver under Codex settings with three stages.
 
 usage: controls.py      prints one line per control; exit 0 only if all pass
 """
@@ -18,8 +20,10 @@ import tempfile
 from pathlib import Path
 
 import account
+import config
 import coordinator_run
 import gates
+import reviewer_cli
 import run_review
 from config import Config
 
@@ -136,12 +140,13 @@ def gate_controls(tmp):
 class Stand:
     """A local folder plays the reviewer's workspace; `behaviour` says what the stand-in reviewer saves at each stage."""
 
-    def __init__(self, tmp, behaviour):
+    def __init__(self, tmp, behaviour, **settings):
         self.tmp = Path(tmp)
         self.behaviour = behaviour
         self.cfg = Config(root=str(self.tmp / 'root'), method='m', piece='R', workspace=str(self.tmp / 'reviewer' / 'workspace'),
                           run_folder=str(self.tmp / 'reviewer' / 'run'), packet=str(self.tmp / 'packet'), programs='', program_sha256={},
-                          graph='', graph_sha256='', graph_method='KRK half-board', source_identity='id', cli='none')
+                          graph='', graph_sha256='', graph_method='KRK half-board', source_identity='id', cli='none', **settings)
+        self.out = Path(self.cfg.root, 'm', self.cfg.reviewer)
         write(self.cfg.packet, {name: name for name in ('02-measure.md', '03-compare.md', '03-author-source.zip',
                                                          '04-explanations-and-companion.md', '04-written-material.zip')})
         self.launches = []
@@ -157,6 +162,12 @@ class Stand:
         event = {'type': 'tool_call', 'command': self.behaviour.__dict__.get('command', {}).get(stage, 'python3 selector.py')}
         Path(run.out, f'{tag}-stream.jsonl').write_text(json.dumps(event) + '\n' + json.dumps({'type': 'end', 'stopReason': 'end_turn'}) + '\n')
         Path(run.out, f'{tag}-launch.json').write_text(json.dumps({'tag': tag, 'started': 't', 'exit': 0, 'ended normally': True, 'prompt': prompt}))
+        if self.cfg.reviewer == 'codex':         # what the Codex CLI records of a request in its session file
+            recorded = self.behaviour.__dict__.get('recorded', {}).get(stage, {})
+            rows = session_rows(recorded.get('model', self.cfg.model), recorded.get('effort', self.cfg.effort), recorded.get('tools', LOCAL_TOOLS))
+            self.sessions.mkdir(parents=True, exist_ok=True)
+            with open(self.sessions / 'rollout-stand-in.jsonl', 'a') as stream:
+                stream.write(''.join(json.dumps(row) + '\n' for row in rows[0 if attempt == 1 and stage == 'stage1' else 1:]))
         return 0, True
 
     def result(self, cfg, name, files):
@@ -172,8 +183,11 @@ class Stand:
             (run_review, 'ensure_proxy'): lambda run: None,
             (run_review, 'sandbox_selftest'): lambda run: None,
             (run_review, 'account_check'): lambda run: None,
-            (run_review, 'SESSION_STORE'): str(self.sessions),
+            (reviewer_cli.Grok, 'session_store'): str(self.sessions),
+            (reviewer_cli.Codex, 'session_store'): str(self.sessions),
             (account, 'entries'): lambda folder: sorted(os.listdir(folder)) if os.path.isdir(folder) else None,
+            (account, 'files'): local_files,
+            (account, 'read'): lambda path: Path(path).read_bytes(),
             (account, 'mkdir'): lambda path: os.makedirs(path, exist_ok=True),
             (account, 'exists'): os.path.exists,
             (account, 'sha'): lambda path: gates.sha256(path) if os.path.isfile(path) else None,
@@ -203,7 +217,7 @@ class Stand:
         return Path(self.cfg.workspace, name).exists()
 
     def frozen(self, stage):
-        return Path(self.cfg.root, 'm', 'grok', f'{stage}-frozen', 'SHA256SUMS').is_file()
+        return (self.out / f'{stage}-frozen' / 'SHA256SUMS').is_file()
 
 
 GOOD = {
@@ -218,10 +232,12 @@ def flow_controls(tmp):
     def stand(behaviour):
         return Stand(tempfile.mkdtemp(dir=tmp), behaviour)
 
+    control('flow: the Grok settings run four stages in the folder "grok"', stand(lambda stage, attempt: {}).out.name == 'grok')
+
     run = stand(lambda stage, attempt: GOOD[stage])
     code = run.drive()
     control('flow: complete deliverables at every stage reach four freezes', code == 0 and all(run.frozen(s) for s in gates.STAGES) and len(run.launches) == 4)
-    control('flow: every freeze verifies against its hashes', all(gates.verify_sums(Path(run.cfg.root, 'm', 'grok', f'{s}-frozen')) == [] for s in gates.STAGES))
+    control('flow: every freeze verifies against its hashes', all(gates.verify_sums(run.out / f'{s}-frozen') == [] for s in gates.STAGES))
     before = len(run.launches)
     control('flow: a restart after completion sends no request', run.drive() == 0 and len(run.launches) == before)
 
@@ -237,7 +253,7 @@ def flow_controls(tmp):
     control('flow: a normal end without the blind assessment never reaches the author\'s source (Codex G2)',
             code == 8 and run.frozen('stage1') and not run.frozen('stage2') and not run.in_workspace('03-author-source.zip')
             and not run.in_workspace('comparison') and not Path(run.cfg.root, 'm', 'paired-original').exists())
-    control('flow: the partial work of the stopped stage is kept', len(list(Path(run.cfg.root, 'm', 'grok').glob('stage2-candidate-*'))) == 3)
+    control('flow: the partial work of the stopped stage is kept', len(list(run.out.glob('stage2-candidate-*'))) == 3)
 
     run = stand(lambda stage, attempt: GOOD[stage] if (stage, attempt) != ('stage2', 1) else {'measurement.md': TEXT})
     code = run.drive()
@@ -258,7 +274,7 @@ def flow_controls(tmp):
     code = run.drive()
     control('flow: a web address in the stage-one stream stops before the blind result is given (Codex G1)',
             code == 10 and run.frozen('stage1') and not run.in_workspace('02-measure.md'))
-    Path(run.cfg.root, 'm', 'grok', 'stage1-access-reviewed.txt').write_text('read by the coordinator\n')
+    (run.out / 'stage1-access-reviewed.txt').write_text('read by the coordinator\n')
     control('flow: after the coordinator has recorded its reading the run continues', run.drive() == 0 and run.frozen('stage4'))
 
     run = stand(lambda stage, attempt: {**GOOD[stage], 'selector-corrected.py': SELECTOR} if stage == 'stage2' else GOOD[stage])
@@ -272,17 +288,194 @@ def flow_controls(tmp):
 
     run = stand(lambda stage, attempt: GOOD[stage])
     run.drive()
-    frozen = Path(run.cfg.root, 'm', 'grok', 'stage2-frozen')
+    frozen = run.out / 'stage2-frozen'
     os.chmod(frozen / 'workspace', 0o755)
     os.chmod(frozen / 'workspace' / 'measurement.md', 0o644)
     (frozen / 'workspace' / 'measurement.md').write_text('edited after the freeze')
     control('flow: a freeze edited afterwards is refused at the next start', run.drive() == 1)
 
 
+# ---------------------------------------------------------------- what depends on the reviewer CLI
+
+LOCAL_TOOLS = [{'type': 'namespace', 'name': 'functions', 'tools': [
+                   {'type': 'custom', 'name': 'exec', 'description': 'Runs code.\n\n### `apply_patch`\n\n### `exec_command`\n\n### `write_stdin`\n'},
+                   {'type': 'function', 'name': 'wait'}]},
+               {'type': 'namespace', 'name': 'clock', 'tools': [{'type': 'function', 'name': 'sleep'}]}]
+CONNECTOR = {'type': 'namespace', 'name': 'mcp__codex_apps__github', 'tools': [{'type': 'function', 'name': 'fetch_file'}]}
+
+
+def session_rows(model, effort, tools):
+    """The rows of a Codex session file that the driver reads: session, offered tools, turn settings, response."""
+    return [{'type': 'session_meta', 'payload': {'id': 'stand-in'}},
+            {'type': 'response_item', 'payload': {'type': 'additional_tools', 'role': 'developer', 'tools': tools}},
+            {'type': 'turn_context', 'payload': {'model': model, 'effort': effort}},
+            {'type': 'token_usage_record', 'payload': {'model': model}}]
+
+
+def local_files(folder):
+    return sorted(str(path) for path in Path(folder).rglob('*') if path.is_file()) if os.path.isdir(folder) else []
+
+
+def cli_controls(tmp):
+    base = dict(root='r', method='m', piece='R', workspace='/Users/reviewer/w', run_folder='/Users/reviewer/c', packet='p', programs='',
+                program_sha256={}, graph='', graph_sha256='', graph_method='', source_identity='id')
+
+    def ends(cli, events):
+        stream = cli.stream()
+        for event in events:
+            stream.see(event)
+        return stream
+
+    grok = reviewer_cli.of(Config(cli='/opt/homebrew/bin/grok', **base))
+    control('Grok: the command line is the one of the three reviews of 2026-12-02',
+            grok.command('P', 'S', False) == [
+                '/opt/homebrew/bin/grok', '-m', 'grok-4.7', '-p', 'P', '--effort', 'high', '--always-approve', '--disable-web-search',
+                '--sandbox', 'off', '--tools',
+                'run_terminal_cmd,read_file,write,search_replace,list_dir,grep,todo_write,get_task_output,wait_tasks,kill_task',
+                '--output-format', 'streaming-json', '-s', 'S']
+            and grok.command('P', 'S', True)[-2:] == ['-r', 'S'])
+    control('Grok: an end event with end_turn is a normal end',
+            ends(grok, [{'type': 'tool_call'}, {'type': 'end', 'stopReason': 'end_turn', 'usage': {'total': 1}}]).normal)
+    control('Grok: another stop reason is no normal end', not ends(grok, [{'type': 'end', 'stopReason': 'max_tokens'}]).normal)
+    control('Grok: a stream without an end event is no normal end', not ends(grok, [{'type': 'tool_call'}]).normal)
+    control('Grok: no session file is read, so nothing is recorded or refused', grok.recorded() == ([], []) and not grok.records)
+
+    codex = reviewer_cli.of(Config(cli='/x/codex', reviewer='codex', model='gpt-6.2-sol', effort='high', stages=3, **base))
+    first, later = codex.command('P', None, False), codex.command('P', 'S', True)
+    off = [first[index + 1] for index, value in enumerate(first) if value == '--disable']
+    control('Codex: every request names the model and the effort',
+            all(line[line.index('-m') + 1] == 'gpt-6.2-sol' and 'model_reasoning_effort="high"' in line for line in (first, later)))
+    control('Codex: every request switches off apps, plugins, browser and computer use, memories and sub-agents',
+            {'apps', 'plugins', 'remote_plugin', 'browser_use', 'browser_use_external', 'browser_use_full_cdp_access', 'in_app_browser',
+             'browser_annotation_api', 'computer_use', 'memories', 'multi_agent'} <= set(off)
+            and off == [later[index + 1] for index, value in enumerate(later) if value == '--disable'])
+    control('Codex: every request switches off web search, the tools that start other agents and the update check',
+            all('web_search="disabled"' in line and 'features.multi_agent_v2.disable_native_tools=true' in line
+                and 'check_for_update_on_startup=false' in line for line in (first, later)))
+    control('Codex: every request leaves the user\'s configuration file unread and runs with the CLI\'s own sandbox off',
+            all('--ignore-user-config' in line and '--dangerously-bypass-approvals-and-sandbox' in line for line in (first, later)))
+    control('Codex: the first request starts a session, a later one continues the named session',
+            first[1] == 'exec' and 'resume' not in first and first[-2:] == ['--', 'P']
+            and later[1:3] == ['exec', 'resume'] and later[-3:] == ['--', 'S', 'P'])
+    refused = False
+    try:
+        reviewer_cli.of(Config(cli='/x/codex', reviewer='codex', model='gpt-6.2-astra', **base))
+    except SystemExit:
+        refused = True
+    control('Codex: an Astra model in the settings is refused', refused)
+    done = ends(codex, [{'type': 'thread.started', 'thread_id': 'T'}, {'type': 'turn.started'}, {'type': 'item.completed', 'item': {}},
+                        {'type': 'turn.completed', 'usage': {'input_tokens': 1}}])
+    control('Codex: a completed turn is a normal end, and the session\'s id is read from the stream',
+            done.normal and done.session == 'T' and done.started and done.results()['usage'] == {'input_tokens': 1})
+    control('Codex: a failed turn is no normal end',
+            not ends(codex, [{'type': 'turn.started'}, {'type': 'turn.failed', 'error': {'message': 'usage limit'}}]).normal)
+    control('Codex: a stream that stops inside a turn is no normal end',
+            not ends(codex, [{'type': 'thread.started', 'thread_id': 'T'}, {'type': 'turn.started'}, {'type': 'item.started', 'item': {}}]).normal)
+    control('Codex: a turn completed earlier does not cover a later turn that did not end',
+            not ends(codex, [{'type': 'turn.started'}, {'type': 'turn.completed'}, {'type': 'turn.started'}]).normal)
+
+    def recorded(*sessions, broken=''):
+        store = Path(tempfile.mkdtemp(dir=tmp))
+        for number, rows in enumerate(sessions):
+            (store / f'rollout-{number}.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows) + broken)
+        saved = account.files, account.read, reviewer_cli.Codex.session_store
+        account.files, account.read, reviewer_cli.Codex.session_store = local_files, (lambda path: Path(path).read_bytes()), str(store)
+        try:
+            return codex.recorded()[1]
+        finally:
+            account.files, account.read, reviewer_cli.Codex.session_store = saved
+
+    good = session_rows('gpt-6.2-sol', 'high', LOCAL_TOOLS)
+    control('Codex record: the model, the effort and the local tools of the settings raise no problem', recorded(good) == [])
+    control('Codex record: a line the CLI is still writing is passed over', recorded(good, broken='{"type": "turn_con') == [])
+    control('Codex record: a turn with another model is a problem', bool(recorded(session_rows('gpt-6.2-astra', 'high', LOCAL_TOOLS))))
+    control('Codex record: a response from another model is a problem',
+            bool(recorded(good + [{'type': 'token_usage_record', 'payload': {'model': 'gpt-6.1-sol'}}])))
+    control('Codex record: another effort is a problem', bool(recorded(session_rows('gpt-6.2-sol', 'xhigh', LOCAL_TOOLS))))
+    control('Codex record: an offered connector is a problem', bool(recorded(session_rows('gpt-6.2-sol', 'high', LOCAL_TOOLS + [CONNECTOR]))))
+    control('Codex record: offered tools that start other agents are a problem',
+            bool(recorded(session_rows('gpt-6.2-sol', 'high', LOCAL_TOOLS + [{'type': 'namespace', 'name': 'collaboration', 'tools': [{'name': 'spawn_agent'}]}]))))
+    nested = json.loads(json.dumps(LOCAL_TOOLS))
+    nested[0]['tools'][0]['description'] += '\n### `request_plugin_install`\n'
+    control('Codex record: a nested tool beyond the local ones is a problem', bool(recorded(session_rows('gpt-6.2-sol', 'high', nested))))
+    listed = {'type': 'response_item', 'payload': {'type': 'message', 'role': 'developer', 'content': [{'text': 'Deferred tool namespaces:\n- mcp__codex_apps__github'}]}}
+    control('Codex record: connectors listed in the instructions are a problem', bool(recorded(good + [listed])))
+    control('Codex record: a web search among the response items is a problem',
+            bool(recorded(good + [{'type': 'response_item', 'payload': {'type': 'web_search_call'}}])))
+    second = [{'type': 'session_meta', 'payload': {'id': 'another'}}] + good[1:]
+    control('Codex record: a second session in the store is a problem', bool(recorded(good, second)))
+    control('Codex record: an empty session store is a problem', bool(recorded()))
+
+    def loads(**changes):
+        entries = {'root': 'r', 'method': 'm', 'piece': 'R', 'workspace': '/Users/reviewer/w', 'run_folder': '/Users/reviewer/c', 'packet': 'p',
+                   'programs': '', 'program_sha256': {}, 'graph': '', 'graph_sha256': '', 'graph_method': '', 'source_identity': 'id', 'cli': 'c'}
+        path = Path(tempfile.mkdtemp(dir=tmp), 'settings.json')
+        path.write_text(json.dumps({**entries, **changes}))
+        try:
+            return config.load(path)[0]
+        except SystemExit:
+            return None
+
+    control('settings: without the new entries a file means the Grok CLI, grok-4.7, effort high and four stages',
+            (lambda found: (found.reviewer, found.model, found.effort, found.stages))(loads()) == ('grok', 'grok-4.7', 'high', 4))
+    control('settings: the Codex CLI with three stages loads', loads(reviewer='codex', model='gpt-6.2-sol', stages=3) is not None)
+    control('settings: an unknown reviewer CLI is refused', loads(reviewer='other') is None)
+    control('settings: a review of two or of five stages is refused', loads(stages=2) is None and loads(stages=5) is None)
+
+
+def codex_flow_controls(tmp):
+    def stand(behaviour):
+        return Stand(tempfile.mkdtemp(dir=tmp), behaviour, reviewer='codex', model='gpt-6.2-sol', effort='high', stages=3)
+
+    def behaving(**recorded):
+        behaviour = lambda stage, attempt: GOOD[stage]
+        behaviour.recorded = recorded
+        return behaviour
+
+    run = stand(lambda stage, attempt: GOOD[stage])
+    code = run.drive()
+    control('flow, Codex with three stages: complete deliverables reach three freezes, and no fourth stage is given',
+            code == 0 and all(run.frozen(s) for s in gates.STAGES[:3]) and not run.frozen('stage4') and len(run.launches) == 3
+            and not run.in_workspace('04-explanations-and-companion.md') and run.out.name == 'codex')
+    control('flow, Codex: every freeze verifies and holds the CLI\'s record of model and tools',
+            all(gates.verify_sums(run.out / f'{s}-frozen') == [] and (run.out / f'{s}-frozen' / f'{s}-recorded.txt').is_file() for s in gates.STAGES[:3]))
+    before = len(run.launches)
+    control('flow, Codex: a restart after completion sends no request', run.drive() == 0 and len(run.launches) == before)
+
+    run = stand(behaving(stage1={'model': 'gpt-6.2-astra'}))
+    code = run.drive()
+    control('flow, Codex: a session file that records another model stops the run before anything is frozen',
+            code == 13 and not run.frozen('stage1') and not run.in_workspace('02-measure.md') and len(run.launches) == 1)
+
+    run = stand(behaving(stage2={'effort': 'low'}))
+    code = run.drive()
+    control('flow, Codex: another effort at stage two stops before the comparison and the author\'s source',
+            code == 13 and run.frozen('stage1') and not run.frozen('stage2') and not run.in_workspace('03-author-source.zip')
+            and not Path(run.cfg.root, 'm', 'paired-original').exists())
+
+    run = stand(behaving(stage2={'tools': LOCAL_TOOLS + [CONNECTOR]}))
+    code = run.drive()
+    control('flow, Codex: an offered connector at stage two stops before the comparison and the author\'s source',
+            code == 13 and run.frozen('stage1') and not run.frozen('stage2') and not run.in_workspace('03-author-source.zip'))
+
+    run = stand(lambda stage, attempt: {} if stage == 'stage2' else GOOD[stage])
+    code = run.drive()
+    control('flow, Codex: a normal end without the blind assessment never reaches the author\'s source',
+            code == 8 and run.frozen('stage1') and not run.frozen('stage2') and not run.in_workspace('03-author-source.zip')
+            and not run.in_workspace('comparison'))
+
+    run = stand(lambda stage, attempt: {**GOOD[stage], 'selector.py': SELECTOR + '# changed'} if stage == 'stage2' else GOOD[stage])
+    code = run.drive()
+    control('flow, Codex: a selector changed after its freeze stops the run before the comparison',
+            code == 9 and not run.frozen('stage2') and not run.in_workspace('03-author-source.zip'))
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         gate_controls(tmp)
         flow_controls(tmp)
+        cli_controls(tmp)
+        codex_flow_controls(tmp)
         for base, folders, names in os.walk(tmp):          # frozen folders are read-only
             for name in folders + names:
                 os.chmod(os.path.join(base, name), 0o755)

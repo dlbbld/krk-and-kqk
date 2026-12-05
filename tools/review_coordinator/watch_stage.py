@@ -25,7 +25,7 @@ def tail(path, lines):
 
 def main(cfg, stage):
     root = Path(cfg.root)
-    log, out = root / 'run_review.log', root / cfg.method / 'grok'
+    log, out = root / 'run_review.log', root / cfg.method / cfg.reviewer
 
     def frozen():
         return log.is_file() and f'{cfg.method} {stage} frozen' in log.read_text(errors='replace')
@@ -64,4 +64,7 @@ def main(cfg, stage):
 if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[2] not in ('stage1', 'stage2', 'stage3', 'stage4'):
         sys.exit(__doc__)
-    sys.exit(main(config.load(sys.argv[1])[0], sys.argv[2]))
+    settings = config.load(sys.argv[1])[0]
+    if int(sys.argv[2][-1]) > settings.stages:
+        sys.exit(f'this review has {settings.stages} stages')
+    sys.exit(main(settings, sys.argv[2]))

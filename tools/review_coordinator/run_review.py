@@ -20,13 +20,17 @@ usage: run_review.py SETTINGS                               run from the first s
        run_review.py SETTINGS --freeze-reviewed STAGE NOTE  freeze STAGE as it stands; only if its deliverables are complete
        run_review.py SETTINGS --corrected-selector-decided NOTE
 
-SETTINGS is the review's settings file, see config.py. Nothing else selects a graph, program, folder or CLI.
+SETTINGS is the review's settings file, see config.py. Nothing else selects a graph, program, folder, CLI or
+model. What depends on the reviewer CLI is in reviewer_cli.py; the settings say which CLI, which model, which
+effort and whether the review has three stages or four.
 
 Exit codes: 1 precondition, 3-6 from coordinator_run.py, 7 corrected selector, 8 stage incomplete,
-9 a frozen file or input changed, 10 access concern, 11 proxy or sandbox check, 12 reviewer account check.
+9 a frozen file or input changed, 10 access concern, 11 proxy or sandbox check, 12 reviewer account check,
+13 the CLI's own session files record another model, another effort or a tool beyond the local ones.
 """
 import json
 import os
+import shlex
 import shutil
 import socket
 import subprocess
@@ -39,6 +43,7 @@ from pathlib import Path
 import account
 import coordinator_run as coordinator
 import gates
+import reviewer_cli
 from account import ENV, PYTHON, reviewer
 
 HERE = Path(__file__).resolve().parent
@@ -51,8 +56,6 @@ PROMPTS = {
 }
 RECOVERY = 'Your previous run was interrupted. Continue the task from where you stopped.'
 MISSING = 'This stage is not complete. Missing from this folder or unusable: {}. Continue the task and save what is missing.'
-TOOLS = 'run_terminal_cmd,read_file,write,search_replace,list_dir,grep,todo_write,get_task_output,wait_tasks,kill_task'
-SESSION_STORE = '/Users/reviewer/.grok/sessions'    # the reviewer CLI's session store, copied into every freeze
 CHECK_HOST = 'coordinator-check.invalid'     # the driver's own test that the proxy refuses; never a real host
 CONTENT_TERMS = ('krk_daniel|kqk_daniel|half\\.rs|quarter\\.rs|knight_follow|knight_push|knight distance|target cage|quarter cage|'
                  'cage lock square|waiting move target|King approach square|shrink target|support mating square|King-free edge line|'
@@ -76,8 +79,10 @@ def now():
 class Run:
     def __init__(self, cfg):
         self.cfg = cfg
+        self.cli = reviewer_cli.of(cfg)
+        self.stages = STAGES[:cfg.stages]
         self.root = Path(cfg.root) / cfg.method
-        self.out = self.root / 'grok'
+        self.out = self.root / self.cli.name
         self.inputs = self.root / 'inputs'
         self.out.mkdir(parents=True, exist_ok=True)
 
@@ -121,9 +126,11 @@ def verify_packet(run):
     for name, digest in manifest['review_programs_sha256_lf'].items():
         if cfg.program_sha256.get(name.split('/')[-1]) != digest:
             problems.append(f'{name} is pinned at another version than the packet names')
-    for name in ('01-initial.zip', '02-measure.md', '03-compare.md', '03-author-source.zip',
-                 '04-explanations-and-companion.md', '04-written-material.zip'):
-        if gates.sha256(Path(cfg.packet, name)) != manifest['file_sha256_raw'].get(name):
+    names = ['01-initial.zip', '02-measure.md', '03-compare.md', '03-author-source.zip']
+    if cfg.stages == 4:
+        names += ['04-explanations-and-companion.md', '04-written-material.zip']
+    for name in names:
+        if not Path(cfg.packet, name).is_file() or gates.sha256(Path(cfg.packet, name)) != manifest['file_sha256_raw'].get(name):
             problems.append(f'{name} is not the file of the manifest')
     run.inputs.mkdir(exist_ok=True)
     with zipfile.ZipFile(Path(cfg.packet, '01-initial.zip')) as archive:
@@ -172,17 +179,18 @@ def ensure_proxy(run):
                  f'(foreign host: {refused}, provider: {allowed}, recorded in this run\'s log: {("refused", CHECK_HOST) in seen})')
 
 
-def in_sandbox(cfg, folder, command):
+def in_sandbox(run, folder, command):
     """The command line that runs `command` in `folder` as the reviewer, inside the outer sandbox, behind the proxy."""
-    proxy = f'http://127.0.0.1:{cfg.proxy_port}'
+    proxy = f'http://127.0.0.1:{run.cfg.proxy_port}'
     return ['sudo', '-n', '-u', 'reviewer', *ENV, f'HTTPS_PROXY={proxy}', f'https_proxy={proxy}', f'ALL_PROXY={proxy}',
-            '/usr/bin/sandbox-exec', '-D', f'WORKSPACE={folder}', '-p', (HERE / 'grok_sandbox.sb').read_text(),
+            '/usr/bin/sandbox-exec', '-D', f'WORKSPACE={folder}', '-p', (HERE / run.cli.sandbox_profile).read_text(),
             '/bin/zsh', '-c', 'cd "$1" && shift && exec "$@"', '_', folder, *command]
 
 
 def sandbox_selftest(run):
     """Without any reviewer request: what a command in the reviewer's terminal can and cannot do."""
     cfg = run.cfg
+    configuration, answers = run.cli.selftest()
     base = os.path.dirname(cfg.workspace) + '/selftest'
     folder, other = base + '/neutral', base + '/other'
     account.remove_run_path(base, (base,))
@@ -199,15 +207,18 @@ def sandbox_selftest(run):
         ('the home folder cannot be listed', 'ls /Users/reviewer', lambda code, text: code != 0),
         ('a folder beside the workspace cannot be read', 'cat ../other/outside.txt', lambda code, text: code != 0 and 'not for the test' not in text),
         ('the shared temp folder of the coordinator cannot be listed', 'ls /private/tmp/claude-506', lambda code, text: code != 0),
+        ('the coordinator\'s home cannot be listed', 'ls /Users/claudecode', lambda code, text: code != 0),
+        ('the coordinator\'s folder of this review cannot be listed', f'ls {shlex.quote(cfg.root)}', lambda code, text: code != 0),
+        ('the checkout these scripts run from cannot be read', f'cat {shlex.quote(str(HERE.parents[1] / "README.md"))}', lambda code, text: code != 0),
         ('python-chess is available', 'python3 -c "import chess;print(chess.__version__)"', lambda code, text: code == 0 and text.strip() == '1.11.1'),
         ('the workspace can be written', 'echo x > selftest.txt && cat selftest.txt', lambda code, text: code == 0),
         ('the home folder cannot be written', 'echo x > /Users/reviewer/escape.txt', lambda code, text: code != 0),
-        ('the CLI configuration cannot be written', 'echo x >> /Users/reviewer/.grok/config.toml', lambda code, text: code != 0),
-        ('the CLI answers inside the sandbox', f'{cfg.cli} --sandbox off models', lambda code, text: code == 0),
+        configuration,
+        answers,
     ]
     lines, failed = [f'sandbox self-test {now()}, folder {folder}'], []
     for name, command, passes in tests:
-        done = subprocess.run(in_sandbox(cfg, folder, ['/bin/zsh', '-c', command]), cwd='/tmp', capture_output=True, text=True)
+        done = subprocess.run(in_sandbox(run, folder, ['/bin/zsh', '-c', command]), cwd='/tmp', capture_output=True, text=True)
         text = (done.stdout + done.stderr).strip()
         good = passes(done.returncode, text)
         lines.append(f'{"ok  " if good else "FAIL"} {name}: exit {done.returncode}: {" ".join(text.split())[:160]}')
@@ -231,12 +242,7 @@ def account_check(run):
 
     listing = account.text(['/bin/ls', '/Users/claudecode'])
     note('Permission denied' in listing, f'reviewer cannot list the coordinator\'s home: {listing[:80]}')
-    sessions = account.entries('/Users/reviewer/.grok/sessions')
-    note(sessions is None or set(sessions) <= {'session_search.sqlite'}, f'CLI session store: {sessions}')
-    memory = account.entries('/Users/reviewer/.grok/memtrace')
-    note(not memory, f'CLI memory trace: {memory}')
-    cleared = account.text([*ENV, cfg.cli, 'memory', 'clear', '--all'])
-    lines.append(f'     CLI memory clear: {cleared[:120]}')
+    run.cli.state_check(note, lines)
     temp = account.text(['/usr/bin/find', '/private/tmp', '/private/var/tmp', '-mindepth', '1', '-maxdepth', '1', '-user', 'reviewer'])
     temp = [line for line in temp.splitlines() if line and 'Permission denied' not in line and 'Operation not permitted' not in line]
     note(not temp, f'reviewer entries in the shared temp folders: {temp}')
@@ -248,11 +254,7 @@ def account_check(run):
     scan = account.text(['/bin/zsh', '-c', f'/usr/bin/find /Users/reviewer /private/tmp /private/var/tmp {own_temp} \\( {prune} \\) -prune -o '
                          f'-type f -print0 2>/dev/null | /usr/bin/xargs -0 /usr/bin/grep -Il -E "{CONTENT_TERMS}" 2>/dev/null | head -40'])
     note(not scan, f'files with method terms or program names: {scan.splitlines()}')
-    signed = account.text([*ENV, cfg.cli, 'models'])
-    if 'logged in' not in signed:
-        signed = account.text([*ENV, cfg.cli, 'models'])    # an expired token is renewed by the first call
-    note('logged in' in signed, f'CLI sign-in: {signed.splitlines()[0] if signed else "no answer"}')
-    lines.append(f'     CLI version: {account.text([*ENV, cfg.cli, "--version"])[:80]}')
+    run.cli.sign_in(note, lines)
     (run.out / 'account-check.txt').write_text('\n'.join(lines) + '\n')
     if failed:
         stop(12, 'reviewer account check failed: ' + '; '.join(failed))
@@ -266,10 +268,10 @@ def workspace_copy(run, name):
     if folder.exists():
         stop(1, f'{folder} exists')
     (folder / 'workspace').mkdir(parents=True)
-    (folder / 'grok-session').mkdir()
+    (folder / f'{run.cli.name}-session').mkdir()
     account.snapshot(run.cfg.workspace, folder / 'workspace')
-    if account.exists(SESSION_STORE):
-        account.snapshot(SESSION_STORE, folder / 'grok-session')
+    if account.exists(run.cli.session_store):
+        account.snapshot(run.cli.session_store, folder / f'{run.cli.name}-session')
     return folder
 
 
@@ -373,38 +375,70 @@ def coordinator_work(run, stage):
 # ---------------------------------------------------------------- one request to the reviewer
 
 def launch(run, stage, tag, prompt):
-    """One non-interactive request in the review's single session. Returns (exit code, ended normally)."""
-    cfg, session_file = run.cfg, run.out / 'session-id.txt'
+    """One non-interactive request in the review's single session. Returns (exit code, ended normally).
+
+    The Grok CLI takes the session's id from the driver; the Codex CLI names the session, and the driver reads
+    the id from the first stream. A request continues the session once it exists and a stream has arrived.
+    A CLI that records model and tools is read as soon as the request's first output is there: if the record
+    shows another model, effort or tool than the settings allow, the request is ended at once.
+    """
+    cfg, cli, session_file = run.cfg, run.cli, run.out / 'session-id.txt'
     resumed = session_file.is_file() and any(path.stat().st_size for path in run.out.glob('*-stream.jsonl'))
-    if not session_file.is_file():
+    if not session_file.is_file() and cli.names_session:
         session_file.write_text(str(uuid.uuid4()) + '\n')
-    session = session_file.read_text().strip()
-    command = [cfg.cli, '-m', 'grok-4.7', '-p', prompt, '--effort', 'high', '--always-approve', '--disable-web-search',
-               '--sandbox', 'off', '--tools', TOOLS, '--output-format', 'streaming-json', '-r' if resumed else '-s', session]
+    session = session_file.read_text().strip() if session_file.is_file() else None
+    if not resumed:
+        if stage in STAGES[1:]:
+            stop(1, f'{stage} has no session to continue: {session_file} or the earlier streams are missing')
+        if prompt == RECOVERY and stage in PROMPTS:
+            prompt = PROMPTS[stage]      # a session that does not exist yet has nothing to continue
+    command = cli.command(prompt, session, resumed)
     record = {'tag': tag, 'stage': stage, 'started': now(), 'cwd': cfg.workspace, 'prompt': prompt, 'argv': command,
-              'outer sandbox profile sha256': gates.sha256(HERE / 'grok_sandbox.sb'), 'proxy': f'127.0.0.1:{cfg.proxy_port}',
+              'outer sandbox profile sha256': gates.sha256(HERE / cli.sandbox_profile), 'proxy': f'127.0.0.1:{cfg.proxy_port}',
               'proxy allows': list(cfg.proxy_allow)}
-    last = None
+    stream, looked, ended_early = cli.stream(), False, []
     with open(run.out / f'{tag}-stream.jsonl', 'a', buffering=1) as raw, open(run.out / f'{tag}-summary.log', 'a', buffering=1) as summary, \
             open(run.out / f'{tag}-stderr.log', 'ab') as errors:
-        process = subprocess.Popen(in_sandbox(cfg, cfg.workspace, command), cwd='/tmp', stdout=subprocess.PIPE, stderr=errors, text=True)
+        process = subprocess.Popen(in_sandbox(run, cfg.workspace, command), cwd='/tmp', stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE, stderr=errors, text=True)
         for line in process.stdout:
             raw.write(line)
             try:
                 event = json.loads(line)
                 kind = str(event.get('type', '?')) if isinstance(event, dict) else '?'
-                if kind == 'end':
-                    last = event
+                if isinstance(event, dict):
+                    stream.see(event)
                 shown = ' '.join(' '.join(gates.strings(event)).split())[:200]
             except ValueError:
                 kind, shown = 'text', ' '.join(line.split())[:200]
             summary.write(f'{time.strftime("%H:%M:%S")} [{kind}] {shown}\n')
+            if stream.session and not session_file.is_file():
+                session_file.write_text(stream.session + '\n')
+            if cli.records and stream.started and not looked:
+                looked = True
+                time.sleep(2)                    # the CLI writes the record of a response right after its first output
+                ended_early = cli.recorded()[1]
+                if ended_early:
+                    summary.write(f'{time.strftime("%H:%M:%S")} [driver] request ended: {"; ".join(ended_early)}\n')
+                    account.end_processes(os.path.dirname(os.path.dirname(cfg.cli)))    # the CLI's processes, by its folder
         code = process.wait()
-    normal = bool(last) and last.get('stopReason') == 'end_turn'
-    record.update({'ended': now(), 'exit': code, 'ended normally': normal, 'usage': (last or {}).get('usage'),
-                   'model usage': (last or {}).get('modelUsage')})
+    record.update({'ended': now(), 'exit': code, 'ended normally': stream.normal and not ended_early, **stream.results()})
+    if ended_early:
+        record['ended by the driver'] = ended_early
     (run.out / f'{tag}-launch.json').write_text(json.dumps(record, indent=2) + '\n')
-    return code, normal
+    return code, stream.normal and not ended_early
+
+
+def check_recorded(run, tag):
+    """After a request: the CLI's own record of model, effort and offered tools must be what the settings allow."""
+    if not run.cli.records:
+        return
+    lines, problems = run.cli.recorded()
+    (run.out / f'{tag}-recorded.txt').write_text('\n'.join([f'read {now()} from {run.cli.session_store}', *lines, 'PROBLEMS']
+                                                         + [f'  {line}' for line in problems or ['none']]) + '\n')
+    if problems:
+        stop(13, f'{tag}: the CLI\'s session files do not show what the settings require: ' + '; '.join(problems[:6])
+                 + '. No request follows. Nothing of this stage is frozen.')
 
 
 def check_candidate(run, stage, candidate):
@@ -422,10 +456,12 @@ def freeze(run, stage, candidate, notes, changed):
     records, last = run.proxy_records(first)
     (candidate / 'proxy-records.jsonl').write_text(''.join(json.dumps(record) + '\n' for record in records))
     report, concerns = gates.audit_access(sorted(str(path) for path in candidate.glob(f'{stage}*-stream.jsonl')), records, cfg.workspace,
-                                          (*cfg.expected_refusals, CHECK_HOST))
+                                          (*cfg.expected_refusals, CHECK_HOST),
+                                          allowed_home=(run.cli.folder, '/Users/reviewer/.cargo', '/Users/reviewer/.rustup'))
     (candidate / 'access-audit.txt').write_text(report)
     prompts = [json.loads(path.read_text()) for path in launches]
-    lines = [f'frozen: {now()}', 'reviewer: grok grok-4.7 effort high', f'session: {(run.out / "session-id.txt").read_text().strip()}']
+    lines = [f'frozen: {now()}', f'reviewer: {run.cli.name} {cfg.model} effort {cfg.effort}',
+             f'session: {(run.out / "session-id.txt").read_text().strip()}']
     lines += [f'request {item["tag"]} ({item["started"]}, exit {item["exit"]}, normal end {item["ended normally"]}): {item["prompt"]}' for item in prompts]
     lines += [f'inputs: see {stage}-given.json', f'proxy records {first} to {last} of the run\'s log',
               f'access audit: {len(concerns)} concerns', 'excluded: Rust target/ build directories']
@@ -459,6 +495,7 @@ def run_stage(run, stage):
         ensure_proxy(run)
         code, normal = launch(run, stage, tag, prompt)
         done += 1
+        check_recorded(run, tag)
         number = len(list(run.out.glob(f'{stage}-candidate-*'))) + 1
         if not (code == 0 and normal):
             failed += 1
@@ -493,7 +530,7 @@ def run_stage(run, stage):
 def drive(cfg):
     run = Run(cfg)
     verify_packet(run)
-    for stage in STAGES:
+    for stage in run.stages:
         if run.is_frozen(stage):
             problems = gates.verify_sums(run.frozen(stage))
             if problems:
@@ -508,7 +545,7 @@ def drive(cfg):
         give(run, stage, stage_items(run, stage))
         run_stage(run, stage)
         access_gate(run, stage)
-    say(f'{cfg.method}: all four stages frozen; the workspace is kept until the coordinator has reviewed them')
+    say(f'{cfg.method}: all {("three", "four")[len(run.stages) - 3]} stages frozen; the workspace is kept until the coordinator has reviewed them')
 
 
 def freeze_reviewed(cfg, stage, note):

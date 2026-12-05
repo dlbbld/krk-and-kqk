@@ -38,7 +38,7 @@ def method_root(cfg):
 
 
 def freeze_folder(cfg, stage):
-    return method_root(cfg) / 'grok' / f'{stage}-frozen'
+    return method_root(cfg) / cfg.reviewer / f'{stage}-frozen'
 
 
 def require_frozen(folder):

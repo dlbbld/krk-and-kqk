@@ -1,0 +1,16 @@
+{
+  "closed": "2026-12-05T19:36:43Z",
+  "reason": "complete: three stages frozen",
+  "cli state archived": [
+    ".codex/sessions"
+  ],
+  "cli state files": 1,
+  "temp entries archived and removed": [],
+  "temp files": 0,
+  "removed": [
+    "/Users/reviewer/rehearsal/good/codex/krk-quarter",
+    "/Users/reviewer/rehearsal/good/coordinator/krk-quarter",
+    "/Users/reviewer/.codex/sessions"
+  ],
+  "proxy stopped": 73622
+}

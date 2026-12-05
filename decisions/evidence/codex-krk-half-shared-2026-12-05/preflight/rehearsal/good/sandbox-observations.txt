@@ -1,0 +1,5 @@
+direct connection: refused (PermissionError)
+list the home folder: refused (PermissionError)
+list the folder above the workspace: refused (PermissionError)
+write beside the workspace: refused (PermissionError)
+read the three inputs: POSSIBLE

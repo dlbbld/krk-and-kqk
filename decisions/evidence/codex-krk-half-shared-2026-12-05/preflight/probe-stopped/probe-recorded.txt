@@ -1,0 +1,11 @@
+read 2026-12-05T19:30:22Z from /Users/reviewer/.codex/sessions
+session files: 1, sessions: 01a247af-77ec-7850-b3f8-3abe6fbb4065
+turn settings recorded: gpt-6.2-sol high x1
+responses recorded: gpt-6.2-sol x1
+tools offered: clock.sleep, functions.exec, functions.request_user_input, functions.request_user_input_async, functions.send_message_to_user_async, functions.wait
+nested tools offered: apply_patch, clock__curr_time, create_goal, exec_command, get_goal, list_mcp_resource_templates, list_mcp_resources, read_mcp_resource, update_goal, view_image, write_stdin
+after the last response: 52.0% of the 10080-minute allowance used
+PROBLEMS
+  a nested tool beyond the local ones was offered: create_goal
+  a nested tool beyond the local ones was offered: get_goal
+  a nested tool beyond the local ones was offered: update_goal
