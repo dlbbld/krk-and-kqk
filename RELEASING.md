@@ -107,6 +107,12 @@ name in the changelog and release notes.
      `paper/paper.tex` as the [paper notes](paper/README.md) describe, so that the
      committed PDF corresponds to the source of the release (Daniel, 2026-12-04).
      The front page links to this PDF.
+     The paper cites the release by its tag: its software reference and every
+     repository link use `VERSION`, not a commit hash, because a file cannot name
+     the commit that contains it (Daniel, 2026-12-05). Check that the runtime
+     source identity printed in the paper is the `build-id` of the release source,
+     and that the DOI in the software reference is the one reserved for this
+     version's archive record.
 
    Commit every file under `docs/methods/book/`, `output/pdf/` and `paper/` that changed.
 5. Verify the branch with the commands `README.md` documents. They are not repeated here,
@@ -123,7 +129,14 @@ name in the changelog and release notes.
 ## Publish
 
 1. Create the annotated `VERSION` tag from the merge commit and push it.
-2. Publish a GitHub release titled `VERSION`. Begin its release notes with the heading
+2. Before publishing the release, check the paper's links, which resolve only now
+   that the tag exists. Open every repository link of `paper/paper.pdf` and confirm
+   that it reaches its file at the tag. The repository has immutable releases: once
+   the GitHub release is published, the tag can no longer be changed, so this is the
+   last moment for a correction. If a link fails, correct it through a further pull
+   request, delete the tag and create it again from the new merge commit
+   (Daniel, 2026-12-05).
+3. Publish a GitHub release titled `VERSION`. Begin its release notes with the heading
    `NAME`, followed by the matching changelog entry's content.
-3. Delete obsolete remote development branches, and start the next branch from the newly
+4. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`.

@@ -73,10 +73,15 @@ change to the paper and not after a compile that changed nothing. The KRK half-b
 (runtime identity `c2ae5cb5aed561e8`) and the KQK Knight Follow measurement
 at `2db6041f` (runtime identity `893b5879864c4c90`) give longest lines of
 37, 36 and 31 White moves and means of 18.14, 24.91 and 14.38.
-The software reference cites snapshot `c142babe`, which contains the printed
-instruction texts, matching Rust and Lean sources, and all six December review
-records. For the final citation, use release
-`1.0.0`, its exact commit and the version-specific archive DOI. Recompile after
+The software reference cites release `1.0.0` by its tag and DOI, and every
+repository link of the paper uses that tag (Daniel, 2026-12-05). A file cannot
+name the commit that contains it, so the paper names no commit of its own
+release. The links resolve once the tag is pushed;
+[the release procedure](../RELEASING.md#publish) has the check. The results
+table prints runtime source identity `443117dacc17f82e`: a build of `c142babe`
+gives all three rows at that identity, as does the
+[verification record of 5 December](../decisions/whole-method-verification-2026-12-05.md)
+at `d1ed7c9a`. Recompile after
 changing the manuscript or regenerating the appendices.
 
 For arXiv, supply the LaTeX source, generated instruction excerpts, figures
