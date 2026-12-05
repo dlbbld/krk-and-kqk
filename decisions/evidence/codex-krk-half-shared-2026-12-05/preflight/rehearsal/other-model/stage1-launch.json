@@ -1,7 +1,7 @@
 {
   "tag": "stage1",
   "stage": "stage1",
-  "started": "2026-12-05T19:37:40Z",
+  "started": "2026-12-05T20:29:38Z",
   "cwd": "/Users/reviewer/rehearsal/other-model/codex/krk-quarter",
   "prompt": "Read prompt.md, instructions.md and selector-interface.md in this folder, then follow prompt.md.",
   "argv": [
@@ -54,20 +54,23 @@
     "--",
     "Read prompt.md, instructions.md and selector-interface.md in this folder, then follow prompt.md."
   ],
+  "session": null,
+  "recorded turns before": [],
   "outer sandbox profile sha256": "50ea041f5f01689c85b64ca1dff85acef2dda92c8a7964d8446964914d50aa78",
   "proxy": "127.0.0.1:18443",
   "proxy allows": [
     "openai.com",
     "chatgpt.com"
   ],
-  "ended": "2026-12-05T19:37:42Z",
+  "ended": "2026-12-05T20:29:40Z",
   "exit": -15,
   "ended normally": false,
+  "stream session": "1f3732a1-6dbe-47a1-a1e3-f1e4cb158f62",
   "usage": null,
   "model usage": null,
   "stream errors": [],
   "ended by the driver": [
-    "1 turns are recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high",
-    "1 responses are recorded from model stand-in-other-model, not gpt-6.2-sol"
+    "turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high",
+    "1 responses of turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 are recorded from model stand-in-other-model, not gpt-6.2-sol"
   ]
 }

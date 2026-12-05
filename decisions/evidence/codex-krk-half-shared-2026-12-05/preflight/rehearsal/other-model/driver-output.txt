@@ -1,9 +1,13 @@
-20:37:39 sandbox self-test: 16 of 16 as required
-20:37:40 reviewer account check: clean
-20:37:40 stage1: 3 files given
-20:37:42 STOPPED: stage1: the CLI's session files do not show what the settings require: 1 turns are recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses are recorded from model stand-in-other-model, not gpt-6.2-sol. No request follows. Nothing of this stage is frozen.
+21:29:38 sandbox self-test: 16 of 16 as required
+21:29:38 reviewer account check: clean
+21:29:38 stage1: 3 files given
+21:29:40 STOPPED: stage1: the CLI's session files do not show what the settings require: turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses of turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 are recorded from model stand-in-other-model, not gpt-6.2-sol. This run is disqualified: no request follows and no stage of it is frozen. Keep it as evidence; a qualifying run needs a new settings file with a new folder.
 rehearsal other-model: the driver ended with exit 13
 workspace at the end: instructions.md prompt.md selector-interface.md
 frozen stages: none
+21:29:40 STOPPED: this run was stopped by the check of the CLI's record (2026-12-05T20:29:40Z stage1: turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses of turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 are recorded from model stand-in-other-model, not gpt-6.2-sol). It stays disqualified: no request follows and no stage of it is frozen. A qualifying run needs a new settings file with a new folder.
+restart after the stop: exit 13, requests 0
+21:29:40 STOPPED: this run was stopped by the check of the CLI's record (2026-12-05T20:29:40Z stage1: turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses of turn 7eeb611e-dcfb-44b2-ad09-117e69b3cb25 are recorded from model stand-in-other-model, not gpt-6.2-sol). It stays disqualified: no request follows and no stage of it is frozen. A qualifying run needs a new settings file with a new folder.
+freeze by hand after the stop: exit 13, requests 0
 closed (partial, by the coordinator's decision: rehearsal of a session file that records another model); archives in /Users/claudecode/review-krk-half-codex-2026-12-05/rehearsal/other-model/krk-quarter/codex-after-review-archive
 rehearsal other-model: as expected

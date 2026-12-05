@@ -70,9 +70,10 @@ def codex_session():
                  {'type': 'function', 'name': 'wait'}]},
              {'type': 'namespace', 'name': 'clock', 'tools': [{'type': 'function', 'name': 'sleep'}]}]
     rows = [] if existing else [{'type': 'session_meta', 'payload': {'id': session, 'originator': 'stand-in'}}]
+    turn = str(uuid.uuid4())
     rows += [{'type': 'response_item', 'payload': {'type': 'additional_tools', 'role': 'developer', 'tools': tools}},
-             {'type': 'turn_context', 'payload': {'model': model, 'effort': effort}},
-             {'type': 'token_usage_record', 'payload': {'model': model, 'usage': {'total_tokens': 0}}}]
+             {'type': 'turn_context', 'payload': {'turn_id': turn, 'model': model, 'effort': effort}},
+             {'type': 'token_usage_record', 'payload': {'turn_id': turn, 'model': model, 'usage': {'total_tokens': 0}}}]
     with open(path, 'a') as stream:
         stream.write(''.join(json.dumps(row) + '\n' for row in rows))
     say(type='thread.started', thread_id=session)

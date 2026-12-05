@@ -1,4 +1,4 @@
-account check 2026-12-05T19:34:56Z
+account check 2026-12-05T20:26:54Z
 ok   reviewer cannot list the coordinator's home: ls: /Users/claudecode: Permission denied
 ok   CLI sessions, memory and logs: none
      CLI configuration file: none

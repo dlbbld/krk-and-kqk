@@ -75,7 +75,15 @@ ok   Codex record: a nested tool beyond the local ones is a problem
 ok   Codex record: connectors listed in the instructions are a problem
 ok   Codex record: a web search among the response items is a problem
 ok   Codex record: a second session in the store is a problem
-ok   Codex record: an empty session store is a problem
+ok   Codex record: a complete record of the launched session and its new turn passes the final check
+ok   Codex record: turn settings alone fail the final check: no session, no response, no tools (Codex C1)
+ok   Codex record: turn settings alone are no problem while the request still runs
+ok   Codex record: an empty session store fails the final check
+ok   Codex record: a request that added no turn fails the final check (Codex C1)
+ok   Codex record: an added turn without a response fails the final check (Codex C1)
+ok   Codex record: one answered turn of the stage is enough for a freeze by hand
+ok   Codex record: a session other than the launched one is a problem (Codex C1)
+ok   Codex record: an unknown launched session fails the final check
 ok   settings: without the new entries a file means the Grok CLI, grok-4.7, effort high and four stages
 ok   settings: the Codex CLI with three stages loads
 ok   settings: an unknown reviewer CLI is refused
@@ -86,6 +94,13 @@ ok   flow, Codex: a restart after completion sends no request
 ok   flow, Codex: a session file that records another model stops the run before anything is frozen
 ok   flow, Codex: another effort at stage two stops before the comparison and the author's source
 ok   flow, Codex: an offered connector at stage two stops before the comparison and the author's source
+ok   flow, Codex: after a wrong-model stop a restart sends no request and stops again (Codex C2)
+ok   flow, Codex: after a wrong-model stop the stage cannot be frozen by hand, though its deliverables are complete (Codex C2)
+ok   flow, Codex: a normal end without the request's response record stops before anything is frozen (Codex C1)
+ok   flow, Codex: that stop also holds at a restart
+ok   flow, Codex: four interrupted requests with complete deliverables stop with exit 8 and freeze nothing
+ok   flow, Codex: such a stage with verified settings can still be frozen by hand
+ok   flow, Codex: a stage whose requests left no response record cannot be frozen by hand
 ok   flow, Codex: a normal end without the blind assessment never reaches the author's source
 ok   flow, Codex: a selector changed after its freeze stops the run before the comparison
-90 controls passed, 0 failed
+105 controls passed, 0 failed

@@ -58,6 +58,17 @@ if mode == 'other-model':
     print('frozen stages:', frozen or 'none', flush=True)
     assert not frozen and '02-measure.md' not in workspace
 assert code == EXPECTED[mode], f'expected exit {EXPECTED[mode]}'
+if mode == 'other-model':                         # Codex's audit C2: neither a restart nor a freeze by hand goes on
+    for action, name in ((lambda: run_review.drive(cfg), 'restart'), (lambda: run_review.freeze_reviewed(cfg, 'stage1', 'rehearsal'), 'freeze by hand')):
+        before = len(list(Path(root, 'krk-quarter', LIVE.reviewer).glob('*-launch.json')))
+        try:
+            action()
+            again = 0
+        except SystemExit as stopped:
+            again = stopped.code
+        after = len(list(Path(root, 'krk-quarter', LIVE.reviewer).glob('*-launch.json')))
+        print(f'{name} after the stop: exit {again}, requests {after - before}', flush=True)
+        assert again == 13 and after == before and not Path(root, 'krk-quarter', LIVE.reviewer, 'stage1-frozen').exists()
 after_review.main(cfg, ['--complete'] if mode == 'good' else ['--partial', {
     'no-assessment': 'rehearsal of a stage without its assessment',
     'other-model': 'rehearsal of a session file that records another model'}[mode]])

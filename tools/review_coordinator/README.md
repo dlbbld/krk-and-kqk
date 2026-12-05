@@ -81,7 +81,7 @@ any time: frozen stages are verified and reused.
 | [grok_sandbox.sb](grok_sandbox.sb), [codex_sandbox.sb](codex_sandbox.sb), [checker_sandbox.sb](checker_sandbox.sb) | The sandbox of each reviewer CLI and the sandbox of the selector. |
 | [probe.py](probe.py) | Before a launch: the reviewer runs fixed commands and names its tools, through the launch path of a review, in an empty folder. |
 | [after_review.py](after_review.py) | Archives the CLI's state and removes what the run created. |
-| [controls.py](controls.py) | Ninety controls of the gates, of the driver's control flow and of what depends on the CLI, with stand-ins. |
+| [controls.py](controls.py) | 105 controls of the gates, of the driver's control flow and of what depends on the CLI, with stand-ins. |
 | [rehearsal.py](rehearsal.py), [stand_in_cli.py](stand_in_cli.py) | A whole run under the real reviewer account without any reviewer. |
 | [watch_stage.py](watch_stage.py) | Waits for a stage; reports a frozen stage, an ended driver or 45 minutes without change. |
 
@@ -110,8 +110,12 @@ differs is in [reviewer_cli.py](reviewer_cli.py).
   that record as soon as a request's first output is there and again when the
   request has ended. Another model, another effort, a second session or a
   tool beyond the local ones ends the request and stops the driver with exit
-  13. Nothing is frozen and nothing further is given. The record is frozen
-  with each stage as `<stage>-recorded.txt`.
+  13. After a normal end the record must also be complete: the launched
+  session, the list of offered tools, and a response for every turn the
+  request added. Nothing is frozen and nothing further is given. An exit 13
+  is final: `settings-check-failed.txt` keeps every later start and every
+  freeze by hand of that run from going on. The record is frozen with each
+  stage as `<stage>-recorded.txt`.
 - **Proxy.** The allow-list is `chatgpt.com` and `openai.com`.
 - **Model.** The settings name it. An Astra model is refused: Daniel has
   excluded Astra for reviews.
@@ -160,12 +164,17 @@ Grok runs as well:
 3. The reviewer CLI's input is closed. Before, it was the driver's own.
 
 The Grok command line is the one of the three reviews; a control compares it
-word for word. The ninety controls pass. Three rehearsals under the reviewer
+word for word. The ninety controls passed. Three rehearsals under the reviewer
 account passed with a stand-in for the Codex CLI: three stages frozen and
 closed; a second stage without its assessment; a session file that records
 another model. The [preparation record](../../decisions/codex-krk-half-preparation-2026-12-05.md)
-has the evidence and the probe of the real Codex CLI. Codex has not checked
-the version of 2026-12-02 or this one. Before a live run Daniel decides
-whether that check comes first.
+has the evidence and the probe of the real Codex CLI.
+
+Codex audited that version and asked for two repairs
+([audit](../../decisions/codex-krk-half-preparation-audit-2026-12-05.md)):
+the check of the CLI's record now requires the evidence of each completed
+request, and an exit 13 is final for the run, also at a restart and for a
+freeze by hand. 105 controls pass; the three rehearsals ran again. Codex has
+not checked the repairs.
 
 A reviewer is started only when Daniel names the reviewer and the method.

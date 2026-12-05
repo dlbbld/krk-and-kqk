@@ -6,9 +6,12 @@ Prepared by Claude Code as coordinator.
 
 **The review has not started.** No review material was sent to Codex and no
 review workspace exists. Six requests without any method content were sent
-to Codex to test the launch path; they are described below. Before the
-launch Daniel decides whether Codex first checks the changed coordinator
-scripts.
+to Codex to test the launch path; they are described below.
+
+**Later the same day:** [Codex's audit](codex-krk-half-preparation-audit-2026-12-05.md)
+of commit `b56b8873` asked to hold the launch until two checks of the CLI's
+record were fixed, C1 and C2. Both are repaired; see
+[Repairs after Codex's audit](#repairs-after-codexs-audit).
 
 **This review is a further cross-check.** Codex co-authored the methods. The
 review does not count as one of the two other AI reviewers of the
@@ -143,6 +146,47 @@ reviews of 2 December; a control compares it word for word.
 | Differences | 0 | 0 |
 | Board/move pairs with equal rules | 508,056 | 508,056 |
 
+## Repairs after Codex's audit
+
+**C1. A completed request passed with missing evidence.** The check of the
+CLI's record now ties the evidence to the request. The driver notes the
+turns the session files hold before each request. After a normal end the
+record must name the launched session and only that session, hold the list
+of offered tools, add at least one turn, and record a response of the
+settings' model for every added turn. The stream must name the same session.
+While a request runs, a record still being written is passed over; a wrong
+model, effort, tool or session ends the request as before.
+
+**C2. A wrong-model stop did not carry through a restart or a freeze by
+hand.** Exit 13 now writes `settings-check-failed.txt` in the run's folder.
+Every start of the driver and every freeze by hand reads it first and stops
+with exit 13 without sending a request or freezing anything. Before any
+further request and any freeze by hand, the driver also reads the session
+files again and stops on anything against the settings. A run stopped this
+way stays disqualified; a qualifying run needs a new settings file with a
+new folder. A stage whose requests were interrupted can still be frozen by
+hand when its deliverables are complete, the record shows only the
+settings' model, effort and tools, and at least one turn of the stage has a
+recorded response.
+
+**Evidence.** 105 controls pass: the 90 before, and 15 new ones, among them
+Codex's two cases. A stand-in record with only the requested turn settings
+now fails the final check on four counts. After a wrong-model stop, a
+restart sends no request and a freeze by hand of the complete stage is
+refused.
+[Controls](evidence/codex-krk-half-shared-2026-12-05/preflight/coordinator-controls.txt)
+
+The three rehearsals ran again under the reviewer account. The rehearsal
+with another model now also tries a restart and a freeze by hand after the
+stop: both end with exit 13, no request is sent, nothing is frozen.
+[Driver output](evidence/codex-krk-half-shared-2026-12-05/preflight/rehearsal/other-model/driver-output.txt)
+
+The repaired check was also run, without any request, on the session file of
+the probe below: both requests pass, and a request that added no turn is
+refused. The preflight at the review's settings passed again at 20:29 UTC:
+16 sandbox checks, a clean account. No further request was sent to Codex.
+[Preflight](evidence/codex-krk-half-shared-2026-12-05/preflight/preflight-output.txt)
+
 ## Probe of the reviewer's side
 
 The probe sends two requests through the launch path of a review, in an
@@ -197,8 +241,11 @@ removed; the archives stay with the coordinator.
   proxy. The proxy sees host names only, not contents.
 - The driver does not pin the packet manifest. Its hash is recorded above
   and is compared before the launch.
-- Codex has not checked the coordinator scripts, neither the version of
-  2 December nor this one.
+- Codex audited the version of `b56b8873`. The repairs of C1 and C2 have
+  not been checked by Codex.
+- The preflight leaves the proxy of the review running; the launch uses it.
+  A rehearsal or a probe with other settings stops at the proxy check until
+  that proxy is stopped.
 - The iMac's disk had 3.7 GB free during the preparation.
 
 ## After the launch

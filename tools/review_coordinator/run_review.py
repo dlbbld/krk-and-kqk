@@ -26,7 +26,9 @@ effort and whether the review has three stages or four.
 
 Exit codes: 1 precondition, 3-6 from coordinator_run.py, 7 corrected selector, 8 stage incomplete,
 9 a frozen file or input changed, 10 access concern, 11 proxy or sandbox check, 12 reviewer account check,
-13 the CLI's own session files record another model, another effort or a tool beyond the local ones.
+13 the CLI's own session files record another model, another effort or a tool beyond the local ones, or
+lack the record of a completed request. After exit 13 the run is disqualified: no further request is sent and
+no stage of it is frozen, also not by hand. A qualifying run needs a new settings file with a new folder.
 """
 import json
 import os
@@ -56,6 +58,7 @@ PROMPTS = {
 }
 RECOVERY = 'Your previous run was interrupted. Continue the task from where you stopped.'
 MISSING = 'This stage is not complete. Missing from this folder or unusable: {}. Continue the task and save what is missing.'
+FAILED_SETTINGS = 'settings-check-failed.txt'    # written at an exit 13; the run then stays disqualified
 CHECK_HOST = 'coordinator-check.invalid'     # the driver's own test that the proxy refuses; never a real host
 CONTENT_TERMS = ('krk_daniel|kqk_daniel|half\\.rs|quarter\\.rs|knight_follow|knight_push|knight distance|target cage|quarter cage|'
                  'cage lock square|waiting move target|King approach square|shrink target|support mating square|King-free edge line|'
@@ -393,7 +396,9 @@ def launch(run, stage, tag, prompt):
         if prompt == RECOVERY and stage in PROMPTS:
             prompt = PROMPTS[stage]      # a session that does not exist yet has nothing to continue
     command = cli.command(prompt, session, resumed)
+    before = sorted(cli.turns()) if cli.records else []
     record = {'tag': tag, 'stage': stage, 'started': now(), 'cwd': cfg.workspace, 'prompt': prompt, 'argv': command,
+              'session': session, 'recorded turns before': before,
               'outer sandbox profile sha256': gates.sha256(HERE / cli.sandbox_profile), 'proxy': f'127.0.0.1:{cfg.proxy_port}',
               'proxy allows': list(cfg.proxy_allow)}
     stream, looked, ended_early = cli.stream(), False, []
@@ -414,31 +419,71 @@ def launch(run, stage, tag, prompt):
             summary.write(f'{time.strftime("%H:%M:%S")} [{kind}] {shown}\n')
             if stream.session and not session_file.is_file():
                 session_file.write_text(stream.session + '\n')
-            if cli.records and stream.started and not looked:
+            if resumed and stream.session and stream.session != session and not ended_early:
+                ended_early = [f'the CLI continued session {stream.session}, not {session}']
+                account.end_processes(os.path.dirname(os.path.dirname(cfg.cli)))
+            if cli.records and stream.started and not looked and not ended_early:
                 looked = True
                 time.sleep(2)                    # the CLI writes the record of a response right after its first output
-                ended_early = cli.recorded()[1]
+                current = session_file.read_text().strip() if session_file.is_file() else None
+                ended_early = cli.recorded(session=current)[1]
                 if ended_early:
                     summary.write(f'{time.strftime("%H:%M:%S")} [driver] request ended: {"; ".join(ended_early)}\n')
                     account.end_processes(os.path.dirname(os.path.dirname(cfg.cli)))    # the CLI's processes, by its folder
         code = process.wait()
-    record.update({'ended': now(), 'exit': code, 'ended normally': stream.normal and not ended_early, **stream.results()})
+    record.update({'ended': now(), 'exit': code, 'ended normally': stream.normal and not ended_early, 'stream session': stream.session,
+                   **stream.results()})
     if ended_early:
         record['ended by the driver'] = ended_early
+        with open(run.out / FAILED_SETTINGS, 'a') as marker:
+            marker.write(f'{now()} {tag}: ' + '; '.join(ended_early) + '\n')
     (run.out / f'{tag}-launch.json').write_text(json.dumps(record, indent=2) + '\n')
     return code, stream.normal and not ended_early
 
 
+def write_recorded(run, name, lines, problems):
+    (run.out / name).write_text('\n'.join([f'read {now()} from {run.cli.session_store}', *lines, 'PROBLEMS']
+                                          + [f'  {line}' for line in problems or ['none']]) + '\n')
+
+
+def disqualify(run, text):
+    """Exit 13: the run stays disqualified. The marker keeps every later start and every freeze from going on."""
+    with open(run.out / FAILED_SETTINGS, 'a') as marker:
+        marker.write(f'{now()} {text}\n')
+    stop(13, text + '. This run is disqualified: no request follows and no stage of it is frozen. '
+                    'Keep it as evidence; a qualifying run needs a new settings file with a new folder.')
+
+
 def check_recorded(run, tag):
-    """After a request: the CLI's own record of model, effort and offered tools must be what the settings allow."""
+    """After a request: the CLI's own record must show the launched session, the settings' model and effort and only
+    local tools. After a normal end the record of the request must be complete: its turns, their responses, the tools."""
     if not run.cli.records:
         return
-    lines, problems = run.cli.recorded()
-    (run.out / f'{tag}-recorded.txt').write_text('\n'.join([f'read {now()} from {run.cli.session_store}', *lines, 'PROBLEMS']
-                                                         + [f'  {line}' for line in problems or ['none']]) + '\n')
+    record = json.loads((run.out / f'{tag}-launch.json').read_text())
+    session_file = run.out / 'session-id.txt'
+    session = session_file.read_text().strip() if session_file.is_file() else None
+    lines, problems = run.cli.recorded(session=session, before=record['recorded turns before'], final=record['ended normally'])
+    if record.get('stream session') and session and record['stream session'] != session:
+        problems.append(f'the stream names session {record["stream session"]}, not {session}')
+    problems += [line for line in record.get('ended by the driver', []) if line not in problems]
+    write_recorded(run, f'{tag}-recorded.txt', lines, problems)
     if problems:
-        stop(13, f'{tag}: the CLI\'s session files do not show what the settings require: ' + '; '.join(problems[:6])
-                 + '. No request follows. Nothing of this stage is frozen.')
+        disqualify(run, f'{tag}: the CLI\'s session files do not show what the settings require: ' + '; '.join(problems[:6]))
+
+
+def settings_gate(run):
+    """Before any request and any freeze: no earlier exit 13, and nothing recorded so far against the settings."""
+    marker = run.out / FAILED_SETTINGS
+    if marker.is_file():
+        stop(13, f'this run was stopped by the check of the CLI\'s record ({marker.read_text().strip().splitlines()[0]}). '
+                 'It stays disqualified: no request follows and no stage of it is frozen. '
+                 'A qualifying run needs a new settings file with a new folder.')
+    if run.cli.records and any(run.out.glob('*-launch.json')):
+        session_file = run.out / 'session-id.txt'
+        lines, problems = run.cli.recorded(session=session_file.read_text().strip() if session_file.is_file() else None)
+        if problems:
+            write_recorded(run, f'restart-{time.strftime("%H%M%S")}-recorded.txt', lines, problems)
+            disqualify(run, 'before a new request: the CLI\'s session files show ' + '; '.join(problems[:6]))
 
 
 def check_candidate(run, stage, candidate):
@@ -530,6 +575,7 @@ def run_stage(run, stage):
 def drive(cfg):
     run = Run(cfg)
     verify_packet(run)
+    settings_gate(run)
     for stage in run.stages:
         if run.is_frozen(stage):
             problems = gates.verify_sums(run.frozen(stage))
@@ -554,6 +600,15 @@ def freeze_reviewed(cfg, stage, note):
         stop(1, f'{stage} cannot be frozen now')
     if not (run.out / f'{stage}-proxy-offset.txt').is_file():
         stop(1, f'{stage} was never started')
+    settings_gate(run)
+    if run.cli.records:
+        launches = sorted((json.loads(path.read_text()) for path in run.out.glob(f'{stage}*-launch.json')), key=lambda item: item['started'])
+        session_file = run.out / 'session-id.txt'
+        lines, problems = run.cli.recorded(session=session_file.read_text().strip() if session_file.is_file() else None,
+                                           before=launches[0]['recorded turns before'] if launches else None, final=True, answered='one')
+        write_recorded(run, f'{stage}-manual-freeze-recorded.txt', lines, problems)
+        if problems:
+            stop(13, f'{stage} is not frozen: the CLI\'s record of the stage is incomplete or against the settings: ' + '; '.join(problems[:6]))
     candidate = workspace_copy(run, f'{stage}-candidate-{len(list(run.out.glob(f"{stage}-candidate-*"))) + 1}')
     missing, violations, changed = check_candidate(run, stage, candidate)
     if missing:

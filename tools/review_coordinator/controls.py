@@ -161,14 +161,22 @@ class Stand:
             write(work, {name: content})
         event = {'type': 'tool_call', 'command': self.behaviour.__dict__.get('command', {}).get(stage, 'python3 selector.py')}
         Path(run.out, f'{tag}-stream.jsonl').write_text(json.dumps(event) + '\n' + json.dumps({'type': 'end', 'stopReason': 'end_turn'}) + '\n')
-        Path(run.out, f'{tag}-launch.json').write_text(json.dumps({'tag': tag, 'started': 't', 'exit': 0, 'ended normally': True, 'prompt': prompt}))
+        normal = stage not in self.behaviour.__dict__.get('abnormal', ())
+        before = []
         if self.cfg.reviewer == 'codex':         # what the Codex CLI records of a request in its session file
             recorded = self.behaviour.__dict__.get('recorded', {}).get(stage, {})
-            rows = session_rows(recorded.get('model', self.cfg.model), recorded.get('effort', self.cfg.effort), recorded.get('tools', LOCAL_TOOLS))
+            store = self.sessions / 'rollout-stand-in.jsonl'
+            before = sorted({json.loads(line)['payload'].get('turn_id') for line in store.read_text().splitlines()
+                             if json.loads(line)['type'] == 'turn_context'}) if store.is_file() else []
+            rows = session_rows(recorded.get('model', self.cfg.model), recorded.get('effort', self.cfg.effort), recorded.get('tools', LOCAL_TOOLS),
+                                turn=f'turn-{len(self.launches)}', response=recorded.get('response', True))
             self.sessions.mkdir(parents=True, exist_ok=True)
-            with open(self.sessions / 'rollout-stand-in.jsonl', 'a') as stream:
-                stream.write(''.join(json.dumps(row) + '\n' for row in rows[0 if attempt == 1 and stage == 'stage1' else 1:]))
-        return 0, True
+            with open(store, 'a') as stream:
+                stream.write(''.join(json.dumps(row) + '\n' for row in rows[0 if not before else 1:]))
+        Path(run.out, f'{tag}-launch.json').write_text(json.dumps({
+            'tag': tag, 'started': f'{len(self.launches):04d}', 'exit': 0 if normal else 1, 'ended normally': normal, 'prompt': prompt,
+            'session': 'stand-in', 'stream session': 'stand-in', 'recorded turns before': before}))
+        return (0, True) if normal else (1, False)
 
     def result(self, cfg, name, files):
         folder = Path(cfg.root, cfg.method, name)
@@ -177,7 +185,14 @@ class Stand:
         return folder
 
     def drive(self):
+        return self.patched(lambda: run_review.drive(self.cfg))
+
+    def freeze(self, stage):
+        return self.patched(lambda: run_review.freeze_reviewed(self.cfg, stage, 'read by the coordinator'))
+
+    def patched(self, action):
         patches = {
+            (run_review.time, 'sleep'): lambda seconds: None,
             (run_review, 'launch'): self.launch,
             (run_review, 'verify_packet'): lambda run: write(run.inputs, {n: n for n in ('prompt.md', 'instructions.md', 'selector-interface.md')}),
             (run_review, 'ensure_proxy'): lambda run: None,
@@ -204,7 +219,7 @@ class Stand:
         code = 0
         try:
             with contextlib.redirect_stdout(io.StringIO()) as printed:
-                run_review.drive(self.cfg)
+                action()
         except SystemExit as stopped:
             code = stopped.code
         finally:
@@ -304,12 +319,12 @@ LOCAL_TOOLS = [{'type': 'namespace', 'name': 'functions', 'tools': [
 CONNECTOR = {'type': 'namespace', 'name': 'mcp__codex_apps__github', 'tools': [{'type': 'function', 'name': 'fetch_file'}]}
 
 
-def session_rows(model, effort, tools):
+def session_rows(model, effort, tools, turn='turn-1', session='stand-in', response=True):
     """The rows of a Codex session file that the driver reads: session, offered tools, turn settings, response."""
-    return [{'type': 'session_meta', 'payload': {'id': 'stand-in'}},
+    return [{'type': 'session_meta', 'payload': {'id': session}},
             {'type': 'response_item', 'payload': {'type': 'additional_tools', 'role': 'developer', 'tools': tools}},
-            {'type': 'turn_context', 'payload': {'model': model, 'effort': effort}},
-            {'type': 'token_usage_record', 'payload': {'model': model}}]
+            {'type': 'turn_context', 'payload': {'turn_id': turn, 'model': model, 'effort': effort}},
+            *([{'type': 'token_usage_record', 'payload': {'turn_id': turn, 'model': model}}] if response else [])]
 
 
 def local_files(folder):
@@ -374,14 +389,14 @@ def cli_controls(tmp):
     control('Codex: a turn completed earlier does not cover a later turn that did not end',
             not ends(codex, [{'type': 'turn.started'}, {'type': 'turn.completed'}, {'type': 'turn.started'}]).normal)
 
-    def recorded(*sessions, broken=''):
+    def recorded(*sessions, broken='', **check):
         store = Path(tempfile.mkdtemp(dir=tmp))
         for number, rows in enumerate(sessions):
             (store / f'rollout-{number}.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in rows) + broken)
         saved = account.files, account.read, reviewer_cli.Codex.session_store
         account.files, account.read, reviewer_cli.Codex.session_store = local_files, (lambda path: Path(path).read_bytes()), str(store)
         try:
-            return codex.recorded()[1]
+            return codex.recorded(**check)[1]
         finally:
             account.files, account.read, reviewer_cli.Codex.session_store = saved
 
@@ -404,7 +419,22 @@ def cli_controls(tmp):
             bool(recorded(good + [{'type': 'response_item', 'payload': {'type': 'web_search_call'}}])))
     second = [{'type': 'session_meta', 'payload': {'id': 'another'}}] + good[1:]
     control('Codex record: a second session in the store is a problem', bool(recorded(good, second)))
-    control('Codex record: an empty session store is a problem', bool(recorded()))
+    final = dict(session='stand-in', before=(), final=True)
+    control('Codex record: a complete record of the launched session and its new turn passes the final check', recorded(good, **final) == [])
+    only_settings = [{'type': 'turn_context', 'payload': {'turn_id': 'turn-1', 'model': 'gpt-6.2-sol', 'effort': 'high'}}]
+    control('Codex record: turn settings alone fail the final check: no session, no response, no tools (Codex C1)',
+            len(recorded(only_settings, **final)) >= 3)
+    control('Codex record: turn settings alone are no problem while the request still runs', recorded(only_settings) == [])
+    control('Codex record: an empty session store fails the final check', bool(recorded(**final)))
+    control('Codex record: a request that added no turn fails the final check (Codex C1)',
+            bool(recorded(good, session='stand-in', before=('turn-1',), final=True)))
+    control('Codex record: an added turn without a response fails the final check (Codex C1)',
+            bool(recorded(session_rows('gpt-6.2-sol', 'high', LOCAL_TOOLS, response=False), **final)))
+    control('Codex record: one answered turn of the stage is enough for a freeze by hand',
+            recorded(good + session_rows('gpt-6.2-sol', 'high', LOCAL_TOOLS, turn='turn-2', response=False)[2:], **final, answered='one') == [])
+    control('Codex record: a session other than the launched one is a problem (Codex C1)',
+            bool(recorded(good, session='another')) and bool(recorded(good, **{**final, 'session': 'another'})))
+    control('Codex record: an unknown launched session fails the final check', bool(recorded(good, **{**final, 'session': None})))
 
     def loads(**changes):
         entries = {'root': 'r', 'method': 'm', 'piece': 'R', 'workspace': '/Users/reviewer/w', 'run_folder': '/Users/reviewer/c', 'packet': 'p',
@@ -457,6 +487,37 @@ def codex_flow_controls(tmp):
     code = run.drive()
     control('flow, Codex: an offered connector at stage two stops before the comparison and the author\'s source',
             code == 13 and run.frozen('stage1') and not run.frozen('stage2') and not run.in_workspace('03-author-source.zip'))
+
+    run = stand(behaving(stage1={'model': 'gpt-6.2-astra'}))
+    run.drive()
+    launches = len(run.launches)
+    control('flow, Codex: after a wrong-model stop a restart sends no request and stops again (Codex C2)',
+            run.drive() == 13 and len(run.launches) == launches and not run.frozen('stage1'))
+    control('flow, Codex: after a wrong-model stop the stage cannot be frozen by hand, though its deliverables are complete (Codex C2)',
+            run.freeze('stage1') == 13 and not run.frozen('stage1')
+            and (run.out / 'stage1-candidate-1').is_dir() is False)
+
+    run = stand(behaving(stage1={'response': False}))
+    code = run.drive()
+    control('flow, Codex: a normal end without the request\'s response record stops before anything is frozen (Codex C1)',
+            code == 13 and not run.frozen('stage1') and not run.in_workspace('02-measure.md'))
+    control('flow, Codex: that stop also holds at a restart', run.drive() == 13 and len(run.launches) == 1)
+
+    interrupted = lambda stage, attempt: GOOD[stage]
+    interrupted.abnormal = ('stage1',)
+    run = stand(interrupted)
+    code = run.drive()
+    control('flow, Codex: four interrupted requests with complete deliverables stop with exit 8 and freeze nothing',
+            code == 8 and not run.frozen('stage1') and len(run.launches) == 4)
+    control('flow, Codex: such a stage with verified settings can still be frozen by hand',
+            run.freeze('stage1') == 0 and run.frozen('stage1') and (run.out / 'stage1-frozen' / 'stage1-manual-freeze-recorded.txt').is_file())
+
+    interrupted = lambda stage, attempt: GOOD[stage]
+    interrupted.abnormal, interrupted.recorded = ('stage1',), {'stage1': {'response': False}}
+    run = stand(interrupted)
+    run.drive()
+    control('flow, Codex: a stage whose requests left no response record cannot be frozen by hand',
+            run.freeze('stage1') == 13 and not run.frozen('stage1'))
 
     run = stand(lambda stage, attempt: {} if stage == 'stage2' else GOOD[stage])
     code = run.drive()

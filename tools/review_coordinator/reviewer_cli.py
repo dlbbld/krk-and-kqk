@@ -57,7 +57,10 @@ class Grok:
     def stream(self):
         return GrokStream()
 
-    def recorded(self):
+    def turns(self):
+        return set()
+
+    def recorded(self, session=None, before=None, final=False, answered='each'):
         return [], []
 
     def selftest(self):
@@ -171,18 +174,13 @@ class Codex:
     def stream(self):
         return CodexStream()
 
-    def recorded(self):
-        """(lines, problems): what the CLI's own session files record of every request so far.
-
-        The account check before stage one found the session store absent, so every file in it is of this run.
-        A problem is: no session file; a second session; a turn or a response of another model or effort than
-        the settings name; a tool offered beyond the local ones; a response item of an outside tool.
-        """
-        cfg, problems = self.cfg, []
-        paths = [path for path in account.files(self.session_store) if path.endswith('.jsonl')]
-        sessions, turns, responses = set(), collections.Counter(), collections.Counter()
-        top, nested, foreign, limit = set(), set(), collections.Counter(), None
-        for path in paths:
+    def read_records(self):
+        """Everything the session files record, by turn. The account check before stage one found the store
+        absent, so every file in it is of this run."""
+        found = {'paths': [path for path in account.files(self.session_store) if path.endswith('.jsonl')], 'sessions': set(),
+                 'turns': {}, 'responses': collections.defaultdict(list), 'top': set(), 'nested': set(),
+                 'foreign': collections.Counter(), 'limit': None}
+        for path in found['paths']:
             for line in account.read(path).splitlines():
                 try:
                     row = json.loads(line)
@@ -193,53 +191,88 @@ class Codex:
                     continue
                 kind = row.get('type')
                 if kind == 'session_meta':
-                    sessions.add(str(payload.get('id')))
+                    found['sessions'].add(str(payload.get('id')))
                 elif kind == 'turn_context':
-                    turns[(str(payload.get('model')), str(payload.get('effort')))] += 1
+                    found['turns'][str(payload.get('turn_id'))] = (str(payload.get('model')), str(payload.get('effort')))
                 elif kind == 'token_usage_record':
-                    responses[str(payload.get('model'))] += 1
+                    found['responses'][str(payload.get('turn_id'))].append(str(payload.get('model')))
                 elif kind == 'world_state':
                     listed = (payload.get('state') or {}).get('top_level_tools') or {}
-                    top.update(name for name, value in listed.items() if '.' in name and value is not None)
+                    found['top'].update(name for name, value in listed.items() if '.' in name and value is not None)
                 elif kind == 'response_item':
                     item = str(payload.get('type'))
                     if item == 'additional_tools':
-                        found = tool_names(payload.get('tools') or [])
-                        top.update(found[0])
-                        nested.update(found[1])
+                        tools = tool_names(payload.get('tools') or [])
+                        found['top'].update(tools[0])
+                        found['nested'].update(tools[1])
+                        found['tools listed'] = True
                     elif item == 'message' and payload.get('role') == 'developer':
                         text = json.dumps(payload.get('content'))
-                        foreign.update(f'"{mark}" in the instructions' for mark in self.FOREIGN_TEXT if mark in text)
+                        found['foreign'].update(f'"{mark}" in the instructions' for mark in self.FOREIGN_TEXT if mark in text)
                     elif any(word in item for word in self.FOREIGN_ITEMS):
-                        foreign[f'response item {item}'] += 1
+                        found['foreign'][f'response item {item}'] += 1
                 elif kind == 'event_msg' and payload.get('type') == 'token_count':
                     primary = (payload.get('rate_limits') or {}).get('primary') or {}
                     if 'used_percent' in primary:
-                        limit = f'{primary["used_percent"]}% of the {primary.get("window_minutes")}-minute allowance used'
-        if not paths:
-            problems.append('the session store holds no session file')
+                        found['limit'] = f'{primary["used_percent"]}% of the {primary.get("window_minutes")}-minute allowance used'
+        return found
+
+    def turns(self):
+        """The ids of the turns the session files record so far."""
+        return set(self.read_records()['turns'])
+
+    def recorded(self, session=None, before=None, final=False, answered='each'):
+        """(lines, problems): what the CLI's own session files record, checked against the settings.
+
+        Always a problem: a second session, or a session other than `session`; a turn or a response of another
+        model or effort than the settings name; a tool offered beyond the local ones; an outside tool's item.
+        With `final`, the evidence must also be there: a session file of the session, its list of offered tools,
+        and turns added since `before` (the turn ids before the request or the stage). With answered='each'
+        every added turn must have a recorded response; with answered='one' at least one must.
+        A record still being written is passed over while a request runs (final false).
+        """
+        cfg, found, problems = self.cfg, self.read_records(), []
+        sessions, turns, responses = found['sessions'], found['turns'], found['responses']
         if len(sessions) > 1:
             problems.append(f'the session store holds {len(sessions)} sessions; a review has one')
-        if paths and not turns:
-            problems.append('the session files record no turn settings')
-        for (model, effort), count in sorted(turns.items()):
+        if session and sessions and sessions != {session}:
+            problems.append(f'the session store holds session {", ".join(sorted(sessions))}, not the launched session {session}')
+        for turn, (model, effort) in sorted(turns.items()):
             if model != cfg.model or effort != cfg.effort:
-                problems.append(f'{count} turns are recorded with model {model} and effort {effort}, not {cfg.model} and {cfg.effort}')
-        for model, count in sorted(responses.items()):
-            if model != cfg.model:
-                problems.append(f'{count} responses are recorded from model {model}, not {cfg.model}')
-        for name in sorted(top - self.TOP_TOOLS):
+                problems.append(f'turn {turn} is recorded with model {model} and effort {effort}, not {cfg.model} and {cfg.effort}')
+        for turn, models in sorted(responses.items()):
+            for model in sorted(set(models) - {cfg.model}):
+                problems.append(f'{models.count(model)} responses of turn {turn} are recorded from model {model}, not {cfg.model}')
+        for name in sorted(found['top'] - self.TOP_TOOLS):
             problems.append(f'a tool beyond the local ones was offered: {name}')
-        for name in sorted(nested - self.NESTED_TOOLS):
+        for name in sorted(found['nested'] - self.NESTED_TOOLS):
             problems.append(f'a nested tool beyond the local ones was offered: {name}')
-        for name, count in sorted(foreign.items()):
+        for name, count in sorted(found['foreign'].items()):
             problems.append(f'{name} ({count} times)')
-        lines = [f'session files: {len(paths)}, sessions: {", ".join(sorted(sessions)) or "none"}',
-                 'turn settings recorded: ' + (', '.join(f'{model} {effort} x{count}' for (model, effort), count in sorted(turns.items())) or 'none'),
-                 'responses recorded: ' + (', '.join(f'{model} x{count}' for model, count in sorted(responses.items())) or 'none'),
-                 'tools offered: ' + (', '.join(sorted(top)) or 'none recorded'),
-                 'nested tools offered: ' + (', '.join(sorted(nested)) or 'none recorded'),
-                 'after the last response: ' + (limit or 'no usage record')]
+        added = sorted(set(turns) - set(before or ()))
+        if final:
+            if not found['paths']:
+                problems.append('the session store holds no session file')
+            if not sessions:
+                problems.append('the session files record no session')
+            if session is None:
+                problems.append('the launched session is not known')
+            if not found.get('tools listed'):
+                problems.append('the session files record no list of offered tools')
+            if not added:
+                problems.append('the request added no turn to the session files')
+            unanswered = [turn for turn in added if not responses.get(turn)]
+            if answered == 'each' and unanswered:
+                problems.append(f'no response is recorded for turn {", ".join(unanswered)}')
+            if added and answered == 'one' and len(unanswered) == len(added):
+                problems.append('no response is recorded for any turn of the stage')
+        lines = [f'session files: {len(found["paths"])}, sessions: {", ".join(sorted(sessions)) or "none"}, launched session: {session or "unknown"}',
+                 'turn settings recorded: ' + (', '.join(f'{turn} {model} {effort}' for turn, (model, effort) in sorted(turns.items())) or 'none'),
+                 'turns added by this request or stage: ' + (', '.join(added) or 'none'),
+                 'responses recorded: ' + (', '.join(f'{turn} {"/".join(sorted(set(models)))} x{len(models)}' for turn, models in sorted(responses.items())) or 'none'),
+                 'tools offered: ' + (', '.join(sorted(found['top'])) or 'none recorded'),
+                 'nested tools offered: ' + (', '.join(sorted(found['nested'])) or 'none recorded'),
+                 'after the last response: ' + (found['limit'] or 'no usage record')]
         return lines, problems
 
     def selftest(self):
