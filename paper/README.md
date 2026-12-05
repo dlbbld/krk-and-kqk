@@ -73,9 +73,9 @@ change to the paper and not after a compile that changed nothing. The KRK half-b
 (runtime identity `c2ae5cb5aed561e8`) and the KQK Knight Follow measurement
 at `2db6041f` (runtime identity `893b5879864c4c90`) give longest lines of
 37, 36 and 31 White moves and means of 18.14, 24.91 and 14.38.
-The software reference cites snapshot `781f949f`, which includes the
-instructions, Rust reference implementation, Lean sources and Grok's review
-of an earlier version of the Knight Follow instructions. For the final citation, use release
+The software reference cites snapshot `c142babe`, which contains the printed
+instruction texts, matching Rust and Lean sources, and all six December review
+records. For the final citation, use release
 `1.0.0`, its exact commit and the version-specific archive DOI. Recompile after
 changing the manuscript or regenerating the appendices.
 

@@ -43,6 +43,10 @@ def table(rows):
 
 def convert(markdown):
     out, stack, para, rows = [], [], [], []
+    # Add navigation without changing the instruction excerpt used by reviewers.
+    if '### Rare corner start mate' in markdown:
+        markdown = markdown.replace('perform the rare corner start mate.',
+                                    'perform the [rare corner start mate](#rare-corner-start-mate).')
     linked = set(re.findall(r'\]\(#([a-z0-9-]+)\)', markdown))
     blank = False
 
@@ -82,6 +86,8 @@ def convert(markdown):
             level = len(heading.group(1))
             if level == 1:
                 continue  # the appendix section title replaces the method name
+            if heading.group(2) == 'Rare corner start mate':
+                out.append(r'\clearpage')
             out.append(r'\%s{%s}' % (LEVELS[level], escape(heading.group(2))))
             anchor = heading_anchor(heading.group(2))
             if anchor in linked:

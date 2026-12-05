@@ -164,16 +164,16 @@ and two rook-safety moves. Its five nonmating rule groups explicitly
 exclude stalemate in the reached position and impose conditions protecting
 the rook~\cite[Section~2.2.1]{janicic2019}. These are precise, verified
 rules combining geometric moves with conditions on their outcomes. The
-comparison here concerns the tasks they assign to the player. On the
-175{,}168 legal White-to-move starts it mates within 33 moves. They
-established this in three ways. Exhaustive retrograde analysis repeatedly
-adds positions all of whose strategy continuations are already known to
-win; it took about five seconds in C and was also run in Isabelle/HOL.
-High-level lemmas about invariants and a decreasing measure were proved
-with the SAT-based constraint solver URSA and with the SMT solver Z3 inside
-Isabelle/HOL. A generalised strategy, which adds one rook move used only on
-$4 \times 4$ and $5 \times 5$ boards, was reformulated in linear
-arithmetic with a symbolic board size and proved correct on every
+comparison here concerns the tasks they assign to the player. For their
+deterministic choice of White move, exhaustive retrograde analysis gave
+a maximum of 33 White moves over the 175{,}168 legal White-to-move starts.
+The C computation took about five seconds. The authors also ran the analysis
+in Isabelle/HOL. For the strategy relation, which permits several White
+choices, they proved that it wins using invariants and a decreasing measure,
+with URSA and with Z3 inside Isabelle/HOL. To handle smaller boards they
+relaxed the king-edge condition for Approach and KeepRoom and added a rook
+move needed only on $4 \times 4$ and $5 \times 5$ boards. They expressed
+the generalised strategy in linear arithmetic and proved it correct on every
 $n \times n$ board with $n \geq 4$.
 
 Exhaustive verification of a written KRK strategy, and a machine-checked
@@ -340,8 +340,8 @@ measures the effect of including this rule.
 The rook and two board edges confine Black to a rectangle. The first two
 phases connect the white pieces and establish a valid quarter cage. A
 cornered king in opposition can trigger the prescribed rare corner start
-mate during either phase. Otherwise White reduces the rectangle to a single
-rank or file.
+mate during either phase. Otherwise White shrinks the cage until Black's
+king is confined to a single rank or file.
 
 The characteristic decision in phase three comes when the rook cannot
 shrink the cage directly on a guarded square. The \emph{king shrink
@@ -370,15 +370,16 @@ rook still guarded (Figure~\ref{fig:quarter}).
 \includegraphics[width=\linewidth]{krk-quarter-board-overview-3}\\[2pt]
 \small Rook shrinks the cage
 \end{minipage}
-\caption{KRK quarter-board. A guarded rook on d4 confines Black to
-20 squares (left). After the kings move, \mbox{7.\,Ke4} puts White's
+\caption{KRK quarter-board. The guarded rook on d4 forms a 20-square cage.
+Only the 12 squares behind its rank and file are available to Black (left).
+After the kings move, \mbox{7.\,Ke4} puts White's
 king on a shrink target (centre). After \mbox{7\ldots Ke2}, the prescribed
 \mbox{8.\,Rd3} reduces the cage to 15 squares (right). Orange arrows show
 White's move and blue arrows show Black's reply.}
 \label{fig:quarter}
 \end{figure}
 
-Once the cage is one line wide, phase four brings
+Once Black is confined to one rank or file, phase four brings
 rook and king to their respective lock squares. Phase five mates, using a
 rook waiting move first if Black is not yet in the corner.
 
@@ -416,9 +417,11 @@ adjacent square under her king's guard, she mates there. In ordinary
 play phase one builds a valid quarter cage, and phase two establishes
 \emph{knight distance} from Black's king. The queen can go directly to
 knight distance or use an adjacent rank or file as an intermediate line.
-If the queen reaches knight distance directly, the pursuit begins after
-Black's reply. From the intermediate line, Black's reply determines
-whether the queen has reached knight distance or must try again.
+After a direct move to knight distance, White proceeds to phase three after
+Black's reply. From the intermediate line, White proceeds there if the reply
+leaves the queen at knight distance. Otherwise White tries again. On either
+route, if the target cage already exists, White skips the pursuit and enters
+phase four.
 
 Phase three has a definite destination without requiring the player to
 choose a corner in advance. The ordinary follow move takes the queen to
@@ -486,6 +489,7 @@ captures White's rook or queen, and that no cycle is reachable; step~2 below mar
 a node failing when one of the first three assumptions fails, and step~3
 leaves a node on or before a cycle without a value. Concretely:
 
+\noindent\begin{minipage}{\linewidth}
 \begin{enumerate}
 \item Generate the graph from all roots by breadth-first expansion.
 \item Mark as failing every node with no permitted move, any permitted
@@ -496,6 +500,7 @@ leaves a node on or before a cycle without a value. Concretely:
   a value.
 \item A procedure is verified on the domain when every root has a value.
 \end{enumerate}
+\end{minipage}
 
 The condition is universal over White's permitted choices as well as
 Black's replies. It is stronger than showing that White can find a winning
@@ -521,7 +526,7 @@ or test a continuation condition at the wrong time. A board-only replay
 cannot see these errors. The framework therefore adds layers that check the
 rule attached to each move (Table~\ref{tab:layers}).
 
-\begin{table}[t]
+\begin{table}[!hb]
 \centering
 \small
 \begin{tabular}{p{0.27\textwidth}p{0.65\textwidth}}
@@ -615,15 +620,17 @@ byte for byte, and it is the text reproduced in Appendices~A--C. Every
 selector mates from every start of its domain, with the longest lines of
 37, 36 and 31 White moves and the means of Table~\ref{tab:results}. The
 comparisons found no difference in permitted moves, rule numbers, Black
-replies or successors on any paired state. The number of paired states
-depends on what a selector remembers between moves.
+replies or successors on any paired state. The counts below compare paired
+White decision states.
 
 \begin{itemize}
 \item \textbf{KRK half-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/gemini-krk-half-instruction-first-2026-12-01.md}{Gemini's comparison}
-covered 384{,}936 paired states and
+and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/grok-krk-half-shared-2026-12-02.md}{Grok's comparison}
-313{,}984.
+each covered 313{,}984 White decision pairs. Gemini counted a further
+70{,}952 Black-reply pairs, giving its total of 384{,}936. Grok checked
+Black replies on the outgoing moves from each White decision.
 \item \textbf{KRK quarter-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/086ba07a631f54711e7072d58a3cd1779abe2c3d/decisions/gemini-krk-quarter-shared-2026-12-02.md}{Gemini's comparison}
 and
@@ -738,30 +745,27 @@ identifies both measured policies and supplies the per-start results.
 \section{An illustrated game}
 \label{sec:example}
 
-Each procedure has a method book that follows a complete game with diagrams
-of White's decisions. The written instructions also give annotated games
-that can be replayed from their starting positions. Figure~\ref{fig:walk} shows four decisions (White moves 6, 7,
-8 and 12) from a retained KRK half-board example: the tightening square h2 is attacked, so the
-rook steps along its rank to the far edge (2.R2); with our king on its
-approach square, the rook waits one square inward (2.R7); the rook then
-tightens the cage (2.R1); and later, with the kings in opposition, the
-rook check on the edge is mate (2.R4).
+Figure~\ref{fig:walk} follows four decisions in a KRK half-board game.
+At move 6 Black attacks the tightening square h2, so the rook goes to the far
+edge. At move 7 the king already occupies its approach square, so the rook
+waits one square inward. It tightens at move 8 and mates at move 12 with
+the kings in opposition.
 
 \begin{figure}[H]
 \centering
-\begin{minipage}{0.23\textwidth}\centering
+\begin{minipage}{0.34\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-rank-06}\\[2pt]
 \small 6.\,Ra3 (2.R2)
-\end{minipage}\hfill
-\begin{minipage}{0.23\textwidth}\centering
+\end{minipage}\hspace{1.5em}
+\begin{minipage}{0.34\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-rank-07}\\[2pt]
 \small 7.\,Rb3 (2.R7)
-\end{minipage}\hfill
-\begin{minipage}{0.23\textwidth}\centering
+\end{minipage}\par\medskip
+\begin{minipage}{0.34\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-rank-08}\\[2pt]
 \small 8.\,Rb2 (2.R1)
-\end{minipage}\hfill
-\begin{minipage}{0.23\textwidth}\centering
+\end{minipage}\hspace{1.5em}
+\begin{minipage}{0.34\textwidth}\centering
 \includegraphics[width=\linewidth]{krk-half-rank-12}\\[2pt]
 \small 12.\,Rg1\# (2.R4)
 \end{minipage}
@@ -769,15 +773,17 @@ rook check on the edge is mate (2.R4).
 Black king b2). The first three diagrams are drawn before White's move.
 Orange shows White's move and blue the following Black reply. The green
 ring marks the king approach square and shading marks the cage. The last
-diagram shows the position after mate. Complete game: 1.\,Rc8 Kc1 2.\,Rh8 Kd2 3.\,Rh3 Ke2 4.\,Kd4 Kf2
-5.\,Ke4 Kg1 6.\,Ra3 Kf2 7.\,Rb3 Ke1 8.\,Rb2 Kd1 9.\,Ke3 Kc1 10.\,Rh2 Kd1
-11.\,Rg2 Ke1 12.\,Rg1\#.}
+diagram shows the position after mate.}
 \label{fig:walk}
 \end{figure}
 
+\noindent\textit{Complete game.} 1.\,Rc8 Kc1 2.\,Rh8 Kd2 3.\,Rh3 Ke2 4.\,Kd4 Kf2
+5.\,Ke4 Kg1 6.\,Ra3 Kf2 7.\,Rb3 Ke1 8.\,Rb2 Kd1 9.\,Ke3 Kc1 10.\,Rh2 Kd1
+11.\,Rg2 Ke1 12.\,Rg1\#.
+
 The diagrams are drawn with python-chess~\cite{python-chess}; the
-chess-piece artwork is by Colin M.~L. Burnett, which python-chess documents
-as available under the GFDL, BSD and GPL licences.
+chess-piece artwork is by Colin M.~L. Burnett and is distributed here
+under the \hyperref[sec:artwork]{BSD licence reproduced after the references}.
 
 The illustrated games are explanations, not evidence: the full-domain
 result rests on the state graph. They are nevertheless checked: every move
@@ -792,8 +798,9 @@ every rule label must match the rule the controller applies.
   by both sides KRK never needs more than 16 White moves to mate and KQK
   never more than 10; the procedures' longest permitted lines are 37, 36
   and 31 moves. Hurd's verified tablebases give both optimal maxima for
-  the same numbers of White-to-move placements~\cite{hurd2005}. The KRK
-  depths are also listed in the UCI endgame dataset~\cite{bain1994}.
+  the same numbers of White-to-move placements~\cite{hurd2005}. The UCI
+  KRK dataset covers Black-to-move positions, including draws and
+  positions already mated~\cite{bain1994}.
   A separate retrograde analysis included with the paper reproduces both
   maxima. The KRK half-board example in Section~\ref{sec:related} shows one
   reason a geometric procedure may take longer.
@@ -811,14 +818,18 @@ every rule label must match the rule the controller applies.
 The project repository is \url{https://github.com/dlbbld/krk-and-kqk}.
 Version \texttt{1.0.0} is in preparation and follows the development
 releases through \texttt{0.8.0}. The software
-reference identifies the development snapshot used here~\cite{projectSnapshot}.
-Appendices A--C give the complete playing instructions. The accompanying
+reference identifies the snapshot containing the printed instructions and
+their implementations~\cite{projectSnapshot}.
+Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} give the complete playing instructions. The accompanying
 Rust reference implementation accepts a board position, lists the moves
 the applicable rule permits, and can play a complete example game.
 The verification tools use the implementation to enumerate permitted
 games as a graph. The repository also supplies the exhaustive measurements,
 the three Lean formalisations and the independent reviewers' inputs,
-programs and comparison reports.
+programs and comparison reports. The
+\href{https://github.com/dlbbld/krk-and-kqk/blob/c142babe518a4835e187718889d685501bea8ab8/proof/README.md}{proof guide}
+links the theorem sources, reproduction records and graph comparisons for
+all three methods. Table~\ref{tab:results} identifies the measurement commits.
 
 The appendices are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
@@ -845,6 +856,33 @@ for the content. AI systems are not authors.
 \bibliographystyle{plain}
 \bibliography{references}
 
+\section*{Chess-piece artwork notice}\label{sec:artwork}
+{\small
+Copyright \textcopyright{} Colin M.~L. Burnett.
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+\begin{enumerate}
+\item Redistributions of source code must retain the above copyright notice,
+this list of conditions and the following disclaimer.
+\item Redistributions in binary form must reproduce the above copyright notice,
+this list of conditions and the following disclaimer in the documentation
+and/or other materials provided with the distribution.
+\item Neither the name of the author nor the names of its contributors may be
+used to endorse or promote products derived from this software without
+specific prior written permission.
+\end{enumerate}
+This software is provided by the author and contributors \textquotedblleft as
+is\textquotedblright{} and any express or implied warranties, including, but
+not limited to, the implied warranties of merchantability and fitness for a
+particular purpose are disclaimed. In no event shall the author and
+contributors be liable for any direct, indirect, incidental, special,
+exemplary, or consequential damages (including, but not limited to,
+procurement of substitute goods or services; loss of use, data, or profits;
+or business interruption) however caused and on any theory of liability,
+whether in contract, strict liability, or tort (including negligence or
+otherwise) arising in any way out of the use of this software, even if
+advised of the possibility of such damage.\par}
+
 \clearpage
 \appendix
 \setlength{\parindent}{0pt}
@@ -852,9 +890,6 @@ for the content. AI systems are not authors.
 
 \section{KRK half-board: definitions and instructions}
 \label{app:krk-half}
-Text introduced by \textbf{Note:} in the following methods is explanatory
-and is not part of the playing instructions.
-The exact text of the instructions; explanations and examples are omitted.
 \input{generated/instructions-krk-half}
 
 \clearpage
