@@ -55,15 +55,15 @@ repetition.
 
 The elementary mates with king and rook (KRK) and king and queen (KQK)
 against a lone king are among the first endgames a chess player learns.
-Classical teaching material describes them through a plan, typical
-manoeuvres and illustrative games~\cite{capablanca1921}. Such descriptions
-work for a reader who already understands the goal and fills the gaps with
-judgement. Read as a procedure, they leave questions open: which move to
-choose when several fit the description, what to do when Black's king
-interferes with a manoeuvre, how to avoid stalemate in corner positions,
-and whether the plan works from every starting position.
+De la Villa teaches both mates through worked positions, showing how to
+restrict the defending king and when to bring up the attacking
+king~\cite[ch.~1, Endings~5 and~6]{delavilla2026}. To turn such a plan
+into a procedure that can be checked from every starting position, one
+must specify which moves the player may choose, how to continue when
+Black's king interferes with a manoeuvre, and when to stop shrinking
+the enclosure to avoid stalemate.
 
-Endgame tablebases answer the last question for optimal play, but their
+Endgame tablebases give the result of optimal play from each position, but their
 moves are not organised as instructions a person can read and
 follow~\cite{stroehlein1970,thompson1986,nalimov2000}. Playing
 strategies for KRK have been specified as rules for a player and proved
@@ -129,26 +129,30 @@ a separate part of the verification (Section~\ref{sec:verification}).
 \label{sec:related}
 
 \paragraph{Teaching descriptions.}
-Berger illustrates two ways to drive the lone king to an edge. In his
-queen example White brings the kings closer while holding the queen back
-until she can force Black off a line. His rook examples show the kings
-approaching and the rook cutting off successive lines~\cite[pp.~9--13]{berger1890}.
-Capablanca also teaches the elementary mates through worked
-positions~\cite{capablanca1921}. M\"uller and Lamprecht begin their queen
-example with a cut along the fifth rank and then bring up the king. For
-the rook they distinguish opposition play from confining Black to a
-rectangle~\cite[pp.~16--17]{mueller2001}. That distinction helps explain
-the choice of two rook methods here. KRK half-board uses the line between the
-kings. KRK quarter-board coordinates king and rook around a shrinking rectangle.
-Silman teaches both mates through a shrinking box. In his rook example
-he explicitly favours the ease of learning this technique over speed of
-mate~\cite[pp.~10--11, 17]{silman2007}.
-Seirawan illustrates how a rook and king narrow such a rectangle together,
-whereas a queen can drive the defending king to an edge before her own
-king approaches. His warning about stalemate at the edge identifies a
-specific problem for any queen procedure~\cite[pp.~1--5]{seirawan2003}.
-KQK Knight Follow addresses it by restricting the admissible cages and
-specifying where the queen stops.
+In his 2026 manual, de la Villa teaches White to keep the queen a
+knight's move from the lone king until she can confine it to an edge.
+White then brings up the king. A variation shows how pursuing the king
+into a corner can produce stalemate~\cite[ch.~1, Ending~5]{delavilla2026}.
+A Wikibooks example follows at knight distance until \mbox{7.\,Qg4}
+confines Black to the h-file. White then brings up the king, leaving
+the queen on g4 until mate. After \mbox{9\ldots Kh8}, moving the queen
+closer with \mbox{10.\,Qg6} would stalemate Black~\cite{wikibooksKQK}.
+KQK Knight Follow uses the same knight-distance idea. Its rules specify
+how the queen reaches that distance, which cages she may enter, and where
+she stops for the king's approach.
+
+For rook mate, de la Villa recommends using the king and rook together
+to reduce the defender's space. He revisits a position from that example
+to illustrate the traditional method of bringing the kings into opposition before each
+rook check~\cite[ch.~1, Ending~6]{delavilla2026}.
+M\"uller and Lamprecht likewise distinguish rectangle and opposition
+methods~\cite[pp.~16--17]{mueller2001}. A Wikibooks lesson plays out
+both methods from the same position, with White's king on b1 and rook
+on a1 against Black's king on e4~\cite{wikibooksKRK}. These ideas appear here in KRK
+quarter-board, which shrinks a rectangle, and KRK half-board, which uses
+the line between the kings. Silman gives a teaching reason to use the
+rectangle even when a faster mate exists. He chooses it for its ease
+of learning~\cite[pp.~10--11, 17]{silman2007}.
 
 \paragraph{Endgame tablebases.}
 Retrograde analysis computes exact game-theoretic values for small endgames
