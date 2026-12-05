@@ -675,10 +675,9 @@ therefore require a repeated height despite the strict decrease.
 The exhaustive certificates use compiled evaluation
 (\texttt{native\_decide}) in Lean 4.36.0, so the proof trusts Lean's
 compiler and C toolchain as well as the kernel. The kernel separately
-replays a permitted 37-move KRK half-board game and a 31-move KQK Knight Follow
-game without compiled evaluation. For KRK quarter-board the graph supplies
-an attaining line from White Kb1 and Rh8 against Black Ke3, ending with
-36.\,Rf8\#.
+replays a longest permitted game of each method without compiled
+evaluation: 37, 36 and 31 White moves. The KRK quarter-board game runs from
+White Kb1 and Rh8 against Black Ke3 and ends with 36.\,Rf8\#.
 
 The Lean models are tied to the controller by a comparison by play. From
 every legal start, each pair of a Lean state and a controller state reached

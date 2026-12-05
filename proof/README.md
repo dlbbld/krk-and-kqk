@@ -103,6 +103,13 @@ visits to the same position would give two visits with the same height.
 The mating proof separately checks legality, nonempty choices, safety of
 the rook, every Black reply and a decreasing White-move bound.
 
+Since 2026-12-05 [QuarterWitness.lean](QuarterWitness.lean) replays all 71
+half-moves of a game from Kb1/Rh8 against Ke3, ending with 36.Rf8#, as the
+half-board and Knight Follow witnesses do for their methods. The kernel
+checks it without a native computation axiom, so 36 is the exact worst case
+in the Lean model too. Changing the last move to f6f7 made the kernel reject
+the replay.
+
 The [reproduction record](../decisions/krk-quarter-lean-full-2026-11-25.md)
 describes the proof at source `b2720ccf`.
 

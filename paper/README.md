@@ -14,8 +14,7 @@ The verification section follows
 [the verification methodology](../docs/verification-methodology.md).
 It also reports the [Lean results for all three methods](../proof/README.md).
 Lean establishes the mating bounds and excludes threefold repetition on either
-turn. The kernel replays longest games for half-board and Knight Follow.
-For quarter-board the exhaustive graph establishes attainment of the bound.
+turn. The kernel replays a longest game of each method: 37, 36 and 31 White moves.
 
 The central design distinction is concrete move selection throughout play,
 including the mating manoeuvres. The player applies geometric definitions,

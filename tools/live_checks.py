@@ -5,8 +5,8 @@ Part of the release verification commands in README.md. Build first with
 `cargo build --release --bins`. The script exports all four complete graphs
 into target/live/graphs/, then runs:
 
-- the document model and pairing of each method: KQK knight follow, KRK
-  quarter-board and KRK half-board;
+- the document model and pairing of each method: KRK half-board, KRK
+  quarter-board and KQK knight follow;
 - continuation texts, rule forms (If-conditions), move-choice markers,
   the finishing table and queen terminal choices;
 - the optional KRK half-board optimization replay and all example games;
@@ -55,9 +55,9 @@ def checker_commands(run_dir):
     c = "tools/checks/"
     out = lambda name: str(run_dir / f"{name}.json")
     commands = [
-        ("knight-document-model", [PY, c + "kqk_knight_document_model.py", "--binary-dir", str(BIN), "--output", out("knight-document-model")]),
-        ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
         ("krk-half-pairing", [PY, c + "krk_half_pairing_check.py", "--output", out("krk-half-pairing")]),
+        ("krk-quarter-pairing", [PY, c + "krk_quarter_continuation_check.py", "--output", out("krk-quarter-pairing")]),
+        ("knight-document-model", [PY, c + "kqk_knight_document_model.py", "--binary-dir", str(BIN), "--output", out("knight-document-model")]),
         ("continuations", [PY, c + "explicit_continuations_check.py", "--binary-dir", str(BIN)]),
         ("rule-forms", [PY, c + "rule_form_check.py", "--output", out("rule-forms")]),
         ("unused-definitions", [PY, c + "unused_definition_check.py", "--output", out("unused-definitions")]),
