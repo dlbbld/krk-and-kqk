@@ -8,6 +8,7 @@
 \usepackage{microtype}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
+\usepackage[table]{xcolor}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{float}
@@ -20,6 +21,15 @@
 \setlist{itemsep=2pt,topsep=4pt}
 \graphicspath{{figures/}}
 \newcommand{\gameexcerpt}[1]{\hyperref[#1]{Illustrated game (Appendix~\ref*{#1})}}
+\newcommand{\gameboards}[2]{%
+  \centering
+  \includegraphics[width=0.90\linewidth]{#1-game-start}\par
+  {\small White to move.\par}\medskip
+  \includegraphics[width=0.90\linewidth]{#1-game-mate}\par
+  {\small After #2.\par}}
+\definecolor{shortdefence}{HTML}{F0E3C4}
+\newcommand{\shortreplymark}{\textbullet}
+\newcommand{\shortreply}[1]{\cellcolor{shortdefence}#1\textsuperscript{\shortreplymark}}
 
 \newcommand{\todo}[1]{\textbf{[To complete: #1]}}
 % Display headings for the generated appendix (levels 4 and 5 of the Markdown).
@@ -28,9 +38,12 @@
 
 \title{Human-Readable Mating Procedures for KRK and KQK\\
 with Instruction-Aware Exhaustive Verification}
-\author{Daniel B\"achli\thanks{\href{mailto:daniel.baechli.chess@gmail.com}{\nolinkurl{daniel.baechli.chess@gmail.com}}}}
-\date{\small \textcopyright{} 2026 Daniel B\"achli. Paper licensed under
-\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\author{Daniel B\"achli\thanks{%
+  \href{mailto:daniel.baechli.chess@gmail.com}{\nolinkurl{daniel.baechli.chess@gmail.com}}%
+  \quad \textcopyright{} 2026 Daniel B\"achli. Paper licensed under
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}\\
+  {\small Independent researcher, Switzerland}}
+\date{}
 
 \begin{document}
 \maketitle
@@ -94,8 +107,10 @@ a player who spots a tactical shortcut would need.
 
 \paragraph{Contributions.} The paper makes five contributions.
 \begin{enumerate}
-\item Three complete mating procedures, given in full in the appendix:
-  KRK half-board, KRK quarter-board and KQK Knight Follow. Each is a single
+\item Three complete mating procedures, given in full in the appendices.
+  \hyperref[app:krk-half]{KRK half-board},
+  \hyperref[app:krk-quarter]{KRK quarter-board} and
+  \hyperref[app:kqk-knight-follow]{KQK Knight Follow} each have a single
   text of definitions and ordered rules that determines a set of permitted
   White moves in every position reached by following it, including explicit
   mating manoeuvres. Stalemate avoidance follows from these moves and their
@@ -803,6 +818,8 @@ programs and comparison reports. The
 links the theorem sources and describes the graph comparisons, and the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/whole-method-verification-2026-12-05.md}{verification record}
 holds their results for all three methods. Table~\ref{tab:results} identifies the measured source.
+The repository lists the
+\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/README.md#verify-the-methods}{commands for reproducing the checks}.
 
 Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
@@ -821,7 +838,7 @@ This work used generative AI substantially. Codex (OpenAI) and Claude Code
 (Anthropic) assisted in developing the instructions under the author's
 direction, implemented the controllers and verification tools, reviewed
 each other's work, ran the comparisons for the independent reviews, and
-drafted parts of this text, including this draft.
+drafted parts of the manuscript.
 Both assistants contributed to the Lean formalisations and their checks.
 Grok (xAI) and Gemini (Google) were used as independent instruction-first
 reviewers. The author decided every adopted rule and takes responsibility
@@ -884,22 +901,14 @@ advised of the possibility of such damage.\par}
 \clearpage
 \section{Three complete games}
 \label{app:games}
-Each game begins with a cage already in place. Its length is the nearest whole
-number to the method's mean in Table~\ref{tab:results}, which averages the
-longest permitted line from each legal start. Each game follows a longest line
-from its own starting position. The two rook games start on the same squares.
 To replay a game, copy its entire PGN block, including the FEN tag.
+
+{\small\noindent\colorbox{shortdefence}{\shortreplymark}\ A different Black
+reply could delay mate against White's fastest play within the method.\par}
 \subsection{KRK half-board}
 \label{app:game-half}
 \noindent\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
-\centering
-\includegraphics[width=0.97\linewidth]{krk-half-board-game-start}
-{\small White to move.\par}
-\medskip\raggedright
-White Kf1 and Rg2 against Black Ka6. The rook already separates the kings
-along the second rank. It takes three more ranks at once with 1.Rg5. After
-6.Kc4 Kc6 the kings face each other across the fifth rank. Now 7.Rg6+
-forces Black back. The same check in opposition gives mate on move 18.
+\gameboards{krk-half-board}{24.Ra8\#}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
 \centering\small\setlength{\tabcolsep}{3pt}
@@ -907,27 +916,41 @@ forces Black back. The same check in opposition gives mate on move 18.
 \toprule
 Move & White & Black & White's rule \\
 \midrule
-1 & Rg5 & Kb6 & 2.R1 Tighten the rank cage \\
-2 & Ke2 & Kc6 & 2.R6 King approach \\
-3 & Kd3 & Kd6 & 2.R6 King approach \\
-4 & Ke4 & Kc6 & 2.R6 King approach \\
-5 & Kd4 & Kb6 & 2.R6 King approach \\
-6 & Kc4 & Kc6 & 2.R6 King approach \\
-7 & Rg6+ & Kd7 & 2.R4 Check in king opposition \\
-8 & Kd5 & Ke7 & 2.R6 King approach \\
-9 & Ra6 & Kf7 & 2.R7 Rook waiting move \\
-10 & Ke5 & Ke7 & 2.R6 King approach \\
-11 & Ra7+ & Kd8 & 2.R4 Check in king opposition \\
-12 & Ke6 & Kc8 & 2.R6 King approach \\
-13 & Kd6 & Kb8 & 2.R6 King approach \\
-14 & Rh7 & Ka8 & 2.R3 Evade rook \\
-15 & Kc6 & Kb8 & 2.R6 King approach \\
-16 & Rg7 & Ka8 & 2.R7 Rook waiting move \\
-17 & Kb6 & Kb8 & 2.R6 King approach \\
-18 & Rg8\# &  & 2.R4 Check in king opposition \\
+1 & Rb3 & Kc5 & 1.1 Half cage now \\
+2 & Rh3 & Kd4 & 2.R2 Tightening square attacked \\
+3 & Rg3 & Kc4 & 2.R7 Rook waiting move \\
+4 & Kd2 & Kb4 & 2.R6 King approach \\
+5 & Kc2 & \shortreply{Ka4} & 2.R6 King approach \\
+6 & Rg4+ & \shortreply{Kb5} & 2.R5 Check with mate trap \\
+7 & Kc3 & Kc5 & 2.R6 King approach \\
+8 & Rg5+ & Kd6 & 2.R4 Check in king opposition \\
+9 & Kd4 & Ke6 & 2.R6 King approach \\
+10 & Ra5 & Kf6 & 2.R7 Rook waiting move \\
+11 & Ke4 & Kg6 & 2.R6 King approach \\
+12 & Kf4 & Kf7 & 2.R6 King approach \\
+13 & Ra6 & Ke7 & 2.R1 Tighten the rank cage \\
+14 & Ke5 & Kd7 & 2.R6 King approach \\
+15 & Rh6 & Kc7 & 2.R7 Rook waiting move \\
+16 & Kd5 & Kb7 & 2.R6 King approach \\
+17 & Kc5 & Kc7 & 2.R6 King approach \\
+18 & Rh7+ & Kd8 & 2.R4 Check in king opposition \\
+19 & Kd6 & Ke8 & 2.R6 King approach \\
+20 & Ra7 & Kf8 & 2.R7 Rook waiting move \\
+21 & Ke6 & Kg8 & 2.R6 King approach \\
+22 & Kf6 & Kh8 & 2.R6 King approach \\
+23 & Kg6 & Kg8 & 2.R6 King approach \\
+24 & Ra8\# &  & 2.R4 Check in king opposition \\
 \bottomrule
 \end{tabular}
 \end{minipage}
+
+\smallskip\noindent
+White Ke2 and Rb1 against Black Kd4. White builds a rank cage with
+1.Rb3. After 1...Kc5, Black's king attacks b4, so White plays 2.Rh3.
+The check 6.Rg4+ sets the mate trap. After 6...Kb5 the cage is one
+rank smaller. If Black plays 6...Ka3, then 7.Rh4 forces 7...Ka2
+and 8.Ra4\#. White shrinks the cage again with 8.Rg5+, a check in king
+opposition.
 
 \medskip
 \textbf{PGN for replay}
@@ -941,12 +964,13 @@ Move & White & Black & White's rule \\
 [Black "?"]
 [Result "1-0"]
 [SetUp "1"]
-[FEN "8/8/k7/8/8/8/6R1/5K2 w - - 0 1"]
+[FEN "8/8/8/8/3k4/8/4K3/1R6 w - - 0 1"]
 
-1. Rg5 Kb6 2. Ke2 Kc6 3. Kd3 Kd6 4. Ke4 Kc6 5. Kd4 Kb6 6. Kc4 Kc6 7. Rg6+ {
-The kings are in opposition on the c-file. } 7... Kd7 8. Kd5 Ke7 9. Ra6 Kf7
-10. Ke5 Ke7 11. Ra7+ Kd8 12. Ke6 Kc8 13. Kd6 Kb8 14. Rh7 Ka8 15. Kc6 Kb8 16.
-Rg7 Ka8 17. Kb6 Kb8 18. Rg8# 1-0
+1. Rb3 Kc5 2. Rh3 Kd4 3. Rg3 Kc4 4. Kd2 Kb4 5. Kc2 Ka4 6. Rg4+ Kb5
+(6... Ka3 7. Rh4 Ka2 8. Ra4#) 7. Kc3 Kc5 8. Rg5+ Kd6 9. Kd4 Ke6
+10. Ra5 Kf6 11. Ke4 Kg6 12. Kf4 Kf7 13. Ra6 Ke7 14. Ke5 Kd7 15. Rh6 Kc7
+16. Kd5 Kb7 17. Kc5 Kc7 18. Rh7+ Kd8 19. Kd6 Ke8 20. Ra7 Kf8 21. Ke6 Kg8
+22. Kf6 Kh8 23. Kg6 Kg8 24. Ra8# 1-0
 \end{verbatim}
 }
 
@@ -954,15 +978,7 @@ Rg7 Ka8 17. Kb6 Kb8 18. Rg8# 1-0
 \subsection{KRK quarter-board}
 \label{app:game-quarter}
 \noindent\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
-\centering
-\includegraphics[width=0.97\linewidth]{krk-quarter-board-game-start}
-{\small White to move.\par}
-\medskip\raggedright
-White Kf1 and Rg2 against Black Ka6, as in the half-board game. Here the
-rook and the a8 corner define the cage. White opens with 1.Re2: the rook
-stays guarded and cuts off two files. On move 6 the king steps onto c2,
-the shrink target. After Black replies, 7.Rd3 completes the two-move
-shrink.
+\gameboards{krk-quarter-board}{23.Ra6\#}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
 \centering\small\setlength{\tabcolsep}{3pt}
@@ -976,28 +992,32 @@ Move & White & Black & White's rule \\
 4 & Kd1 & Kc3 & 3.3 Approach \\
 5 & Kc1 & Kc4 & 3.4 King waiting move \\
 6 & Kc2 & Kb4 & 3.2(1) King to shrink target \\
-7 & Rd3 & Kc4 & 3.2(2) Shrink with rook \\
-8 & Kd2 & Kb4 & 3.4 King waiting move \\
-9 & Rc3 & Ka4 & 3.1 Shrink \\
-10 & Kc2 & Kb4 & 3.3 Approach \\
-11 & Kb2 & Kb5 & 3.4 King waiting move \\
-12 & Kb3 & Ka5 & 3.2(1) King to shrink target \\
-13 & Rc4 & Kb5 & 3.2(2) Shrink with rook \\
-14 & Kc3 & Kb6 & 3.4 King waiting move \\
-15 & Kb4 & Ka6 & 3.2(1) King to shrink target \\
-16 & Rc5 & Kb6 & 3.2(2) Shrink with rook \\
-17 & Kc4 & Kb7 & 3.4 King waiting move \\
-18 & Kb5 & Ka7 & 3.2(1) King to shrink target \\
-19 & Rc6 & Kb7 & 3.2(2) Shrink with rook \\
-20 & Kc5 & Ka8 & 3.4 King waiting move \\
-21 & Rb6 & Ka7 & 3.1 Shrink \\
-22 & Kc6 & Ka8 & 4.F4 Approach the king cage lock square \\
-23 & Kc7 & Ka7 & 4.F2 Build the target cage \\
-24 & Rc6 & Ka8 & 5.F2(1) Rook waiting move \\
-25 & Ra6\# &  & 5.F2(2) File mate \\
+7 & Rd3 & \shortreply{Kb5} & 3.2(2) Shrink with rook \\
+8 & Rc3 & Kb4 & 3.1 Shrink \\
+9 & Kb2 & Kb5 & 3.4 King waiting move \\
+10 & Kb3 & Ka5 & 3.2(1) King to shrink target \\
+11 & Rc4 & Kb5 & 3.2(2) Shrink with rook \\
+12 & Kc3 & Kb6 & 3.4 King waiting move \\
+13 & Kb4 & Ka6 & 3.2(1) King to shrink target \\
+14 & Rc5 & Kb6 & 3.2(2) Shrink with rook \\
+15 & Kc4 & Kb7 & 3.4 King waiting move \\
+16 & Kb5 & Ka7 & 3.2(1) King to shrink target \\
+17 & Rc6 & Kb7 & 3.2(2) Shrink with rook \\
+18 & Kc5 & Ka8 & 3.4 King waiting move \\
+19 & Rb6 & Ka7 & 3.1 Shrink \\
+20 & Kc6 & Ka8 & 4.F4 Approach the king cage lock square \\
+21 & Kc7 & Ka7 & 4.F2 Build the target cage \\
+22 & Rc6 & Ka8 & 5.F2(1) Rook waiting move \\
+23 & Ra6\# &  & 5.F2(2) File mate \\
 \bottomrule
 \end{tabular}
 \end{minipage}
+
+\smallskip\noindent
+White Kf1 and Rg2 against Black Ka6. The rook and the a8 corner define
+the cage. White plays 6.Kc2 to reach the shrink target and 7.Rd3 to
+complete the two-move shrink. Black replies 7...Kb5, and White shrinks
+the cage again at once with 8.Rc3 (rule 3.1).
 
 \medskip
 \textbf{PGN for replay}
@@ -1015,10 +1035,10 @@ Move & White & Black & White's rule \\
 
 1. Re2 Ka5 2. Ke1 Ka4 3. Rd2 Kb3 4. Kd1 Kc3 5. Kc1 Kc4 6. Kc2 { The king
 steps onto the shrink target. } 6... Kb4 7. Rd3 { The rook completes the
-shrink. } 7... Kc4 8. Kd2 Kb4 9. Rc3 Ka4 10. Kc2 Kb4 11. Kb2 Kb5 12. Kb3 Ka5
-13. Rc4 Kb5 14. Kc3 Kb6 15. Kb4 Ka6 16. Rc5 Kb6 17. Kc4 Kb7 18. Kb5 Ka7 19.
-Rc6 Kb7 20. Kc5 Ka8 21. Rb6 Ka7 22. Kc6 Ka8 23. Kc7 Ka7 24. Rc6 Ka8 25. Ra6#
-1-0
+shrink. } 7... Kb5 8. Rc3 { The rook shrinks the cage again. } 8... Kb4
+9. Kb2 Kb5 10. Kb3 Ka5 11. Rc4 Kb5 12. Kc3 Kb6 13. Kb4 Ka6 14. Rc5 Kb6
+15. Kc4 Kb7 16. Kb5 Ka7 17. Rc6 Kb7 18. Kc5 Ka8 19. Rb6 Ka7 20. Kc6 Ka8
+21. Kc7 Ka7 22. Rc6 Ka8 23. Ra6# 1-0
 \end{verbatim}
 }
 
@@ -1026,15 +1046,7 @@ Rc6 Kb7 20. Kc5 Ka8 21. Rb6 Ka7 22. Kc6 Ka8 23. Kc7 Ka7 24. Rc6 Ka8 25. Ra6#
 \subsection{KQK Knight Follow}
 \label{app:game-follow}
 \noindent\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
-\centering
-\includegraphics[width=0.97\linewidth]{kqk-knight-follow-game-start}
-{\small White to move.\par}
-\medskip\raggedright
-White Ka8 and Qd4 against Black Kf5. The queen is a knight's move from the
-black king, with the cage pointing to h8. For eight moves she follows
-Black, keeping that corner. On e7 she confines Black to g8 and h8, and
-stays there while her king walks from a8 to f6. From f6 the king guards g7
-for mate.
+\gameboards{kqk-knight-follow}{16.Qg2\#}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
 \centering\small\setlength{\tabcolsep}{3pt}
@@ -1042,23 +1054,33 @@ for mate.
 \toprule
 Move & White & Black & White's rule \\
 \midrule
-1 & Qe3 & Kg4 & 3.4 Follow \\
-2 & Qf2 & Kh5 & 3.4 Follow \\
-3 & Qf4 & Kg6 & 3.4 Follow \\
-4 & Qe5 & Kh6 & 3.4 Follow \\
-5 & Qf5 & Kg7 & 3.4 Follow \\
-6 & Qe6 & Kh7 & 3.4 Follow \\
-7 & Qf6 & Kg8 & 3.4 Follow \\
-8 & Qe7 & Kh8 & 3.4 Follow \\
-9 & Kb7 & Kg8 & 4.4 Approach diagonally \\
-10 & Kc6 & Kh8 & 4.4 Approach diagonally \\
-11 & Kd6 & Kg8 & 4.2 Approach along a rank or file \\
-12 & Ke6 & Kh8 & 4.2 Approach along a rank or file \\
-13 & Kf6 & Kg8 & 4.2 Approach along a rank or file \\
-14 & Qg7\# &  & 4.1 Mate \\
+1 & Qb2 & \shortreply{Ke4} & 1.1 Build a valid quarter cage \\
+2 & Qc3 & Kd5 & 2.1 Move to knight distance \\
+3 & Qb4 & Kc6 & 3.4 Follow \\
+4 & Ka4 & Kd5 & 3.5 Keep the queen in place \\
+5 & Qc3 & Ke4 & 3.4 Follow \\
+6 & Qd2 & Kf3 & 3.4 Follow \\
+7 & Qe1 & \shortreply{Kg2} & 3.4 Follow \\
+8 & Qe3 & Kf1 & 3.2 Invert from edge rank \\
+9 & Qd2 & Kg1 & 3.4 Follow \\
+10 & Qe2 & Kh1 & 3.4 Follow \\
+11 & Kb3 & Kg1 & 4.4 Approach diagonally \\
+12 & Kc3 & Kh1 & 4.2 Approach along a rank or file \\
+13 & Kd3 & Kg1 & 4.2 Approach along a rank or file \\
+14 & Ke3 & Kh1 & 4.2 Approach along a rank or file \\
+15 & Kf3 & Kg1 & 4.2 Approach along a rank or file \\
+16 & Qg2\# &  & 4.1 Mate \\
 \bottomrule
 \end{tabular}
 \end{minipage}
+
+\smallskip\noindent
+White Ka5 and Qa1 against Black Ke3. From 2...Kd5 through 6...Kf3,
+Black gives best defence. White keeps the queen on b4 with 4.Ka4 and
+resumes following with 5.Qc3. After the shorter 7...Kg2, White inverts
+from the edge rank with 8.Qe3, and the cage now points to h1. White
+follows twice, with 9.Qd2 and 10.Qe2, to reach the queen cage lock
+square on e2. The king then approaches f3 to support mate on g2.
 
 \medskip
 \textbf{PGN for replay}
@@ -1072,11 +1094,11 @@ Move & White & Black & White's rule \\
 [Black "?"]
 [Result "1-0"]
 [SetUp "1"]
-[FEN "K7/8/8/5k2/3Q4/8/8/8 w - - 0 1"]
+[FEN "8/8/8/K7/8/4k3/8/Q7 w - - 0 1"]
 
-1. Qe3 Kg4 2. Qf2 Kh5 3. Qf4 Kg6 4. Qe5 Kh6 5. Qf5 Kg7 6. Qe6 Kh7 7. Qf6 Kg8
-8. Qe7 { The queen holds e7 while the king comes up. } 8... Kh8 9. Kb7 Kg8
-10. Kc6 Kh8 11. Kd6 Kg8 12. Ke6 Kh8 13. Kf6 Kg8 14. Qg7# 1-0
+1. Qb2 Ke4 2. Qc3 Kd5 3. Qb4 Kc6 4. Ka4 Kd5 5. Qc3 Ke4 6. Qd2 Kf3
+7. Qe1 Kg2 8. Qe3 Kf1 9. Qd2 Kg1 10. Qe2 Kh1 11. Kb3 Kg1 12. Kc3 Kh1
+13. Kd3 Kg1 14. Ke3 Kh1 15. Kf3 Kg1 16. Qg2# 1-0
 \end{verbatim}
 }
 

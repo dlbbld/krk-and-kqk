@@ -60,16 +60,10 @@ python paper/tools/make_figures.py
 To regenerate the figures, install the Python packages `playwright` and
 `pypdf` and run `python -m playwright install chromium`. Alternatively,
 use an installed browser with `make_figures.py --channel msedge` or
-`--channel chrome`. The nine overview positions and the three starting
-diagrams for Appendix D are specified in `make_figures.py`. Board styling
+`--channel chrome`. The nine overview positions and the starting and mating
+positions for Appendix D are specified in `make_figures.py`. Board styling
 and piece drawings come from the method books. Compiling the manuscript alone uses
 the checked-in figure PDFs.
-
-Each Appendix D score is a complete longest line from its FEN. The three
-lengths (18, 25 and 14 White moves) are the rounded full-domain means in the
-results table. The two rook methods use the same FEN. To check a game's
-length, pass its FEN to the controller's `game` command with `--half`,
-`--quarter` or `--knight-follow`. Tied longest lines can differ in moves.
 
 Compile with [Tectonic](https://tectonic-typesetting.github.io/) (installed
 on the iMac with Homebrew); it runs BibTeX itself:
@@ -116,14 +110,11 @@ rule-attribution discrepancy.
 
 ## Open items before the gate
 
-- Confirm the author name and affiliation with Daniel.
-- Finish the bibliographic checks noted in `references.bib`, including the
-  ICGA Journal page range. The related-work section now cites teaching
-  examples and research on programmed strategies and verified tablebases.
+- Finish the bibliographic checks noted in `references.bib`. The related-work
+  section now cites teaching examples and research on programmed strategies
+  and verified tablebases.
 - Confirm the measurements and review coverage on the final candidate.
   Record its release tag, commit and archival DOI when available.
-- AI-assistance disclosure completed per the publication plan and the
-  venue's policy.
 - arXiv subject category (to assess, see
   [the publication plan](../docs/authorship-and-publication.md)).
 

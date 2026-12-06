@@ -2,13 +2,13 @@
 
 Download a method book and open the HTML in a browser. Each book teaches the method with diagrams, a complete illustrated game and exercises with answers. To play through a technical example in a chess program, open an annotated PGN.
 
-| Method | Method book | Technical examples |
-| --- | --- | --- |
-| KRK half-board | [Read the book](krk-half-board-method-book.html) | [Instructions and examples](../krk-half-board-method.md#explanations) |
-| KRK quarter-board | [Read the book](krk-quarter-board-method-book.html) | [Instructions and examples](../krk-quarter-board-method.md#explanations) |
-| KQK Knight Follow | [Read the book](kqk-knight-follow-method-book.html) | [Instructions and examples](../kqk-knight-follow-method.md#explanations) |
+| Method | Standalone HTML | A4 print edition | Technical examples |
+| --- | --- | --- | --- |
+| KRK half-board | [Read the book](krk-half-board-method-book.html) | [Download PDF](../../../output/pdf/krk-half-board-method-book.pdf) | [Instructions and examples](../krk-half-board-method.md#explanations) |
+| KRK quarter-board | [Read the book](krk-quarter-board-method-book.html) | [Download PDF](../../../output/pdf/krk-quarter-board-method-book.pdf) | [Instructions and examples](../krk-quarter-board-method.md#explanations) |
+| KQK Knight Follow | [Read the book](kqk-knight-follow-method-book.html) | [Download PDF](../../../output/pdf/kqk-knight-follow-method-book.pdf) | [Instructions and examples](../kqk-knight-follow-method.md#explanations) |
 
-The [annotated game index](../examples/README.md) groups further examples by the decision you want to practise. To print the current book, open its HTML and choose **Print** or **Save as PDF**. The [half-board print edition](../../../output/pdf/krk-half-board-method-book.pdf) is an earlier edition. The project's print editions are generated from the HTML during release preparation.
+The [annotated game index](../examples/README.md) groups further examples by the decision you want to practise. The A4 print editions are generated from the standalone HTML.
 
 ## Adapting half-board and Knight Follow
 

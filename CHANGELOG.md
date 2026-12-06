@@ -1,6 +1,21 @@
 # Changelog
 
-## Unreleased development work
+## 1.0.0 — Checkmating a lone king — 2026-12-06
+
+This version brings together three step-by-step procedures for king and rook
+or king and queen against a lone king. The paper gives their full playing
+instructions, complete games, and computational verification of the mating
+guarantees under the stated starting conditions.
+
+- The three illustrated method books are available as standalone HTML and A4
+  print editions.
+- The paper includes the written instructions, examples, and the results of
+  exhaustive graph checks and formal Lean proofs.
+- Gemini and Grok independently derived all three methods from the written
+  instructions. Their allowed moves and continuations agreed with the
+  reference program throughout reachable play.
+
+### Changes since 0.8.0
 
 - Claims in the Notes, 2026-12-05: Daniel decided that the facts stated in
   the Notes of the method documents are checked. One check reads the 13 Notes

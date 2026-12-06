@@ -3,13 +3,15 @@
 ## Article candidate
 
 - [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md). The [run of 2026-12-05](decisions/whole-method-verification-2026-12-05.md) on commit `d1ed7c9a` passed. Before the release, repeat it on the final commit or show that no runtime source and no method document changed since.
-- [ ] Check one count in the [proof notes](proof/README.md). The Knight Follow comparison section says the same script compares 313,336 pairs on the half-board files. The half-board table in the same document gives 313,984, and Codex’s review of 30 November found that both comparison scripts give 313,984 with 1,405,240 edges.
-- [ ] Finish the bibliography checks against the original publications, including the ICGA Journal page range. Check precedents before claiming historical priority for systematic use of the mate trap.
-- [ ] Finalise author name and affiliation, arXiv category and AI-assistance disclosure. Record the final version tag, exact commit and version-specific archive DOI when available. Regenerate and inspect the paper and its three instruction appendices together. See the [manuscript notes](paper/README.md) and [publication plan](docs/authorship-and-publication.md).
+- [x] Corrected the half-board count in the [proof notes](proof/README.md). Both comparison scripts report 313,984 pairs with 1,405,240 compared edges and zero differences. See the [verification record](decisions/whole-method-verification-2026-12-05.md#lean-proofs).
+- [ ] Finish the bibliography checks against the original publications. Check precedents before claiming historical priority for systematic use of the mate trap.
+- [x] Confirmed the author name, affiliation and correspondence email in the [manuscript](paper/paper.tex).
+- [x] Finalised the manuscript's AI-assistance disclosure against the arXiv policy.
+- [ ] Finalise the arXiv category. Record the final version tag, exact commit and version-specific archive DOI when available. Regenerate and inspect the paper and its three instruction appendices together. See the [manuscript notes](paper/README.md) and [publication plan](docs/authorship-and-publication.md).
 
 ## Method books and companions
 
-- [ ] After the paper review and all other reviews are complete, generate all three method-book PDFs on Windows from the final HTML. Check the A4 editions and add their download links to the book index.
+- [x] Built and checked the three Windows A4 print editions dated 6 December 2026. Added the PDF downloads to the [book index](docs/methods/book/README.md).
 - [ ] Once the `1.0.0` tag exists, open the standalone-instructions link in the KRK half-board print edition and verify its destination before distribution. Check the measurement and project links against the same tag when preparing the release edition.
 
 - [x] Decide whether the worked answers are shown the same way in all three method books. Done: all three books now fold the answers of each practice section behind a closed “Answers” heading, so a reader can try the exercises first in every book.

@@ -13,3 +13,31 @@ Gemini and Grok independently reviewed the written instructions for playability 
 Download a book and open the HTML file in a browser to work through its diagrams, games and exercises. The [paper](paper/paper.pdf) describes all three methods and how they were verified.
 
 The software is licensed under GPL-3.0-only and the written material under CC BY 4.0. See the [licence notice](LICENSE).
+
+See the [1.0.0 changelog](CHANGELOG.md#100--checkmating-a-lone-king--2026-12-06) for the release contents.
+
+## Verify the methods
+
+Run these commands from the repository root on Linux or macOS with Rust,
+Python, `pytest` and `python-chess` installed. The [recorded run](decisions/whole-method-verification-2026-12-05.md)
+lists the tool versions, source identity and results.
+
+```sh
+cargo fmt --all -- --check
+cargo test --all-targets
+cargo clippy --all-targets -- -D warnings
+cargo build --release --bins
+python3 -m pytest -q tests
+python3 tests/evidence_harness.py
+python3 tools/live_checks.py
+python3 tools/doc_gates.py
+python3 tools/glossary_gate.py
+python3 tools/checks/method_surface_check.py --binary-dir target/release
+target/release/krk_daniel build-id
+target/release/krk_daniel --half audit
+target/release/krk_daniel --quarter audit
+target/release/kqk_daniel --knight-follow audit
+```
+
+The expected source identity for these results is `443117dacc17f82e`.
+The [proof guide](proof/README.md) gives the Lean 4.36.0 build and comparison commands.

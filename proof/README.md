@@ -268,7 +268,7 @@ the states after each move and reply form the next pairs.
 
 The script ends with negative controls: one move count lowered and one edge
 removed, for a start state and for a later state. All four alterations are
-reported. Run on the half-board files, the same script compares 313,336
+reported. Run on the half-board files, the same script compares 313,984
 pairs without a difference, the number the label-based half-board script
 reports.
 
