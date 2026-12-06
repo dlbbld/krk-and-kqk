@@ -105,6 +105,8 @@ name in the changelog and release notes.
    - Check that the internal table of contents works in each PDF and that external
      links point to the release tag. The technical examples and their annotated
      PGNs are part of the [method instructions](README.md).
+     Run the [bookmark check](decisions/development/method-books/README.md#check-the-print-bookmarks)
+     on the generated PDFs before adding them to the release.
    - **Paper.** As the last of these steps, compile `paper/paper.pdf` from
      `paper/paper.tex` as the [paper notes](paper/README.md) describe, so that the
      committed PDF corresponds to the source of the release (Daniel, 2026-12-04).

@@ -98,3 +98,14 @@ and half-board graphs what the closing chapters “Why the method works” say,
 for example that no Follow move raises the cage total. The
 [check of 2026-11-28](../../method-books-why-the-method-works-check-2026-11-28.md)
 gives its results.
+
+## Check the print bookmarks
+
+Chromium can write the same heading twice in one PDF bookmark title. After
+printing, run the title check with `pypdf` installed. Omit `--check` to fix
+the titles, then rerun the check. Pass the paths of the generated PDFs if
+they are still in the build directory.
+
+```text
+python tools/fix_method_book_bookmarks.py --check docs/methods/book/krk-half-board-method-book.pdf docs/methods/book/krk-quarter-board-method-book.pdf docs/methods/book/kqk-knight-follow-method-book.pdf
+```

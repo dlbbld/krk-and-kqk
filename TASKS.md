@@ -16,7 +16,7 @@
 ## Potential method book improvements
 
 - [x] Deferred the proposed **3.1 Shrink** illustration until after 1.0.0. The idea is to show one-square and two-square rook moves side by side and explain the two-square limit before readers try Exercise A3.1.
-- Consider distinguishing the formal corner-start headings from the worked-example headings in the Quarter-board PDF bookmarks. The current headings name the same file and rank cases in both places.
+- [x] Distinguished the Quarter-board corner-start worked-example headings from the formal file and rank instructions in the PDF bookmarks.
 - Consider the placement of the Quarter-board first-reading skip link and whether the verification box should explain how the checker represents the board.
 
 ## Deferred questions
