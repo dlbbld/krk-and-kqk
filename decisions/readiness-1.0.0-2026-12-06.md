@@ -1,18 +1,21 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `9dc695daa04c247f84ff3cbcfd136a615182e9ac` on
+Candidate commit `482e8f52f0518f14b1317da83e7eec28b9958090` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
-`eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73` and
-`f2059860`. The method-book PDFs sit beside their HTML editions. `3003ab73`
-corrected the remaining wrapped bookmark titles in the Quarter-board and
-Knight Follow print editions. `f2059860` names both two-move shrinks in the
-commentary of the Quarter-board game in Appendix D. This revision gives
-reference [1] the title of its Zenodo record. A pre-release review of the
-paper follows; the arXiv source ZIP is built again after it.
+`eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73`,
+`f2059860` and `9dc695da`. The method-book PDFs sit beside their HTML
+editions. `3003ab73` corrected the remaining wrapped bookmark titles in the
+Quarter-board and Knight Follow print editions. `f2059860` names both
+two-move shrinks in the commentary of the Quarter-board game in Appendix D.
+`9dc695da` gives reference [1] the title of its Zenodo record. This revision
+applies the text corrections of Claude Code's pre-release review of the paper
+at `a4b2230e`. That review found no blocker. Its remaining items wait for the
+final verification run or the author's decision, and the arXiv source ZIP is
+built after them.
 
 ## Reviewed playing instructions
 
@@ -58,9 +61,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `5aef364908e8affd1e3fe88904eb857c3f097442faa9944231425a13cb014bbb` |
-| [Bibliography](../paper/references.bib) | `4f353d28318171246fa7a047a37088cac057c60796217df39757524be76f0614` |
-| [Paper PDF](../paper/paper.pdf) | `a825e9ca8c8eb9da0f085c9686ec4743280e64c360b3ccf7a858c03e0bad6a8f` |
+| [Manuscript source](../paper/paper.tex) | `96cabbc499c0a2a5c836a1a3c13cd22a36eaef06f9f2577cbce59f74a2c80eb7` |
+| [Bibliography](../paper/references.bib) | `c90fd54930ac3b9fb42968b2f32bc1ce865a0370f72f9838b8ba23517932f7f2` |
+| [Paper PDF](../paper/paper.pdf) | `966437ae39e7c49b1de540179c8c6abf9f2f51da49ef29aef325cffbd2d69f23` |
 | [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
 | [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
 | [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
@@ -164,7 +167,7 @@ source, its bibliography and the paper PDF have changed; repeat the preflight on
 | --- | --- |
 | Gemini review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
 | Grok review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
-| Claim scope and manuscript | Pending final review of the 32-page paper and its evidence links. |
+| Claim scope and manuscript | Claude Code's pre-release review at `a4b2230e` found no blocker; its text corrections are applied. Open: pointing the verification-record link at the final run's record, the author's dispositions in Gemini's KRK half-board record, and a retained check of the three Appendix D games. |
 | Simplification and instruction clarity | The starting-phase wording is resolved. The remaining proposals still need a disposition. |
 | Mutual audit of the verification checks | Recorded in the [Codex audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md). The earlier audit findings on duplicate starts and altered Notes were fixed and rechecked. The report gives the limits of the standalone priority check and the results on the retained graphs. |
 | Technical verification | Pending the final candidate run. The [whole-method run](whole-method-verification-2026-12-05.md) used the same runtime files. The [subsequent checks](checks-for-all-three-methods-2026-12-05.md) cover the later Lean witness and build configuration. The [note claims run](note-claims-2026-12-05.md) covers the additional checks. On Windows, `cargo fmt --all -- --check` and `cargo check --offline --locked --all-targets` passed. `cargo test --offline --locked --all-targets` could not link the test executables because `link.exe` is unavailable. |
