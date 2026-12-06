@@ -113,12 +113,13 @@ rule-attribution discrepancy.
 
 ## Open items before the gate
 
-- The text of Bratko 1978 was not accessible; only its publisher record was
-  compared. The description of Bratko's strategy is confirmed by the article
-  of Janičić, Marić and Maliković. Bramer 1982 was checked in Daniel's
-  purchased copy of the volume: Pergamon 1982, edited by M. R. B. Clarke,
-  pages 93–112. Its abstract states that correct algorithms are given for
-  king and pawn, king and rook, and king and queen against king.
+- Bramer 1982 and Bratko 1978 were checked in Daniel's purchased copies.
+  Bramer's chapter is in Advances in Computer Chess 3 (Pergamon 1982, edited
+  by M. R. B. Clarke), pages 93–112; its abstract states that correct
+  algorithms are given for king and pawn, king and rook, and king and queen
+  against king. Bratko's article is in Information Processing Letters 7(5),
+  August 1978, pages 223–230; it gives a KRK advice table and proves by hand,
+  through a chain of lemmas, that the table mates from every legal position.
 - Confirm the measurements and review coverage on the final candidate.
   Record its release tag, commit and archival DOI when available.
 - arXiv subject category (to assess, see
