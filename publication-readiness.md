@@ -21,7 +21,7 @@ with the appropriate evidence.
 
 The other publication requirements remain in force.
 
-## Review coverage through 1 December 2026
+## Review coverage through 6 December 2026
 
 | Method | Independent AI reviews covering the current text |
 | --- | --- |
