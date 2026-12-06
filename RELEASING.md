@@ -118,7 +118,8 @@ name in the changelog and release notes.
      verify the arXiv source inputs with pdfLaTeX and BibTeX, and include the
      reviewed sources and matching PDF in the release commit.
 
-   Commit every file under `docs/methods/book/`, `output/pdf/` and `paper/` that changed.
+   Put each final A4 PDF in `docs/methods/book/` beside its HTML edition.
+   Commit every changed file under `docs/methods/book/` and `paper/`.
 5. Verify the branch with the commands `README.md` documents. They are not repeated here,
    so the two cannot drift apart.
 6. Commit and push the release branch.
