@@ -1,13 +1,14 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `c2b54be9425741d9879e94cac285fe3b388a06d0` on
+Candidate commit `240ae0c2987a2255fe071a3d5d63ba187b2d2d32` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
-The previous candidates are recorded in this report at `68e7f59c`,
-`eb8e54a2` and `d67126a8`. This candidate names the starting phase in all three methods and
-moves the copyright notice on the opening page of all three method books.
+Previous candidates are recorded in this report at `68e7f59c`,
+`eb8e54a2`, `d67126a8` and `15be6b06`. The method-book PDFs now sit beside
+their HTML editions. All three PDFs retain their verified bytes. The paper
+and its arXiv source ZIP still match the candidate.
 
 ## Reviewed playing instructions
 
@@ -56,9 +57,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 | [Manuscript source](../paper/paper.tex) | `5a1b7bdb3a36eac07fa0fc8b643207cceaaaad80679bfc4443a0be238874cb9e` |
 | [Bibliography](../paper/references.bib) | `26b46521041cc67bdab8abca54db01bf7588970ace0c145cbd0085fa34dc9517` |
 | [Paper PDF](../paper/paper.pdf) | `eaf9f130e161318f3b75478551e65450baad96664245a77dbfb21401efffbbdf` |
-| [KRK half-board print edition](../output/pdf/krk-half-board-method-book.pdf) | `8bedb588b630bf1548bd6ded60203a62f813f885e8b51e6297ecdd7f82896d19` |
-| [KRK quarter-board print edition](../output/pdf/krk-quarter-board-method-book.pdf) | `89b9b0f60aa540703884b18eaea4a84947487d632e1a498da5cce9bc1bd3d645` |
-| [KQK Knight Follow print edition](../output/pdf/kqk-knight-follow-method-book.pdf) | `2e7423cf297f4206d792aab2e10564f7436bcb956863aa262b776f17c031bfff` |
+| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `8bedb588b630bf1548bd6ded60203a62f813f885e8b51e6297ecdd7f82896d19` |
+| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `89b9b0f60aa540703884b18eaea4a84947487d632e1a498da5cce9bc1bd3d645` |
+| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `2e7423cf297f4206d792aab2e10564f7436bcb956863aa262b776f17c031bfff` |
 
 The Windows print builds used the books' A4 styles. They show version 1.0.0
 and 6 December 2026, and their internal contents links resolve. Each first
