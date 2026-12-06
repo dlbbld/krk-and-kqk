@@ -16,12 +16,14 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
-## Phase zero wording and method-book copyright placement, 2026-12-06
+## Starting-phase wording and method-book copyright placement, 2026-12-06
 
 Daniel approved “Start with phase zero” for KRK half-board and KQK Knight
 Follow. The first phase listed in each method is phase zero, and both
 independent reviewers checked it first. Naming it removes the reading in
-which a player starts at Phase one. The [candidate record](../readiness-1.0.0-2026-12-06.md#reviewed-playing-instructions)
+which a player starts at Phase one. Daniel also approved “Start with phase
+one” for KRK quarter-board, whose reviewers both started there. The
+[candidate record](../readiness-1.0.0-2026-12-06.md#reviewed-playing-instructions)
 records the exact text change and its relation to the frozen reviews.
 
 Daniel approved placing the copyright notice at the bottom of the first

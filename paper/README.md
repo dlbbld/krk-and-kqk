@@ -102,8 +102,8 @@ same tag. The compiled PDF is the reading copy. See the
 [arXiv instructions for TeX submissions](https://info.arxiv.org/help/submit_tex.html).
 
 Gemini and Grok reviewed the three sets of playing instructions. The 6 December
-clarification identifies phase zero as the starting phase in Appendices A and C,
-as both reviewers already did in their selectors. The
+clarification names the starting phase in each appendix, in agreement with
+both reviewers' selectors. The
 [candidate record](../decisions/readiness-1.0.0-2026-12-06.md#reviewed-playing-instructions)
 identifies the exact reviewed and published text. The paper cites their six records; the
 [publication status](../publication-readiness.md) lists them. The

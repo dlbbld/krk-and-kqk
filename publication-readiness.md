@@ -30,8 +30,8 @@ The other publication requirements remain in force.
 | KQK Knight Follow | [Gemini’s independent AI review](decisions/gemini-knight-follow-shared-2026-12-02.md) covers the revised 3.1 and 4.3 at `f82b7022`. All 144,508 starts and their longest lengths agreed, including the 31-move maximum. Daniel closed its wording observations. [Grok’s independent AI review](decisions/grok-knight-follow-shared-2026-12-02.md) of 2 December covers the same instruction excerpt, byte for byte: all 144,508 starts and their longest lengths agreed, including the 31-move maximum. Daniel kept the wording of the explanations against its two proposals. |
 
 The [candidate record](decisions/readiness-1.0.0-2026-12-06.md#reviewed-playing-instructions)
-explains why these reviews still apply after Half-board and Knight Follow
-explicitly name phase zero as their starting phase.
+explains why these reviews still apply after all three methods name their
+starting phase explicitly.
 
 The [dated review history](decisions/development/publication-review-history.md) identifies earlier Knight Follow versions and the changes that affected their coverage. Check the exact final candidate against the technical and authorship requirements below before recording a readiness decision.
 
