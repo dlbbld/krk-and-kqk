@@ -904,6 +904,7 @@ advised of the possibility of such damage.\par}
 % Name each appendix in its heading and bookmark ("Appendix A"); references
 % keep the bare letter, as in "Appendix~\ref{...}".
 \renewcommand{\thesection}{\texorpdfstring{\Alph{section}}{Appendix \Alph{section}}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
 \makeatletter
 \let\paper@seccntformat\@seccntformat
 \renewcommand{\@seccntformat}[1]{\ifstrequal{#1}{section}%
