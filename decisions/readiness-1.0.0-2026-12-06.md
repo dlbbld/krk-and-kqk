@@ -1,19 +1,19 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `482e8f52f0518f14b1317da83e7eec28b9958090` on
+Candidate commit `84e9cf6a67a57249d4eb1d123cb35f0b6f88eec5` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
 `eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73`,
-`f2059860` and `9dc695da`. The method-book PDFs sit beside their HTML
+`f2059860`, `9dc695da` and `482e8f52`. The method-book PDFs sit beside their HTML
 editions. `3003ab73` corrected the remaining wrapped bookmark titles in the
 Quarter-board and Knight Follow print editions. `f2059860` names both
 two-move shrinks in the commentary of the Quarter-board game in Appendix D.
 `9dc695da` gives reference [1] the title of its Zenodo record. This revision
 applies the text corrections of Claude Code's pre-release review of the paper
-at `a4b2230e`. That review found no blocker. Its remaining items wait for the
+at `a4b2230e`, with its suggestion to place Table 1 at the top of its page. That review found no blocker. Its remaining items wait for the
 final verification run or the author's decision, and the arXiv source ZIP is
 built after them.
 
@@ -61,9 +61,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `96cabbc499c0a2a5c836a1a3c13cd22a36eaef06f9f2577cbce59f74a2c80eb7` |
+| [Manuscript source](../paper/paper.tex) | `852b074c752355d54361f1666019b31d0e19b6ea838904f443045c518692d959` |
 | [Bibliography](../paper/references.bib) | `c90fd54930ac3b9fb42968b2f32bc1ce865a0370f72f9838b8ba23517932f7f2` |
-| [Paper PDF](../paper/paper.pdf) | `966437ae39e7c49b1de540179c8c6abf9f2f51da49ef29aef325cffbd2d69f23` |
+| [Paper PDF](../paper/paper.pdf) | `bc987b09c4a1c14b2c38b92653a8acb627b0b68b1b8407fdca14e472ee7b1376` |
 | [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
 | [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
 | [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
