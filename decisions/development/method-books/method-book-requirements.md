@@ -13,7 +13,7 @@ A chess player should be able to learn the method from the book alone, choose a 
 
 ## Exact alignment with the method instructions
 
-Each book draws its instructions from its own formal method. [KRK half-board](../krk-half-board-method.md) · [KRK quarter-board](../krk-quarter-board-method.md) · [KQK Knight Follow](../kqk-knight-follow-method.md)
+Each book draws its instructions from its own formal method. [KRK half-board](../../../docs/methods/krk-half-board-method.md) · [KRK quarter-board](../../../docs/methods/krk-quarter-board-method.md) · [KQK Knight Follow](../../../docs/methods/kqk-knight-follow-method.md)
 
 - Place the complete **Definitions** section after the illustrated **How this is organized**, before the first phase. Give the definitions the same light green background and left border as other quotations. Preserve their wording, headings, order, lists, tables and notes. Link terms to their definitions at the point of use.
 - Immediately below every illustrated phase heading, give the complete formal phase as one uninterrupted block, verbatim and in source order. Preserve the entry and exit states, preliminary directions, numbered rules and names, choices, both orientations where applicable, manoeuvre steps, continuations and notes in their original positions. If a rule calls a separately defined manoeuvre, link to its complete instructions within the book. Give its steps and any note together before its first example.

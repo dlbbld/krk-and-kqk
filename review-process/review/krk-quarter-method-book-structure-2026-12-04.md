@@ -4,8 +4,8 @@ Review by Claude Code, 4 December 2026.
 
 Reviewed: [the KRK quarter-board method book](../../docs/methods/book/krk-quarter-board-method-book.html)
 at commit `4ec9ad977d673aea13e286eb3004e23acba3dab0` on `codex/post-0.8.0`. The yardstick is
-[the method-book requirements](../../docs/methods/book/method-book-requirements.md), the
-[book maintenance brief](../../docs/methods/book/README.md) and the method-book decisions of
+[the method-book requirements](../../decisions/development/method-books/method-book-requirements.md), the
+[book maintenance brief](../../decisions/development/method-books/README.md) and the method-book decisions of
 2 to 4 December in the [project decision log](../../decisions/development/project-decisions.md),
 all at the same commit. Line numbers below refer to the book's HTML at that commit.
 

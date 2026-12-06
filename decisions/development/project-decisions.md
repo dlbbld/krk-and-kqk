@@ -111,7 +111,7 @@ Daniel extended the quarter-board book’s structure to KRK half-board and KQK K
 
 In the illustrated lessons, give each rule its own explanation or worked example before introducing the next rule. If the reader has already seen the manoeuvre, a brief explanation can point directly to the relevant boards. In quarter-board, rule 2.1 refers back to the two b2 examples with the rook already connected.
 
-Daniel adopted linked rule captions for the phase lessons and complete games in all three books. In each caption the number and exact name of White’s rule or manoeuvre step form one link. Daniel chose the destination according to how the reader uses the diagram. In a phase lesson the rule has already been quoted beside its explanation, so the caption links to that passage. A complete-game caption links to the corresponding rule or step in the playing reference. In the quarter-board preparation lesson, the first diagram links to **1.4 Prepare the connection** and the next links to the lesson for **1.3 Connect**. Boards that show Black’s reply or the position it leaves keep descriptive captions. See the [shared requirements](../../docs/methods/book/method-book-requirements.md#boards-games-and-exercises) and the [adaptation brief](../../docs/methods/book/README.md#adapting-half-board-and-knight-follow).
+Daniel adopted linked rule captions for the phase lessons and complete games in all three books. In each caption the number and exact name of White’s rule or manoeuvre step form one link. Daniel chose the destination according to how the reader uses the diagram. In a phase lesson the rule has already been quoted beside its explanation, so the caption links to that passage. A complete-game caption links to the corresponding rule or step in the playing reference. In the quarter-board preparation lesson, the first diagram links to **1.4 Prepare the connection** and the next links to the lesson for **1.3 Connect**. Boards that show Black’s reply or the position it leaves keep descriptive captions. See the [shared requirements](method-books/method-book-requirements.md#boards-games-and-exercises) and the [adaptation brief](method-books/README.md#adapting-half-board-and-knight-follow).
 
 ### Daniel’s decisions on reading conventions, headings and practice
 
@@ -135,11 +135,11 @@ Daniel extended the phase 1 overview to all five illustrated phases. Immediately
 
 Daniel chose **Reduce the quarter cage to one line** in the KRK quarter-board book as a pilot. Use the reviewed definitions, rules and manoeuvre steps in their original wording. Introduce definitions where the player needs them, then use the diagrams and captions to explain what the words mean on the board. Bring the instructions together again in the playing chapter so it can be used on its own.
 
-Keep the rule identifiers and continuations inside the quotations so the reader can follow references such as “continue with 3.1”. Use the rule names in the surrounding lessons, games and exercises. The [formal instructions](../../docs/methods/krk-quarter-board-method.md) supply the quotations. The [book maintenance instructions](../../docs/methods/book/README.md#keep-the-quarter-board-quotations-in-sync) explain how to update and check them.
+Keep the rule identifiers and continuations inside the quotations so the reader can follow references such as “continue with 3.1”. Use the rule names in the surrounding lessons, games and exercises. The [formal instructions](../../docs/methods/krk-quarter-board-method.md) supply the quotations. The [book maintenance instructions](method-books/README.md#keep-the-quarter-board-quotations-in-sync) explain how to update and check them.
 
 ## Method book names and rule numbers, 2026-12-03
 
-Daniel chose **method book** as the name for the player’s book throughout the project, including internal notes, filenames and review materials. The [three books](../../docs/methods/book/README.md) and their [editorial requirements](../../docs/methods/book/method-book-requirements.md) live in `docs/methods/book/`. This decision supersedes the internal naming exception of 2 December.
+Daniel chose **method book** as the name for the player’s book throughout the project, including internal notes, filenames and review materials. The [three books](../../docs/methods/book/README.md) live in `docs/methods/book/`. The [editorial requirements](method-books/method-book-requirements.md) are in the method-book maintenance folder. This decision supersedes the internal naming exception of 2 December.
 
 The formal playing instructions supply the rule names for each method book. For example, the half-board rule for moving an attacked rook is called **Evade rook** in both rank play and file play. Use that name wherever the book identifies the rule, including in lesson headings, diagram captions, game annotations and practice answers. The accompanying explanation can describe what happens in that particular position. Formal rule identifiers such as 2.R3 belong in the technical method instructions. The books retain their own phase and step numbers for directing play and paired question and answer numbers for practice.
 
@@ -449,7 +449,7 @@ turn such a run around once, and at the smallest total the queen locks the
 cage within two White moves. The chapter is a chess explanation for a
 player, not a mathematical proof, and it ends by separating the argument
 from the exhaustive check that gives the fifty-move bound. The
-[editorial requirements](../../docs/methods/book/method-book-requirements.md)
+[editorial requirements](method-books/method-book-requirements.md)
 carry the rule. Every chess statement of the three chapters was compared
 with the program's graph on 2026-11-28; see the
 [check and its corrections](../method-books-why-the-method-works-check-2026-11-28.md).
@@ -594,7 +594,7 @@ preparing the 1.0.0 edition, point them to the instructions at tag
 For the method books, Daniel chose the familiar Lichess blue for Black’s
 arrows, green for the moving targets and translucent amber for highlighted
 squares. Use muted plum for the fixed finishing squares in KRK quarter-board
-and KQK Knight Follow. The [method book editorial requirements](../../docs/methods/book/method-book-requirements.md)
+and KQK Knight Follow. The [method book editorial requirements](method-books/method-book-requirements.md)
 give the colours, opacity and ring conventions.
 
 ## A player-facing KRK half-board book, 2026-11-19
