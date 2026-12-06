@@ -1,12 +1,12 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `18186546478a539c59ed8c15c61d21b57292f28e` on
+Candidate commit `c2b54be9425741d9879e94cac285fe3b388a06d0` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
-The previous candidates are recorded in this report at `68e7f59c` and
-`eb8e54a2`. This candidate clarifies the starting phase in two methods and
+The previous candidates are recorded in this report at `68e7f59c`,
+`eb8e54a2` and `d67126a8`. This candidate names the starting phase in all three methods and
 moves the copyright notice on the opening page of all three method books.
 
 ## Reviewed playing instructions
@@ -21,14 +21,14 @@ Daniel approved replacing “Start with the first phase.” with “Start with
 phase zero.” in Half-board and Knight Follow on 6 December. Phase zero is
 already the first listed phase in both methods. The sentence now names that
 phase explicitly. The entry tests, priority, permitted moves and continuations
-remain the same. Reversing only this sentence in each candidate excerpt yields
-the reviewed digest above and matches both review records. The quarter-board
-excerpt matches both reviews directly.
+remain the same. Daniel also approved “Start with phase one.” in Quarter-board,
+whose first phase is phase one. Reversing only the starting sentence in each
+of the three candidate excerpts yields the corresponding reviewed digest above.
 
 | Method | Candidate excerpt SHA-256 |
 | --- | --- |
 | KRK half-board | `faa5a4dbcffbc6c11c1e66d1d3b4a99a0a559da42f052f1986d416131c0aa46b` |
-| KRK quarter-board | `55b00c597dcf2bd807a68f2779e827535ce62a57a45ea95de8cd220f55789c9d` |
+| KRK quarter-board | `c16562f50f61695f334b2485b70c1b19ebe65cd4ac9c7335706edb38f8193efd` |
 | KQK Knight Follow | `8759a97d727cdb644a9d93b1ce11310393b0370cdc216a91cae72a135b809a12` |
 
 The frozen Half-board selectors from [Gemini](evidence/gemini-krk-half-shared-2026-12-06/workspace/selector.py)
@@ -39,7 +39,10 @@ starting at Phase one can lead to `1. Rb7` stalemate. The frozen Knight Follow
 selectors from [Gemini](evidence/gemini-knight-follow-shared-2026-12-02/initial/selector.py)
 and [Grok](evidence/grok-knight-follow-shared-2026-12-02/initial/selector.py)
 both begin in phase zero and play `1. Qb7#` under 0.1 from
-`k7/8/K7/8/1Q6/8/8/8 w - - 0 1`. These checks used the retained selectors
+`k7/8/K7/8/1Q6/8/8/8 w - - 0 1`. The frozen Quarter-board selectors from
+[Gemini](evidence/gemini-krk-quarter-shared-2026-12-01/initial/selector.py)
+and [Grok](evidence/grok-krk-quarter-shared-2026-12-02/initial/selector.py)
+both initialise play at phase one. These checks used the retained selectors
 as written. The documented identity of the intended procedure is the basis
 for carrying forward the existing exhaustive independent results under the
 [publication policy](../publication-readiness.md#gate-decision-and-repeat-checks).
@@ -50,11 +53,11 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `8b886b057a188d333c7c87d8d8e478d071b548b582ad0378dc537fd40ec21855` |
+| [Manuscript source](../paper/paper.tex) | `5a1b7bdb3a36eac07fa0fc8b643207cceaaaad80679bfc4443a0be238874cb9e` |
 | [Bibliography](../paper/references.bib) | `26b46521041cc67bdab8abca54db01bf7588970ace0c145cbd0085fa34dc9517` |
-| [Paper PDF](../paper/paper.pdf) | `431e22c3408fea33bf2c61b83a8503bd465727fc44b4945bb2b73c6fc0b3d1ad` |
+| [Paper PDF](../paper/paper.pdf) | `eaf9f130e161318f3b75478551e65450baad96664245a77dbfb21401efffbbdf` |
 | [KRK half-board print edition](../output/pdf/krk-half-board-method-book.pdf) | `8bedb588b630bf1548bd6ded60203a62f813f885e8b51e6297ecdd7f82896d19` |
-| [KRK quarter-board print edition](../output/pdf/krk-quarter-board-method-book.pdf) | `204dd78bf6ce433231203c45373df92edf006f9b288a2093b5068de159de12f1` |
+| [KRK quarter-board print edition](../output/pdf/krk-quarter-board-method-book.pdf) | `89b9b0f60aa540703884b18eaea4a84947487d632e1a498da5cce9bc1bd3d645` |
 | [KQK Knight Follow print edition](../output/pdf/kqk-knight-follow-method-book.pdf) | `2e7423cf297f4206d792aab2e10564f7436bcb956863aa262b776f17c031bfff` |
 
 The Windows print builds used the books' A4 styles. They show version 1.0.0
@@ -68,7 +71,7 @@ three instruction appendices and the three complete game scores.
 The local arXiv test ZIP contains 20 files from the candidate commit:
 `paper.tex`, `references.bib`, three generated appendices and fifteen figure
 PDFs. Its SHA-256 is
-`9833ea0832da58daffce117684c188755842105544918b6f204fbcafe33da1e6`.
+`62a58e57c8b5dd252d841c07dc44dcf1098002ff3fcce197908dc35cfc2070b5`.
 The ZIP was extracted to an empty directory and built with pdfLaTeX and
 BibTeX, producing a 32-page A4 PDF with all citations and cross-references
 resolved. The [release procedure](../RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv)
@@ -80,7 +83,7 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 - The result table matches the [5 December whole-method run](whole-method-verification-2026-12-05.md).
   A source comparison shows no change under `src/` since that run. The
   change to the instruction excerpts names the already checked starting
-  phase in two methods. The later Lean build
+  phase in each method. The later Lean build
   verified the addition of the 36-move quarter-board kernel witness.
 - The candidate includes Daniel's 19-move quarter-board example from
   `6R1/8/8/8/8/2k5/8/3K4 w - - 0 1`, ending `19. Rh6#`. All White moves
@@ -106,8 +109,8 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 
 | Area | Status for this candidate |
 | --- | --- |
-| Gemini review | Pending final readiness decision. Review coverage carries forward for the phase zero clarification as documented above. |
-| Grok review | Pending final readiness decision. Review coverage carries forward for the phase zero clarification as documented above. |
+| Gemini review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
+| Grok review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
 | Claim scope and manuscript | Pending final review of the 32-page paper and its evidence links. |
 | Simplification and instruction clarity | The starting-phase wording is resolved. The remaining proposals still need a disposition. |
 | Technical verification | Pending the final candidate record. The [whole-method run](whole-method-verification-2026-12-05.md) used the same runtime identity and agrees with the reviewed excerpts. The [subsequent checks](checks-for-all-three-methods-2026-12-05.md) cover the later Lean witness and build configuration. The [note claims run](note-claims-2026-12-05.md) covers the additional checks. The current Windows compile-only check passed. Native test execution still requires a suitable build environment. |
