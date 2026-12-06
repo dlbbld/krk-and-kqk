@@ -10,6 +10,11 @@ kqk-knight-follow games use those methods; fr0/ff0 games with the optional KRK
 half-board optimization, except "decline" games that show the core method;
 all other games use KRK half-board.
 
+The three complete games of the paper's Appendix D are checked the same way,
+read from paper/paper.tex: the main line and every side line of each PGN block
+must be permitted and end in mate, and the move table beside it must give the
+same moves and, for each White move, the full rule label the graph gives.
+
 Usage: example_games_check.py [--binary-dir DIR] [--output PATH]
 """
 import argparse
@@ -20,11 +25,16 @@ import re
 import subprocess
 import sys
 
+import io
+
 import chess
 import chess.pgn
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "docs/methods/examples"
+PAPER = ROOT / "paper/paper.tex"
+PAPER_GAMES = {"app:game-half": "krk-half", "app:game-quarter": "krk-quarter",
+               "app:game-follow": "kqk-knight-follow"}
 SELECTORS = {
     "krk-half": ("krk_daniel", ["--half"]),
     "krk-half-optimized": ("krk_daniel", ["--half-optimized"]),
@@ -53,7 +63,7 @@ def load(binary_dir, method):
         if p[0] == "node" and p[2] == "1":
             roots[" ".join(p[5].split()[:4])] = p[1]
         elif p[0] == "edge":
-            kids[p[1]].append((p[3], p[4], p[5], p[6].split()[0]))
+            kids[p[1]].append((p[3], p[4], p[5], p[6].split()[0], p[6]))
     return roots, kids
 
 
@@ -86,6 +96,91 @@ def replay(path, roots, kids):
     return "the game has no moves"
 
 
+def paper_games(tex):
+    """Return (label, method, PGN text, table rows) for each Appendix D game.
+
+    A table row is (move number, White SAN, Black SAN or "", rule label)."""
+    games = []
+    for label, method in PAPER_GAMES.items():
+        start = tex.index("\\label{%s}" % label)
+        end = min([tex.index(f"\\label{{{other}}}") for other in PAPER_GAMES
+                   if tex.index(f"\\label{{{other}}}") > start] + [len(tex)])
+        part = tex[start:end]
+        pgn = re.search(r"\\begin\{verbatim\}\n(.*?)\\end\{verbatim\}", part, re.S)[1]
+        body = part[part.index("\\midrule"):part.index("\\bottomrule")]
+        rows = []
+        for line in body.splitlines():
+            m = re.match(r"\s*(\d+) & (.*?) & (.*?) & (.*?) \\\\\s*$", line)
+            if m:
+                clean = lambda s: re.sub(r"\\shortreply\{(.*?)\}", r"\1", s).replace("\\#", "#").strip()
+                rows.append((int(m[1]), clean(m[2]), clean(m[3]), m[4].strip()))
+        games.append((label, method, pgn, rows))
+    return games
+
+
+def lines_of(game):
+    """Every line of a PGN from the start to a leaf, main line first."""
+    out, stack = [], [(game, [])]
+    while stack:
+        node, moves = stack.pop()
+        if not node.variations:
+            out.append((moves, node.is_mainline()))
+        for child in reversed(node.variations):
+            stack.append((child, moves + [child]))
+    return sorted(out, key=lambda x: not x[1])
+
+
+def replay_line(start_fen, nodes, roots, kids, labels=None):
+    """Replay one line; labels gives the full rule label of each White move."""
+    node = roots.get(" ".join(start_fen.split()[:4]))
+    if node is None:
+        return "start is not a legal start of the method"
+    board = chess.Board(start_fen)
+    moves = [n.move for n in nodes]
+    for i in range(0, len(moves), 2):
+        options = [e for e in kids[node] if e[0] == moves[i].uci()]
+        if not options:
+            return f"White move {i // 2 + 1}. {moves[i].uci()} is not permitted"
+        if labels is not None:
+            want = labels[i // 2] if i // 2 < len(labels) else None
+            options = [e for e in options if e[4] == want]
+            if not options:
+                return f"White move {i // 2 + 1}. has an incorrect rule label {want}"
+        board.push(moves[i])
+        if i + 1 == len(moves):
+            if board.is_checkmate() and options[0][1] == "-":
+                return None
+            return "the line does not end in the method's mate"
+        nxt = [e for e in options if e[1] == moves[i + 1].uci()]
+        if not nxt:
+            return f"Black reply {moves[i + 1].uci()} is not a legal reply"
+        board.push(moves[i + 1])
+        node = nxt[0][2]
+    return "the line does not end in the method's mate" if moves else "the line has no moves"
+
+
+def check_paper_game(pgn, rows, roots, kids):
+    game = chess.pgn.read_game(io.StringIO(pgn))
+    if game is None or game.errors:
+        return "the PGN block does not parse"
+    main = list(game.mainline())
+    board, sans = game.board(), []
+    for n in main:
+        sans.append(board.san(n.move))
+        board.push(n.move)
+    table = []
+    for number, white, black, _ in rows:
+        table += [white] + ([black] if black else [])
+    if [r[0] for r in rows] != list(range(1, len(rows) + 1)) or table != sans:
+        return "the move table does not match the PGN main line"
+    for moves, is_main in lines_of(game):
+        problem = replay_line(game.headers["FEN"], moves, roots, kids,
+                              [r[3] for r in rows] if is_main else None)
+        if problem:
+            return ("main line: " if is_main else "side line: ") + problem
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--binary-dir", type=Path, default=ROOT / "target/release")
@@ -100,11 +195,20 @@ def main():
         problem = replay(path, *graphs[method])
         if problem:
             failures[path.name] = problem
-    result = {"examples": len(files), "failures": failures,
-              "passed": not failures and len(files) > 0}
+    games = paper_games(PAPER.read_text(encoding="utf-8"))
+    for label, method, pgn, rows in games:
+        if method not in graphs:
+            graphs[method] = load(args.binary_dir, method)
+        problem = check_paper_game(pgn, rows, *graphs[method])
+        if problem:
+            failures[f"paper.tex {label}"] = problem
+    result = {"examples": len(files), "paper_games": len(games), "failures": failures,
+              "passed": not failures and len(files) > 0 and len(games) == len(PAPER_GAMES)}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(files) - len(failures)} of {len(files)} example games replay through the current graphs")
+    total = len(files) + len(games)
+    print(f"{total - len(failures)} of {total} example games replay through the current graphs"
+          f" ({len(files)} example files, {len(games)} Appendix D games of the paper)")
     for name, problem in failures.items():
         print(f"  {name}: {problem}")
     return 0 if result["passed"] else 1

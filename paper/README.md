@@ -1,11 +1,11 @@
-# Paper draft
+# Paper
 
-**Status: draft, not a submission candidate.** The
+**Status: proposed 1.0.0 manuscript.** The
 [publication gate](../publication-readiness.md) reads NOT READY FOR FURTHER
-PUBLICATION. Submitting to arXiv, depositing on Zenodo or announcing the paper
+PUBLICATION until Daniel's readiness decision for this candidate. Submitting to arXiv, depositing on Zenodo or announcing the paper
 requires Daniel's explicit request for that action after the gate passes.
 
-The draft covers KRK half-board, KRK quarter-board and KQK Knight Follow.
+The paper covers KRK half-board, KRK quarter-board and KQK Knight Follow.
 Each method has an illustrated method book and annotated example games. The article presents explicit
 instructions for human play and verifies their mating guarantees for every
 legal White-to-move start in the stated domain.
@@ -34,9 +34,9 @@ in moves. Prescribed early mates remain part of the methods.
 
 | File | Content |
 | --- | --- |
-| `paper.tex` | The paper. `\todo{...}` marks every place still to complete. |
+| `paper.tex` | The paper. |
 | `paper.pdf` | The compiled paper, committed beside its source. |
-| `references.bib` | Bibliography. Each entry records how far it has been checked. |
+| `references.bib` | Bibliography, compared entry by entry with the original publications or, where these were not accessible, with the publisher's record in the pre-release review of 6 December 2026. |
 | `generated/instructions-*.tex` | Appendix: the exact instruction excerpts, generated. |
 | `figures/source/*.svg` | The diagrams used by the paper. The chess-piece artwork is by Colin M. L. Burnett, as credited in the article. |
 | `figures/*.pdf` | Vector PDFs rendered from the SVG sources. |
@@ -113,9 +113,11 @@ rule-attribution discrepancy.
 
 ## Open items before the gate
 
-- Finish the bibliographic checks noted in `references.bib`. The related-work
-  section now cites teaching examples and research on programmed strategies
-  and verified tablebases.
+- The text of Bramer 1982 and Bratko 1978 was not accessible; only their
+  publisher records were compared. The description of Bratko's strategy is
+  confirmed by the article of Janičić, Marić and Maliković. That Bramer
+  reported winning algorithms for both rook and queen is not yet confirmed
+  from the chapter itself.
 - Confirm the measurements and review coverage on the final candidate.
   Record its release tag, commit and archival DOI when available.
 - arXiv subject category (to assess, see
