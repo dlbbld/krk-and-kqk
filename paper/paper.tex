@@ -587,7 +587,7 @@ or test a continuation condition at the wrong time. A board-only replay
 cannot see these errors. The framework therefore adds layers that check the
 rule attached to each move (Table~\ref{tab:layers}).
 
-\begin{table}[!hb]
+\begin{table}[t]
 \centering
 \small
 \begin{tabular}{p{0.27\textwidth}p{0.65\textwidth}}
@@ -689,16 +689,19 @@ several states, so these counts exceed the graph nodes of
 Table~\ref{tab:results} and differ between comparisons.
 
 \begin{itemize}
+\needspace{2\baselineskip}
 \item \textbf{KRK half-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-half-shared-2026-12-06.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-half-shared-2026-12-02.md}{Grok's comparison}
 each covered 313{,}984 White decision states.
+\needspace{2\baselineskip}
 \item \textbf{KRK quarter-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-quarter-shared-2026-12-02.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-quarter-shared-2026-12-02.md}{Grok's comparison}
 each covered 288{,}928 White decision states.
+\needspace{2\baselineskip}
 \item \textbf{KQK Knight Follow.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-knight-follow-shared-2026-12-02.md}{Gemini's comparison}
 and
