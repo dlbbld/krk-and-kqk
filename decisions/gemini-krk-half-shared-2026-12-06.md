@@ -58,13 +58,21 @@ gap.
 [Gemini's reading](evidence/gemini-krk-half-shared-2026-12-06/workspace/reading.md) ·
 [Blind assessment](evidence/gemini-krk-half-shared-2026-12-06/workspace/measurement.md)
 
-| Finding | What Gemini states | In play |
-| --- | --- | --- |
-| 1. Approach square undefined | 2.R6 and 2.F6 use the king approach square, which is defined only with Black's king next to the rook's line. Gemini returns a gap if it is undefined; its example is a memory set by hand without a cage. | Never reached. Gemini argues that 2.R1, 2.R2 and the cage leave only that case. Claude Code and Codex named the same point on 5 December. |
-| 2. No cage on phase-two entry | "Otherwise, both half cages exist: choose either direction" has no case for neither cage. | Never reached. Grok, Codex and Claude Code raised the same point; Daniel declined an addition on 30 November. |
-| 3. Scope of "as much as possible" in 2.R1 and 2.F1 | 1.1 says "such a move"; 2.R1 and 2.F1 do not restate that the tightening must avoid squares Black's king attacks. From Ka1, Rh2 against Kg5, h2h4 would tighten more but loses the rook. Gemini reads the restriction into the rule, as ordinary English scope. | Both programs play h2h3 there; no move differs anywhere. |
-| 4. Unused general provisions | "How to follow the instructions" describes resuming after a manoeuvre and referrals into a later phase. No manoeuvre resumes (all four end in mate) and no rule refers into a later phase. | Nothing to reach. |
-| 5. "Start with the first phase" | It could be read as "Phase one". Read so, Phase zero is skipped for ever, and from `k7/8/K7/1R6/8/8/8/8 w - - 0 1` 1.1 plays b5b7, stalemate. Gemini reads it as Phase zero, the first phase listed. | Both programs start with Phase zero. Claude Code proposed "Start with phase zero" on 5 December. |
+| Finding | What Gemini states | In play | Daniel's decision |
+| --- | --- | --- | --- |
+| 1. Approach square undefined | 2.R6 and 2.F6 use the king approach square, which is defined only with Black's king next to the rook's line. Gemini returns a gap if it is undefined. Its example is a memory set by hand without a cage. | Never reached. Gemini argues that 2.R1, 2.R2 and the cage leave only that case. Claude Code and Codex named the same point on 5 December. | **Declined.** The definition states when the square exists. The check below confirms that it exists whenever it is used. |
+| 2. No cage on phase-two entry | "Otherwise, both half cages exist: choose either direction" has no case for neither cage. | Never reached. Grok, Codex and Claude Code raised the same point. | **Declined on 30 November and confirmed on 6 December.** Rule 1.1 establishes a cage before proceeding to phase two. A starting position that skips phase one already has a cage. The direction choice belongs at the common phase-two entry. Explicit references to 2.R1 and 2.F1 are a [potential improvement](../TASKS.md#potential-method-instruction-improvements). |
+| 3. Scope of "as much as possible" in 2.R1 and 2.F1 | 1.1 says "such a move". 2.R1 and 2.F1 do not repeat the restriction on attacked squares. From Ka1, Rh2 against Kg5, h2h4 would tighten more but loses the rook. | Both programs interpret the restriction as applying to the tightening and play h2h3. The full comparison found no difference. | **Declined.** The second use of “tighten” refers to the kind of move just described, which avoids a square Black's king attacks. |
+| 4. Unused general provisions | "How to follow the instructions" describes resuming after a manoeuvre and referrals to a numbered rule in a later phase. | All four Half-board manoeuvres end in mate. Its numbered rule referrals stay within the same phase. | **Declined.** Daniel kept the shared wording for readers who use more than one method. |
+| 5. "Start with the first phase" | It could be read as "Phase one". Read so, Phase zero is skipped for ever, and from `k7/8/K7/1R6/8/8/8/8 w - - 0 1` 1.1 plays b5b7, stalemate. Gemini reads it as Phase zero, the first phase listed. | Both programs start with Phase zero. Claude Code proposed "Start with phase zero" on 5 December. | **Adopted on 6 December.** The instructions now say “Start with phase zero.” The [candidate record](readiness-1.0.0-2026-12-06.md#reviewed-playing-instructions) verifies that the frozen selectors already start there. |
+
+**Finding 1, check on 6 December.** Codex checked the retained graph for runtime identity
+`443117dacc17f82e`. The square was defined and on the board in all 25,152
+decisions under 2.R6 and all 25,152 under 2.F6. It was also defined at
+all 808 decisions under 2.R7 and all 808 under 2.F7, where the king was
+already on the square. The
+[priority report](evidence/checks-for-all-three-methods-2026-12-05/priority-tightened-2026-12-06/skipped-condition-krk-half.json)
+also reports zero undefined conditions.
 
 **Three wording points decided Gemini's reading**, each quoted in its report:
 
@@ -122,19 +130,19 @@ Gemini's predictions, from reading only, all marked as predictions:
 
 ## Gemini's proposals for Daniel's decision
 
-Gemini offers these as wordings it predicts to be equivalent. None is
-adopted; each would need Daniel's decision and, where it changes the text a
-player follows, a check that no move changes.
+Gemini offers these as wordings it predicts to be equivalent. The table
+records Daniel's decisions as they are made. A change to the text a player
+follows would need a check that the same moves remain available.
 
 | Proposal | Note |
 | --- | --- |
-| Renumber the phases 1 to 3, or name Phase zero where the procedure says "the first phase". | The second form is Claude Code's proposal of 5 December. |
-| 2.R1 and 2.F1: "tighten as much as possible by such a move". | Makes finding 3 explicit, as in 1.1. |
-| 2.R7, 2.F7 and step 1 of the trap mates: "move it one square off that edge file (to file b or g)". | Replaces "inward" at these rules. |
-| Approach square: "step one square along that rank towards the centre (files d–e)". | Same target as the a–d/e–h rule; a presentation proposal like Claude Code's of 5 December. |
-| 0.1 and 0.2 step 1: "move the rook one square away from the kings' file". | Gemini argues the entry condition makes this equal to "file c or f". |
-| 1.1: "move the rook as close to Black's king's line as possible" in place of the smallest depth. | A teaching equivalent of the depth rule. |
-| A symmetric statement of the 2.R5 and 2.F5 condition as one picture. | Presentation. |
+| Renumber the phases 1 to 3, or name Phase zero where the procedure says "the first phase". | **Adopted the second option.** See finding 5. |
+| 2.R1 and 2.F1: "tighten as much as possible by such a move". | **Declined.** The existing wording carries the restriction through to the second use of “tighten”. See finding 3. |
+| 2.R7, 2.F7 and step 1 of the trap mates: "move it one square off that edge file (to file b or g)". | **Declined on 6 December.** The rule names the edge and the definition of *inward* points towards the board's interior. This gives one destination. On the retained Half-board graph for runtime identity `443117dacc17f82e`, Codex checked all 344 choices that use this branch. Each moves the rook one square off the specified edge along its existing rank or file. |
+| Approach square: "step one square along that rank towards the centre (files d–e)". | **Deferred with alternative wording.** Daniel preferred “towards the farther edge of the board”, which selects a direction even from the central files or ranks. Both versions of that alternative are in [potential method instruction improvements](../TASKS.md#potential-method-instruction-improvements). |
+| 0.1 and 0.2 step 1: "move the rook one square away from the kings' file". | **Declined.** The entry condition establishes that the rook is on the neighbouring file or rank. Step 1 gives the destination directly. Daniel decided to keep that wording and omit an extra note about the rook's starting square. |
+| 1.1: "move the rook as close to Black's king's line as possible" in place of the smallest depth. | **Declined.** Daniel kept the smallest-cage wording. Cage depth already identifies the closest safe separating line in each direction. The rule expressly allows either direction if both cages can be made. |
+| A symmetric statement of the 2.R5 and 2.F5 condition as one picture. | **Declined.** Gemini proposed a verbal mnemonic with bracketed rank and file alternatives. Daniel kept each playing rule self-contained in text, with the actual ranks and files named for that direction. |
 
 ## Time and tokens
 

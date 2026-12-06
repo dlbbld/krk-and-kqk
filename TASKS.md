@@ -19,9 +19,14 @@
 - [x] Distinguished the Quarter-board corner-start worked-example headings from the formal file and rank instructions in the PDF bookmarks.
 - Consider the placement of the Quarter-board first-reading skip link and whether the verification box should explain how the checker represents the board.
 
+## Potential method instruction improvements
+
+- [ ] In KRK Half-board, consider making the last sentence of [Select rank or file](docs/methods/krk-half-board-method.md#select-rank-or-file) name the first rule explicitly. Proposed wording is “Start checking at 2.R1 for rank play or 2.F1 for file play.”
+- [ ] Simplify step 2 of the KRK Half-board [king approach square definition](docs/methods/krk-half-board-method.md#king-approach). Proposed wording for rank play is “From that square, step one square along the rank towards the farther edge of the board.” Use “along the file” in file play.
+
 ## Deferred questions
 
-- Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include explaining when the approach square is defined, clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
+- Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
 
 - Before making a stronger recovery guarantee, check both-turn repetition over every compliant prefix, one cage-preserving king-approach error and its complete permitted suffix. Cage loss, repeated errors, a nonzero clock and axis switching are separate cases.
 - The introductory target wording (O3), two-by-two cage explanation (O7) and optional guarantee sentence (O9) remain proposals. See the [wording record](decisions/round-two-wording-followup.md).

@@ -118,7 +118,7 @@ the same White move and Black reply and found equal continuations.
 | Proposal | Scope and evidence |
 | --- | --- |
 | Say “Start with phase zero” in the general procedure. | Both implementations already do this. Claude left the meaning of “first phase” open as a wording issue. |
-| Explain that Black's king is next to the rook line when 2.R6 or 2.F6 is reached, or broaden the definition of the approach square. | The separate blind runs agree on legal play. Keeping the definition and adding the observation at the rule would preserve the stated domain of the definition. |
+| Explain that Black's king is next to the rook line when 2.R6 or 2.F6 is reached, or broaden the definition of the approach square. | Daniel declined this on 6 December. The definition gives the condition, and the square is defined whenever play reaches the rule. See the [decision and counts](gemini-krk-half-shared-2026-12-06.md#findings-on-the-playing-instructions). |
 | Clarify that a rule whose condition holds supplies a legal move, with no need to fall through on grounds of illegality. | The selector recorded no fall-through notes. Any new wording would need to make clear which conditions it covers. |
 | Add “If the kings share a rank” to 0.2. | Claude proposes making explicit the division between the two corner rules. |
 | State that no half cage exists when 1.1 is reapplied. | Claude's board argument concludes that the preceding Black reply cannot already have made a half cage. |
@@ -126,7 +126,7 @@ the same White move and Black reply and found equal continuations.
 | Teach the approach square as a knight's move across the rook line towards the centre, and illustrate the trap as a named pattern. | These are presentation proposals. The formal conditions remain the reference for the review. |
 
 The comparisons support the existing moves, priority and continuations.
-Daniel's decision on any new wording is pending.
+Decisions on the remaining wording proposals are pending.
 [Exact proposed text](evidence/claude-krk-half-shared-2026-12-05/third/comparison.md#3-proposed-changes-to-the-playing-instructions)
 
 ## Reproducibility
