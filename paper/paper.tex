@@ -15,6 +15,12 @@
 \usepackage{url}
 \usepackage[nocompress]{cite}
 \usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{bookmarksnumbered=true}
+\usepackage{etoolbox}
+% Give the unnumbered reference list a PDF bookmark like the other sections.
+\patchcmd{\thebibliography}{\section*{\refname}}
+  {\section*{\refname}\phantomsection\addcontentsline{toc}{section}{\refname}}
+  {}{\PackageError{paper}{Could not add the references bookmark}{}}
 
 \setlist{itemsep=2pt,topsep=4pt}
 \graphicspath{{figures/}}
@@ -848,6 +854,7 @@ instructions and the method books are licensed under CC BY 4.0
 artwork in the diagrams keeps its own licences.
 
 \section*{Use of AI assistance}
+\phantomsection\addcontentsline{toc}{section}{Use of AI assistance}
 
 This work used generative AI substantially. Codex (OpenAI) and Claude Code
 (Anthropic) assisted in developing the instructions under the author's
@@ -858,10 +865,8 @@ Both assistants contributed to the Lean formalisations and their checks.
 Grok (xAI) and Gemini (Google) were used as independent AI reviewers. The author decided every adopted rule and takes responsibility
 for the content. AI systems are not authors.
 
-\bibliographystyle{plain}
-\bibliography{references}
-
 \section*{Chess-piece artwork notice}\label{sec:artwork}
+\phantomsection\addcontentsline{toc}{section}{Chess-piece artwork notice}
 The diagrams use the method books' board drawings and Colin M.~L. Burnett's
 chess-piece artwork via python-chess~\cite{python-chess}, under the BSD licence below.
 
@@ -890,6 +895,9 @@ or business interruption) however caused and on any theory of liability,
 whether in contract, strict liability, or tort (including negligence or
 otherwise) arising in any way out of the use of this software, even if
 advised of the possibility of such damage.\par}
+
+\bibliographystyle{plain}
+\bibliography{references}
 
 \clearpage
 \appendix
