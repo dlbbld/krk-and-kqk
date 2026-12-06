@@ -56,6 +56,9 @@ the exchange folder, which is throwaway and may be cleared at any time.
 Review must cover every method included in the publication. Do not reuse a verdict
 from a different instruction version without documenting why it still applies.
 
+See the [pending 1.0.0 candidate report](decisions/readiness-1.0.0-2026-12-06.md)
+for the reviewed excerpts, file hashes and remaining evidence.
+
 ## Two independent AI reviews
 
 Use at least two other AI reviewers, separate from the assistant that develops
