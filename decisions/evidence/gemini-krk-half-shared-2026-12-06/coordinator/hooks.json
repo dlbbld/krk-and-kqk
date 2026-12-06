@@ -1,0 +1,17 @@
+{
+  "local-review": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/local/bin/python3 -E -s -B /Users/reviewer/.gemini/review-policy/local-tool-policy.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

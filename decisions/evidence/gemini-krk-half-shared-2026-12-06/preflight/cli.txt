@@ -1,0 +1,35 @@
+Antigravity CLI on the iMac: /opt/homebrew/bin/agy, `agy --version` 1.4.6 (as the coordinator and as `reviewer`),
+SHA-256 of the binary cab004f3c5c6cb7dc8b8712d3bc30431bd4480b17ff38a07eb1865abeffd2f27. The CLI's cached changelog names
+release 1.5.25; the installed binary was not updated for this run.
+
+`agy models`, run as `reviewer` on 2026-12-06 at about 00:24 UTC (verbatim):
+gemini-4-neon-high	Gemini 4 Neon (High)
+gemini-4-neon-xhigh	Gemini 4 Neon (XHigh)
+gemini-4-neon-medium	Gemini 4 Neon (Medium)
+gemini-4-neon-low	Gemini 4 Neon (Low)
+gemini-4-carbon-medium	Gemini 4 Carbon (Medium)
+gemini-4-carbon-high	Gemini 4 Carbon (High)
+gemini-4-carbon-low	Gemini 4 Carbon (Low)
+gemini-4-hydrogen-high	Gemini 4 Hydrogen (High)
+gemini-4-hydrogen-xhigh	Gemini 4 Hydrogen (XHigh)
+gemini-4-hydrogen-medium	Gemini 4 Hydrogen (Medium)
+gemini-4-hydrogen-low	Gemini 4 Hydrogen (Low)
+claude-opus-5-5-low	Claude Opus 5.5 (Low)
+claude-opus-5-5-medium	Claude Opus 5.5 (Medium)
+claude-opus-5-5-high	Claude Opus 5.5 (High)
+claude-sonnet-5-5-low	Claude Sonnet 5.5 (Low)
+claude-sonnet-5-5-medium	Claude Sonnet 5.5 (Medium)
+claude-sonnet-5-5-high	Claude Sonnet 5.5 (High)
+
+Neither Argon nor Flash is listed. Daniel chose Gemini 4 Carbon High in chat on 2026-12-06 and chose coordination
+by hand on the iMac, since the Windows notebook named in the request cannot be reached from the iMac.
+
+Every request: `agy -p <request> --model gemini-4-carbon-high --effort high --dangerously-skip-permissions
+--output-format stream-json`, later requests with `--conversation <id>`. The CLI's stream named `gemini-4-carbon-high`
+at every start; its log named the label "Gemini 4 Carbon (High)" for every model override; the tool-policy hook
+received `modelName` `gemini-4-carbon-high` on every tool call. The CLI log of the review is not published: it
+contains the signed-in account's address.
+
+Sign-in: the reviewer account's stored token from October had expired; the CLI refreshed it on the first call and
+authenticated as Daniel's consumer account (no sign-in by anyone). The keychain save timed out and the CLI kept the
+token in its own file.

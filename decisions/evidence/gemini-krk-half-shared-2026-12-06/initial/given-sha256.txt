@@ -1,0 +1,9 @@
+total 56
+drwxr-xr-x@ 5 reviewer  staff    160 Dec  6 01:35 .
+drwxr-xr-x@ 3 reviewer  staff     96 Dec  6 01:29 ..
+-rw-r--r--@ 1 reviewer  staff  12369 Dec  6 01:35 instructions.md
+-rw-r--r--@ 1 reviewer  staff   7700 Dec  6 01:35 prompt.md
+-rw-r--r--@ 1 reviewer  staff   3461 Dec  6 01:35 selector-interface.md
+2be3ea6db90f9e6a342ea10007eccb246f9ee9f3f362136bdb9950e810dc2e8c  instructions.md
+9228139db5c6099e72b69b8e52e18e322dfce044a1720c8975906388d0c484ee  prompt.md
+21d52e505e856f7938a3c9b76c5b059a7f01f4baa69d98e7fec711ab43087ddb  selector-interface.md

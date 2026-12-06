@@ -1,0 +1,63 @@
+{
+ "stage1": {
+  "model in the CLI stream": "gemini-4-carbon-high",
+  "conversation": [
+   "a93fc4ee-150c-4cbb-802c-8920a5213621"
+  ],
+  "request start": "2026-12-06T00:35:46Z",
+  "request end": "2026-12-06T01:14:26Z",
+  "frozen": "2026-12-06T01:14:54Z",
+  "input tokens": 299637,
+  "output tokens including thinking": 203822,
+  "thinking tokens": 127265,
+  "cache-read tokens": 7490253,
+  "result": {
+   "status": "SUCCESS",
+   "error": null,
+   "duration_seconds": 2316.975864,
+   "num_turns": 1
+  },
+  "tool calls": 51
+ },
+ "stage2": {
+  "model in the CLI stream": "gemini-4-carbon-high",
+  "conversation": [
+   "a93fc4ee-150c-4cbb-802c-8920a5213621"
+  ],
+  "request start": "2026-12-06T01:15:45Z",
+  "request end": "2026-12-06T01:19:13Z",
+  "frozen": "2026-12-06T01:19:24Z",
+  "input tokens": 41483,
+  "output tokens including thinking": 17156,
+  "thinking tokens": 7239,
+  "cache-read tokens": 2720670,
+  "result": {
+   "status": "SUCCESS",
+   "error": null,
+   "duration_seconds": 2604.05954,
+   "num_turns": 2
+  },
+  "tool calls": 13
+ },
+ "stage3": {
+  "model in the CLI stream": "gemini-4-carbon-high",
+  "conversation": [
+   "a93fc4ee-150c-4cbb-802c-8920a5213621"
+  ],
+  "request start": "2026-12-06T01:20:23Z",
+  "request end": "2026-12-06T01:25:32Z",
+  "frozen": "2026-12-06T01:25:55Z",
+  "input tokens": 71755,
+  "output tokens including thinking": 25024,
+  "thinking tokens": 12770,
+  "cache-read tokens": 4461614,
+  "result": {
+   "status": "ERROR",
+   "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 4h7m2s.",
+   "duration_seconds": 2982.482807,
+   "num_turns": 3
+  },
+  "tool calls": 19
+ },
+ "note": "Sums of the per-step usage the Antigravity CLI reports in its stream-json output. Output tokens include thinking tokens: input + output equals the CLI total."
+}

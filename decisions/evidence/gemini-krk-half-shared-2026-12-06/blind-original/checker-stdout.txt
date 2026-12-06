@@ -1,0 +1,59 @@
+{
+  "checker": "tools/review_checker.py",
+  "checker_sha256": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+  "selector": "in/selector.py",
+  "selector_sha256": "39572975d943811bf2881753f939285203262f2db7369f75c722ecc7f599d378",
+  "piece": "R",
+  "starts": 175168,
+  "starts that mate under every option and reply": 175168,
+  "maximum": 37,
+  "sum of longest lines": 3178180,
+  "mean": "18.143610705",
+  "a longest start": "8/8/8/8/8/1k6/8/K1R5 w - - 0 1",
+  "states (board with memory, White to move)": 313312,
+  "exploration complete": true,
+  "states not examined at the state limit": 0,
+  "findings recorded in findings.jsonl": 0,
+  "boards reached with White to move": 175168,
+  "starts affected, by failure": {
+    "instruction gap": 0,
+    "no move": 0,
+    "illegal move": 0,
+    "stalemate": 0,
+    "piece lost": 0,
+    "mate stated but not mate": 0,
+    "bad selector result": 0,
+    "cycle of board and memory": 0,
+    "third occurrence of a board": 0,
+    "longer than fifty moves": 0,
+    "exploration stopped at the state limit": 0,
+    "selector exception": 0
+  },
+  "starts affected, by audit finding": {
+    "game ends where a reply is required": 0,
+    "one-move rule with several moves": 0,
+    "inconsistent one-move declaration": 0,
+    "selector note": 0
+  },
+  "board history": {
+    "boards that can recur in the projection without memory": 2872,
+    "components": 248,
+    "white to move": {
+      "most occurrences on one line": 2,
+      "board": "8/8/8/8/8/2R5/k7/2K5 w - - 0 1",
+      "line to the first occurrence": "8/8/8/8/8/2R5/k7/2K5 w - - 0 1",
+      "memory at each occurrence (of the White node before it, for Black to move)": [
+        "None",
+        "('manoeuvre', '2.R5', 1)"
+      ]
+    },
+    "black to move": {
+      "most occurrences on one line": 1
+    },
+    "states from which a board can occur a third time": 0
+  },
+  "seconds": {
+    "walk": 27.1,
+    "total": 32.8
+  }
+}
