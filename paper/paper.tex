@@ -978,46 +978,42 @@ opposition.
 \subsection{KRK quarter-board}
 \label{app:game-quarter}
 \noindent\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}
-\gameboards{krk-quarter-board}{23.Ra6\#}
+\gameboards{krk-quarter-board}{19.Rh6\#}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.63\linewidth}\vspace{0pt}
 \centering\small\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}rlll@{}}
+\begin{tabular}{@{}rllp{0.64\linewidth}@{}}
 \toprule
 Move & White & Black & White's rule \\
 \midrule
-1 & Re2 & Ka5 & 3.1 Shrink \\
-2 & Ke1 & Ka4 & 3.3 Approach \\
-3 & Rd2 & Kb3 & 3.1 Shrink \\
-4 & Kd1 & Kc3 & 3.3 Approach \\
-5 & Kc1 & Kc4 & 3.4 King waiting move \\
-6 & Kc2 & Kb4 & 3.2(1) King to shrink target \\
-7 & Rd3 & \shortreply{Kb5} & 3.2(2) Shrink with rook \\
-8 & Rc3 & Kb4 & 3.1 Shrink \\
-9 & Kb2 & Kb5 & 3.4 King waiting move \\
-10 & Kb3 & Ka5 & 3.2(1) King to shrink target \\
-11 & Rc4 & Kb5 & 3.2(2) Shrink with rook \\
-12 & Kc3 & Kb6 & 3.4 King waiting move \\
-13 & Kb4 & Ka6 & 3.2(1) King to shrink target \\
-14 & Rc5 & Kb6 & 3.2(2) Shrink with rook \\
-15 & Kc4 & Kb7 & 3.4 King waiting move \\
-16 & Kb5 & Ka7 & 3.2(1) King to shrink target \\
-17 & Rc6 & Kb7 & 3.2(2) Shrink with rook \\
-18 & Kc5 & Ka8 & 3.4 King waiting move \\
-19 & Rb6 & Ka7 & 3.1 Shrink \\
-20 & Kc6 & Ka8 & 4.F4 Approach the king cage lock square \\
-21 & Kc7 & Ka7 & 4.F2 Build the target cage \\
-22 & Rc6 & Ka8 & 5.F2(1) Rook waiting move \\
-23 & Ra6\# &  & 5.F2(2) File mate \\
+1 & Rg2 & \shortreply{Kd3} & 1.4 Prepare the connection \\
+2 & Rc2 & \shortreply{Ke3} & 1.2 Connect with a valid quarter cage \\
+3 & Rd2 & Ke4 & 3.1 Shrink \\
+4 & Ke2 & Kf4 & 3.2(1) King to shrink target \\
+5 & Rd3 & Ke4 & 3.2(2) Shrink with rook \\
+6 & Kd2 & Ke5 & 3.4 King waiting move \\
+7 & Ke3 & Kf5 & 3.2(1) King to shrink target \\
+8 & Rd4 & \shortreply{Kg5} & 3.2(2) Shrink with rook \\
+9 & Rf4 & Kh5 & 3.1 Shrink \\
+10 & Kf3 & Kg5 & 3.3 Approach \\
+11 & Kg3 & \shortreply{Kh5} & 3.4 King waiting move \\
+12 & Rg4 & Kh6 & 3.1 Shrink \\
+13 & Kf4 & Kh5 & 4.F4 Approach the king cage lock square \\
+14 & Kf5 & Kh6 & 4.F4 Approach the king cage lock square \\
+15 & Rg5 & Kh7 & 4.F1 Approach or reach the rook cage lock square \\
+16 & Rg6 & Kh8 & 4.F1 Approach or reach the rook cage lock square \\
+17 & Kf6 & Kh7 & 4.F4 Approach the king cage lock square \\
+18 & Kf7 & Kh8 & 4.F2 Build the target cage \\
+19 & Rh6\# &  & 5.F1 Mate \\
 \bottomrule
 \end{tabular}
 \end{minipage}
 
 \smallskip\noindent
-White Kf1 and Rg2 against Black Ka6. The rook and the a8 corner define
-the cage. White plays 6.Kc2 to reach the shrink target and 7.Rd3 to
-complete the two-move shrink. Black replies 7...Kb5, and White shrinks
-the cage again at once with 8.Rc3 (rule 3.1).
+White starts without a cage. With 1.Rg2 the rook prepares to connect with
+the king, and 2.Rc2 connects while building a valid quarter cage. The two-move
+shrink at 7.Ke3 and 8.Rd4 is followed by a further shrink with 9.Rf4.
+Later 15.Rg5 and 16.Rg6 bring the rook to its cage lock square in two moves.
 
 \medskip
 \textbf{PGN for replay}
@@ -1031,14 +1027,12 @@ the cage again at once with 8.Rc3 (rule 3.1).
 [Black "?"]
 [Result "1-0"]
 [SetUp "1"]
-[FEN "8/8/k7/8/8/8/6R1/5K2 w - - 0 1"]
+[FEN "6R1/8/8/8/8/2k5/8/3K4 w - - 0 1"]
 
-1. Re2 Ka5 2. Ke1 Ka4 3. Rd2 Kb3 4. Kd1 Kc3 5. Kc1 Kc4 6. Kc2 { The king
-steps onto the shrink target. } 6... Kb4 7. Rd3 { The rook completes the
-shrink. } 7... Kb5 8. Rc3 { The rook shrinks the cage again. } 8... Kb4
-9. Kb2 Kb5 10. Kb3 Ka5 11. Rc4 Kb5 12. Kc3 Kb6 13. Kb4 Ka6 14. Rc5 Kb6
-15. Kc4 Kb7 16. Kb5 Ka7 17. Rc6 Kb7 18. Kc5 Ka8 19. Rb6 Ka7 20. Kc6 Ka8
-21. Kc7 Ka7 22. Rc6 Ka8 23. Ra6# 1-0
+1. Rg2 Kd3 2. Rc2 Ke3 3. Rd2 Ke4 4. Ke2 Kf4 5. Rd3 Ke4 6. Kd2 Ke5
+7. Ke3 Kf5 8. Rd4 Kg5 9. Rf4 Kh5 10. Kf3 Kg5 11. Kg3 Kh5 12. Rg4 Kh6
+13. Kf4 Kh5 14. Kf5 Kh6 15. Rg5 Kh7 16. Rg6 Kh8 17. Kf6 Kh7 18. Kf7 Kh8
+19. Rh6# 1-0
 \end{verbatim}
 }
 

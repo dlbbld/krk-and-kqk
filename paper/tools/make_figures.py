@@ -20,8 +20,8 @@ FIGURES = {
         'krk-half-board-overview-3': dict(pos='f6 b8 f8', turn='mate', control='rank'),
     },
     'krk-quarter-board': {
-        'krk-quarter-board-game-start': dict(pos='f1 g2 a6', corner='a8'),
-        'krk-quarter-board-game-mate': dict(pos='c7 a6 a8', turn='mate'),
+        'krk-quarter-board-game-start': dict(pos='d1 g8 c3'),
+        'krk-quarter-board-game-mate': dict(pos='f7 h6 h8', turn='mate'),
         'krk-quarter-board-overview-1': dict(pos='c5 d4 e2', corner='h1'),
         'krk-quarter-board-overview-2': dict(pos='d5 d4 e1', corner='h1', targets='e4 d3', moves='d5e4'),
         'krk-quarter-board-overview-3': dict(pos='e4 d4 e2', corner='h1', moves='d4d3'),
