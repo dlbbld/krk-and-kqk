@@ -1,13 +1,13 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `ae7b11dfe263ec61b8b229470fea807ce240c869` on
+Candidate commit `a8c6cbbbe2ed96fdd58307f33c24b831a13fb45f` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
 `eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73`,
-`f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb` and `bace6557`. The method-book PDFs sit
+`f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb`, `bace6557` and `ae7b11df`. The method-book PDFs sit
 beside their HTML editions. `3003ab73` corrected the remaining wrapped bookmark titles in the
 Quarter-board and Knight Follow print editions. `f2059860` names both
 two-move shrinks in the commentary of the Quarter-board game in Appendix D.
@@ -20,7 +20,9 @@ the PDF of reference [11] on Matej Guid's homepage, and extends the example
 games check to the three games of Appendix D. The chess-piece artwork notice now
 precedes the references, and the PDF bookmarks carry the section numbers and
 include the unnumbered parts. The appendix headings and bookmarks read
-"Appendix A" to "Appendix D". The verification-record link
+"Appendix A" to "Appendix D". Two related-work sentences now describe Bramer 1982 and
+Bratko 1978 as their originals state them; both were checked in Daniel's
+purchased copies. The verification-record link
 waits for the final verification run, and the arXiv source ZIP is built
 after it.
 
@@ -68,9 +70,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `4a14c407ce43f73cef346be36e0d50fab4d67b166d1a507fe04873e2ddd79f81` |
+| [Manuscript source](../paper/paper.tex) | `9fc39aad4dd166e0d50b3d982a7abb2fa4545dca03cdbf725be5d3121bdc531d` |
 | [Bibliography](../paper/references.bib) | `69ab0c545236e5d3cfb7cbcc118eb583eedacf23fcd864df241797997a5680bd` |
-| [Paper PDF](../paper/paper.pdf) | `2258598a13e780568a2357fbe4f93d6736a17f965ffff7a8dee5b61cb37e6cd7` |
+| [Paper PDF](../paper/paper.pdf) | `4cb7f4d28fe5fe7ce4cfbc575ff540d89644ff7f503c9f9c50c241b5404645b0` |
 | [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
 | [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
 | [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
