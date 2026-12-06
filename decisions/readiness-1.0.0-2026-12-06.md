@@ -1,15 +1,15 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `d68ccd2426601fec25a625190b8ef2e58b51d2c2` on
+Candidate commit `3003ab732619548502324c5ecfc4be2885c8b116` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
-`eb8e54a2`, `d67126a8`, `15be6b06` and `fe823ac1`. The method-book PDFs
-sit beside their HTML editions. This revision corrects the PDF bookmark titles
-and distinguishes the Quarter-board worked-example headings. The paper and
-its arXiv source ZIP still match the candidate.
+`eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1` and `d68ccd24`. The
+method-book PDFs sit beside their HTML editions. This revision corrects the
+remaining wrapped bookmark titles in the Quarter-board and Knight Follow print
+editions. The paper and its arXiv source ZIP still match the candidate.
 
 ## Reviewed playing instructions
 
@@ -59,8 +59,8 @@ These SHA-256 hashes are of the bytes stored in Git.
 | [Bibliography](../paper/references.bib) | `26b46521041cc67bdab8abca54db01bf7588970ace0c145cbd0085fa34dc9517` |
 | [Paper PDF](../paper/paper.pdf) | `eaf9f130e161318f3b75478551e65450baad96664245a77dbfb21401efffbbdf` |
 | [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
-| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `68c26b3420b4e756db8329a707ecac6abe27261710acb1825776e4430546ea90` |
-| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `9703d7b50c96e209836edeb447c473df7dbe53a8e9d97a8eb4189da6c2ff360c` |
+| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
+| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
 
 The Windows print builds used the books' A4 styles. They show version 1.0.0
 and 6 December 2026, and their internal contents links resolve. Each first
@@ -71,7 +71,18 @@ builds with Tectonic and with pdfLaTeX and BibTeX. Both builds contain the
 three instruction appendices and the three complete game scores.
 The book PDF outline check found 69 doubled titles and three book title
 spacing errors. Correcting the titles preserved the outline hierarchy,
-page and named destinations, and accessibility tags.
+page and named destinations, and accessibility tags. That check recognised
+only titles written twice in full. The check now requires every title to
+equal a heading of the book's HTML edition. It found nine more titles, five in
+Quarter-board and four in Knight Follow, where a wrapped heading was repeated
+from its first printed line or lost the space at the wrap. Their correction
+changed only those titles. The page text, outline levels, destination pages,
+named destinations and accessibility tags stayed the same, and the original
+bytes remain unchanged before the appended update. Every bookmark title in
+the three print editions now equals a heading of its HTML edition. `qpdf
+--check` reports one warning for each corrected file, a missing cross-reference
+entry for the update's own cross-reference stream, which qpdf describes as
+handled correctly by most applications.
 
 The local arXiv test ZIP contains 20 files from the candidate commit:
 `paper.tex`, `references.bib`, three generated appendices and fifteen figure
@@ -126,8 +137,7 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 
 ## Remaining decisions and evidence
 
-The local Zenodo archive preflight was assembled from the candidate commit
-above. It contains 578 files and is 4,627,022 bytes. Its SHA-256 is
+The local Zenodo archive preflight was assembled from `d68ccd24`. It contains 578 files and is 4,627,022 bytes. Its SHA-256 is
 `b43ad83f2b9bd71e793bcf58469a77c3a765492f4a3e410c0b3c9a7d6f4e9a37`.
 It includes the paper, all six method-book files, playing instructions,
 PGNs, code, proofs and the six independent review records. The three initial
@@ -137,7 +147,9 @@ recorded checker hashes. A clean extraction matched the file manifest,
 including the paper PDF and both formats of all three books. The unpacked TeX
 compiled to 32 pages with pdfLaTeX and BibTeX. The Rust source matches the
 previous archive preflight, which passed the compile-only check. The deposit
-package still needs its final release tag and verification record.
+package still needs its final release tag and verification record. Since
+`d68ccd24`, only the Quarter-board and Knight Follow print editions have
+changed; repeat the preflight on the final tag.
 
 | Area | Status for this candidate |
 | --- | --- |
