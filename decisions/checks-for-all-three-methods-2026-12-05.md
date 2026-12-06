@@ -83,6 +83,16 @@ preparations, 168 rank mates, 168 file mates). All 191 Python tests pass.
 The [reports](evidence/checks-for-all-three-methods-2026-12-05/priority-tightened-2026-12-06/)
 are in the evidence folder.
 
+Codex audited `30fa41dc59a64652d5b91e974c4afe7762135c35` on 6 December
+against runtime identity `443117dacc17f82e`. All 13 focused tests passed.
+I reran the checker on the three retained graphs after verifying their
+SHA-256 values. All three JSON reports matched the committed reports.
+The previous checker accepted the swapped mate title under both calling
+rules on all eight board symmetries. The revised checker accepted the
+correct title and rejected the swapped one in every case. It also rejected
+an undefined earlier condition and an invented step alongside a valid
+continuation. The three audit findings are closed.
+
 ## Not examined
 
 The Notes of the method documents make claims such as "2.3 is played at most
