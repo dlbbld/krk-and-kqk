@@ -1,14 +1,15 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `240ae0c2987a2255fe071a3d5d63ba187b2d2d32` on
+Candidate commit `d68ccd2426601fec25a625190b8ef2e58b51d2c2` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
-`eb8e54a2`, `d67126a8` and `15be6b06`. The method-book PDFs now sit beside
-their HTML editions. All three PDFs retain their verified bytes. The paper
-and its arXiv source ZIP still match the candidate.
+`eb8e54a2`, `d67126a8`, `15be6b06` and `fe823ac1`. The method-book PDFs
+sit beside their HTML editions. This revision corrects the PDF bookmark titles
+and distinguishes the Quarter-board worked-example headings. The paper and
+its arXiv source ZIP still match the candidate.
 
 ## Reviewed playing instructions
 
@@ -57,9 +58,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 | [Manuscript source](../paper/paper.tex) | `5a1b7bdb3a36eac07fa0fc8b643207cceaaaad80679bfc4443a0be238874cb9e` |
 | [Bibliography](../paper/references.bib) | `26b46521041cc67bdab8abca54db01bf7588970ace0c145cbd0085fa34dc9517` |
 | [Paper PDF](../paper/paper.pdf) | `eaf9f130e161318f3b75478551e65450baad96664245a77dbfb21401efffbbdf` |
-| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `8bedb588b630bf1548bd6ded60203a62f813f885e8b51e6297ecdd7f82896d19` |
-| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `89b9b0f60aa540703884b18eaea4a84947487d632e1a498da5cce9bc1bd3d645` |
-| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `2e7423cf297f4206d792aab2e10564f7436bcb956863aa262b776f17c031bfff` |
+| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
+| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `68c26b3420b4e756db8329a707ecac6abe27261710acb1825776e4430546ea90` |
+| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `9703d7b50c96e209836edeb447c473df7dbe53a8e9d97a8eb4189da6c2ff360c` |
 
 The Windows print builds used the books' A4 styles. They show version 1.0.0
 and 6 December 2026, and their internal contents links resolve. Each first
@@ -68,6 +69,9 @@ full CC BY 4.0 notice and artwork credits at the back. Their
 versioned repository links require a live check after tagging. The paper
 builds with Tectonic and with pdfLaTeX and BibTeX. Both builds contain the
 three instruction appendices and the three complete game scores.
+The book PDF outline check found 69 doubled titles and three book title
+spacing errors. Correcting the titles preserved the outline hierarchy,
+page and named destinations, and accessibility tags.
 
 The local arXiv test ZIP contains 20 files from the candidate commit:
 `paper.tex`, `references.bib`, three generated appendices and fifteen figure
@@ -111,9 +115,10 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
   confirms authors, year, volume and pages. The remaining reference checks
   stay open.
 - Daniel made the repository public on 6 December. The unauthenticated
-  GitHub API lists the three HTML editions and three PDFs. Each PDF
-  downloaded anonymously from branch commit `e099b832` matches the candidate
-  byte for byte. The signed-out checks for the `1.0.0` tag follow tagging.
+  GitHub API lists the three HTML editions and three PDFs. The earlier print
+  editions downloaded anonymously from branch commit `e099b832` matched
+  their candidate files byte for byte. The corrected print editions need the
+  signed-out check at the `1.0.0` tag.
   Reference [1] gives `10.5281/zenodo.24607246`. Both the DOI resolver and
   the public DataCite registry returned HTTP 404. Confirm the reservation
   on the 1.0.0 draft record in Zenodo. Zenodo
@@ -121,19 +126,18 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 
 ## Remaining decisions and evidence
 
-The local Zenodo archive preflight was assembled from commit
-`24ad71314f8dd1e59a2988012b890b18d993b88e`. It contains 577 files and is
-4,620,096 bytes. Its SHA-256 is
-`4cfad3db34cf8cb461ad47582493d6c625020d4539c4ed8d95df17260683f246`.
+The local Zenodo archive preflight was assembled from the candidate commit
+above. It contains 578 files and is 4,627,022 bytes. Its SHA-256 is
+`b43ad83f2b9bd71e793bcf58469a77c3a765492f4a3e410c0b3c9a7d6f4e9a37`.
 It includes the paper, all six method-book files, playing instructions,
 PGNs, code, proofs and the six independent review records. The three initial
 inputs for each review match the packet manifest. The six frozen selectors
 match their paired-result hashes, and the archived checker copies match the
 recorded checker hashes. A clean extraction matched the file manifest,
 including the paper PDF and both formats of all three books. The unpacked TeX
-compiled to 32 pages with pdfLaTeX and BibTeX, and the Rust source passed
-the compile-only check. The deposit package still needs its final release
-tag and verification record.
+compiled to 32 pages with pdfLaTeX and BibTeX. The Rust source matches the
+previous archive preflight, which passed the compile-only check. The deposit
+package still needs its final release tag and verification record.
 
 | Area | Status for this candidate |
 | --- | --- |
