@@ -109,6 +109,32 @@ class RulePriority(unittest.TestCase):
         self.assertEqual(self.run_check("krk-quarter", (near, "1.1(1) Rank mate", ["-"]))[0], 1)
         self.assertEqual(self.run_check("krk-quarter", (far, "2.1(1) Prepare rook waiting move", ["a1b1"]))[0], 1)
 
+    def test_the_direction_of_the_direct_rare_corner_mate(self):
+        shared_file = "8/8/8/8/8/K7/2R5/k7 w - - 0 1"   # A: kings on the a-file, 1.Rc1 is a rank mate
+        shared_rank = "8/8/8/8/8/7R/8/k1K5 w - - 0 1"   # B: kings on rank 1, 1.Ra3 is a file mate
+        self.assertEqual(self.run_check("krk-quarter", (shared_file, "1.1(1) Rank mate", ["-"]))[0], 0)
+        self.assertEqual(self.run_check("krk-quarter", (shared_file, "1.1(1) File mate", ["-"]))[0], 1)
+        self.assertEqual(self.run_check("krk-quarter", (shared_rank, "2.1(1) File mate", ["-"]))[0], 0)
+        self.assertEqual(self.run_check("krk-quarter", (shared_rank, "2.1(1) Rank mate", ["-"]))[0], 1)
+
+    def test_an_earlier_condition_that_cannot_be_evaluated_fails(self):
+        # Black's king is three ranks from the rook, so the king target square of
+        # 2.R6, the rule before 2.R7, is not defined.
+        fen = "8/4k3/8/8/7R/8/4K3/8 w - - 0 1"
+        code, report = self.run_check("krk-half", (fen, "2.R7 Rook waiting move", ["e7e6"]))
+        self.assertEqual(code, 1)
+        self.assertEqual(report["passed-over true conditions"], {})
+        self.assertEqual(report["undefined conditions"], {"FR5 condition undefined while FR6 was used": 1})
+
+    def test_an_unknown_label_fails_and_a_continuation_step_passes(self):
+        fen = "8/8/8/k7/7R/2K5/8/8 w - - 0 1"
+        code, report = self.run_check("krk-half", (fen, "2.R9 Invented rule", ["a5a6"]))
+        self.assertEqual((code, report["unknown rule labels"]), (1, {"2.R9 Invented rule": 1}))
+        code, report = self.run_check("kqk-knight-follow", (fen, "3.2(1) Invented step", ["a5a6"]))
+        self.assertEqual(code, 1)
+        code, report = self.run_check("krk-half", (fen, "2.R5(1) Rook waiting move", ["a5a6"]))
+        self.assertEqual((code, report["continuation steps, not scanned"]), (0, {"2.R5(1)": 1}))
+
 
 if __name__ == "__main__":
     unittest.main()

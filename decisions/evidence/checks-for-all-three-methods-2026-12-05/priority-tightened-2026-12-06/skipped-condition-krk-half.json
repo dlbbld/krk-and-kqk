@@ -1,0 +1,49 @@
+{
+ "method": "krk-half",
+ "decisions": 254960,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B2: own condition True": 2504,
+  "B3: own condition True": 2072,
+  "FF2: own condition True": 6180,
+  "FF3: own condition True": 8848,
+  "FF4: own condition True": 1004,
+  "FF5: own condition True": 25152,
+  "FF7: own condition True": 440,
+  "FR2: own condition True": 6180,
+  "FR3: own condition True": 8848,
+  "FR4: own condition True": 1004,
+  "FR5: own condition True": 25152,
+  "FR7: own condition True": 440,
+  "Z2.1: own condition True": 28
+ },
+ "passed-over evaluations per rule": {
+  "B2": 2404,
+  "B3": 332,
+  "FF2": 36252,
+  "FF3": 27404,
+  "FF4": 26400,
+  "FF5": 808,
+  "FF7": 25960,
+  "FR2": 36252,
+  "FR3": 27404,
+  "FR4": 26400,
+  "FR5": 808,
+  "FR7": 25960,
+  "Z2.1": 28
+ },
+ "rare corner start mate, branch and direction": {},
+ "unknown rule labels": {},
+ "continuation steps, not scanned": {
+  "0.1(2)": 28,
+  "0.1(3)": 24,
+  "0.2(2)": 28,
+  "0.2(3)": 24,
+  "2.F5(1)": 120,
+  "2.F5(2)": 40,
+  "2.R5(1)": 120,
+  "2.R5(2)": 40
+ },
+ "examples": {}
+}

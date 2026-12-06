@@ -11,6 +11,11 @@ document. A true fact, or an earlier rule with no condition at all, is a
 finding. Rules whose condition already states the move ("if the rook can
 move ...") are not checked here: their condition is false when no move exists.
 
+The check also fails when an earlier condition cannot be evaluated, when a
+label is neither a scanned rule nor a known later step of a manoeuvre, and,
+in the quarter-board rare corner start mate, when the first move's title does
+not match the branch and direction the written text prescribes.
+
 Usage: skipped_condition_check.py METHOD graph.tsv
 """
 
@@ -160,6 +165,15 @@ def corner_mate_manoeuvre(wk, p, bk):
     return abs(p[axis] - wk[axis]) <= 1
 
 
+def corner_mate_first_step(wk, p, bk):
+    """The title of the first move of the rare corner start mate: the
+    preparation of the manoeuvre, or the direct mate, which is a rank mate when
+    the kings share a file (A) and a file mate when they share a rank (B)."""
+    if corner_mate_manoeuvre(wk, p, bk):
+        return "Prepare rook waiting move"
+    return "Rank mate" if wk[0] == bk[0] else "File mate"
+
+
 def krk_fr4(wk, p, bk, group):
     """FR4: the kings share a file with one square between them. FF4: rank."""
     if group == "FR":
@@ -284,6 +298,14 @@ METHODS = {
     },
 }
 
+# The later moves of a manoeuvre continue a rule chosen earlier; no rule is
+# scanned for them. Any other label that belongs to no scan group is a finding.
+CONTINUATION_STEPS = {
+    "krk-half": {"0.1(2)", "0.1(3)", "0.2(2)", "0.2(3)", "2.R5(1)", "2.R5(2)", "2.F5(1)", "2.F5(2)"},
+    "krk-quarter": {"1.1(2)", "1.1(3)", "2.1(2)", "2.1(3)", "3.2(2)", "5.R2(2)", "5.F2(2)"},
+    "kqk-knight-follow": set(),
+}
+
 # Which group a label belongs to, and the mirrored file groups.
 MIRROR = {"FF": "FR"}
 
@@ -303,6 +325,7 @@ def group_of(method, rule):
 def main():
     method, path = sys.argv[1], sys.argv[2]
     fens, chosen, titles = {}, collections.defaultdict(set), collections.defaultdict(set)
+    unknown, continuations = collections.Counter(), collections.Counter()
     with open(path) as fh:
         for line in fh:
             f = line.rstrip("\n").split("\t")
@@ -311,6 +334,15 @@ def main():
             elif f[0] == "edge":
                 chosen[f[1]].add(legacy(method, f[6].split()[0]))
                 titles[f[1]].add(f[6])
+    for node, labels in titles.items():
+        for label in labels:
+            number = label.split()[0]
+            if group_of(method, legacy(method, number))[0] is not None:
+                continue
+            if number in CONTINUATION_STEPS[method]:
+                continuations[number] += 1
+            else:
+                unknown[label] += 1
 
     stats = collections.Counter()
     findings = collections.defaultdict(list)
@@ -354,12 +386,13 @@ def main():
                 number, title = label.split(" ", 1)
                 if number not in ("1.1(1)", "2.1(1)"):
                     continue
-                manoeuvre = corner_mate_manoeuvre(*parse(fens[node]))
-                expected = "Prepare rook waiting move" if manoeuvre else ("Rank mate", "File mate")
-                agrees = title == expected or title in expected and not manoeuvre
+                # Since 2026-12-06 (Codex's audit) the direct mate must also
+                # carry its direction: rank mate in A, file mate in B.
+                expected = corner_mate_first_step(*parse(fens[node]))
+                agrees = title == expected
                 branch[("agrees: " if agrees else "DIFFERS: ") + title] += 1
                 if not agrees:
-                    counts["rare corner start mate: wrong branch"] += 1
+                    counts["rare corner start mate: wrong branch or direction"] += 1
                     findings["rare corner start mate"].append((fens[node], label))
     report = {
         "method": method,
@@ -368,12 +401,16 @@ def main():
         "undefined conditions": dict(undefined),
         "positive control (a rule's own condition where it is chosen)": dict(sorted(control.items())),
         "passed-over evaluations per rule": dict(sorted(evaluated.items())),
-        "rare corner start mate, branch by the rook's line": dict(sorted(branch.items())),
+        "rare corner start mate, branch and direction": dict(sorted(branch.items())),
+        "unknown rule labels": dict(sorted(unknown.items())),
+        "continuation steps, not scanned": dict(sorted(continuations.items())),
         "examples": dict(findings),
     }
     print(json.dumps(report, indent=1))
     bad_control = any(" own condition False" in k or " own condition None" in k for k in control)
-    return 1 if counts or bad_control else 0
+    # Since 2026-12-06 (Codex's audit) an earlier condition the check cannot
+    # evaluate, or a label that is no rule or step it knows, fails the check.
+    return 1 if counts or bad_control or undefined or unknown else 0
 
 
 if __name__ == "__main__":

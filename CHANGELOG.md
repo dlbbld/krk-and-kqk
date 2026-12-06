@@ -33,7 +33,10 @@ guarantees under the stated starting conditions.
   checks, 180 Python tests and the Lean build pass. The
   [record](decisions/checks-for-all-three-methods-2026-12-05.md) has the
   results. See the [Codex audit](decisions/codex-verification-checker-audit-2026-12-06.md)
-  for the recheck and the priority check's scope.
+  for the recheck and the priority check's scope. On 6 December the priority check was
+  tightened to reject a wrongly directed rare corner mate, an earlier
+  condition it cannot evaluate and an unknown rule label; the results on the
+  verified graphs are unchanged.
 - KRK half-board instruction-model pairing, 2026-12-05: Daniel decided that a
   general check which one method has, the other methods have too. KRK
   half-board now has a model written from its instruction document and a

@@ -102,6 +102,11 @@ Their SHA-256 values include both header lines and use LF.
   checks supply complementary coverage. The priority checker alone
   tests the factual conditions in its configured scan groups.
 
+On 6 December Claude Code tightened the check on the direction of the direct
+rare corner mate, on undefined earlier conditions and on unknown labels. See
+[the follow-up](checks-for-all-three-methods-2026-12-05.md#rule-priority-tightened-6-december).
+Move availability stays with the model pairings.
+
 The audits and repairs are accounted for. The current evidence supports
 the coverage rows and the quarter-board witness. The priority checker's
 limits affect what a standalone pass establishes on altered inputs.

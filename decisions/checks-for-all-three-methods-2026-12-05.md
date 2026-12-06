@@ -59,6 +59,30 @@ mating checks, the quarter-board book tests and the Lean witness on
 5 December. The [audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md)
 give the results and the standalone priority check's limits.
 
+## Rule priority tightened, 6 December
+
+[Codex's audit](codex-verification-checker-audit-2026-12-06.md#limits-found-in-the-priority-checker)
+found that the rule-priority check alone accepted three kinds of faulty
+input. Daniel had them closed before the release. The check now fails when:
+
+- the first move of the quarter-board rare corner start mate is a direct
+  mate with the wrong direction in its title: the text prescribes **Rank
+  mate** when the kings share a file (A) and **File mate** when they share a
+  rank (B);
+- an earlier rule's condition cannot be evaluated;
+- a label is neither a scanned rule nor one of the later steps of a
+  manoeuvre, which the check lists by name and does not scan.
+
+Move-availability conditions stay with the model pairings, as before.
+Three new rejection tests feed each faulty input; the check before this
+change accepted all three. On the three graph exports of the 5 December
+verification, byte for byte the files Codex audited, the results are
+unchanged: no skipped rule, no undefined condition, no unknown label, and
+all 432 rare corner starts carry the prescribed branch and direction (96
+preparations, 168 rank mates, 168 file mates). All 191 Python tests pass.
+The [reports](evidence/checks-for-all-three-methods-2026-12-05/priority-tightened-2026-12-06/)
+are in the evidence folder.
+
 ## Not examined
 
 The Notes of the method documents make claims such as "2.3 is played at most
