@@ -1,17 +1,18 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `f2059860fb59b9d372201a832c0dee0a696faa77` on
+Candidate commit `9dc695daa04c247f84ff3cbcfd136a615182e9ac` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
-`eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24` and `3003ab73`.
-The method-book PDFs sit beside their HTML editions. `3003ab73` corrected the
-remaining wrapped bookmark titles in the Quarter-board and Knight Follow print
-editions. This revision names both two-move shrinks in the commentary of the
-Quarter-board game in Appendix D. The arXiv source ZIP below was rebuilt from
-the candidate.
+`eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73` and
+`f2059860`. The method-book PDFs sit beside their HTML editions. `3003ab73`
+corrected the remaining wrapped bookmark titles in the Quarter-board and
+Knight Follow print editions. `f2059860` names both two-move shrinks in the
+commentary of the Quarter-board game in Appendix D. This revision gives
+reference [1] the title of its Zenodo record. A pre-release review of the
+paper follows; the arXiv source ZIP is built again after it.
 
 ## Reviewed playing instructions
 
@@ -58,8 +59,8 @@ These SHA-256 hashes are of the bytes stored in Git.
 | File | SHA-256 |
 | --- | --- |
 | [Manuscript source](../paper/paper.tex) | `5aef364908e8affd1e3fe88904eb857c3f097442faa9944231425a13cb014bbb` |
-| [Bibliography](../paper/references.bib) | `26b46521041cc67bdab8abca54db01bf7588970ace0c145cbd0085fa34dc9517` |
-| [Paper PDF](../paper/paper.pdf) | `310e145a28ec48ac2d3aefd0f2c4d616bf05f5b4ad7df17964ebe6fd688dab49` |
+| [Bibliography](../paper/references.bib) | `4f353d28318171246fa7a047a37088cac057c60796217df39757524be76f0614` |
+| [Paper PDF](../paper/paper.pdf) | `a825e9ca8c8eb9da0f085c9686ec4743280e64c360b3ccf7a858c03e0bad6a8f` |
 | [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
 | [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
 | [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
@@ -86,13 +87,11 @@ the three print editions now equals a heading of its HTML edition. `qpdf
 entry for the update's own cross-reference stream, which qpdf describes as
 handled correctly by most applications.
 
-The local arXiv test ZIP contains 20 files from the candidate commit:
-`paper.tex`, `references.bib`, three generated appendices and fifteen figure
-PDFs. Its SHA-256 is
-`b21feff5dede479b6a9679f372be93d60eaa1a0d524e51d0e275618842d65c18`. It was
-written with Python's `zipfile` module, entries in the order above and each
-group sorted by name, all with the timestamp 6 December 2026 00:00 and
-permissions 644.
+The arXiv test ZIP is built from the final candidate after the pre-release
+review of the paper. The last test, at `f2059860`, held 20 files: `paper.tex`,
+`references.bib`, three generated appendices and fifteen figure PDFs, written
+with Python's `zipfile` module in that order, each group sorted by name, all
+with the timestamp 6 December 2026 00:00 and permissions 644.
 The ZIP was extracted to an empty directory and built with pdfLaTeX and
 BibTeX, producing a 32-page A4 PDF with all citations and cross-references
 resolved. The [release procedure](../RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv)
@@ -135,10 +134,15 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
   editions downloaded anonymously from branch commit `e099b832` matched
   their candidate files byte for byte. The corrected print editions need the
   signed-out check at the `1.0.0` tag.
-  Reference [1] gives `10.5281/zenodo.24607246`. Both the DOI resolver and
-  the public DataCite registry returned HTTP 404. Confirm the reservation
-  on the 1.0.0 draft record in Zenodo. Zenodo
-  [registers a reserved DOI when the record is published](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/).
+  Reference [1] gives `10.5281/zenodo.24607246`. On 6 December Daniel showed
+  the unpublished Zenodo draft upload 24607246, version 1.0.0, resource type
+  Software, with no files and this reserved DOI. It is his only upload. He
+  retitled it “Human-Readable Mating Procedures for KRK and KQK: Reference
+  Implementation and Verification Artifacts”, the title reference [1] now
+  cites. The DOI resolves only after the record is published, as Zenodo
+  [registers a reserved DOI on publication](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/).
+  Before publishing it, set its publication date, now 27 November 2026, to
+  the release day and add a description.
 
 ## Remaining decisions and evidence
 
@@ -154,7 +158,7 @@ compiled to 32 pages with pdfLaTeX and BibTeX. The Rust source matches the
 previous archive preflight, which passed the compile-only check. The deposit
 package still needs its final release tag and verification record. Since
 `d68ccd24`, the Quarter-board and Knight Follow print editions, the paper
-source and the paper PDF have changed; repeat the preflight on the final tag.
+source, its bibliography and the paper PDF have changed; repeat the preflight on the final tag.
 
 | Area | Status for this candidate |
 | --- | --- |
@@ -164,7 +168,7 @@ source and the paper PDF have changed; repeat the preflight on the final tag.
 | Simplification and instruction clarity | The starting-phase wording is resolved. The remaining proposals still need a disposition. |
 | Mutual audit of the verification checks | Recorded in the [Codex audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md). The earlier audit findings on duplicate starts and altered Notes were fixed and rechecked. The report gives the limits of the standalone priority check and the results on the retained graphs. |
 | Technical verification | Pending the final candidate run. The [whole-method run](whole-method-verification-2026-12-05.md) used the same runtime files. The [subsequent checks](checks-for-all-three-methods-2026-12-05.md) cover the later Lean witness and build configuration. The [note claims run](note-claims-2026-12-05.md) covers the additional checks. On Windows, `cargo fmt --all -- --check` and `cargo check --offline --locked --all-targets` passed. `cargo test --offline --locked --all-targets` could not link the test executables because `link.exe` is unavailable. |
-| Authorship and publication package | Pending final reference checks, archive checks against the final tag, and confirmation of the version-specific DOI. The archive inventory and preflight builds are recorded above. The author details and AI-assistance statement are in the manuscript. |
+| Authorship and publication package | Pending final reference checks and archive checks against the final tag. The version-specific DOI is reserved on the Zenodo draft. The archive inventory and preflight builds are recorded above. The author details and AI-assistance statement are in the manuscript. |
 
 Daniel's readiness decision for the identified candidate is pending. The
 [publication checklist](../publication-readiness.md) governs tagging and
