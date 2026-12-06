@@ -92,8 +92,8 @@ release. The links resolve once the tag is pushed;
 [the release procedure](../RELEASING.md#publish) has the check. The results
 table prints runtime source identity `443117dacc17f82e`: a build of `c142babe`
 gives all three rows at that identity, as does the
-[verification record of 5 December](../decisions/whole-method-verification-2026-12-05.md)
-at `d1ed7c9a`. Recompile after
+[verification record of 6 December](../decisions/whole-method-verification-2026-12-06.md)
+at `0bc5bba0`. Recompile after
 changing the manuscript or regenerating the appendices.
 
 For the archive, use the exact PDF from the tag. For arXiv, supply the LaTeX

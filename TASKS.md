@@ -2,7 +2,6 @@
 
 ## Article candidate
 
-- [ ] Repeat whole-method verification on the final committed sources. Identify the source, checker and result record for every row in the paper. Check the mating bounds, both-turn repetition and agreement with the instructions. Follow the [publication gate](publication-readiness.md). The [run of 2026-12-05](decisions/whole-method-verification-2026-12-05.md) on commit `d1ed7c9a` passed. Before the release, repeat it on the final commit or show that no runtime source and no method document changed since.
 - [ ] Assemble and test the Zenodo archive from the final tag. Record the final version tag and its exact commit. Before publishing the record, set its publication date to the release day and add a description. The DOI `10.5281/zenodo.24607246` is reserved on the draft, which carries the title cited in reference [1]. See the [publication plan](docs/authorship-and-publication.md#zenodo).
 - [ ] After cutting the checked release, confirm the arXiv category, complete endorsement if requested, and inspect the submission preview. See the [submission steps](RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv).
 
