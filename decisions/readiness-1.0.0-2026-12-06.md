@@ -82,10 +82,14 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 ## Claim and availability checks
 
 - The result table matches the [5 December whole-method run](whole-method-verification-2026-12-05.md).
-  A source comparison shows no change under `src/` since that run. The
-  change to the instruction excerpts names the already checked starting
-  phase in each method. The later Lean build
-  verified the addition of the 36-move quarter-board kernel witness.
+  All 17 runtime files are byte-identical to the run at `d1ed7c9a`. The
+  runtime digest is `443117dacc17f82e`. The change to the instruction
+  excerpts names the already checked starting phase in each method. All
+  Lean build inputs match `41da5faa`, which verified the 36-move quarter-board
+  kernel witness. The retained graphs independently give the paper's root
+  counts, state counts, maxima and rounded means. The three method-book
+  graph checks against those exports each reported zero differences.
+  The Windows format and compile-only checks passed.
 - The candidate includes Daniel's 19-move quarter-board example from
   `6R1/8/8/8/8/2k5/8/3K4 w - - 0 1`, ending `19. Rh6#`. All White moves
   follow the controller graph for `443117dacc17f82e`. The four marked Black
@@ -99,11 +103,20 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
   [Marić, Janičić and Maliković](https://link.springer.com/chapter/10.1007/978-3-319-21401-6_17)
   and [Guid and colleagues](https://link.springer.com/chapter/10.1007/978-3-642-12993-3_18).
   The [Oxford proceedings](https://www.cs.ox.ac.uk/techreports/oucl/RR-05-02.pdf)
-  contain Hurd's paper. The remaining reference checks stay open.
-- `gh repo view` confirms that the repository is private. The paper cites
-  release-tag links, so reader access requires a publication decision and
-  a signed-out link check. Reference [1] gives `10.5281/zenodo.24607246`.
-  Confirm it on the 1.0.0 draft record in Zenodo. Zenodo
+  contain Hurd's paper. The original [Huberman report](https://ftpmirror.your.org/pub/misc/bitsavers/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/PDF/1968/CS-TR-68-106.pdf#page=2),
+  [Bramer thesis](https://oro.open.ac.uk/56945/1/479863.pdf#page=2),
+  [Bramer conference paper](https://people.csail.mit.edu/brooks/idocs/IJCAI79vol1.pdf#page=92)
+  and [Zuidema report](https://ir.cwi.nl/pub/9479/9479D.pdf) confirm their
+  bibliographic details. The [publisher record for Sadikov and Bratko](https://link.springer.com/article/10.1007/s10994-006-6747-7)
+  confirms authors, year, volume and pages. The remaining reference checks
+  stay open.
+- Daniel made the repository public on 6 December. The unauthenticated
+  GitHub API lists the three HTML editions and three PDFs. Each PDF
+  downloaded anonymously from branch commit `e099b832` matches the candidate
+  byte for byte. The signed-out checks for the `1.0.0` tag follow tagging.
+  Reference [1] gives `10.5281/zenodo.24607246`. Both the DOI resolver and
+  the public DataCite registry returned HTTP 404. Confirm the reservation
+  on the 1.0.0 draft record in Zenodo. Zenodo
   [registers a reserved DOI when the record is published](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/).
 
 ## Remaining decisions and evidence
@@ -114,7 +127,7 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 | Grok review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
 | Claim scope and manuscript | Pending final review of the 32-page paper and its evidence links. |
 | Simplification and instruction clarity | The starting-phase wording is resolved. The remaining proposals still need a disposition. |
-| Technical verification | Pending the final candidate record. The [whole-method run](whole-method-verification-2026-12-05.md) used the same runtime identity and agrees with the reviewed excerpts. The [subsequent checks](checks-for-all-three-methods-2026-12-05.md) cover the later Lean witness and build configuration. The [note claims run](note-claims-2026-12-05.md) covers the additional checks. The current Windows compile-only check passed. Native test execution still requires a suitable build environment. |
+| Technical verification | Pending the final candidate run. The [whole-method run](whole-method-verification-2026-12-05.md) used the same runtime files. The [subsequent checks](checks-for-all-three-methods-2026-12-05.md) cover the later Lean witness and build configuration. The [note claims run](note-claims-2026-12-05.md) covers the additional checks. On Windows, `cargo fmt --all -- --check` and `cargo check --offline --locked --all-targets` passed. `cargo test --offline --locked --all-targets` could not link the test executables because `link.exe` is unavailable. |
 | Authorship and publication package | Pending final reference checks, archive inventory, and confirmation of the version-specific DOI. The author details and AI-assistance statement are in the manuscript. |
 
 Daniel's readiness decision for the identified candidate is pending. The
