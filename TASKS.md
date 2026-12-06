@@ -13,13 +13,16 @@
 
 - [ ] Arrange an HTML-only reading of the current three method books. The requests are the book notes for [half-board](decisions/development/method-books/krk-half-board-method-book-notes.md), [quarter-board](decisions/development/method-books/krk-quarter-board-method-book-notes.md) and [Knight Follow](decisions/development/method-books/kqk-knight-follow-method-book-notes.md). The notes name the editions at commit `19ded626`.
 
-## Deferred questions
+## Potential method book improvements
 
-- Quarter-board book polish from the 4 December review: distinguish the formal and illustrated corner-start headings in PDF bookmarks, reconsider the placement of the first-reading skip link, and decide whether the verification box should say that the checker represents the board. The separate 3.1 illustration idea is below.
+- [x] Deferred the proposed **3.1 Shrink** illustration until after 1.0.0. The idea is to show one-square and two-square rook moves side by side and explain the two-square limit before readers try Exercise A3.1.
+- Consider distinguishing the formal corner-start headings from the worked-example headings in the Quarter-board PDF bookmarks. The current headings name the same file and rank cases in both places.
+- Consider the placement of the Quarter-board first-reading skip link and whether the verification box should explain how the checker represents the board.
+
+## Deferred questions
 
 - Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include explaining when the approach square is defined, clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
 
-- Optional teaching idea for quarter-board rule **3.1 Shrink**: add a **How it works** box in the phase 3 lesson showing a one-square rook shrink and a two-square rook shrink, and explaining why two squares is the most the rook can move under this rule. Exercise A3.1 lets readers practise the two-square move. The proposed box would teach it before practice.
 - Before making a stronger recovery guarantee, check both-turn repetition over every compliant prefix, one cage-preserving king-approach error and its complete permitted suffix. Cage loss, repeated errors, a nonzero clock and axis switching are separate cases.
 - The introductory target wording (O3), two-by-two cage explanation (O7) and optional guarantee sentence (O9) remain proposals. See the [wording record](decisions/round-two-wording-followup.md).
 - Decide whether to adopt any of the measured rook tie-breaks. The [potential improvements record](decisions/experiments-not-adopted-2026-11-23-to-25.md) gives the alternatives and their costs.

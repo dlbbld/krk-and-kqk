@@ -121,6 +121,20 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 
 ## Remaining decisions and evidence
 
+The local Zenodo archive preflight was assembled from commit
+`24ad71314f8dd1e59a2988012b890b18d993b88e`. It contains 577 files and is
+4,620,096 bytes. Its SHA-256 is
+`4cfad3db34cf8cb461ad47582493d6c625020d4539c4ed8d95df17260683f246`.
+It includes the paper, all six method-book files, playing instructions,
+PGNs, code, proofs and the six independent review records. The three initial
+inputs for each review match the packet manifest. The six frozen selectors
+match their paired-result hashes, and the archived checker copies match the
+recorded checker hashes. A clean extraction matched the file manifest,
+including the paper PDF and both formats of all three books. The unpacked TeX
+compiled to 32 pages with pdfLaTeX and BibTeX, and the Rust source passed
+the compile-only check. The deposit package still needs its final release
+tag and verification record.
+
 | Area | Status for this candidate |
 | --- | --- |
 | Gemini review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
@@ -128,7 +142,7 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 | Claim scope and manuscript | Pending final review of the 32-page paper and its evidence links. |
 | Simplification and instruction clarity | The starting-phase wording is resolved. The remaining proposals still need a disposition. |
 | Technical verification | Pending the final candidate run. The [whole-method run](whole-method-verification-2026-12-05.md) used the same runtime files. The [subsequent checks](checks-for-all-three-methods-2026-12-05.md) cover the later Lean witness and build configuration. The [note claims run](note-claims-2026-12-05.md) covers the additional checks. On Windows, `cargo fmt --all -- --check` and `cargo check --offline --locked --all-targets` passed. `cargo test --offline --locked --all-targets` could not link the test executables because `link.exe` is unavailable. |
-| Authorship and publication package | Pending final reference checks, archive inventory, and confirmation of the version-specific DOI. The author details and AI-assistance statement are in the manuscript. |
+| Authorship and publication package | Pending final reference checks, archive checks against the final tag, and confirmation of the version-specific DOI. The archive inventory and preflight builds are recorded above. The author details and AI-assistance statement are in the manuscript. |
 
 Daniel's readiness decision for the identified candidate is pending. The
 [publication checklist](../publication-readiness.md) governs tagging and
