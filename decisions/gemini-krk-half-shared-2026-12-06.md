@@ -257,9 +257,8 @@ the reviewer's earlier CLI settings were restored and the proxy was stopped.
   stay with the coordinator: they hold the model's reasoning and the
   signed-in account's address. The tool traces and ledger are made from
   them.
-- Whether this review replaces Gemini's review of 1 December in the
-  [coverage table](../publication-readiness.md) is Daniel's decision; the
-  table is unchanged.
+- On 6 December Daniel had this review replace Gemini's review of
+  1 December in the [coverage table](../publication-readiness.md).
 
 ## Reproduce
 
