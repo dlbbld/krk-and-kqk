@@ -190,13 +190,14 @@ Its nontechnical description illustrates the classes of position in order
 of preference~\cite[Appendix~1, pp.~251--255]{bramer1977}.
 To check a playing program, Bramer worked backwards from mate, retaining
 the move the program selects for White and accounting for every legal Black
-reply~\cite[pp.~92--93]{bramer1979}. He reported winning algorithms for
-both rook and queen against a lone king~\cite{bramer1982}. Our instructions
+reply~\cite[pp.~92--93]{bramer1979}. He reported algorithms for both rook
+and queen against a lone king and used this check to show that they win from
+every winnable position~\cite{bramer1982}. Our instructions
 tell the player which rule or manoeuvre step applies and which moves it
 permits. The check follows each permitted move and its prescribed continuation.
 
 Bratko gave a KRK strategy built from
-advice rules, with a pen-and-paper correctness proof~\cite{bratko1978}.
+five pieces of advice, with a pen-and-paper correctness proof~\cite{bratko1978}.
 Mari\'c, Jani\v{c}i\'c and Malikovi\'c formalised a variant of it and
 proved it correct~\cite{maric2015,janicic2019}. The 2019 version applies, in
 order, a mate in one, a move after which mate follows next move, a rook move
