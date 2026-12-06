@@ -1,13 +1,13 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `a8c6cbbbe2ed96fdd58307f33c24b831a13fb45f` on
+Candidate commit `a5eae1ef496b783af8c3de819287fff238a2fb45` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
 `eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73`,
-`f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb`, `bace6557` and `ae7b11df`. The method-book PDFs sit
+`f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb`, `bace6557`, `ae7b11df` and `a8c6cbbb`. The method-book PDFs sit
 beside their HTML editions. `3003ab73` corrected the remaining wrapped bookmark titles in the
 Quarter-board and Knight Follow print editions. `f2059860` names both
 two-move shrinks in the commentary of the Quarter-board game in Appendix D.
@@ -22,7 +22,8 @@ precedes the references, and the PDF bookmarks carry the section numbers and
 include the unnumbered parts. The appendix headings and bookmarks read
 "Appendix A" to "Appendix D". Two related-work sentences now describe Bramer 1982 and
 Bratko 1978 as their originals state them; both were checked in Daniel's
-purchased copies. The verification-record link
+purchased copies. The paper links the final
+[whole-method verification](whole-method-verification-2026-12-06.md). The verification-record link
 waits for the final verification run, and the arXiv source ZIP is built
 after it.
 
@@ -70,9 +71,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `9fc39aad4dd166e0d50b3d982a7abb2fa4545dca03cdbf725be5d3121bdc531d` |
+| [Manuscript source](../paper/paper.tex) | `72c16b7d98a267a740540e0965d4984886db68f9e3b63cdcfe5fa9523d8edb10` |
 | [Bibliography](../paper/references.bib) | `69ab0c545236e5d3cfb7cbcc118eb583eedacf23fcd864df241797997a5680bd` |
-| [Paper PDF](../paper/paper.pdf) | `4cb7f4d28fe5fe7ce4cfbc575ff540d89644ff7f503c9f9c50c241b5404645b0` |
+| [Paper PDF](../paper/paper.pdf) | `a9de3a265036a0173a393b97cf81ac9da301754acb42ce6932be6daff139d4c0` |
 | [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
 | [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
 | [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
@@ -112,7 +113,8 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 
 ## Claim and availability checks
 
-- The result table matches the [5 December whole-method run](whole-method-verification-2026-12-05.md).
+- The result table matches the [final whole-method run](whole-method-verification-2026-12-06.md)
+  of 6 December, as it matched the [run of 5 December](whole-method-verification-2026-12-05.md).
   All 17 runtime files are byte-identical to the run at `d1ed7c9a`. The
   runtime digest is `443117dacc17f82e`. The change to the instruction
   excerpts names the already checked starting phase in each method. All
@@ -179,7 +181,7 @@ source, its bibliography and the paper PDF have changed; repeat the preflight on
 | Claim scope and manuscript | Claude Code's pre-release review at `a4b2230e` found no blocker. Its text corrections are applied. C13 is closed. Section 5.3's statement about the author's decisions agrees with [Gemini's completed Half-board record](gemini-krk-half-shared-2026-12-06.md#findings-on-the-playing-instructions). The [example games check](../tools/checks/example_games_check.py) now covers the three Appendix D games; its run at the release commit and the verification-record link await the final run. |
 | Simplification and instruction clarity | [Gemini's Half-board proposals](gemini-krk-half-shared-2026-12-06.md#geminis-proposals-for-daniels-decision) have recorded decisions. The two potential Half-board instruction improvements from this discussion are in [TASKS.md](../TASKS.md#potential-method-instruction-improvements). |
 | Mutual audit of the verification checks | Recorded in the [Codex audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md). The earlier audit findings on duplicate starts and altered Notes were fixed and rechecked. The report gives the limits of the standalone priority check and the results on the retained graphs. |
-| Technical verification | Pending the final candidate run. The [whole-method run](whole-method-verification-2026-12-05.md) used the same runtime files. The [subsequent checks](checks-for-all-three-methods-2026-12-05.md) cover the later Lean witness and build configuration. The [note claims run](note-claims-2026-12-05.md) covers the additional checks. On Windows, `cargo fmt --all -- --check` and `cargo check --offline --locked --all-targets` passed. `cargo test --offline --locked --all-targets` could not link the test executables because `link.exe` is unavailable. |
+| Technical verification | Passed. The [final whole-method run](whole-method-verification-2026-12-06.md) on a clean checkout of `0bc5bba0` passes every check, with the method surface check after its one-line correction in `c637bd14`. Before tagging, confirm that no runtime source, method document, checker or package configuration changed since `c637bd14`. The quarter-board print edition must be rebuilt for the tip added to its HTML in `bb00c549`. |
 | Authorship and publication package | All 24 references are compared with their originals or, where these were not accessible, with the publisher's record; Bramer 1982 and Bratko 1978 were read in Daniel's purchased copies. The paper makes no claim of priority. Pending: archive checks against the final tag. The version-specific DOI is reserved on the Zenodo draft. The archive inventory and preflight builds are recorded above. The author details and AI-assistance statement are in the manuscript. |
 
 Daniel's readiness decision for the identified candidate is pending. The
