@@ -101,10 +101,15 @@ gives its results.
 
 ## Check the print bookmarks
 
-Chromium can write the same heading twice in one PDF bookmark title. After
-printing, run the title check with `pypdf` installed. Omit `--check` to fix
-the titles, then rerun the check. Pass the paths of the generated PDFs if
-they are still in the build directory.
+Every PDF bookmark title must equal a heading of the book's HTML edition.
+Chromium can write the start of a heading, often its first printed line,
+before the whole heading, and it can drop the space where a heading wraps
+onto a second line. After printing, run the title check with `pypdf`
+installed. It compares each title with the headings of the HTML beside the
+PDF, or of the book in `docs/methods/book/`. Omit `--check` to fix the
+titles, then rerun the check. A title that matches no heading is reported
+and not changed. Pass the paths of the generated PDFs if they are still in
+the build directory.
 
 ```text
 python tools/fix_method_book_bookmarks.py --check docs/methods/book/krk-half-board-method-book.pdf docs/methods/book/krk-quarter-board-method-book.pdf docs/methods/book/kqk-knight-follow-method-book.pdf
