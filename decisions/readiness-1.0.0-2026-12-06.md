@@ -1,15 +1,17 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `3003ab732619548502324c5ecfc4be2885c8b116` on
+Candidate commit `f2059860fb59b9d372201a832c0dee0a696faa77` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
-`eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1` and `d68ccd24`. The
-method-book PDFs sit beside their HTML editions. This revision corrects the
+`eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24` and `3003ab73`.
+The method-book PDFs sit beside their HTML editions. `3003ab73` corrected the
 remaining wrapped bookmark titles in the Quarter-board and Knight Follow print
-editions. The paper and its arXiv source ZIP still match the candidate.
+editions. This revision names both two-move shrinks in the commentary of the
+Quarter-board game in Appendix D. The arXiv source ZIP below was rebuilt from
+the candidate.
 
 ## Reviewed playing instructions
 
@@ -55,9 +57,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `5a1b7bdb3a36eac07fa0fc8b643207cceaaaad80679bfc4443a0be238874cb9e` |
+| [Manuscript source](../paper/paper.tex) | `5aef364908e8affd1e3fe88904eb857c3f097442faa9944231425a13cb014bbb` |
 | [Bibliography](../paper/references.bib) | `26b46521041cc67bdab8abca54db01bf7588970ace0c145cbd0085fa34dc9517` |
-| [Paper PDF](../paper/paper.pdf) | `eaf9f130e161318f3b75478551e65450baad96664245a77dbfb21401efffbbdf` |
+| [Paper PDF](../paper/paper.pdf) | `310e145a28ec48ac2d3aefd0f2c4d616bf05f5b4ad7df17964ebe6fd688dab49` |
 | [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
 | [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
 | [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
@@ -87,7 +89,10 @@ handled correctly by most applications.
 The local arXiv test ZIP contains 20 files from the candidate commit:
 `paper.tex`, `references.bib`, three generated appendices and fifteen figure
 PDFs. Its SHA-256 is
-`62a58e57c8b5dd252d841c07dc44dcf1098002ff3fcce197908dc35cfc2070b5`.
+`b21feff5dede479b6a9679f372be93d60eaa1a0d524e51d0e275618842d65c18`. It was
+written with Python's `zipfile` module, entries in the order above and each
+group sorted by name, all with the timestamp 6 December 2026 00:00 and
+permissions 644.
 The ZIP was extracted to an empty directory and built with pdfLaTeX and
 BibTeX, producing a 32-page A4 PDF with all citations and cross-references
 resolved. The [release procedure](../RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv)
@@ -148,8 +153,8 @@ including the paper PDF and both formats of all three books. The unpacked TeX
 compiled to 32 pages with pdfLaTeX and BibTeX. The Rust source matches the
 previous archive preflight, which passed the compile-only check. The deposit
 package still needs its final release tag and verification record. Since
-`d68ccd24`, only the Quarter-board and Knight Follow print editions have
-changed; repeat the preflight on the final tag.
+`d68ccd24`, the Quarter-board and Knight Follow print editions, the paper
+source and the paper PDF have changed; repeat the preflight on the final tag.
 
 | Area | Status for this candidate |
 | --- | --- |
