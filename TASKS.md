@@ -11,10 +11,11 @@
 
 - [ ] Once the `1.0.0` tag exists, open the standalone-instructions link in the KRK half-board print edition and verify its destination before distribution. Check the measurement and project links against the same tag when preparing the release edition.
 
-- [ ] Decide the remaining optional editorial suggestions from the 4 December quarter-board book review.
 - [ ] Arrange an HTML-only reading of the current three method books. The requests are the book notes for [half-board](decisions/development/method-books/krk-half-board-method-book-notes.md), [quarter-board](decisions/development/method-books/krk-quarter-board-method-book-notes.md) and [Knight Follow](decisions/development/method-books/kqk-knight-follow-method-book-notes.md). The notes name the editions at commit `19ded626`.
 
 ## Deferred questions
+
+- Quarter-board book polish from the 4 December review: distinguish the formal and illustrated corner-start headings in PDF bookmarks, reconsider the placement of the first-reading skip link, and decide whether the verification box should say that the checker represents the board. The separate 3.1 illustration idea is below.
 
 - Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include explaining when the approach square is defined, clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
 

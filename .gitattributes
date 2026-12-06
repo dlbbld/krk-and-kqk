@@ -1,4 +1,4 @@
-output/pdf/*.pdf binary
+docs/methods/book/*.pdf binary
 paper/figures/*.pdf binary
 
 decisions/evidence/kqk-startup-phases/*.json -text
