@@ -60,6 +60,17 @@ th,td {text-align:left;padding:.35em .45em;border-bottom:1px solid #c9d6ce}th {c
 .book-contents ol {margin:0;padding-left:1.8em}
 .book-contents li {margin:.18em 0;padding-left:.18em}
 .book-contents a {color:var(--teal);text-decoration:underline}
+.opening-copyright {font-size:.875em;margin:-.75em 0 2em}
+@media print {
+  .opening-copyright {display:none}
+  @page :first {
+    @bottom-left {
+      content:"© 2026 Daniel Bächli. Book text licensed under CC BY 4.0.";
+      font:9pt "Segoe UI",Arial,sans-serif;
+      color:#303030;
+    }
+  }
+}
 @media print {.book-contents {break-after:page} #plan {break-after:avoid}}
 .exercise-number {display:block;width:fit-content;font-weight:700;margin-bottom:1mm}
 @media print {.chapter h3,.chapter h4,.chapter h5,summary {break-after:avoid}}
@@ -101,7 +112,6 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 
 <body>
 <section id="start"><header>Written by Daniel Bächli</header><h1>The KQK Knight Follow Method Book</h1>
-<p>© 2026 Daniel Bächli. Book text licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
 <p><small>First edition &middot; Version 1.0.0 &middot; <time datetime="2026-12-06">6 December 2026</time></small></p>
 <p class="lead">This book shows how to checkmate a lone king with your king and queen.</p>
 <p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/kqk-knight-follow-method.md#playing-instructions">KQK Knight Follow method instructions</a>. The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">accompanying paper (PDF)</a> describes the method and how it was checked. This book explains how to play it step by step and can be read on its own. The queen follows Black’s king from a knight’s move away, hence the name <em>Knight Follow</em>.</p>
@@ -129,6 +139,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <li><a href="#why-the-method-works">Why the method works</a></li>
 </ol>
 </nav>
+<p class="opening-copyright">© 2026 Daniel Bächli. Book text licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
 <div class="diagram-key">
 <h2 id="reading-diagrams" class="legend-title">How to read the explanations</h2>
 <p>We use standard chess notation. <strong>K</strong> means king and <strong>Q</strong> means queen. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
@@ -157,7 +168,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <h2 id="how-this-is-organized">How this is organized</h2>
 <p>On a first reading, start with the <a href="#game">complete game from an open board to mate</a>. Watch the queen follow Black’s king from a knight’s move away until Black has only two squares left. Then see our king come up for the mate. Come back to the phases below to learn how to find those moves yourself.</p>
 <p>Check the rules in order. Play the first rule that gives a move, then follow its continuation.</p>
-<p>Start with phase 0. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
+<p>Start with phase zero. If its entry condition does not apply, go on to the next phase. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Remember your phase, because the same board can give different moves during the chase and at the start of a game. If you lose your place, read the instructions from the beginning on your next turn.</p></div></aside>
 </div>
 <section class="book-definitions" aria-labelledby="definitions">

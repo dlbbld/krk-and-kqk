@@ -92,7 +92,7 @@ adds no instruction.
 Rule numbers identify the phase and the rule within it: **1.1** is the first
 rule of phase one. **0.1** is the rule of phase zero.
 
-Start with the first phase. Enter it only if its entry condition holds;
+Start with phase zero. Enter it only if its entry condition holds;
 otherwise proceed to the next phase. Whenever you proceed to a phase,
 including when a rule tells you to do so, check its entry condition. If it
 does not hold, proceed to the next phase and apply the same check.

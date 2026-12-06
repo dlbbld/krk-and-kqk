@@ -44,8 +44,8 @@ in moves. Prescribed early mates remain part of the methods.
 | `tools/make_figures.py` | Draws the paper's positions with each method book's renderer and exports SVG and vector PDF. |
 | `tools/optimal_maxima.py` | Retrograde analysis of optimal play: KRK 16 and KQK 10 White moves at most. |
 
-The appendix uses the same instruction excerpt as the independent review
-packets (`tools/make_instruction_litmus.py`). Each generated file records
+The appendix uses the instruction excerpts produced by
+`tools/make_instruction_litmus.py`. Each generated file records
 the excerpt's SHA-256 digest. Only Markdown markup is converted: headings,
 bold text, lists and the finishing table. A wrapped `- Then ...` line is
 rendered as the rule's continuation, not as a sub-item.
@@ -101,8 +101,11 @@ source, generated instruction excerpts, figures and bibliography from that
 same tag. The compiled PDF is the reading copy. See the
 [arXiv instructions for TeX submissions](https://info.arxiv.org/help/submit_tex.html).
 
-Gemini and Grok reviewed the text of Appendices A–C on 1 and 2 December 2026.
-The paper cites their six records; the
+Gemini and Grok reviewed the three sets of playing instructions. The 6 December
+clarification identifies phase zero as the starting phase in Appendices A and C,
+as both reviewers already did in their selectors. The
+[candidate record](../decisions/readiness-1.0.0-2026-12-06.md#reviewed-playing-instructions)
+identifies the exact reviewed and published text. The paper cites their six records; the
 [publication status](../publication-readiness.md) lists them. The
 [six-review reconciliation](../decisions/two-independent-reviews-2026-11-19.md)
 covers the earlier round of November, including the half-board
