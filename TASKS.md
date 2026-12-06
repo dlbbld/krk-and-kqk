@@ -7,6 +7,8 @@
 
 ## Method books and companions
 
+- [ ] Before creating the `1.0.0` tag, set the printed edition date and the `datetime` attribute in all three HTML method books to the actual release date. Rebuild and verify all three PDFs from those HTML files, confirm the date on their first pages, and commit the HTML and PDFs before tagging.
+
 - [ ] Once the `1.0.0` tag exists, open the standalone-instructions link in the KRK half-board print edition and verify its destination before distribution. Check the measurement and project links against the same tag when preparing the release edition.
 
 - [ ] Arrange an HTML-only reading of the current three method books. The requests are the book notes for [half-board](decisions/development/method-books/krk-half-board-method-book-notes.md), [quarter-board](decisions/development/method-books/krk-quarter-board-method-book-notes.md) and [Knight Follow](decisions/development/method-books/kqk-knight-follow-method-book-notes.md). The notes name the editions at commit `19ded626`.

@@ -16,6 +16,13 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## Share review handoffs on GitHub, 2026-12-07
+
+Daniel asked that review briefs and other materials prepared for Claude Code
+be committed and pushed to the active development branch. The shared branch
+makes the handoff available from the iMac. Current review briefs belong in
+`review-process/review/`.
+
 ## Order of the methods in the paper, 2026-12-06
 
 Daniel confirmed the order KRK half-board, KRK quarter-board, KQK Knight
