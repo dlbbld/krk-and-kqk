@@ -234,6 +234,8 @@ class QuotationLinks(HTMLParser):
         if not self.in_quotation:
             if tag == "h2" and attrs.get("id") in PHASES.values():
                 self.reading_order.append("phase-heading " + attrs["id"])
+            elif tag == "aside" and attrs.get("id") == "keep-the-rook-guarded":
+                self.reading_order.append("keep-the-rook-guarded")
             elif tag == "div" and {"phase-overview", "method-excerpt"} <= set(attrs.get("class", "").split()):
                 self.reading_order.append("phase-overview")
             else:
@@ -269,10 +271,14 @@ class QuotationLinks(HTMLParser):
         for number, heading in enumerate(PHASES.values(), 1):
             start = order.index("phase-heading " + heading)
             content = order.index("/h2", start) + 1
+            if heading == PHASES["three"]:
+                if order[content] != "keep-the-rook-guarded":
+                    raise ValueError("Expected the rook guard tip immediately after the phase 3 heading")
+                content = order.index("/aside", content) + 1
             expected = ["phase-overview", f"formal:lesson phase-{number}-entry",
                         f"formal:overview phase-{number}", "/div"]
             if start <= preceding or order[content:content + len(expected)] != expected:
-                raise ValueError(f"Expected the complete phase {number} block immediately after its heading")
+                raise ValueError(f"Expected the complete phase {number} block at the start of its lesson")
             preceding = start
         corner = order.index("formal:lesson corner-intro")
         manoeuvre = ["phase-overview", "formal:lesson corner-intro", "formal:lesson corner-file",

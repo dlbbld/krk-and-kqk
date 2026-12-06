@@ -16,6 +16,14 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## Order of the methods in the paper, 2026-12-06
+
+Daniel confirmed the order KRK half-board, KRK quarter-board, KQK Knight
+Follow. Use it wherever the paper presents the methods together, including
+across paragraphs in Related work. The bibliography follows the selected
+citation style. With BibTeX `plain`, the 2011 Wikibooks king-and-queen lesson
+comes before the 2012 king-and-rook lesson because both have the same author.
+
 ## Starting-phase wording and method-book copyright placement, 2026-12-06
 
 Daniel approved “Start with phase zero” for KRK half-board and KQK Knight
