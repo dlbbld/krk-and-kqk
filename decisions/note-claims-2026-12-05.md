@@ -53,6 +53,7 @@ quarter-board pairing bounds phase two, which covers 2.3, and compares the
 lock squares through phase four. This check tests every Note in one place and
 for all three methods.
 
-It is a code-aware check written by Claude Code, not an independent AI
-review. By the mutual-audit rule Codex checks it; that audit has not taken
-place yet.
+Claude Code wrote this code-aware check. The 5 December Codex audit found
+that it accepted a changed claim with the same opening words. Claude
+switched it to full normalized Note text and added a regression test in
+`1c5fc313`. See the [audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md).

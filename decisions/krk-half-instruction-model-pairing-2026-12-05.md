@@ -34,9 +34,10 @@ every rule, so it closes that gap as well.
   computed from the model's own play with the graph's value.
 - The live-check runner runs it as `krk-half-pairing`.
 
-This is a development-model comparison written by Claude Code, not an
-independent AI review. By the mutual-audit rule Codex checks the two files;
-that audit has not taken place yet.
+Claude Code wrote this development-model comparison. Codex audited its
+coverage on 5 December and found that it accepted a duplicate starting
+board. Claude fixed the issue and added a regression test in `1c5fc313`.
+See the [audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md).
 
 ## Result
 

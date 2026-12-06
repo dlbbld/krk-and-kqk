@@ -23,14 +23,17 @@ guarantees under the stated starting conditions.
   it does not know, and tests each claim on the complete graphs or on every
   placement it speaks of. All hold; 27 of 27 live checks pass. The
   [record](decisions/note-claims-2026-12-05.md) lists the claims and cases.
+  The [Codex audit](decisions/codex-verification-checker-audit-2026-12-06.md)
+  found a wording-matching gap, which Claude fixed in `1c5fc313`.
 - The same general checks for all three methods, 2026-12-05: the
-  rule-priority check now scans every rule of both rook methods, a Lean
-  kernel replay covers the 36-move quarter-board game, one mating-rules check
+  rule-priority check now covers additional factual conditions of both rook
+  methods, a Lean kernel replay covers the 36-move quarter-board game, one mating-rules check
   covers KRK half-board, KRK quarter-board and KQK Knight Follow, and the
   quarter-board book has tests as the other two books have. 24 of 24 live
   checks, 180 Python tests and the Lean build pass. The
   [record](decisions/checks-for-all-three-methods-2026-12-05.md) has the
-  results. Codex has not audited the new files yet.
+  results. See the [Codex audit](decisions/codex-verification-checker-audit-2026-12-06.md)
+  for the recheck and the priority check's scope.
 - KRK half-board instruction-model pairing, 2026-12-05: Daniel decided that a
   general check which one method has, the other methods have too. KRK
   half-board now has a model written from its instruction document and a
@@ -39,8 +42,9 @@ guarantees under the stated starting conditions.
   without a difference, and all 21 live checks pass. The
   [record](decisions/krk-half-instruction-model-pairing-2026-12-05.md) has
   the result and the five rejection controls. The paper's coverage table
-  reads "yes" in that row for all three methods. Codex has not audited the
-  two new files yet.
+  reads "yes" in that row for all three methods. The
+  [Codex audit](decisions/codex-verification-checker-audit-2026-12-06.md)
+  found a duplicate-start gap, which Claude fixed in `1c5fc313`.
 - Method books, 2026-12-05: Daniel decided that the worked answers are shown
   the same way in all three books. The 20 rule and step labels above the
   quarter-board answers now link to the playing instructions, as in the

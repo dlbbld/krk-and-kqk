@@ -16,7 +16,7 @@ and KQK Knight Follow alike. Daniel chose to close all four.
 
 | Check | Before | Now |
 | --- | --- | --- |
-| Rule priority, [skipped_condition_check.py](../tools/checks/skipped_condition_check.py) | Half-board without 2.R5/2.F5 and phase zero; quarter-board without phase five and the rare corner start mate; Knight Follow complete | Every rule of all three methods. For half-board the condition of 2.R5/2.F5 is evaluated wherever 2.R6 or 2.R7 is played, and 0.1 comes before 0.2. For quarter-board 5.R1/5.F1 come before 5.R2/5.F2, and the branch inside the rare corner start mate follows the rook's line |
+| Rule priority, [skipped_condition_check.py](../tools/checks/skipped_condition_check.py) | Half-board without 2.R5/2.F5 and phase zero; quarter-board without phase five and the rare corner start mate; Knight Follow complete | Scans factual conditions in the rule-order groups for all three methods. For half-board it evaluates 2.R5/2.F5 when 2.R6 or 2.R7 is played and checks 0.1 before 0.2. For quarter-board it checks 5.R1/5.F1 before 5.R2/5.F2 and distinguishes direct corner mates from three-move manoeuvres. The model pairings cover move availability. |
 | Lean kernel replay of a longest game | Half-board (37) and Knight Follow (31) | Also quarter-board: [QuarterWitness.lean](../proof/QuarterWitness.lean) replays the 36-move game from Kb1/Rh8 against Ke3, ending with 36.Rf8# |
 | Only an instruction that announces mate may mate | Own check for Knight Follow; for the rook methods only inside their pairings | [mating_rules_check.py](../tools/checks/mating_rules_check.py) for all three methods. It reads from each method document which rules and steps announce mate |
 | Tests of the method-book checks | Half-board and Knight Follow | Also quarter-board: [test_krk_quarter_method_book.py](../tests/test_krk_quarter_method_book.py) |
@@ -54,9 +54,10 @@ No method document, controller or existing proof changed.
 The receipts and logs are in
 [the evidence folder](evidence/checks-for-all-three-methods-2026-12-05/).
 
-These are code-aware checks written by Claude Code, not independent AI
-reviews. By the mutual-audit rule Codex checks the new and changed files;
-that audit has not taken place yet.
+Claude Code wrote these code-aware checks. Codex reran the priority and
+mating checks, the quarter-board book tests and the Lean witness on
+5 December. The [audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md)
+give the results and the standalone priority check's limits.
 
 ## Not examined
 

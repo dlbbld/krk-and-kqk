@@ -21,6 +21,8 @@
 
 ## Deferred questions
 
+- Tighten the standalone rule-priority check to distinguish rank mates from file mates in the quarter-board rare corner start, and reject undefined earlier predicates and genuinely unknown rule labels while allowing the known continuation steps. The current graph passed the independent mating-direction check at all 432 entries. [Audit and examples](decisions/codex-verification-checker-audit-2026-12-06.md#limits-found-in-the-priority-checker)
+
 - Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include explaining when the approach square is defined, clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
 
 - Before making a stronger recovery guarantee, check both-turn repetition over every compliant prefix, one cage-preserving king-approach error and its complete permitted suffix. Cage loss, repeated errors, a nonzero clock and axis switching are separate cases.
