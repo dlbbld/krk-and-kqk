@@ -19,7 +19,7 @@
 \usepackage{etoolbox}
 % Give the unnumbered reference list a PDF bookmark like the other sections.
 \patchcmd{\thebibliography}{\section*{\refname}}
-  {\section*{\refname}\phantomsection\addcontentsline{toc}{section}{\refname}}
+  {\section*{\refname}\addcontentsline{toc}{section}{\refname}}
   {}{\PackageError{paper}{Could not add the references bookmark}{}}
 
 \setlist{itemsep=2pt,topsep=4pt}
@@ -881,7 +881,7 @@ instructions and the method books are licensed under CC BY 4.0
 artwork in the diagrams keeps its own licences.
 
 \section*{Use of AI assistance}
-\phantomsection\addcontentsline{toc}{section}{Use of AI assistance}
+\addcontentsline{toc}{section}{Use of AI assistance}
 
 This work used generative AI substantially. Codex (OpenAI) and Claude Code
 (Anthropic) assisted in developing the instructions under the author's
@@ -893,7 +893,7 @@ Gemini (Google) and Grok (xAI) were used as independent AI reviewers. The author
 for the content. AI systems are not authors.
 
 \section*{Chess-piece artwork notice}\label{sec:artwork}
-\phantomsection\addcontentsline{toc}{section}{Chess-piece artwork notice}
+\addcontentsline{toc}{section}{Chess-piece artwork notice}
 The diagrams use the method books' board drawings and Colin M.~L. Burnett's
 chess-piece artwork via python-chess~\cite{python-chess}, under the BSD licence below.
 
