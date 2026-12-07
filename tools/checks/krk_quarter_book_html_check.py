@@ -276,6 +276,10 @@ for chapter in re.split(r'(?=<article\b)', text):
             cx, cy = c['corner']
             want = {chess.square_name(sq(cx - 2 * c['sx'], cy - c['sy'])), chess.square_name(sq(cx - c['sx'], cy - 2 * c['sy']))}
             report(want == set(a['locks'].split()), '%s: the plum rings are the two knight squares from the corner' % tag)
+            # The first ring is labelled R, the second K: the rook's lock lies inside the cage.
+            inside = [min(F(rk), cx) <= F(chess.parse_square(s)) <= max(F(rk), cx)
+                      and min(R(rk), cy) <= R(chess.parse_square(s)) <= max(R(rk), cy) for s in a['locks'].split()]
+            report(inside == [True, False], '%s: the first plum ring (R) is the rook cage lock square, the second (K) the king\'s' % tag)
 print('boards: %d; with White arrows: %d; with Black replies: %d' % (total, white_boards, reply_boards))
 
 
