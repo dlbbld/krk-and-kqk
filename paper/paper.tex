@@ -138,7 +138,8 @@ a player who spots a tactical shortcut would need.
   result, and tests its own checkers with rejection controls.
 \item Formalisations in Lean of all three procedures. They prove a mating
   bound from every legal starting position and exclude threefold repetition throughout
-  every permitted game.
+  every permitted game, using compiled evaluation that trusts Lean's compiler
+  and C toolchain (\secref{sec:lean}).
 \item A cross-check by independent AI reviewers. Two other AI systems each
   implemented every procedure from the written text, without our reference
   program, the controller. Their implementations agree with it on every
