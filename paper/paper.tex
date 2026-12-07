@@ -60,7 +60,7 @@ them keeps the rook or queen safe and avoids stalemate without a separate
 test for either outcome on every move. We verify both what our reference
 program plays and whether it follows the instructions, checking rule priorities,
 permitted choices, continuations and endings. From every legal White-to-move
-placement with no castling rights and a zero half-move clock (175{,}168
+starting position with no castling rights and a zero half-move clock (175{,}168
 for KRK and 144{,}508 for KQK), we examine every White move the procedure
 permits and every legal Black reply; every such game ends in checkmate.
 The longest games take 37 White moves
@@ -122,17 +122,17 @@ a player who spots a tactical shortcut would need.
   player.
 \item Exhaustive computational verification for every legal White-to-move
   starting position: every permitted White choice, under every legal Black
-  reply, ends in checkmate. We determine the exact longest line for each method.
+  reply, ends in checkmate. We determine the exact longest line for each procedure.
 \item A layered, instruction-aware verification framework. It checks
   compliance with the written instructions in addition to the mating
   result, and tests its own checkers with rejection controls.
 \item Formalisations in Lean of all three procedures. They prove a mating
-  bound from every legal start and exclude threefold repetition throughout
+  bound from every legal starting position and exclude threefold repetition throughout
   every permitted game.
 \item A cross-check by independent AI reviewers. Two other AI systems each
-  implemented every method from the written text, without the author's
-  program. Their implementations agree with the author's on every state
-  reached in play. The review records identify the exact text each
+  implemented every procedure from the written text, without our reference
+  program, the controller. Their implementations agree with it on every
+  state reached in play. The review records identify the exact text each
   reviewer received.
 \end{enumerate}
 
@@ -225,7 +225,7 @@ proof of one, therefore already exist, and our full-domain graph analysis
 is closely related to their retrograde analysis. Our work differs from
 that KRK formalisation in four respects. First, the object is the complete natural-language text,
 printed in full, with defined terms, phases and continuations; the
-verification addresses whether the program follows that text. Second, our
+verification addresses whether the controller follows that text. Second, our
 rules supply explicit moves for the exceptional corner positions as well as
 ordinary play; they require no general mate search or stalemate test. Move selection
 uses defined geometry, conditions on whether a destination square is attacked
@@ -277,14 +277,14 @@ Consider White Kb6 and Rc1 against Black Ka8. White has
 \mbox{1.\,Rc8\#}. The first applicable KRK half-board rule is 1.1, which
 builds the smallest available rank cage with \mbox{1.\,Rc7}. The rook
 on the seventh rank confines Black to the eighth, and Black's only reply
-is \mbox{1\ldots Kb8}. In the method's terminology the cage has depth
+is \mbox{1\ldots Kb8}. In the procedure's terminology the cage has depth
 two because its depth includes the rook's rank. White has passed up mate
 in one, but can make the prescribed move just by locating the separating
 line.
 
-The methods give exceptional corner positions their own mating instructions
-where the player first needs them. KRK half-board recognises a particular
-corner opening in phase zero. KRK quarter-board can call its rare corner
+The procedures give exceptional corner positions their own mating instructions
+where the player first needs them. KRK half-board recognises its rare
+corner start in phase zero. KRK quarter-board can call its rare corner
 start mate while connecting the pieces or building the cage. KQK Knight Follow
 checks for its specified corner mate in phase zero. Handling each case
 there lets the later cage rules concentrate on their ordinary task,
@@ -341,7 +341,7 @@ corresponding game score.
 
 \noindent\gameexcerpt{app:game-half}
 
-Phase zero handles one exceptional corner configuration with a prescribed
+Phase zero handles the rare corner start with a prescribed
 rook manoeuvre. Ordinary play has two phases. Phase one builds a
 \emph{half cage} by placing the rook on a rank or file between the kings.
 If a direct build is unavailable, an interior rook first moves to any edge
@@ -517,7 +517,7 @@ move to the edge under rule 1.2 that happens to be checkmate.
 \subsection{The state graph of permitted play}
 
 For each procedure we build a finite directed graph. A node is a position
-with White to move together with the method's remembered state. The
+with White to move together with the procedure's remembered state. The
 remembered state is small and differs by procedure. KRK half-board
 remembers the phase, the held rank or file direction, the step reached in
 the three-move manoeuvre of phase zero, and the pending steps of the trap
@@ -531,7 +531,8 @@ edges are every White move the instructions permit (all tied candidates,
 not one) followed by every legal Black reply, leading to the successor
 node with the updated memory.
 
-The roots are all legal placements of the material with White to move,
+The roots, the starting positions, are all legal placements of the
+material with White to move,
 no castling rights and the half-move clock at zero. For example, White
 Ke1 and Rh1 against Black Ke8 is counted once, with castling unavailable.
 The resulting counts are
@@ -578,8 +579,8 @@ analysis covers every permitted game from every root without listing games
 individually. The longest line is the longest permitted continuation, not
 optimal play.
 
-The graph is exported by the controller, the project's Rust reference
-implementation of the procedures (Section~\ref{sec:availability}). Checking it shows that the
+The graph is exported by the controller, the project's reference program
+in Rust, which implements the procedures (Section~\ref{sec:availability}). Checking it shows that the
 exported moves are legal chess and mate universally. It does not show that
 the exported moves at a node are exactly the moves the written text
 permits there. That agreement is a separate question, addressed by the
@@ -590,7 +591,7 @@ or a reviewer's independent implementation.
 
 \subsection{Beyond the mating result}
 
-A move can win the chess position and still break the written method: it
+A move can win the chess position and still break the written procedure: it
 may skip an earlier rule whose condition holds, resume at the wrong rule,
 or test a continuation condition at the wrong time. A board-only replay
 cannot see these errors. The framework therefore adds layers that check the
@@ -603,7 +604,7 @@ rule attached to each move (Table~\ref{tab:layers}).
 \toprule
 Layer & What it checks \\
 \midrule
-Source and domain identity & The graph and executable correspond to the
+Source and domain identity & The graph and the controller correspond to the
 checked source; roots are the declared legal starting positions. \\
 Independent chess replay & A separate chess library~\cite{python-chess}
 confirms that White moves are legal, every Black reply is present, and
@@ -623,7 +624,7 @@ state. \\
 Endings and markers & Only rules whose text permits mate deliver it; rules
 marked (*) allow exactly one move in reached play. \\
 Board history & No path repeats a board a third time, on either side's
-turn, even when the method memory differs. \\
+turn, even when the procedure's memory differs. \\
 Claims in the Notes & Each fact a Note states holds in all reached play or
 on every placement it speaks of. \\
 Examples & Published games use only permitted moves, their rule labels
@@ -653,15 +654,16 @@ formalisations provide a further check for all three
 \toprule
 Check on the complete graph & KRK half-board & KRK quarter-board & KQK Knight Follow \\
 \midrule
-Independent chess replay, universal termination & yes & yes & yes \\
+Independent chess replay & yes & yes & yes \\
+Universal termination & yes & yes & yes \\
 Instruction model pairing & yes & yes & yes \\
 Rule priority & yes & yes & yes \\
 Written continuations & yes & yes & yes \\
 Phase exits & yes & yes & yes \\
-Endings and markers (*) & yes & yes & yes \\
-Board history, both turns & yes & yes & yes \\
-Published example games & yes & yes & yes \\
+Endings and markers & yes & yes & yes \\
+Board history & yes & yes & yes \\
 Claims in the Notes & yes & yes & yes \\
+Examples & yes & yes & yes \\
 \bottomrule
 \end{tabular}
 \caption{Coverage by procedure at the source of Table~\ref{tab:results}.
@@ -675,24 +677,24 @@ Agreement between a model and a controller written by the same developers
 does not show that a fresh reader derives the same moves from the text.
 The instructions underwent repeated rounds of independent AI review. In the
 round reported here, Gemini (Google) and Grok (xAI) each implemented all
-three methods from the written text.
+three procedures from the written text.
 Each reviewer received the definitions and playing instructions with a
 neutral request for a move selector. It saw no program, test or result of
 the author before its selector was fixed. Both reviewers received the same
-text for each method. Appendices~A--C now name the starting phase explicitly,
+text for each procedure. Appendices~A--C now name the starting phase explicitly,
 in agreement with both reviewers' selectors. The rest of the instruction
 text matches what they received.
 
-Every selector mates from every start of its domain, with the longest
+Every selector mates from every starting position of its domain, with the longest
 lines of 37, 36 and 31 White moves and the means of
 Table~\ref{tab:results}. Each selector was then compared with the
 controller on every state reached in play. All six comparisons agreed on
 which moves White could play, which rule selected each move, which replies
 Black could make and how play continued after each reply. The counts below
-give the number of White decision states covered by the comparison of each
+give the number of paired states covered by the comparison of each
 reviewer's selector. A state includes the board position and the place in
-the instructions at which White resumes play. Each comparison counts pairs
-of states reached by the same moves, one from each implementation. Because
+the instructions at which White resumes play. A paired state joins two
+states reached by the same moves, one from each implementation. Because
 each implementation keeps its own memory, one graph node can pair with
 several states, so these counts exceed the graph nodes of
 Table~\ref{tab:results}. For the same reason, the Lean and instruction-model
@@ -705,24 +707,24 @@ different counts for KRK quarter-board and KQK Knight Follow.
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-half-shared-2026-12-06.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-half-shared-2026-12-02.md}{Grok's comparison}
-each covered 313{,}984 White decision states.
+each covered 313{,}984 paired states.
 \needspace{2\baselineskip}
 \item \textbf{KRK quarter-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-quarter-shared-2026-12-02.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-quarter-shared-2026-12-02.md}{Grok's comparison}
-each covered 288{,}928 White decision states.
+each covered 288{,}928 paired states.
 \needspace{2\baselineskip}
 \item \textbf{KQK Knight Follow.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-knight-follow-shared-2026-12-02.md}{Gemini's comparison}
 and
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-knight-follow-shared-2026-12-02.md}{Grok's comparison}
-each covered 288{,}280 White decision states.
+each covered 288{,}280 paired states.
 \end{itemize}
 
 The comparisons were run by the AI assistants that developed the project
 (see Use of AI assistance) with the project's own programs, which contain the rules of chess and no rule of
-any method. The reviewers also recorded cases in
+any procedure. The reviewers also recorded cases in
 which a rule, applied in a position or remembered state that play never
 reaches, would supply no move, two moves or a stalemating move. None of
 the cited states is reached in play. The review records in the repository
@@ -731,9 +733,9 @@ folder \nolinkurl{decisions/} list them with the author's decisions.
 \subsection{Formal verification in Lean}
 \label{sec:lean}
 
-For each method, a Lean formalisation defines the legal chess moves, the
+For each procedure, a Lean formalisation defines the legal chess moves, the
 White moves allowed by its rules, and the state carried into the next
-turn. The mating theorem covers every legal starting placement. At each
+turn. The mating theorem covers every legal starting position. At each
 reached state, White has at least one permitted move. Every such move is
 legal and either delivers mate or leaves the piece safe and Black with
 at least one legal reply. Every reply decreases a bound on the remaining
@@ -743,7 +745,7 @@ Each formalisation also excludes three occurrences of the same position
 in one game. Positions are identified by the three occupied squares with
 their pieces and the side to move. Counting begins at the starting board
 and includes Black's turns. Both results rest on certificates: finite
-tables that cover every legal start, are closed under every permitted White
+tables that cover every legal starting position, are closed under every permitted White
 move and legal Black reply, and are checked in Lean. The repetition
 certificate assigns decreasing heights along every permitted half-move. For any given board and side, at most
 two heights are possible along a game, even when the procedure returns to
@@ -753,15 +755,15 @@ therefore require a repeated height despite the strict decrease.
 The exhaustive certificates use compiled evaluation
 (\texttt{native\_decide}) in Lean 4.36.0, so the proof trusts Lean's
 compiler and C toolchain as well as the kernel. The kernel separately
-replays a longest permitted game of each method without compiled
+replays a longest permitted game of each procedure without compiled
 evaluation: 37, 36 and 31 White moves. The KRK quarter-board game runs from
 White Kb1 and Rh8 against Black Ke3 and ends with 36.\,Rf8\#.
 
-The Lean models are tied to the controller by a comparison by play. From
-every legal start, each pair of a Lean state and a controller state reached
+The Lean formalisations are tied to the controller by a comparison by play. From
+every legal starting position, each pair of a Lean state and a controller state reached
 by the same moves must agree in its longest line and in its permitted White
-moves and Black replies. All 313{,}984, 289{,}888 and 288{,}336 pairs of
-the three methods agree. The sources and reproduction records are linked
+moves and Black replies. All 313{,}984, 289{,}888 and 288{,}336 paired states of
+the three procedures agree. The sources and reproduction records are linked
 in Section~\ref{sec:availability}.
 
 \section{Results}
@@ -813,7 +815,7 @@ reviews.
   by both sides KRK never needs more than 16 White moves to mate and KQK
   never more than 10; the procedures' longest permitted lines are 37, 36
   and 31 moves. Hurd's verified tablebases give both optimal maxima for
-  the same numbers of White-to-move placements~\cite[Table~1, p.~97]{hurd2005}. The UCI
+  the same numbers of White-to-move starting positions~\cite[Table~1, p.~97]{hurd2005}. The UCI
   KRK dataset covers Black-to-move positions, including draws and
   positions already mated~\cite{bain1994}.
   A separate retrograde analysis in the repository
@@ -825,8 +827,8 @@ reviews.
   The comparison of Section~\ref{sec:lean} ties those definitions to the
   controller, and the other comparisons of
   Section~\ref{sec:verification} tie the controller to the text.
-\item \textbf{Domain.} The domain is every legal position of the material
-  with White to move, no castling rights and the half-move clock at zero.
+\item \textbf{Domain.} The domain is every legal starting position, with
+  White to move, no castling rights and the half-move clock at zero.
 \end{itemize}
 
 \section{Availability and reproducibility}
@@ -836,24 +838,24 @@ The project repository is \url{https://github.com/dlbbld/krk-and-kqk}.
 Version \texttt{1.0.0} contains the printed instructions and their
 implementations~\cite{projectSnapshot}.
 Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} give the complete playing instructions. The controller,
-the accompanying Rust reference implementation, accepts a board position, lists the moves
+the accompanying reference program in Rust, accepts a board position, lists the moves
 the applicable rule permits, and can play a complete example game.
-The verification tools use the implementation to enumerate permitted
+The verification tools use the controller to enumerate permitted
 games as a graph. The repository also supplies the exhaustive measurements,
 the three Lean formalisations and the independent AI reviewers' inputs,
 programs and comparison reports. The
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/proof/README.md}{proof guide}
 links the theorem sources and describes the graph comparisons, and the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/whole-method-verification-2026-12-06.md}{verification record}
-holds their results for all three methods. Table~\ref{tab:results} identifies the measured source.
+holds their results for all three procedures. Table~\ref{tab:results} identifies the measured source.
 The repository lists the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/README.md#verify-the-methods}{commands for reproducing the checks}.
 
 Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
 evidence harness (\nolinkurl{tests/evidence_harness.py}) and live-check runner
-(\nolinkurl{tools/live_checks.py}) report the source identity, starts,
-states, rule decisions and rejection controls. Each method also has annotated games
+(\nolinkurl{tools/live_checks.py}) report the runtime source identity, starting positions,
+states, rule decisions and rejection controls. Each procedure also has annotated games
 and an illustrated method book with exercises for players.
 
 The software is licensed under GPL-3.0-only. This paper, the playing
@@ -870,7 +872,7 @@ direction, implemented the controllers and verification tools, reviewed
 each other's work, ran the comparisons for the independent AI reviews, and
 drafted parts of the manuscript.
 Both assistants contributed to the Lean formalisations and their checks.
-Grok (xAI) and Gemini (Google) were used as independent AI reviewers. The author decided every adopted rule and takes responsibility
+Gemini (Google) and Grok (xAI) were used as independent AI reviewers. The author decided every adopted rule and takes responsibility
 for the content. AI systems are not authors.
 
 \section*{Chess-piece artwork notice}\label{sec:artwork}
