@@ -71,8 +71,15 @@ The name Daniel recalled is **arXiv**, a research preprint repository rather tha
 a peer-reviewed journal. All submissions undergo moderation for scholarly
 standards and fit to the communities served. Acceptance of a chess-method paper
 cannot be assumed, and suitability is not determined simply by how complicated
-the method is. The final paper's contribution and subject fit need assessment.
-See [arXiv moderation](https://info.arxiv.org/help/moderation/index.html).
+the method is. The planned primary category is Logic in Computer Science
+(`cs.LO`), which arXiv describes as including program verification. The paper
+verifies that the reference program follows the written procedures, checks every
+permitted line exhaustively and proves mating and repetition results in Lean. The
+closest cited precedent, Janičić, Marić and Maliković's machine-checked
+verification of a KRK strategy, is [listed under `cs.LO`](https://arxiv.org/abs/1801.07528).
+Moderators can reclassify a submission. See the
+[category taxonomy](https://arxiv.org/category_taxonomy#cs.LO) and
+[arXiv moderation](https://info.arxiv.org/help/moderation/index.html#reclassification-of-works).
 
 The current policy requires endorsement before a first submission or submission
 in a new category. Personal endorsement by a qualified arXiv author is one route;

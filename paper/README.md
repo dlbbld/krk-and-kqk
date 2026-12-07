@@ -114,8 +114,9 @@ rule-attribution discrepancy.
 ## Open items before the gate
 
 - Record the release tag, its commit and the archival DOI when available.
-- arXiv subject category (to assess, see
-  [the publication plan](../docs/authorship-and-publication.md)).
+- Select the planned primary arXiv category, Logic in Computer Science
+  (`cs.LO`), in the submission form. arXiv can reclassify a submission
+  during moderation; see [the publication plan](../docs/authorship-and-publication.md#arxiv).
 
 ## Instructions for printing
 
