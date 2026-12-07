@@ -99,8 +99,8 @@ meaningful mistake.
 
 ## Additions by Claude Code at preparation, 7 December
 
-5. **Pinned copy, checked at preparation.** `8857d0d5` adds only this brief,
-   so its paper is the one at `c4f3c9a0`. The committed PDF has 33 pages and
+5. **Pinned copy, checked at preparation.** `8857d0d5` and `79a81cb3` add
+   only this brief, so their paper is the one at `c4f3c9a0`. The committed PDF has 33 pages and
    SHA-256 `e9dca42a…`, as stated above. Its `pdftotext` digest is
    `f9f677ffc4a5cae6a5634ff38e88a88a524822a227100f9ba0fb258beebefc4b` and
    its `pdftotext -layout` digest is
