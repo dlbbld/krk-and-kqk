@@ -1569,17 +1569,26 @@ function cross(svg, square, colour) {
   draw(group,"line",{x1:x-9,y1:y-9,x2:x+9,y2:y+9});
   draw(group,"line",{x1:x-9,y1:y+9,x2:x+9,y2:y-9});
 }
-function arrow(svg, move, side = "white", secondary = false) {
+// Every arrow's tip ends on the centre of its target square. Another permitted move (secondary)
+// is drawn in two parts: its light line first, under the played move, then its head on top, light
+// with a white edge, so the played move's line cannot hide where the other move would go.
+function arrow(svg, move, side = "white", secondary = false, part = "all") {
   const colour = side === "black" ? "#003088" : "#a85520";
   const [x,y] = centre(move.slice(0,2));
   const [endX,endY] = centre(move.slice(2));
   const length = Math.hypot(endX-x,endY-y);
   const dx = (endX-x)/length, dy = (endY-y)/length;
-  const tipX = endX-4*dx, tipY = endY-4*dy;
-  const baseX = tipX-10*dx, baseY = tipY-10*dy;
-  const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : secondary ? 0.38 : 0.85});
-  draw(group,"line",{x1:x+15*dx,y1:y+15*dy,x2:baseX,y2:baseY,stroke:colour,"stroke-width":3.6,"stroke-linecap":"round"});
-  draw(group,"polygon",{points:`${tipX},${tipY} ${baseX-4.8*dy},${baseY+4.8*dx} ${baseX+4.8*dy},${baseY-4.8*dx}`,fill:colour});
+  const baseX = endX-13*dx, baseY = endY-13*dy;
+  const head = `${endX},${endY} ${baseX-6.5*dy},${baseY+6.5*dx} ${baseX+6.5*dy},${baseY-6.5*dx}`;
+  if (part !== "head") {
+    const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : secondary ? 0.38 : 0.85});
+    draw(group,"line",{x1:x+15*dx,y1:y+15*dy,x2:baseX,y2:baseY,stroke:colour,"stroke-width":3.6,"stroke-linecap":"round"});
+    if (!secondary) draw(group,"polygon",{points:head,fill:colour});
+  }
+  if (secondary && part !== "line") {
+    draw(svg,"polygon",{points:head,fill:"none",stroke:"#fff","stroke-width":2.2,"stroke-linejoin":"round",opacity:0.9});
+    draw(svg,"polygon",{points:head,fill:"#e2b48f"});
+  }
 }
 function kingDistance(a, b) {
   return Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)),
@@ -1651,8 +1660,10 @@ function makeBoard(figure) {
   }
   if (unsafe) cross(svg,unsafe.slice(2),"#a85520");
   for (const square of (exits || "").split(" ").filter(Boolean)) arrow(svg,black+square,"black");
-  for (const move of (alternatives || "").split(" ").filter(Boolean)) arrow(svg,move,"white",true);
+  const others = (alternatives || "").split(" ").filter(Boolean);
+  for (const move of others) arrow(svg,move,"white",true,"line");
   for (const move of (moves || "").split(" ").filter(Boolean)) arrow(svg,move,turn);
+  for (const move of others) arrow(svg,move,"white",true,"head");
   figure.insertBefore(svg,figure.querySelector("figcaption"));
 }
 document.querySelectorAll("figure[data-pos]").forEach(makeBoard);

@@ -854,17 +854,26 @@ function draw(parent, name, attributes, label) {
 function centre(square) {
   return [16 + 20 + 40 * files.indexOf(square[0]), 20 + (8 - Number(square[1])) * 40];
 }
-function arrow(svg, move, side = "white", secondary = false) {
+// Every arrow's tip ends on the centre of its target square. Another permitted move (secondary)
+// is drawn in two parts: its light line first, under the played move, then its head on top, light
+// with a white edge, so the played move's line cannot hide where the other move would go.
+function arrow(svg, move, side = "white", secondary = false, part = "all") {
   const colour = side === "black" ? "#003088" : "#a85520";
   const [x,y] = centre(move.slice(0,2));
   const [endX,endY] = centre(move.slice(2));
   const length = Math.hypot(endX-x,endY-y);
   const dx = (endX-x)/length, dy = (endY-y)/length;
-  const tipX = endX-4*dx, tipY = endY-4*dy;
-  const baseX = tipX-10*dx, baseY = tipY-10*dy;
-  const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : secondary ? 0.38 : 0.85});
-  draw(group,"line",{x1:x+15*dx,y1:y+15*dy,x2:baseX,y2:baseY,stroke:colour,"stroke-width":3.6,"stroke-linecap":"round"});
-  draw(group,"polygon",{points:`${tipX},${tipY} ${baseX-4.8*dy},${baseY+4.8*dx} ${baseX+4.8*dy},${baseY-4.8*dx}`,fill:colour});
+  const baseX = endX-13*dx, baseY = endY-13*dy;
+  const head = `${endX},${endY} ${baseX-6.5*dy},${baseY+6.5*dx} ${baseX+6.5*dy},${baseY-6.5*dx}`;
+  if (part !== "head") {
+    const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : secondary ? 0.38 : 0.85});
+    draw(group,"line",{x1:x+15*dx,y1:y+15*dy,x2:baseX,y2:baseY,stroke:colour,"stroke-width":3.6,"stroke-linecap":"round"});
+    if (!secondary) draw(group,"polygon",{points:head,fill:colour});
+  }
+  if (secondary && part !== "line") {
+    draw(svg,"polygon",{points:head,fill:"none",stroke:"#fff","stroke-width":2.2,"stroke-linejoin":"round",opacity:0.9});
+    draw(svg,"polygon",{points:head,fill:"#e2b48f"});
+  }
 }
 
 function words(value) { return value ? value.split(" ") : []; }
@@ -931,8 +940,10 @@ function makeBoard(figure) {
     const [x,y]=centre(sq);
     draw(svg,"use",{href:"#"+piece,transform:`translate(${x-20} ${y-20}) scale(${40/45})`});
   }
-  for (const m of words(moves)) if (m !== chosen) arrow(svg,m,"white",Boolean(chosen));
-  if (chosen) arrow(svg,chosen);
+  const others = chosen ? words(moves).filter(m => m !== chosen) : [];
+  for (const m of others) arrow(svg,m,"white",true,"line");
+  for (const m of chosen ? [chosen] : words(moves)) arrow(svg,m);
+  for (const m of others) arrow(svg,m,"white",true,"head");
   for (const m of words(replies)) arrow(svg,m,"black");
   figure.insertBefore(svg, figure.querySelector("figcaption"));
 }
