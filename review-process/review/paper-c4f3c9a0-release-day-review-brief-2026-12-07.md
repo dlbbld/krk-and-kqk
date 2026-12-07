@@ -35,7 +35,7 @@ Give priority to findings that could affect the release today.
    sharing any earlier findings with that reviewer.
 2. **Check the changes since the closing review.** Compare
    `git diff 398a2496 <reviewed-commit> -- paper/` with the rendered PDF.
-   Use the [closing report](paper-398a2496-closing-review-2026-12-07.md) for
+   Use the closing report `paper-398a2496-closing-review-2026-12-07.md` for
    the earlier findings, then check the changes on their own merits. Check
    that the Section 4 panels, move labels and captions agree with the
    Appendix D scores and show the intended move or resulting position.

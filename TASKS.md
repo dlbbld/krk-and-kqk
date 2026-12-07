@@ -8,16 +8,12 @@
 
 ## Method books and companions
 
-- [ ] Before creating the `1.0.0` tag, rebuild and verify all three book PDFs from the HTML files, confirm the date on their first pages, and commit them. Daniel plans the tag for 8 December 2026: the three HTML books, the `CHANGELOG.md` heading and the README link to it carry that date since 2026-12-07. If the tag moves to another day, change all of them again.
-
 - [ ] Once the `1.0.0` tag exists, open the standalone-instructions link in the KRK half-board print edition and verify its destination before distribution. Check the measurement and project links against the same tag when preparing the release edition.
 
 - [ ] Arrange an HTML-only reading of the current three method books. The requests are the book notes for [half-board](decisions/development/method-books/krk-half-board-method-book-notes.md), [quarter-board](decisions/development/method-books/krk-quarter-board-method-book-notes.md) and [Knight Follow](decisions/development/method-books/kqk-knight-follow-method-book-notes.md). The notes name the editions at commit `19ded626`.
 
 ## Potential method book improvements
 
-- [x] Added the **3.1 Shrink** illustration to the Quarter-board method book. The 3.1 lesson now shows a two-square shrink (Re3) with the position before and after, says that a shrink moves the rook one square or two at most, and says when a two-square shrink occurs (commits `622384d0` and `8db393a4`).
-- [x] Distinguished the Quarter-board corner-start worked-example headings from the formal file and rank instructions in the PDF bookmarks.
 - Consider the placement of the Quarter-board first-reading skip link and whether the verification box should explain how the checker represents the board.
 
 ## Potential method instruction improvements
