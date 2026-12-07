@@ -1,6 +1,6 @@
 # Gemini’s instruction-first review of KRK quarter-board, 1–2 December 2026
 
-Reviewed commit `65728fab9799f967abd78a235492b34855d73691` on `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. The candidate adds two sentences to the neutral selector form after Claude Code’s audit at `258309d9`.
+Reviewed commit `65728fab9799f967abd78a235492b34855d73691` on `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. Reviewer Gemini 4 Carbon High (`gemini-4-carbon-high`, effort high) in Antigravity CLI 1.5.18. The candidate adds two sentences to the neutral selector form after Claude Code’s audit at `258309d9`.
 
 **Gemini’s verdict was complete equivalence on the stated domain.** Its independent selector agreed with the author at every reachable state. The original selector passed on its first submission to the audited checker.
 
