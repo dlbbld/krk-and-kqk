@@ -1,18 +1,32 @@
 # Lean verification of the KRK methods and KQK Knight Follow
 
-**Development draft, Lean 4.36.0.** The initial [review](#review) covered the
-earlier mating proof at `63c1ec4`. All three article methods have a mating
-theorem and a theorem excluding threefold repetition over their full starting
-domains. The [Knight Follow proof](#kqk-knight-follow) at `9c0945cd` has
-also been read against its written instructions and independently rerun.
-On 2026-11-30 all three Lean methods were brought into line with the
-playing instructions as fixed that day and rebuilt; that reading and rerun
-have not been repeated for the changed files.
+**Lean 4.36.0, release 1.0.0.** For each of the three article methods,
+KRK half-board, KRK quarter-board and KQK Knight Follow, Lean proves mate
+within 37, 36 and 31 White moves from every legal starting position and
+excludes threefold repetition. The theorems over all starting positions use
+one `native_decide` step each and therefore trust Lean's compiler and C
+toolchain as well as its kernel. The kernel alone replays a longest permitted game of each
+method.
 
-Daniel asked whether the KRK half-board mating guarantee can also be proved
-in a proof system, as an independent backup to the exhaustive graph check.
-The answer from this experiment: yes, with a proof that trusts Lean's
-compiler; not with Lean's kernel alone in the form tried here.
+In the [final verification run](../decisions/whole-method-verification-2026-12-06.md#lean-proofs)
+of 6 December 2026 all 86 Lean jobs built, and the Lean rules were compared
+with the controller's graphs by play from every starting position:
+313,984, 289,888 and 288,336 paired states, with no difference.
+
+The Lean method files were last changed on 30 November 2026, to match the
+playing instructions as fixed that day. The comparison by play covers them.
+A reading of the changed files against the written instructions, as done
+earlier for the [Knight Follow proof](#kqk-knight-follow), has not been
+repeated.
+
+The Lean work began with Daniel's question whether the KRK half-board
+mating guarantee can also be proved in a proof system, as an independent
+backup to the exhaustive graph check. It can, with a proof that trusts
+Lean's compiler; not with Lean's kernel alone in the form tried. The
+sections below also record earlier runs and reviews, such as the
+[review](#review) of the first mating proof at `63c1ec4` and the comparisons
+with earlier program versions. Those figures describe the program and Lean
+files of their dates; the current comparison is the one above.
 
 ## What is proved
 
