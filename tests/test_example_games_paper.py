@@ -1,5 +1,4 @@
 """Rejection controls for the Appendix B games in the example games check."""
-import os
 from pathlib import Path
 import sys
 import unittest
@@ -8,8 +7,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/checks"))
 import example_games_check as check  # noqa: E402
 
-BIN = ROOT / "target/release"
-KRK = BIN / ("krk_daniel.exe" if os.name == "nt" else "krk_daniel")
 TEX = check.PAPER.read_text(encoding="utf-8")
 
 
@@ -31,12 +28,13 @@ class PaperGamesParse(unittest.TestCase):
         self.assertEqual(marks["app:game-half"][4:6], [True, True])
 
 
-@unittest.skipUnless(KRK.exists(), "release binaries not built")
+@unittest.skipUnless(check.graph_executable(check.BINARY_DIR, "krk-half").is_file(),
+                     "release binaries not built")
 class PaperGamesReject(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.games = {label: (pgn, rows) for label, _, pgn, rows in check.paper_games(TEX)}
-        cls.half = check.load(BIN, "krk-half")
+        cls.half = check.load(check.BINARY_DIR, "krk-half")
 
     def run_half(self, pgn, rows):
         return check.check_paper_game(pgn, rows, *self.half)

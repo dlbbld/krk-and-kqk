@@ -24,6 +24,7 @@ Usage: example_games_check.py [--binary-dir DIR] [--output PATH]
 import argparse
 from collections import defaultdict
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -35,6 +36,7 @@ import chess
 import chess.pgn
 
 ROOT = Path(__file__).resolve().parents[2]
+BINARY_DIR = Path(os.environ.get("METHOD_BINARY_DIR", ROOT / "target/release"))
 EXAMPLES = ROOT / "docs/methods/examples"
 PAPER = ROOT / "paper/paper.tex"
 PAPER_GAMES = {"app:game-half": "krk-half", "app:game-quarter": "krk-quarter",
@@ -57,9 +59,14 @@ def method_of(name):
     return "krk-half"
 
 
+def graph_executable(binary_dir, method):
+    name, _ = SELECTORS[method]
+    return binary_dir / (name + (".exe" if os.name == "nt" else ""))
+
+
 def load(binary_dir, method):
-    exe, args = SELECTORS[method]
-    out = subprocess.run([str(binary_dir / exe), *args, "graph"], check=True,
+    _, args = SELECTORS[method]
+    out = subprocess.run([str(graph_executable(binary_dir, method)), *args, "graph"], check=True,
                          capture_output=True, text=True).stdout
     roots, kids = {}, defaultdict(list)
     for line in out.splitlines():
@@ -237,7 +244,7 @@ def check_paper_game(pgn, rows, roots, kids):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--binary-dir", type=Path, default=ROOT / "target/release")
+    ap.add_argument("--binary-dir", type=Path, default=BINARY_DIR)
     ap.add_argument("--output", type=Path, default=ROOT / "target/example-games.json")
     args = ap.parse_args()
     files = sorted(EXAMPLES.glob("*.pgn"))
