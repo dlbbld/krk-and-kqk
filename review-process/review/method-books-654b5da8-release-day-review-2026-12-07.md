@@ -773,10 +773,16 @@ unplanned mental sum of the half-board p. 9 group counts; neither used it.
 
 ## Unresolved release checks
 
-1. **Daniel's decisions on KF-1 and HB-1**, and on any optional point he
-   adopts. For each adopted correction: change the HTML, reprint that book on
-   Windows, rerun the build checks and record the new SHA-256; a book without
-   a correction stays as reviewed.
+1. **Daniel decided KF-1 and HB-1 on 7 December: both corrected.** KF-1:
+   `5525788c` follows each Knight Follow phase-three part's questions with
+   its own answers. With it, Daniel set new practice headings for all three
+   books: **Questions** and **Answers** in a phase without parts,
+   **Questions · part** and **Answers · part** in a phase with parts, both
+   bookmarked; the Knight Follow chase tip is shortened. HB-1: the file game
+   now mirrors the rank game's stages (Win the e-file, the f-file and the
+   g-file, each ending on its "file is won" board). All three books changed,
+   so all three need the Windows reprint, the build checks and new SHA-256
+   values. The optional points remain Daniel's to decide.
 2. **After the tag, open each book's nine web links.** Seven point at
    `blob/1.0.0`: the method's playing instructions, the paper, and the
    longest-games record (half-board and quarter-board) or the book PGN and
