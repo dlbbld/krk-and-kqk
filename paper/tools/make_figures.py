@@ -15,23 +15,26 @@ FIGURES = {
     'krk-half-board': {
         'krk-half-board-game-start': dict(pos='e2 b1 d4'),
         'krk-half-board-game-mate': dict(pos='g6 a8 g8', turn='mate'),
-        'krk-half-board-overview-1': dict(pos='c3 a4 b6', cage='rank', fence=''),
-        'krk-half-board-overview-2': dict(pos='c3 h5 c6', cage='rank', approach='d4', moves='c3d4'),
-        'krk-half-board-overview-3': dict(pos='f6 b8 f8', turn='mate', control='rank'),
+        # Appendix D.1: after 1.Rb3, before 7.Kc3 and before 18.Rh7+.
+        'krk-half-board-overview-1': dict(pos='e2 b3 d4', turn='black', cage='rank', fence=''),
+        'krk-half-board-overview-2': dict(pos='c2 g4 b5', cage='rank', fence='', approach='c3', moves='c2c3'),
+        'krk-half-board-overview-3': dict(pos='c5 h6 c7', cage='rank', fence='', moves='h6h7'),
     },
     'krk-quarter-board': {
         'krk-quarter-board-game-start': dict(pos='d1 g8 c3'),
         'krk-quarter-board-game-mate': dict(pos='f7 h6 h8', turn='mate'),
-        'krk-quarter-board-overview-1': dict(pos='c5 d4 e2', corner='h1'),
-        'krk-quarter-board-overview-2': dict(pos='d5 d4 e1', corner='h1', targets='e4 d3', moves='d5e4'),
-        'krk-quarter-board-overview-3': dict(pos='e4 d4 e2', corner='h1', moves='d4d3'),
+        # Appendix D.2: after 2...Ke3, before 5.Rd3 and after 18...Kh8.
+        'krk-quarter-board-overview-1': dict(pos='d1 c2 e3', corner='h8'),
+        'krk-quarter-board-overview-2': dict(pos='e2 d2 f4', corner='h8', moves='d2d3'),
+        'krk-quarter-board-overview-3': dict(pos='f7 g6 h8', corner='h8', locks='g6 f7'),
     },
     'kqk-knight-follow': {
         'kqk-knight-follow-game-start': dict(pos='a5 a1 e3'),
         'kqk-knight-follow-game-mate': dict(pos='f3 g2 g1', turn='mate'),
-        'kqk-knight-follow-overview-1': dict(pos='f1 c2 e3', corner='h8', atKnight=''),
-        'kqk-knight-follow-overview-2': dict(pos='e1 a4 b6', corner='h8', atKnight='', knight='c4', moves='a4c4'),
-        'kqk-knight-follow-overview-3': dict(pos='e1 d7 a8', corner='a8', locks='d7 c6', control='c8'),
+        # Appendix D.3: after 2...Kd5, before 8.Qe3 and after 10...Kh1.
+        'kqk-knight-follow-overview-1': dict(pos='a5 c3 d5', corner='h8', atKnight=''),
+        'kqk-knight-follow-overview-2': dict(pos='a4 e1 g2', corner='h8', atKnight='', knight='e3', moves='e1e3'),
+        'kqk-knight-follow-overview-3': dict(pos='a4 e2 h1', corner='h1', locks='e2 f3', control='f1'),
     },
 }
 
