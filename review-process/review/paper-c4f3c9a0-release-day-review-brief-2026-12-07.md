@@ -96,3 +96,86 @@ meaningful mistake.
   planned primary arXiv category is `cs.LO`. Follow `RELEASING.md` for the
   separate authorizations for release publication, archival deposit and
   manuscript submission.
+
+## Additions by Claude Code at preparation, 7 December
+
+5. **Pinned copy, checked at preparation.** `8857d0d5` adds only this brief,
+   so its paper is the one at `c4f3c9a0`. The committed PDF has 33 pages and
+   SHA-256 `e9dca42a…`, as stated above. Its `pdftotext` digest is
+   `f9f677ffc4a5cae6a5634ff38e88a88a524822a227100f9ba0fb258beebefc4b` and
+   its `pdftotext -layout` digest is
+   `48cdf887424be82624ece0fc2b8479e44f68fdea4275e959d4403e5bd5b38abb`
+   (Poppler 26.07.0 on the iMac). `krk_daniel build-id` prints
+   `443117dacc17f82e`.
+6. **Model and size.** Daniel starts the review in a new chat with Opus 5.5,
+   effort max and UltraCode on. The closing review ran ten agents at max
+   effort to completion. Keep to about ten agents: the four tracks, a
+   verifier per track and the coordinator's reproduction of required
+   findings. Hand the agents the frozen export and the measured figures
+   below so they do not rebuild what is already measured.
+7. **What changed since `398a2496`, for track 2.** All changes since the
+   closing review are paper, records and documents; no runtime source,
+   method document or checker changed. In order:
+   `d0f9bcd6` P1–P4 and R1; `9d83fafd` R2 pair counts;
+   `537168a1` Codex redrew the nine Section 4 panels from the Appendix D games;
+   `20318e18` and `e4ebe5c4` caption terms; `3c0d7f32` S1 abstract;
+   `290f6c00` one name per thing (paired states, controller, procedure,
+   starting position, Lean formalisations, runtime source identity);
+   `c30b22d5` S2; `5ba34b54` S4; `0b458ace` S5 in Daniel's wording;
+   `05501470` S6; `d58994c5` S7 (the paper grows to 33 pages);
+   `e88d1374` and `9fe0cda6` S9 in Daniel's wording; `0d6bdd35` S10;
+   `b177c5a1` S11; `7bab0ae3` the shared comparison procedure in 5.3;
+   `095de15c` and `8c1a7655` S12; `eb071226` S13; `0555d1ab` S14;
+   `d8e6d88b` S15 with whole-label figure and table links; `95591c53`
+   whole-label section and appendix links; `a81ff291` S16; `9d318ee3`
+   "Appendices A, B and C" with three links; `ff201979` and `6d5d4b73` the
+   FIDE title. Records: `90b49670` T1, `7e036885` T2, `b5d0a81c` T3,
+   `1a5f6253` T4, `7859ea4a` T5, `81f2646c` and `c4f3c9a0` T6 with `cs.LO`.
+8. **Daniel's decisions; do not raise again without a concrete error.**
+   Precision comes before page count: 33 pages are accepted. The Section 4
+   figures stay pinned beside their text (`[H]`), with the gap at the foot
+   of page 5. The faint light blue knight trace in Figure 3's centre panel
+   stays unexplained. Section 4 states what a rule achieves in the
+   instructions' own terms, not its mechanics (S5). Section 5.3 keeps "in
+   agreement" as the core of the starting-sentence paragraph (S9). S8 is
+   superseded by the new figures. Typographic preferences alone are not
+   findings.
+9. **New claims to check against their evidence.**
+   - 4.2: "After Black replies, the rook can always shrink the quarter cage
+     while remaining connected with its king." Rule 3.2(2) is marked (*);
+     check what the markers check and the rule's wording establish.
+   - 5.3: the reviewed excerpts began "Start with the first phase."; the
+     appendices say "Start with phase zero." (half-board, Knight Follow) and
+     "Start with phase one." (quarter-board), and this is the only
+     difference. Confirmed at preparation in all six reviewed packets under
+     `decisions/evidence/`; recheck by reversing the sentence against the
+     reviewed digests in the readiness record.
+   - 5.3: the models (`gemini-4-carbon-high`, `grok-4.7`, both at high
+     effort) against the six review records.
+   - 5.3: "Claude Code wrote them and Codex audited them" against
+     `decisions/shared-review-checker-2026-12-01.md`, its audit and repair
+     records.
+   - Table 3: the runtime source identity as "a digest of the controller's
+     Rust sources, printed by its `build-id` command" against `src/lib.rs`.
+10. **Build details for track 4.** The paper now loads `hypcap`, which needs
+    `grfext`; TeX Live has both, and the iMac's TinyTeX has them installed.
+    At preparation both engines gave 33 pages with identical page breaks in
+    Appendices A–C, no phase heading, "Playing instructions" heading or
+    manoeuvre lead-in at a page end, and figure and table links landing at
+    the top of the float. Every internal reference links its whole label
+    ("Table 3", "Section 5", "Appendix D.1"); in "Sections 3 and 4" and
+    "Appendices A, B and C" each later number has its own link. Check this
+    in the arXiv test build, the one arXiv will make.
+11. **Known stale records, not new findings.** The readiness record still
+    names candidate `a5eae1ef`, "32 pages" and that candidate's file
+    hashes. The release candidate record replaces them after the dated book
+    builds; mention them only if something else is wrong.
+12. **Isolation and confidentiality.** Give the fresh reader of track 1 a
+    copy of the PDF alone, outside the checkout, with no repository access
+    and no earlier report. The purchased copies of Bramer 1982 and Bratko
+    1978 carry Daniel's name and e-mail as a watermark. They lie outside the
+    repository and are not needed, because the bibliography review is
+    carried forward. Never open, quote, upload or commit them.
+13. **Delivery.** Change no paper or record file during the review; the
+    report is the only new file. Commit and push it, then give Daniel the
+    verdict and the link. Corrections wait for his decision.
