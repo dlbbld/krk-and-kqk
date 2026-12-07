@@ -16,6 +16,20 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## Remove the unadopted experiments from the controller, 2026-12-07
+
+Daniel decided to remove the unadopted experiments from the controller
+instead of describing in the paper which source files the runtime source
+identity covers. The six quarter-board experiments (final-rank pattern,
+last-rank chase, half-board finish, fixed rank or file play,
+forced-opposition mate, edge-opposition finish) were compiled in but lay
+outside the identity; the half-board one-strip experiment lay inside it.
+All seven were removed with their command-line selectors and the one-strip
+executable and measuring tool. Every compiled Rust source file now belongs
+to the runtime source identity, `dfb8de021c2f3b69`. The three method files are
+unchanged. The experiment records stay in `decisions/`; the removed code is
+byte-identical in [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
+
 ## Share review handoffs on GitHub, 2026-12-07
 
 Daniel asked that review briefs and other materials prepared for Claude Code

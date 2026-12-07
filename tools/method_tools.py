@@ -17,18 +17,16 @@ SOURCE_FILES = (
     'src/kqk.rs', 'src/kqk/knight_follow.rs', 'src/kqk/position.rs',
     'src/bin/support/measurement.rs', 'src/bin/support/cli.rs',
     'src/bin/krk_daniel.rs', 'src/bin/krk_multi.rs', 'src/bin/kqk_daniel.rs',
-    'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
     'src/kqk/geometry.rs',
 )
 METHODS = {'half': 'KRK half-board',
            'half-optimized': 'KRK half-board optional optimization',
-           'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
            'queen': 'KQK knight follow method'}
 
 
 def executable(method):
-    name = {'queen': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
+    name = 'kqk_daniel' if method == 'queen' else 'krk_daniel'
     # WSL validation keeps its artifacts separate from native Windows builds.
     directory = Path(os.environ.get('METHOD_BINARY_DIR', ROOT / 'target/release'))
     return directory / (name + ('.exe' if os.name == 'nt' else ''))
@@ -36,7 +34,7 @@ def executable(method):
 
 def command(method, mode):
     args = [str(executable(method))]
-    if method not in ('queen', 'one-strip'):
+    if method != 'queen':
         args.append('--' + method)
     return args + [mode]
 

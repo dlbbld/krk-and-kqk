@@ -1,5 +1,7 @@
 # KRK quarter-board with a forced-opposition mate: experiment — 2026-11-07
 
+**Code removed, 2026-12-07.** The experiment's code and its command-line selector were removed from the controller; they are kept in [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
+
 **Experiment, not adopted.** Daniel asked whether this mate pattern helps the
 quarter-board method. Rank play, White Kd5, Rc6 v Black Kd8, White to move:
 

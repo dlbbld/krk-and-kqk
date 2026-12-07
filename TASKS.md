@@ -22,7 +22,7 @@
 ## Potential method instruction improvements
 
 - [ ] In KRK Half-board, consider making the last sentence of [Select rank or file](docs/methods/krk-half-board-method.md#select-rank-or-file) name the first rule explicitly. Proposed wording is “Start checking at 2.R1 for rank play or 2.F1 for file play.”
-- [ ] In KRK Half-board and KRK Quarter-board, limit the guarantee “The instructions guarantee that a rule whose condition holds supplies at least one move” to the rules the player actually reaches by following the instructions. As written it also covers positions or remembered states that play never reaches, where some rules would supply no move. KQK Knight Follow already says “When you reach a rule whose condition holds”. The paper states the limit in Section 5.3 since 2026-12-07 (O4 of the [release-day paper review](review-process/review/paper-c4f3c9a0-release-day-review-2026-12-07.md)).
+- [ ] In KRK Half-board and KRK Quarter-board, limit the guarantee “The instructions guarantee that a rule whose condition holds supplies at least one move” to the rules the player actually reaches by following the instructions. As written it also covers positions or remembered states that play never reaches, where some rules would supply no move. KQK Knight Follow already says “When you reach a rule whose condition holds”. The paper states the limit in Section 5.3 since 2026-12-07 (O4 of the release-day paper review of 7 December).
 - [ ] Simplify step 2 of the KRK Half-board [king approach square definition](docs/methods/krk-half-board-method.md#king-approach). Proposed wording for rank play is “From that square, step one square along the rank towards the farther edge of the board.” Use “along the file” in file play.
 
 ## Deferred questions

@@ -17,6 +17,17 @@ guarantees under the stated starting conditions.
 
 ### Changes since 0.8.0
 
+- Unadopted experiments removed from the controller, 2026-12-07: Daniel
+  decided to remove the six quarter-board experiments (final-rank pattern,
+  last-rank chase, half-board finish, fixed rank or file play,
+  forced-opposition mate, edge-opposition finish) and the half-board
+  one-strip experiment with its `krk_one_strip_experiment` executable and
+  `tools/measure_one_strip.py`. The six quarter-board files had been compiled
+  in but lay outside the runtime source identity. Every compiled Rust source
+  file is now part of it. `SOURCE_FILES` has 15 entries and the runtime source
+  identity is `dfb8de021c2f3b69`. The method files `src/krk/half.rs`,
+  `src/krk/quarter.rs` and `src/kqk/knight_follow.rs` are unchanged. The
+  removed files are byte-identical at tag `0.8.0`; their decision records stay.
 - Claims in the Notes, 2026-12-05: Daniel decided that the facts stated in
   the Notes of the method documents are checked. One check reads the 13 Notes
   of KRK half-board, KRK quarter-board and KQK Knight Follow, refuses a Note

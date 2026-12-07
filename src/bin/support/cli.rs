@@ -16,12 +16,6 @@ pub fn run(mut method: Method) -> Result<(), String> {
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
-            "--quarter-final-rank" => Some(Method::QuarterFinalRank),
-            "--quarter-rank-chase" => Some(Method::QuarterRankChase),
-            "--quarter-half-finish" => Some(Method::QuarterHalfFinish),
-            "--quarter-fixed-play" => Some(Method::QuarterFixedPlay),
-            "--quarter-opposition-mate" => Some(Method::QuarterOppositionMate),
-            "--quarter-edge-opposition" => Some(Method::QuarterEdgeOpposition),
             _ => None,
         };
         if let Some(selection) = selection {
@@ -168,7 +162,7 @@ fn input_fens(arguments: &[String]) -> Result<Vec<String>, String> {
 
 fn labels(method: Method) {
     match method {
-        Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
+        Method::Half | Method::HalfOptimized => {
             use half::Rule::*;
             for rule in [
                 TrapStepF, TrapWaitF, TrapMateF, TrapStep, TrapWait, TrapMate, B1, B2, B3, B4, FR0,
@@ -197,33 +191,6 @@ fn labels(method: Method) {
                     _ => println!("{}", rule.label()),
                 }
             }
-        }
-        Method::QuarterFinalRank => {
-            for rule in quarter::RULES {
-                println!("{}", rule.label());
-            }
-            println!("Quick mating task");
-            for label in krk_and_kqk::krk::quarter_final_rank::LABELS {
-                println!("{label}");
-            }
-        }
-        Method::QuarterRankChase => {
-            for rule in quarter::RULES {
-                println!("{}", rule.label());
-            }
-            println!("Quick mating task");
-            for label in krk_and_kqk::krk::quarter_rank_chase::LABELS {
-                println!("{label}");
-            }
-        }
-        Method::QuarterHalfFinish
-        | Method::QuarterFixedPlay
-        | Method::QuarterOppositionMate
-        | Method::QuarterEdgeOpposition => {
-            for rule in quarter::RULES {
-                println!("{}", rule.label());
-            }
-            println!("Quick mating task");
         }
         Method::Queen => {
             for rule in knight_follow::RULES {

@@ -1,5 +1,7 @@
 # KRK quarter-board: final-rank pattern experiment — 2026-11-06
 
+**Code removed, 2026-12-07.** The experiment's code and its command-line selector were removed from the controller; they are kept in [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
+
 **Experiment, not adopted.** Daniel asked whether the quarter-board method can
 finish with another mating pattern instead of keeping king and rook connected
 to the end. Phases one to three stay; when the quarter cage is one line, the

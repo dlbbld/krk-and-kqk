@@ -1,5 +1,7 @@
 # KRK quarter-board: last-rank chase experiment — 2026-11-07
 
+**Code removed, 2026-12-07.** The experiment's code and its command-line selector were removed from the controller; they are kept in [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
+
 **Experiment, not adopted.** Daniel found this manoeuvre in the tablebase:
 phases one to three push Black's king onto the last rank (or file); then our
 king walks round the rook onto that rank and chases Black's king along it.

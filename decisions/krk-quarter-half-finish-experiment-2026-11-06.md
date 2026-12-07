@@ -1,5 +1,7 @@
 # KRK quarter-board with the half-board finish: experiment — 2026-11-06
 
+**Code removed, 2026-12-07.** The experiment's code and its command-line selector were removed from the controller; they are kept in [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
+
 **Experiment, not adopted.** Daniel asked what happens if the quarter-board
 method switches to the KRK half-board play for the last ranks once our king
 stands on the rank next to the rook's rank (rank play; file play the same with

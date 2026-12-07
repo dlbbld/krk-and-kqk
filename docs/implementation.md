@@ -71,8 +71,8 @@ skipping 2.R5/2.F5. Its switch rules, labelled 2.R0/2.F0, are checked first on
 each turn; when a switch qualifies, only switching moves are offered for that
 chosen direction. The initial choice remains free when both half cages exist.
 `--half-optimized` selects this experiment in the CLI.
-The historical one-strip experiment retains its earlier freely declined
-ordinary switches through `allowed_moves_with_switches`.
+`allowed_moves_with_switches` keeps the freely declined ordinary switches
+of the one-strip experiment, whose code was removed on 2026-12-07.
 2.R7/2.F7 wait by moving to the far edge, or one square inward when already there.
 See the [verification of that experiment](../decisions/krk-half-optional-optimization.md).
 Phase zero is entered only at the start of a game, by `Play::new`: 0.1
