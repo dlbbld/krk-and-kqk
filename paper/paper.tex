@@ -62,7 +62,8 @@ program plays and whether it follows the instructions, checking rule priorities,
 permitted choices, continuations and endings. From every legal White-to-move
 placement with no castling rights and a zero half-move clock (175{,}168
 for KRK and 144{,}508 for KQK), we examine every White move the procedure
-permits and every legal Black reply. The longest games take 37 White moves
+permits and every legal Black reply; every such game ends in checkmate.
+The longest games take 37 White moves
 for KRK half-board, 36 for KRK quarter-board and 31 for KQK Knight Follow.
 No position occurs three times. For all three procedures, formalisations
 in Lean also establish the respective mating bounds and exclude threefold
