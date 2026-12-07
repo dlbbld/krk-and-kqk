@@ -15,7 +15,7 @@
 
 ## Potential method book improvements
 
-- [x] Deferred the proposed **3.1 Shrink** illustration until after 1.0.0. The idea is to show one-square and two-square rook moves side by side and explain the two-square limit before readers try Exercise A3.1.
+- [x] Added the **3.1 Shrink** illustration to the Quarter-board method book. The 3.1 lesson now shows a two-square shrink (Re3) with the position before and after, says that a shrink moves the rook one square or two at most, and says when a two-square shrink occurs (commits `622384d0` and `8db393a4`).
 - [x] Distinguished the Quarter-board corner-start worked-example headings from the formal file and rank instructions in the PDF bookmarks.
 - Consider the placement of the Quarter-board first-reading skip link and whether the verification box should explain how the checker represents the board.
 
