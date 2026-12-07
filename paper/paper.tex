@@ -668,7 +668,7 @@ formalisations provide a further check for all three
 \small
 \begin{tabular}{@{}p{0.30\linewidth}ccc@{}}
 \toprule
-Check on the complete graph & KRK half-board & KRK quarter-board & KQK Knight Follow \\
+Verification check & KRK half-board & KRK quarter-board & KQK Knight Follow \\
 \midrule
 Independent chess replay & yes & yes & yes \\
 Universal termination & yes & yes & yes \\
@@ -712,36 +712,28 @@ lines of 37, 36 and 31 White moves and the means of
 \tabref{tab:results}. Each selector was then compared with the
 controller on every state reached in play. All six comparisons agreed on
 which moves White could play, which rule selected each move, which replies
-Black could make and how play continued after each reply. The counts below
-give the number of paired states covered by the comparison of each
-reviewer's selector. A state includes the board position and the place in
-the instructions at which White resumes play. A paired state joins two
-states reached by the same moves, one from each implementation. Because
-each implementation keeps its own memory, one graph node can pair with
-several states, so these counts exceed the graph nodes of
-\tabref{tab:results}. For the same reason, the Lean and instruction-model
-pairings of \secrefs{sec:lean}{sec:results} give slightly
-different counts for KRK quarter-board and KQK Knight Follow.
+Black could make and how play continued after each reply. Each comparison
+followed every permitted White move and every Black reply from every legal
+starting position until the game ended. It reached every node of the
+controller's graph (\tabref{tab:results}) and found no difference. The
+records of the six comparisons:
 
 \begin{itemize}
 \needspace{2\baselineskip}
 \item \textbf{KRK half-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-half-shared-2026-12-06.md}{Gemini's comparison}
 and
-\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-half-shared-2026-12-02.md}{Grok's comparison}
-each covered 313{,}984 paired states.
+\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-half-shared-2026-12-02.md}{Grok's comparison}.
 \needspace{2\baselineskip}
 \item \textbf{KRK quarter-board.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-krk-quarter-shared-2026-12-02.md}{Gemini's comparison}
 and
-\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-quarter-shared-2026-12-02.md}{Grok's comparison}
-each covered 288{,}928 paired states.
+\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-krk-quarter-shared-2026-12-02.md}{Grok's comparison}.
 \needspace{2\baselineskip}
 \item \textbf{KQK Knight Follow.}
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/gemini-knight-follow-shared-2026-12-02.md}{Gemini's comparison}
 and
-\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-knight-follow-shared-2026-12-02.md}{Grok's comparison}
-each covered 288{,}280 paired states.
+\href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/grok-knight-follow-shared-2026-12-02.md}{Grok's comparison}.
 \end{itemize}
 
 The AI assistants that helped develop the project (see Use of AI
@@ -790,10 +782,10 @@ attained. The KRK quarter-board game runs from
 White Kb1 and Rh8 against Black Ke3 and ends with 36.\,Rf8\#.
 
 The Lean formalisations are tied to the controller by a comparison by play. From
-every legal starting position, each pair of a Lean state and a controller state reached
-by the same moves must agree in its longest line and in its permitted White
-moves and Black replies. All 313{,}984, 289{,}888 and 288{,}336 paired states of
-the three procedures agree. The sources and reproduction records are linked
+every legal starting position, the comparison follows every permitted White
+move and every Black reply until the game ends. At every point, the Lean
+model and the controller agree in the longest line and in the permitted
+White moves and Black replies. The sources and reproduction records are linked
 in \secref{sec:availability}.
 
 \section{Results}
@@ -837,9 +829,8 @@ actual game, so recovery has no fixed allowance of mistakes. In uninterrupted pl
 of any position with the same side to move.
 
 For the cited release, the instruction-model pairings found no difference
-in rule, candidate set or continuation: over 313{,}984 paired states for
-KRK half-board, 289{,}888 for KRK quarter-board and 288{,}336 for KQK
-Knight Follow. These are instruction-model comparisons, not independent AI
+in rule, candidate set or continuation, along every permitted White move
+and every Black reply from every legal start. These are instruction-model comparisons, not independent AI
 reviews.
 
 
