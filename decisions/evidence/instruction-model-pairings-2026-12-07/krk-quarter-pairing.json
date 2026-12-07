@@ -1,0 +1,64 @@
+{
+  "commit": "d0f9bcd61d034c03f0abc38dd3b4231ade08ddb0",
+  "dependency_sha256_lf": {
+    "src/lib.rs": "a43d8e6449a2fd081ad8c82c6a54a13c78b4d251060f0c8801bc919708e952d1",
+    "src/board.rs": "8b421591232f9ac8cbc2df145a0f0554b4bd924d3fa59080f8dd11251582b3cc",
+    "src/core.rs": "d286161a3520aa28b2142eebb778891f19244cd8cf8e73de717b73246426d8c5",
+    "src/krk.rs": "f3fcf5122dc7e51234313c0adddf2710e08a1270e87bebea05995553d1e2e041",
+    "src/krk/half.rs": "06b50233b3ef3174d0aa97a09c731a966dc2463c5c52e61590d0c8d018357c28",
+    "src/krk/quarter.rs": "f5e762b27b1b9f229ce0df8b3e278132280a1865c2a79467f884923b99d97531",
+    "src/kqk.rs": "471f0f2d1ef4750308d6008564e4a11449b5c74f3d6523282d307c93adffdb3f",
+    "src/kqk/knight_follow.rs": "6c6dbc4793b02cb0e4efa79b51340abac888a872386698d98dedf59451187ceb",
+    "src/kqk/position.rs": "b70ee6cca4a6ce7379c6ebaf46aecc98aa91d0945337d907b4458cc1dec0be32",
+    "src/bin/support/measurement.rs": "b212d0db472c94a3cbac709c7ddb3b9a2a9300487bd9287da24032805ffa30a9",
+    "src/bin/support/cli.rs": "7eec662d470d58ef2b81dea5f62988feb6c93cf92bfcaed0868e0a9795c37a84",
+    "src/bin/krk_daniel.rs": "e43a84cb56fae104634eea179f92aab22d2022699c017b393563d31b60ed213d",
+    "src/bin/krk_multi.rs": "a7d4028dfe7d9a7afff54e844a6bb301b55af45ce77911579634a8786fbd394c",
+    "src/bin/kqk_daniel.rs": "4a97b2e4cfe6b05d476806d8c73237e8805d7e093ab87e2935d84f7b55824a6f",
+    "src/krk/half_one_strip.rs": "31159b92eca19882f051e89b21c51bc2538940822b5bf602d972c268782dfbbe",
+    "src/bin/krk_one_strip_experiment.rs": "2a71402cabd070c828ca774baec244d56e2efa065d0c576f1f101ad1c9add2ea",
+    "src/kqk/geometry.rs": "8f657b9b5a451aec0c10f2f414613f24fdd35ff551e93ce3495baf96d40de07d",
+    "tools/method_tools.py": "bf450aee61328bd5802b0749471592c4259b21d82f06fe28d6fd8173b11bbcd4",
+    "tools/rule_labels.py": "65c6e18c2bfd4d31a67ad12146c63b81b24ebf372c20c714c418b0b64eb5dd3c",
+    "tools/checks/krk_instruction_chess.py": "83d618b7492ada1e03eb5f6da0f5ce52b1799dc9b6ce8efc76eff1a1cf6451d0",
+    "tools/checks/krk_quarter_instruction_model.py": "971716bfbcadfa00c557ef80dc062e9da81b9c37e0a34002bd7e722e998fec7d",
+    "tools/checks/krk_quarter_continuation_check.py": "1dee867fb60b93c4ded8d24449d38c5ce9153a4308e87a954b9530c7ecdde549",
+    "tools/checks/acyclic_board_history.py": "31abe7866036713645dc8133af324bd1c0f0db71089faa59cf116db1cab28f38"
+  },
+  "result": {
+    "source": "443117dacc17f82e",
+    "binary_sha256": "26c53f3f16e35054f3a9c2ef6a0f68e5045c87e6bfc2e5312e13feaab5a1aa82",
+    "roots": 175168,
+    "controller_states": 176672,
+    "paired_states": 289888,
+    "paired_transition_checks": 3410808,
+    "normalized_startup_nodes": 0,
+    "graph_payload_sha256": "5a8d6efe2cef6ecd1c1f1e693f268651ad5d595c6696b47576dff26efa094702",
+    "discrepancies": 0,
+    "maximum": 36,
+    "sum_root_lengths": 4363236,
+    "board_history": {
+      "controls": 250,
+      "white": {
+        "groups_with_at_least_three_occurrences": 8,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      },
+      "black": {
+        "groups_with_at_least_three_occurrences": 98904,
+        "maximum_chain_within_those_groups": 2,
+        "groups_with_a_third_visit_on_one_path": 0
+      }
+    },
+    "phase_two": {
+      "phase_two_entry_boards": 8504,
+      "phase_two_states": 10612,
+      "maximum_white_moves_to_valid_cage_or_mate": 4,
+      "valid_cage_exits": 53672,
+      "mating_exits": 24
+    },
+    "phase_four_target_invariance": true,
+    "rule_3_3_written_cases_compared_with_earlier_wording": 1592,
+    "note": "Lengths are the paired controller graph values; independently replay with method_graph.verify."
+  }
+}

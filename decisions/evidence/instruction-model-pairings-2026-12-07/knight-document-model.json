@@ -1,0 +1,30 @@
+{
+ "source": "443117dacc17f82e",
+ "graph_sha256": "b3e333c2d21738c2bf6622cbd18b204c6f88bfb272dac601f6485e71990c0ca4",
+ "document_sha256_lf": "0259fda6d9a2bebac2c6668cbf07476ff5ffcabca9bbb5f5a70ec896751726b4",
+ "checker_sha256_lf": "fec808c25fe18a47e6dfb70565b87179ce517cda9af5b073c1e3a960a630c45f",
+ "legal_starts": 144508,
+ "paired_states": 288336,
+ "decisions_by_rule": {
+  "A1": 110752,
+  "A2": 23448,
+  "C1": 78448,
+  "C2": 136,
+  "C3": 416,
+  "C4": 24,
+  "F1": 832,
+  "F2": 3444,
+  "F3": 3444,
+  "F4": 60776,
+  "F5": 2960,
+  "M1": 744,
+  "M2": 56,
+  "M3": 64,
+  "M4": 2600,
+  "Z1": 192
+ },
+ "gaps": 0,
+ "mismatches": 0,
+ "mismatch_examples": [],
+ "passed": true
+}

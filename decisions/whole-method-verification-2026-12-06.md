@@ -149,6 +149,25 @@ macOS 26.6.2 on arm64. This is macOS validation, not Linux or native
 Windows validation. The Rust and Lean runs shared the machine, so the
 durations are not benchmarks.
 
+## Instruction-model pair counts, 7 December
+
+The live checks above report their pairings only as passed. To record the
+counts that Section 6 of the paper cites, the three pairing checks were run
+again on 7 December on a clean checkout of
+`d0f9bcd61d034c03f0abc38dd3b4231ade08ddb0`, runtime source identity
+`443117dacc17f82e`, with `python3 tools/live_checks.py --only
+krk-half-pairing krk-quarter-pairing knight-document-model`. All three pass:
+
+| Method | Paired states | Differences |
+| --- | ---: | ---: |
+| KRK half-board | 313,984 | 0 |
+| KRK quarter-board | 289,888 | 0 |
+| KQK Knight Follow | 288,336 | 0 |
+
+The [receipts](evidence/instruction-model-pairings-2026-12-07/) are kept
+apart from this run's hashed log archive. No checker or runtime source
+changed between `c637bd14` and that commit.
+
 ## What this run does not cover
 
 - The print editions of the method books are PDFs built from the HTML on
