@@ -3,6 +3,7 @@
 ## Article candidate
 
 - [ ] Assemble and test the Zenodo archive from the final tag. Record the final version tag and its exact commit. Before publishing the record, set its publication date to the release day and add a description. The DOI `10.5281/zenodo.24607246` is reserved on the draft, which carries the title cited in reference [1]. See the [publication plan](docs/authorship-and-publication.md#zenodo).
+- [ ] Assess whether the paper's figures in Section 4 should show positions from the three complete games of Appendix D instead of separate example positions (Daniel, 7 December 2026). Drawing them from the games would make the paper more self-contained, with fewer but better explained examples. Weigh this against how clearly game positions show each idea (cage, approach square, shrink, inversion, lock square). Until then the figures stay as they are, and Section 4 says they are separate examples. The question arose from finding P3 of the closing paper review of 7 December 2026, which found the figures easy to mistake for positions from the games.
 - [ ] After cutting the checked release, confirm the arXiv category, complete endorsement if requested, and inspect the submission preview. See the [submission steps](RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv).
 
 ## Method books and companions

@@ -23,9 +23,8 @@ include the unnumbered parts. The appendix headings and bookmarks read
 "Appendix A" to "Appendix D". Two related-work sentences now describe Bramer 1982 and
 Bratko 1978 as their originals state them; both were checked in Daniel's
 purchased copies. The paper links the final
-[whole-method verification](whole-method-verification-2026-12-06.md). The verification-record link
-waits for the final verification run, and the arXiv source ZIP is built
-after it.
+[whole-method verification](whole-method-verification-2026-12-06.md). The arXiv source ZIP is built
+from the final candidate.
 
 ## Reviewed playing instructions
 
@@ -141,8 +140,7 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
   [Bramer conference paper](https://people.csail.mit.edu/brooks/idocs/IJCAI79vol1.pdf#page=92)
   and [Zuidema report](https://ir.cwi.nl/pub/9479/9479D.pdf) confirm their
   bibliographic details. The [publisher record for Sadikov and Bratko](https://link.springer.com/article/10.1007/s10994-006-6747-7)
-  confirms authors, year, volume and pages. The remaining reference checks
-  stay open.
+  confirms authors, year, volume and pages.
 - Daniel made the repository public on 6 December. The unauthenticated
   GitHub API lists the three HTML editions and three PDFs. The earlier print
   editions downloaded anonymously from branch commit `e099b832` matched
@@ -170,7 +168,7 @@ recorded checker hashes. A clean extraction matched the file manifest,
 including the paper PDF and both formats of all three books. The unpacked TeX
 compiled to 32 pages with pdfLaTeX and BibTeX. The Rust source matches the
 previous archive preflight, which passed the compile-only check. The deposit
-package still needs its final release tag and verification record. Since
+package must be reassembled from the final release tag, which includes the final verification record. Since
 `d68ccd24`, the Quarter-board and Knight Follow print editions, the paper
 source, its bibliography and the paper PDF have changed; repeat the preflight on the final tag.
 
@@ -178,7 +176,7 @@ source, its bibliography and the paper PDF have changed; repeat the preflight on
 | --- | --- |
 | Gemini review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
 | Grok review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
-| Claim scope and manuscript | Claude Code's pre-release review at `a4b2230e` found no blocker. Its text corrections are applied. C13 is closed. Section 5.3's statement about the author's decisions agrees with [Gemini's completed Half-board record](gemini-krk-half-shared-2026-12-06.md#findings-on-the-playing-instructions). The [example games check](../tools/checks/example_games_check.py) now covers the three Appendix D games; its run at the release commit and the verification-record link await the final run. |
+| Claim scope and manuscript | Claude Code's pre-release review at `a4b2230e` found no blocker. Its text corrections are applied. C13 is closed. Section 5.3's statement about the author's decisions agrees with [Gemini's completed Half-board record](gemini-krk-half-shared-2026-12-06.md#findings-on-the-playing-instructions). The [example games check](../tools/checks/example_games_check.py) now covers the three Appendix D games; the [final whole-method run](whole-method-verification-2026-12-06.md) passed it with 111 games, and the paper links that record. The release-branch verification (RELEASING.md step 5) runs it again. |
 | Simplification and instruction clarity | [Gemini's Half-board proposals](gemini-krk-half-shared-2026-12-06.md#geminis-proposals-for-daniels-decision) have recorded decisions. The two potential Half-board instruction improvements from this discussion are in [TASKS.md](../TASKS.md#potential-method-instruction-improvements). |
 | Mutual audit of the verification checks | Recorded in the [Codex audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md). The earlier audit findings on duplicate starts and altered Notes were fixed and rechecked. The report gives the limits of the standalone priority check and the results on the retained graphs. |
 | Technical verification | Passed. The [final whole-method run](whole-method-verification-2026-12-06.md) on a clean checkout of `0bc5bba0` passes every check, with the method surface check after its one-line correction in `c637bd14`. Before tagging, confirm that no runtime source, method document, checker or package configuration changed since `c637bd14`. The quarter-board print edition must be rebuilt for the tip added to its HTML in `bb00c549`. |

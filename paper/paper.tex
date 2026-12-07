@@ -94,8 +94,8 @@ while the proofs concern their formal encoding.
 
 AI assistance helped us turn familiar mating ideas into precise playing
 rules and develop the programs and formal proofs used to verify them.
-Even with only three pieces, our comparisons cover more than 280{,}000
-White decision states per method. At each we check every permitted White
+Even with only three pieces, each procedure's graph of permitted play has
+more than 175{,}000 states with White to move (Table~\ref{tab:results}). At each we check every permitted White
 move and every legal Black reply.
 
 Our design objective is to make move selection as simple as we can while
@@ -332,6 +332,9 @@ of a manoeuvre are numbered, as in 3.2(2).
 \section{The procedures}
 \label{sec:methods}
 
+The figures in this section show example positions, not positions from the
+games of Appendix~\ref{app:games}.
+
 \subsection{KRK half-board}
 
 \noindent\gameexcerpt{app:game-half}
@@ -366,7 +369,7 @@ approach square for the black king on c6 (centre). The blue squares show
 how it is found: down Black's king's file to the rank beyond the rook, then
 one square towards the h-file. The orange arrow shows
 White's move and the green ring marks its destination. Black's reply
-Kd6 brings the kings into opposition. The game ends
+Kd6 brings the kings into opposition. The example ends
 with a rook check on the edge (right); the outlined squares around Black's
 king are all covered by the rook or White's king.}
 \label{fig:half}
@@ -690,7 +693,9 @@ the instructions at which White resumes play. Each comparison counts pairs
 of states reached by the same moves, one from each implementation. Because
 each implementation keeps its own memory, one graph node can pair with
 several states, so these counts exceed the graph nodes of
-Table~\ref{tab:results} and differ between comparisons.
+Table~\ref{tab:results}. For the same reason, the Lean and instruction-model
+pairings of Sections~\ref{sec:lean} and~\ref{sec:results} give slightly
+different counts for KRK quarter-board and KQK Knight Follow.
 
 \begin{itemize}
 \needspace{2\baselineskip}
@@ -809,8 +814,8 @@ reviews.
   the same numbers of White-to-move placements~\cite[Table~1, p.~97]{hurd2005}. The UCI
   KRK dataset covers Black-to-move positions, including draws and
   positions already mated~\cite{bain1994}.
-  A separate retrograde analysis included with the paper reproduces both
-  maxima. The KRK half-board example in Section~\ref{sec:related} shows one
+  A separate retrograde analysis in the repository
+  (\nolinkurl{paper/tools/optimal_maxima.py}) reproduces both maxima. The KRK half-board example in Section~\ref{sec:related} shows one
   reason a geometric procedure may take longer.
 \item \textbf{Verification.} All three Lean mating and repetition proofs
   concern formal move definitions. Their applicability to the published
