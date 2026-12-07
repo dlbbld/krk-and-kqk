@@ -96,10 +96,9 @@ for sec in re.split(r'(?=<(?:section|article)[^>]*(?:id|aria-labelledby)=")', te
             lock, *support = a['locks'].split()
             moved = {m[2:] for m in a.get('moves', '').split()}
             report(lock == queen or lock in moved, '%s: the first ring is the queen square or the square she moves to' % tag)
-            if support:
-                expected = {'a1': 'c3', 'a8': 'c6', 'h1': 'f3', 'h8': 'f6'}.get(a.get('corner'))
-                report(queen == lock and support == [expected],
-                       '%s: the support ring belongs to this corner and the queen already occupies the lock' % tag)
+            # Both rings are always shown: the queen's lock (Q) and our king's support mating square (K).
+            expected = {'a1': 'c3', 'a8': 'c6', 'h1': 'f3', 'h8': 'f6'}.get(a.get('corner'))
+            report(support == [expected], '%s: the second ring is the support mating square of this corner' % tag)
 print('boards with White arrows: %d; boards with Black replies: %d' % (white_boards, reply_boards))
 report(not wrong_outlines, 'queen outlines match knight distance outside the practice questions'
        + (': ' + ', '.join(wrong_outlines) if wrong_outlines else ''))
