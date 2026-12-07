@@ -84,6 +84,9 @@ full CC BY 4.0 notice and artwork credits at the back. Their
 versioned repository links require a live check after tagging. The paper
 builds with Tectonic and with pdfLaTeX and BibTeX. Both builds contain the
 three instruction appendices and the three complete game scores.
+The 15 figure PDFs embed only a subset of Segoe UI, flagged for editable
+embedding (OS/2 fsType 8), which permits embedding in a distributed
+document; checked on 7 December after the figures were redrawn.
 The book PDF outline check found 69 doubled titles and three book title
 spacing errors. Correcting the titles preserved the outline hierarchy,
 page and named destinations, and accessibility tags. That check recognised
