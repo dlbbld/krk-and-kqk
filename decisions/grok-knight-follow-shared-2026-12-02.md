@@ -1,4 +1,4 @@
-# Grok's instruction-first review of KQK Knight Follow, 2 December 2026
+# Grok's independent AI review of KQK Knight Follow, 2 December 2026
 
 Packet candidate `a79a3c6f4a09e0883f2a7cef611b4bff56defc60` on
 `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. The

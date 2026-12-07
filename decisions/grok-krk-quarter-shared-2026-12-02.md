@@ -1,4 +1,4 @@
-# Grok's instruction-first review of KRK quarter-board, 2 December 2026
+# Grok's independent AI review of KRK quarter-board, 2 December 2026
 
 Packet candidate `d8e3ba2e9d6abc90857a919a37d76aac4c425124` on
 `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. The

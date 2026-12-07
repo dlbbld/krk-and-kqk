@@ -1,4 +1,4 @@
-# Gemini’s independent review of KQK Knight Follow, 2 December 2026
+# Gemini’s independent AI review of KQK Knight Follow, 2 December 2026
 
 Reviewed commit `f82b7022c5583bb9c8e868dda339579bd47d9467` on `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. Reviewer Gemini 4 Carbon High in Antigravity CLI 1.5.18. Coordinator Codex.
 

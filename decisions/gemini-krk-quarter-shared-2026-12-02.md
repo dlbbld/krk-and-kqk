@@ -1,6 +1,6 @@
-# Gemini’s instruction-first review of KRK quarter-board, 1–2 December 2026
+# Gemini’s independent AI review of KRK quarter-board, 1–2 December 2026
 
-Reviewed commit `65728fab9799f967abd78a235492b34855d73691` on `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. Reviewer Gemini 4 Carbon High (`gemini-4-carbon-high`, effort high) in Antigravity CLI 1.5.18. The candidate adds two sentences to the neutral selector form after Claude Code’s audit at `258309d9`.
+Reviewed commit `65728fab9799f967abd78a235492b34855d73691` on `codex/post-0.8.0`. Chess runtime source identity `443117dacc17f82e`. Reviewer Gemini 4 Carbon High (`gemini-4-carbon-high`, effort high) in Antigravity CLI 1.5.18. Coordinator: Codex. The candidate adds two sentences to the neutral selector form after Claude Code’s audit at `258309d9`.
 
 **Gemini’s verdict was complete equivalence on the stated domain.** Its independent selector agreed with the author at every reachable state. The original selector passed on its first submission to the audited checker.
 
@@ -95,4 +95,4 @@ python tools/high_level_review_compare.py --graph "$out/graph.tsv" \
   --per-start "$out/blind/per-start.tsv" --reached "$out/blind/reached.tsv" --output "$out/by-board.json"
 ```
 
-The review covers the three instruction-first stages for the pinned quarter-board candidate. The optional fourth stage on the explanations and companion was outside this run. A second independent reviewer of this wording is still due. [Player-burden predictions](evidence/gemini-krk-quarter-shared-2026-12-01/initial/usability.md) · [Gemini’s code-aware assessment](evidence/gemini-krk-quarter-shared-2026-12-01/comparison-assessment/comparison.md)
+The review covers the three instruction-first stages for the pinned quarter-board candidate. The optional fourth stage on the explanations and companion was outside this run. [Grok reviewed the same excerpt](grok-krk-quarter-shared-2026-12-02.md) on 2 December. [Player-burden predictions](evidence/gemini-krk-quarter-shared-2026-12-01/initial/usability.md) · [Gemini’s code-aware assessment](evidence/gemini-krk-quarter-shared-2026-12-01/comparison-assessment/comparison.md)
