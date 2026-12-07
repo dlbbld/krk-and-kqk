@@ -7,8 +7,8 @@ The KQK Knight Follow method gives concrete instructions for choosing White's mo
 
 Text introduced by \textbf{Note} provides explanation outside the playing instructions.
 
-\subsection*{Definitions}
-\subsubsection*{Distances and squares}
+\subsubsection*{Definitions}
+\apphead{Distances and squares}
 \textbf{Square guarded by our king.} A square next to our king, including diagonally.
 
 \textbf{Square attacked by Black's king.} A square next to Black's king, including diagonally.
@@ -17,14 +17,14 @@ Text introduced by \textbf{Note} provides explanation outside the playing instru
 
 \textbf{Knight distance.} Our queen is at knight distance from Black's king when a knight on our queen's square would attack Black's king.
 
-\subsubsection*{Quarter cages}
+\apphead{Quarter cages}
 \textbf{Quarter cage.} Consider the rectangular blocks of board squares whose opposite corners are the queen's square and a board corner, including both. We call such a block a quarter cage when Black's king occupies a square of the block that is not on the queen's rank or file and our king is outside the whole block. The block's board corner is the quarter cage's corner.
 
 \textbf{Valid quarter cage.} A quarter cage in which the queen is neither diagonally next to its corner nor a knight's move from its corner.
 
 \textbf{Note:} With the queen a knight's move from its corner, the quarter cage consists of two times three or three times two squares. With Black's king in its corner and Black to move, Black has no legal move. With the queen diagonally next to its corner, the quarter cage consists of two times two squares, and Black's king in its corner is in check. The rules therefore require a valid quarter cage.
 
-\subsubsection*{Finishing squares and cages}
+\apphead{Finishing squares and cages}
 \textbf{Queen cage lock squares.} Each corner has two, listed in the table.
 
 \textbf{Support mating square.} The square two diagonal steps from the quarter cage corner.
@@ -49,7 +49,7 @@ h1 & g4 & f3 & g2 \\
 \end{center}
 \textbf{Target cage.} A valid quarter cage with our queen on a queen cage lock square of its quarter cage corner.
 
-\subsection*{How to follow the instructions}
+\subsubsection*{How to follow the instructions}
 Each rule begins with a bold heading that describes its purpose. The heading adds no instruction.
 
 Rule numbers identify the phase and the rule within it: \textbf{1.1} is the first rule of phase one. \textbf{0.1} is the rule of phase zero.
@@ -68,8 +68,8 @@ Whenever you enter a phase or resume at a specified rule, one pass through the a
 
 \textbf{Exit state} describes the position in which a phase is left: after Black's reply to the phase's last White move, or immediately after that White move if it gives checkmate. A phase that can end the game says so in its exit state. It adds no check for the player.
 
-\subsection*{Playing instructions}
-\subsubsection*{Phase zero: corner mate}
+\subsubsection*{Playing instructions}
+\apphead{Phase zero: corner mate}
 \textbf{Enter if:} Black's king is in a corner, our king guards the square diagonally next to that corner, and the queen can move to that square.
 
 \textbf{Exit state:} checkmate.
@@ -77,7 +77,7 @@ Whenever you enter a phase or resume at a specified rule, one pass through the a
 \begin{itemize}
 \item \textbf{0.1 Corner mate.} * Move the queen to that guarded square diagonally next to Black's king. This is mate.
 \end{itemize}
-\subsubsection*{Phase one: build a valid quarter cage}
+\apphead{Phase one: build a valid quarter cage}
 \textbf{Enter if:} there is no valid quarter cage.
 
 \textbf{Exit state:} a valid quarter cage, or checkmate by 1.2.
@@ -90,7 +90,7 @@ Whenever you enter a phase or resume at a specified rule, one pass through the a
 \end{itemize}
 \textbf{Note:} Rules 1.3 and 1.4 are played at most once in total. After either rule, 1.1 builds a valid quarter cage on our next move.
 
-\subsubsection*{Phase two: establish knight distance}
+\apphead{Phase two: establish knight distance}
 \textbf{Enter if:} there is no target cage and the queen is not at knight distance.
 
 \textbf{Exit state:} a valid quarter cage in which the queen is at knight distance after Black's move, or in which the queen's last move went to knight distance. Either 2.1 or 2.2 can already have built the target cage. In that case, skip phase three and proceed to phase four.
@@ -99,7 +99,7 @@ Whenever you enter a phase or resume at a specified rule, one pass through the a
 \item \textbf{2.1 Move to knight distance.} If you can move the queen to a square at knight distance, keeping a valid quarter cage with the same quarter cage corner, play it - Then after any Black move, proceed to phase three.
 \item \textbf{2.2 Move to an adjacent rank or file.} Move the queen to a square on a rank next to Black's king's rank or on a file next to Black's king's file. The queen may move along such a rank or file if she is already on it. Choose a square guarded by our king or not attacked by Black's king, keeping a valid quarter cage with the same quarter cage corner. After any Black move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with 2.1.
 \end{itemize}
-\subsubsection*{Phase three: follow at knight distance until the target cage is reached}
+\apphead{Phase three: follow at knight distance until the target cage is reached}
 \textbf{Enter if:} there is no target cage.
 
 \textbf{Exit state:} the target cage.
@@ -115,7 +115,7 @@ Whenever you enter a phase or resume at a specified rule, one pass through the a
 \item \textbf{3.4 Follow.} If you can move the queen to a square at knight distance, keeping a valid quarter cage with the same quarter cage corner, play it (also if the queen is already at knight distance). Immediately after moving the queen, check whether there is a target cage. If so, continue with 4.1 after Black's reply. Otherwise, continue with 3.1 after Black's reply.
 \item \textbf{3.5 Keep the queen in place.} Move our king to any square outside the valid quarter cage - Then after any Black move, continue with 3.1.
 \end{itemize}
-\subsubsection*{Phase four: mate}
+\apphead{Phase four: mate}
 \textbf{Enter this phase whenever you reach it.}
 
 \textbf{Exit state:} checkmate.

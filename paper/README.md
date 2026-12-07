@@ -61,7 +61,7 @@ To regenerate the figures, install the Python packages `playwright` and
 `pypdf` and run `python -m playwright install chromium`. Alternatively,
 use an installed browser with `make_figures.py --channel msedge` or
 `--channel chrome`. The nine overview positions and the starting and mating
-positions for Appendix D are specified in `make_figures.py`. Board styling
+positions for Appendix B are specified in `make_figures.py`. Board styling
 and piece drawings come from the method books. Compiling the manuscript alone uses
 the checked-in figure PDFs.
 
@@ -120,5 +120,5 @@ rule-attribution discrepancy.
 
 ## Instructions for printing
 
-For a printed copy of the three methods, use appendices A–C of the
-[paper PDF](paper.pdf). Knight Follow is in appendix C.
+For a printed copy of the three methods, use Appendix A of the
+[paper PDF](paper.pdf). Knight Follow is in Appendix A.3.

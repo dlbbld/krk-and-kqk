@@ -1,4 +1,4 @@
-"""Rejection controls for the Appendix D games in the example games check."""
+"""Rejection controls for the Appendix B games in the example games check."""
 from pathlib import Path
 import sys
 import unittest

@@ -10,7 +10,7 @@ kqk-knight-follow games use those methods; fr0/ff0 games with the optional KRK
 half-board optimization, except "decline" games that show the core method;
 all other games use KRK half-board.
 
-The three complete games of the paper's Appendix D are checked the same way,
+The three complete games of the paper's Appendix B are checked the same way,
 read from paper/paper.tex: the main line and every side line of each PGN block
 must be permitted and end in mate, and the move table beside it must give the
 same moves and, for each White move, the full rule label the graph gives.
@@ -97,7 +97,7 @@ def replay(path, roots, kids):
 
 
 def paper_games(tex):
-    """Return (label, method, PGN text, table rows) for each Appendix D game.
+    """Return (label, method, PGN text, table rows) for each Appendix B game.
 
     A table row is (move number, White SAN, Black SAN or "", rule label)."""
     games = []
@@ -208,7 +208,7 @@ def main():
     args.output.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     total = len(files) + len(games)
     print(f"{total - len(failures)} of {total} example games replay through the current graphs"
-          f" ({len(files)} example files, {len(games)} Appendix D games of the paper)")
+          f" ({len(files)} example files, {len(games)} Appendix B games of the paper)")
     for name, problem in failures.items():
         print(f"  {name}: {problem}")
     return 0 if result["passed"] else 1

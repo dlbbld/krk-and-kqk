@@ -16,7 +16,7 @@ FIGURES = {
         'krk-half-board-game-start': dict(pos='e2 b1 d4'),
         # Mate as in the book's g6 b8 g8: the checking rank is shaded.
         'krk-half-board-game-mate': dict(pos='g6 a8 g8', turn='mate', control='rank'),
-        # Appendix D.1: after 1.Rb3, before 7.Kc3 and before 18.Rh7+.
+        # Appendix B.1: after 1.Rb3, before 7.Kc3 and before 18.Rh7+.
         'krk-half-board-overview-1': dict(pos='e2 b3 d4', turn='black', cage='rank', fence=''),
         'krk-half-board-overview-2': dict(pos='c2 g4 b5', cage='rank', fence='', approach='c3', moves='c2c3'),
         'krk-half-board-overview-3': dict(pos='c5 h6 c7', cage='rank', fence='', moves='h6h7'),
@@ -28,7 +28,7 @@ FIGURES = {
         'krk-quarter-board-game-mate': dict(pos='f7 h6 h8', turn='mate',
                                             control='h1 h2 h3 h4 h5 e6 f6 g6 e7 g7 h7 e8 f8 g8 h8',
                                             closed='g7 h7 g8 h8'),
-        # Appendix D.2: after 2...Ke3, before 5.Rd3 and after 18...Kh8.
+        # Appendix B.2: after 2...Ke3, before 5.Rd3 and after 18...Kh8.
         'krk-quarter-board-overview-1': dict(pos='d1 c2 e3', corner='h8'),
         # No cage is drawn while our king stands on the shrink target, as in
         # the book's 3.2(2) diagrams.
@@ -40,7 +40,7 @@ FIGURES = {
         # Mate as in the book's final position c3 b2 b1, mirrored.
         'kqk-knight-follow-game-mate': dict(pos='f3 g2 g1', turn='mate',
                                             control='f1 g1 h1 f2 g2 h2', closed='f1 g1 h1 f2 g2 h2'),
-        # Appendix D.3: after 2...Kd5, before 8.Qe3 and after 10...Kh1.
+        # Appendix B.3: after 2...Kd5, before 8.Qe3 and after 10...Kh1.
         'kqk-knight-follow-overview-1': dict(pos='a5 c3 d5', corner='h8', atKnight=''),
         'kqk-knight-follow-overview-2': dict(pos='a4 e1 g2', corner='h8', atKnight='', knight='e3', moves='e1e3'),
         'kqk-knight-follow-overview-3': dict(pos='a4 e2 h1', corner='h1', locks='e2 f3', control='f1'),

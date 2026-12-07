@@ -111,7 +111,7 @@ guarantees under the stated starting conditions.
   and the preceding round of every method stay, with the inputs of the
   shared-checker pilot. The paper's section on the independent reviews now
   cites the six reviews of 1 and 2 December, whose instruction text is the
-  text of Appendices A–C. No method, controller or measurement changed
+  text of Appendix A. No method, controller or measurement changed
   ([record](decisions/superseded-review-rounds-removed-2026-12-04.md)).
 - Method books, 2026-12-04: Daniel restated the goal of the method books.
   They are written so that anyone who wants to learn these mating methods

@@ -33,7 +33,6 @@
 \newcommand{\appref}[1]{\hyperref[#1]{Appendix~\ref*{#1}}}
 % Several targets: the word links with the first number; each later number keeps its own link.
 \newcommand{\secrefs}[2]{\hyperref[#1]{Sections~\ref*{#1}} and~\ref{#2}}
-\newcommand{\appthree}[3]{\hyperref[#1]{Appendices~\ref*{#1}}, \ref{#2} and~\ref{#3}}
 \newcommand{\gameexcerpt}[1]{\hyperref[#1]{Illustrated game (Appendix~\ref*{#1})}}
 \newcommand{\gameboards}[2]{%
   \centering
@@ -45,9 +44,10 @@
 \newcommand{\shortreplymark}{\textbullet}
 \newcommand{\shortreply}[1]{\cellcolor{shortdefence}#1\textsuperscript{\shortreplymark}}
 
-% Display headings for the generated appendix (levels 4 and 5 of the Markdown).
-\newcommand{\apphead}[1]{\par\Needspace{8\baselineskip}\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
-\newcommand{\appsubhead}[1]{\par\Needspace{6\baselineskip}\smallskip\noindent\textbf{\textit{#1}}\par\nopagebreak}
+% Display headings for the generated appendix (levels 3 and 4 of the Markdown), below the
+% bold part headings (Definitions, Playing instructions): phases in bold italic, then italic.
+\newcommand{\apphead}[1]{\par\Needspace{10\baselineskip}\medskip\noindent\textbf{\textit{#1}}\par\nopagebreak\smallskip}
+\newcommand{\appsubhead}[1]{\par\Needspace{6\baselineskip}\smallskip\noindent\textit{#1}\par\nopagebreak}
 
 \title{Human-Readable Mating Procedures for KRK and KQK\\
 with Instruction-Aware Exhaustive Verification}
@@ -121,7 +121,7 @@ a player who spots a tactical shortcut would need.
 
 \paragraph{Contributions.} The paper makes five contributions.
 \begin{enumerate}
-\item Three complete mating procedures, given in full in the appendices.
+\item Three complete mating procedures, given in full in \appref{app:instructions}.
   \hyperref[app:krk-half]{KRK half-board},
   \hyperref[app:krk-quarter]{KRK quarter-board} and
   \hyperref[app:kqk-knight-follow]{KQK Knight Follow} each have a single
@@ -162,7 +162,7 @@ a separate part of the verification (\secref{sec:verification}).
 
 Method terms used in this section, such as cages, phases and rule numbers,
 are introduced in \secrefs{sec:format}{sec:methods} and
-defined in \appthree{app:krk-half}{app:krk-quarter}{app:kqk-knight-follow}.
+defined in \appref{app:instructions}.
 
 \paragraph{Teaching descriptions.}
 For the rook mate, de la Villa's 2026 manual recommends using the king
@@ -311,7 +311,7 @@ without asking the player to look for the same exception on every move.
 \label{sec:format}
 
 All three procedures share one structure, stated at the start of each text
-(\appthree{app:krk-half}{app:krk-quarter}{app:kqk-knight-follow}).
+(\appref{app:instructions}).
 
 \begin{description}[style=nextline]
 \item[Definitions.] Every term used by a rule is defined, for example a
@@ -699,13 +699,13 @@ Each reviewer received the definitions and playing instructions with a
 neutral request for a move selector. It saw no program, test or result of
 the author before its selector was fixed. Both reviewers received the same
 text for each procedure. That text said ``Start with the first phase.''
-\appthree{app:krk-half}{app:krk-quarter}{app:kqk-knight-follow} name that phase instead: ``Start with phase zero.'' for
+\appref{app:instructions} names that phase instead: ``Start with phase zero.'' for
 KRK half-board and KQK Knight Follow, and ``Start with phase one.'' for
 KRK quarter-board. This is the only difference, and the reason their
 SHA-256 digests differ from those of the reviewed text. The more precise
 wording is in agreement with both reviewers' selectors, which already
 start from the named phase, so the comparisons apply unchanged to
-\appthree{app:krk-half}{app:krk-quarter}{app:kqk-knight-follow}.
+\appref{app:instructions}.
 
 Every selector mates from every starting position of its domain, with the longest
 lines of 37, 36 and 31 White moves and the means of
@@ -866,7 +866,7 @@ reviews.
 The project repository is \url{https://github.com/dlbbld/krk-and-kqk}.
 Version \texttt{1.0.0} contains the printed instructions and their
 implementations~\cite{projectSnapshot}.
-\appthree{app:krk-half}{app:krk-quarter}{app:kqk-knight-follow} give the complete playing instructions. The controller,
+\appref{app:instructions} gives the complete playing instructions. The controller,
 the accompanying reference program in Rust, accepts a board position, lists the moves
 the applicable rule permits, and can play a complete example game.
 The verification tools use the controller to enumerate permitted
@@ -880,7 +880,7 @@ holds their results for all three procedures. \tabref{tab:results} identifies th
 The repository lists the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/README.md#verify-the-methods}{commands for reproducing the checks}.
 
-\appthree{app:krk-half}{app:krk-quarter}{app:kqk-knight-follow} are generated from the repository's instruction documents.
+The three parts of \appref{app:instructions} are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
 evidence harness (\nolinkurl{tests/evidence_harness.py}) and live-check runner
 (\nolinkurl{tools/live_checks.py}) report the runtime source identity, starting positions,
@@ -940,8 +940,8 @@ advised of the possibility of such damage.\par}
 
 \clearpage
 \appendix
-% Keep each phase heading with its entry condition and first rule.
-\pretocmd{\subsubsection}{\Needspace{10\baselineskip}}{}{\PackageError{paper}{Could not keep phase headings together}{}}
+% Keep each part heading (Definitions, Playing instructions) with what follows.
+\pretocmd{\subsubsection}{\Needspace{18\baselineskip}}{}{\PackageError{paper}{Could not keep part headings together}{}}
 \pretocmd{\subsection}{\Needspace{12\baselineskip}}{}{\PackageError{paper}{Could not keep appendix headings together}{}}
 % Keep a manoeuvre's lead-in line with its first step.
 \setlist[enumerate]{beginpenalty=10000}
@@ -957,19 +957,21 @@ advised of the possibility of such damage.\par}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 
-\section{KRK half-board: definitions and instructions}
+\section{Definitions and instructions}
+\label{app:instructions}
+\subsection{KRK half-board}
 \label{app:krk-half}
 \gameexcerpt{app:game-half}\par
 \input{generated/instructions-krk-half}
 
 \clearpage
-\section{KRK quarter-board: definitions and instructions}
+\subsection{KRK quarter-board}
 \label{app:krk-quarter}
 \gameexcerpt{app:game-quarter}\par
 \input{generated/instructions-krk-quarter}
 
 \clearpage
-\section{KQK Knight Follow: definitions and instructions}
+\subsection{KQK Knight Follow}
 \label{app:kqk-knight-follow}
 \gameexcerpt{app:game-follow}\par
 \input{generated/instructions-kqk-knight-follow}

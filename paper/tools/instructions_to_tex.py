@@ -17,7 +17,8 @@ from make_instruction_litmus import METHODS, heading_anchor, instruction_excerpt
 
 PAPER_METHODS = ('krk-half', 'krk-quarter', 'kqk-knight-follow')
 OUT = ROOT / 'paper' / 'generated'
-LEVELS = {2: 'subsection*', 3: 'subsubsection*', 4: 'apphead', 5: 'appsubhead'}
+# Each method is a part (A.1 to A.3) of the instructions appendix, so its headings start one level down.
+LEVELS = {2: 'subsubsection*', 3: 'apphead', 4: 'appsubhead'}
 SPECIAL = {'\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#',
            '_': r'\_', '{': r'\{', '}': r'\}', '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}
 
@@ -85,7 +86,7 @@ def convert(markdown):
             close_lists()
             level = len(heading.group(1))
             if level == 1:
-                continue  # the appendix section title replaces the method name
+                continue  # the appendix part's title replaces the method name
             if heading.group(2) == 'Rare corner start mate':
                 out.append(r'\clearpage')
             out.append(r'\%s{%s}' % (LEVELS[level], escape(heading.group(2))))
