@@ -113,7 +113,7 @@ identifies the exact reviewed and published text. The paper cites their six reco
 covers the earlier round of November, including the half-board
 rule-attribution discrepancy.
 
-## Open items before the gate
+## Open release items
 
 - Record the release tag, its commit and the archival DOI when available.
 - Select the planned primary arXiv category, Logic in Computer Science
