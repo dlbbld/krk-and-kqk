@@ -754,7 +754,8 @@ measuring or comparing code and could concentrate on deriving the selector
 from the text and assessing its results. The reviewers also recorded cases in
 which a rule, applied in a position or remembered state that play never
 reaches, would supply no move, two moves or a stalemating move. None of
-the cited states is reached in play. The review records in the repository
+the cited states is reached in play; the guarantees stated in
+\appref{app:instructions} concern play that follows the instructions. The review records in the repository
 folder \nolinkurl{decisions/} list them with the author's decisions.
 
 \subsection{Formal verification in Lean}
@@ -783,7 +784,8 @@ The exhaustive certificates use compiled evaluation
 (\texttt{native\_decide}) in Lean 4.36.0, so the proof trusts Lean's
 compiler and C toolchain as well as the kernel. The kernel separately
 replays a longest permitted game of each procedure without compiled
-evaluation: 37, 36 and 31 White moves. The KRK quarter-board game runs from
+evaluation: 37, 36 and 31 White moves, which shows that each bound is
+attained. The KRK quarter-board game runs from
 White Kb1 and Rh8 against Black Ke3 and ends with 36.\,Rf8\#.
 
 The Lean formalisations are tied to the controller by a comparison by play. From
