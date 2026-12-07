@@ -575,7 +575,7 @@ captures White's rook or queen, and that no cycle is reachable; step~2 below mar
 a node failing when one of the first three assumptions fails, and step~3
 leaves a node on or before a cycle without a value. Concretely:
 
-\smallskip\noindent\begin{minipage}{\linewidth}
+\nopagebreak\smallskip\noindent\begin{minipage}{\linewidth}
 \begin{enumerate}
 \item Generate the graph from all roots by breadth-first expansion.
 \item Mark as failing every node with no permitted move, any permitted
@@ -749,8 +749,9 @@ assistance) wrote the programs that measure a selector and compare it with
 the controller: Codex and Claude Code wrote them together under the
 author's supervision. The
 programs contain the rules of chess and no rule of any procedure. The
-assistants ran them on each frozen selector, so the reviewers wrote no
-measuring or comparing code and could concentrate on deriving the selector
+assistants ran them on each frozen selector, so the reviewers wrote no code
+to measure their selectors over the domain or to compare them with the
+controller and could concentrate on deriving the selector
 from the text and assessing its results. The reviewers also recorded cases in
 which a rule, applied in a position or remembered state that play never
 reaches, would supply no move, two moves or a stalemating move. None of
@@ -802,6 +803,10 @@ in \secref{sec:availability}.
 starting position mates under every permitted choice and reply. The mean
 is the equally weighted average over starting positions of each position's
 longest permitted line; it is not an average over random or human play.
+The comparisons of \secref{sec:verification} used an earlier build of the
+controller, runtime source identity \texttt{443117dacc17f82e}. The cited build differs from it
+only by the removal of unadopted experimental variants and exports the same
+three graphs apart from the identity line.
 
 \begin{table}[htbp]
 \centering
@@ -815,7 +820,7 @@ KQK Knight Follow & 144{,}508 / 144{,}508 & 195{,}148 & 31 & 14.38 \\
 \bottomrule
 \end{tabular}
 \caption{Verification results for the cited release~\cite{projectSnapshot}
-(runtime source identity \texttt{443117dacc17f82e}: a digest of the
+(runtime source identity \texttt{dfb8de021c2f3b69}: a digest of the
 controller's Rust sources, printed by its \texttt{build-id} command; not a
 Git commit). Lengths count White
 moves, including the mating move. Graph nodes are position-and-memory

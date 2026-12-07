@@ -33,5 +33,5 @@ target/release/krk_daniel --quarter audit
 target/release/kqk_daniel --knight-follow audit
 ```
 
-The expected source identity for these results is `443117dacc17f82e`.
+The expected source identity for these results is `dfb8de021c2f3b69`.
 The [proof guide](proof/README.md) gives the Lean 4.36.0 build and comparison commands.

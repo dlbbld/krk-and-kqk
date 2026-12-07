@@ -90,10 +90,12 @@ link to a versioned repository file uses that tag (Daniel, 2026-12-05). A file c
 name the commit that contains it, so the paper names no commit of its own
 release. The links resolve once the tag is pushed;
 [the release procedure](../RELEASING.md#publish) has the check. The results
-table prints runtime source identity `443117dacc17f82e`: a build of `c142babe`
-gives all three rows at that identity, as does the
+table prints runtime source identity `dfb8de021c2f3b69`: a build of `3d0a722b`
+gives all three rows at that identity. The
 [verification record of 6 December](../decisions/whole-method-verification-2026-12-06.md)
-at `0bc5bba0`. Recompile after
+measured the same rows at `0bc5bba0`, identity `443117dacc17f82e`, before the
+unadopted experiments were removed; both builds export the same three graphs
+apart from the identity line. Recompile after
 changing the manuscript or regenerating the appendices.
 
 For the archive, use the exact PDF from the tag. For arXiv, supply the LaTeX
