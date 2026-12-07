@@ -29,6 +29,11 @@
 % Link the whole label, as in "Table 3", not only its number.
 \newcommand{\figref}[1]{\hyperref[#1]{Figure~\ref*{#1}}}
 \newcommand{\tabref}[1]{\hyperref[#1]{Table~\ref*{#1}}}
+\newcommand{\secref}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\appref}[1]{\hyperref[#1]{Appendix~\ref*{#1}}}
+% A pair or range: the word links with the first number; the second number keeps its own link.
+\newcommand{\secrefs}[2]{\hyperref[#1]{Sections~\ref*{#1}} and~\ref{#2}}
+\newcommand{\apprange}[2]{\hyperref[#1]{Appendices~\ref*{#1}}--\ref{#2}}
 \newcommand{\gameexcerpt}[1]{\hyperref[#1]{Illustrated game (Appendix~\ref*{#1})}}
 \newcommand{\gameboards}[2]{%
   \centering
@@ -149,14 +154,14 @@ may inform future versions.
 The graph analysis and Lean theorems cover the stated finite domain for
 each procedure. Their conclusions concern the moves admitted by the
 respective models. Comparing those moves with the written instructions is
-a separate part of the verification (Section~\ref{sec:verification}).
+a separate part of the verification (\secref{sec:verification}).
 
 \section{Related work}
 \label{sec:related}
 
 Method terms used in this section, such as cages, phases and rule numbers,
-are introduced in Sections~\ref{sec:format} and~\ref{sec:methods} and
-defined in Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow}.
+are introduced in \secrefs{sec:format}{sec:methods} and
+defined in \apprange{app:krk-half}{app:kqk-knight-follow}.
 
 \paragraph{Teaching descriptions.}
 For the rook mate, de la Villa's 2026 manual recommends using the king
@@ -305,7 +310,7 @@ without asking the player to look for the same exception on every move.
 \label{sec:format}
 
 All three procedures share one structure, stated at the start of each text
-(Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow}).
+(\apprange{app:krk-half}{app:kqk-knight-follow}).
 
 \begin{description}[style=nextline]
 \item[Definitions.] Every term used by a rule is defined, for example a
@@ -345,7 +350,7 @@ of a manoeuvre are numbered, as in 3.2(2).
 \label{sec:methods}
 
 The figures mark key moves in the complete games in
-Appendix~\ref{app:games}. Their move numbers locate each position in the
+\appref{app:games}. Their move numbers locate each position in the
 corresponding game score.
 
 \subsection{KRK half-board}
@@ -375,7 +380,7 @@ Phase two keeps the chosen direction and drives Black to the edge
 \includegraphics[width=\linewidth]{krk-half-board-overview-3}\\[2pt]
 \small 18.Rh7+: check in opposition
 \end{minipage}
-\caption{KRK half-board (Appendix~\ref{app:game-half}). After 1.Rb3,
+\caption{KRK half-board (\appref{app:game-half}). After 1.Rb3,
 the rook separates the kings along the amber rank. That rank and the
 green ranks form the cage (left). Before 7.Kc3, start at Black's king
 on b5, cross the rook's rank to b3 and step towards the h-file to c3
@@ -446,7 +451,7 @@ its king (\figref{fig:quarter}).
 \includegraphics[width=\linewidth]{krk-quarter-board-overview-3}\\[2pt]
 \small After 18\ldots Kh8: target cage
 \end{minipage}
-\caption{KRK quarter-board (Appendix~\ref{app:game-quarter}). After
+\caption{KRK quarter-board (\appref{app:game-quarter}). After
 2\ldots Ke3, White's king on d1 guards the rook on c2, which forms a
 valid quarter cage towards h8 (left). White later reaches the shrink target
 with 4.Ke2. After 4\ldots Kf4, the king guards d3 from e2, so 5.Rd3
@@ -481,7 +486,7 @@ KQK Knight Follow uses the queen to confine Black before bringing up the king
 \includegraphics[width=\linewidth]{kqk-knight-follow-overview-3}\\[2pt]
 \small After 10\ldots Kh1: target cage
 \end{minipage}
-\caption{KQK Knight Follow (Appendix~\ref{app:game-follow}). After
+\caption{KQK Knight Follow (\appref{app:game-follow}). After
 2\ldots Kd5, the queen on c3 is a knight's move from Black's king
 (left). The inversion 8.Qe3 keeps knight distance from g2 and switches
 the cage corner from h8 to h1 (centre). After 10\ldots Kh1, the queen
@@ -590,7 +595,7 @@ individually. The longest line is the longest permitted continuation, not
 optimal play.
 
 The graph is exported by the controller, the project's reference program
-in Rust, which implements the procedures (Section~\ref{sec:availability}). Checking it shows that the
+in Rust, which implements the procedures (\secref{sec:availability}). Checking it shows that the
 exported moves are legal chess and mate universally. It does not show that
 the exported moves at a node are exactly the moves the written text
 permits there. That agreement is a separate question, addressed by the
@@ -655,7 +660,7 @@ The checks on the complete graph apply to all three procedures
 instruction model, a second implementation written from the instruction
 document alone, separately from the controller. The Lean
 formalisations provide a further check for all three
-(Section~\ref{sec:lean}).
+(\secref{sec:lean}).
 
 \begin{table}[t]
 \centering
@@ -693,13 +698,13 @@ Each reviewer received the definitions and playing instructions with a
 neutral request for a move selector. It saw no program, test or result of
 the author before its selector was fixed. Both reviewers received the same
 text for each procedure. That text began ``Start with the first phase.''
-Appendices~A--C name that phase instead: ``Start with phase zero.'' for
+\apprange{app:krk-half}{app:kqk-knight-follow} name that phase instead: ``Start with phase zero.'' for
 KRK half-board and KQK Knight Follow, and ``Start with phase one.'' for
 KRK quarter-board. This is the only difference, and the reason their
 SHA-256 digests differ from those of the reviewed text. The more precise
 wording is in agreement with both reviewers' selectors, which already
 start from the named phase, so the comparisons apply unchanged to
-Appendices~A--C.
+\apprange{app:krk-half}{app:kqk-knight-follow}.
 
 Every selector mates from every starting position of its domain, with the longest
 lines of 37, 36 and 31 White moves and the means of
@@ -714,7 +719,7 @@ states reached by the same moves, one from each implementation. Because
 each implementation keeps its own memory, one graph node can pair with
 several states, so these counts exceed the graph nodes of
 \tabref{tab:results}. For the same reason, the Lean and instruction-model
-pairings of Sections~\ref{sec:lean} and~\ref{sec:results} give slightly
+pairings of \secrefs{sec:lean}{sec:results} give slightly
 different counts for KRK quarter-board and KQK Knight Follow.
 
 \begin{itemize}
@@ -784,7 +789,7 @@ every legal starting position, each pair of a Lean state and a controller state 
 by the same moves must agree in its longest line and in its permitted White
 moves and Black replies. All 313{,}984, 289{,}888 and 288{,}336 paired states of
 the three procedures agree. The sources and reproduction records are linked
-in Section~\ref{sec:availability}.
+in \secref{sec:availability}.
 
 \section{Results}
 \label{sec:results}
@@ -841,14 +846,14 @@ reviews.
   KRK dataset covers Black-to-move positions, including draws and
   positions already mated~\cite{bain1994}.
   A separate retrograde analysis in the repository
-  (\nolinkurl{paper/tools/optimal_maxima.py}) reproduces both maxima. The KRK half-board example in Section~\ref{sec:related} shows one
+  (\nolinkurl{paper/tools/optimal_maxima.py}) reproduces both maxima. The KRK half-board example in \secref{sec:related} shows one
   reason a geometric procedure may take longer.
 \item \textbf{Verification.} All three Lean mating and repetition proofs
   concern formal move definitions. Their applicability to the published
   prose depends on those definitions capturing its intended meaning.
-  The comparison of Section~\ref{sec:lean} ties those definitions to the
+  The comparison of \secref{sec:lean} ties those definitions to the
   controller, and the other comparisons of
-  Section~\ref{sec:verification} tie the controller to the text.
+  \secref{sec:verification} tie the controller to the text.
 \item \textbf{Domain.} The domain is every legal starting position, with
   White to move, no castling rights and the half-move clock at zero.
 \end{itemize}
@@ -859,7 +864,7 @@ reviews.
 The project repository is \url{https://github.com/dlbbld/krk-and-kqk}.
 Version \texttt{1.0.0} contains the printed instructions and their
 implementations~\cite{projectSnapshot}.
-Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} give the complete playing instructions. The controller,
+\apprange{app:krk-half}{app:kqk-knight-follow} give the complete playing instructions. The controller,
 the accompanying reference program in Rust, accepts a board position, lists the moves
 the applicable rule permits, and can play a complete example game.
 The verification tools use the controller to enumerate permitted
@@ -873,7 +878,7 @@ holds their results for all three procedures. \tabref{tab:results} identifies th
 The repository lists the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/README.md#verify-the-methods}{commands for reproducing the checks}.
 
-Appendices~\ref{app:krk-half}--\ref{app:kqk-knight-follow} are generated from the repository's instruction documents.
+\apprange{app:krk-half}{app:kqk-knight-follow} are generated from the repository's instruction documents.
 Each generated file records the SHA-256 digest of its input text. The
 evidence harness (\nolinkurl{tests/evidence_harness.py}) and live-check runner
 (\nolinkurl{tools/live_checks.py}) report the runtime source identity, starting positions,
