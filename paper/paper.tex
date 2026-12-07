@@ -16,6 +16,8 @@
 \usepackage[nocompress]{cite}
 \usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
 \hypersetup{bookmarksnumbered=true,pdftitle={Human-Readable Mating Procedures for KRK and KQK with Instruction-Aware Exhaustive Verification},pdfauthor={Daniel B\"achli}}
+% Let figure and table links land at the top of the float, not at its caption.
+\usepackage[all]{hypcap}
 \usepackage{etoolbox}
 % Give the unnumbered reference list a PDF bookmark like the other sections.
 \patchcmd{\thebibliography}{\section*{\refname}}
@@ -24,6 +26,9 @@
 
 \setlist{itemsep=2pt,topsep=4pt}
 \graphicspath{{figures/}}
+% Link the whole label, as in "Table 3", not only its number.
+\newcommand{\figref}[1]{\hyperref[#1]{Figure~\ref*{#1}}}
+\newcommand{\tabref}[1]{\hyperref[#1]{Table~\ref*{#1}}}
 \newcommand{\gameexcerpt}[1]{\hyperref[#1]{Illustrated game (Appendix~\ref*{#1})}}
 \newcommand{\gameboards}[2]{%
   \centering
@@ -96,7 +101,7 @@ while the proofs concern their formal encoding.
 AI assistance helped us turn familiar mating ideas into precise playing
 rules and develop the programs and formal proofs used to verify them.
 Even with only three pieces, each procedure's graph of permitted play has
-more than 175{,}000 states with White to move (Table~\ref{tab:results}). At each we check every permitted White
+more than 175{,}000 states with White to move (\tabref{tab:results}). At each we check every permitted White
 move and every legal Black reply.
 
 Our design objective is to make move selection as simple as we can while
@@ -329,7 +334,7 @@ All three procedures share one structure, stated at the start of each text
 \item[Notes.] Text introduced by \textbf{Note:} is explanatory and is not
   part of the playing instructions. The facts a Note states are checked
   all the same, in all reached play or on every placement the Note speaks
-  of (Table~\ref{tab:coverage}).
+  of (\tabref{tab:coverage}).
 \end{description}
 
 Rules are numbered by phase: 1.2 is the second rule of phase one; R and F
@@ -354,7 +359,7 @@ If a direct build is unavailable, an interior rook first moves to any edge
 square unattacked by Black's king. White tries the build again after each
 reply, using a corner for further preparation if needed.
 Phase two keeps the chosen direction and drives Black to the edge
-(Figure~\ref{fig:half}).
+(\figref{fig:half}).
 
 \begin{figure}[H]
 \centering
@@ -425,7 +430,7 @@ one on its rank and one on its file.
 If White's king can step onto a
 target, the player commits to a two-move manoeuvre. After Black replies,
 the rook can always shrink the quarter cage while remaining connected with
-its king (Figure~\ref{fig:quarter}).
+its king (\figref{fig:quarter}).
 
 \begin{figure}[H]
 \centering
@@ -460,7 +465,7 @@ rook waiting move first if Black is not yet in the corner.
 \noindent\gameexcerpt{app:game-follow}
 
 KQK Knight Follow uses the queen to confine Black before bringing up the king
-(Figure~\ref{fig:follow}).
+(\figref{fig:follow}).
 
 \begin{figure}[H]
 \centering
@@ -600,7 +605,7 @@ A move can win the chess position and still break the written procedure: it
 may skip an earlier rule whose condition holds, resume at the wrong rule,
 or test a continuation condition at the wrong time. A board-only replay
 cannot see these errors. The framework therefore adds layers that check the
-rule attached to each move (Table~\ref{tab:layers}).
+rule attached to each move (\tabref{tab:layers}).
 
 \begin{table}[t]
 \centering
@@ -646,7 +651,7 @@ address.}
 \end{table}
 
 The checks on the complete graph apply to all three procedures
-(Table~\ref{tab:coverage}). Each procedure has a complete pairing with its
+(\tabref{tab:coverage}). Each procedure has a complete pairing with its
 instruction model, a second implementation written from the instruction
 document alone, separately from the controller. The Lean
 formalisations provide a further check for all three
@@ -671,7 +676,7 @@ Claims in the Notes & yes & yes & yes \\
 Examples & yes & yes & yes \\
 \bottomrule
 \end{tabular}
-\caption{Coverage by procedure at the source of Table~\ref{tab:results}.
+\caption{Coverage by procedure at the source of \tabref{tab:results}.
 All listed checks pass at that source.}
 \label{tab:coverage}
 \end{table}
@@ -698,7 +703,7 @@ Appendices~A--C.
 
 Every selector mates from every starting position of its domain, with the longest
 lines of 37, 36 and 31 White moves and the means of
-Table~\ref{tab:results}. Each selector was then compared with the
+\tabref{tab:results}. Each selector was then compared with the
 controller on every state reached in play. All six comparisons agreed on
 which moves White could play, which rule selected each move, which replies
 Black could make and how play continued after each reply. The counts below
@@ -708,7 +713,7 @@ the instructions at which White resumes play. A paired state joins two
 states reached by the same moves, one from each implementation. Because
 each implementation keeps its own memory, one graph node can pair with
 several states, so these counts exceed the graph nodes of
-Table~\ref{tab:results}. For the same reason, the Lean and instruction-model
+\tabref{tab:results}. For the same reason, the Lean and instruction-model
 pairings of Sections~\ref{sec:lean} and~\ref{sec:results} give slightly
 different counts for KRK quarter-board and KQK Knight Follow.
 
@@ -784,7 +789,7 @@ in Section~\ref{sec:availability}.
 \section{Results}
 \label{sec:results}
 
-Table~\ref{tab:results} summarises the verified figures. Every legal
+\tabref{tab:results} summarises the verified figures. Every legal
 starting position mates under every permitted choice and reply. The mean
 is the equally weighted average over starting positions of each position's
 longest permitted line; it is not an average over random or human play.
@@ -864,7 +869,7 @@ programs and comparison reports. The
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/proof/README.md}{proof guide}
 links the theorem sources and describes the graph comparisons, and the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/whole-method-verification-2026-12-06.md}{verification record}
-holds their results for all three procedures. Table~\ref{tab:results} identifies the measured source.
+holds their results for all three procedures. \tabref{tab:results} identifies the measured source.
 The repository lists the
 \href{https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/README.md#verify-the-methods}{commands for reproducing the checks}.
 
