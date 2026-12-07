@@ -108,6 +108,7 @@ details figure:has(> .exercise-number) .practice-line .notation {display:inline;
 details figure:has(> .exercise-number) .practice-line .notation::before {content:none}
 /* Practice answers sit in a light grey section, apart from the questions. */
 details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em .9em .8em;margin:.9em 0 1.2em}
+details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 </style></head>
 
 <body>
@@ -702,13 +703,13 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 </article>
 <article class="chapter" aria-labelledby="test"><h2 id="test">Practice</h2>
 <p>In each position below, White is to move. Which move or moves does the method allow?</p>
-<aside class="note tip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><div><b>Tip · Practise the chase on its own</b><p>To practise following, start with a valid cage and the queen already at knight distance, as in <a href="#q3-1">Q3.1</a>. In a game you can enter the chase there too, once you have checked for the opening corner mate and the target cage. When building a cage, you may also spot a queen move that builds it and reaches knight distance at once. Try the two choices in <a href="#q1-1">Q1.1</a>.</p></div></aside>
+<aside class="note tip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><div><b>Tip · Practise the chase on its own</b><p>Follow moves are the most frequent moves of the method. To practise following, use the questions in <a href="#practice-follow-knight-distance">Follow at knight distance</a> in phase three.</p></div></aside>
 <section id="practice-corner-mate"><h3>Phase zero: corner mate</h3>
 <h4>Questions</h4>
 <div class="grid">
 <figure data-pos="c1 c2 a1" data-turn="white"><a class="exercise-number" id="q0-1" href="#a0-1" aria-label="Q0.1, go to answer A0.1">Q0.1</a><figcaption>This is the starting position.</figcaption></figure>
 </div>
-<details><summary>Answers · Phase zero: corner mate</summary>
+<details><summary><h4>Answers</h4></summary>
 <div class="grid">
 <figure data-pos="c1 c2 a1" data-turn="white" data-at-knight data-moves="c2b2"><a class="exercise-number" id="a0-1" href="#q0-1" aria-label="A0.1, return to question Q0.1">A0.1</a><figcaption><b><a href="#guide-0-1">0.1 Corner mate</a></b><span class="notation">Qb2#</span>Play Qb2#. The king on c1 guards b2. The queen checks on b2 and covers both of Black’s remaining exits.</figcaption></figure>
 </div>
@@ -721,7 +722,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <figure data-pos="e6 e2 f8" data-turn="white"><a class="exercise-number" id="q1-2" href="#a1-2" aria-label="Q1.2, go to answer A1.2">Q1.2</a></figure>
 <figure data-pos="c3 a1 e2" data-turn="white"><a class="exercise-number" id="q1-3" href="#a1-3" aria-label="Q1.3, go to answer A1.3">Q1.3</a></figure>
 </div>
-<details><summary>Answers · Phase one: build a valid quarter cage</summary>
+<details><summary><h4>Answers</h4></summary>
 <div class="grid">
 <figure data-pos="a1 b1 a3" data-turn="white" data-at-knight data-moves="b1b2 b1c2"><a class="exercise-number" id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a><figcaption><b><a href="#guide-1-1">1.1 Build a valid quarter cage</a></b><span class="notation">Qb2+ or Qc2</span>Play Qb2+ or Qc2. There is no valid quarter cage yet, and either move builds one with corner a8: the queen’s rank 2 becomes a wall above our king. Our king guards b2, and Black’s king does not attack c2. From c2 the queen is also a knight’s move from a3.</figcaption></figure>
 <figure data-pos="e6 e2 f8" data-turn="white" data-moves="e2a2 e2a6 e2d1 e2e1 e2f1 e2h2 e2h5"><a class="exercise-number" id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a><figcaption><b><a href="#guide-1-2">1.2 Reach the edge</a></b><span class="notation">Qa2, Qa6, Qd1, Qe1, Qf1+, Qh2 or Qh5</span>Play Qa2, Qa6, Qd1, Qe1, Qf1+, Qh2 or Qh5. There is no valid quarter cage, and no queen move builds one, so <em>1.1 Build a valid quarter cage</em> gives no move. The queen on e2 is off the edge, so <em>1.2 Reach the edge</em> lets her go to any edge square that Black’s king does not attack.</figcaption></figure>
@@ -736,7 +737,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <figure data-pos="a1 d1 g7" data-turn="white"><a class="exercise-number" id="q2-2" href="#a2-2" aria-label="Q2.2, go to answer A2.2">Q2.2</a></figure>
 <figure data-pos="a1 g1 h8" data-turn="white"><a class="exercise-number" id="q2-3" href="#a2-3" aria-label="Q2.3, go to answer A2.3">Q2.3</a></figure>
 </div>
-<details><summary>Answers · Phase two: establish knight distance</summary>
+<details><summary><h4>Answers</h4></summary>
 <div class="grid">
 <figure data-pos="a1 b1 d4" data-turn="white" data-corner="h8" data-knight="b3 c2" data-moves="b1b3 b1c2"><a class="exercise-number" id="a2-1" href="#q2-1" aria-label="A2.1, return to question Q2.1">A2.1</a><figcaption><b><a href="#guide-2-1">2.1 Move to knight distance</a></b><span class="notation">Qb3 or Qc2</span>Play Qb3 or Qc2. The cage has its corner at h8, and the queen on b1 is not yet at knight distance from d4. <em>2.1 Move to knight distance</em> allows Qb3 and Qc2: on both squares a knight would attack d4, and both moves keep the h8 corner with our king outside the cage. Qb5 also reaches knight distance but changes the corner to h1.</figcaption></figure>
 <figure data-pos="a1 d1 g7" data-turn="white" data-corner="h8" data-moves="d1d6 d1f1 d1f3"><a class="exercise-number" id="a2-2" href="#q2-2" aria-label="A2.2, return to question Q2.2">A2.2</a><figcaption><b><a href="#guide-2-2">2.2 Move to an adjacent rank or file</a></b><span class="notation">Qd6, Qf1 or Qf3</span>Play Qd6, Qf1 or Qf3. <em>2.1 Move to knight distance</em> gives no move: the only knight-distance square the queen can reach is h5, and Qh5 changes the corner to a8. <em>2.2 Move to an adjacent rank or file</em> keeps the h8 corner with a move to rank 6 or the f-file.</figcaption></figure>
@@ -745,38 +746,38 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 </details>
 </section>
 <section id="practice-follow"><h3>Phase three: follow at knight distance until the target cage is reached</h3>
-<h4>Questions</h4>
-<h5>Follow at knight distance</h5>
+<h4 id="practice-follow-knight-distance">Questions · Follow at knight distance</h4>
 <div class="grid">
 <figure data-pos="a2 d5 f6" data-turn="white"><a class="exercise-number" id="q3-1" href="#a3-1" aria-label="Q3.1, go to answer A3.1">Q3.1</a></figure>
 <figure data-pos="a1 b2 d1" data-turn="white"><a class="exercise-number" id="q3-2" href="#a3-2" aria-label="Q3.2, go to answer A3.2">Q3.2</a></figure>
 <figure data-pos="d1 f2 d3" data-turn="white"><a class="exercise-number" id="q3-3" href="#a3-3" aria-label="Q3.3, go to answer A3.3">Q3.3</a></figure>
 </div>
-<h5>Invert from an edge</h5>
-<div class="grid">
-<figure data-pos="c4 d1 f2" data-turn="white"><a class="exercise-number" id="q3-4" href="#a3-4" aria-label="Q3.4, go to answer A3.4">Q3.4</a></figure>
-<figure data-pos="f1 a2 c3" data-turn="white"><a class="exercise-number" id="q3-5" href="#a3-5" aria-label="Q3.5, go to answer A3.5">Q3.5</a></figure>
-<figure data-pos="a1 a4 b6" data-turn="white"><a class="exercise-number" id="q3-6" href="#a3-6" aria-label="Q3.6, go to answer A3.6">Q3.6</a></figure>
-</div>
-<h5>Reach the queen cage lock square</h5>
-<div class="grid">
-<figure data-pos="e4 f4 h1" data-turn="white"><a class="exercise-number" id="q3-7" href="#a3-7" aria-label="Q3.7, go to answer A3.7">Q3.7</a><figcaption>Play is in phase three. White has just played Qf4 at knight distance, and Black replied …Kh1.</figcaption></figure>
-<figure data-pos="e1 c6 b8" data-turn="white"><a class="exercise-number" id="q3-8" href="#a3-8" aria-label="Q3.8, go to answer A3.8">Q3.8</a></figure>
-</div>
-<details><summary>Answers · Phase three: follow at knight distance until the target cage is reached</summary>
-<h5>Follow at knight distance</h5>
+<details><summary><h4>Answers · Follow at knight distance</h4></summary>
 <div class="grid">
 <figure data-pos="a2 d5 f6" data-turn="white" data-corner="h8" data-knight="e4" data-at-knight data-moves="d5e4"><a class="exercise-number" id="a3-1" href="#q3-1" aria-label="A3.1, return to question Q3.1">A3.1</a><figcaption><b><a href="#guide-3-4">3.4 Follow</a></b><span class="notation">Qe4</span>Play Qe4. From e4 the queen is one file and two ranks from the black king on f6. Black stays above and to her right, so the cage still points towards h8. Qd7 also reaches knight distance, but puts Black below the queen and changes the cage corner to h1.</figcaption></figure>
 <figure data-pos="a1 b2 d1" data-turn="white" data-corner="h1" data-knight="c3" data-at-knight data-moves="b2c3"><a class="exercise-number" id="a3-2" href="#q3-2" aria-label="A3.2, return to question Q3.2">A3.2</a><figcaption><b><a href="#guide-3-4">3.4 Follow</a></b><span class="notation">Qc3</span>Play Qc3. The queen on b2 is already at knight distance from d1, and the cage has its corner at h1. <em>3.4 Follow</em> also applies when the queen is already at knight distance: from c3 she is again a knight’s move from d1 and keeps the h1 corner. Qf2 also reaches knight distance but leaves no valid quarter cage.</figcaption></figure>
 <figure data-pos="d1 f2 d3" data-turn="white" data-corner="a8" data-knight="f2" data-at-knight data-moves="d1c1 d1e1"><a class="exercise-number" id="a3-3" href="#q3-3" aria-label="A3.3, return to question Q3.3">A3.3</a><figcaption><b><a href="#guide-3-5">3.5 Keep the queen in place</a></b><span class="notation">Kc1 or Ke1</span>Play Kc1 or Ke1. The queen on f2 is already at knight distance from d3, and the cage has its corner at a8. <em>3.4 Follow</em> gives no move: the diagonal follow to e1 would put our king on d1 on the wall of the new a8 cage, and the other knight-distance squares the queen can reach do not keep a valid quarter cage with corner a8. So <em>3.5 Keep the queen in place</em> leaves the queen on f2 and steps our king outside the current cage.</figcaption></figure>
 </div>
-<h5>Invert from an edge</h5>
+</details>
+<h4>Questions · Invert from an edge</h4>
+<div class="grid">
+<figure data-pos="c4 d1 f2" data-turn="white"><a class="exercise-number" id="q3-4" href="#a3-4" aria-label="Q3.4, go to answer A3.4">Q3.4</a></figure>
+<figure data-pos="f1 a2 c3" data-turn="white"><a class="exercise-number" id="q3-5" href="#a3-5" aria-label="Q3.5, go to answer A3.5">Q3.5</a></figure>
+<figure data-pos="a1 a4 b6" data-turn="white"><a class="exercise-number" id="q3-6" href="#a3-6" aria-label="Q3.6, go to answer A3.6">Q3.6</a></figure>
+</div>
+<details><summary><h4>Answers · Invert from an edge</h4></summary>
 <div class="grid">
 <figure data-pos="c4 d1 f2" data-turn="white" data-corner="h8" data-knight="d3" data-at-knight data-moves="d1d3"><a class="exercise-number" id="a3-4" href="#q3-4" aria-label="A3.4, return to question Q3.4">A3.4</a><figcaption><b><a href="#guide-3-2">3.2 Invert from edge rank</a></b><span class="notation">Qd3</span>Play Qd3. The queen stands on the edge rank 1 at knight distance from f2, so <em>3.2 Invert from edge rank</em> applies. She moves along the d-file to d3, where a knight would again attack f2.</figcaption></figure>
 <figure data-pos="f1 a2 c3" data-turn="white" data-corner="h8" data-knight="e2" data-at-knight data-moves="a2e2"><a class="exercise-number" id="a3-5" href="#q3-5" aria-label="A3.5, return to question Q3.5">A3.5</a><figcaption><b><a href="#guide-3-3">3.3 Invert from edge file</a></b><span class="notation">Qe2</span>Play Qe2. The queen stands on the edge a-file at knight distance from c3, so <em>3.3 Invert from edge file</em> applies before <em>3.4 Follow</em>. She moves along rank 2 to e2, again at knight distance from c3.</figcaption></figure>
 <figure data-pos="a1 a4 b6" data-turn="white" data-corner="h8" data-knight="c4" data-at-knight data-moves="a4c4"><a class="exercise-number" id="a3-6" href="#q3-6" aria-label="A3.6, return to question Q3.6">A3.6</a><figcaption><b><a href="#guide-3-3">3.3 Invert from edge file</a></b><span class="notation">Qc4</span>Play Qc4. The queen stands on the edge a-file at knight distance from b6, so <em>3.3 Invert from edge file</em> applies. She moves along rank 4 to c4, again at knight distance from b6.</figcaption></figure>
 </div>
-<h5>Reach the queen cage lock square</h5>
+</details>
+<h4>Questions · Reach the queen cage lock square</h4>
+<div class="grid">
+<figure data-pos="e4 f4 h1" data-turn="white"><a class="exercise-number" id="q3-7" href="#a3-7" aria-label="Q3.7, go to answer A3.7">Q3.7</a><figcaption>Play is in phase three. White has just played Qf4 at knight distance, and Black replied …Kh1.</figcaption></figure>
+<figure data-pos="e1 c6 b8" data-turn="white"><a class="exercise-number" id="q3-8" href="#a3-8" aria-label="Q3.8, go to answer A3.8">Q3.8</a></figure>
+</div>
+<details><summary><h4>Answers · Reach the queen cage lock square</h4></summary>
 <div class="grid">
 <figure data-pos="e4 f4 h1" data-turn="white" data-corner="h1" data-locks="g4" data-moves="f4g4"><a class="exercise-number" id="a3-7" href="#q3-7" aria-label="A3.7, return to question Q3.7">A3.7</a><figcaption><b><a href="#guide-3-1">3.1 Corner finish</a></b><span class="notation">Qg4</span>Play Qg4. Play is in phase three and Black’s king is in the h1 corner, so <em>3.1 Corner finish</em> sends the queen to the reachable queen cage lock square of that corner. The lock squares for h1 are e2 and g4. From f4 the queen can reach g4 but not e2. A move to f2 or g3 would stalemate Black.</figcaption></figure>
 <figure data-pos="e1 c6 b8" data-turn="white" data-corner="a8" data-knight="d7" data-locks="d7" data-at-knight data-moves="c6d7"><a class="exercise-number" id="a3-8" href="#q3-8" aria-label="A3.8, return to question Q3.8">A3.8</a><figcaption><b><a href="#guide-3-4">3.4 Follow</a></b><span class="notation">Qd7</span>Play Qd7. The queen on c6 is already at knight distance from b8, and the cage has its corner at a8. <em>3.4 Follow</em> moves her to d7, again at knight distance from b8 and keeping the a8 corner. Since d7 is a queen cage lock square for a8, this builds the target cage.</figcaption></figure>
@@ -790,7 +791,7 @@ details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em
 <figure data-pos="h5 e7 h8" data-turn="white"><a class="exercise-number" id="q4-2" href="#a4-2" aria-label="Q4.2, go to answer A4.2">Q4.2</a></figure>
 <figure data-pos="c3 b4 a2" data-turn="white"><a class="exercise-number" id="q4-3" href="#a4-3" aria-label="Q4.3, go to answer A4.3">Q4.3</a></figure>
 </div>
-<details><summary>Answers · Phase four: mate</summary>
+<details><summary><h4>Answers</h4></summary>
 <div class="grid">
 <figure data-pos="e8 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 c6" data-moves="e8e7"><a class="exercise-number" id="a4-1" href="#q4-1" aria-label="A4.1, return to question Q4.1">A4.1</a><figcaption><b><a href="#guide-4-3">4.3 Walk around the queen</a></b><span class="notation">Ke7</span>Play Ke7. The queen on d7 has built the target cage with corner a8, whose support mating square is c6. Our king on e8 is not on c6 and shares neither its rank nor its file, so <em>4.1 Mate</em> and <em>4.2 Approach along a rank or file</em> give no move. Our king stands on the edge, diagonally next to the queen, so <em>4.3 Walk around the queen</em> moves it one square off the edge to e7.</figcaption></figure>
 <figure data-pos="h5 e7 h8" data-turn="white" data-corner="h8" data-locks="e7 f6" data-moves="h5g6"><a class="exercise-number" id="a4-2" href="#q4-2" aria-label="A4.2, return to question Q4.2">A4.2</a><figcaption><b><a href="#guide-4-4">4.4 Approach diagonally</a></b><span class="notation">Kg6</span>Play Kg6. The queen on e7 has built the target cage with corner h8, whose support mating square is f6. Our king on h5 shares neither the rank nor the file of f6, and it is not diagonally next to the queen, so <em>4.1 Mate</em>, <em>4.2 Approach along a rank or file</em> and <em>4.3 Walk around the queen</em> give no move. <em>4.4 Approach diagonally</em> moves it to g6, one rank and one file closer to f6.</figcaption></figure>

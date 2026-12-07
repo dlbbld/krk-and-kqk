@@ -257,5 +257,26 @@ for wrong in ('c4b3', 'c4c2'):
     report(b.is_stalemate(), 'Ke5 Qc4 Ka1: %s would be stalemate' % wrong)
 b = board('b6 c7 a8', white=False)
 report(b.is_stalemate(), 'Kb6 Qc7 Ka8 with Black to move is stalemate (the six-square shape)')
+print('== practice')
+# Each block of questions is followed directly by its own answers. A phase without parts heads
+# them Questions and Answers; a part heads them Questions · part and Answers · part.
+PRACTICE_PARTS = {3: ['Follow at knight distance', 'Invert from an edge', 'Reach the queen cage lock square']}
+practice = re.search(r'<article\b[^>]*aria-labelledby="test"[^>]*>(.*?)</article>', text, re.S)[1]
+phases = re.findall(r'<h3 id="guide-phase-\d+">([^<]+)</h3>', reference)
+topics = re.findall(r'<section id="practice-[^"]+"><h3>([^<]+)</h3>(.*?)</section>', practice, re.S)
+report([title for title, _ in topics] == phases, 'practice follows the five formal phases in order')
+for phase, (title, section) in enumerate(topics):
+    blocks = re.findall(r'(.*?)<details\b[^>]*><summary><h4>Answers(?: · ([^<]+))?</h4></summary>(.*?)</details>',
+                        section, re.S)
+    names = [name for _, name, _ in blocks]
+    headings = [re.findall(r'<h4\b[^>]*>([^<]+)</h4>', q) for q, _, _ in blocks]
+    ids = [[re.findall(r'id="%s(\d-\d+)"' % side, part) for side, part in (('q', q), ('a', a))] for q, _, a in blocks]
+    report(names == PRACTICE_PARTS.get(phase, [''])
+           and headings == [['Questions · ' + name if name else 'Questions'] for name in names]
+           and all(qs == ans and qs for qs, ans in ids),
+           f'{title}: each block of questions is followed by its answers ({", ".join(names) or "no parts"})')
+    numbers = [n for qs, _ in ids for n in qs]
+    report(numbers == [f'{phase}-{i}' for i in range(1, len(numbers) + 1)],
+           f'{title}: questions and answers are numbered from {phase}.1')
 print('\ndifferences:', bad)
 sys.exit(bool(bad))

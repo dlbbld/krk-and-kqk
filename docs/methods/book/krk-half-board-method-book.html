@@ -179,6 +179,7 @@ details figure:has(> .exercise-number) .practice-line .notation {display:inline;
 details figure:has(> .exercise-number) .practice-line .notation::before {content:none}
 /* Practice answers sit in a light grey section, apart from the questions. */
 details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em .9em .8em;margin:.9em 0 1.2em}
+details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 </style>
 </head><body>
 <section id="start"><header>Written by Daniel Bächli</header>
@@ -1258,7 +1259,7 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 <figure data-pos="h3 g7 h1"><b class="exercise-number"><a id="q0-1" href="#a0-1" aria-label="Q0.1, go to answer A0.1">Q0.1</a></b><figcaption><b>Play the full manoeuvre</b>This is the starting position. Work out the three rook moves and Black’s replies.</figcaption></figure>
 <figure data-pos="c8 e7 a8"><b class="exercise-number"><a id="q0-2" href="#a0-2" aria-label="Q0.2, go to answer A0.2">Q0.2</a></b><figcaption><b>Play the full manoeuvre</b>This is the starting position. Work out the three rook moves and Black’s replies.</figcaption></figure>
 </div>
-<details id="practice-corner-answers"><summary>Answers · Phase zero: rare corner start</summary>
+<details id="practice-corner-answers"><summary><h4>Answers</h4></summary>
 <div class="grid">
 <figure data-pos="h3 g7 h1" data-state="start" data-moves="g7f7"><b class="exercise-number"><a id="a0-1" href="#q0-1" aria-label="A0.1, return to question Q0.1">A0.1</a></b><figcaption><b><a href="#guide-0-1-prepare">0.1(1) Prepare rook waiting move</a></b><span class="practice-line"><span class="notation">1.Rf7</span> <span class="continuation">Kg1 2.Rf8 Kh1 3.Rf1#</span></span>Play Rf7. Black must step out with …Kg1. <em>0.1(2) Rook waiting move</em> gives Rf8. After the forced …Kh1, <em>0.1(3) Rank mate</em> gives Rf1# along the first rank.</figcaption></figure>
 <figure data-pos="c8 e7 a8" data-state="start" data-moves="e7e6"><b class="exercise-number"><a id="a0-2" href="#q0-2" aria-label="A0.2, return to question Q0.2">A0.2</a></b><figcaption><b><a href="#guide-0-2-prepare">0.2(1) Prepare rook waiting move</a></b><span class="practice-line"><span class="notation">1.Re6</span> <span class="continuation">Ka7 2.Rf6 Ka8 3.Ra6#</span></span>Play Re6. Black must step out with …Ka7. <em>0.2(2) Rook waiting move</em> gives Rf6. After the forced …Ka8, <em>0.2(3) File mate</em> gives Ra6# along the a-file.</figcaption></figure>
@@ -1275,7 +1276,7 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 <figure data-pos="e6 a8 g7"><b class="exercise-number"><a id="q1-5" href="#a1-5" aria-label="Q1.5, go to answer A1.5">Q1.5</a></b></figure>
 <figure data-pos="d3 h8 e6"><b class="exercise-number"><a id="q1-6" href="#a1-6" aria-label="Q1.6, go to answer A1.6">Q1.6</a></b></figure>
 </div>
-<details id="practice-build-answers"><summary>Answers · Phase one: build a half cage</summary>
+<details id="practice-build-answers"><summary><h4>Answers</h4></summary>
 <div class="grid">
 <figure data-pos="f4 e1 h6" data-state="start" data-moves="e1e5 e1g1"><b class="exercise-number"><a id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a></b><figcaption><b><a href="#guide-1-1">1.1 Half cage now</a></b><span class="notation">Re5 or Rg1</span>Play Re5 or Rg1. Re5 puts rank 5 between the kings. Rg1 puts the g-file between them. Either builds the smallest safe cage in its direction.</figcaption></figure>
 <figure data-pos="g1 a1 e2" data-state="start" data-moves="a1f1"><b class="exercise-number"><a id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a></b><figcaption><b><a href="#guide-1-1">1.1 Half cage now</a></b><span class="notation">Rf1</span>Play Rf1. The f-file is the only line between the kings. Black attacks f1, but our king on g1 guards it, so Rf1 builds the cage safely.</figcaption></figure>
@@ -1287,7 +1288,7 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 </details>
 </section>
 <section id="practice-play"><h3>Phase two: shrink the half cage and mate</h3>
-<h4>Rank play</h4>
+<h4>Questions · Rank play</h4>
 <div class="grid">
 <figure data-pos="h1 a2 e6"><b class="exercise-number"><a id="q2-1" href="#a2-1" aria-label="Q2.1, go to answer A2.1">Q2.1</a></b><figcaption><b>Room beyond the fence</b>Look at the ranks between the rook and Black’s king.</figcaption></figure>
 <figure data-pos="e4 a5 e6"><b class="exercise-number"><a id="q2-2" href="#a2-2" aria-label="Q2.2, go to answer A2.2">Q2.2</a></b><figcaption><b>Kings on the e-file</b>Look at the rank between the kings.</figcaption></figure>
@@ -1300,7 +1301,7 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 <figure data-pos="e3 a4 f5"><b class="exercise-number"><a id="q2-9" href="#a2-9" aria-label="Q2.9, go to answer A2.9">Q2.9</a></b><figcaption><b>Our king on e3</b>Find the approach square before choosing which piece to move.</figcaption></figure>
 <figure data-pos="b6 h7 b8"><b class="exercise-number"><a id="q2-10" href="#a2-10" aria-label="Q2.10, go to answer A2.10">Q2.10</a></b><figcaption><b>Black on the last rank</b>Look at the squares our king covers.</figcaption></figure>
 </div>
-<details id="practice-play-rank-answers"><summary>Answers · Rank play</summary>
+<details id="practice-play-rank-answers"><summary><h4>Answers · Rank play</h4></summary>
 <div class="grid">
 <figure data-pos="h1 a2 e6" data-state="rank" data-cage="rank" data-moves="a2a5"><b class="exercise-number"><a id="a2-1" href="#q2-1" aria-label="A2.1, return to question Q2.1">A2.1</a></b><figcaption><b><a href="#guide-2-r1">2.R1 Tighten the rank cage</a></b><span class="notation">Ra5</span>Play Ra5. The rook can reach a5 safely. Rank 5 is the last rank that still separates the kings.</figcaption></figure>
 <figure data-pos="e4 a5 e6" data-state="rank" data-cage="rank" data-moves="a5a6"><b class="exercise-number"><a id="a2-2" href="#q2-2" aria-label="A2.2, return to question Q2.2">A2.2</a></b><figcaption><b><a href="#guide-2-r4">2.R4 Check in king opposition</a></b><span class="notation">Ra6+</span>Play Ra6+. The kings face each other across e5. Our king covers d5, e5 and f5. Black must step back to d7, e7 or f7.</figcaption></figure>
@@ -1314,7 +1315,7 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 <figure data-pos="b6 h7 b8" data-state="rank" data-cage="rank" data-moves="h7h8"><b class="exercise-number"><a id="a2-10" href="#q2-10" aria-label="A2.10, return to question Q2.10">A2.10</a></b><figcaption><b><a href="#guide-2-r4">2.R4 Check in king opposition</a></b><span class="notation">Rh8#</span>Play Rh8#. The kings face each other across b7. Our king guards a7, b7 and c7. The rook checks along the last rank.</figcaption></figure>
 </div>
 </details>
-<h4>File play</h4>
+<h4>Questions · File play</h4>
 <div class="grid">
 <figure data-pos="a8 b1 f5"><b class="exercise-number"><a id="q2-11" href="#a2-11" aria-label="Q2.11, go to answer A2.11">Q2.11</a></b><figcaption><b>Room beyond the b-file</b>Look at the files between the rook and Black’s king.</figcaption></figure>
 <figure data-pos="f3 d8 c3"><b class="exercise-number"><a id="q2-12" href="#a2-12" aria-label="Q2.12, go to answer A2.12">Q2.12</a></b><figcaption><b>Black on c3</b>Trace the L across the d-file.</figcaption></figure>
@@ -1327,7 +1328,7 @@ Kg5 10. Rf1 { 2.F7 Rook waiting move. } 10... Kg6 11. Ke5
 <figure data-pos="e6 g1 f8"><b class="exercise-number"><a id="q2-19" href="#a2-19" aria-label="Q2.19, go to answer A2.19">Q2.19</a></b><figcaption><b>Black crosses the fence</b>White checked with Rg1+ and Black stepped from g7 to f8. How does White finish?</figcaption></figure>
 <figure data-pos="d6 c5 b7"><b class="exercise-number"><a id="q2-20" href="#a2-20" aria-label="Q2.20, go to answer A2.20">Q2.20</a></b></figure>
 </div>
-<details id="practice-play-file-answers"><summary>Answers · File play</summary>
+<details id="practice-play-file-answers"><summary><h4>Answers · File play</h4></summary>
 <div class="grid">
 <figure data-pos="a8 b1 f5" data-state="file" data-cage="file" data-moves="b1e1"><b class="exercise-number"><a id="a2-11" href="#q2-11" aria-label="A2.11, return to question Q2.11">A2.11</a></b><figcaption><b><a href="#guide-2-f1">2.F1 Tighten the file cage</a></b><span class="notation">Re1</span>Play Re1. The rook can safely cross to e1. The e-file is the last file that still separates the kings.</figcaption></figure>
 <figure data-pos="f3 d8 c3" data-state="file" data-cage="file" data-approach="e4" data-moves="f3e4"><b class="exercise-number"><a id="a2-12" href="#q2-12" aria-label="A2.12, return to question Q2.12">A2.12</a></b><figcaption><b><a href="#guide-2-f6">2.F6 King approach</a></b><span class="notation">Ke4</span>Play Ke4. From c3, cross the d-file to e3 and turn towards the centre to e4. Our king reaches e4 in one diagonal step.</figcaption></figure>

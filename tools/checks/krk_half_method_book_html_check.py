@@ -101,9 +101,9 @@ for axis, prefix in [('rank', ''), ('file', 'file-')]:
 OLD = {(prefix + 'early-check', i): axis for prefix, axis in [('', 'rank'), ('file-', 'file')] for i in (1, 7)}
 # Practice follows the formal phases: each topic carries its phase's title and number.
 PRACTICE_TOPICS = ('practice-corner', 'practice-build', 'practice-play')
-# Phase two practice is answered subsection by subsection: (heading, answers id, answers title).
-PRACTICE_BLOCKS = {'practice-play': [(name, 'practice-play-%s-answers' % key, name) for key, name in
-                                     (('rank', 'Rank play'), ('file', 'File play'))]}
+# Phase two practice is answered part by part: (questions heading, answers id, answers heading).
+PRACTICE_BLOCKS = {'practice-play': [('Questions · ' + name, 'practice-play-%s-answers' % key, 'Answers · ' + name)
+                                     for key, name in (('rank', 'Rank play'), ('file', 'File play'))]}
 PHASE_NUMBER = {topic: number for number, topic in enumerate(PRACTICE_TOPICS)}
 METHOD = Path(__file__).resolve().parents[2] / 'docs/methods/krk-half-board-method.md'
 PHASE_TITLES = ['Phase %s' % title for title in re.findall(r'(?m)^### Phase (\w+: .+)$', METHOD.read_text(encoding='utf-8'))]
@@ -301,6 +301,7 @@ class PracticeBoards(HTMLParser):
         self.in_answers = False
         self.grid_ancestry = []
         self.heading = None
+        self.in_summary = False
         self.figure = None
         self.capture = None
 
@@ -329,7 +330,9 @@ class PracticeBoards(HTMLParser):
         if tag == 'details':
             self.in_answers = True
             self.layout[self.topic].append(('details', element_id))
-        elif tag in ('h3', 'h4', 'h5', 'summary'):
+        elif tag == 'summary':
+            self.in_summary = True
+        elif tag in ('h3', 'h4', 'h5'):
             self.heading = (tag, [])
         elif tag == 'figure':
             side = 'A' if self.in_answers else 'Q'
@@ -363,8 +366,11 @@ class PracticeBoards(HTMLParser):
             return
         if tag == 'div' and self.grid_ancestry:
             self.grid_ancestry.pop()
+        if tag == 'summary':
+            self.in_summary = False
         if self.heading and tag == self.heading[0]:
-            self.layout[self.topic].append((tag, ''.join(self.heading[1]).strip()))
+            # An answers heading sits inside its disclosure's summary, so the PDF bookmarks it.
+            self.layout[self.topic].append(('summary ' * self.in_summary + tag, ''.join(self.heading[1]).strip()))
             self.heading = None
         if self.capture and tag == self.capture[0]:
             self.capture = None
@@ -389,15 +395,15 @@ class PracticeBoards(HTMLParser):
     def check_layout(self):
         report(self.ids['practice'] == 1 and tuple(self.topics) == PRACTICE_TOPICS,
                'practice: topic sections in order: %s' % self.topics)
-        # Each block: its heading, its questions, then its answers in a disclosure.
-        # Phase two has one block per subsection, so its answers follow each subsection.
+        # Each block: its questions heading, its questions, then its answers in a disclosure headed
+        # Answers. Phase two has one block per part, so its answers follow each part.
         for topic in PRACTICE_TOPICS:
             title = PHASE_TITLES[PHASE_NUMBER[topic]]
-            blocks = PRACTICE_BLOCKS.get(topic, [('Questions', topic + '-answers', title)])
+            blocks = PRACTICE_BLOCKS.get(topic, [('Questions', topic + '-answers', 'Answers')])
             expected = [('h3', title)]
-            for heading, details_id, answers_title in blocks:
+            for heading, details_id, answers_heading in blocks:
                 expected += [('h4', heading), ('Q', ''), ('details', details_id),
-                             ('summary', 'Answers · ' + answers_title), ('A', ''), ('/details', '')]
+                             ('summary h4', answers_heading), ('A', ''), ('/details', '')]
             ok = self.layout[topic] == expected and all(self.ids[d] == 1 for _, d, _ in blocks)
             report(ok, '%s: the formal phase title, then each block of questions followed by its answers' % topic)
 

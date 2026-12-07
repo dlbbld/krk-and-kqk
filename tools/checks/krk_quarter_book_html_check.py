@@ -87,7 +87,7 @@ def caption_heading(body):
     return title[1] if title else ''
 
 
-PRACTICE_BLOCKS = {1: ['The rare corner start mate', 'Connecting the pieces']}  # phase -> answer blocks
+PRACTICE_BLOCKS = {1: ['The rare corner start mate', 'Connecting the pieces']}  # phase -> parts
 
 
 def check_practice_topics(chapter):
@@ -95,12 +95,16 @@ def check_practice_topics(chapter):
     topics = re.findall(r'<section id="practice-[^"]+"><h3>([^<]+)</h3>(.*?)</section>', chapter, re.S)
     report([title for title, _ in topics] == phases, 'practice follows the five formal phases in order')
     for phase, (title, section) in enumerate(topics, 1):
-        # Each block of questions is followed directly by its own answers.
-        blocks = re.findall(r'(.*?)<details\b[^>]*><summary>Answers · ([^<]+)</summary>(.*?)</details>', section, re.S)
+        # Each block of questions is followed directly by its own answers. A phase without parts heads
+        # them Questions and Answers; a part heads them Questions · part and Answers · part.
+        blocks = re.findall(r'(.*?)<details\b[^>]*><summary><h4>Answers(?: · ([^<]+))?</h4></summary>(.*?)</details>',
+                            section, re.S)
         names = [name for _, name, _ in blocks]
-        report(names == PRACTICE_BLOCKS.get(phase, [title])
+        headings = [re.findall(r'<h4\b[^>]*>([^<]+)</h4>', q) for q, _, _ in blocks]
+        report(names == PRACTICE_BLOCKS.get(phase, [''])
+               and headings == [['Questions · ' + name if name else 'Questions'] for name in names]
                and all(re.findall(r'<a id="q([^"]+)"', q) == re.findall(r'<a id="a([^"]+)"', a) for q, _, a in blocks),
-               f'{title}: each block of questions is followed by its answers ({", ".join(names)})')
+               f'{title}: each block of questions is followed by its answers ({", ".join(names) or "no parts"})')
         questions, answers = ''.join(q for q, _, _ in blocks), ''.join(a for _, _, a in blocks)
         question_ids = re.findall(r'<a id="q([^"]+)"', questions)
         ids = [f'{phase}-{i}' for i in range(1, len(question_ids) + 1)]
