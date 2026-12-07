@@ -61,3 +61,78 @@ list of unresolved release checks. Write the result to
 `review-process/review/method-books-654b5da8-release-day-review-2026-12-07.md`,
 commit and push the report, and give Daniel the verdicts and link. Keep the
 reviewed artifacts frozen.
+
+## Additions by Claude Code at preparation, 7 December
+
+Daniel asked for these on 7 December. They extend the brief above; where
+they differ, they govern.
+
+1. **Pinned copy, checked at preparation.** The three PDFs at
+   `8ade48ba` are byte-identical to `654b5da8` and have the SHA-256 values in
+   the table. Codex's brief covers the PDF as an object well: page flow,
+   entry points, copying a game. It does not yet ask whether the books are
+   complete and usable as teaching material. Points 3 to 5 add that.
+2. **No recalculation.** Take the methods, games, counts, permitted moves,
+   shading marks and guarantees as correct. Do not run the controller, a
+   graph, python-chess, an engine or any new implementation, and do not
+   enumerate positions. A reviewer who reads a board may say that something
+   looks wrong to a careful player and why; that is a question for Daniel,
+   not a computed finding. Ask Daniel before any computation.
+3. **Nothing missing.** Look for the gross omission that every check so far
+   could have missed: a rule or manoeuvre step of the playing instructions
+   with no lesson, no explanation, no illustration or no practice, for
+   example 3.1 quoted in the playing instructions but absent from the phase
+   three lesson. Per book, build one table from the outline and the text
+   layer: each formal phase and each rule or numbered step against where it
+   is quoted in full, explained, illustrated with a board, used in a complete
+   game and practised. An empty cell is a finding only where the
+   [book requirements](../../decisions/development/method-books/method-book-requirements.md)
+   expect that element; say which requirement. Phase titles and rule names
+   must read verbatim as in the playing instructions.
+4. **Practice, the least tested part.** In each book read every question and
+   its answer as a reader would, without computing:
+   - Q and A numbering per phase, phase order and part headings as in the
+     requirements (line 51); every question has its answer and both links
+     work in the PDF.
+   - Each question states whose move it is and any stage or pending move the
+     reader needs; it asks for White's move or moves.
+   - Each answer's label names an existing rule or step with its exact number
+     and name, and links to the playing instructions.
+   - The moves in the answer text, the solution line and the answer board
+     agree with one another, and the answer board shows the question's
+     position.
+   - The explanation fits the board as printed (squares, pieces, the rule's
+     condition as quoted).
+   Report any pair that would confuse a reader, with the page.
+5. **Three readers, good to go or not.** Daniel finds this view the hardest
+   to take himself, so give it explicitly. For each book, read as three
+   readers and give one short judgment each, **good to go** or **not good to
+   go**, with at most three reasons:
+   - a *beginner* who knows the rules of chess and the names of the pieces,
+     and wants to learn this mate from the book alone;
+   - a *club player* who already mates with king and rook, or king and
+     queen, and wants a reliable procedure;
+   - an *advanced reader or trainer* who wants to check that the book teaches
+     exactly the published method and could teach from it.
+   This is a release judgment, not a wish list. "Not good to go" needs a
+   concrete place where that reader would get stuck, misread a rule or play
+   a move the method does not permit. Minor wording and taste stay out.
+6. **How to run it.** Use one clean export of `654b5da8` (or a later commit
+   with identical book PDFs) and the PDFs only, as Codex says. A sensible
+   size on Opus 5.5 at effort max: per book one agent for Codex's PDF checks
+   and points 3 and 4, one for the three readers of point 5, and one
+   verifier who reproduces each proposed finding from the PDF; nine agents
+   in all. The reader agents get the book PDF and nothing else (agent type
+   without project instructions, no repository access) and only read and
+   raise questions. The coordinator reproduces every "Needs a fix" before the
+   verdict. Do not reopen decisions recorded in the
+   [book notes](../../decisions/development/method-books/) or the frozen
+   KQK Knight Follow text without a concrete error. A wording change in a
+   quoted formal text is a method-document change and needs Daniel's
+   explicit agreement.
+7. **Report.** Per book: Codex's verdict (**Ready for release**, **Needs a
+   fix** or **Check incomplete**), then the three reader judgments, then the
+   findings with page, visible symptom, how to reproduce it and the smallest
+   fix. Write it to the report path above, commit and push only the report,
+   and give Daniel the verdicts and the link. Corrections wait for his
+   decision.
