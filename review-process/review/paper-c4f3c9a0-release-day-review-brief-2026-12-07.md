@@ -109,9 +109,9 @@ meaningful mistake.
    `443117dacc17f82e`.
 6. **Model and size.** Daniel starts the review in a new chat with Opus 5.5,
    effort max and UltraCode on. The closing review ran ten agents at max
-   effort to completion. Keep to about ten agents: the four tracks, a
-   verifier per track and the coordinator's reproduction of required
-   findings. Hand the agents the frozen export and the measured figures
+   effort to completion: the four tracks, a verifier per track and the
+   coordinator's reproduction of required findings. About ten worked well
+   before; use more if a track needs it. Hand the agents the frozen export and the measured figures
    below so they do not rebuild what is already measured.
 7. **What changed since `398a2496`, for track 2.** All changes since the
    closing review are paper, records and documents; no runtime source,
@@ -138,8 +138,7 @@ meaningful mistake.
    stays unexplained. Section 4 states what a rule achieves in the
    instructions' own terms, not its mechanics (S5). Section 5.3 keeps "in
    agreement" as the core of the starting-sentence paragraph (S9). S8 is
-   superseded by the new figures. Typographic preferences alone are not
-   findings.
+   superseded by the new figures.
 9. **New claims to check against their evidence.**
    - 4.2: "After Black replies, the rook can always shrink the quarter cage
      while remaining connected with its king." Rule 3.2(2) is marked (*);
