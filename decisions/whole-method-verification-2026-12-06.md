@@ -172,9 +172,12 @@ changed between `c637bd14` and that commit.
 
 - The print editions of the method books are PDFs built from the HTML on
   Windows. The checks above read the HTML. The quarter-board HTML gained a
-  tip in `bb00c549`, after its print edition was built, so that PDF must be
-  rebuilt before the release.
+  tip in `bb00c549`, after its print edition was built. Codex rebuilt that
+  PDF in `c5601fd6`; all three are rebuilt again with the release date
+  before tagging.
 - Later commits that change only documents, the paper or records leave
-  these results in force. Before tagging, confirm with
+  the program, graph and Lean results in force. The example games check
+  and the document gates read the paper and documents; the release-branch
+  verification (RELEASING.md step 5) repeats them. Before tagging, confirm with
   `git diff --stat c637bd14 <release commit>` that no runtime source, method
   document, checker or package configuration changed.
