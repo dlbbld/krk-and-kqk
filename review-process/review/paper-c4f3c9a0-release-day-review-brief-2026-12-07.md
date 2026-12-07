@@ -172,10 +172,14 @@ meaningful mistake.
     builds; mention them only if something else is wrong.
 12. **Isolation and confidentiality.** Give the fresh reader of track 1 a
     copy of the PDF alone, outside the checkout, with no repository access
-    and no earlier report. The purchased copies of Bramer 1982 and Bratko
-    1978 carry Daniel's name and e-mail as a watermark. They lie outside the
-    repository and are not needed, because the bibliography review is
-    carried forward. Never open, quote, upload or commit them.
+    and no earlier report. Daniel's purchased copies of Bramer 1982
+    (*Advances in Computer Chess 3*) and Bratko 1978 lie in
+    `/Users/claudecode/chess-sources/Papers/`, outside the repository. A
+    reviewer may read them to check what the paper says about these two
+    works; the check of 6 December used them. They carry Daniel's name and
+    e-mail as a watermark: never quote the watermark, never copy the files
+    into the repository or a commit, and never upload them to a website or
+    outside service.
 13. **Delivery.** Change no paper or record file during the review; the
     report is the only new file. Commit and push it, then give Daniel the
     verdict and the link. Corrections wait for his decision.
