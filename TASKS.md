@@ -2,7 +2,7 @@
 
 ## Article candidate
 
-- [ ] After Codex has rebuilt `paper/paper.pdf` from today's paper changes, rewrite the [readiness record](decisions/readiness-1.0.0-2026-12-06.md) once for the new candidate (Daniel, 2026-12-07; T4 of the release-day paper review of 7 December). Name the new candidate and runtime source identity `dfb8de021c2f3b69`; the removal of the unadopted experiments (`3d0a722b`) and the re-pinned games; the Lean comment change (`691845d6`) with its rebuild and comparison; the paper changes O3 to O9 and M1; the rebuilt print editions; and the closing review of `398a2496` and the release-day review of `c4f3c9a0` in the “Claim scope and manuscript” row. Base it on a full check run of the candidate.
+- [ ] Record the full check run for the exact release candidate in the [readiness record](decisions/readiness-1.0.0-2026-12-06.md). The record already identifies the 7 December Windows rebuild, updated hashes, release-day reviews and the runtime identity `dfb8de021c2f3b69`.
 - [ ] Assemble and test the Zenodo archive from the final tag. Record the final version tag and its exact commit. Before publishing the record, set its publication date to the release day and add a description. The DOI `10.5281/zenodo.24607246` is reserved on the draft, which carries the title cited in reference [1]. See the [publication plan](docs/authorship-and-publication.md#zenodo).
 - [ ] After cutting the checked release, verify that Logic in Computer Science (`cs.LO`) is selected as the primary category in the submission form, complete endorsement if requested, and inspect the submission preview. See the [submission steps](RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv).
 

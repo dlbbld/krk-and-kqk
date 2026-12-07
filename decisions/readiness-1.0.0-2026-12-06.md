@@ -1,14 +1,14 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `a5c984677a0233d55acf2cf9f0b7478e202b3e48` on
-`codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
+Candidate commit `0240eefca925536652386147b5ded6adea34d66f` on
+`codex/post-0.8.0`. Runtime source identity `dfb8de021c2f3b69`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
 `eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73`,
 `f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb`,
-`bace6557`, `ae7b11df`, `a8c6cbbb` and `a5eae1ef`. The 7 December Windows
+`bace6557`, `ae7b11df`, `a8c6cbbb`, `a5eae1ef` and `a5c98467`. The 7 December Windows
 build includes the release-day book and manuscript revisions. Appendix A
 contains all three sets of definitions and instructions. Appendix B contains
 the three complete games. The paper links the final
@@ -58,12 +58,12 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `7b30800d464902f6c45c39c69b734f9856d0f1f8bd7ddcb4ac662b5ec748af24` |
+| [Manuscript source](../paper/paper.tex) | `bd4657bf60da942e416238864bf2124a3ace78df7f0fd0f9d154a472851bae6e` |
 | [Bibliography](../paper/references.bib) | `cff2bf7182d0fa43f0d39736d42ff604d78c96f5cf25ea4f3f7ddca308206603` |
-| [Paper PDF](../paper/paper.pdf) | `0e776ab3cdaccbf2e719f65e73147ba3e2d29aa72d7f93409392c09bace6c55f` |
-| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `625b550330f81999feb53cfb61be161e5a68a9c976d3e52ac8c2f165e4f4b78b` |
-| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `46b535b3f884a9629e7e2cb6ca4d5842b079da02374cad3f1969bfaa1fa0071d` |
-| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `9a91d6f892888cfce2332ebcc77193e9a3843aac58972da580ea5d1f88430a91` |
+| [Paper PDF](../paper/paper.pdf) | `03a27d95cbdf3793b9ae34e3e63f021f52572f042b9018ee39e088833518cf5e` |
+| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `c1b1ea7394b5a023845958135fad99e2ee08efb77d508b895aa224a9f6e4ea68` |
+| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d6543a1f3dd142d2997daa0cb690e195b7ff5b97b37d2ffb2b473e7a5c2efc7c` |
+| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `3aa7ebfd3ca40d2827af4d46a49875f3cec16fedc1eee2c072f18bc4c48a2500` |
 | [KRK half-board overview, panel 2](../paper/figures/krk-half-board-overview-2.pdf) | `ed69215d7e91b8139c8f7fb5c12225ed2f2dd8c819d0faee5588878ffb881aca` |
 | [KRK half-board overview, panel 3](../paper/figures/krk-half-board-overview-3.pdf) | `f48d47d31c222c64a9fad750963e10654eff5b4746dcdf3576230b1f15a214fa` |
 | [KRK quarter-board overview, panel 2](../paper/figures/krk-quarter-board-overview-2.pdf) | `b72f0e0cc9304ba00880209f7759316117c639c1bae966fe3799d1d9c4d43fd0` |
@@ -71,7 +71,8 @@ These SHA-256 hashes are of the bytes stored in Git.
 | [KQK Knight Follow overview, panel 2](../paper/figures/kqk-knight-follow-overview-2.pdf) | `50801f16cafdc385d3a0f50ce8b0d940757d12a30ac5d652cab836305f55081d` |
 | [KQK Knight Follow overview, panel 3](../paper/figures/kqk-knight-follow-overview-3.pdf) | `8d645bddf6f947ba39281f0e938533db2c6f5015f1d049c64ef5e2aaa7a64529` |
 
-The three Windows print editions use A4 and show version 1.0.0 and
+The three method books were rebuilt on Windows from their current HTML
+editions. They use A4 and show version 1.0.0 and
 7 December 2026. They have 76, 71 and 52 pages and 129, 121 and 81 bookmarks,
 respectively. Every bookmark title matches a heading in its HTML edition
 after running the bookmark repair. All 1,502 internal PDF links resolve,
@@ -83,10 +84,11 @@ after tagging.
 On Windows, Edge exported the six revised overview panels. All 15 regenerated
 SVGs match the committed artwork after normalizing line endings. The six
 exports embed Segoe UI, with Segoe UI Bold for the lock-square labels. The
-Tectonic reading copy is 33 A4 pages. Both Quarter-board rare-corner links on
-page 23 open the manoeuvre on page 26, and both Half-board trap-mate links open
-their respective headings on page 20. The revised arXiv package still needs an
-empty-folder pdfLaTeX and BibTeX build.
+Tectonic reading copy is 33 A4 pages and has 87 internal links, all resolved.
+Table 3 prints `dfb8de021c2f3b69`. Both Quarter-board rare-corner links on page
+23 open the manoeuvre on page 26, and both Half-board trap-mate links open
+their respective headings on page 20. The revised arXiv package still needs
+an empty-folder pdfLaTeX and BibTeX build.
 
 The arXiv source ZIP will be built from the final candidate. The last test,
 at `f2059860`, held 20 files: `paper.tex`,
@@ -101,19 +103,21 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 
 ## Claim and availability checks
 
-- The result table matches the [final whole-method run](whole-method-verification-2026-12-06.md)
-  of 6 December, as it matched the [run of 5 December](whole-method-verification-2026-12-05.md).
-  All 17 runtime files are byte-identical to the run at `d1ed7c9a`. The
-  runtime digest is `443117dacc17f82e`. The change to the instruction
-  excerpts names the already checked starting phase in each method. All
-  Lean build inputs match `41da5faa`, which verified the 36-move quarter-board
-  kernel witness. The retained graphs independently give the paper's root
-  counts, state counts, maxima and rounded means. The three method-book
-  graph checks against those exports each reported zero differences.
-  The Windows format and compile-only checks passed.
+- The result table matches the [whole-method run of 6 December](whole-method-verification-2026-12-06.md)
+  at runtime identity `443117dacc17f82e`. Removing seven unadopted experiments
+  in `3d0a722b` changed the identity to `dfb8de021c2f3b69`. Independent Windows
+  builds of both versions exported byte-identical graphs after the identity
+  line for all three published methods and the optional Half-board
+  optimization. The 59 illustrated example PGNs were re-pinned to `3d0a722b`
+  in `665c933d`.
+- `691845d6` removed the experiment label from the Lean results and comparison
+  scripts. Claude Code reported a successful Lean 4.36.0 rebuild and the
+  same three complete comparisons by play at runtime identity
+  `dfb8de021c2f3b69`. Codex checked that those source changes were confined to
+  comments and docstrings.
 - The candidate includes Daniel's 19-move quarter-board example from
   `6R1/8/8/8/8/2k5/8/3K4 w - - 0 1`, ending `19. Rh6#`. All White moves
-  follow the controller graph for `443117dacc17f82e`. The four marked Black
+  follow the controller graph for `dfb8de021c2f3b69`. The four marked Black
   replies (`1...Kd3`, `2...Ke3`, `8...Kg5`, `11...Kh5`) allow earlier mate
   than another reply against White's fastest play within the method. The
   paper's two diagrams and replayable score agree with the game.
@@ -165,10 +169,10 @@ the paper PDF have changed. Repeat the preflight on the final tag.
 | --- | --- |
 | Gemini review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
 | Grok review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
-| Claim scope and manuscript | Claude Code's pre-release review at `a4b2230e` found no blocker. The 7 December release-day review of `c4f3c9a0` led to two Section 5.3 corrections, both applied. C13 is closed. Section 5.3's statement about the author's decisions agrees with [Gemini's completed Half-board record](gemini-krk-half-shared-2026-12-06.md#findings-on-the-playing-instructions). The [example games check](../tools/checks/example_games_check.py) covers the three Appendix B games. The [final whole-method run](whole-method-verification-2026-12-06.md) passed it with 111 games, and the paper links that record. The release-branch verification (RELEASING.md step 5) runs it again. |
+| Claim scope and manuscript | The pre-release review at `a4b2230e`, closing review of `398a2496` and release-day review of `c4f3c9a0` informed the manuscript. Both required Section 5.3 corrections are applied. The 7 December revisions clarify the attained bounds, the scope of the move guarantees, the reviewers' roles and the procedure's manoeuvres. Section 5 names the starting phases in method order, and the lead-in stays with its list in the Tectonic build. C13 is closed. |
 | Simplification and instruction clarity | [Gemini's Half-board proposals](gemini-krk-half-shared-2026-12-06.md#geminis-proposals-for-daniels-decision) have recorded decisions. The two potential Half-board instruction improvements from this discussion are in [TASKS.md](../TASKS.md#potential-method-instruction-improvements). |
 | Mutual audit of the verification checks | Recorded in the [Codex audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md). The earlier audit findings on duplicate starts and altered Notes were fixed and rechecked. The report gives the limits of the standalone priority check and the results on the retained graphs. |
-| Technical verification | The [final whole-method run](whole-method-verification-2026-12-06.md) on a clean checkout of `0bc5bba0` passed every check, with the method surface check repeated after its one-line correction in `c637bd14`. The runtime sources, Lean sources, method documents and Cargo configuration match `c637bd14`. Run the release-branch verification before tagging. |
+| Technical verification | The [whole-method run](whole-method-verification-2026-12-06.md) of 6 December passed at `0bc5bba0`, with the method surface check repeated at `c637bd14`. The Windows build at the new runtime identity passed all 111 example games and checked the shading of all 56 Black replies in Appendix B. Ordinary Windows test discovery ran all nine paper game tests successfully. Run the full release-branch verification on the exact candidate before tagging. |
 | Authorship and publication package | All 24 references are compared with their originals or, where these were not accessible, with the publisher's record; Bramer 1982 and Bratko 1978 were read in Daniel's purchased copies. The paper makes no claim of priority. Pending: archive checks against the final tag. The version-specific DOI is reserved on the Zenodo draft. The archive inventory and preflight builds are recorded above. The author details and AI-assistance statement are in the manuscript. |
 
 Daniel's readiness decision for the identified candidate is pending. The
