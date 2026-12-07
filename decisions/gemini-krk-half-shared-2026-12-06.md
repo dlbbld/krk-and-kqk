@@ -21,8 +21,9 @@ author's program on every paired state: the same permitted moves, rule
 numbers, manoeuvre steps, continuations, Black replies and game endings.
 The checker found no failure, no instruction gap, no one-move violation and
 no instruction/continuation mismatch. **No method correction is proposed.**
-The playing instructions are unchanged. Gemini's wording points and
-proposals are listed below for Daniel's decision.
+No permitted move, priority or continuation changed. Gemini's wording
+points and proposals are listed below with Daniel's decisions; he adopted
+one, so the instructions now say “Start with phase zero.”
 
 ## Independent result
 
