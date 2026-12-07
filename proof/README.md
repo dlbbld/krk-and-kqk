@@ -571,9 +571,10 @@ None of these has been decided.
 ## Prior work
 
 - Marić, Janičić and Maliković proved a variant of Bratko's KRK strategy
-  correct in Isabelle/HOL with the Z3 solver (CADE 2015), with a bound of 33
-  moves over the same 175,168 positions. Their later paper compares a plain
-  program, a constraint solver and a proof assistant:
+  correct in Isabelle/HOL with the Z3 solver (CADE 2015). Their later paper
+  reports, for a deterministic version of the strategy, a bound of 33 White
+  moves over the same 175,168 positions, and compares a plain program, a
+  constraint solver and a proof assistant:
   <https://arxiv.org/abs/1801.07528>. Their proof follows route 2. Details
   of its size and effort were not verified here.
 - Hurd built endgame tables in HOL4 that follow formally from the laws of
