@@ -4,7 +4,7 @@ Reviewed commit `0240eefca925536652386147b5ded6adea34d66f` on `codex/post-0.8.0`
 
 | Item | Identity |
 | --- | --- |
-| Codex | `0.171.0-alpha.13.2`, GPT-6.2 Sol (`gpt-6.2-sol)), effort `ultra` |
+| Codex | `0.171.0-alpha.13.2`, GPT-6.2 Sol (`gpt-6.2-sol`), effort `ultra` |
 | `paper/paper.pdf` SHA-256 | `03a27d95cbdf3793b9ae34e3e63f021f52572f042b9018ee39e088833518cf5e` |
 | `pdftotext -layout` SHA-256 | `4bbc660e33b3fd26798a8e86d8159791ee8a9952533dd10fb559be4602fd3a59` |
 
