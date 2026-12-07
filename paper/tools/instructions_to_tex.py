@@ -89,10 +89,10 @@ def convert(markdown):
                 continue  # the appendix part's title replaces the method name
             if heading.group(2) == 'Rare corner start mate':
                 out.append(r'\clearpage')
-            out.append(r'\%s{%s}' % (LEVELS[level], escape(heading.group(2))))
             anchor = heading_anchor(heading.group(2))
             if anchor in linked:
-                out[-1] += rf'\label{{app:{anchor}}}'
+                out.append(rf'\phantomsection\label{{app:{anchor}}}')
+            out.append(r'\%s{%s}' % (LEVELS[level], escape(heading.group(2))))
             continue
         if line.startswith('|'):
             flush_para()
