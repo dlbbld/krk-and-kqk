@@ -732,9 +732,13 @@ and
 each covered 288{,}280 paired states.
 \end{itemize}
 
-The comparisons were run by the AI assistants that helped develop the project
-(see Use of AI assistance) with the project's own programs, which contain the rules of chess and no rule of
-any procedure. The reviewers also recorded cases in
+The AI assistants that helped develop the project (see Use of AI
+assistance) wrote the programs that measure a selector and compare it with
+the controller: Claude Code wrote them and Codex audited them. The
+programs contain the rules of chess and no rule of any procedure. The
+assistants ran them on each frozen selector, so the reviewers wrote no
+measuring or comparing code and could concentrate on deriving the selector
+from the text and assessing its results. The reviewers also recorded cases in
 which a rule, applied in a position or remembered state that play never
 reaches, would supply no move, two moves or a stalemating move. None of
 the cited states is reached in play. The review records in the repository
