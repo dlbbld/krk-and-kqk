@@ -938,6 +938,11 @@ advised of the possibility of such damage.\par}
 
 \clearpage
 \appendix
+% Keep each phase heading with its entry condition and first rule.
+\pretocmd{\subsubsection}{\Needspace{10\baselineskip}}{}{\PackageError{paper}{Could not keep phase headings together}{}}
+\pretocmd{\subsection}{\Needspace{12\baselineskip}}{}{\PackageError{paper}{Could not keep appendix headings together}{}}
+% Keep a manoeuvre's lead-in line with its first step.
+\setlist[enumerate]{beginpenalty=10000}
 % Name each appendix in its heading and bookmark ("Appendix A"); references
 % keep the bare letter, as in "Appendix~\ref{...}".
 \renewcommand{\thesection}{\texorpdfstring{\Alph{section}}{Appendix \Alph{section}}}
