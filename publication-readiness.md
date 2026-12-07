@@ -239,7 +239,7 @@ to publish with missing checks.
 
 When all requirements are satisfied, link the completed report here and update
 the status consistently in this file, PROJECT_DNA.md, AGENTS.md, CLAUDE.md,
-README.md and RELEASING.md. This certifies only that candidate, not future
+README.md, paper/README.md and RELEASING.md. This certifies only that candidate, not future
 versions.
 
 Before submitting, tagging or announcing, compare the actual artifacts with the

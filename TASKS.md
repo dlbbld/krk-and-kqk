@@ -8,7 +8,7 @@
 
 ## Method books and companions
 
-- [ ] Before creating the `1.0.0` tag, set the printed edition date and the `datetime` attribute in all three HTML method books to the actual release date. Rebuild and verify all three PDFs from those HTML files, confirm the date on their first pages, and commit the HTML and PDFs before tagging.
+- [ ] Before creating the `1.0.0` tag, rebuild and verify all three book PDFs from the HTML files, confirm the date on their first pages, and commit them. Daniel plans the tag for 8 December 2026: the three HTML books, the `CHANGELOG.md` heading and the README link to it carry that date since 2026-12-07. If the tag moves to another day, change all of them again.
 
 - [ ] Once the `1.0.0` tag exists, open the standalone-instructions link in the KRK half-board print edition and verify its destination before distribution. Check the measurement and project links against the same tag when preparing the release edition.
 

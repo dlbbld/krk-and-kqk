@@ -183,6 +183,9 @@ its arXiv submission. A development release ends with the GitHub steps above.
    prepared Gmail draft to **Dr. Ahmet Kara** and replace
    `[INSERT ARXIV ENDORSEMENT LINK HERE]` with the personal link from that
    email. Include a link to the tagged paper PDF so he can read the manuscript.
+   Before sending, confirm that `https://doi.org/10.5281/zenodo.24607246`,
+   the DOI of reference [1], resolves to the published 1.0.0 record, or have
+   Daniel decide explicitly to go ahead while it is only reserved.
    Once Daniel authorizes sending, send the completed draft. The
    [arXiv endorser listing](https://arxiv.org/auth/show-endorsers/2306.14211)
    identifies eligible authors; the personal link is the one Dr. Kara needs
@@ -190,9 +193,14 @@ its arXiv submission. A development release ends with the GitHub steps above.
 4. **Check the preview and submit.** Once the category endorsement is in place
    and the source has compiled, inspect arXiv’s PDF against the tagged reading
    copy, including the figures, tables, appendices and references. Copy the
-   title, author and abstract from the tagged manuscript, confirm the category
+   title, author and abstract as plain ASCII text from the tagged
+   `paper/paper.tex`, not from the PDF, whose text carries ligatures and curly
+   apostrophes that arXiv's metadata fields reject: the title on one line
+   without `\\`, the author without `\thanks`, and 175,168 and 144,508 for
+   `175{,}168` and `144{,}508`. Confirm the category
    and licence with Daniel, and check that the AI-assistance disclosure is
-   present. Recheck the gate for this candidate before choosing **Submit
-   Article**. Keep the submission confirmation and record the public arXiv
+   present. Recheck the gate for this candidate and confirm again that the DOI
+   of reference [1] resolves, or that Daniel decided to go ahead without it,
+   before choosing **Submit Article**. Keep the submission confirmation and record the public arXiv
    identifier and abstract-page link when announced.
    [arXiv submission instructions](https://info.arxiv.org/help/submit/index.html)

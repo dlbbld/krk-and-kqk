@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — Checkmating a lone king — 2026-12-06
+## 1.0.0 — Checkmating a lone king — 2026-12-08
 
 This version brings together three step-by-step procedures for king and rook
 or king and queen against a lone king. The paper gives their full playing
