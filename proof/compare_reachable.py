@@ -1,6 +1,6 @@
 """Compare a Lean method model with the project's exported graph by play.
 
-Experiment, not project evidence. Usage, from this directory, for Knight
+Usage, from this directory, for Knight
 Follow:
 
     lake build KnightFollowDump     (writes kf-table.bin and kf-edges.txt)

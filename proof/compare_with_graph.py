@@ -1,6 +1,6 @@
 """Compare the Lean table and moves with the project's exported graph.
 
-Experiment, not project evidence. Usage, from this directory:
+Usage, from this directory:
 
     lake build Dump          (writes table.bin and edges.txt)
     ../target/release/krk_daniel --half graph > graph.txt

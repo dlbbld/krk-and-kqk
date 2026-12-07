@@ -1,7 +1,7 @@
 import Game
 
-/-! Computing the table of move counts and checking it (experiment, not
-project evidence). How the table is computed needs no trust: only the check
+/-! Computing the table of move counts and checking it.
+How the table is computed needs no trust: only the check
 `certified` enters the proof. -/
 
 def unknown : Nat := 254

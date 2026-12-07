@@ -1,7 +1,7 @@
 import Table
 
-/-! The mating guarantee of the KRK half-board method (experiment, not
-project evidence). `native_decide` runs the check as compiled code, so this
+/-! The mating guarantee of the KRK half-board method.
+`native_decide` runs the check as compiled code, so this
 proof trusts Lean's compiler in addition to its kernel. -/
 
 /-- The theorem below covers 175,168 positions: the placements that

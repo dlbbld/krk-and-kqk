@@ -1,6 +1,6 @@
 import Chess
 
-/-! The KRK half-board method (experiment, not project evidence), written from
+/-! The KRK half-board method, written from
 `docs/methods/krk-half-board-method.md`, rules 0.1 to 2.F7 and the trap mate.
 
 Reading used where the text leaves a case open: such a case supplies no move.

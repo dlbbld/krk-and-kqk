@@ -1,6 +1,6 @@
 import Method
 
-/-! The game between the method and Black (experiment, not project evidence),
+/-! The game between the method and Black,
 and the argument that a table of move counts proves the mating guarantee. -/
 
 /-- A position with White to move, and what the player remembers. -/

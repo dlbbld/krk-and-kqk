@@ -1,6 +1,6 @@
 import KnightFollowHistory
 
-/-! The bound of 31 is reached (experiment, not project evidence): one
+/-! The bound of 31 is reached: one
 permitted game mating on White's 31st move, replayed by Lean's kernel.
 The argument is that of `HalfWitness.lean`. -/
 namespace Kqk.KnightFollow

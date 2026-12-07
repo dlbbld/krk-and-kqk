@@ -1,6 +1,6 @@
 import KnightFollowGame
 
-/-! Repetition in Knight Follow games (experiment, not project evidence).
+/-! Repetition in Knight Follow games.
 The technique is that of `History.lean` for KRK half-board.
 
 A repetition is equality of the three piece squares and the side to move.

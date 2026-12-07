@@ -1,6 +1,6 @@
 import KqkChess
 
-/-! The KQK Knight Follow method (experiment, not project evidence), written
+/-! The KQK Knight Follow method, written
 from `docs/methods/kqk-knight-follow-method.md`, rules 0.1 to 4.4.
 
 Reading used where the text leaves a case open: such a case supplies no move.
