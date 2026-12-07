@@ -1,30 +1,18 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `a5eae1ef496b783af8c3de819287fff238a2fb45` on
+Candidate commit `a5c984677a0233d55acf2cf9f0b7478e202b3e48` on
 `codex/post-0.8.0`. Runtime source identity `443117dacc17f82e`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
 release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
 `eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73`,
-`f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb`, `bace6557`, `ae7b11df` and `a8c6cbbb`. The method-book PDFs sit
-beside their HTML editions. `3003ab73` corrected the remaining wrapped bookmark titles in the
-Quarter-board and Knight Follow print editions. `f2059860` names both
-two-move shrinks in the commentary of the Quarter-board game in Appendix D.
-`9dc695da` gives reference [1] the title of its Zenodo record. This revision
-applies the text corrections of Claude Code's pre-release review of the paper
-at `a4b2230e`, with its suggestion to place Table 1 at the top of its page.
-That review found no blocker. This revision also removes the draft comment
-from `paper.tex` and the internal check notes from `references.bib`, links
-the PDF of reference [11] on Matej Guid's homepage, and extends the example
-games check to the three games of Appendix D. The chess-piece artwork notice now
-precedes the references, and the PDF bookmarks carry the section numbers and
-include the unnumbered parts. The appendix headings and bookmarks read
-"Appendix A" to "Appendix D". Two related-work sentences now describe Bramer 1982 and
-Bratko 1978 as their originals state them; both were checked in Daniel's
-purchased copies. The paper links the final
-[whole-method verification](whole-method-verification-2026-12-06.md). The arXiv source ZIP is built
-from the final candidate.
+`f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb`,
+`bace6557`, `ae7b11df`, `a8c6cbbb` and `a5eae1ef`. The 7 December Windows
+build includes the release-day book and manuscript revisions. Appendix A
+contains all three sets of definitions and instructions. Appendix B contains
+the three complete games. The paper links the final
+[whole-method verification](whole-method-verification-2026-12-06.md).
 
 ## Reviewed playing instructions
 
@@ -70,40 +58,38 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `72c16b7d98a267a740540e0965d4984886db68f9e3b63cdcfe5fa9523d8edb10` |
-| [Bibliography](../paper/references.bib) | `69ab0c545236e5d3cfb7cbcc118eb583eedacf23fcd864df241797997a5680bd` |
-| [Paper PDF](../paper/paper.pdf) | `a9de3a265036a0173a393b97cf81ac9da301754acb42ce6932be6daff139d4c0` |
-| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `ec42dfdcb68ba0c73e8449f11bbaed24fdc75c725736fe26a05360e4aaec0038` |
-| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `d1697582150d50a259d62bd1ceef55f6d41659113658632e9e5ca543dc75a1fc` |
-| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `bbc796c6d2282fb585be650fbe9077ea52c38c0fb4fd0d1137dfaedfbc16ab3a` |
+| [Manuscript source](../paper/paper.tex) | `7b30800d464902f6c45c39c69b734f9856d0f1f8bd7ddcb4ac662b5ec748af24` |
+| [Bibliography](../paper/references.bib) | `cff2bf7182d0fa43f0d39736d42ff604d78c96f5cf25ea4f3f7ddca308206603` |
+| [Paper PDF](../paper/paper.pdf) | `0e776ab3cdaccbf2e719f65e73147ba3e2d29aa72d7f93409392c09bace6c55f` |
+| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `625b550330f81999feb53cfb61be161e5a68a9c976d3e52ac8c2f165e4f4b78b` |
+| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `46b535b3f884a9629e7e2cb6ca4d5842b079da02374cad3f1969bfaa1fa0071d` |
+| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `9a91d6f892888cfce2332ebcc77193e9a3843aac58972da580ea5d1f88430a91` |
+| [KRK half-board overview, panel 2](../paper/figures/krk-half-board-overview-2.pdf) | `ed69215d7e91b8139c8f7fb5c12225ed2f2dd8c819d0faee5588878ffb881aca` |
+| [KRK half-board overview, panel 3](../paper/figures/krk-half-board-overview-3.pdf) | `f48d47d31c222c64a9fad750963e10654eff5b4746dcdf3576230b1f15a214fa` |
+| [KRK quarter-board overview, panel 2](../paper/figures/krk-quarter-board-overview-2.pdf) | `b72f0e0cc9304ba00880209f7759316117c639c1bae966fe3799d1d9c4d43fd0` |
+| [KRK quarter-board overview, panel 3](../paper/figures/krk-quarter-board-overview-3.pdf) | `7c2a968c32a69d4bf5dce521fef98aed0edd3c3d86b4bae9ccbd38d53140b6dc` |
+| [KQK Knight Follow overview, panel 2](../paper/figures/kqk-knight-follow-overview-2.pdf) | `50801f16cafdc385d3a0f50ce8b0d940757d12a30ac5d652cab836305f55081d` |
+| [KQK Knight Follow overview, panel 3](../paper/figures/kqk-knight-follow-overview-3.pdf) | `8d645bddf6f947ba39281f0e938533db2c6f5015f1d049c64ef5e2aaa7a64529` |
 
-The Windows print builds used the books' A4 styles. They show version 1.0.0
-and 6 December 2026, and their internal contents links resolve. Each first
-page has a single copyright line in the bottom margin. Each book keeps its
-full CC BY 4.0 notice and artwork credits at the back. Their
-versioned repository links require a live check after tagging. The paper
-builds with Tectonic and with pdfLaTeX and BibTeX. Both builds contain the
-three instruction appendices and the three complete game scores.
-The 15 figure PDFs embed only a subset of Segoe UI, flagged for editable
-embedding (OS/2 fsType 8), which permits embedding in a distributed
-document; checked on 7 December after the figures were redrawn.
-The book PDF outline check found 69 doubled titles and three book title
-spacing errors. Correcting the titles preserved the outline hierarchy,
-page and named destinations, and accessibility tags. That check recognised
-only titles written twice in full. The check now requires every title to
-equal a heading of the book's HTML edition. It found nine more titles, five in
-Quarter-board and four in Knight Follow, where a wrapped heading was repeated
-from its first printed line or lost the space at the wrap. Their correction
-changed only those titles. The page text, outline levels, destination pages,
-named destinations and accessibility tags stayed the same, and the original
-bytes remain unchanged before the appended update. Every bookmark title in
-the three print editions now equals a heading of its HTML edition. `qpdf
---check` reports one warning for each corrected file, a missing cross-reference
-entry for the update's own cross-reference stream, which qpdf describes as
-handled correctly by most applications.
+The three Windows print editions use A4 and show version 1.0.0 and
+7 December 2026. They have 76, 71 and 52 pages and 129, 121 and 81 bookmarks,
+respectively. Every bookmark title matches a heading in its HTML edition
+after running the bookmark repair. All 1,502 internal PDF links resolve,
+including the practice links in both directions. All ten complete PGNs match
+the HTML text, including their FEN headers. Each cover has one copyright line
+in the bottom margin. The versioned repository links require a live check
+after tagging.
 
-The arXiv test ZIP is built from the final candidate after the pre-release
-review of the paper. The last test, at `f2059860`, held 20 files: `paper.tex`,
+On Windows, Edge exported the six revised overview panels. All 15 regenerated
+SVGs match the committed artwork after normalizing line endings. The six
+exports embed Segoe UI, with Segoe UI Bold for the lock-square labels. The
+Tectonic reading copy is 33 A4 pages. Both Quarter-board rare-corner links on
+page 23 open the manoeuvre on page 26, and both Half-board trap-mate links open
+their respective headings on page 20. The revised arXiv package still needs an
+empty-folder pdfLaTeX and BibTeX build.
+
+The arXiv source ZIP will be built from the final candidate. The last test,
+at `f2059860`, held 20 files: `paper.tex`,
 `references.bib`, three generated appendices and fifteen figure PDFs, written
 with Python's `zipfile` module in that order, each group sorted by name, all
 with the timestamp 6 December 2026 00:00 and permissions 644.
@@ -172,17 +158,17 @@ including the paper PDF and both formats of all three books. The unpacked TeX
 compiled to 32 pages with pdfLaTeX and BibTeX. The Rust source matches the
 previous archive preflight, which passed the compile-only check. The deposit
 package must be reassembled from the final release tag, which includes the final verification record. Since
-`d68ccd24`, the Quarter-board and Knight Follow print editions, the paper
-source, its bibliography and the paper PDF have changed; repeat the preflight on the final tag.
+`d68ccd24`, the three print editions, the paper source, its bibliography and
+the paper PDF have changed. Repeat the preflight on the final tag.
 
 | Area | Status for this candidate |
 | --- | --- |
 | Gemini review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
 | Grok review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
-| Claim scope and manuscript | Claude Code's pre-release review at `a4b2230e` found no blocker. Its text corrections are applied. C13 is closed. Section 5.3's statement about the author's decisions agrees with [Gemini's completed Half-board record](gemini-krk-half-shared-2026-12-06.md#findings-on-the-playing-instructions). The [example games check](../tools/checks/example_games_check.py) now covers the three Appendix D games; the [final whole-method run](whole-method-verification-2026-12-06.md) passed it with 111 games, and the paper links that record. The release-branch verification (RELEASING.md step 5) runs it again. |
+| Claim scope and manuscript | Claude Code's pre-release review at `a4b2230e` found no blocker. The 7 December release-day review of `c4f3c9a0` led to two Section 5.3 corrections, both applied. C13 is closed. Section 5.3's statement about the author's decisions agrees with [Gemini's completed Half-board record](gemini-krk-half-shared-2026-12-06.md#findings-on-the-playing-instructions). The [example games check](../tools/checks/example_games_check.py) covers the three Appendix B games. The [final whole-method run](whole-method-verification-2026-12-06.md) passed it with 111 games, and the paper links that record. The release-branch verification (RELEASING.md step 5) runs it again. |
 | Simplification and instruction clarity | [Gemini's Half-board proposals](gemini-krk-half-shared-2026-12-06.md#geminis-proposals-for-daniels-decision) have recorded decisions. The two potential Half-board instruction improvements from this discussion are in [TASKS.md](../TASKS.md#potential-method-instruction-improvements). |
 | Mutual audit of the verification checks | Recorded in the [Codex audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md). The earlier audit findings on duplicate starts and altered Notes were fixed and rechecked. The report gives the limits of the standalone priority check and the results on the retained graphs. |
-| Technical verification | Passed. The [final whole-method run](whole-method-verification-2026-12-06.md) on a clean checkout of `0bc5bba0` passes every check, with the method surface check after its one-line correction in `c637bd14`. Before tagging, confirm that no runtime source, method document, checker or package configuration changed since `c637bd14`. The quarter-board print edition must be rebuilt for the tip added to its HTML in `bb00c549`. |
+| Technical verification | The [final whole-method run](whole-method-verification-2026-12-06.md) on a clean checkout of `0bc5bba0` passed every check, with the method surface check repeated after its one-line correction in `c637bd14`. The runtime sources, Lean sources, method documents and Cargo configuration match `c637bd14`. Run the release-branch verification before tagging. |
 | Authorship and publication package | All 24 references are compared with their originals or, where these were not accessible, with the publisher's record; Bramer 1982 and Bratko 1978 were read in Daniel's purchased copies. The paper makes no claim of priority. Pending: archive checks against the final tag. The version-specific DOI is reserved on the Zenodo draft. The archive inventory and preflight builds are recorded above. The author details and AI-assistance statement are in the manuscript. |
 
 Daniel's readiness decision for the identified candidate is pending. The
