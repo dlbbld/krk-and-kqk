@@ -56,13 +56,14 @@ def verify_markers(results):
             for label, row in results["methods"][method]["rules"].items():
                 flags.setdefault(label, []).append(row["always_one_move"])
         expected = {label for label, values in flags.items() if all(values)}
-        if "R2.2" in expected:
-            assert "R2" in expected
-            expected.remove("R2.2")
-        # KRK quarter-board 5.R2/5.F2: wait, then mate, as two numbered steps.
-        for parent in ("MR2", "MF2"):
-            if parent + ".2" in expected:
-                assert parent in expected
+        # KRK quarter-board 3.2 (R2) and 5.R2/5.F2 (MR2/MF2) are two-move
+        # manoeuvres whose two numbered steps both end with the mark. The rule
+        # block below requires both marks, so the graph must show that each
+        # step always allows exactly one move: the parent label for the first
+        # step and the ".2" label for the second.
+        for parent in ("R2", "MR2", "MF2"):
+            if parent in expected or parent + ".2" in expected:
+                assert {parent, parent + ".2"} <= expected, (filename, parent)
                 expected.remove(parent + ".2")
         if "R5.2" in expected:
             assert "R5" in expected
