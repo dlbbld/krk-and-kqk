@@ -1,0 +1,99 @@
+# Zenodo archive of release 1.0.0, 2026-12-08
+
+The archive for reference [1] of the paper, DOI `10.5281/zenodo.24607246`,
+is assembled from tag `1.0.0`, commit
+`625b662fd433221f32df0ffb99b7161a8f4a9bd6`, as the
+[publication plan](../docs/authorship-and-publication.md#zenodo) asks. This
+record holds its file list, its checksums and the test of the unpacked
+archive. The archive is not uploaded yet. Uploading and publishing the Zenodo
+record need Daniel's word.
+
+## Contents
+
+The archive holds 1,144 files under the folder `krk-and-kqk-1.0.0`: 1,142
+files of the tag, byte for byte at their repository paths, the
+[archive README](evidence/zenodo-archive-1.0.0/README-ARCHIVE.md) as
+`README-ARCHIVE.md`, and `MANIFEST.sha256` with the SHA-256 of every file.
+The [file list](evidence/zenodo-archive-1.0.0/files.txt) names the 1,142
+tagged paths.
+
+The selection contains:
+
+- every tagged file outside `decisions/` and `review-process/`: the paper
+  with its sources, the three method documents, the method books in HTML and
+  PDF, the example games, the programs, tools, tests and Lean proofs;
+- `decisions/development/`;
+- the readiness record, the verification records, the six review records and
+  the decision records that the reader documents, the paper, the changelog,
+  the tools or the tests link to directly;
+- the complete evidence folders of the six independent reviews, of the
+  shared checker, of the verification runs, of the six-review reconciliation
+  and of the instruction-model pairings, and the evidence files the tests
+  read.
+
+It leaves out the review exchange, the evidence of superseded review rounds
+and of experiments that were not adopted, the Git history and build output.
+From the documents in the archive, 244 local links lead to tagged files
+outside it, most of them from the project decision log and from older
+records. They resolve in the repository at the tag, and the archive README
+says so.
+
+The earlier preflight of `d68ccd24` held 578 files. This archive is larger
+because it carries each review's evidence folder whole and the directly
+linked decision records.
+
+## Checksums
+
+| What | Value |
+| --- | --- |
+| Files | 1,144, with 46,730,854 bytes unpacked |
+| SHA-256 of `MANIFEST.sha256` | `14e26b50e73ff46f7d6525be81e01f853bc54f8489c927586da6070771c3c472` |
+| ZIP built on macOS | 33,192,293 bytes, SHA-256 `6999d558b612acf6816f6a3c3ad61e34a1233830ef2fd8ddb79cc38d2128f364` |
+
+The manifest digest identifies the contents on every platform. The bytes of
+the ZIP depend on the zlib version, so a build on another machine can have
+another ZIP digest with the same manifest digest. Record the digest of the
+ZIP that is uploaded.
+
+Rebuild the archive from the repository root with:
+
+```sh
+python3 tools/zenodo_archive.py 1.0.0 decisions/evidence/zenodo-archive-1.0.0/files.txt decisions/evidence/zenodo-archive-1.0.0/README-ARCHIVE.md ../krk-and-kqk-1.0.0-archive.zip
+```
+
+The program reads every file from the tag's Git objects, so the line-ending
+settings of the checkout do not matter.
+
+## Test of the unpacked archive
+
+Claude Code extracted the macOS ZIP into an empty folder away from the
+checkout and ran the commands of the archive README there, on macOS 26.6.2
+(arm64) with the tools of the
+[verification record](whole-method-verification-1.0.0-2026-12-08.md).
+
+- Every file matched the manifest, before and after the runs.
+- The programs build, and `krk_daniel build-id` prints `dfb8de021c2f3b69`.
+  The three audits report 37, 36 and 31 White moves with the figures of the
+  paper's result table, and the exported graphs have the recorded digests.
+- All 73 Rust tests and all 200 Python tests pass. The evidence harness
+  passes. The glossary gate passes.
+- All 86 Lean jobs build.
+- The three method-book checkers report no difference.
+- The paper's appendices regenerate without a change. Tectonic and the
+  pdfLaTeX build of the 20 arXiv inputs both give 33 pages.
+- Of the 27 live checks, 21 pass in the unpacked folder. Four more
+  (`krk-half-pairing`, `krk-quarter-pairing`, `finishing-tables`,
+  `queen-terminal-choices`) and the method surface check record the current
+  commit; they pass after `git init`, `git add -A` and one commit. Two
+  (`rule-forms`, `unused-definitions`) read earlier versions of files from
+  the Git history and need a clone of the repository. The archive README
+  explains this.
+- The documentation gate reports the links to files outside the archive, as
+  expected.
+
+## Still open
+
+- Codex rebuilds the archive on Windows from the tag and compares the
+  manifest digest.
+- Daniel uploads the ZIP to the reserved Zenodo draft and publishes the
+  record. The digest of the uploaded ZIP is added here.
