@@ -139,6 +139,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <li><a href="#guide">The playing instructions</a></li>
 <li><a href="#game">A complete game from an open board to mate</a></li>
 <li><a href="#test">Practice</a></li>
+<li><a href="#chapter-longest">A longest defence</a></li>
 <li><a href="#why-the-method-works">Why the method works</a></li>
 </ol>
 </nav>
@@ -163,7 +164,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <figure data-pos="d2 d7 a8" data-turn="white" data-corner="a8" data-locks="d7 c6" data-control="c8"><figcaption><b>Leave Black two squares</b>The queen’s diagonal from d7 closes c8, the amber square beside b8. Only a8 and b8 remain for Black. Our king can walk to c6 while she holds the cage.</figcaption></figure>
 <figure data-pos="c6 b7 a8" data-turn="mate" data-control="a7 b7 a8 b8" data-closed="a7 b7 a8 b8"><figcaption><b>A supported mate</b><span class="notation">Qb7#</span>Our king guards b7. The queen checks on the diagonal and covers a7 and b8.</figcaption></figure>
 </div>
-<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>A computer checked all <strong>144,508</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>31 White moves</strong>. On average, the longest game from a starting position took <strong>14.38 White moves</strong>.</p><p><a id="longest" href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/examples/kqk-knight-follow-illustrated-longest.pgn">Replay a 31-move defence (PGN)</a>. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper about the methods contains more details.</a></p></div></aside>
+<aside class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>A computer checked all <strong>144,508</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>31 White moves</strong>. On average, the longest game from a starting position took <strong>14.38 White moves</strong>.</p><p><a href="#chapter-longest">See the game in the book</a> or <a id="longest" href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/examples/kqk-knight-follow-illustrated-longest.pgn">replay the annotated PGN</a>. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper about the methods contains more details.</a></p></div></aside>
 <div class="phase-intro">
 <h2 id="how-this-is-organized">How this is organized</h2>
 <p>On a first reading, start with the <a href="#game">complete game from an open board to mate</a>. Watch the queen follow Black’s king from a knight’s move away until Black has only two squares left. Then see our king come up for the mate. Come back to the phases below to learn how to find those moves yourself.</p>
@@ -800,6 +801,54 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 </div>
 </details>
 </section>
+</article>
+<article class="chapter" aria-labelledby="chapter-longest">
+<h2 id="chapter-longest">A longest defence</h2>
+<p>Black holds out for 31 White moves in this game. That is the maximum over all 144,508 legal starting positions. The longest games from those starts average <strong>14.38 White moves</strong>. In all, 56 starting positions reach 31 moves. Counting rotations and reflections together leaves seven distinct starts. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/longest-games-up-to-symmetry-2026-12-03.md">See the count of longest games.</a></p>
+<div class="grid">
+<figure data-pos="a1 h3 c2" data-turn="white" data-moves="h3h1 h3h8" data-chosen="h3h1"><figcaption><b><a href="#guide-1-3">1.3 Go to a corner</a></b><span class="notation">White to move · 1.Qh1</span>The queen cannot build a valid quarter cage yet. From h3 she can reach either free corner on the h-file. The game follows Qh1. After 1…Kd3, White builds the cage with 2.Qg2.</figcaption></figure>
+</div>
+<details><summary>Copyable PGN · The 31-move defence</summary><pre id="longest-score">[Event &quot;Knight Follow method book - longest defence&quot;]
+[Site &quot;The KQK Knight Follow Method Book&quot;]
+[Date &quot;????.??.??&quot;]
+[Round &quot;?&quot;]
+[White &quot;KQK Knight Follow method&quot;]
+[Black &quot;Longest defence&quot;]
+[Result &quot;1-0&quot;]
+[FEN &quot;8/8/8/8/8/7Q/2k5/K7 w - - 0 1&quot;]
+[SetUp &quot;1&quot;]
+
+1. Qh1 { 1.3 Go to a corner. } 1... Kd3
+2. Qg2 { 1.1 Build a valid quarter cage. } 2... Ke3
+3. Kb1 { 3.5 Keep the queen in place. } 3... Kf4
+4. Qh3 { 3.4 Follow. } 4... Ke5
+5. Qf3 { 3.4 Follow. } 5... Kd4
+6. Qe2 { 3.4 Follow. } 6... Kc3
+7. Ka1 { 3.5 Keep the queen in place. } 7... Kd4
+8. Qf3 { 3.4 Follow. } 8... Ke5
+9. Qg4 { 3.4 Follow. } 9... Kf6
+10. Qh5 { 3.4 Follow. } 10... Ke7
+11. Qf5 { 3.4 Follow. } 11... Kd6
+12. Qe4 { 3.4 Follow. } 12... Kc5
+13. Qd3 { 3.4 Follow. } 13... Kb4
+14. Qc2 { 3.4 Follow. } 14... Ka3
+15. Kb1 { 3.5 Keep the queen in place. } 15... Kb4
+16. Qd3 { 3.4 Follow. } 16... Kc5
+17. Qe4 { 3.4 Follow. } 17... Kd6
+18. Qf5 { 3.4 Follow. } 18... Ke7
+19. Qg6 { 3.4 Follow. } 19... Kd8
+20. Qe6 { 3.4 Follow. } 20... Kc7
+21. Qd5 { 3.4 Follow. } 21... Kb6
+22. Qc4 { 3.4 Follow. } 22... Ka5
+23. Qb3 { 3.4 Follow. } 23... Ka6
+24. Qb4 { 3.4 Follow. } 24... Ka7
+25. Qb5 { 3.4 Follow. } 25... Ka8
+26. Kc2 { 4.4 Approach diagonally. } 26... Ka7
+27. Kc3 { 4.2 Approach along a rank or file. } 27... Ka8
+28. Kc4 { 4.2 Approach along a rank or file. } 28... Ka7
+29. Kc5 { 4.2 Approach along a rank or file. } 29... Ka8
+30. Kc6 { 4.2 Approach along a rank or file. } 30... Ka7
+31. Qb7# { 4.1 Mate. } 1-0</pre></details>
 </article>
 <article class="chapter explanation" aria-labelledby="why-the-method-works">
 <h2 id="why-the-method-works">Why the method works</h2>

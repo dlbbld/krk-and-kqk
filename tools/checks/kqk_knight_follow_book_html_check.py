@@ -108,10 +108,10 @@ print('== captions')
 # names that move's rule as one link: in a lesson to the rule quoted there, in the game to the
 # rule in the playing instructions. Other boards there, including the line without the
 # inversions, have descriptive headings.
-RULE_CHAPTERS = {'corner-mate', 'build', 'approach', 'follow', 'finish', 'game',
+RULE_CHAPTERS = {'corner-mate', 'build', 'approach', 'follow', 'finish', 'game', 'chapter-longest',
                  None, 'why-the-method-works', 'test'}  # None: the opening with the four example positions
 # The complete game and the practice answers link to the playing instructions; every other board to the lesson.
-GUIDE_CHAPTERS = {'game', 'test'}
+GUIDE_CHAPTERS = {'game', 'test', 'chapter-longest'}
 reference = re.search(r'<article\b[^>]*aria-labelledby="guide"[^>]*>(.*?)</article>', text, re.S)[1]
 targets = dict(re.findall(r'<p id="(guide-[^"]+)"><strong>([^<>]+)\.</strong>', reference))
 targets.update(re.findall(r'<p id="(lesson-[^"]+)"><strong>([^<>]+)\.</strong>', text))
@@ -192,17 +192,8 @@ else:
     report(False, 'the box "Why is the inversion necessary?" was not found')
 
 print('== game scores')
-scores = [html.unescape(pre) for pre in re.findall(r'<pre>(.*?)</pre>', text, re.S)]
-longest_link = re.search(r'<a id="longest" href="([^"]+\.pgn)">', text)
-if longest_link:
-    score_href = html.unescape(longest_link.group(1))
-    release_prefix = 'https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/'
-    if score_href.startswith(release_prefix):
-        score_path = Path(__file__).resolve().parents[2] / score_href[len(release_prefix):]
-    else:
-        score_path = Path(sys.argv[1]).parent / score_href
-    scores.append(score_path.read_text(encoding='utf-8'))
-report(len(scores) == 2, 'teaching game and longest defence are both available')
+scores = [html.unescape(pre) for pre in re.findall(r'<pre(?: id="longest-score")?>(.*?)</pre>', text, re.S)]
+report(len(scores) == 2, 'teaching game and longest defence are both printed')
 for score in scores:
     game = chess.pgn.read_game(io.StringIO(score))
     b = game.board()
@@ -217,7 +208,7 @@ for score in scores:
         moves += 1
         permitted = wm in edges[n]
         report(permitted, '%s %d.%s is permitted (%s) "%s"' % (game.headers['Event'][:30], moves, b.san(node.move), labels.get((n, wm), '-'), node.comment.strip()))
-        if permitted and 'teaching game' in game.headers['Event']:
+        if permitted:
             report(node.comment.strip().startswith(labels[(n, wm)] + '.'),
                    '%s %d: the comment gives the rule number and name %s' % (game.headers['Event'][:30], moves, labels[(n, wm)]))
         if not permitted:
@@ -234,6 +225,13 @@ for score in scores:
         longest &= nodes[nxt]['value'] == best and nodes[nxt]['value'] == nodes[n]['value'] - 1
         n = nxt
     if 'longest' in game.headers['Event']:
+        example = 'docs/methods/examples/kqk-knight-follow-illustrated-longest.pgn'
+        with (Path(__file__).resolve().parents[2] / example).open(encoding='utf-8') as stream:
+            source_game = chess.pgn.read_game(stream)
+        report(game.board() == source_game.board() and list(game.mainline_moves()) == list(source_game.mainline_moves()),
+               'the longest defence matches the starting position and every move in the explanations')
+        report(f'href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/{example}"' in text,
+               'the annotated longest defence is linked')
         top = max(d['value'] for d in nodes.values() if d['root'])
         report(longest and moves == start_value == top, 'longest defence: every White choice and Black reply keeps the longest continuation; %d moves, the maximum is %d' % (moves, top))
 

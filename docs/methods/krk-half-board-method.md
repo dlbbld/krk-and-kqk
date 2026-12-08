@@ -388,49 +388,49 @@ White king A3, White rook B6, Black king A1.
 
 **A longest defense**
 
-White king A1, White rook C1, Black king B3.
+White king A1, White rook C6, Black king B3.
 
-[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"].
+[FEN "8/8/2R5/8/8/1k6/8/K7 w - - 0 1"].
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Rh1 | 1.3 Go to a corner | Kc2 |
-| 2 | Rb1 | 1.1 Half cage now | Kd2 |
-| 3 | Rb8 | 2.F2 Tightening square attacked | Kc3 |
-| 4 | Ka2 | 2.F6 King approach | Kc4 |
-| 5 | Ka3 | 2.F6 King approach | Kc5 |
-| 6 | Ka4 | 2.F6 King approach | Kc6 |
-| 7 | Ka5 | 2.F6 King approach | Kc7 |
-| 8 | Rb1 | 2.F3 Evade rook | Kc6 |
-| 9 | Rb2 | 2.F7 Rook waiting move | Kc5 |
-| 10 | Rc2+ | 2.F4 Check in king opposition | Kd4 |
-| 11 | Kb5 | 2.F6 King approach | Kd3 |
-| 12 | Rc8 | 2.F3 Evade rook | Kd2 |
-| 13 | Kb4 | 2.F6 King approach | Kd3 |
-| 14 | Rc7 | 2.F7 Rook waiting move | Kd2 |
-| 15 | Kb3 | 2.F6 King approach | Kd3 |
-| 16 | Rd7+ | 2.F4 Check in king opposition | Ke4 |
-| 17 | Kc4 | 2.F6 King approach | Ke5 |
-| 18 | Rd1 | 2.F7 Rook waiting move | Ke6 |
-| 19 | Kc5 | 2.F6 King approach | Ke5 |
-| 20 | Re1+ | 2.F4 Check in king opposition | Kf4 |
-| 21 | Kd5 | 2.F6 King approach | Kf3 |
-| 22 | Kd4 | 2.F6 King approach | Kf2 |
-| 23 | Re8 | 2.F3 Evade rook | Kf3 |
-| 24 | Re7 | 2.F7 Rook waiting move | Kf2 |
-| 25 | Kd3 | 2.F6 King approach | Kf3 |
-| 26 | Rf7+ | 2.F4 Check in king opposition | Kg4 |
-| 27 | Ke4 | 2.F6 King approach | Kg5 |
-| 28 | Rf1 | 2.F7 Rook waiting move | Kg6 |
-| 29 | Ke5 | 2.F6 King approach | Kg5 |
-| 30 | Rg1+ | 2.F4 Check in king opposition | Kh4 |
-| 31 | Kf5 | 2.F6 King approach | Kh3 |
-| 32 | Kf4 | 2.F6 King approach | Kh2 |
-| 33 | Rg8 | 2.F3 Evade rook | Kh1 |
-| 34 | Kf3 | 2.F6 King approach | Kh2 |
-| 35 | Rg7 | 2.F7 Rook waiting move | Kh1 |
-| 36 | Kf2 | 2.F6 King approach | Kh2 |
-| 37 | Rh7# | 2.F4 Check in king opposition |  |
+| 1 | Rc8 | 1.2 Reach the edge | Kb4 |
+| 2 | Rc2 | 1.1 Half cage now | Kb3 |
+| 3 | Rh2 | 2.R3 Evade rook | Kc3 |
+| 4 | Kb1 | 2.R6 King approach | Kd3 |
+| 5 | Kc1 | 2.R6 King approach | Ke3 |
+| 6 | Kd1 | 2.R6 King approach | Kf3 |
+| 7 | Ke1 | 2.R6 King approach | Kg4 |
+| 8 | Ra2 | 2.R2 Tightening square attacked | Kf3 |
+| 9 | Rb2 | 2.R7 Rook waiting move | Ke4 |
+| 10 | Rb3 | 2.R1 Tighten the rank cage | Kd4 |
+| 11 | Ke2 | 2.R6 King approach | Kc5 |
+| 12 | Rh3 | 2.R2 Tightening square attacked | Kd4 |
+| 13 | Rg3 | 2.R7 Rook waiting move | Kc4 |
+| 14 | Kd2 | 2.R6 King approach | Kd5 |
+| 15 | Rg4 | 2.R1 Tighten the rank cage | Ke5 |
+| 16 | Kd3 | 2.R6 King approach | Kf6 |
+| 17 | Ra4 | 2.R2 Tightening square attacked | Kg5 |
+| 18 | Ke3 | 2.R6 King approach | Kf5 |
+| 19 | Rb4 | 2.R7 Rook waiting move | Ke6 |
+| 20 | Rb5 | 2.R1 Tighten the rank cage | Kd6 |
+| 21 | Ke4 | 2.R6 King approach | Kc7 |
+| 22 | Rh5 | 2.R2 Tightening square attacked | Kd6 |
+| 23 | Rg5 | 2.R7 Rook waiting move | Kc6 |
+| 24 | Kd4 | 2.R6 King approach | Kd7 |
+| 25 | Rg6 | 2.R1 Tighten the rank cage | Ke7 |
+| 26 | Kd5 | 2.R6 King approach | Kf8 |
+| 27 | Ra6 | 2.R2 Tightening square attacked | Kg7 |
+| 28 | Ke5 | 2.R6 King approach | Kf7 |
+| 29 | Rb6 | 2.R7 Rook waiting move | Ke8 |
+| 30 | Rb7 | 2.R1 Tighten the rank cage | Kd8 |
+| 31 | Ke6 | 2.R6 King approach | Kc8 |
+| 32 | Rh7 | 2.R3 Evade rook | Kd8 |
+| 33 | Rg7 | 2.R7 Rook waiting move | Kc8 |
+| 34 | Kd6 | 2.R6 King approach | Kb8 |
+| 35 | Kc6 | 2.R6 King approach | Ka8 |
+| 36 | Kb6 | 2.R6 King approach | Kb8 |
+| 37 | Rg8# | 2.R4 Check in king opposition |  |
 
 [Annotated PGN](examples/krk-half-illustrated-longest.pgn)
 
