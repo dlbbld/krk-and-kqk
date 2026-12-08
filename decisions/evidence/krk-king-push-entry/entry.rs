@@ -265,6 +265,9 @@ fn geometric(king: u8, rook: u8, black: u8, m: &Move) -> (u8, i32, (i32, i32)) {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--quarter-prep") {
+        return test_quarter_preparation();
+    }
     let roots: Vec<_> = (0..NPOS)
         .filter(|&i| {
             let (k, r, b) = squares(i);
@@ -612,3 +615,5 @@ fn main() {
         Some(21)
     );
 }
+
+include!("quarter_prep.rs");
