@@ -38,3 +38,5 @@ The first two commands show the choices at a position reached by the supplied mo
 The [recovered prototype](https://github.com/dlbbld/krk-and-kqk/commit/5305f821c229aef72da5eab9ae6445bb0f73f53d) reaches 2,402 position-and-phase states and mates within 27 White moves from the study start. The second position (White Kd3 and Rc3, Black Kd5 to move) reaches 720 states and mates within 21 further White moves. Both counts cover every choice allowed by the default prototype for the respective starting phase.
 
 The open design questions are how to choose the pushing direction and enter the formation from an arbitrary legal KRK position. A general move bound and a comparison of speed across all starting positions also remain open.
+
+The [direction and formation experiment](../../decisions/drafts/krk-king-push-entry.md) measures proposed preparation rules across the full starting domain.

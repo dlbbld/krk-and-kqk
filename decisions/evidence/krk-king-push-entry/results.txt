@@ -1,0 +1,18 @@
+rustc 1.96.0 (ac68faa20 2026-05-25)
+starts=175168 formations=567 finite-active=5775
+formation without mating first: no orientation for 0, some orientation blocked for 0
+local entry rule (formation or early mate): no orientation for 167456
+local rule counterexample: 8/8/8/8/8/8/2k5/KR6 w - - 0 1
+requiring formation before the target edge: no orientation for 0, worst finite mate in 27
+fastest formation, nearest edge: mate instantly 1512, max entry 19, worst 37 in frame 7 at 8/8/7R/3k4/8/8/8/1K6 w - - 0 1; mean 16.149091
+fastest formation, compare directions: mate instantly 1512, max entry 17, worst 35 in frame 0 at 8/8/5R2/4k3/8/8/8/K7 w - - 0 1; mean 15.471753
+fastest mate through formation, nearest edge: mate instantly 1512, max entry 20, worst 21 in frame 1 at 8/8/8/8/3k4/8/8/K1R5 w - - 0 1; mean 11.806197
+fastest mate through formation, compare directions: mate instantly 1512, max entry 19, worst 20 in frame 0 at 8/8/5R2/4k3/8/8/8/K7 w - - 0 1; mean 11.060924
+frame 0: push towards rank 8 in 8/8/8/3k4/1K6/8/8/1R6 w - - 0 1; entry 15, total 27, fastest mate 17; fastest-entry moves [b4c3]; fastest-mate moves [b1b3]
+frame 1: push towards rank 8 in 1R6/8/8/1K6/3k4/8/8/8 w - - 0 1; entry 18, total 36, fastest mate 21; fastest-entry moves [b4b5]; fastest-mate moves [b4b5 b1e1]
+frame 2: push towards rank 8 in 8/8/8/4k3/6K1/8/8/6R1 w - - 0 1; entry 16, total 28, fastest mate 18; fastest-entry moves [b1e1]; fastest-mate moves [b1b3]
+frame 3: push towards rank 8 in 6R1/8/8/6K1/4k3/8/8/8 w - - 0 1; entry 17, total 29, fastest mate 22; fastest-entry moves [b1e1]; fastest-mate moves [b4b5 b4a5 b4a4 b1a1 b1c1 b1d1 b1e1 b1f1 b1g1 b1h1]
+frame 4: push towards rank 8 in 8/8/8/8/4k3/8/R2K4/8 w - - 0 1; entry 12, total 29, fastest mate 17; fastest-entry moves [b4b5]; fastest-mate moves [b1c1]
+frame 5: push towards rank 8 in 8/R2K4/8/4k3/8/8/8/8 w - - 0 1; entry 14, total 18, fastest mate 15; fastest-entry moves [b1e1]; fastest-mate moves [b1e1]
+frame 6: push towards rank 8 in 8/8/8/8/3k4/8/4K2R/8 w - - 0 1; entry 14, total 33, fastest mate 17; fastest-entry moves [b4b5 b1c1]; fastest-mate moves [b4b5 b1c1]
+frame 7: push towards rank 8 in 8/4K2R/8/3k4/8/8/8/8 w - - 0 1; entry 15, total 19, fastest mate 16; fastest-entry moves [b1e1]; fastest-mate moves [b1e1]
