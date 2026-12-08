@@ -249,7 +249,13 @@ for chapter in re.split(r'(?=<article\b)', text):
         if a.get('control'):
             b = board(a['pos'], white=a.get('turn') != 'black' and a.get('turn') != 'mate')
             attacked = {s for s in chess.SQUARES if b.is_attacked_by(chess.WHITE, s)}
-            report({chess.parse_square(s) for s in a['control'].split()} <= attacked, '%s: every amber control square is attacked by White' % tag)
+            shaded = {chess.parse_square(s) for s in a['control'].split()}
+            # Amber shows White's control; a shaded rook line includes the rook's own square (Daniel, 2026-12-08).
+            report(shaded <= attacked | {rk}, '%s: every amber square is attacked by White or holds the rook' % tag)
+            if a.get('turn') == 'mate':
+                same_rank = chess.square_rank(rk) == chess.square_rank(bk)
+                line = {s for s in chess.SQUARES if (chess.square_rank(s) == chess.square_rank(rk) if same_rank else chess.square_file(s) == chess.square_file(rk))}
+                report(line <= shaded, '%s: the whole mating line is amber, the rook square included' % tag)
         c = cage(wk, rk, bk)
         if 'candidate' in a:
             corner = chess.parse_square(a['candidate'])
