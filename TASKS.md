@@ -2,7 +2,6 @@
 
 ## Article candidate
 
-- [ ] Publish the Zenodo archive. It is assembled from tag `1.0.0` and tested; the [archive record](decisions/zenodo-archive-1.0.0-2026-12-08.md) has the file list, the checksums and the rebuild command. Codex rebuilt it on Windows with the same manifest digest. Still open: Daniel uploads that ZIP to the reserved draft and publishes it. Before publishing the record, set its publication date to the release day and add a description. The DOI `10.5281/zenodo.24607246` is reserved on the draft, which carries the title cited in reference [1]. See the [publication plan](docs/authorship-and-publication.md#zenodo).
 - [ ] After cutting the checked release, verify that Logic in Computer Science (`cs.LO`) is selected as the primary category in the submission form, complete endorsement if requested, and inspect the submission preview. See the [submission steps](RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv).
 
 ## Method books and companions

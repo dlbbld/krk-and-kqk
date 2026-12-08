@@ -5,8 +5,8 @@ is assembled from tag `1.0.0`, commit
 `625b662fd433221f32df0ffb99b7161a8f4a9bd6`, as the
 [publication plan](../docs/authorship-and-publication.md#zenodo) asks. This
 record holds its file list, its checksums and the test of the unpacked
-archive. The archive is not uploaded yet. Uploading and publishing the Zenodo
-record need Daniel's word.
+archive. Daniel uploaded the archive and published the Zenodo record on
+8 December 2026.
 
 ## Contents
 
@@ -104,7 +104,25 @@ checkout and ran the commands of the archive README there, on macOS 26.6.2
 - The documentation gate reports the links to files outside the archive, as
   expected.
 
-## Still open
+## Publication
 
-- Daniel uploads the Windows ZIP to the reserved Zenodo draft and publishes
-  the record.
+Daniel published the record on 8 December 2026 at 17:44 UTC:
+[10.5281/zenodo.24607246](https://doi.org/10.5281/zenodo.24607246). The DOI
+resolves to `https://zenodo.org/records/24607246`. The DOI for all versions
+is `10.5281/zenodo.24607245`.
+
+The record is Software, version 1.0.0, publication date 2026-12-08, by
+Bächli, Daniel (Independent researcher), under CC BY 4.0 and GPL-3.0-only,
+with open access. It holds two files:
+
+| File | Bytes | MD5 as shown by Zenodo |
+| --- | ---: | --- |
+| `krk-and-kqk-1.0.0-archive.zip` | 33,192,293 | `d6e803e524c2a230f87ca4db13c89b34` |
+| `README-ARCHIVE.md` | 9,315 | `a29e924ec47103fa77f847339f7bb452` |
+
+The ZIP is Codex's Windows build. Before the upload Claude Code checked the
+file on the Mac: its SHA-256 is the one in the table above, every file
+matches the manifest, and the contents equal the tested archive. Its MD5 is
+the one Zenodo shows. `README-ARCHIVE.md` is the copy from inside the ZIP,
+uploaded beside it and chosen as the preview, because Zenodo's viewer does
+not list a ZIP with more than about a thousand files.
