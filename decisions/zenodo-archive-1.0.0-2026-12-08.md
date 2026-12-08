@@ -49,11 +49,13 @@ linked decision records.
 | Files | 1,144, with 46,730,854 bytes unpacked |
 | SHA-256 of `MANIFEST.sha256` | `14e26b50e73ff46f7d6525be81e01f853bc54f8489c927586da6070771c3c472` |
 | ZIP built on macOS | 33,192,293 bytes, SHA-256 `6999d558b612acf6816f6a3c3ad61e34a1233830ef2fd8ddb79cc38d2128f364` |
+| ZIP built on Windows by Codex, the file for the upload | 33,192,293 bytes, SHA-256 `b76b1835cebf604f2af5aefef4b6fd0799224d8da544458e84b75586496f928d` |
 
 The manifest digest identifies the contents on every platform. The bytes of
-the ZIP depend on the zlib version, so a build on another machine can have
-another ZIP digest with the same manifest digest. Record the digest of the
-ZIP that is uploaded.
+the ZIP depend on the platform, so a build on another machine can have
+another ZIP digest with the same manifest digest. On 8 December Codex rebuilt
+the archive on Windows from tag `1.0.0` with the command below: 1,144 files
+and the same manifest digest. Its ZIP has the same size and another digest.
 
 Rebuild the archive from the repository root with:
 
@@ -93,7 +95,5 @@ checkout and ran the commands of the archive README there, on macOS 26.6.2
 
 ## Still open
 
-- Codex rebuilds the archive on Windows from the tag and compares the
-  manifest digest.
-- Daniel uploads the ZIP to the reserved Zenodo draft and publishes the
-  record. The digest of the uploaded ZIP is added here.
+- Daniel uploads the Windows ZIP to the reserved Zenodo draft and publishes
+  the record.
