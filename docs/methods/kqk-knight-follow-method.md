@@ -222,7 +222,7 @@ After each king move and Black's reply, continue with 4.1.
 
 ## Explanations
 
-The method book illustrates a [complete game from an open board to mate](book/kqk-knight-follow-method-book.html#game)
+The method book illustrates a [complete game](book/kqk-knight-follow-method-book.html#game)
 and explains [why Knight Follow works](book/kqk-knight-follow-method-book.html#why-the-method-works).
 
 ### Phase zero: corner mate

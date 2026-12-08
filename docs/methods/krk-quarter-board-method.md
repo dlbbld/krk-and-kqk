@@ -333,8 +333,7 @@ the first move and exactly one after the second. No mating search is required.
 ## Explanations
 
 The positions below illustrate when the order of the rules or a prepared move
-determines how play continues. The method book gives a [complete illustrated game
-from an unconnected rook to mate](book/krk-quarter-board-method-book.html#chapter-game).
+determines how play continues. The method book gives a [complete game](book/krk-quarter-board-method-book.html#chapter-game).
 
 ### Phase one: connect king and rook
 
