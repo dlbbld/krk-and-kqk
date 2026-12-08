@@ -414,7 +414,7 @@ After \mbox{9.\,Ra4+ Kb1}, White waits on the a-file, for example
 \mbox{10.\,Ra5 Kc1} \mbox{11.\,Ra1\#}.
 The KRK half-board rules specify when to offer this trap while Black can
 still retreat, which rook waiting move to play if Black declines the
-retreat, and how to continue if Black accepts it.
+retreat, and how to continue if Black retreats.
 
 \subsection{KRK quarter-board}
 
@@ -656,7 +656,7 @@ address.}
 \label{tab:layers}
 \end{table}
 
-The checks on the complete graph apply to all three procedures
+The verification checks apply to all three procedures
 (\tabref{tab:coverage}). Each procedure has a complete pairing with its
 instruction model, a second implementation written from the instruction
 document alone, separately from the controller. The Lean
@@ -827,9 +827,9 @@ position. The elapsed moves and earlier occurrences still count in the
 actual game, so recovery has no fixed allowance of mistakes. In uninterrupted play, the board-history check excludes a third occurrence
 of any position with the same side to move.
 
-For the cited release, the instruction-model pairings found no difference
+The instruction-model pairings found no difference
 in rule, candidate set or continuation, along every permitted White move
-and every Black reply from every legal start. These are instruction-model comparisons, not independent AI
+and every Black reply from every legal starting position. These are instruction-model comparisons, not independent AI
 reviews.
 
 

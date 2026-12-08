@@ -63,6 +63,7 @@ small { color:var(--muted) }
 #start, .chapter {width:min(100%,210mm);margin:20px auto;background:var(--paper);padding:13mm 16mm 8mm}
 .chapter > h2 {color:var(--ink);margin:0 0 .6em;padding-bottom:.4em;border-bottom:2px solid var(--teal)}
 .chapter section + section {border-top:1px solid #c9d6ce;margin-top:1.6em;padding-top:.7em}
+.chapter section.why-page {border-top-color:#dfc670}
 .chapter h3 {font-size:28px;color:var(--teal)}
 #chapter-instructions + h3 {margin-top:1em}
 .chapter h4 {font:600 18px/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .4em}
@@ -97,7 +98,7 @@ pre {overflow-wrap:anywhere}
   @page {size:A4;margin:12mm}
   #start,.chapter {margin:0;padding:0;width:auto;break-before:page}
   .chapter > .phase-path {break-before:page;border:0;margin:0;padding-top:0}
-  #opposition, #file-opposition, #mate, #file-mate, #last {break-inside:avoid}
+  #opposition, #file-opposition, #mate, #file-mate, #last, #approach-edge, #file-approach-edge {break-inside:avoid}
   #last .grid figure svg {max-width:50mm}
   #rank-rook-wait, #file-rook-wait {padding-bottom:0}
   #rank-rook-wait .grid, #file-rook-wait .grid {margin:2mm 0 0}
@@ -337,7 +338,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <h4 id="corner-edge-wait">0.1(2) · When the edge blocks the waiting move</h4>
 <p>When the rook starts on the edge of the board, play the same manoeuvre. Only the waiting move is different: the rook is already as far as it can go from Black along its file, so it waits one square the other way.</p>
 <div class="grid three">
-<figure data-pos="a3 b8 a1" data-moves="b8c8"><figcaption><b><a href="#lesson-0-1-prepare">0.1(1) Prepare rook waiting move</a></b><span class="notation">(1. Rc8)</span>Move the rook to the c-file, as above. Black must come out with …Kb1.</figcaption></figure>
+<figure data-pos="a3 b8 a1" data-moves="b8c8"><figcaption><b><a href="#lesson-0-1-prepare">0.1(1) Prepare rook waiting move</a></b><span class="notation">(White to move · 1. Rc8)</span>Move the rook to the c-file, as above. Black must come out with …Kb1.</figcaption></figure>
 <figure data-pos="a3 c8 b1" data-moves="c8c7"><figcaption><b><a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a></b><span class="notation">(2. Rc7)</span>Back down the file. The rook cannot go farther from Black along the c-file, so it steps one square the other way. Black must return with …Ka1.</figcaption></figure>
 <figure data-pos="a3 c1 a1" data-turn="mate" data-control="rank"><figcaption><b><a href="#lesson-0-1-mate">0.1(3) Rank mate</a></b><span class="notation">(3. Rc1#)</span>From c7, bring the rook onto Black’s rank, as above.</figcaption></figure>
 </div>
@@ -369,7 +370,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <h4 id="corner-edge-wait-rank">0.2(2) · When the edge blocks the waiting move</h4>
 <p>When the rook starts on the edge of the board, play the same manoeuvre. Only the waiting move is different: the rook is already as far as it can go from Black along its rank, so it waits one square the other way.</p>
 <div class="grid three">
-<figure data-pos="c1 h2 a1" data-moves="h2h3"><figcaption><b><a href="#lesson-0-2-prepare">0.2(1) Prepare rook waiting move</a></b><span class="notation">(1. Rh3)</span>Move the rook to the third rank, as above. Black must come out with …Ka2.</figcaption></figure>
+<figure data-pos="c1 h2 a1" data-moves="h2h3"><figcaption><b><a href="#lesson-0-2-prepare">0.2(1) Prepare rook waiting move</a></b><span class="notation">(White to move · 1. Rh3)</span>Move the rook to the third rank, as above. Black must come out with …Ka2.</figcaption></figure>
 <figure data-pos="c1 h3 a2" data-moves="h3g3"><figcaption><b><a href="#lesson-0-2-wait">0.2(2) Rook waiting move</a></b><span class="notation">(2. Rg3)</span>Back along the rank. The rook cannot go farther from Black along the third rank, so it steps one square the other way. Black must return with …Ka1.</figcaption></figure>
 <figure data-pos="c1 a3 a1" data-turn="mate" data-control="file"><figcaption><b><a href="#lesson-0-2-mate">0.2(3) File mate</a></b><span class="notation">(3. Ra3#)</span>From g3, bring the rook onto Black’s file, as above.</figcaption></figure>
 </div>
@@ -1181,7 +1182,7 @@ Ke7 10. Ra6 { 2.R7 Rook waiting move. } 10... Kf7 11. Ke5
 { 2.R6 King approach. } 18... Kb8 19. Rg8# { 2.R4 Check in king opposition. }
 1-0</pre></details>
 </section>
-<p>Continue with <a href="#how-this-is-organized">How this is organized</a> and <a href="#chapter-begin">Phase zero: rare corner start</a>. The next chapter repeats this game in file play.</p>
+<p>Continue with <a href="#how-to-follow-the-rules">How to follow the rules</a> and <a href="#chapter-begin">Phase zero: rare corner start</a>. The next chapter repeats this game in file play.</p>
 </article>
 <article class="chapter" id="chapter-appendix" aria-labelledby="chapter-file-game">
 <h2 id="chapter-file-game">A complete game with file play</h2>
