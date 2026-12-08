@@ -42,6 +42,17 @@ The earlier preflight of `d68ccd24` held 578 files. This archive is larger
 because it carries each review's evidence folder whole and the directly
 linked decision records.
 
+Codex compared this archive with its preflight ZIP of `d68ccd24` on
+8 December and found it complete for the published results. The 18 review
+inputs and both historical checkers are byte for byte the same, and each of
+the six frozen selectors matches the digest in its comparison record. Two
+evidence folders of the 5 December checks are not in this archive; their
+reports and the later verification evidence are. Codex also noted that
+`tools/`, taken whole here as in the preflight, carries checker scripts of
+experiments that were not adopted, for example
+`tools/checks/krk_quarter_connect_experiment.py`. Daniel decided on
+8 December to upload the archive as it is.
+
 ## Checksums
 
 | What | Value |
