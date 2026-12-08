@@ -13,7 +13,7 @@ See the [1.0.0 changelog](CHANGELOG.md#100--checkmating-a-lone-king--2026-12-08)
 ## Verify the methods
 
 Run these commands from the repository root on Linux or macOS with Rust,
-Python, `pytest` and `python-chess` installed. The [recorded run](decisions/whole-method-verification-2026-12-06.md)
+Python, `pytest` and `python-chess` installed. The [recorded run](decisions/whole-method-verification-2026-12-08.md)
 lists the tool versions, source identity and results.
 
 ```sh

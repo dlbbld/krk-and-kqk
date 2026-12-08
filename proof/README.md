@@ -8,10 +8,12 @@ one `native_decide` step each and therefore trust Lean's compiler and C
 toolchain as well as its kernel. The kernel alone replays a longest permitted game of each
 method.
 
-In the [final verification run](../decisions/whole-method-verification-2026-12-06.md#lean-proofs)
-of 6 December 2026 all 86 Lean jobs built, and the Lean rules were compared
-with the controller's graphs by play from every starting position:
-313,984, 289,888 and 288,336 paired states, with no difference.
+In the [verification run](../decisions/whole-method-verification-2026-12-08.md#lean-proofs)
+of 8 December 2026, at commit `2764c062`, all 86 Lean jobs built, and the
+Lean rules were compared with the controller's graphs by play from every
+starting position: 313,984, 289,888 and 288,336 paired states, with no
+difference. The half-board and Knight Follow witnesses were replaced after
+that run; the sections below record their builds.
 
 The Lean method files were last changed on 30 November 2026, to match the
 playing instructions as fixed that day. The comparison by play covers them.
@@ -181,8 +183,11 @@ with White to move. There are 144,508 such positions; the theorem
   per stage.
 - **31 is reached.** `knight_follow_attains_31` in
   [KnightFollowWitness.lean](KnightFollowWitness.lean) replays all 61
-  half-moves of a game from Kb1/Qa1 against Kd2, ending with 31.Qb7#. The
-  kernel checks it without a native computation axiom.
+  half-moves of a game from Ka1/Qh3 against Kc2, ending with 31.Qb7#. It is
+  the game printed as a longest defence in the method text, its example PGN
+  and the method book. The kernel checks it without a native computation
+  axiom. The witness was built on macOS on 2026-12-08: the kernel accepts
+  it, and rejects it when its last move is changed from b5b7 to b5b6.
 
 The first two theorems each depend on one `native_decide` axiom, as the
 half-board theorems do.
@@ -515,9 +520,9 @@ In this directory:
 lake build
 ```
 
-builds all three full-domain mating and repetition proofs, the half-board
-and Knight Follow sharpness witnesses, and the quarter-board target-cage
-theorem. It prints the axiom dependencies of the main results.
+builds all three full-domain mating and repetition proofs, the half-board,
+quarter-board and Knight Follow sharpness witnesses, and the quarter-board
+target-cage theorem. It prints the axiom dependencies of the main results.
 
 ```
 lake build KnightFollowStats

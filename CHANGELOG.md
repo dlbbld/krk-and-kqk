@@ -17,6 +17,17 @@ guarantees under the stated starting conditions.
 
 ### Changes since 0.8.0
 
+- Lean witnesses, 2026-12-08: Daniel decided that the Lean witnesses replay the
+  games printed as a longest defence. The KRK half-board witness now replays
+  the game from Ka1, Rc6 against Kb3 that ends with 37.Rg8#, and the KQK
+  Knight Follow witness the game from Ka1, Qh3 against Kc2 that ends with
+  31.Qb7#. These are the games in the method texts, their example PGNs and
+  the method books. The KRK quarter-board witness already replayed its
+  printed game. Only the starting positions, the move lists and the comments
+  naming them changed. The kernel accepts both witnesses without a native
+  computation axiom and rejects each when its last move is changed. The
+  [proof guide](proof/README.md) names the three games and records the
+  rejection checks.
 - Unadopted experiments removed from the controller, 2026-12-07: Daniel
   decided to remove the six quarter-board experiments (final-rank pattern,
   last-rank chase, half-board finish, fixed rank or file play,
