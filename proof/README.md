@@ -81,7 +81,9 @@ is evaluated in [HistoryCertificate.lean](HistoryCertificate.lean) by
 `native_decide`.
 
 [HalfWitness.lean](HalfWitness.lean) replays all 73 half-moves of a game
-from Ka1/Rc1 against Kb3, ending with 37.Rh7#. Every step is checked against
+from Ka1/Rc6 against Kb3, ending with 37.Rg8#. It is the game printed as a
+longest defence in the method text, its example PGN and the method book.
+Every step is checked against
 the same method and Black reply definitions. The kernel checks this witness
 without a native computation axiom. Together with the upper bound, this
 establishes that 37 is the exact worst case.
@@ -97,7 +99,10 @@ every reply. The full quarter-board result below connects the earlier phases.
 A clean native Windows build of the pinned source passed with Lean 4.36.0.
 Two rejection checks used a disposable copy: replacing every history height
 by zero made the repetition certificate fail, and changing the witness's
-last move from g7h7 to g7g6 made the kernel reject the replay.
+last move from g7h7 to g7g6 made the kernel reject the replay. That witness
+started from Ka1/Rc1 against Kb3. The current witness was built on macOS on
+2026-12-08: the kernel accepts it, and rejects it when its last move is
+changed from g7g8 to g7g6.
 
 ## Full KRK quarter-board proof
 

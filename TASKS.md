@@ -2,6 +2,7 @@
 
 ## Article candidate
 
+- [ ] Record the final candidate in the [readiness record](decisions/readiness-1.0.0-2026-12-06.md) once the open points are settled. The record names `2764c062`, which passed the [full check of 8 December](decisions/whole-method-verification-2026-12-08.md). The Lean half-board witness changed after that check, so the final candidate needs its Lean build recorded again, and the record needs the new candidate commit and post-tag values.
 - [ ] Assemble and test the Zenodo archive from the final tag. Record the final version tag and its exact commit. Before publishing the record, set its publication date to the release day and add a description. The DOI `10.5281/zenodo.24607246` is reserved on the draft, which carries the title cited in reference [1]. See the [publication plan](docs/authorship-and-publication.md#zenodo).
 - [ ] After cutting the checked release, verify that Logic in Computer Science (`cs.LO`) is selected as the primary category in the submission form, complete endorsement if requested, and inspect the submission preview. See the [submission steps](RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv).
 
