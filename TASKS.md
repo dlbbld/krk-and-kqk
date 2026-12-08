@@ -15,6 +15,8 @@
 ## Potential method book improvements
 
 - Consider the placement of the Quarter-board first-reading skip link and whether the verification box should explain how the checker represents the board.
+- Quarter-board, **Three-move manoeuvre · Rook already connected**, in both the file case and the rank case: in the print edition the mate that follows is set at the right of the page and laid out vertically, where the books otherwise lay such boards out horizontally. Daniel noted it on 2026-12-08 and keeps it for 1.0.0 as a touch of variety.
+- Practice: the spacing around the questions and, above all, the answers could be better. Daniel noted it on 2026-12-08 and keeps it as it is for 1.0.0.
 
 ## Potential method instruction improvements
 
