@@ -1,4 +1,7 @@
-import active_krk_probe as p
+if __package__:
+ from . import active_krk_probe as p
+else:
+ import active_krk_probe as p
 from collections import deque, Counter
 import chess
 from graphlib import TopologicalSorter
@@ -34,4 +37,7 @@ def audit():
  br=edges[root][0][1];print('by first black reply incl move 1',[(p.board(br[0]).san(m),1+vals[u]) for m,u in edges[br]])
  print('different phases on original board',[x[1] for x in edges if x[0]==root[0]])
  return edges,vals
-if __name__=='__main__':audit()
+if __name__=='__main__':
+ import sys
+ p.args = sys.argv[1:] or p.args
+ audit()

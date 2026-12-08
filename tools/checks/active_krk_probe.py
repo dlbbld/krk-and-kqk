@@ -1,6 +1,6 @@
 import chess, collections, functools, sys
 from chess import square_file as X, square_rank as Y, square_name as N
-args=sys.argv[1:] or ['guard','entrywait','formed','opposed','allshr']
+args=['guard','entrywait','formed','opposed','allshr']
 # An experimental study orientation: rook wall left of Black, aim for rank eight.
 start=chess.Board('8/8/8/3k4/1K6/8/8/1R6 w - - 0 1')
 def square(x,y):
@@ -143,6 +143,7 @@ def run(k,phase):
   m,n=line[n];ms.append(m)
  print('max white moves',(val[start]+1)//2,board(start[0]).variation_san(ms))
 if __name__=='__main__':
+ args=sys.argv[1:] or args
  run(key(start),'open')
  b=chess.Board('8/8/8/3k4/8/2RK4/8/8 b - - 0 7')
  run(key(b),'active')

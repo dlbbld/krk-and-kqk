@@ -9,3 +9,7 @@ Choose a method to learn how to checkmate a lone king with a rook or queen.
 | KQK Knight Follow | [Instructions](methods/kqk-knight-follow-method.md) | [HTML book](methods/book/kqk-knight-follow-method-book.html) | [PDF](methods/book/kqk-knight-follow-method-book.pdf) | [Annotated games](methods/examples/README.md#kqk-knight-follow) |
 
 Download an HTML book and open it in a browser for diagrams and practice exercises. To replay a game from its starting position, download its PGN and open it in a chess program.
+
+## Method in development
+
+[KRK King-push](methods/krk-king-push-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The branch contains the playable study, experimental rules and verification commands.
