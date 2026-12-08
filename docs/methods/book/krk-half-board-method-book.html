@@ -194,6 +194,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <li><a href="#reading-diagrams">How to read the explanations</a></li>
 <li><a href="#chapter-idea">Four example positions</a></li>
 <li><a href="#how-this-is-organized">How this is organized</a></li>
+<li><a href="#how-to-follow-the-rules">How to follow the rules</a></li>
 <li><a href="#definitions">Definitions</a></li>
 <li><a href="#chapter-begin">Phase zero: rare corner start</a></li>
 <li><a href="#cage-build">Phase one: build a half cage</a></li>
@@ -241,6 +242,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <div class="phase-intro">
 <h2 id="how-this-is-organized">How this is organized</h2>
 <p>On a first reading, start with the <a href="#chapter-rank-game">complete game with rank play</a>. Watch the rook’s fence move closer to Black’s king, one rank at a time, until the rook gives mate on the edge. Then come back to the phases below to learn how to find those moves yourself.</p>
+<h2 id="how-to-follow-the-rules">How to follow the rules</h2>
 <p>Start with phase zero. If its entry condition does not apply, go on to the next phase. Check the rules in order. Play the first rule that gives a move, then follow its continuation. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
 <p>A green line in the margin marks a passage from the method instructions. Rule labels give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In phase 2, R marks rank play and F marks file play, so <a href="#lesson-2-r3">2.R3</a> and <a href="#lesson-2-f3">2.F3</a> are the same rule in the two directions. In <a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a>, (2) means the second step of the manoeuvre. The <strong>exit state</strong> describes the position in which you leave a phase and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
 <p>In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games and the practice answers, it links to that move in <a href="#chapter-instructions">The playing instructions</a>.</p>
@@ -333,9 +335,11 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <figure data-pos="a3 b2 a1" data-turn="stalemate" data-control="file" data-exits=""><figcaption><b>An immediate cage</b><span class="notation">After Rb2</span>Black to move. The rook closes b1, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure>
 <figure data-pos="a3 b8 a1" data-turn="stalemate" data-control="file" data-exits=""><figcaption><b>A move to the edge</b><span class="notation">After Rb8</span>Black to move. The rook still covers b1, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure></div></aside>
 <h4 id="corner-edge-wait">0.1(2) · When the edge blocks the waiting move</h4>
-<p>This position shows the second move of the manoeuvre. The rook is already as far as it can go from Black along its file. Wait one square the other way.</p>
-<div class="grid">
-<figure data-pos="a3 c8 b1" data-moves="c8c7"><figcaption><b><a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a></b><span class="notation">Rc7</span>Back down the file. After Rc8 and …Kb1, the rook cannot go farther up the c-file. Rc7 leaves Black only …Ka1, and Rc1# follows.</figcaption></figure>
+<p>When the rook starts on the edge of the board, play the same manoeuvre. Only the waiting move is different: the rook is already as far as it can go from Black along its file, so it waits one square the other way.</p>
+<div class="grid three">
+<figure data-pos="a3 b8 a1" data-moves="b8c8"><figcaption><b><a href="#lesson-0-1-prepare">0.1(1) Prepare rook waiting move</a></b><span class="notation">(1. Rc8)</span>Move the rook to the c-file, as above. Black must come out with …Kb1.</figcaption></figure>
+<figure data-pos="a3 c8 b1" data-moves="c8c7"><figcaption><b><a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a></b><span class="notation">(2. Rc7)</span>Back down the file. The rook cannot go farther from Black along the c-file, so it steps one square the other way. Black must return with …Ka1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="rank"><figcaption><b><a href="#lesson-0-1-mate">0.1(3) Rank mate</a></b><span class="notation">(3. Rc1#)</span>From c7, bring the rook onto Black’s rank, as above.</figcaption></figure>
 </div>
 </section>
 <section id="zero-rank" aria-labelledby="example-0-2">
@@ -363,9 +367,11 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <figure data-pos="c1 b2 a1" data-turn="stalemate" data-control="rank" data-exits=""><figcaption><b>An immediate cage</b><span class="notation">After Rb2</span>Black to move. The rook closes a2, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure>
 <figure data-pos="c1 h2 a1" data-turn="stalemate" data-control="rank" data-exits=""><figcaption><b>A move to the edge</b><span class="notation">After Rh2</span>Black to move. The rook still covers a2, and our king guards the other exits. Black has no legal move and is out of check. Stalemate.</figcaption></figure></div></aside>
 <h4 id="corner-edge-wait-rank">0.2(2) · When the edge blocks the waiting move</h4>
-<p>This position shows the second move of the manoeuvre. The rook is already as far as it can go from Black along its rank. Wait one square the other way.</p>
-<div class="grid">
-<figure data-pos="c1 h3 a2" data-moves="h3g3"><figcaption><b><a href="#lesson-0-2-wait">0.2(2) Rook waiting move</a></b><span class="notation">Rg3</span>Back along the rank. After Rh3 and …Ka2, the rook cannot go farther along the third rank. Rg3 leaves Black only …Ka1, and Ra3# follows.</figcaption></figure>
+<p>When the rook starts on the edge of the board, play the same manoeuvre. Only the waiting move is different: the rook is already as far as it can go from Black along its rank, so it waits one square the other way.</p>
+<div class="grid three">
+<figure data-pos="c1 h2 a1" data-moves="h2h3"><figcaption><b><a href="#lesson-0-2-prepare">0.2(1) Prepare rook waiting move</a></b><span class="notation">(1. Rh3)</span>Move the rook to the third rank, as above. Black must come out with …Ka2.</figcaption></figure>
+<figure data-pos="c1 h3 a2" data-moves="h3g3"><figcaption><b><a href="#lesson-0-2-wait">0.2(2) Rook waiting move</a></b><span class="notation">(2. Rg3)</span>Back along the rank. The rook cannot go farther from Black along the third rank, so it steps one square the other way. Black must return with …Ka1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="file"><figcaption><b><a href="#lesson-0-2-mate">0.2(3) File mate</a></b><span class="notation">(3. Ra3#)</span>From g3, bring the rook onto Black’s file, as above.</figcaption></figure>
 </div>
 </section>
 <div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg><p class="tip-title">How it works · Counting the starts</p><p>The method was checked from every legal starting position with White to move and the fifty-move count at zero. Of those 175,168 positions, 87,800 already have a half cage and go straight to phase 2, 82,404 allow a direct build with 1.1 Half cage now, 4,908 first need rules 1.2 to 1.4 and 56 have the rare corner start. Together, the positions that start with a cage and those that allow a direct build account for about 97% of all starts. Each board position is counted once.</p><p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-half-board-method.md#playing-instructions">Read the starting conditions in the KRK half-board method instructions.</a></p></div>
