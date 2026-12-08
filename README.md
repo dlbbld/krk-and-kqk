@@ -8,12 +8,12 @@ The [reader documentation](docs/README.md) brings together the playing instructi
 
 The software is licensed under GPL-3.0-only and the written material under CC BY 4.0. See the [licence notice](LICENSE).
 
-See the [1.0.0 changelog](CHANGELOG.md#100--checkmating-a-lone-king--2026-12-08) for the release contents.
+See the [1.0.0 changelog](CHANGELOG.md#100--checkmating-a-lone-king--2026-12-08) for the release contents. Release 1.0.0 passed the [publication gate](publication-readiness.md) on 8 December 2026.
 
 ## Verify the methods
 
 Run these commands from the repository root on Linux or macOS with Rust,
-Python, `pytest` and `python-chess` installed. The [recorded run](decisions/whole-method-verification-2026-12-08.md)
+Python, `pytest` and `python-chess` installed. The [recorded run](decisions/whole-method-verification-1.0.0-2026-12-08.md)
 lists the tool versions, source identity and results.
 
 ```sh

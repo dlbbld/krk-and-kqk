@@ -1,0 +1,138 @@
+{
+ "results": {
+  "krk-half-pairing": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 126.1
+  },
+  "krk-quarter-pairing": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 23.8
+  },
+  "knight-document-model": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 21.5
+  },
+  "continuations": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 29.2
+  },
+  "rule-forms": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  "unused-definitions": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 0.1
+  },
+  "move-choice-markers": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 12.3
+  },
+  "finishing-tables": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 3.9
+  },
+  "queen-terminal-choices": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 3.9
+  },
+  "krk-half-optional-optimization": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 91.9
+  },
+  "example-games": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 8.0
+  },
+  "exit-state-krk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 4.7
+  },
+  "skipped-condition-krk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 3.4
+  },
+  "mating-rules-krk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 0.7
+  },
+  "note-claims-krk-half": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 1.7
+  },
+  "exit-state-krk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 9.7
+  },
+  "skipped-condition-krk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 5.3
+  },
+  "mating-rules-krk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 1.4
+  },
+  "note-claims-krk-quarter": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 5.2
+  },
+  "exit-state-kqk-knight-follow": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 11.0
+  },
+  "skipped-condition-kqk-knight-follow": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 3.1
+  },
+  "mating-rules-kqk-knight-follow": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 1.1
+  },
+  "note-claims-kqk-knight-follow": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 3.0
+  },
+  "board-history-krk-half": {
+   "passed": true,
+   "seconds": 2.9
+  },
+  "board-history-krk-half-optimized": {
+   "passed": true,
+   "seconds": 2.8
+  },
+  "board-history-krk-quarter": {
+   "passed": true,
+   "seconds": 4.4
+  },
+  "board-history-kqk-knight-follow": {
+   "passed": true,
+   "seconds": 3.7
+  }
+ },
+ "failed": [],
+ "passed": true,
+ "seconds": 389.8
+}

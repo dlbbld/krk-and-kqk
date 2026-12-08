@@ -1,6 +1,6 @@
 # Publication readiness for the proposed 1.0.0 release
 
-Candidate commit `2764c062f7ab8bc6e8b59edc7e83a2e84fbdc486` on
+Candidate commit `4bb074e3dd86566a24288e73981113f91c2a4140` on
 `codex/post-0.8.0`. Runtime source identity `dfb8de021c2f3b69`.
 The proposed release covers KRK half-board, KRK quarter-board and KQK Knight
 Follow. The intended submission is the paper and its build inputs from the
@@ -8,14 +8,16 @@ release tag. The author is Daniel Bächli, independent researcher, Switzerland.
 Previous candidates are recorded in this report at `68e7f59c`,
 `eb8e54a2`, `d67126a8`, `15be6b06`, `fe823ac1`, `d68ccd24`, `3003ab73`,
 `f2059860`, `9dc695da`, `482e8f52`, `84e9cf6a`, `57fb7c9d`, `a13c85eb`,
-`bace6557`, `ae7b11df`, `a8c6cbbb`, `a5eae1ef`, `a5c98467` and `0240eefc`. The
-8 December Windows build includes that day's revisions of the method books
-and the manuscript. Appendix A contains all three sets of definitions and
+`bace6557`, `ae7b11df`, `a8c6cbbb`, `a5eae1ef`, `a5c98467`, `0240eefc` and
+`2764c062`. The final 8 December Windows build, `2e213f4d`, includes that
+day's revisions of the method books and the manuscript. Appendix A contains all three sets of definitions and
 instructions. Appendix B contains the three complete games. The paper links
 the [whole-method verification of 6 December](whole-method-verification-2026-12-06.md),
 which measured the earlier build `443117dacc17f82e`. The
-[full check of 8 December](whole-method-verification-2026-12-08.md) measured
-this exact candidate.
+[full check of the final candidate](whole-method-verification-1.0.0-2026-12-08.md)
+of 8 December measured this exact candidate. An
+[earlier check that day](whole-method-verification-2026-12-08.md) measured
+`2764c062`.
 
 ## Reviewed playing instructions
 
@@ -61,12 +63,12 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 | File | SHA-256 |
 | --- | --- |
-| [Manuscript source](../paper/paper.tex) | `4ef59b64993102d7974714dfea702de795ca120395ae54538be12cc3037b67b1` |
+| [Manuscript source](../paper/paper.tex) | `4bd656747f26e95d87e86954fdd79c0e549b6bc70d093798c9ca9d90e14d4f51` |
 | [Bibliography](../paper/references.bib) | `cff2bf7182d0fa43f0d39736d42ff604d78c96f5cf25ea4f3f7ddca308206603` |
-| [Paper PDF](../paper/paper.pdf) | `c38b2368bc85c3060dc0462a8a6686420ef15f4bf5928b58e3f24e517296f3fb` |
-| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `833df2a86324b541ec1db1b03840fd576d38f4c2f84715e7bc51df4f792b1a91` |
-| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `ee42c240a65182bcd93d034f0ae513b618540d9665f283bc52b1ec5119069d0d` |
-| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `a80201a51a9b666657eaa2daf5445f1e1b44c41997e7a717126567176f986cc4` |
+| [Paper PDF](../paper/paper.pdf) | `9adaf41c8d43408bf4615b793d9eccf668d845dc1ab721f1e757c113d057974f` |
+| [KRK half-board print edition](../docs/methods/book/krk-half-board-method-book.pdf) | `56cf5f6ebcc59a4b31ee88e1050fc961b870646a64acc20abd547dd0ba75da1d` |
+| [KRK quarter-board print edition](../docs/methods/book/krk-quarter-board-method-book.pdf) | `83db96615083ccbfe711ed66b7d30acc06bb95fa2a26566b1fed9d7cdf5184e9` |
+| [KQK Knight Follow print edition](../docs/methods/book/kqk-knight-follow-method-book.pdf) | `844f6d766e6c49676d629a7db711274cf485fe910ccbc6ec857fa384354c1b66` |
 | [KRK half-board overview, panel 2](../paper/figures/krk-half-board-overview-2.pdf) | `ed69215d7e91b8139c8f7fb5c12225ed2f2dd8c819d0faee5588878ffb881aca` |
 | [KRK half-board overview, panel 3](../paper/figures/krk-half-board-overview-3.pdf) | `f48d47d31c222c64a9fad750963e10654eff5b4746dcdf3576230b1f15a214fa` |
 | [KRK quarter-board overview, panel 2](../paper/figures/krk-quarter-board-overview-2.pdf) | `b72f0e0cc9304ba00880209f7759316117c639c1bae966fe3799d1d9c4d43fd0` |
@@ -77,9 +79,9 @@ These SHA-256 hashes are of the bytes stored in Git.
 
 The three method books were rebuilt on Windows from their current HTML
 editions. They use A4 and show version 1.0.0 and
-8 December 2026. They have 86, 72 and 53 pages and 129, 121 and 82 bookmarks,
+8 December 2026. They have 86, 72 and 54 pages and 129, 121 and 82 bookmarks,
 respectively. Every bookmark title matches a heading in its HTML edition,
-and the bookmark check finds no malformed title. All 1,541 internal PDF
+and the bookmark check finds no malformed title. All 1,545 internal PDF
 links resolve, including the practice links in both directions. All 11
 complete PGNs match the HTML text, including their FEN headers. Each cover
 has one copyright line in the bottom margin. The versioned repository links
@@ -93,16 +95,18 @@ Bold for the lock-square labels. The Tectonic reading copy is 33 A4 pages,
 has 26 bookmarks and 85 internal links, all resolved; the pdfLaTeX build has
 87. Table 3 prints `dfb8de021c2f3b69`. Both Quarter-board rare-corner links on
 page 23 open the manoeuvre on page 26, and both Half-board trap-mate links
-open their respective headings on page 20. A Tectonic build of the tracked
-sources has the same page text as the committed reading copy.
+open their respective headings on page 20. Appendix B opens at the foot of
+page 30 with a key to the markings of the final boards, and its three games
+keep pages 31 to 33. A Tectonic build of the tracked sources has the same
+page text as the committed reading copy.
 
 The arXiv source ZIP will be built from the final tag. A test at this
 candidate held 20 files: `paper.tex`,
 `references.bib`, three generated appendices and fifteen figure PDFs, written
 with Python's `zipfile` module in that order, each group sorted by name, all
 with the timestamp 8 December 2026 00:00 and permissions 644. The test ZIP
-is 245,231 bytes with the SHA-256
-`dbbd0ab9f79f3619accb5923fe8bad1f8b95ad2b6cf135bde70a1da5e9ab835a`.
+is 245,389 bytes with the SHA-256
+`28d03c89621d7a742a7739ff2f31f49f4351936391790814ae20d92106c8dd22`.
 It was extracted to an empty directory and built with pdfLaTeX and
 BibTeX, producing a 33-page A4 PDF with all 24 references, citations and
 cross-references resolved. The [release procedure](../RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv)
@@ -111,21 +115,23 @@ the [closest formal verification paper cited in the introduction](https://arxiv.
 
 ## Claim and availability checks
 
-- The result table matches the [full check of 8 December](whole-method-verification-2026-12-08.md)
+- The result table matches the [full check of the final candidate](whole-method-verification-1.0.0-2026-12-08.md)
   at runtime identity `dfb8de021c2f3b69`, the build Table 3 cites, and the
   [whole-method run of 6 December](whole-method-verification-2026-12-06.md)
   at `443117dacc17f82e`. Removing seven unadopted experiments in `3d0a722b`
   changed the identity. Independent Windows builds of both versions exported
   byte-identical graphs after the identity line for all three published
-  methods and the optional Half-board optimization. The full check confirmed
-  this for the three published methods against the digests recorded on
-  6 December. The 59 illustrated example PGNs were re-pinned to `3d0a722b`
+  methods and the optional Half-board optimization. The check of `2764c062`
+  confirmed this for the three published methods against the digests recorded
+  on 6 December, and the final check exported graphs with the same digests. The 59 illustrated example PGNs were re-pinned to `3d0a722b`
   in `665c933d`. The Half-board longest example was replaced on 8 December in
   `e2389e95`, with the same pin, by the rank game of the method book.
 - `691845d6` removed the experiment label from the Lean results and comparison
   scripts. Codex checked that those source changes were confined to comments
-  and docstrings. The full check of 8 December built all 86 Lean jobs with
-  Lean 4.36.0 and repeated the three comparisons by play at runtime identity
+  and docstrings. On 8 December the Half-board and Knight Follow witnesses
+  were changed to replay the games printed as a longest defence. The full
+  check of the final candidate built all 86 Lean jobs with Lean 4.36.0 and
+  repeated the three comparisons by play at runtime identity
   `dfb8de021c2f3b69`, without a difference.
 - The candidate includes Daniel's 19-move quarter-board example from
   `6R1/8/8/8/8/2k5/8/3K4 w - - 0 1`, ending `19. Rh6#`. All White moves
@@ -171,14 +177,14 @@ candidate. These values replace them:
 - The reading copy `paper/paper.pdf` has 33 pages, 26 bookmarks, 85 internal
   and 54 external link annotations. Its page text, extracted with
   `pdftotext -layout` of Poppler 26.07.0, has the SHA-256
-  `3d057f019976a42bcf5da3616d89109b9f9c9518422e1aacbb42ce979d7557b5`.
+  `12455a7647a1703dbd3010d4df1b2bdf7a57123dcfaf8560c58964e70f14e0e1`.
 - The pdfLaTeX build of the 20 arXiv inputs has 33 pages, 26 bookmarks, 87
   internal and 53 external link annotations. One DOI wraps in the reading
   copy and so counts twice there.
-- `git diff --stat 2764c062 <tag>` shows records and status documents only:
-  nothing under `src`, `proof`, `tools`, `tests` or `docs/methods`, no change
-  to the paper's sources, figures or PDF, and none to `Cargo.toml` or
-  `Cargo.lock`.
+- `git diff --stat 4bb074e3 <tag>` shows records and status documents only:
+  nothing under `src`, `tools`, `tests` or `docs/methods`, under `proof` only
+  its guide `README.md`, under `paper` only its `README.md`, and no change to
+  `Cargo.toml` or `Cargo.lock`.
 
 ## Remaining decisions and evidence
 
@@ -198,15 +204,19 @@ the paper PDF have changed. Repeat the preflight on the final tag.
 
 | Area | Status for this candidate |
 | --- | --- |
-| Gemini review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
-| Grok review | Pending final readiness decision. Review coverage carries forward for the starting-phase clarification as documented above. |
-| Claim scope and manuscript | The pre-release review at `a4b2230e`, closing review of `398a2496` and release-day review of `c4f3c9a0` informed the manuscript. Both required Section 5.3 corrections are applied. The 7 December revisions clarify the attained bounds, the scope of the move guarantees, the reviewers' roles and the procedure's manoeuvres. Section 5 names the starting phases in method order, and the lead-in stays with its list in the Tectonic build. C13 is closed. On 8 December the paper describes the comparisons by their coverage instead of paired-state counts, its build note names only the earlier build and the identical graphs, and the final board of Appendix B.2 shades the whole mating line. A pre-flight check of `fd83e4fd` that day found no required correction for the paper; four of its optional wording points are applied. Daniel checked the paper PDF and the three method books, HTML and PDF, visually on 8 December. |
+| Gemini review | Accepted for this candidate. Review coverage carries forward for the starting-phase clarification as documented above. |
+| Grok review | Accepted for this candidate. Review coverage carries forward for the starting-phase clarification as documented above. |
+| Claim scope and manuscript | The pre-release review at `a4b2230e`, closing review of `398a2496` and release-day review of `c4f3c9a0` informed the manuscript. Both required Section 5.3 corrections are applied. The 7 December revisions clarify the attained bounds, the scope of the move guarantees, the reviewers' roles and the procedure's manoeuvres. Section 5 names the starting phases in method order, and the lead-in stays with its list in the Tectonic build. C13 is closed. On 8 December the paper describes the comparisons by their coverage instead of paired-state counts, its build note names only the earlier build and the identical graphs, and the final board of Appendix B.2 shades the whole mating line. A pre-flight check of `fd83e4fd` that day found no required correction for the paper; four of its optional wording points are applied. Daniel then decided its remaining optional points one by one: Appendix B gained a key to the markings of the final boards, written for a reader who may not know chess, and the other three paper points stay as they are. Daniel checked the paper PDF and the three method books, HTML and PDF, visually on 8 December, and the final method books, HTML and PDF, again before approving the candidate. |
 | Simplification and instruction clarity | [Gemini's Half-board proposals](gemini-krk-half-shared-2026-12-06.md#geminis-proposals-for-daniels-decision) have recorded decisions. The two potential Half-board instruction improvements from this discussion are in [TASKS.md](../TASKS.md#potential-method-instruction-improvements). |
 | Mutual audit of the verification checks | Recorded in the [Codex audit and candidate recheck](codex-verification-checker-audit-2026-12-06.md). The earlier audit findings on duplicate starts and altered Notes were fixed and rechecked. The report gives the limits of the standalone priority check and the results on the retained graphs. |
-| Technical verification | The [full check of 8 December](whole-method-verification-2026-12-08.md) passed on this exact candidate at runtime identity `dfb8de021c2f3b69`: the program tests, the evidence harness, the audits, all 27 live checks, the Lean build with its three comparisons by play, the document gates, the three method-book checkers, all 111 example games with the shading of the 56 Black replies in Appendix B, and the paper builds. Its graphs equal those of the [whole-method run](whole-method-verification-2026-12-06.md) of 6 December apart from the identity line. Three method-book checkers changed on 8 December, for the new Half-board boards, the full rook lines in Quarter-board and the printed Knight Follow longest defence; they are not among the mutually audited verification checks. Commits after the candidate may add records only. Before tagging, confirm with `git diff --stat 2764c062 <release commit>` that no runtime source, method document, checker, method book, paper source, figure or PDF, or package configuration changed. |
+| Technical verification | The [full check of the final candidate](whole-method-verification-1.0.0-2026-12-08.md) of 8 December passed on this exact candidate at runtime identity `dfb8de021c2f3b69`: the program tests, the evidence harness, the audits, all 27 live checks, the Lean build with its three comparisons by play, the document gates, the three method-book checkers, all 111 example games with the shading of the 56 Black replies in Appendix B, and the paper builds. Its graphs and instruction excerpts have the digests of the earlier checks. The three method-book checkers changed on 8 December, for the new Half-board boards, the full rook lines in Quarter-board, the printed Knight Follow longest defence, the links to each book's longest defence and the Knight Follow practice tip; they are not among the mutually audited verification checks. Commits after the candidate may add records and change status documents only. Before tagging, confirm with `git diff --stat 4bb074e3 <release commit>` that no runtime source, proof, method document, checker, test, method book, paper source, figure or PDF, or package configuration changed. |
 | Authorship and publication package | All 24 references are compared with their originals or, where these were not accessible, with the publisher's record; Bramer 1982 and Bratko 1978 were read in Daniel's purchased copies. The paper makes no claim of priority. Pending: archive checks against the final tag. The version-specific DOI is reserved on the Zenodo draft. The archive inventory and preflight builds are recorded above. The author details and AI-assistance statement are in the manuscript. |
 
-Daniel's readiness decision for the identified candidate is pending. The
+**Readiness decision.** On 8 December 2026 Daniel reviewed the final method
+books in HTML and PDF, approved the candidate and asked to cut the release.
+He noted two layout points and keeps them for 1.0.0; they are in
+[TASKS.md](../TASKS.md#potential-method-book-improvements). His decision
+covers this candidate, `4bb074e3`, which then passed the full check. The
 [publication checklist](../publication-readiness.md) governs tagging and
 publication. The [release procedure](../RELEASING.md#publish) governs the
 separate checks of the tagged draft and its assets.

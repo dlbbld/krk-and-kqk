@@ -8,12 +8,11 @@ one `native_decide` step each and therefore trust Lean's compiler and C
 toolchain as well as its kernel. The kernel alone replays a longest permitted game of each
 method.
 
-In the [verification run](../decisions/whole-method-verification-2026-12-08.md#lean-proofs)
-of 8 December 2026, at commit `2764c062`, all 86 Lean jobs built, and the
+In the [final verification run](../decisions/whole-method-verification-1.0.0-2026-12-08.md#lean-proofs)
+of 8 December 2026, at commit `4bb074e3`, all 86 Lean jobs built, and the
 Lean rules were compared with the controller's graphs by play from every
 starting position: 313,984, 289,888 and 288,336 paired states, with no
-difference. The half-board and Knight Follow witnesses were replaced after
-that run; the sections below record their builds.
+difference.
 
 The Lean method files were last changed on 30 November 2026, to match the
 playing instructions as fixed that day. The comparison by play covers them.

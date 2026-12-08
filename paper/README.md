@@ -1,9 +1,9 @@
 # Paper
 
-**Status: proposed 1.0.0 manuscript.** The
-[publication gate](../publication-readiness.md) reads NOT READY FOR FURTHER
-PUBLICATION until Daniel's readiness decision for this candidate. Submitting to arXiv, depositing on Zenodo or announcing the paper
-requires Daniel's explicit request for that action after the gate passes.
+**Status: 1.0.0 manuscript.** The
+[publication gate](../publication-readiness.md) reads RELEASE 1.0.0 READY FOR PUBLICATION
+since Daniel's readiness decision of 2026-12-08 for candidate `4bb074e3`. Submitting to arXiv, depositing on Zenodo or announcing the paper
+requires Daniel's explicit request for that action.
 
 The paper covers KRK half-board, KRK quarter-board and KQK Knight Follow.
 Each method has an illustrated method book and annotated example games. The article presents explicit

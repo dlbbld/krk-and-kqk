@@ -5,7 +5,8 @@ release work directly to `main`.
 
 ## Development release or readiness release
 
-**Current status: NOT READY FOR FURTHER PUBLICATION.** Read
+**Current status: RELEASE 1.0.0 READY FOR PUBLICATION** (candidate `4bb074e3`, Daniel's
+decision of 2026-12-08; later versions are not certified). Read
 [PROJECT_DNA.md](PROJECT_DNA.md) first. There are two kinds of release.
 
 **Development release.** Permitted since 2026-10-14 without the readiness

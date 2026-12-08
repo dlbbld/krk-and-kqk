@@ -1,9 +1,12 @@
 # Publication readiness
 
-**Status: NOT READY FOR FURTHER PUBLICATION.**
+**Status: RELEASE 1.0.0 READY FOR PUBLICATION.** Daniel's readiness decision of
+2026-12-08 covers candidate `4bb074e3` only, as the
+[completed report](decisions/readiness-1.0.0-2026-12-06.md) records. Later
+versions are not certified and need their own report.
 
-Policy established by Daniel on 2026-10-07. No candidate has yet been certified
-under this policy. Release 0.2.0 verification remains historical technical
+Policy established by Daniel on 2026-10-07. The 1.0.0 candidate is the first
+certified under this policy. Release 0.2.0 verification remains historical technical
 evidence; it is not a completed publication-readiness review.
 
 **Scope revised on 2026-10-29; framing approved on 2026-11-18.** Practical testing by chess players
@@ -60,8 +63,8 @@ the exchange folder, which is throwaway and may be cleared at any time.
 Review must cover every method included in the publication. Do not reuse a verdict
 from a different instruction version without documenting why it still applies.
 
-See the [pending 1.0.0 candidate report](decisions/readiness-1.0.0-2026-12-06.md)
-for the reviewed excerpts, file hashes and remaining evidence.
+See the [completed 1.0.0 candidate report](decisions/readiness-1.0.0-2026-12-06.md)
+for the reviewed excerpts, file hashes, outcomes and Daniel's decision.
 
 ## Two independent AI reviews
 

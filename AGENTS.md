@@ -42,7 +42,8 @@ explicit request for that action and follows the applicable policy below.
 
 ## Publication gate
 
-The project is **NOT READY FOR FURTHER PUBLICATION**. Before preparing or carrying
+The status is **RELEASE 1.0.0 READY FOR PUBLICATION**: Daniel's readiness decision of 2026-12-08
+covers candidate `4bb074e3` only, and later versions are not certified. Before preparing or carrying
 out a release presented as ready, public manuscript submission, archival deposit
 or publication-readiness announcement, read:
 

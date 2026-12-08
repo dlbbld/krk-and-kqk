@@ -30,7 +30,8 @@ The publication gate in [publication-readiness.md](publication-readiness.md)
 applies to manuscripts, archival deposits, readiness announcements and releases
 presented as ready. Clearly labelled development releases follow
 [RELEASING.md](RELEASING.md) without it.
-Current status: **NOT READY FOR FURTHER PUBLICATION**.
+Current status: **RELEASE 1.0.0 READY FOR PUBLICATION** (candidate `4bb074e3`, Daniel's
+decision of 2026-12-08). Later versions are not certified.
 
 On 2026-10-29 Daniel removed practical tests by chess players and mandatory
 human practice as publication requirements. His final 2026-11-18 framing is:
