@@ -65,7 +65,7 @@ class KnightFollowBookTests(unittest.TestCase):
             self.assertEqual(names[link[2]], link[3])
             self.assertEqual(link[1], "guide-" + link[2].replace(".", "-"))
         # The teaching game's comments give the number and name of every White move's rule.
-        score = re.search(r"<pre>(\[Event &quot;KQK Knight Follow method book teaching game.*?)</pre>", html, re.S)[1]
+        score = re.search(r"<pre>(\[Event &quot;A complete game&quot;\].*?)</pre>", html, re.S)[1]
         comments = re.findall(r"\d+\. \S+ \{ ([^}]*) \}", score.replace("&quot;", '"'))
         self.assertEqual(len(comments), 12)
         for comment in comments:

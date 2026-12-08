@@ -1,13 +1,12 @@
-[Event "The KRK Half-Board Method Book - complete game with file play"]
-[Site "?"]
-[Date "2026.12.02"]
+[Event "A complete game with file play"]
+[Site "The KRK Half-Board Method Book"]
+[Date "2026.12.08"]
 [Round "?"]
 [White "KRK half-board method"]
-[Black "Illustrative replies to move 8, then the longest defence"]
+[Black "Illustrative defence"]
 [Result "1-0"]
 [FEN "8/8/8/8/8/1RK5/4k3/8 w - - 0 1"]
 [SetUp "1"]
-[WhiteMoveCount "19"]
 
 1. Ra3 { 1.2 Reach the edge. } 1... Ke3 2. Ra1 { 1.3 Go to a corner. } 2... Ke2 3. Rh1
 { 1.4 Go to another corner. } 3... Ke3 4. Rd1 { 1.1 Half cage now. } 4... Kf2 5. Rd8
