@@ -8,40 +8,41 @@
 .phase-intro {break-inside:avoid;break-after:avoid}
 .phase-intro h2 {font:600 20px/1.25 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:0}
 .score {margin:1em 0}
-.score summary, #practice summary {color:#195950; cursor:pointer; font-weight:600}
+.score summary, #practice summary {color:var(--teal); cursor:pointer; font-weight:600}
 .score pre {user-select:all}
 figcaption .notation strong {color:#152e30}
 .why .bulb {max-width:8mm}
 
-:root { color-scheme:light; --ink:#152e30; --teal:#226661; --paper:#fffef9; --muted:#4e6665; }
+:root { color-scheme:light; --ink:#152e30; --teal:#1d6059; --paper:#fffef9; --muted:#4a6560; }
 * { box-sizing:border-box }
-html { background:#deded6; scroll-behavior:smooth }
-body { margin:0; font:16px/1.44 "Segoe UI",Arial,sans-serif; color:var(--ink) }
-header { color:var(--teal); font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; margin-bottom:4mm }
-h1,h2,h3 { font-family:Georgia,serif; font-weight:normal; line-height:1.12; margin:0 0 .35em }
+html { background:#dfdfd7; scroll-behavior:smooth }
+body { margin:0; font:16px/1.48 "Segoe UI",Arial,sans-serif; color:var(--ink) }
+header { color:var(--teal); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:1em }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:normal; line-height:1.12; margin:.25em 0 .45em }
 #start figure svg {max-width:47mm}
 #build figure svg {max-width:49mm}
 #zero figure svg {max-width:44mm}
 #edge .three figure svg {max-width:46mm}
-h1 { font-size:45px; max-width:620px } h2 { font-size:37px } h3 { font-size:23px; margin-top:5mm }
-p { margin:.5em 0 .85em }
-.lead {font:21px/1.35 Georgia,serif; margin:4mm 0 6mm}
+h1 { font-size:44px; max-width:620px } h2 { font-size:36px } h3 { font-size:24px; margin-top:1em }
+p { margin:.5em 0 .9em }
+#start .lead {font:22px/1.35 Georgia,serif}
 .author { color:var(--muted) }
-.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4mm 7mm; margin:4mm 0 }
-.grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4mm }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem 1.65rem; margin:1.15rem 0 }
+.grid.three { grid-template-columns:repeat(3,minmax(0,1fr)) }
 figure { margin:0; break-inside:avoid }
-figure svg { display:block; width:100%; max-width:56mm; margin:0 0 1.5mm }
+figure svg { display:block; width:100%; max-width:210px; margin:0 }
 .large figure svg { max-width:69mm }
-figcaption { font-size:14px; line-height:1.36 }
-figcaption .notation { display:block; font-size:12px; line-height:1.2; color:#425958; margin:0 0 1.1mm }
+figcaption { font-size:14px; line-height:1.42; margin-top:.35em }
+figcaption .notation { display:block; font-size:13px; color:var(--muted); margin:.12em 0 .28em }
 figcaption .practice-line {display:block;font-size:12px;line-height:1.2;color:#425958;margin-bottom:1.1mm}
 .practice-line .notation {display:inline}
-figcaption b { color:#195950; display:block; margin-bottom:1mm; font-size:15px }
-.bulb { position:absolute; left:3.5mm; top:2.5mm; width:8mm; height:8mm }
-.why { margin:4mm 0; border:1px solid #dcb948; border-radius:2.5mm; padding:2.5mm 4mm 1mm 14.5mm; background:#fff5c9; position:relative; break-inside:avoid }
+figcaption b { color:var(--teal); display:block; font-size:16px }
+.bulb { position:absolute; left:1em; top:.75em; width:8mm; height:8mm }
+.why { margin:1em 0; border:1px solid #dfc670; border-radius:6px; padding:.75em 1em .75em calc(1.75em + 8mm); background:#fff5cf; position:relative; break-inside:avoid }
 .why .tip-title { margin:0 0 1.2mm; font:700 12px/1.2 "Segoe UI",Arial,sans-serif; letter-spacing:.07em; text-transform:uppercase; color:#7a5600 }
 .why p { margin:0 0 1.5mm; font-size:14px; line-height:1.4 }
-.why.tip {background:#FFCC00;border-color:#deb885}
+.why.tip {background:#FFCC00;border-color:#deb885;margin:4mm 0;padding:2.5mm 4mm 1mm 14.5mm;border-radius:2.5mm}
+.why.tip .bulb {left:3.5mm;top:2.5mm}
 .why.remember {background:#eef4f1; border-color:#b6cdc7}
 .remember .tip-title {color:#195950}
 section.why-page { background:#fffbe6 }
@@ -49,27 +50,25 @@ section.why-page { background:#fffbe6 }
 #early-check figure svg, #file-early-check figure svg {max-width:42mm}
 #rook figure svg, #file-rook figure svg {max-width:48mm}
 a { color:var(--teal) }
-ol,ul { padding-left:1.4em } li { margin:.5em 0 } li strong {color:#194f4d}
-pre { white-space:pre-wrap; font:13px/1.6 Consolas,monospace; padding:4mm; background:#f0f3ea }
-#longest pre, #longest-file-game pre {font-size:12.5px; line-height:1.32; padding:3mm; margin:2mm 0}
+ol { padding-left:1.6em } li { margin:.6em 0 } li strong {color:var(--teal)}
+pre { white-space:pre-wrap; font:13px/1.5 Consolas,monospace; padding:1em; background:#eef2e9 }
 #longest .old-score {font-size:14px; line-height:1.4}
 .historic {display:flex; gap:5mm; align-items:center; margin:3mm 0}
 .historic svg {max-width:36mm; flex:none}
 #edge .grid {margin:3mm 0}
 #zero figure svg, #zero-rank figure svg {max-width:42mm}
-small { font-size:12px; color:var(--muted) }
+small { color:var(--muted) }
 @page {size:A4;margin:0}
 
 #start, .chapter {width:min(100%,210mm);margin:20px auto;background:var(--paper);padding:13mm 16mm 8mm}
-.chapter > h2 {color:var(--ink);font-size:38px;margin:0;padding-bottom:4mm;border-bottom:2px solid var(--teal)}
-.chapter section {padding:7mm 0 3mm}
-.chapter h3 + section, #rook, #file-rook {padding-top:0}
-.chapter section + section {border-top:1px solid #c9d6ce;margin-top:4mm}
-.chapter h3 {font-size:28px;margin:0 0 .4em;color:#195950}
+.chapter > h2 {color:var(--ink);margin:0 0 .6em;padding-bottom:.4em;border-bottom:2px solid var(--teal)}
+.chapter section + section {border-top:1px solid #c9d6ce;margin-top:1.6em;padding-top:.7em}
+.chapter h3 {font-size:28px;color:var(--teal)}
 #chapter-instructions + h3 {margin-top:1em}
-.chapter h4, .chapter h5 {font:600 18px/1.25 "Segoe UI",Arial,sans-serif;color:#254749;margin:1em 0 .4em}
+.chapter h4 {font:600 18px/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .4em}
+.chapter h5 {font-size:16px;line-height:1.3;color:var(--teal);margin:1em 0 .4em}
 .chapter > .phase-path {border-top:2px solid var(--teal);margin:8mm 0 0;padding-top:5mm}
-#start .legend-title {font:600 20px/1.25 "Segoe UI",Arial,sans-serif;color:#195950}
+#start .legend-title {font:600 18px/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .4em}
 .chapter .why-page {padding:5mm;margin-top:5mm;border-radius:3px}
 .why-label {display:flex;align-items:center;gap:6px;margin-bottom:4px;color:#745300;font-weight:700;font-size:13px}
 .why-label svg {position:static;width:21px;height:21px}
@@ -78,10 +77,11 @@ small { font-size:12px; color:var(--muted) }
 pre {overflow-wrap:anywhere}
 @media screen and (max-width:620px) {
   #start,.chapter {padding:22px 17px 18px;margin:0 auto 8px}
-  h1,.chapter > h2 {font-size:32px}
-  .chapter h3 {font-size:25px}
+  h1 {font-size:35px}
+  h2 {font-size:29px}
+  .chapter h3 {font-size:24px}
   .grid.three {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid {gap:14px}
+  .grid {gap:1rem}
   .lesson-pair {gap:12px}
 }
 @media screen and (max-width:480px) {
@@ -94,9 +94,7 @@ pre {overflow-wrap:anywhere}
   html,body {background:white}
   * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page {size:A4;margin:12mm}
-  body {font-size:11pt}
   #start,.chapter {margin:0;padding:0;width:auto;break-before:page}
-  .chapter section {padding:3mm 0}
   .chapter > .phase-path {break-before:page;border:0;margin:0;padding-top:0}
   #opposition, #file-opposition, #mate, #file-mate, #last {break-inside:avoid}
   #last .grid figure svg {max-width:50mm}
@@ -105,16 +103,13 @@ pre {overflow-wrap:anywhere}
   #rank-rook-wait figure svg, #file-rook-wait figure svg {max-width:46mm}
   h2,h3,h4,h5,h6,.why-label,summary {break-after:avoid}
   .grid {margin:2mm 0 4mm}
-  #early-check pre, #file-early-check pre, .score pre {font-size:9pt;line-height:1.35}
   #longest figure, #longest-file-game figure {display:grid;grid-template-columns:56mm 1fr;gap:6mm;align-items:center}
-  #longest .score pre, #longest-file-game .score pre {font-size:9pt;line-height:1.25}
   .chapter .why-page {box-decoration-break:clone}
   .grid figure {break-inside:avoid}
   #practice section > .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
   .exercise-number a {display:block;width:fit-content}
   #practice figure svg {max-width:46mm}
   #practice .grid {gap:3mm 6mm}
-  a {text-decoration:none}
 }
 .chapter.explanation {background:#fff8dc}
 .chapter.back-matter h3 {font:600 1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
@@ -137,7 +132,7 @@ pre {overflow-wrap:anywhere}
 }
 @media print {
   .book-contents {break-after:page;margin:1em 0 0}
-  .book-contents ol {font-size:10.5pt;line-height:1.23}
+  .book-contents ol {line-height:1.23}
   .book-contents li {margin:.08em 0}
 }
 .legend-icon {width:1.2em;height:1.2em;vertical-align:-.2em}
@@ -163,6 +158,9 @@ pre {overflow-wrap:anywhere}
 @media print {
   .glossary-text, .method-excerpt {border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
   .method-excerpt {break-inside:avoid}
+  /* Each appendix is one printed page, tightened like the quarter-board book's first chapter. */
+  :is([aria-labelledby="rank-reference"],[aria-labelledby="file-reference"]) .method-excerpt {line-height:1.35}
+  :is([aria-labelledby="rank-reference"],[aria-labelledby="file-reference"]) .method-excerpt li {margin:.1em 0}
   .phase-overview {break-inside:auto}
   .phase-overview :is(p,ol,ul) {break-inside:avoid}
   .phase-overview :is(h4,p:has(+ ol),p:has(+ ul)) {break-after:avoid}
@@ -175,7 +173,7 @@ pre {overflow-wrap:anywhere}
 }
 /* Practice answers: the solution line is set at text size and marked as the solution. */
 details figure:has(> .exercise-number) .notation, details figure:has(> .exercise-number) .practice-line {display:flex;flex-wrap:wrap;align-items:center;column-gap:.4em;width:fit-content;max-width:100%;margin:.4em 0 .55em;padding:.18em .6em .18em .45em;border-left:3px solid var(--teal);border-radius:4px;background:#e4f0ea;color:var(--ink);font:600 15px/1.35 "Segoe UI",Arial,sans-serif}
-details figure:has(> .exercise-number) .notation::before, details figure:has(> .exercise-number) .practice-line::before {content:"";flex:none;width:1.05em;height:1.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23226661'/%3E%3Cpath d='M6.8 12.6l3.3 3.3 7.1-7.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+details figure:has(> .exercise-number) .notation::before, details figure:has(> .exercise-number) .practice-line::before {content:"";flex:none;width:1.05em;height:1.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231d6059'/%3E%3Cpath d='M6.8 12.6l3.3 3.3 7.1-7.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 details figure:has(> .exercise-number) .practice-line .notation {display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit}
 details figure:has(> .exercise-number) .practice-line .notation::before {content:none}
 /* Practice answers sit in a light grey section, apart from the questions. */
@@ -230,9 +228,9 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 </div>
 <aside class="why tip"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#tip-compass"/></svg><p class="tip-title">Tip · If you spot a mate</p><p>The method gives you patterns to follow. Spot a mate in one or another forced mate the pattern misses? Go ahead and play it! If you stick with the pattern, you get to mate another way.</p></aside>
 <h3 class="method-key-title">Additional diagram markings</h3>
-<p>When a diagram highlights the rook’s fence, an amber line marks the rank or file separating the kings. When our king approaches, a shaded L leads from Black’s king to the green ring marking the king approach square. Follow the L two squares across the fence and one square parallel to it, towards the centre.</p>
+<p>When a diagram highlights the rook’s fence, an amber line marks the rank or file separating the kings. When our king approaches, a shaded L leads from Black’s king to the green ring marking the king approach square.</p>
 <h3 id="reading-rules" class="method-key-title">Reading the rules</h3>
-<p>A green line in the margin marks a passage from the method instructions. Rule numbers give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In phase 2, R marks rank play and F marks file play, so <a href="#lesson-2-r3">2.R3</a> and <a href="#lesson-2-f3">2.F3</a> are the same rule in the two directions. In <a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a>, (2) means the second step of the manoeuvre. In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games and the practice answers, it links to that move in <a href="#chapter-instructions">The playing instructions</a>.</p>
+<p>A green line in the margin marks a passage from the method instructions. Rule labels give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In phase 2, R marks rank play and F marks file play, so <a href="#lesson-2-r3">2.R3</a> and <a href="#lesson-2-f3">2.F3</a> are the same rule in the two directions. In <a href="#lesson-0-1-wait">0.1(2) Rook waiting move</a>, (2) means the second step of the manoeuvre. In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games and the practice answers, it links to that move in <a href="#chapter-instructions">The playing instructions</a>.</p>
 <p>Follow the rule’s continuation to leave a phase. The <strong>exit state</strong> describes the resulting position and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
 <h2 id="chapter-idea">Four example positions</h2>
 <p>Each diagram shows a separate position.</p>
