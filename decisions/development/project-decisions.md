@@ -227,8 +227,11 @@ The tag links become live when the release tag is published.
 Daniel asked for exercises grouped by the decisions the player learns, with
 worked answers after each group. The KRK quarter-board exercises give extra
 space to the king shrink targets and opposition. The KQK Knight Follow
-exercises include inversions from both kinds of edge. Its method book links
-the annotated 31-move defence where it states the maximum. Daniel selected the 12-move teaching game
+exercises include inversions from both kinds of edge. Its method book linked
+the annotated 31-move defence where it states the maximum. Since 2026-12-08
+the book prints that game as **A longest defence**, and Daniel decided that
+all three books link the maximum to that chapter in the book instead of a
+file in the repository. Daniel selected the 12-move teaching game
 with the queen inversion on 5.Qe3 and the king step on 6.Kf2.
 
 ## Names and half-board explanations, 2026-12-02

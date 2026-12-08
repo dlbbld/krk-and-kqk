@@ -658,6 +658,10 @@ def main():
     report(49.5 < pct[0] < 50.5 and 45 < pct[1] < 50 and 2.5 < pct[2] < 3.5, 'entry: about half %.1f%%, nearly half %.1f%%, about 3%% %.1f%%' % tuple(pct))
     report(c['cage: rank only'] == c['cage: file only'] == 37628, 'file-reference: 37,628 starts call for file play alone, as many for rank play alone')
     report(max(cur['nodes'][n]['value'] for n in roots) == 37, 'longest: longest game of the current method is 37 White moves')
+    report('The maximum was <a href="#chapter-comparison"><strong>37 White moves</strong></a>' in html,
+           'Why the method works links the maximum to the chapter A longest defence')
+    report('<a href="#chapter-comparison">See the game in the book.</a>' in html,
+           'How long does mate take? links the chapter A longest defence')
     mean = sum(cur['nodes'][n]['value'] for n in roots) / len(roots)
     report(round(mean, 2) == 18.14, 'start: mean of the longest games over all starts is %.4f (book: 18.14)' % mean)
     # "Why keep the same direction?": Kc2 Rg3 against Ka4

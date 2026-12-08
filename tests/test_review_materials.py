@@ -200,9 +200,14 @@ class StageFourMaterial(unittest.TestCase):
     def test_knight_follow_keeps_the_linked_games_offline(self):
         source = self.sources('kqk-knight-follow')
         files = prepare.packet_files(**source)
-        for name in ('kqk-knight-follow-illustrated-longest.pgn', 'kqk-knight-follow-method-book.pgn'):
-            self.assertIn(('href="games/' + name + '"').encode(), files[prepare.BOOK_MEMBER])
-            self.assertEqual(files['companion/games/' + name], source['games'][name])
+        name = 'kqk-knight-follow-method-book.pgn'
+        self.assertIn(('href="games/' + name + '"').encode(), files[prepare.BOOK_MEMBER])
+        self.assertEqual(files['companion/games/' + name], source['games'][name])
+        # The book prints the longest defence itself and links the maximum to that chapter.
+        # The annotated game stays in the packet for the method text's link.
+        longest = 'kqk-knight-follow-illustrated-longest.pgn'
+        self.assertNotIn(longest.encode(), files[prepare.BOOK_MEMBER])
+        self.assertEqual(files['companion/games/' + longest], source['games'][longest])
         del source['games']['kqk-knight-follow-method-book.pgn']
         with self.assertRaisesRegex(ValueError, 'game outside the packet'):
             prepare.packet_files(**source)

@@ -238,7 +238,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <div class="why"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><use href="#bulb"/></svg>
 <p class="tip-title">How it works · How long does mate take?</p>
 <p>A computer checked all <strong>175,168</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>37 White moves</strong>. On average, the longest game from a starting position took <strong>18.14 White moves</strong>.</p>
-<p><a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper about the methods contains more details.</a></p>
+<p><a href="#chapter-comparison">See the game in the book.</a> <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper about the methods contains more details.</a></p>
 </div>
 <div class="phase-intro">
 <h2 id="how-this-is-organized">How this is organized</h2>
@@ -507,7 +507,7 @@ details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
 <h3 id="why-keep-direction">Why keep the same direction?</h3>
 <p>White has a rank cage. The rook on g3 separates the kings along the third rank. The method keeps that rank. For comparison, what happens if White departs from the method and plays Rb3 to switch to a file cage?</p>
 <div class="grid">
-<figure data-pos="c2 g3 a4" data-cage="rank" data-fence><figcaption><b>The starting position</b><span class="notation">White to move · Kc2 and Rg3 against Ka4</span>The method keeps the rank fence and plays <strong>1.Rg4+</strong>. Following the <a href="#rank-reference">rank-play instructions</a>, White mates in at most <strong>20 White moves</strong>, including Rg4+.</figcaption></figure>
+<figure data-pos="c2 g3 a4" data-cage="rank" data-fence><figcaption><b>The starting position</b><span class="notation">White to move</span>The method keeps the rank fence and plays <strong>1.Rg4+</strong>. Following the <a href="#rank-reference">rank-play instructions</a>, White mates in at most <strong>20 White moves</strong>, including Rg4+.</figcaption></figure>
 <figure data-pos="c2 b3 a4" data-turn="black" data-cage="file" data-fence data-exits="a5"><figcaption><b>After switching to a file cage</b><span class="notation">After 1.Rb3 · Black to move</span>The rook now holds the b-file. Black’s only reply is …Ka5. Following the <a href="#file-reference">file-play instructions</a> from there, White mates in at most <strong>10 White moves</strong>, including Rb3.</figcaption></figure>
 </div>
 <p>The separate calculation for 1.Rb3 gives a shorter game in this position. The method keeps the same direction because it is easier to play that way. Once you have chosen a fence, you can concentrate on shrinking the cage in that direction without comparing two possible fences on every turn.</p>

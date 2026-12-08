@@ -364,6 +364,10 @@ roots = [n for n, d in nodes.items() if d['root']]
 vals = [nodes[n]['value'] for n in roots]
 report(len(roots) == 175168 and max(vals) == 36 and round(sum(vals) / len(vals), 2) == 24.91,
        'starts %d, longest %d, mean %.4f (book: 175,168, 36, 24.91)' % (len(roots), max(vals), sum(vals) / len(vals)))
+report('The maximum was <a href="#chapter-longest"><strong>%d White moves</strong></a>' % max(vals) in text,
+       'Why the method works links the maximum to the chapter A longest defence')
+report('<a href="#chapter-longest">See the game in the book.</a>' in text,
+       'How long does mate take? links the chapter A longest defence')
 first = collections.Counter()
 for n in roots:
     lab = sorted({labels[(n, m)] for m in edges[n]})

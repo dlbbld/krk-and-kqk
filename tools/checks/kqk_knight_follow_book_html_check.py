@@ -230,9 +230,11 @@ for score in scores:
             source_game = chess.pgn.read_game(stream)
         report(game.board() == source_game.board() and list(game.mainline_moves()) == list(source_game.mainline_moves()),
                'the longest defence matches the starting position and every move in the explanations')
-        report(f'href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/{example}"' in text,
-               'the annotated longest defence is linked')
         top = max(d['value'] for d in nodes.values() if d['root'])
+        report('The maximum was <a href="#chapter-longest"><strong>%d White moves</strong></a>' % top in text,
+               'Why the method works links the maximum to the chapter A longest defence')
+        report('<a href="#chapter-longest">See the game in the book.</a>' in text,
+               'How long does mate take? links the chapter A longest defence')
         report(longest and moves == start_value == top, 'longest defence: every White choice and Black reply keeps the longest continuation; %d moves, the maximum is %d' % (moves, top))
 
 print('== figures')
@@ -245,6 +247,28 @@ figures = re.findall(r'<strong>([\d,.]+)(?: White moves)?</strong>', timing[1]) 
 expected = [f'{len(roots):,}', str(max(roots)), f'{sum(roots) / len(roots):.2f}']
 report(figures == expected,
        'starts %d, longest %d, mean %.4f (book: %s)' % (len(roots), max(roots), sum(roots) / len(roots), ', '.join(figures) or 'not found'))
+# Practice tip: "Follow moves are the most frequent moves of the method." Count the White moves
+# each rule supplies along a longest game from every start. Where a start has several longest
+# games, take the fewest and the most moves a rule can get over all of them.
+rules = sorted(set(labels.values()))
+fewest, most = {r: {} for r in rules}, {r: {} for r in rules}
+for n in sorted(nodes, key=lambda n: nodes[n]['value']):
+    lines = []
+    for wm, replies in edges[n].items():
+        rest = [t for t in replies.values() if t != '-']
+        if max((nodes[t]['value'] for t in rest), default=0) == nodes[n]['value'] - 1:
+            lines.append((labels[(n, wm)], [t for t in rest if nodes[t]['value'] == nodes[n]['value'] - 1]))
+    for r in rules:
+        fewest[r][n] = min((lab == r) + min((fewest[r][t] for t in nxt), default=0) for lab, nxt in lines)
+        most[r][n] = max((lab == r) + max((most[r][t] for t in nxt), default=0) for lab, nxt in lines)
+start_nodes = [n for n in nodes if nodes[n]['root']]
+low = {r: sum(fewest[r][n] for n in start_nodes) for r in rules}
+high = {r: sum(most[r][n] for n in start_nodes) for r in rules}
+follow_low, follow_high = low.get('3.4 Follow', 0), high.get('3.4 Follow', 0)
+runner_up = max((r for r in rules if r != '3.4 Follow'), key=high.get)
+report('Follow moves are the most frequent moves of the method.' in text and follow_low > high[runner_up],
+       'practice tip: along a longest game from every start, 3.4 Follow supplies %d to %d of %d White moves (%.1f%% to %.1f%%); the next rule, %s, at most %d'
+       % (follow_low, follow_high, sum(roots), 100 * follow_low / sum(roots), 100 * follow_high / sum(roots), runner_up, high[runner_up]))
 corner = [n for n in nodes if nodes[n]['root'] and any(labels[(n, m)].startswith('0.1') for m in edges[n])]
 report(all(len(edges[n]) == 1 and set(next(iter(edges[n].values())).values()) == {'-'} for n in corner),
        'corner mate first: %d starts, each with one move, and that move is mate' % len(corner))
