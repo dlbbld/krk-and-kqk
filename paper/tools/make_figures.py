@@ -26,7 +26,7 @@ FIGURES = {
         # Mate as in the book's final position c7 a6 a8, mirrored: the rook's
         # file and our king's squares are shaded, the corner block closed.
         'krk-quarter-board-game-mate': dict(pos='f7 h6 h8', turn='mate',
-                                            control='h1 h2 h3 h4 h5 e6 f6 g6 e7 g7 h7 e8 f8 g8 h8',
+                                            control='h1 h2 h3 h4 h5 h6 e6 f6 g6 e7 g7 h7 e8 f8 g8 h8',
                                             closed='g7 h7 g8 h8'),
         # Appendix B.2: after 2...Ke3, before 5.Rd3 and after 18...Kh8.
         'krk-quarter-board-overview-1': dict(pos='d1 c2 e3', corner='h8'),
