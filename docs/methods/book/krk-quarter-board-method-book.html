@@ -43,7 +43,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   #chapter-idea, #chapter-idea + p {break-after:avoid}
   #counting-starts {break-inside:avoid}
   .setup :is(h3,h4), .setup h3 + p {break-after:avoid}
-  .chapter.setup h3 {font-size:22px;margin:.65em 0 .3em}
+  .chapter.setup h3 {margin:.65em 0 .3em}
   .setup .grid {gap:3mm 6mm;margin:2mm 0 3mm}
   .setup figure > svg {max-width:41mm}
   .chapter[aria-labelledby="chapter-test"] :is(h3,h4,h5,summary) {break-after:avoid}
@@ -89,7 +89,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   .book-contents li {line-height:1.25;margin:.04em 0}
 }
 .book-definitions {margin:1em 0 2em}
-.glossary-text {border-left:3px solid var(--teal);padding-left:1em}
+.glossary-text {border-left:3px solid var(--teal);padding:.65em 1em;margin:.7em 0 1em}
 .glossary-text h3 {font:600 1.1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
 .glossary-text p {margin:.4em 0}
 .glossary-text strong {color:var(--teal)}
@@ -98,7 +98,7 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
 .method-excerpt p {margin:0 0 .45em}
 .method-excerpt p:last-child {margin-bottom:0}
 .method-excerpt strong {color:var(--teal)}
-.method-excerpt ol {margin:.4em 0 .55em;padding-left:1.65em}
+.method-excerpt :is(ol,ul) {margin:.4em 0 .55em;padding-left:1.65em}
 .method-excerpt li {margin:.22em 0}
 .method-excerpt a {color:var(--teal);text-decoration:underline}
 .method-excerpt a[href^="#def-"] {text-decoration-style:dotted;text-underline-offset:.15em}
@@ -108,11 +108,10 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   .phase-overview {break-inside:auto}
   .phase-overview :is(p,ol,ul) {break-inside:avoid}
   .phase-overview :is(h4,h5,p:has(+ ol),p:has(+ ul)) {break-after:avoid}
-  #chapter-target + .phase-overview {font-size:15px;line-height:1.3}
   #chapter-begin > .phase-overview {break-inside:avoid}
   .phase-direction, .book-definitions h3 {break-after:avoid}
   .book-definitions p {break-inside:avoid}
-  .glossary-text {line-height:1.35;border-left-width:1.5pt;padding-left:.75em}
+  .glossary-text {line-height:1.35;border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
   .glossary-text p {margin:.25em 0}
   .glossary-text h3 {margin:.7em 0 .3em}
   #chapter-begin .method-excerpt {line-height:1.35}
@@ -128,8 +127,6 @@ pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospac
   .corner-examples > .direct-mate {grid-column:span 1;border-left:1px solid #c9d6ce;padding-left:2.5mm;align-self:stretch}
   .corner-examples > .direct-mate figure {display:block}
   .corner-examples > .connected-rook .corner-sequence {column-gap:3mm}
-  #chapter-begin .corner-examples figcaption {font-size:13px;line-height:1.34}
-  #chapter-begin .corner-examples figcaption b {font-size:15px;line-height:1.25}
   #chapter-begin .corner-examples > .note {margin:1.5mm 0;padding:.5em .75em}
   #chapter-begin .corner-examples > .connected-rook figure > svg, #chapter-begin .corner-examples > .direct-mate figure > svg {max-width:38mm}
   #paired .grid:has(> .board-note) > .board-note {display:contents}
