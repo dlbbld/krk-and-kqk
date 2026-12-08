@@ -310,3 +310,49 @@ Points that were already there:
   PDFs on Windows, and their new hashes go into the candidate record.
 
 Corrections wait for Daniel's decision.
+
+## Addendum: `e2389e95`, pushed during this check
+
+`e2389e95` ("Print the Knight Follow longest defence and align the
+half-board example", 12:09) arrived after the reviewed commit. The
+coordinator checked it separately.
+
+**What it changes.**
+
+- **Knight Follow book:** a new chapter, "A longest defence", with its own
+  contents entry. It shows the 31-move game from Ka1, Qh3 against Kc2: a
+  start board and a copyable PGN.
+- **Knight Follow PDF:** 53 pages and 82 bookmarks, SHA-256
+  `93e723bf96ffdf9a604785e7d56083ed31ccced88113389a3817f082d378bd2c`.
+- **Knight Follow checker:** it now requires the printed game to equal the
+  annotated example and to be linked.
+- **Half-board:** in its "Explanations" section, the method text's longest
+  defence and the annotated example PGN now use the book's rank game, from
+  Ka1, Rc6 against Kb3. The previous game started from Ka1, Rc1 against Kb3.
+
+**What was checked.**
+
+- **Instruction text:** the formal instruction text is unchanged. The book
+  quotation checks pass, and regenerating the paper's three appendices
+  changes no byte.
+- **Checkers:** the Knight Follow book checker reports 0 differences. The
+  printed game is a longest defence of 31 moves and equals the example in
+  the explanations. The half-board book checker also reports 0 differences.
+- **Example replay:** the 20 half-board example games, including the
+  changed PGN, replay with matching rule labels at `dfb8de021c2f3b69`, and
+  the false-label control is rejected.
+- **Gates and tests:** the document gates and the book tests pass.
+- **Consistency:** for all three methods, the method text, the annotated
+  example PGN and the book's "A longest defence" show the same game.
+  Half-board's book adds a file-play game.
+- **Pages:** the coordinator looked at the new Knight Follow pages 47–50.
+  Nothing is wrong with them.
+
+**Still to settle.**
+
+- **Requirement line 52:** it still limits "A longest defence" to the rook
+  books and asks Knight Follow only to link the PGN. It should name all
+  three books.
+- **Knight Follow verdict:** it stands for the `fd83e4fd` PDF, and the new
+  chapter pages are in order. The final candidate record needs the new
+  hash.
