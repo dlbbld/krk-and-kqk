@@ -1,0 +1,1 @@
+[ 1412.041297] Out of memory: Killed process 3858 (krk_measure) total-vm:10886072kB, anon-rss:6920184kB, file-rss:256kB, shmem-rss:0kB, UID:1000 pgtables:21344kB oom_score_adj:0

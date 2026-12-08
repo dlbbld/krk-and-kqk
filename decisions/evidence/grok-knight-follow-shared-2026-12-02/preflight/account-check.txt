@@ -1,0 +1,11 @@
+account check 2026-12-02T15:30:27Z
+ok   reviewer cannot list the coordinator's home: ls: /Users/claudecode: Permission denied
+ok   CLI session store: ['session_search.sqlite']
+ok   CLI memory trace: None
+     CLI memory clear: Nothing to clear: no memory files found.
+ok   reviewer entries in the shared temp folders: []
+ok   /Users/reviewer/gate-2026-12-02/grok/kqk-knight-follow: absent
+ok   /Users/reviewer/coordinator-2026-12-02/kqk-knight-follow: absent
+ok   files with method terms or program names: []
+ok   CLI sign-in: You are logged in with grok.com.
+     CLI version: grok 1.0.67 (2fe064390d07)

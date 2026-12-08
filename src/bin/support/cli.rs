@@ -1,7 +1,7 @@
 //! Command-line access to the fixed methods and their all-choice measurement.
 
 use crate::measurement::{self, Measurement, Method};
-use krk_and_kqk::kqk::{knight_follow, knight_push};
+use krk_and_kqk::kqk::knight_follow;
 use krk_and_kqk::krk::half;
 use krk_and_kqk::krk::quarter;
 use std::io::{self, Read};
@@ -12,29 +12,28 @@ pub fn run(mut method: Method) -> Result<(), String> {
     let mut selected = false;
     for argument in std::env::args().skip(1) {
         let selection = match argument.as_str() {
-            "--half" if queen_program => Some(Method::QueenHalf),
-            "--half-check" if queen_program => Some(Method::QueenHalfCheck),
-            "--half-opposition" if queen_program => Some(Method::QueenHalfOpposition),
-            "--quarter" if queen_program => Some(Method::QueenQuarter),
             "--knight-follow" if queen_program => Some(Method::Queen),
-            "--knight-push" if queen_program => Some(Method::QueenPush),
             "--daniel" | "--half" => Some(Method::Half),
             "--half-optimized" => Some(Method::HalfOptimized),
             "--quarter" => Some(Method::Quarter),
-            "--quarter-final-rank" => Some(Method::QuarterFinalRank),
-            "--quarter-rank-chase" => Some(Method::QuarterRankChase),
-            "--quarter-half-finish" => Some(Method::QuarterHalfFinish),
-            "--quarter-fixed-play" => Some(Method::QuarterFixedPlay),
-            "--quarter-opposition-mate" => Some(Method::QuarterOppositionMate),
-            "--quarter-edge-opposition" => Some(Method::QuarterEdgeOpposition),
             _ => None,
         };
         if let Some(selection) = selection {
-            if (queen_program && !selection.is_queen()) || selected {
+            if queen_program && !selection.is_queen() {
+                return Err(format!(
+                    "unknown option {argument:?}; use help for the current methods"
+                ));
+            }
+            if selected {
                 return Err("select one method".into());
             }
             method = selection;
             selected = true;
+        } else if argument.starts_with("--") && argument != "--help" {
+            // An unknown selector must not fall through to the default method.
+            return Err(format!(
+                "unknown option {argument:?}; use help for the current methods"
+            ));
         } else {
             args.push(argument);
         }
@@ -63,17 +62,12 @@ pub fn run(mut method: Method) -> Result<(), String> {
                 measurement::print_moves(method, &fen)?;
             }
         }
-        "finish-squares" if matches!(method, Method::Queen | Method::QueenPush) => {
+        "finish-squares" if method == Method::Queen => {
             for fen in input_fens(&args[1..])? {
                 let (king, queen, black) = method.parse(&fen).ok_or("invalid FEN")?;
-                let squares = if method == Method::QueenPush {
-                    knight_push::final_squares(king, queen, black)
-                        .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
-                } else {
-                    knight_follow::final_squares(king, queen, black)
-                        .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
-                }
-                .unwrap_or_default();
+                let squares = knight_follow::final_squares(king, queen, black)
+                    .map(|s| vec![s.cage_lock_square, s.support_mating_square, s.mating_square])
+                    .unwrap_or_default();
                 println!(
                     "{fen} | {}",
                     squares
@@ -168,7 +162,7 @@ fn input_fens(arguments: &[String]) -> Result<Vec<String>, String> {
 
 fn labels(method: Method) {
     match method {
-        Method::Half | Method::HalfOptimized | Method::HalfOneStrip => {
+        Method::Half | Method::HalfOptimized => {
             use half::Rule::*;
             for rule in [
                 TrapStepF, TrapWaitF, TrapMateF, TrapStep, TrapWait, TrapMate, B1, B2, B3, B4, FR0,
@@ -198,60 +192,8 @@ fn labels(method: Method) {
                 }
             }
         }
-        Method::QuarterFinalRank => {
-            for rule in quarter::RULES {
-                println!("{}", rule.label());
-            }
-            println!("Quick mating task");
-            for label in krk_and_kqk::krk::quarter_final_rank::LABELS {
-                println!("{label}");
-            }
-        }
-        Method::QuarterRankChase => {
-            for rule in quarter::RULES {
-                println!("{}", rule.label());
-            }
-            println!("Quick mating task");
-            for label in krk_and_kqk::krk::quarter_rank_chase::LABELS {
-                println!("{label}");
-            }
-        }
-        Method::QuarterHalfFinish
-        | Method::QuarterFixedPlay
-        | Method::QuarterOppositionMate
-        | Method::QuarterEdgeOpposition => {
-            for rule in quarter::RULES {
-                println!("{}", rule.label());
-            }
-            println!("Quick mating task");
-        }
         Method::Queen => {
             for rule in knight_follow::RULES {
-                println!("{}", rule.label());
-            }
-        }
-        Method::QueenPush => {
-            for rule in knight_push::RULES {
-                println!("{}", rule.label());
-            }
-        }
-        Method::QueenHalfCheck => {
-            for rule in krk_and_kqk::kqk::half_check::RULES {
-                println!("{}", rule.label());
-            }
-        }
-        Method::QueenHalfOpposition => {
-            for rule in krk_and_kqk::kqk::half_opposition::RULES {
-                println!("{}", rule.label());
-            }
-        }
-        Method::QueenHalf => {
-            for rule in krk_and_kqk::kqk::half::RULES {
-                println!("{}", rule.label());
-            }
-        }
-        Method::QueenQuarter => {
-            for rule in krk_and_kqk::kqk::quarter::RULES {
                 println!("{}", rule.label());
             }
         }
@@ -266,9 +208,7 @@ fn help() {
     println!(
         "krk_multi [--half|--half-optimized|--quarter] audit|game|graph|moves|labels|build-id"
     );
-    println!(
-        "kqk_daniel [--half|--quarter|--knight-follow|--knight-push] audit|game|graph|moves|labels|build-id; finish-squares for knight follow and knight push"
-    );
+    println!("kqk_daniel [--knight-follow] audit|game|graph|moves|labels|build-id|finish-squares");
     println!(
         "krk_daniel --half half-moves none|rank|file: resume at 1.1, 2.R1 or 2.F1 respectively; rank-step2|file-step2|rank-step3|file-step3 resume 2.R5/2.F5 at its first or second manoeuvre move"
     );

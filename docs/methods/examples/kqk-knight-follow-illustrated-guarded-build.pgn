@@ -1,0 +1,19 @@
+[Event "Knight Follow: 1.1 builds on a square next to both kings"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.26"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "2k5/8/2K5/8/8/8/3Q4/8 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "2"]
+[RulesCovered "1.1 4.1"]
+
+{ Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
+1. Qd7+
+{ [%rule 1.1] [%phase 1] There is no quarter cage: our king c6 stands inside the block between the queen d2 and the corner a8. Build one with Qd7+. Black's king c8 attacks d7, but our king c6 guards it, so 1.1 permits the move; it is the only move 1.1 permits here. Qd7+ makes a valid quarter cage with corner a8: files a to d and ranks 7 and 8, with our king outside on the sixth rank. Black's only reply is Kb8. d7 is a queen cage lock square of a8, so the target cage is then present: phases two and three are skipped and phase four follows. }
+1... Kb8 2. Qb7#
+{ [%rule 4.1] [%phase 4] Our king already stands on the support mating square c6 and guards b7. Move the queen to the mating square b7: checkmate. }
+1-0

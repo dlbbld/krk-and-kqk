@@ -1,9 +1,0 @@
-Continue this same isolated Gemini 3.8 Flash HIGH review. Your initial reading.md and access.md have been frozen byte-for-byte and are now read-only. No author code, results, explanations or other reviewers are available. Terminal execution is now enabled inside the same isolated workspace for this implementation turn.
-
-For THIS TURN ONLY, create selector.py (or a clearly named independent module) and API.md. Implement the literal supplied instructions, complete candidate sets, exact priorities and required continuation memory. Base it on instructions.md and your own frozen reading. Use ordinary python-chess solely for legal chess mechanics. Missing rules or undefined required choices must produce labelled instruction-gap results; do not invent a filter, fallback, default candidate, automatic phase/result recheck or engine solution. Do not delegate.
-
-Do not enumerate all starting positions, loop through all board placements, build a full method graph or perform exhaustive searches. No measurement harness or complete games in this turn. At most FIVE explicitly listed individual positions may be used for local smoke checks. Save the implementation and API before any smoke execution. State its exact entry points, memory initialization/advancement and how gaps are represented.
-
-If coding or ordinary chess legality contradicts an initial claim, retain reading.md unchanged and write a separate implementation-errata.md with the FEN, original claim, exact quotation, actual move/reply and whether this was a coding/chess mistake or a different interpretation. Do not replace an uncertainty with an invented method correction. No clarification is available; record uncertainty as a finding.
-
-Save implementation-access.md listing tools, files, model/effort and every additional input. Stop after the independent code, API and at most five smoke positions. Games, usability and independent full measurement will follow after this code is retained.

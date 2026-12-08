@@ -1,0 +1,6 @@
+# Lines from Grok's measurement.md and companion-review.md (Knight Follow), in UCI
+longest line in measurement.md | 1K6/8/2k5/8/8/8/3Q4/8 w - - 0 1 | d2h2:1.2 c6d5 h2h7:1.1 d5e6 h7g7:2.1 e6f5 g7h6:3.4 f5e4 h6f6:3.4 e4d5 f6e7:3.4 d5c6 b8a8:3.5 c6d5 e7f6:3.4 d5e4 f6g5:3.4 e4f3 g5h4:3.4 f3e2 h4f4:3.4 e2d3 f4e5:3.4 d3c4 e5d6:3.4 c4b5 d6c7:3.4 b5a6 a8b8:3.5 a6b5 c7d6:3.4 b5c4 d6e5:3.4 c4d3 e5f4:3.4 d3e2 f4g3:3.4 e2d1 g3e3:3.4 d1c2 e3d4:3.4 c2b3 d4c5:3.4 b3a4 c5b6:3.4 a4a3 b6b5:3.4 a3a2 b5b4:3.4 a2a1 b8c7:4.4 a1a2 c7c6:4.2 a2a1 c6c5:4.2 a1a2 c5c4:4.2 a2a1 c4c3:4.2 a1a2 b4b2:4.1
+coverage gap 2, reply Kd1 | 8/8/1Q6/8/8/8/8/K3k3 w - - 0 1 | b6b2:2.2 e1d1 b2c3:3.4
+coverage gap 2, reply Kf1 | 8/8/1Q6/8/8/8/8/K3k3 w - - 0 1 | b6b2:2.2 e1f1 b2d2:2.1
+text-gaps contradiction, fresh start | 8/k7/8/8/2Q5/8/8/K7 w - - 0 1 | c4b5:2.1
+companion longest defence start (both first moves permitted) | 8/8/8/8/8/7Q/2k5/K7 w - - 0 1 | h3h1:1.3

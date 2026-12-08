@@ -1,4 +1,4 @@
-"""Public phase/rule numbers and stable internal identifiers for all six methods.
+"""Public phase/rule numbers and stable internal identifiers for the three methods.
 
 Controllers keep their enum variants; older evidence keeps its original labels.
 Current readers can translate at their input boundary without changing their
@@ -25,41 +25,37 @@ MAPS = {
                  'FF7': '2.F5', 'FF7.2': '2.F5(1)', 'FF7.3': '2.F5(2)'},
     # Phase four (2026-11-14): one shrink rule 4.R1/4.F1 covers the controller's
     # FR1 and FR2 (FF1 and FF2); FR2/FF2 no longer appear as labels.
-    # Corner mating task (2026-11-17): every move selected under 1.1 or 2.1 is a
-    # named step of the task, C1.1-C1.3 and B1.1-B1.3; 1.1 and 2.1 themselves
-    # label no move.
-    'krk-quarter': {**series('C', 1, 4), 'B1': '2.1', 'B2': '2.2', 'B4': '2.3', **series('R', 3, 4),
+    # Rare corner start mate (2026-11-17, named so since 2026-11-29): every move
+    # selected under 1.1 or 2.1 is a named step of it, C1.1-C1.3 and B1.1-B1.3;
+    # 1.1 and 2.1 themselves label no move.
+    # Phase three (2026-11-29): the approach (R4) is rule 3.3 and the king
+    # waiting move (R3) is rule 3.4.
+    'krk-quarter': {**series('C', 1, 4), 'B1': '2.1', 'B2': '2.2', 'B4': '2.3', **series('R', 3, 2),
+                    'R4': '3.3', 'R3': '3.4',
                     'C1.1': '1.1(1)', 'C1.2': '1.1(2)', 'C1.3': '1.1(3)',
                     'B1.1': '2.1(1)', 'B1.2': '2.1(2)', 'B1.3': '2.1(3)',
-                    'R2.2': '3.2(2)',
+                    'R2.1': '3.2(1)', 'R2.2': '3.2(2)',
                     'FR1': '4.R1', 'FR3': '4.R2', 'FR4': '4.R3', 'FR5': '4.R4',
                     'FF1': '4.F1', 'FF3': '4.F2', 'FF4': '4.F3', 'FF5': '4.F4',
                     **series('MR', 5, 2, 'R'), **series('MF', 5, 2, 'F'),
-                    'MR2.2': '5.R2(2)', 'MF2.2': '5.F2(2)'},
-    'kqk-half': {**series('B', 1, 4),
-                 **series('FR', 2, 8, 'R'), **series('FF', 2, 8, 'F')},
-    'kqk-quarter': {**series('B', 1, 4), 'A1': '2.1', **series('R', 3, 2),
-                    'R5': '3.3', 'R5.2': '3.3(2)', 'R3': '3.4', 'R4': '3.5',
-                    **series('L', 4, 4), **series('M', 5, 2)},
+                    'MR2.1': '5.R2(1)', 'MR2.2': '5.R2(2)',
+                    'MF2.1': '5.F2(1)', 'MF2.2': '5.F2(2)'},
     # 2026-11-25: phase zero 0.1 (Z1) returned as the corner mate; phase two
     # has 2.1 (A1) and 2.2 (A2) in place of the one shrink rule.
-    'kqk-knight-follow': {'Z1': '0.1', **series('C', 1, 3), **series('A', 2, 2),
-                            **series('F', 3, 5), **series('M', 4, 2)},
-    'kqk-knight-push': {**series('C', 1, 3), 'A1': '2.1',
-                        **series('FR', 3, 5, 'R'), **series('FF', 3, 5, 'F'),
-                        **series('L', 4, 4), **series('M', 5, 2)},
+    # 2026-11-28: 1.2 Reach the edge, 1.3 and 1.4 for the corners (C2-C4);
+    # phase four is 4.1 Mate (M2) and the king's walk 4.2-4.4 (M1, M3, M4).
+    'kqk-knight-follow': {'Z1': '0.1', **series('C', 1, 4), **series('A', 2, 2),
+                            **series('F', 3, 5),
+                            'M2': '4.1', 'M1': '4.2', 'M3': '4.3', 'M4': '4.4'},
 }
 RUNTIME_FILES = {
     'src/krk/half.rs': 'krk-half', 'src/krk/quarter.rs': 'krk-quarter',
-    'src/kqk/half.rs': 'kqk-half', 'src/kqk/quarter.rs': 'kqk-quarter',
     'src/kqk/knight_follow.rs': 'kqk-knight-follow',
-    'src/kqk/knight_push.rs': 'kqk-knight-push',
 }
 ALIASES = {
     'half': 'krk-half', 'half-optimized': 'krk-half', 'krk-half-optimized': 'krk-half',
-    'quarter': 'krk-quarter', 'queen-half': 'kqk-half', 'queen-quarter': 'kqk-quarter',
-    'queen': 'kqk-knight-follow', 'queen-push': 'kqk-knight-push',
-    'knight-push': 'kqk-knight-push', 'knight-follow': 'kqk-knight-follow',
+    'quarter': 'krk-quarter',
+    'queen': 'kqk-knight-follow', 'knight-follow': 'kqk-knight-follow',
 }
 
 
@@ -78,7 +74,8 @@ def number(method, label):
 # Checkers written before the corner mating task's steps had public numbers
 # know its first move by the calling rule and its later moves as 'Quick'.
 TASK_STEPS = {'krk-quarter': {'C1.1': 'C1', 'B1.1': 'B1', 'C1.2': 'Quick', 'C1.3': 'Quick',
-                              'B1.2': 'Quick', 'B1.3': 'Quick'}}
+                              'B1.2': 'Quick', 'B1.3': 'Quick',
+                              'R2.1': 'R2', 'MR2.1': 'MR2', 'MF2.1': 'MF2'}}
 
 
 def legacy(method, label):

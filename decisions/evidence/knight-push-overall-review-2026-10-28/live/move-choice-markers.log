@@ -1,7 +1,0 @@
-half 241840 states; one-move rules: FF3, FF2, FF1, FF5, FR3, FR5, FR2, FR1, FR4, FF4, FR6, ZA1, FF6, ZB1
-half-optimized 241040 states; one-move rules: FF3, FF2, FF1, FF5, FF0, FR3, FR5, FR0, FR2, FR1, FR4, FF4, FR6, ZA1, FF6, ZB1
-quarter 177480 states; one-move rules: R3, R2, R1, FR5, FF5, FF2, FF4, MF1, MF2, FR2, FR4, MR1, MR2, FR3, FR1, FF3, FF1, R2.2
-queen 176756 states; one-move rules: F2, F3, M2, F1
-queen-half 202356 states; one-move rules: FF2, FF5, FR5, FR2, FR4, FF4, FR6, FF3, FF6, FR3
-queen-quarter 293464 states; one-move rules: M2, R1, L2, L1
-queen-push 213252 states; one-move rules: FF3, FR3, M2, FF1, FR1

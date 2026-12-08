@@ -45,24 +45,24 @@ private theorem replay_sound (moves : List String) (x : Ply) (h : replay x moves
     exact ⟨z, prepend (actual_step hy) path, hm⟩
 
 private def line : List String :=
-  ["c1h1", "b3c2", "h1b1", "c2d2", "b1b8", "d2c3", "a1a2", "c3c4",
-   "a2a3", "c4c5", "a3a4", "c5c6", "a4a5", "c6c7", "b8b1", "c7c6",
-   "b1b2", "c6c5", "b2c2", "c5d4", "a5b5", "d4d3", "c2c8", "d3d2",
-   "b5b4", "d2d3", "c8c7", "d3d2", "b4b3", "d2d3", "c7d7", "d3e4",
-   "b3c4", "e4e5", "d7d1", "e5e6", "c4c5", "e6e5", "d1e1", "e5f4",
-   "c5d5", "f4f3", "d5d4", "f3f2", "e1e8", "f2f3", "e8e7", "f3f2",
-   "d4d3", "f2f3", "e7f7", "f3g4", "d3e4", "g4g5", "f7f1", "g5g6",
-   "e4e5", "g6g5", "f1g1", "g5h4", "e5f5", "h4h3", "f5f4", "h3h2",
-   "g1g8", "h2h1", "f4f3", "h1h2", "g8g7", "h2h1", "f3f2", "h1h2",
-   "g7h7"]
+  ["c6c8", "b3b4", "c8c2", "b4b3", "c2h2", "b3c3", "a1b1", "c3d3",
+   "b1c1", "d3e3", "c1d1", "e3f3", "d1e1", "f3g4", "h2a2", "g4f3",
+   "a2b2", "f3e4", "b2b3", "e4d4", "e1e2", "d4c5", "b3h3", "c5d4",
+   "h3g3", "d4c4", "e2d2", "c4d5", "g3g4", "d5e5", "d2d3", "e5f6",
+   "g4a4", "f6g5", "d3e3", "g5f5", "a4b4", "f5e6", "b4b5", "e6d6",
+   "e3e4", "d6c7", "b5h5", "c7d6", "h5g5", "d6c6", "e4d4", "c6d7",
+   "g5g6", "d7e7", "d4d5", "e7f8", "g6a6", "f8g7", "d5e5", "g7f7",
+   "a6b6", "f7e8", "b6b7", "e8d8", "e5e6", "d8c8", "b7h7", "c8d8",
+   "h7g7", "d8c8", "e6d6", "c8b8", "d6c6", "b8a8", "c6b6", "a8b8",
+   "g7g8"]
 
-/-- Ka1/Rc1 against Kb3 has a permitted game mating on White's 37th move. -/
+/-- Ka1/Rc6 against Kb3 has a permitted game mating on White's 37th move. -/
 theorem krk_half_attains_37 :
-    wtmLegal ⟨0,17,2⟩ = true ∧
-    ∃ z, Path (2*37-1) (white ⟨⟨0,17,2⟩, .start⟩) z ∧ z.turn = .black ∧ isMate z.pos = true := by
+    wtmLegal ⟨0,17,42⟩ = true ∧
+    ∃ z, Path (2*37-1) (white ⟨⟨0,17,42⟩, .start⟩) z ∧ z.turn = .black ∧ isMate z.pos = true := by
   constructor
   · decide
-  · have h := replay_sound line (white ⟨⟨0,17,2⟩, .start⟩) (by decide +kernel)
+  · have h := replay_sound line (white ⟨⟨0,17,42⟩, .start⟩) (by decide +kernel)
     have length : line.length = 2*37-1 := by decide
     rwa [length] at h
 

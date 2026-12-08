@@ -15,7 +15,7 @@ the wording places it, and the next rule must belong to the branch it selects.
 The predicates are written from each document's definitions, not from the
 controllers. Inverting every condition must flag every conditional edge.
 
-`QUARTER`, `KNIGHT_FOLLOW`, `KRK_HALF` and `QUEEN_HALF` give each continuation's
+`QUARTER`, `KNIGHT_FOLLOW` and `KRK_HALF` give each continuation's
 meaning as a set of allowed next rules. They are hand-written, so they are
 checked against the documents themselves: `TEXT` records every rule's
 continuation word for word, and the run fails if a document's rule has a
@@ -140,12 +140,6 @@ def queen_cage(k, q, b):
     return king_outside(k, q, b) and (not adjacent(q, b) or adjacent(q, k))
 
 
-def queen_one_line(k, q, b):
-    """A valid quarter cage whose squares lie on exactly two ranks or files."""
-    width, height, _ = beyond(q, b)
-    return geometric_valid_cage(k, q, b) and 1 in (width, height)
-
-
 def valid_cage(k, q, b):
     width, height, _ = beyond(q, b)
     return queen_cage(k, q, b) and width * height > 2
@@ -180,19 +174,6 @@ def knight_follow_final(k, q, b):
 
 def queen_knight_distance(k, q, b):
     return sorted((abs(q % 8 - b % 8), abs(q // 8 - b // 8))) == [1, 2]
-
-
-def queen_half_cage(k, q, b):
-    """A queen rank or file cage: the queen's line strictly separates the kings,
-    unless Black is in a corner with the queen at knight distance."""
-    return not corner_knight(k, q, b) and any(
-        min(kc, bc) < qc < max(kc, bc)
-        for kc, qc, bc in ((k // 8, q // 8, b // 8), (k % 8, q % 8, b % 8))
-    )
-
-
-def corner_knight(k, q, b):
-    return b in (0, 7, 56, 63) and sorted((abs(q % 8 - b % 8), abs(q // 8 - b // 8))) == [1, 2]
 
 
 def corner_target_reached(k, q, b):
@@ -262,46 +243,6 @@ KNIGHT_FOLLOW_LEGACY = {
     "F5": KF,
     "M1": KM,
 }
-def knight_push_final(k, q, b):
-    """Knight Push final cage: a valid quarter cage with the queen on a cage
-    lock square of its corner."""
-    if not geometric_valid_cage(k, q, b):
-        return False
-    _, _, (cf, cr) = beyond(q, b)
-    df, dr = (1 if cf == 0 else -1), (1 if cr == 0 else -1)
-    at = lambda f, r: (cf + df * f) + 8 * (cr + dr * r)
-    return q in (at(3, 1), at(1, 3))
-
-# KQK knight push: five phases; phase three keeps the chosen rank or file play.
-KPC = rules("C1", "C2", "C3")
-KPA = rules("A1")
-KPR = rules("FR1", "FR2", "FR3", "FR4", "FR5")
-KPFF = rules("FF1", "FF2", "FF3", "FF4", "FF5")
-KPL = rules("L1", "L2", "L3", "L4")
-KPM = rules("M1", "M2")
-KNIGHT_PUSH = {
-    # Phase four (or five) if one-line cage; otherwise phase two, or phase
-    # three when phase two's entry fails.
-    "C1": Branch(queen_one_line, "black", KPL | KPM, KPA | KPR | KPFF),
-    "C2": Branch(king_outside, "black", KPA | KPR | KPFF | KPL | KPM, KPC),
-    "C3": KPC,
-    "A1": KPR | KPFF | KPL | KPM,
-    "FR1": Branch(knight_push_final, "white", KPM, Branch(queen_one_line, "black", KPL, KPR)),
-    "FR2": Branch(knight_push_final, "black", KPM, KPL),  # 5.1 if final; otherwise 4.1
-    "FR3": KPR,
-    "FR4": KPR,
-    "FR5": KPR,
-    "FF1": Branch(knight_push_final, "white", KPM, Branch(queen_one_line, "black", KPL, KPFF)),
-    "FF2": Branch(knight_push_final, "black", KPM, KPL),  # 5.1 if final; otherwise 4.1
-    "FF3": KPFF,
-    "FF4": KPFF,
-    "FF5": KPFF,
-    "L1": KPM,
-    "L2": KPL,
-    "L3": KPL,
-    "L4": KPL,
-    "M1": KPM,
-}
 # Before 2026-10-27, K2 continued with K1 even when Black's reply put the
 # queen at knight distance.
 KNIGHT_FOLLOW_PREVIOUS = dict(
@@ -319,17 +260,26 @@ for removed in ("K1", "K2", "K3"):
 # queen at knight distance and otherwise continues with 2.1. Phase zero's 0.1
 # (Z1) ends play.
 KA = rules("A1", "A2")
-KNIGHT_FOLLOW.update(C1=KA | KF | KM,
-                       C2=Branch(king_outside,"black",KA | KF | KM,KC),
-                       A1=KF | KM,
-                       A2=Branch(queen_knight_distance, "black", KF | KM, KA))
+# Since 2026-11-28 phase one has 1.2 Reach the edge (C2), 1.3 Go to a corner
+# (C3) and 1.4 Go to another corner (C4); phase four is 4.1 Mate (M2) and the
+# king's walk 4.2 to 4.4 (M1, M3, M4), each continuing with 4.1.
+KC4 = rules("C1", "C2", "C3", "C4")
+KM4 = rules("M2", "M1", "M3", "M4")
+KNIGHT_FOLLOW.update(C1=KA | KF | KM4,
+                       C2=Branch(king_outside,"black",KA | KF | KM4,KC4),
+                       C3=KC4, C4=KC4,
+                       A1=KF | KM4,
+                       A2=Branch(queen_knight_distance, "black", KF | KM4, KA),
+                       F1=KM4,
+                       F4=Branch(knight_follow_final, "white", KM4, KF),
+                       M1=KM4, M3=KM4, M4=KM4)
 # On 2026-11-01 Follow was split into 3.4 Restore (F4) and 3.5 Follow (F5);
 # the waiting move became 3.6 (F6). On 2026-11-24 the two were merged again:
 # 3.4 Follow (F4) and 3.5 King waiting move (F5), as in the table above.
 # The negative control drops 2.2's condition and always continues with 2.1.
 KNIGHT_FOLLOW_ALWAYS_CONTINUE_CONTROL = dict(KNIGHT_FOLLOW, A2=KA)
 
-# Half-board methods: B1-B3, then FR/FF play with a held axis.
+# Half-board method: B1-B3, then FR/FF play with a held axis.
 HB = rules("B1", "B2", "B3")
 FR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6", "FR7")
 FF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6", "FF7")
@@ -359,42 +309,6 @@ KRK_HALF.update({
                   "black", FF, {"FF7.2"}),
     "FR7.2": {"FR7.3"}, "FF7.2": {"FF7.3"},
 })
-# The queen half-board uses consecutive rule numbers in both directions.
-# On 2026-11-01 check push became FR5/FF5; on 2026-11-02 the queen move to
-# knight distance became FR6/FF6, king approach FR7/FF7 and the wait FR8/FF8.
-QFR = rules("FR1", "FR2", "FR3", "FR4", "FR5", "FR6", "FR7", "FR8")
-QFF = rules("FF1", "FF2", "FF3", "FF4", "FF5", "FF6", "FF7", "FF8")
-QHB = HB | {"B4"}
-QUEEN_HALF = half(Branch(queen_half_cage, "black", QFR | QFF, QHB), QFR, QFF, hb=QHB)
-# Keep the former B2 continuation as the negative control. The B1
-# continuation remains current, so this probe isolates the historical B2 gap.
-QUEEN_HALF_PREVIOUS = dict(QUEEN_HALF, B2=QHB)
-
-# KQK quarter-board development draft.
-QQB = rules("B1", "B2", "B3", "B4")
-QQR = rules("R1", "R2", "R5", "R3", "R4")
-QQL = rules("L1", "L2", "L3", "L4")
-QQM = rules("M1", "M2")
-QUEEN_QUARTER = {
-    # Phase four (or five) if one-line cage; otherwise phase two, or phase three
-    # when phase two's entry fails (phase three's entry then holds).
-    "B1": Branch(queen_one_line, "black", QQL | QQM, rules("A1") | QQR),
-    "B2": Branch(king_outside, "black", rules("A1") | QQR | QQL | QQM, QQB),
-    "B3": QQB,
-    "B4": QQB,
-    "A1": QQR | QQL | QQM,  # proceed to phase three
-    "R1": Branch(queen_final_cage, "black", QQM, QQL),  # M1 if final; otherwise L1
-    "R2": QQR,
-    "R5": rules("R5.2"),
-    "R5.2": Branch(queen_one_line, "white", QQL | QQM, QQR),
-    "R3": QQR,
-    "R4": QQR,
-    "L1": QQM,
-    "L2": QQL,
-    "L3": QQL,
-    "L4": QQL,
-    "M1": QQM,
-}
 
 
 class Ends:
@@ -405,19 +319,24 @@ class Ends:
 
 
 AFTER = "Then after any Black move, "
+# One sentence after a phase's rule list that gives the continuation of every
+# king move in that list (KQK knight follow, phase four).
+SHARED_KING_CONTINUATION = "After each king move and Black's reply, continue with "
 TEXT = {
     "KRK quarter-board": {
-        "C1": Ends("perform the corner mating task", single_move=False),
+        "C1": Ends("perform the rare corner start mate", single_move=False),
         "C2": AFTER + "proceed to phase three.",
         "C3": AFTER + "proceed to phase two.",
         "C4": AFTER + "continue with C1.",
-        "B1": Ends("perform the corner mating task", single_move=False),
+        "B1": Ends("perform the rare corner start mate", single_move=False),
         "B2": AFTER + "proceed to phase three.",
                 "B4": "Then after Black's move, if there is a valid quarter cage, proceed to phase three. Otherwise, continue with B1.",
-        "R1": "Then if after White's move there is a one-rank quarter cage or a one-file quarter cage, after any Black move, proceed to phase four. Otherwise, after any Black move, continue with R1.",
-        "R2": "If after the rook move there is a one-rank quarter cage or a one-file quarter cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
-        "R3": AFTER + "continue with R1.",
+        # "If so": immediately after moving the rook, there is a one-line quarter cage.
+        "R1": "If so, proceed to phase four after Black's reply. Otherwise, continue with R1 after Black's reply.",
+        "R2": "If so, proceed to phase four after Black's reply. Otherwise, continue with R1 after Black's reply.",
+        # Document order since 2026-11-29: 3.3 Approach (R4), 3.4 King waiting move (R3).
         "R4": AFTER + "continue with R1.",
+        "R3": AFTER + "continue with R1.",
         "FR1": AFTER + "continue with FR1.",
         "FR3": AFTER + "continue with MR1.",
         "FR4": AFTER + "continue with FR1.",
@@ -454,101 +373,34 @@ TEXT = {
     "KQK knight follow": {
         "Z1": Ends("This is mate."),
         "C1": AFTER + "proceed to phase two.",
-        "C2": "Then after Black's move, if there is a valid quarter cage, proceed to phase two. Otherwise, continue with C1.",
+        "C2": "After any Black reply, proceed to phase two if there is a valid quarter cage. Otherwise, continue with C1.",
         "C3": AFTER + "continue with C1.",
+        "C4": AFTER + "continue with C1.",
         "A1": AFTER + "proceed to phase three.",
-        "A2": "Then after any Black move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with A1.",
-        "F1": AFTER + "continue with M1.",
+        "A2": "After any Black move, if the queen is at knight distance, proceed to phase three. Otherwise, continue with A1.",
+        "F1": AFTER + "continue with M2.",
         "F2": AFTER + "continue with F1.",
         "F3": AFTER + "continue with F1.",
-        "F4": "Then if after White's move there is a target cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with F1.",
+        # "If so": immediately after moving the queen, there is a target cage.
+        "F4": "If so, continue with M2 after Black's reply. Otherwise, continue with F1 after Black's reply.",
         "F5": AFTER + "continue with F1.",
-        "M1": AFTER + "continue with M1.",
-        "M2": Ends("Move the queen to the mating square."),
+        # Phase four in document order: 4.1 Mate is M2; the king moves 4.2,
+        # 4.3 and 4.4 (M1, M3, M4) share the sentence after the list.
+        "M2": Ends("This is mate."),
+        "M1": SHARED_KING_CONTINUATION + "M2.",
+        "M3": SHARED_KING_CONTINUATION + "M2.",
+        "M4": SHARED_KING_CONTINUATION + "M2.",
     },
-    "KQK half-board": {
-        "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase two.",
-        "B2": "Then after Black's move, if there is a valid half cage, proceed to phase two. Otherwise, continue with B1.",
-        "B3": AFTER + "continue with B1.",
-        "B4": AFTER + "continue with B1.",
-        "FR1": AFTER + "continue with FR1.",
-        "FR2": AFTER + "continue with FR1.",
-        "FR3": AFTER + "continue with FR1.",
-        "FR4": "If the check is on another rank, then after any Black move, continue with FR1.",
-        "FR5": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FR1.",
-        "FR6": AFTER + "continue with FR1.",
-        "FR7": AFTER + "continue with FR1.",
-        "FR8": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FR1.",
-        "FF1": AFTER + "continue with FF1.",
-        "FF2": AFTER + "continue with FF1.",
-        "FF3": AFTER + "continue with FF1.",
-        "FF4": "If the check is on another file, then after any Black move, continue with FF1.",
-        "FF5": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FF1.",
-        "FF6": AFTER + "continue with FF1.",
-        "FF7": AFTER + "continue with FF1.",
-        "FF8": "Then if this move produces mate, we are finished. Otherwise, after any Black move, continue with FF1.",
-    },
-    'KQK knight push': {
-        "C1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase four if there is a one-line quarter cage; otherwise proceed to phase two.",
-        "C2": "Then after Black's move, if there is a valid quarter cage, proceed to phase two. Otherwise, continue with C1.",
-        "C3": AFTER + "continue with C1.",
-        "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
-        "FR1": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with L1 if there is a one-line quarter cage; otherwise continue with FR1.",
-        "FR2": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
-        "FR3": AFTER + "continue with FR1.",
-        "FR4": AFTER + "continue with FR1.",
-        "FR5": AFTER + "continue with FR1.",
-        "FF1": "Then if after White's move there is a final cage, after any Black move, continue with M1. Otherwise, after any Black move, continue with L1 if there is a one-line quarter cage; otherwise continue with FF1.",
-        "FF2": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
-        "FF3": AFTER + "continue with FF1.",
-        "FF4": AFTER + "continue with FF1.",
-        "FF5": AFTER + "continue with FF1.",
-        "L1": AFTER + "continue with M1.",
-        "L2": AFTER + "continue with L1.",
-        "L3": AFTER + "continue with L1.",
-        "L4": AFTER + "continue with L1.",
-        "M1": AFTER + "continue with M1.",
-        "M2": Ends("Move the queen to the mating square."),
-    },
-}
-TEXT["KQK quarter-board"] = {
-    "B1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase four if there is a one-line quarter cage; otherwise proceed to phase two.",
-    "B2": "Then after Black's move, if there is a valid quarter cage, proceed to phase two. Otherwise, continue with B1.",
-    "B3": "Then after any Black move, continue with B1.",
-    "B4": "Then after any Black move, continue with B1.",
-    "A1": "Then if this move produces mate, we are finished. Otherwise, after any Black move, proceed to phase three.",
-    "R1": "Then after any Black move, continue with M1 if there is a final cage; otherwise continue with L1.",
-    "R2": "Then after any Black move, continue with R1.",
-    "R5": "If after the queen move there is a one-line quarter cage, then after Black's reply proceed to phase four. Otherwise, after Black's reply continue with R1.",
-    "R3": "Then after any Black move, continue with R1.",
-    "R4": "Then after any Black move, continue with R1.",
-    "L1": "Then after any Black move, continue with M1.",
-    "L2": "Then after any Black move, continue with L1.",
-    "L3": "Then after any Black move, continue with L1.",
-    "L4": "Then after any Black move, continue with L1.",
-    "M1": "Then after any Black move, continue with M1.",
-    "M2": Ends("This is mate."),
 }
 for direction, line in (("R", "rank"), ("F", "file")):
-    parent = "F" + direction + "7"
-    other = "file" if line == "rank" else "rank"
-    # The continuation is followed by the manoeuvre's two numbered moves.
-    TEXT["KRK half-board"].update({
-        parent: ("Then after Black's reply, if we still have a "
-                 + line + " cage, continue with F" + direction
-                 + "1. Otherwise continue with this two-move manoeuvre: "
-                 "1. **Rook waiting move.** Move the rook along its " + line + " to the edge " + other
-                 + " farthest from Black's king's " + other + ". If it is already on that " + other
-                 + ", move it one square inward instead. 2. **" + other.capitalize() + " mate.** After Black's reply, move the rook "
-                 "along its " + line + " onto Black's king's " + other + ": mate."),
-    })
+    # The trap mate's two moves stand in their own section since 2026-11-30.
+    TEXT["KRK half-board"]["F" + direction + "7"] = (
+        "Then after Black's reply, if we still have a " + line + " cage, continue with F"
+        + direction + f"1. Otherwise perform the trap mate in {line} play.")
 DOCS = {
     "KRK quarter-board": "krk-quarter-board-method.md",
     "KRK half-board": "krk-half-board-method.md",
     "KQK knight follow": "kqk-knight-follow-method.md",
-    "KQK half-board": "kqk-half-board-method.md",
-    "KQK quarter-board": "kqk-quarter-board-method.md",
-    'KQK knight push': "kqk-knight-push-method.md",
 }
 # Rules whose meaning the label check cannot test: they never label a graph
 # edge: they start a task
@@ -557,14 +409,10 @@ UNLABELLED = {
     "KRK quarter-board": {"C1", "B1"},
     "KRK half-board": set(),
     "KQK knight follow": set(),
-    "KQK half-board": set(),
-    "KQK quarter-board": set(),
-    'KQK knight push': set(),
 }
 # A numbered manoeuvre step belongs to its parent instruction, not another rule.
 STEP_PARENTS = {"KRK quarter-board": {"R2.2": "R2", "MR2.2": "MR2", "MF2.2": "MF2"},
-                "KRK half-board": {"FR7.2": "FR7", "FF7.2": "FF7"},
-                "KQK quarter-board": {"R5.2": "R5"}}
+                "KRK half-board": {"FR7.2": "FR7", "FF7.2": "FF7"}}
 # Moves of a manoeuvre whose rule ends play: they continue within the manoeuvre.
 MANOEUVRE_MOVES = {"KRK half-board": {"Z1.1", "Z1.2", "Z2.1", "Z2.2"}}
 # KRK half-board FR4 as it read before c3935ad, with no continuation. The text
@@ -582,6 +430,7 @@ def rule_bullets(markdown):
     """Rule label -> whitespace-normalised body, from the instructions only."""
     import re
     markdown = legacy_document(markdown)
+    markdown = re.sub(r"\[([^\]]+)\]\(#[a-z0-9-]+\)", r"\1", markdown)
     instructions = re.split(r"^##+ Explanations", markdown, flags=re.M)[0]
     # Uniqueness markers are explanatory typography, not continuation text.
     instructions = instructions.replace(r"\*", "")
@@ -592,6 +441,19 @@ def rule_bullets(markdown):
     found = re.findall(r"^- \*\*([A-Z]+\d+)\b[^*]*\*\*(.*?)(?=^- \*\*|^#|^\*\*(?:For|Otherwise)\b|^(?:\*\*)?Note:|\Z)",
                        instructions, re.S | re.M)
     bodies = {rule: " ".join(body.split()) for rule, body in found}
+    # A sentence after the list that continues every king move of the list:
+    # it follows the last rule and also belongs to the earlier king-move rules
+    # with the same phase prefix that state no continuation of their own.
+    shared = re.compile(re.escape(SHARED_KING_CONTINUATION) + r"[A-Z]+\d+\.$")
+    for last, body in list(bodies.items()):
+        match = shared.search(body)
+        if not match:
+            continue
+        prefix = last.rstrip("0123456789")
+        for rule, other in bodies.items():
+            if (rule != last and rule.rstrip("0123456789") == prefix
+                    and "move our king" in other and continuation(other) is None):
+                bodies[rule] = other + " " + match[0]
     # Manoeuvres stay inside their rule's body: KRK half-board 0.1/0.2 and the
     # two moves after the 2.R5/2.F5 check, like the quarter-board manoeuvres.
     return bodies
@@ -658,6 +520,8 @@ def mirrored(text):
     """Rank wording as file wording: FR<->FF, MR<->MF, edge lines swapped."""
     import re
     pairs = [("rank 1 or rank 8", "the a-file or h-file"), ("files a--d", "ranks 1--4"),
+             # 2.R5/2.F5 name the edge lines Black's king must be off.
+             ("king is not on rank 1 or rank 8", "king is not on file a or file h"),
              ("files e--h", "ranks 5--8"), ("file h", "rank 8"), ("file a", "rank 1"),
              ("file c", "rank 3"), ("file f", "rank 6"),
              ("file a or b", "rank 1 or 2"), ("file g or h", "rank 7 or 8"),
@@ -739,28 +603,23 @@ METHODS = [
     ("KRK quarter-board", "krk_daniel", "--quarter", QUARTER, QUARTER_PREVIOUS),
     ("KRK half-board", "krk_daniel", "--half", KRK_HALF, KRK_HALF),
     ("KQK knight follow", "kqk_daniel", "--knight-follow", KNIGHT_FOLLOW, KNIGHT_FOLLOW_ALWAYS_CONTINUE_CONTROL),
-    ("KQK knight push", "kqk_daniel", "--knight-push", KNIGHT_PUSH, KNIGHT_PUSH),
-    ("KQK half-board", "kqk_daniel", "--half", QUEEN_HALF, QUEEN_HALF_PREVIOUS),
-    ("KQK quarter-board", "kqk_daniel", "--quarter", QUEEN_QUARTER, QUEEN_QUARTER),
 ]
 
 # Gaps the previous wording must show on the CURRENT graphs, per method.
 # Removing B3 on 2026-11-16 exposes additional B4 exits, including one-line cages;
 # the deliberately wrong B4 -> B1 control must reject all 1,920 of those exits.
 EXPECTED_PREVIOUS = {
-    "KQK knight push": {},
     "KRK quarter-board": {"B4 -> R1": 1600, "B4 -> FR1": 160, "B4 -> FF1": 160, "FR3 -> MR1": 4, "FR3 -> MR2": 4,
                           "FF3 -> MF1": 4, "FF3 -> MF2": 4},
     "KRK half-board": {},
     # Synthetic wrong-continuation control since 2026-11-25: 2.2 (A2) without
     # its condition, always continuing with 2.1. It must flag the 13,280 exits
     # where Black's reply leaves the queen at knight distance: 6,808 to Follow,
-    # 256 to an inversion and 6,216 to phase four.
+    # 256 to an inversion and 6,216 to phase four (32 to 4.1 Mate, 1,072 to
+    # 4.2, 48 to 4.3 and 5,064 to 4.4).
     "KQK knight follow": {"A2 -> F2": 128, "A2 -> F3": 128, "A2 -> F4": 6808,
-                            "A2 -> M1": 6184, "A2 -> M2": 32},
-    "KQK half-board": {"B2 -> FF6": 64, "B2 -> FF7": 48, "B2 -> FF8": 16,
-                       "B2 -> FR6": 64, "B2 -> FR7": 48, "B2 -> FR8": 16},
-    "KQK quarter-board": {},
+                            "A2 -> M1": 1072, "A2 -> M2": 32, "A2 -> M3": 48,
+                            "A2 -> M4": 5064},
 }
 
 
@@ -775,7 +634,7 @@ def run(binary, *args):
             linux = "/mnt/" + str(path)[0].lower() + "/" + str(path)[3:].replace("\\", "/")
             command = ["wsl", "-d", "Ubuntu", "--", linux, *args]
     output = subprocess.run(command, check=True, capture_output=True, text=True).stdout
-    method = ("krk-half" if "--half" in args else "krk-quarter") if "krk" in binary.name else ("kqk-half" if "--half" in args else "kqk-quarter" if "--quarter" in args else "kqk-knight-push" if "--knight-push" in args else "kqk-knight-follow")
+    method = ("krk-half" if "--half" in args else "krk-quarter") if "krk" in binary.name else "kqk-knight-follow"
     return legacy_text(output, method)
 
 
@@ -883,9 +742,9 @@ def conditional_edges(table, checked):
 
 def maneuver_problems(name, fens, edges):
     """R2 selects a king move; its mandatory second step is a guarded restoration."""
-    if name not in ("KRK quarter-board", "KQK quarter-board"):
+    if name != "KRK quarter-board":
         return {}, {}
-    king_rule, restore_rule = ("R2", "R2.2") if name == "KRK quarter-board" else ("R5", "R5.2")
+    king_rule, restore_rule = "R2", "R2.2"
     errors, checked, rook_choices = Counter(), Counter(), defaultdict(set)
     for node, white, black, target, label in edges:
         if label not in (king_rule, restore_rule):
@@ -904,14 +763,11 @@ def maneuver_problems(name, fens, edges):
                 errors["R2.2 must move the rook"] += 1
             if not adjacent(moved[0], moved[1]) or not quarter_cage(*moved):
                 errors["R2.2 must restore a cage on a guarded square"] += 1
-            if name == "KQK quarter-board" and (moved[1] % 8 != before[1] % 8 and moved[1] // 8 != before[1] // 8):
-                errors["queen restoration must follow a rank or file"] += 1
     if any(len(choices) != 1 for choices in rook_choices.values()):
         errors["R2.2 restoration is not unique"] += 1
-    if name == "KRK quarter-board":
-        wait_errors, wait_checked = wait_and_mate_problems(fens, edges)
-        errors.update(wait_errors)
-        checked.update(wait_checked)
+    wait_errors, wait_checked = wait_and_mate_problems(fens, edges)
+    errors.update(wait_errors)
+    checked.update(wait_checked)
     return dict(errors), dict(checked)
 
 
@@ -953,32 +809,42 @@ def wait_and_mate_problems(fens, edges):
 
 
 def maneuver_text_problems(name, markdown):
-    if name == "KQK quarter-board":
-        required = ("perform this two-move manoeuvre: 1. Move our king to the queen shrink target. "
-                    "2. After Black's reply, identify the corner on Black's side of both the "
-                    "queen's rank and file. Move the queen along its rank or file to a square "
-                    "guarded by our king that restores the valid quarter cage at that corner.")
-        return [] if required in rule_bullets(markdown).get("R5", "") else ["R5: two-move manoeuvre steps differ"]
     if name == "KRK half-board":
         # Phase zero as two three-move manoeuvres (Daniel, 2026-11-14). 0.2 is
         # 0.1 with rank and file swapped and without the condition.
-        rank = ("If the kings share a rank, perform this three-move manoeuvre: "
-                "1. **Prepare rook waiting move.** Move the rook along its file one square further from the kings' rank. "
+        # Step 1 names the rook's destination line since 2026-11-30; the
+        # mating move names Black's king's line only.
+        rank = ("Perform this three-move manoeuvre: "
+                "1. **Prepare rook waiting move.** Move the rook to rank 3 if the kings are on rank 1, "
+                "or to rank 6 if the kings are on rank 8. "
                 "2. **Rook waiting move.** After Black's reply, move the rook one square along its rank farther "
                 "from Black's king's file. If that would leave the board, move it one "
                 "square the other way instead. 3. **File mate.** After Black's reply, move the rook "
-                "along its rank onto Black's king's file: mate.")
+                "onto Black's king's file: mate.")
         # 0.1, kings sharing a file: the rook mates on Black's king's rank.
-        file = mirrored(rank)
-        rank = rank.replace("If the kings share a rank, perform", "Perform")
+        file = "If the kings share a file, perform" + mirrored(rank)[len("Perform"):]
         bodies = rule_bullets(markdown)
-        return [f"{rule}: three-move manoeuvre steps differ"
-                for rule, required in (("Z1", rank), ("Z2", file)) if bodies.get(rule, "") != required]
+        problems = [f"{rule}: three-move manoeuvre steps differ"
+                    for rule, required in (("Z1", rank), ("Z2", file)) if bodies.get(rule, "") != required]
+        # The trap mate after 2.R5/2.F5, in its own section after phase two.
+        import re
+        play = ("Perform this two-move manoeuvre: "
+                "1. **Rook waiting move.** Move the rook to the edge file farthest from Black's king's file. "
+                "If it is already on that file, move it one square inward instead. "
+                "2. **File mate.** After Black's reply, move the rook onto Black's king's file: mate.")
+        legacy = legacy_document(markdown, "krk-half")
+        for axis, parent, required in (("rank", "FR7", play), ("file", "FF7", mirrored(play))):
+            heading = f"### Trap mate in {axis} play ({parent})"
+            section = re.search(r"^" + re.escape(heading) + r"\n(.*?)(?=^#|\Z)", legacy, re.S | re.M)
+            trap = " ".join(section[1].replace(" *\n", "\n").split()) if section else ""
+            if trap != required:
+                problems.append(f"trap mate in {axis} play: two-move manoeuvre steps differ")
+        return problems
     if name != "KRK quarter-board":
         return []
     # Rook step worded from the king's line and Black's side (Daniel, 2026-11-14),
     # replacing the corner lookup of 2026-10-26; still read from the current board.
-    required = ("perform this two-move manoeuvre: 1. **King to shrink target.** Move our king to the king shrink target. "
+    required = ("perform this two-move manoeuvre: 1. **King to shrink target.** Move our king to that king shrink target. "
                 "2. **Shrink with rook.** After Black's reply, if our king is on the rook's rank, move the rook "
                 "one square along its file towards Black's king's rank. Otherwise move "
                 "the rook one square along its rank towards Black's king's file.")
@@ -987,7 +853,7 @@ def maneuver_text_problems(name, markdown):
     for rule, along, edge in (("MR2", "file", "rank"), ("MF2", "rank", "file")):
         required = (f"Perform this two-move manoeuvre: 1. **Rook waiting move.** Move the rook one square along its {along} "
                     f"to the square guarded by our king. 2. **{edge.capitalize()} mate.** After Black's reply, move the rook "
-                    f"along its {along} onto Black's king's {edge}. That is mate.")
+                    f"onto Black's king's {edge}. That is mate.")
         if rule_bullets(markdown).get(rule, "") != required:
             problems.append(f"{rule}: two-move manoeuvre steps differ")
     return problems
@@ -1092,22 +958,15 @@ def main():
     drift_problems = [p for p in symmetry_problems(drifted) if p.startswith("FR4/FF4")]
     result["drifted_fr4_ff4_control"] = drift_problems
     print(f"drifted FR4/FF4 control: {'detected' if drift_problems else 'NOT DETECTED'}")
-    # Whole bodies: FF4 as it read before 497726e (no mate sentence, FF1),
-    # and queen half-board FF4's "file a or file h" before this check
-    # (the straight check, FF5 before the 55bb4d3 renumbering).
+    # Whole bodies: FF4 as it read before 497726e (no mate sentence, FF1).
     drifted_ff4 = re.sub(
         r"^- \*\*FF4 Check(?: in king opposition)?\.\*\*.*?(?=^- \*\*)",
         "- **FF4 Check.** If the kings stand in opposition, move the rook along its\n"
         "  rank onto the black king's file to check - Then after any Black move,\n"
         "  continue with FF1.\n", markdown, count=1, flags=re.S | re.M)
     assert drifted_ff4 != markdown, "FF4 control did not find the current FF4"
-    queen = legacy_document((ROOT / "docs" / "methods" / DOCS["KQK half-board"]).read_text(), "kqk-half")
-    old_ff5 = re.sub(r"A check on the a-file\s+or h-file is mate\.",
-                     "A check on file a or file h is mate.", queen, count=1)
-    assert old_ff5 != queen, "FF4 control did not find the current wording"
     body_controls = {
         "KRK half-board FF4": "FR4/FF4" in body_symmetry_problems("KRK half-board", drifted_ff4)[0],
-        "KQK half-board FF4": "FR4/FF4" in body_symmetry_problems("KQK half-board", old_ff5)[0],
     }
     result["body_symmetry_controls"] = body_controls
     print(f"body symmetry controls: {body_controls}")

@@ -1,0 +1,24 @@
+[Event "Half-board: 1.4 with two safe corners"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/8/8/1k6/8/2K5/R7 w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "4"]
+[RulesCovered "1.1 1.4 2.F4 2.F6"]
+
+1. Rh1
+{ [%rule 1.4] [%phase 1] No rook move makes a half cage: a3 would make a rank cage, but Black's king attacks it and our king does not guard it. The rook is already on the edge and in a corner. It can reach two other corners, a8 and h1, and Black's king attacks neither. Either may be played. Then resume at 1.1. }
+1... Ka3 2. Rb1
+{ [%rule 1.1] [%phase 1] The rook now makes a file cage of depth two on a square that Black's king does not attack. After any Black reply, only a file cage exists. Use file play for the rest of the game. }
+2... Ka4 3. Kc3
+{ [%rule 2.F6] [%phase 2] Enter phase two and select file play. Black's king is on the file next to the rook's file. The king approach square is c5. Our king shares its file and steps along it. }
+3... Ka3 4. Ra1#
+{ [%rule 2.F4] [%phase 2] The kings are in opposition on rank 3. Move the rook onto Black's file. The check is on the a-file: mate. }
+1-0

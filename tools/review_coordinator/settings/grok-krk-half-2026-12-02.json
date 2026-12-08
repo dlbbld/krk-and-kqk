@@ -1,0 +1,28 @@
+{
+  "review": "Grok's review of KRK half-board, 2026-12-02",
+  "root": "/Users/claudecode/review-krk-half-2026-12-02",
+  "method": "krk-half",
+  "piece": "R",
+  "workspace": "/Users/reviewer/gate-2026-12-02/grok/krk-half",
+  "run_folder": "/Users/reviewer/coordinator-2026-12-02/krk-half",
+  "packet": "/Users/claudecode/review-krk-half-2026-12-02/packets/krk-half",
+  "programs": "/Users/claudecode/review-krk-half-2026-12-02/programs",
+  "program_sha256": {
+    "review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+    "high_level_review_compare.py": "674763c52d649d6779b4892af435787fa647e34c36d8991b4270ef33b4d0679e"
+  },
+  "graph": "/Users/claudecode/review-krk-half-2026-12-02/preflight/krk-half-graph.tsv",
+  "graph_sha256": "d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2",
+  "graph_method": "KRK half-board",
+  "source_identity": "443117dacc17f82e",
+  "cli": "/opt/homebrew/bin/grok",
+  "proxy_port": 18443,
+  "proxy_allow": [
+    "x.ai",
+    "grok.com"
+  ],
+  "expected_refusals": [
+    "api.mixpanel.com"
+  ]
+}

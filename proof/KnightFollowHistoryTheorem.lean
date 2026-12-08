@@ -1,7 +1,7 @@
 import KnightFollowHistoryCertificate
 
-/-! No Knight Follow game reaches the same position three times (experiment,
-not project evidence). The argument is that of `HistoryTheorem.lean`. -/
+/-! No Knight Follow game reaches the same position three times.
+The argument is that of `HistoryTheorem.lean`. -/
 namespace Kqk.KnightFollow
 
 private def Good (c : Cert) (x : Ply) : Prop :=

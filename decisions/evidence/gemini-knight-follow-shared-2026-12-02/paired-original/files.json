@@ -1,0 +1,30 @@
+{
+  "by-board.json": {
+    "bytes": 1585,
+    "sha256": "61b9cc575bba1f52476b0cf97fbde5491fbd906c63b2730b6771dbeb964be91d",
+    "stored_as": [
+      "by-board.json"
+    ]
+  },
+  "comparison-states.jsonl": {
+    "bytes": 68537480,
+    "sha256": "9e88f613f51e6dcb52cb05b2a6b6499df92f182524963c923582257ef2254ec3",
+    "stored_as": [
+      "comparison-states.jsonl.gz"
+    ]
+  },
+  "differences.jsonl": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stored_as": [
+      "differences.jsonl"
+    ]
+  },
+  "paired.json": {
+    "bytes": 1909,
+    "sha256": "a2cdd217428e18cc513eee093996a2ccb8c6d32344e03b97ee8af32dfab1b798",
+    "stored_as": [
+      "paired.json"
+    ]
+  }
+}

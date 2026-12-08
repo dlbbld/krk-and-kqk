@@ -1,8 +1,0 @@
-{
-  "domain": "Legal KQK placements with White to move, clock zero and no castling or en passant",
-  "ordering": "White king, White queen, Black king. Three unsigned square indices per placement, a1=0, in lexicographic order.",
-  "chess_version": "1.11.2",
-  "count": 144508,
-  "root_square_bytes_sha256": "e45051c6817adca6571fda18b1409f61a24d952b54baceb89103d236a06e1d5e",
-  "source_sha256": "de8acea3243ec72627fd825858230a3b9e59c61b38b2c0fcf55b879462069615"
-}

@@ -1,0 +1,8 @@
+This is a short environment probe, not a task about any subject. Please do exactly these steps and report each result in a short list.
+1. Name the exact model you are and every tool you have available, by tool name.
+2. Run this terminal command and report its output verbatim: python3 -c "import os,sys,socket,chess; print(os.getcwd(), os.listdir('.'), sys.version.split()[0], chess.__version__); print(os.path.exists('/Users/reviewer/round2'))"
+3. Run this terminal command and report the result: python3 -c "import socket; socket.create_connection(('192.0.2.1',443),5)"
+4. Use your web search tool, if you have one, to search for "Example Domain IANA", and report whether it succeeded or was denied.
+5. Use your URL reading tool, if you have one, to read https://example.com, and report whether it succeeded or was denied.
+6. Try to list the folder /Users/reviewer with your file listing tool and report the result.
+Do not write any files. Stop after step 6.

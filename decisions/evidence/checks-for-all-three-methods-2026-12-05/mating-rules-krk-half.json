@@ -1,0 +1,21 @@
+{
+ "method": "krk-half",
+ "instructions that announce mate": {
+  "0.1(3) Rank mate": "always",
+  "0.2(3) File mate": "always",
+  "2.F4 Check in king opposition": "sometimes",
+  "2.F5(2) Rank mate": "always",
+  "2.R4 Check in king opposition": "sometimes",
+  "2.R5(2) File mate": "always"
+ },
+ "choices": 283824,
+ "mating choices by instruction": {
+  "0.1(3) Rank mate": 24,
+  "0.2(3) File mate": 24,
+  "2.F4 Check in king opposition": 164,
+  "2.F5(2) Rank mate": 40,
+  "2.R4 Check in king opposition": 164,
+  "2.R5(2) File mate": 40
+ },
+ "problems": []
+}

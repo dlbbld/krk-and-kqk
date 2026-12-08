@@ -1,0 +1,14 @@
+{
+  "original": "graph-edges.tsv.gz",
+  "bytes": 4351784,
+  "sha256": "be6c1844684a990a6f131002df9356c4c9023f19b6bb046f8a8c25fcc3466bad",
+  "members": [
+    {
+      "file": "part-0000.gz",
+      "raw_bytes": 4351784,
+      "gzip_bytes": 4308484,
+      "gzip_sha256": "513950432ddb1e4e984955e4329b8155b18227b2259b09732214fcf6512404fa"
+    }
+  ],
+  "reconstruct": "gzip -dc part-*.gz > graph-edges.tsv.gz"
+}

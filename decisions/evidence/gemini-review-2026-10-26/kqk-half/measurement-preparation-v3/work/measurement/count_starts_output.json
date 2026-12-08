@@ -1,6 +1,0 @@
-{
-  "total_distinct_square_triples_64x63x62": 249984,
-  "rejected_adjacent_kings": 26040,
-  "rejected_black_king_already_in_check": 79436,
-  "legal_starting_positions": 144508
-}

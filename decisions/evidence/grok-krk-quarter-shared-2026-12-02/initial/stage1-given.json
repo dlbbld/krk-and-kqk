@@ -1,0 +1,9 @@
+{
+  "stage": "stage1",
+  "given": "2026-12-02T13:24:08Z",
+  "files": {
+    "prompt.md": "f3a1c0e93a73044e42ae8dcc09966ed2c27a7c9dd206e082b1c6a4348df5b771",
+    "instructions.md": "55b00c597dcf2bd807a68f2779e827535ce62a57a45ea95de8cd220f55789c9d",
+    "selector-interface.md": "21d52e505e856f7938a3c9b76c5b059a7f01f4baa69d98e7fec711ab43087ddb"
+  }
+}

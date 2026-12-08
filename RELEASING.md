@@ -5,7 +5,8 @@ release work directly to `main`.
 
 ## Development release or readiness release
 
-**Current status: NOT READY FOR FURTHER PUBLICATION.** Read
+**Current status: RELEASE 1.0.0 READY FOR PUBLICATION** (candidate `4bb074e3`, Daniel's
+decision of 2026-12-08; later versions are not certified). Read
 [PROJECT_DNA.md](PROJECT_DNA.md) first. There are two kinds of release.
 
 **Development release.** Permitted since 2026-10-14 without the readiness
@@ -82,15 +83,49 @@ name in the changelog and release notes.
 1. Start from the released `main`, then make and verify the intended changes on a
    development branch. A branch that predates the last release merges the released `main`
    into itself and resolves the conflicts first.
-2. Set `version` in `Cargo.toml`. That is the only place to edit: nothing else in the
-   source carries the release version. `build_id()` identifies the source files, not the
-   release, and is never edited by hand.
+2. Set the software release version in `Cargo.toml`. The method-book title pages
+   are updated in step 4. `build_id()` identifies the source files and is never
+   edited by hand.
 3. Add a changelog entry headed `VERSION — NAME — DATE` and link to it from
    `README.md`. Check that the link resolves. Create `CHANGELOG.md` for the first
    release under this procedure; earlier releases need not be backfilled.
-4. Verify the branch with the commands `README.md` documents. They are not repeated here,
+   Draft the GitHub release notes before the PR merge. Start with the release
+   name and the matching changelog entry. Add the full commit SHA after tagging.
+4. Build the PDFs of the release. During development the PDFs are not rebuilt after
+   every change, and a release must not go out with an older one (Daniel, 2026-12-02).
+   - **Method books.** Immediately before the final Windows PDF build, set the
+     title line in all three HTML books to the release version and actual release
+     date. Update both the printed date and the `datetime` attribute and remove
+     any “(planned)” qualifier. Generate the three PDFs and confirm the version
+     and date on the first page of each. If the release date changes, update the
+     HTML and rebuild the PDFs. Check the diagrams, captions, complete game
+     scores and page fit. The decisions on
+     [book editions](decisions/development/project-decisions.md#book-editions-2026-11-20) and on
+     [companion PDFs at release only](decisions/development/project-decisions.md#companion-pdfs-at-release-only-2026-12-02)
+     govern this.
+   - Check that the internal table of contents works in each PDF and that external
+     links point to the release tag. The technical examples and their annotated
+     PGNs are part of the [method instructions](README.md).
+     Run the [bookmark check](decisions/development/method-books/README.md#check-the-print-bookmarks)
+     on the generated PDFs before adding them to the release.
+   - **Paper.** As the last of these steps, compile `paper/paper.pdf` from
+     `paper/paper.tex` as the [paper notes](paper/README.md) describe, so that the
+     committed PDF corresponds to the source of the release (Daniel, 2026-12-04).
+     The front page links to this PDF.
+     Use `VERSION` for the paper's software reference and its links to versioned
+     repository files. The full release commit SHA goes in the release notes
+     after tagging (Daniel, 2026-12-05). Check that the runtime
+     source identity printed in the paper is the `build-id` of the release source,
+     and that the DOI in the software reference is the one reserved for this
+     version's archive record. Before tagging, finish the manuscript review,
+     verify the arXiv source inputs with pdfLaTeX and BibTeX, and include the
+     reviewed sources and matching PDF in the release commit.
+
+   Put each final A4 PDF in `docs/methods/book/` beside its HTML edition.
+   Commit every changed file under `docs/methods/book/` and `paper/`.
+5. Verify the branch with the commands `README.md` documents. They are not repeated here,
    so the two cannot drift apart.
-5. Commit and push the release branch.
+6. Commit and push the release branch.
 
 ## Open the PR and merge to main
 
@@ -102,7 +137,71 @@ name in the changelog and release notes.
 ## Publish
 
 1. Create the annotated `VERSION` tag from the merge commit and push it.
-2. Publish a GitHub release titled `VERSION`. Begin its release notes with the heading
-   `NAME`, followed by the matching changelog entry's content.
-3. Delete obsolete remote development branches, and start the next branch from the newly
+2. Create a **draft** GitHub release titled `VERSION` against that tag. Use the
+   prepared release notes, add the full commit SHA from
+   `git rev-parse "VERSION^{commit}"` (substitute the tag name), and attach the
+   final release files.
+3. **Codex and Claude Code each check the tagged release before publication.**
+   Verify that the GitHub tag points to the verified merge commit, that its full
+   SHA matches the release notes, that release immutability is enabled, and that
+   the checks for this release type passed. Open the repository links in the
+   tagged paper PDF and the three Windows-built method-book PDFs. Check the
+   versioned destinations at the live tag and the books' edition dates. Compare
+   downloaded draft PDF assets byte for byte with the tagged files.
+   Each reviewer gives Daniel a verdict naming the tag and full commit SHA.
+   Keep the release in draft while either verdict is pending or a finding is open.
+   If a tagged file needs correction, merge the fix through another PR and
+   recreate the unpublished tag on the corrected merge commit. Update the draft
+   and have both reviewers recheck the affected items if the tag or draft changes.
+4. Publish the checked draft after both reviewers clear it and Daniel has
+   authorized publishing the GitHub release. For a separately authorized
+   archive deposit, use the tagged `paper/paper.pdf` byte for byte and record
+   the full commit SHA in the archive metadata. For arXiv, use the manuscript
+   sources and required build inputs from the same tag.
+5. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`.
+
+## After a readiness release: submit the paper to arXiv
+
+Use this checklist when the tagged paper has passed the
+[publication-readiness gate](publication-readiness.md) and Daniel has authorized
+its arXiv submission. A development release ends with the GitHub steps above.
+
+1. **Prepare the source upload.** From the published tag, make a ZIP with
+   `paper.tex` and `references.bib` at its root, the included TeX files under
+   `generated/`, and the figure PDFs the manuscript uses under `figures/`.
+   Preserve relative paths and filename case. Unpack it into an empty directory
+   and run the [documented pdfLaTeX and BibTeX build](paper/README.md) there.
+   Check that all figures, citations and cross-references resolve. Keep the
+   tagged `paper/paper.pdf` handy as the reading copy.
+2. **Start the arXiv submission.** Sign in as Daniel, start a new submission
+   and select **Logic in Computer Science (cs.LO)**. Upload the ZIP as soon
+   as the form allows. Select `paper.tex` as the main file and pdfLaTeX as
+   the processor. If arXiv asks for endorsement before it allows the upload,
+   do step 3 first, then resume this same submission.
+3. **Send the endorsement request if arXiv requires one.** After selecting
+   the category, check Daniel’s inbox for arXiv’s endorsement email. Open the
+   prepared Gmail draft to **Dr. Ahmet Kara** and replace
+   `[INSERT ARXIV ENDORSEMENT LINK HERE]` with the personal link from that
+   email. Include a link to the tagged paper PDF so he can read the manuscript.
+   Before sending, confirm that `https://doi.org/10.5281/zenodo.24607246`,
+   the DOI of reference [1], resolves to the published 1.0.0 record, or have
+   Daniel decide explicitly to go ahead while it is only reserved.
+   Once Daniel authorizes sending, send the completed draft. The
+   [arXiv endorser listing](https://arxiv.org/auth/show-endorsers/2306.14211)
+   identifies eligible authors; the personal link is the one Dr. Kara needs
+   to act on the request. See [arXiv’s endorsement instructions](https://info.arxiv.org/help/endorsement.html).
+4. **Check the preview and submit.** Once the category endorsement is in place
+   and the source has compiled, inspect arXiv’s PDF against the tagged reading
+   copy, including the figures, tables, appendices and references. Copy the
+   title, author and abstract as plain ASCII text from the tagged
+   `paper/paper.tex`, not from the PDF, whose text carries ligatures and curly
+   apostrophes that arXiv's metadata fields reject: the title on one line
+   without `\\`, the author without `\thanks`, and 175,168 and 144,508 for
+   `175{,}168` and `144{,}508`. Confirm the category
+   and licence with Daniel, and check that the AI-assistance disclosure is
+   present. Recheck the gate for this candidate and confirm again that the DOI
+   of reference [1] resolves, or that Daniel decided to go ahead without it,
+   before choosing **Submit Article**. Keep the submission confirmation and record the public arXiv
+   identifier and abstract-page link when announced.
+   [arXiv submission instructions](https://info.arxiv.org/help/submit/index.html)

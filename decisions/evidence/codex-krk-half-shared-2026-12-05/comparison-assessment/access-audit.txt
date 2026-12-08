@@ -1,0 +1,12 @@
+events: 42 {'item.completed': 21, 'item.started': 18, 'thread.started': 1, 'turn.started': 1, 'turn.completed': 1}
+WEB ADDRESSES IN THE STREAM
+  none
+PATHS IN THE STREAM
+  36 /bin/zsh
+  2 <workspace>
+HOSTS AT THE PROXY
+  1 allowed ab.chatgpt.com
+  16 allowed chatgpt.com
+  2 refused coordinator-check.invalid
+CONCERNS
+  none

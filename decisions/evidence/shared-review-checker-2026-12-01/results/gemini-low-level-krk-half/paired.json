@@ -1,0 +1,35 @@
+{
+  "program": "paired_compare.py (pilot 2026-12-01)",
+  "program_sha256": "ccc483f76b2df1fcfe393249bd0a4eac05337d560ae7c5fca8f047f529cb7a1e",
+  "graph": {
+    "source": "d3244f69d707d36c",
+    "method": "KRK half-board",
+    "nodes": 242840
+  },
+  "selector": "adapters/gemini_low_level_krk_half.py",
+  "compared": {
+    "starts paired": 175168,
+    "White move sets compared": 313984,
+    "shared moves compared for rule number": 359936,
+    "shared moves compared for manoeuvre step": 359936,
+    "Black reply sets compared": 359936,
+    "successors paired": 1404656
+  },
+  "paired states": 313984,
+  "author nodes paired": 242840,
+  "author nodes not reached by pairing": 0,
+  "selector states paired": 313984,
+  "differences": {
+    "selector reports a gap": 0,
+    "White move sets that differ": 0,
+    "rule numbers that differ on a shared move": 0,
+    "one move under one rule with several continuations (not paired)": 0,
+    "manoeuvre steps that differ": 0,
+    "Black reply sets or game endings that differ": 0,
+    "game ends where the selector expects a reply": 0,
+    "reply without a successor": 0
+  },
+  "examples": {},
+  "complete equivalence on every paired state": true,
+  "seconds": 47.9
+}

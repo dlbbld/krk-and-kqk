@@ -1,0 +1,12 @@
+{
+  "saved_utc": {
+    "comparison.md": "2026-12-02T00:06:13.960011+00:00",
+    "access-stage3.md": "2026-12-02T00:06:13.968011+00:00"
+  },
+  "seconds_to_saved_review": 4636.18,
+  "carbon_exit": 3,
+  "carbon_ended_utc": "2026-12-02T00:06:15.089617+00:00",
+  "status": "Complete. Both required artifacts were saved before the quota error. The three quota snapshots and the final freeze agree byte for byte.",
+  "fallbacks": "Neon High and Hydrogen High returned quota errors and added zero reported tokens.",
+  "reset_retry": "Canceled before dispatch. The prepared comparison-resumed.txt was never sent."
+}

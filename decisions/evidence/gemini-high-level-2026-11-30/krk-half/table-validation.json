@@ -1,0 +1,13 @@
+{
+  "method": "krk-half",
+  "reviewer_figures_recomputed_from_tsv": {
+    "starts": 175168,
+    "mating_starts": 175168,
+    "maximum": 37,
+    "mean": "18.143610705"
+  },
+  "sum_of_longest_mating_lines": 3178180,
+  "boards": 175168,
+  "move_pairs": 216344,
+  "move_rule_pairs": 216576
+}

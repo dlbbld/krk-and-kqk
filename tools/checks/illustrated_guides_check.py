@@ -27,30 +27,24 @@ EXPECTED = {
         | {f'B{i}' for i in range(1, 5)}
         | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 8)}
         | {f'F{axis}7.{step}' for axis in 'RF' for step in (2, 3)},
-    # Every move under 1.1 or 2.1 is a step of the corner mating task
+    # Every move under 1.1 or 2.1 is a step of the rare corner start mate
     # (C1.1-C1.3, B1.1-B1.3); 1.1 and 2.1 themselves label no move.
     'quarter': {f'C{i}' for i in range(2, 5)} | {'B2', 'B4'}
         | {f'{rule}.{step}' for rule in ('C1', 'B1') for step in (1, 2, 3)}
-        | {'R1', 'R2', 'R2.2', 'R3', 'R4'}
+        | {'R1', 'R2.1', 'R2.2', 'R3', 'R4'}
         | {f'F{axis}{i}' for axis in 'RF' for i in (1, 3, 4, 5)}
-        | {f'M{axis}{i}' for axis in 'RF' for i in range(1, 3)}
-        | {'MR2.2', 'MF2.2'},
-    'knight-push': {'C1', 'C2', 'C3', 'A1', 'M1', 'M2'}
-        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 6)}
-        | {f'L{i}' for i in range(1, 5)},
-    'knight-follow': {'Z1', 'C1', 'C2', 'C3', 'A1', 'A2', 'M1', 'M2'} | {f'F{i}' for i in range(1, 6)},
-    'queen-quarter': {f'B{i}' for i in range(1, 5)} | {'A1', 'R1', 'R2', 'R3', 'R4', 'R5', 'R5.2', 'M1', 'M2'}
-        | {f'L{i}' for i in range(1, 5)},
-    'queen-half': {f'B{i}' for i in range(1, 5)}
-        | {f'F{axis}{i}' for axis in 'RF' for i in range(1, 9)},
+        | {f'M{axis}1' for axis in 'RF'}
+        | {f'M{axis}2.{step}' for axis in 'RF' for step in (1, 2)},
+    # Since 2026-11-28: 1.4 (C4) and the king's walk 4.2-4.4 (M1, M3, M4); 4.1 is M2.
+    'knight-follow': {'Z1', 'C1', 'C2', 'C3', 'C4', 'A1', 'A2', 'M1', 'M2', 'M3', 'M4'}
+        | {f'F{i}' for i in range(1, 6)},
 }
-QUEEN_METHODS = ('knight-push', 'knight-follow', 'queen-quarter', 'queen-half')
+QUEEN_METHODS = ('knight-follow',)
 
 
 def method_of(name):
     """The guide method of an illustrated PGN, from its file name."""
-    for prefix, method in (('kqk-knight-follow', 'knight-follow'), ('kqk-knight-push', 'knight-push'),
-                           ('kqk-quarter', 'queen-quarter'), ('kqk-half', 'queen-half'),
+    for prefix, method in (('kqk-knight-follow', 'knight-follow'),
                            ('krk-quarter', 'quarter'), ('krk-half', 'half')):
         if name.startswith(prefix):
             return method
@@ -62,14 +56,10 @@ EXPECTED = {method: {number(method, rule) for rule in rules}
 def approved_runtime_match(name, original, current):
     """Keep provenance strict across approved changes the guides do not use.
 
-    The allowances below belong to games once pinned to earlier commits: KRK
-    and Knight Push games, where Knight Push calls only KQK quarter phase four
-    and never the KQK half-board. The KQK quarter-board and half-board games
-    added on 2026-11-15 are pinned to a commit whose sources equal the current
-    ones, so no allowance applies to them. The quarter-board king-target
-    adoption changes phase-three memory as well as reduction_moves; its exact
-    whole-file pair is retained below. Its finishing code is unchanged.
-    Earlier scoped body changes retain their exact before/after identities.
+    The allowances below belong to games pinned to earlier commits. Since the
+    removal of the three frozen queen methods on 2026-11-30 the source list is
+    shorter, so every game is pinned to a commit with the current list and no
+    allowance applies; they remain as the record of the approved changes.
     """
     # Approved 2026-11-17 naming follow-up. Normalize exact quoted labels,
     # preserving the original source pins and all move-selection code.
@@ -85,6 +75,9 @@ def approved_runtime_match(name, original, current):
             '2.F5(2) Refusal mate': '2.F5(2) Rank mate',
         },
         'src/krk/quarter.rs': {
+            # Approved 2026-11-28: the heading of 1.2; no move changed.
+            '1.2 Build the quarter cage': '1.2 Connect with a valid quarter cage',
+            '2.2 Build with the rook': '2.2 Build a valid quarter cage',
             '1.1(1) Prepare corner push': '1.1(1) Prepare rook waiting move',
             '2.1(1) Prepare corner push': '2.1(1) Prepare rook waiting move',
             '1.1(2) Corner push': '1.1(2) Rook waiting move',
@@ -165,17 +158,10 @@ APPROVED_FILES = {
         ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
          '6406c8a5a3e33652d827c91915f3d55298e35a32144b73e42018df812acc3d09'),
         # Approved 3.4 Restore / 3.5 Follow / 3.6 Wait split (fe49cb3).
-        # The KRK and Knight Push games pinned to the original commit do not
-        # call Knight Follow. Keep their pin; accept this exact file only.
+        # The KRK games pinned to the original commit do not call Knight
+        # Follow. Keep their pin; accept this exact file only.
         ('6cacd3b7d1eeba7852e3778c40509c1db50a7d66bb7722ace85c05144f05096a',
          'db7ee088fb2b1872222efb7327e55ae267e9b1b829991ef37ac2d1b856c5b680'),
-    },
-    'src/kqk/quarter.rs': {
-        ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',
-         '21b3df6ad4886bcbaa0ac4267c1cee7ab6574ddae5e9751cd6f6a587a40ab9a1'),
-        # Same adopted playing code, with the two stale comments refreshed.
-        ('35193815082490dee3ed2358d34736c80792a562b67acfe92dc3d6946a7df55b',
-         '1261d435eed7e19d8a530e156b815a3759d0dfde0ed6d6f887964d38dd9a7053'),
     },
 }
 
@@ -247,16 +233,36 @@ APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
 })
 
 # name: (body start, body end, LF SHA-256 before, after, negative-control edit).
-APPROVED_BODIES = {
-    'src/kqk/quarter.rs': ('fn reduction_moves(', '\n/// Finishing row',
-                           'c66195c8ba92dd6201fdbc35f63afb06595b88133f3312a4b060fce618a9ac07',
-                           '2326e3ae5bf1746655c142f29c2523833a9d023cba09dadb7f1ea720727f2353',
-                           ('q == diagonal', 'q != diagonal')),
-    'src/kqk/half.rs': ('fn play_cage(', '\n/// The queen is a knight',
-                        'fc73c0dd21bd9eb43e6b90d518ca965745aba6f260939c8ad64b6342be992bda',
-                        '4101796074f338d8e29ddb8ffdafdcbf5e6d19e5f9b7a5f57ecf75b43684b47b',
-                        ('if knight_trap(close_square, b)', 'if !knight_trap(close_square, b)')),
-}
+# 2026-11-28: KRK half-board 1.2 Reach the edge (9bce7c7). The three
+# half-board games whose moves changed are re-pinned to that commit. Every
+# other game keeps its original pin, and each of its moves is still replayed
+# below. Accept this exact file.
+APPROVED_FILES.setdefault('src/krk/half.rs', set()).update({
+    ('c2973861118e10462b950bb976a69f620c04ef671f8f4b2196baee3f41aaf3ab',
+     '54f42c2de3fecef453f246237b5386f930646d828db790b097201612d683ce02'),
+    ('e1be93b32a96bfd3a1910df8d44d3c129f3fd43ea0bdde7873f9633ad68ef5e4',
+     '54f42c2de3fecef453f246237b5386f930646d828db790b097201612d683ce02'),
+})
+
+# 2026-11-30: the programs follow the fixed instructions (da3bf72, and
+# 2db6041 for the order of the quarter-board rule listing). KRK quarter-board
+# has new labels for 1.1, 2.1, 3.3 and 3.4 and reads and lists its two king
+# rules of phase three in document order; no move changed. Knight Follow has
+# the phase-one rules 1.2 to 1.4 and the phase-four rules 4.1 to 4.4. All KRK
+# and Knight Follow games are re-pinned to 2db6041. The games of the then
+# frozen methods kept their pins and called neither file; accept these exact files.
+APPROVED_FILES.setdefault('src/krk/quarter.rs', set()).update({
+    ('1f9a4ecb356e63021ef0c8e072d5f6088ca3240ded463a29c147bf0f55e4f0c9',
+     'bcc44826c5644628af47709201b05c4446849e4378e4f9f28bcf9a4b2a3007d1'),
+})
+APPROVED_FILES.setdefault('src/kqk/knight_follow.rs', set()).update({
+    ('06102cfb206685573e3e5a7361a8ac55ca65b020c4c1d6ca28f57386cff8ccaf',
+     '669cc65bcf37ca055f551fe2b0749b0f30df1d323a70bf09e2c8e3d64e3c9514'),
+})
+
+# The two scoped body allowances belonged to the removed KQK quarter-board and
+# half-board controllers.
+APPROVED_BODIES = {}
 
 def inspect(half_only=False):
     pattern = 'krk-half-illustrated-*.pgn' if half_only else '*-illustrated-*.pgn'

@@ -46,7 +46,7 @@ Z5/Z6; ordinary phase five retains M1/M2. It does not adopt half-board's
 different king-preparation branch.
 
 This supersedes the presentation in
-[the external half-board procedure record](kqk-half-external-corner-finish.md)
+the external half-board procedure record (removed on 2026-11-30, kept in release 0.8.0)
 and quarter-board's startup result in
 [the earlier phase-zero form record](phase-zero-form.md). Those records and
 their measurements remain historical evidence for the exact sources they name.

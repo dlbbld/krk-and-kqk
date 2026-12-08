@@ -1,7 +1,7 @@
 import Chess
 
-/-! Chess rules for king and queen against king (experiment, not project
-evidence). Squares and the helpers `fileOf`, `rankOf`, `sq`, `dist`,
+/-! Chess rules for king and queen against king.
+Squares and the helpers `fileOf`, `rankOf`, `sq`, `dist`,
 `between`, `adjacent` and `blocks` come from `Chess.lean`.
 
 A position is the three squares and nothing else. Without a rook there is no

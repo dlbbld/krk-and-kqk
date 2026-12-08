@@ -1,0 +1,11 @@
+[Event "Blind strict-selector coordinator witness"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Qh8 { [%rule 1.3] proceed_to_phase(0) } 1... Kd3 2. Qh2 { [%rule 1.1] continue_with(1.1) } 2... Ke3 3. Qg2 { [%rule 2.1] proceed_to_phase(2) } 3... Kf4 4. Qh3 { [%rule 3.4] proceed_to_phase(3) } 4... Ke5 5. Qf3 { [%rule 3.4] continue_with(3.1) } 5... Kd4 6. Qe2 { [%rule 3.4] continue_with(3.1) } 6... Kc3 7. Kb1 { [%rule 3.5] continue_with(3.1) } 7... Kd4 8. Qf3 { [%rule 3.4] continue_with(3.1) } 8... Ke5 9. Qg4 { [%rule 3.4] continue_with(3.1) } 9... Kf6 10. Qh5 { [%rule 3.4] continue_with(3.1) } 10... Ke7 11. Qf5 { [%rule 3.4] continue_with(3.1) } 11... Kd6 12. Qe4 { [%rule 3.4] continue_with(3.1) } 12... Kc5 13. Qd3 { [%rule 3.4] continue_with(3.1) } 13... Kb4 14. Qc2 { [%rule 3.4] continue_with(3.1) } 14... Ka3 15. Kc1 { [%rule 3.5] continue_with(3.1) } 15... Kb4 16. Qd3 { [%rule 3.4] continue_with(3.1) } 16... Kc5 17. Qe4 { [%rule 3.4] continue_with(3.1) } 17... Kd6 18. Qf5 { [%rule 3.4] continue_with(3.1) } 18... Ke7 19. Qg6 { [%rule 3.4] continue_with(3.1) } 19... Kd8 20. Qe6 { [%rule 3.4] continue_with(3.1) } 20... Kc7 21. Qd5 { [%rule 3.4] continue_with(3.1) } 21... Kc8 22. Qd6 { [%rule 3.4] continue_with(3.1) } 22... Kb7 23. Qc5 { [%rule 3.4] continue_with(3.1) } 23... Kb8 24. Qc6 { [%rule 3.4] continue_with(3.1) } 24... Ka7 25. Qb5 { [%rule 3.4] continue_with(3.1) } 25... Ka8 26. Kc2 { [%rule 4.1] continue_with(4.1) } 26... Ka7 27. Kc3 { [%rule 4.1] continue_with(4.1) } 27... Ka8 28. Kc4 { [%rule 4.1] continue_with(4.1) } 28... Ka7 29. Kc5 { [%rule 4.1] continue_with(4.1) } 29... Ka8 30. Kc6 { [%rule 4.1] continue_with(4.1) } 30... Ka7 31. Qb7# { [%rule 4.2] continue_with(4.1) } 1-0

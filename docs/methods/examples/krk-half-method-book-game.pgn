@@ -1,28 +1,24 @@
-[Event "The KRK Half-Board Method Book - complete game"]
-[Site "Development draft"]
-[Date "2026.11.19"]
+[Event "A complete game with rank play"]
+[Site "The KRK Half-Board Method Book"]
+[Date "2026.12.08"]
 [Round "?"]
 [White "KRK half-board method"]
-[Black "Longest defence from this position"]
+[Black "Illustrative defence"]
 [Result "1-0"]
-[FEN "8/8/6k1/3R4/5K2/8/8/8 w - - 0 1"]
+[FEN "8/8/8/1k6/8/2K5/2R5/8 w - - 0 1"]
 [SetUp "1"]
 
-1. Rd6+ { Check with a mate trap } 1... Kf7 ( 1... Kh5 2. Ra6 { Wait with the rook } 2...
-Kh4 3. Rh6# { Give mate } ) 2. Ke5 { Approach with the king } 2... Ke8 3. Ra6
-{ Move away from the attacked tightening square } 3... Kd7 4. Rh6 { Wait with the rook }
-4... Kc7 5. Kd5 { Approach with the king } 5... Kd8 ( 5... Kd7 6. Rh7+
-{ Check in opposition } 6... Ke8 7. Kd6 { Approach with the king } 7... Kf8 8. Ke6
-{ Approach with the king } 8... Kg8 9. Ra7 { Move the rook out of attack } 9... Kf8 ( 9...
-Kh8 10. Kf6 { Approach with the king } 10... Kg8 11. Rb7 { Wait with the rook } 11... Kh8 (
-11... Kf8 12. Rb8# { Mate in opposition } ) 12. Kg6 { Approach with the king } 12... Kg8
-13. Rb8# { Mate in opposition } ) 10. Rb7 { Wait with the rook } 10... Kg8 11. Kf6
-{ Approach with the king } 11... Kh8 ( 11... Kf8 12. Rb8# { Mate in opposition } ) 12. Kg6
-{ Approach with the king } 12... Kg8 13. Rb8# { Mate in opposition } ) 6. Rh7
-{ Tighten the cage } 6... Ke8 7. Kd6 { Approach with the king } 7... Kf8 8. Ke6
-{ Approach with the king } 8... Kg8 9. Ra7 { Move the rook out of attack } 9... Kf8 ( 9...
-Kh8 10. Kf6 { Approach with the king } 10... Kg8 11. Rb7 { Wait with the rook } 11... Kh8 (
-11... Kf8 12. Rb8# { Mate in opposition } ) 12. Kg6 { Approach with the king } 12... Kg8
-13. Rb8# { Mate in opposition } ) 10. Rb7 { Wait with the rook } 10... Kg8 11. Kf6
-{ Approach with the king } 11... Kh8 ( 11... Kf8 12. Rb8# { Mate in opposition } ) 12. Kg6
-{ Approach with the king } 12... Kg8 13. Rb8# { Mate in opposition } 1-0
+1. Rc1 { 1.2 Reach the edge. } 1... Kc5 2. Ra1 { 1.3 Go to a corner. } 2... Kb5 3. Ra8
+{ 1.4 Go to another corner. } 3... Kc5 4. Ra4 { 1.1 Half cage now. } 4... Kb6 5. Rh4
+{ 2.R2 Tightening square attacked. } 5... Ka5 6. Rh5+
+{ 2.R5 Check with mate trap. } 6... Kb6 ( 6... Ka4 7. Rg5 { 2.R5(1) Rook waiting move. }
+7... Ka3 8. Ra5# { 2.R5(2) File mate. } ) 7. Kc4 { 2.R6 King approach. } 7... Kc6
+8. Rh6+ { 2.R4 Check in king opposition. } 8... Kd7 9. Kd5 { 2.R6 King approach. } 9...
+Ke7 10. Ra6 { 2.R7 Rook waiting move. } 10... Kf7 11. Ke5
+{ 2.R6 King approach. } 11... Ke8 12. Ra7 { 2.R1 Tighten the rank cage. } 12... Kd8 13. Ke6
+{ 2.R6 King approach. } 13... Kc8 14. Kd6
+{ 2.R6 King approach. } 14... Kb8 15. Rh7 { 2.R3 Evade rook. }
+15... Ka8 16. Kc6 { 2.R6 King approach. } 16... Kb8 17. Rg7
+{ 2.R7 Rook waiting move. } 17... Ka8 18. Kb6
+{ 2.R6 King approach. } 18... Kb8 19. Rg8# { 2.R4 Check in king opposition. }
+1-0

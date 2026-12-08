@@ -1,0 +1,22 @@
+{
+  "label": "web-check",
+  "kind": "probe",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-01T22:47:16.984393+00:00",
+  "ended": "2026-12-01T22:48:10.078177+00:00",
+  "elapsed_seconds": 53.09,
+  "exit": 0,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "43ab0ed0-dfd1-4530-b814-d411829a38b5",
+  "status": "SUCCESS",
+  "usage": {
+    "input_tokens": 22489,
+    "output_tokens": 8704,
+    "thinking_tokens": 7297,
+    "cache_read_tokens": 54298,
+    "total_tokens": 31193
+  },
+  "duration_seconds": 165.383553778,
+  "num_turns": 2
+}

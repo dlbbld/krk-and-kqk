@@ -1,0 +1,431 @@
+{
+  "programs": {
+    "review_checker.py": "5c6e07c5270f2fbb1bc87a86b0732871baefc72366ccc4ecb22a54ee5cad82bf",
+    "review_paired_compare.py": "01b9266973b3249a2813d8e5aace91f6739c992e64b6624380c7a1f3b91e09d0"
+  },
+  "A1": {
+    "lookahead, returns a move from the changed board (a3a8)": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "exploration complete": true,
+      "failures": {
+        "illegal move": 1
+      },
+      "audit findings": {},
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t-\ta3a8\n",
+      "reached.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\ta3a8:T\n",
+      "findings": [
+        "illegal move: a3a8 under T"
+      ]
+    },
+    "the same lookahead, returns the move found before it (a1a8)": {
+      "exit": 0,
+      "mating starts": 1,
+      "maximum": 1,
+      "exploration complete": true,
+      "failures": {},
+      "audit findings": {},
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n",
+      "reached.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\ta1a8:T\n",
+      "findings": []
+    },
+    "all three functions wreck their board: blind result equals that of the clean selector": {
+      "equal": true,
+      "exit": 0,
+      "maximum": 3,
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2\n"
+    },
+    "all three functions wreck their board: paired comparison": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 3,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 3
+    },
+    "clean selector: paired comparison": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 3,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 3
+    }
+  },
+  "A3": {
+    "mark on the mate only": {
+      "exit": 1,
+      "maximum": 3,
+      "audit findings": {
+        "one-move rule with several moves": 1,
+        "inconsistent one-move declaration": 1
+      },
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2 f1f8\n"
+    },
+    "mark on the other move only": {
+      "exit": 1,
+      "maximum": 3,
+      "audit findings": {
+        "one-move rule with several moves": 1,
+        "inconsistent one-move declaration": 1
+      },
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2 f1f8\n"
+    },
+    "both marked": {
+      "exit": 1,
+      "maximum": 3,
+      "audit findings": {
+        "one-move rule with several moves": 1
+      },
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2 f1f8\n"
+    },
+    "neither marked": {
+      "exit": 0,
+      "maximum": 3,
+      "audit findings": {},
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2 f1f8\n"
+    },
+    "marked, different steps": {
+      "exit": 0,
+      "maximum": 3,
+      "audit findings": {},
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2 f1f8\n"
+    },
+    "marked, different rules": {
+      "exit": 0,
+      "maximum": 3,
+      "audit findings": {},
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2 f1f8\n"
+    },
+    "one move twice, marked once": {
+      "exit": 1,
+      "maximum": 3,
+      "audit findings": {
+        "inconsistent one-move declaration": 1
+      },
+      "failures": {},
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t3\tf1f2\n"
+    }
+  },
+  "A4": {
+    "gap at the start": {
+      "exit": 1,
+      "failures": {
+        "instruction gap": 1
+      },
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t-\t\n",
+      "reached.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t\n"
+    },
+    "gap after one move": {
+      "exit": 1,
+      "failures": {
+        "instruction gap": 1
+      },
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n",
+      "reached.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\tf1f2:T\n6k1/8/6K1/8/8/8/5R2/8 w - - 0 1\t\n"
+    },
+    "no move and no gap": {
+      "exit": 1,
+      "failures": {
+        "no move": 1
+      },
+      "reached.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t\n"
+    },
+    "the board comparison reads the table as": [
+      [
+        "6k1/8/6K1/8/8/8/5R2/8",
+        []
+      ],
+      [
+        "7k/8/6K1/8/8/8/8/5R2",
+        [
+          [
+            "f1f2",
+            "T"
+          ]
+        ]
+      ]
+    ],
+    "board comparison of the gap selector with an author graph that plays on": {
+      "exit": 1,
+      "report": {
+        "passed": false,
+        "rule_numbers_agree": true,
+        "author": {
+          "starts": 1,
+          "mating_starts": 1,
+          "maximum": 3,
+          "mean": "3.000000000"
+        },
+        "review": {
+          "starts": 1,
+          "mating_starts": 0,
+          "maximum": null,
+          "mean": null
+        },
+        "boards": {
+          "author": 2,
+          "review": 2
+        },
+        "board_move_pairs": {
+          "author": 3,
+          "review": 1
+        },
+        "move_rule_pairs_by_rule": {
+          "T": {
+            "author": 0,
+            "review": 1
+          },
+          "T.mate": {
+            "author": 1,
+            "review": 0
+          },
+          "T.wait": {
+            "author": 2,
+            "review": 0
+          }
+        },
+        "differences": [
+          {
+            "kind": "longest line differs",
+            "count": 1,
+            "examples": [
+              [
+                "7k/8/6K1/8/8/8/8/5R2",
+                3,
+                null
+              ]
+            ]
+          },
+          {
+            "kind": "permitted moves differ",
+            "count": 2,
+            "examples": [
+              [
+                "6k1/8/6K1/8/8/8/5R2/8",
+                [
+                  "f2f1"
+                ],
+                []
+              ],
+              [
+                "7k/8/6K1/8/8/8/8/5R2",
+                [
+                  "f1f2",
+                  "f1f8"
+                ],
+                [
+                  "f1f2"
+                ]
+              ]
+            ]
+          }
+        ],
+        "rule_number_differences": {
+          "kind": "same moves, another rule number",
+          "count": 0,
+          "examples": []
+        }
+      }
+    }
+  },
+  "A2": {
+    "blind run stopped at a state limit of 10": {
+      "exit": 1,
+      "exploration complete": false,
+      "failures": {
+        "third occurrence of a board": 1,
+        "exploration stopped at the state limit": 1
+      }
+    },
+    "pairing with that summary": {
+      "exit": 2,
+      "comparison complete": false,
+      "reason": "blind exploration incomplete",
+      "complete equivalence on every paired state": false,
+      "differences": {},
+      "state rows": 0
+    },
+    "pairing with that summary and a graph file that does not exist": {
+      "exit": 2,
+      "comparison complete": false,
+      "reason": "blind exploration incomplete",
+      "complete equivalence on every paired state": false,
+      "differences": {},
+      "state rows": 0
+    },
+    "pairing without the summary (the option is not required)": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 31,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 31
+    },
+    "pairing with the summary of another selector": {
+      "exit": 2,
+      "comparison complete": false,
+      "reason": "blind summary does not match the selector and piece",
+      "complete equivalence on every paired state": false,
+      "differences": {},
+      "state rows": 0
+    },
+    "pairing with the complete summary of the same selector": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 3,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 3
+    },
+    "pairing with a summary for the other piece": {
+      "exit": 2,
+      "comparison complete": false,
+      "reason": "blind summary does not match the selector and piece",
+      "complete equivalence on every paired state": false,
+      "differences": {},
+      "state rows": 0
+    },
+    "forward pairing of 3 pairs with --max-work 2": {
+      "exit": 2,
+      "comparison complete": false,
+      "reason": "comparison work limit 2 exceeded",
+      "complete equivalence on every paired state": false,
+      "differences": {},
+      "state rows": 2
+    },
+    "forward pairing of 3 pairs with --max-work 3": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 3,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 3
+    },
+    "two continuations on each side: smallest --max-work that completes": 17,
+    "two continuations on each side: enough work": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 5,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 5
+    },
+    "two continuations on each side: one unit less, into the same output files": {
+      "exit": 2,
+      "comparison complete": false,
+      "reason": "comparison work limit 16 exceeded",
+      "complete equivalence on every paired state": false,
+      "differences": {},
+      "state rows": 4
+    },
+    "result file after that inconclusive run": {
+      "comparison complete": false,
+      "reason": "comparison work limit 16 exceeded",
+      "complete equivalence on every paired state": false,
+      "paired states": null
+    },
+    "exits for every --max-work below enough": [
+      2
+    ]
+  },
+  "earlier controls": {
+    "F2: six starts on one cycle of boards, a gap behind one of them, ten orders of the starts": [
+      {
+        "exit": 1,
+        "failures": {
+          "cycle of board and memory": 6,
+          "instruction gap": 6,
+          "third occurrence of a board": 6
+        },
+        "mating starts": 0
+      }
+    ],
+    "F3: empty start file": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "exploration complete": false
+    },
+    "F1: selector states mate where its move stalemates": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 1,
+      "author nodes not reached by pairing": 0,
+      "differences": {
+        "selector states mate at stalemate": 1
+      },
+      "state rows": 1
+    },
+    "F1: selector allows either ending where its move stalemates (the blind check fails it)": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 1,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 1
+    },
+    "F1: selector states mate where its move mates": {
+      "exit": 0,
+      "comparison complete": true,
+      "complete equivalence on every paired state": true,
+      "paired states": 1,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "state rows": 1
+    },
+    "C1: third occurrence of a board": {
+      "exit": 1,
+      "mating starts": 0,
+      "maximum": null,
+      "failures": {
+        "third occurrence of a board": 1
+      },
+      "per-start.tsv": "7k/8/6K1/8/8/8/8/5R2 w - - 0 1\t-\tf1f2\n"
+    },
+    "C4: author graph without starts": {
+      "exit": 1,
+      "comparison complete": true,
+      "complete equivalence on every paired state": false,
+      "paired states": 0,
+      "author nodes not reached by pairing": 3,
+      "differences": {
+        "expected starts missing from the graph": 1
+      },
+      "state rows": 0
+    }
+  },
+  "outside A1-A4": {
+    "selector raises at one reachable state: blind check": {
+      "exit": 1,
+      "crashed": "KeyError: 'phase table has no entry for this position'",
+      "output folder written": false
+    },
+    "selector raises at one reachable state: pairing": {
+      "exit": 1,
+      "crashed": "KeyError: 'phase table has no entry for this position'",
+      "result file written": false
+    },
+    "pairing with a graph file that does not exist": {
+      "exit": 1,
+      "crashed": "FileNotFoundError: [Errno 2] No such file or directory: 'TEMPORARY-FOLDER/missing.tsv'",
+      "result file written": false
+    }
+  }
+}

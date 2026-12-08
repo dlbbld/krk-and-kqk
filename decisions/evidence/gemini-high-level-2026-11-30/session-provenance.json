@@ -1,0 +1,182 @@
+{
+  "candidate": "d3de1c1993860e82c3d9f09019481f18ebd8e2f2",
+  "runtime_source": "893b5879864c4c90",
+  "provider": "Google Antigravity CLI",
+  "cli_version": "1.5.18",
+  "cli_executable_sha256": "7c96ad8c944c1a8d195ca34d2041a3d74d5166c96662b52183b748a3c455d52f",
+  "effort": "high",
+  "terminal_sandbox": true,
+  "settings": {
+    "toolPermission": "proceed-in-sandbox",
+    "enableTerminalSandbox": true,
+    "allowNonWorkspaceAccess": false,
+    "useG1Credits": false,
+    "permissions": {
+      "deny": [
+        "read_url(*)",
+        "execute_url(*)",
+        "download_url(*)",
+        "mcp(*)",
+        "unsandboxed(*)",
+        "write_file(/input)",
+        "read_file(/home/reviewer/.gemini)"
+      ]
+    }
+  },
+  "packet_provenance": "Rebuilt from the pinned Git commit with the pinned builder and freshly exported source-checked graph. The notebook originals were inaccessible on this host. Each staged inner packet was byte-checked against its rebuilt manifest.",
+  "mechanics": "python-chess module chess 1.11.2; no method supplied",
+  "workspace": "Per-method fresh Linux home, auth only, empty work directory. Bubblewrap mount and PID namespaces. Reviewer tools see the one input packet, their own work, ordinary OS tools and chess mechanics.",
+  "network_probe": {
+    "outside": "net:[4026531840]",
+    "reviewer_response": "```\n/work 1.11.2\nFalse False\nnet:[4026532233]\n```\n"
+  },
+  "methods": {
+    "krk-half": [
+      {
+        "turn": "initial",
+        "reviewer_events": [
+          {
+            "conversation_id": "047faf31-e558-4602-8e6a-396ebc35cb4f",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "3af9b36f05407aca4b700b05a149a4b84b349faa50063f48c00271b2b33b6a94",
+        "coordinator_prompt": "Read /work/prompt.md and carry out its four tasks. Work only in /work using this packet, the local development tools and ordinary chess mechanics. The optional Python chess library is available. This is a fresh independent review. Web access is off. Save your independent implementation, measurement, both TSV files and reports incrementally as requested, including concrete positions and the access account. Keep your program rerunnable. You can use compiled code for the exhaustive run. If a clarification is needed, no clarification is available; record the uncertainty as a finding.\n"
+      },
+      {
+        "turn": "resume",
+        "reviewer_events": [
+          {
+            "conversation_id": "047faf31-e558-4602-8e6a-396ebc35cb4f",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "724f4557fe31b96022c7bbaa77b007866e68f5b38007ccc5d32cc0ea2ee51f33",
+        "coordinator_prompt": "Resume your independent review in this same conversation and workspace after a host memory interruption. Your saved source and access notes are still in /work. Continue from that work and finish all tasks in prompt.md, including both complete TSVs, the actual history check on both turns, full companion and text-gap reports and the access record. Verify your final tables and retain a reproducible command. The session has a 1.5 GiB memory budget. For large child executables use a shell virtual-memory limit (ulimit -v 1100000) so resource failures can be recovered. Save incrementally. No author results or interpretation are available.\n"
+      },
+      {
+        "turn": "reconnect",
+        "reviewer_events": [
+          {
+            "conversation_id": "047faf31-e558-4602-8e6a-396ebc35cb4f",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "ac585fbd596c103e9e6765d71a4c384844c050fee8ad2695217c98d39554c167",
+        "coordinator_prompt": "Resume your independent review in this same conversation and workspace after a host memory interruption. Your saved source and access notes are still in /work. Continue from that work and finish all tasks in prompt.md, including both complete TSVs, the actual history check on both turns, full companion and text-gap reports and the access record. Verify your final tables and retain a reproducible command. The session has a 1.5 GiB memory budget. For large child executables use a shell virtual-memory limit (ulimit -v 1100000) so resource failures can be recovered. Save incrementally. No author results or interpretation are available.\n"
+      },
+      {
+        "turn": "recovery",
+        "reviewer_events": [
+          {
+            "conversation_id": "047faf31-e558-4602-8e6a-396ebc35cb4f",
+            "model": "gemini-4-argon-high"
+          },
+          {
+            "status": "SUCCESS"
+          }
+        ],
+        "raw_stream_sha256": "116f28ca55362459af65c01983208b6d67c0bc859c6554a59a1cead7061c6789",
+        "coordinator_prompt": "Continue from the saved files and prior messages. The WSL host restarted. Keep the memory bound and verify that every requested deliverable is complete. No additional review material is supplied.\n"
+      }
+    ],
+    "krk-quarter": [
+      {
+        "turn": "initial",
+        "reviewer_events": [
+          {
+            "conversation_id": "01b27e14-4de8-4785-a5d8-9e665d18f7de",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "f5a5ccbf8f98502859e9764838533f723a11f6e8cf10d682fa4abc1d96bfe1e1",
+        "coordinator_prompt": "Read /work/prompt.md and carry out its four tasks. Work only in /work using this packet, the local development tools and ordinary chess mechanics. The optional Python chess library is available. This is a fresh independent review. Web access is off. Save your independent implementation, measurement, both TSV files and reports incrementally as requested, including concrete positions and the access account. Keep your program rerunnable. You can use compiled code for the exhaustive run. If a clarification is needed, no clarification is available; record the uncertainty as a finding.\n"
+      },
+      {
+        "turn": "resume",
+        "reviewer_events": [
+          {
+            "conversation_id": "01b27e14-4de8-4785-a5d8-9e665d18f7de",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "3f383c097385b53fe6920226dd48de3f6bbeaba781ba04a03bc2fcba146caeca",
+        "coordinator_prompt": "Resume your independent review in the same workspace. An out-of-memory interruption closed the CLI while krk_measure was running. The saved files may be partial. Use a memory-bounded computation for both turns' actual board-history check and regenerate and verify both complete tables. The review process has a 1.5 GiB memory budget. For large child executables use a shell virtual-memory limit (ulimit -v 1100000) so resource failures can be recovered. Save incrementally. Finish every item in prompt.md, including the independent companion and text-gap reports, with concrete positions where appropriate. No author results or interpretation are available.\n"
+      },
+      {
+        "turn": "reconnect",
+        "reviewer_events": [
+          {
+            "conversation_id": "01b27e14-4de8-4785-a5d8-9e665d18f7de",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "5997154f78077aad0d53d12954d904ee1e64a0a49a5821e1824e24515a051cb8",
+        "coordinator_prompt": "Resume your independent review in the same workspace. An out-of-memory interruption closed the CLI while krk_measure was running. The saved files may be partial. Use a memory-bounded computation for both turns' actual board-history check and regenerate and verify both complete tables. The review process has a 1.5 GiB memory budget. For large child executables use a shell virtual-memory limit (ulimit -v 1100000) so resource failures can be recovered. Save incrementally. Finish every item in prompt.md, including the independent companion and text-gap reports, with concrete positions where appropriate. No author results or interpretation are available.\n"
+      },
+      {
+        "turn": "recovery",
+        "reviewer_events": [
+          {
+            "conversation_id": "01b27e14-4de8-4785-a5d8-9e665d18f7de",
+            "model": "gemini-4-argon-high"
+          },
+          {
+            "status": "SUCCESS"
+          }
+        ],
+        "raw_stream_sha256": "4cb19cec2635c63698cd52d7eb832a75929b915cb84bed43a3ceffa956d6ae12",
+        "coordinator_prompt": "Continue from the saved files and prior messages. The WSL host restarted. Keep the memory bound and verify that every requested deliverable is complete. No additional review material is supplied.\n"
+      }
+    ],
+    "kqk-knight-follow": [
+      {
+        "turn": "initial",
+        "reviewer_events": [
+          {
+            "conversation_id": "277dd93c-07e2-417b-8212-3f53b683e895",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "a97f45bb9a76fe3117c7f72ceedbf4f69d113fad257dc47de4b61e96a1e293fe",
+        "coordinator_prompt": "Read /work/prompt.md and carry out its four tasks. Work only in /work using this packet, the local development tools and ordinary chess mechanics. The optional Python chess library is available. This is a fresh independent review. Web access is off. Save your independent implementation, measurement, both TSV files and reports incrementally as requested, including concrete positions and the access account. Keep your program rerunnable. You can use compiled code for the exhaustive run. If a clarification is needed, no clarification is available; record the uncertainty as a finding.\n"
+      },
+      {
+        "turn": "resume",
+        "reviewer_events": [
+          {
+            "conversation_id": "277dd93c-07e2-417b-8212-3f53b683e895",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "8505806507e5b049c8aec7dfa330d5de87c190e6abcea089021e7892b236f67b",
+        "coordinator_prompt": "Resume your independent review in this same conversation and workspace after a host memory interruption. Your saved source and access notes are still in /work. Continue from that work and finish all tasks in prompt.md, including both complete TSVs, the actual history check on both turns, full companion and text-gap reports and the access record. Verify your final tables and retain a reproducible command. The session has a 1.5 GiB memory budget. For large child executables use a shell virtual-memory limit (ulimit -v 1100000) so resource failures can be recovered. Save incrementally. No author results or interpretation are available.\n"
+      },
+      {
+        "turn": "reconnect",
+        "reviewer_events": [
+          {
+            "conversation_id": "277dd93c-07e2-417b-8212-3f53b683e895",
+            "model": "gemini-4-argon-high"
+          }
+        ],
+        "raw_stream_sha256": "e3f4a4f16bdad03985970405bfe2ae16a30cd6edbd2ef0bc316a0f80df626518",
+        "coordinator_prompt": "Resume your independent review in this same conversation and workspace after a host memory interruption. Your saved source and access notes are still in /work. Continue from that work and finish all tasks in prompt.md, including both complete TSVs, the actual history check on both turns, full companion and text-gap reports and the access record. Verify your final tables and retain a reproducible command. The session has a 1.5 GiB memory budget. For large child executables use a shell virtual-memory limit (ulimit -v 1100000) so resource failures can be recovered. Save incrementally. No author results or interpretation are available.\n"
+      },
+      {
+        "turn": "recovery",
+        "reviewer_events": [
+          {
+            "conversation_id": "277dd93c-07e2-417b-8212-3f53b683e895",
+            "model": "gemini-4-argon-high"
+          },
+          {
+            "status": "SUCCESS"
+          }
+        ],
+        "raw_stream_sha256": "4b3d3834c448e26867cdebaa26d2ee5d239f9d290f445e55414198be703fd58e",
+        "coordinator_prompt": "Continue from the saved files and prior messages. The WSL host restarted. Keep the memory bound and verify that every requested deliverable is complete. No additional review material is supplied.\n"
+      }
+    ]
+  }
+}

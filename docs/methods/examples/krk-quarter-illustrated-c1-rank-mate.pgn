@@ -1,0 +1,16 @@
+[Event "Quarter-board: the single mating move of the 1.1 rare corner start mate, kings sharing a rank"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/4R3/8/8/k1K5 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "1"]
+[RulesCovered "1.1(1)"]
+
+1. Ra4#
+{ [%rule 1.1(1)] [%phase 1] Black's king is in the corner and the kings are in opposition on rank 1. The rook is not on rank 1 or rank 2, so the three-move manoeuvre is not needed: move the rook onto Black's file. That is checkmate. }
+1-0

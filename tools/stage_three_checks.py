@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 
+from live_checks import GRAPHS, METHODS as LIVE_METHODS
 from method_tools import SOURCE_FILES, source_digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,8 +41,10 @@ def steps():
 
 
 def graphs():
+    # Exactly the graphs the live checks export for the current methods; a
+    # graph left behind by an earlier checkout is not read.
     result = {}
-    for path in sorted((ROOT/'target/live/graphs').glob('*.tsv')):
+    for path in (GRAPHS/f'{name}.tsv' for name in sorted(LIVE_METHODS)):
         roots, values, nodes, edges, failed = 0, [], 0, 0, 0
         with path.open() as stream:
             assert stream.readline().strip() == 'source\t'+source_digest()
@@ -59,7 +62,7 @@ def graphs():
                                 maximum_white_moves=max(values), sum_root_white_moves=sum(values),
                                 mean_white_moves=sum(values)/roots, nodes=nodes, reply_edges=edges,
                                 failed_or_unresolved_nodes=failed, sha256=sha(path))
-    assert len(result) == 7
+    assert set(result) == set(LIVE_METHODS), sorted(result)
     return result
 
 
@@ -74,7 +77,9 @@ def main():
                                      'paper/generated', 'paper/tools', 'README.md'], cwd=ROOT, text=True).splitlines()
     result = dict(commit=commit, runtime_source_identity=source_digest(),
                   execution='Ubuntu/WSL; isolated committed checkout', independent_ai_reviews_started=0,
-                  input_sha256_lf={p: sha(ROOT/p, True) for p in paths}, steps={})
+                  input_sha256_lf={p: sha(ROOT/p, True) for p in paths}, steps={},
+                  # Overall success is recorded only after the graph aggregation below.
+                  passed=False)
     started = time.monotonic()
     for name, command in steps():
         print('START', name, flush=True)
@@ -84,7 +89,6 @@ def main():
             run = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
         result['steps'][name] = dict(command=command, exit_code=run.returncode,
                                     seconds=round(time.monotonic()-step_start, 2), log_sha256=sha(log))
-        result['passed'] = all(s['exit_code'] == 0 for s in result['steps'].values())
         result['seconds'] = round(time.monotonic()-started, 2)
         (OUT/'summary.json').write_text(json.dumps(result, indent=2)+'\n')
         print('PASS' if run.returncode == 0 else 'FAIL', name, result['steps'][name]['seconds'], 'seconds', flush=True)

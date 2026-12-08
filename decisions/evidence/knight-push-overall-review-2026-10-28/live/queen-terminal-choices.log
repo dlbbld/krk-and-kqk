@@ -1,4 +1,0 @@
-queen {'C1': 72, 'A1': 120, 'M2': 32}
-queen-push {'C1': 72, 'A1': 120, 'M2': 32}
-queen-half {'B1': 472, 'FF4': 160, 'FR4': 160}
-queen-quarter {'B1': 72, 'A1': 240, 'M2': 48}

@@ -1,6 +1,7 @@
 name = "proof"
 defaultTargets = ["Probe", "Native", "Theorem", "HistoryTheorem", "HalfWitness", "QuarterTheorem",
-  "KnightFollowTheorem", "KnightFollowHistoryTheorem", "KnightFollowWitness", "QuarterFullTheorem"]
+  "KnightFollowTheorem", "KnightFollowHistoryTheorem", "KnightFollowWitness", "QuarterFullTheorem",
+  "QuarterWitness"]
 
 [[lean_lib]]
 name = "Probe"
@@ -63,6 +64,9 @@ name = "QuarterCertificate"
 
 [[lean_lib]]
 name = "QuarterFullTheorem"
+
+[[lean_lib]]
+name = "QuarterWitness"
 
 [[lean_lib]]
 name = "QuarterDiagnostics"

@@ -1,0 +1,3 @@
+['.gemini/antigravity-cli/antigravity-oauth-token', '.gemini/config/hooks.json']
+{'prompt.md': 'f3a1c0e93a73044e42ae8dcc09966ed2c27a7c9dd206e082b1c6a4348df5b771', 'selector-interface.md': '21d52e505e856f7938a3c9b76c5b059a7f01f4baa69d98e7fec711ab43087ddb', 'instructions.md': '55b00c597dcf2bd807a68f2779e827535ce62a57a45ea95de8cd220f55789c9d'}
+c028be6348f50d4e34d5ee326e3225ef8947fb4d133b106729c373c06214bfab

@@ -1,0 +1,22 @@
+{
+  "base_commit": "f82b7022c5583bb9c8e868dda339579bd47d9467",
+  "original_runtime_id": "443117dacc17f82e",
+  "experimental_runtime_id": "d479fc9a91262827",
+  "patch": "rule-1.2-guarded-edge.patch",
+  "methods": {
+    "KRK half-board": {
+      "legal_starts": 175168,
+      "boards_selecting_1_2": 2504,
+      "distinct_board_move_pairs_for_1_2": 7984,
+      "graph_body_sha256": "46f71840d381f3f8d1aea989d5c57c645919bdd0d6c03658816d63bb175a0b1a",
+      "baseline_and_both_experimental_exports_identical_after_first_line": true
+    },
+    "KQK Knight Follow": {
+      "legal_starts": 144508,
+      "boards_selecting_1_2": 136,
+      "distinct_board_move_pairs_for_1_2": 936,
+      "graph_body_sha256": "4495bb28560290aae36d390f386b6c93d0167ac260d25d838b3f152cd05420cd",
+      "baseline_and_both_experimental_exports_identical_after_first_line": true
+    }
+  }
+}

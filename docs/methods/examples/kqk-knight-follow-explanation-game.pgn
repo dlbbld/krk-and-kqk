@@ -1,0 +1,12 @@
+[Event "KQK Knight Follow: most rules in one game"]
+[Site "Method explanation; replies chosen so that most rules occur, longest defence from move 8"]
+[Date "2026.12.02"]
+[Round "?"]
+[White "?"]
+[Black "Illustrative replies to move 7, then the longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/5k2/2QK4 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "11"]
+
+1. Qa1 { [%rule 1.3] Go to a corner. } 1... Ke3 2. Qa2 { [%rule 1.1] Build a valid quarter cage. } 2... Ke4 3. Qd2 { [%rule 2.1] Move to knight distance. } 3... Kf3 4. Qe1 { [%rule 3.4] Follow. } 4... Kg2 5. Qe3 { [%rule 3.2] Invert from edge rank. } 5... Kf1 6. Kd2 { [%rule 3.5] Keep the queen in place. } 6... Kg2 7. Qf4 { [%rule 3.4] Follow. } 7... Kh1 8. Qg4 { [%rule 3.1] Corner finish. } 8... Kh2 9. Ke3 { [%rule 4.4] Approach diagonally. } 9... Kh1 10. Kf3 { [%rule 4.2] Approach along a rank or file. } 10... Kh2 11. Qg2# { [%rule 4.1] Mate. } 1-0

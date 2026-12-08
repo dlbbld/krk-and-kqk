@@ -1,0 +1,17 @@
+PASS  clean mate in one: length 1, failures [], audit []
+PASS  a winning option beside a drawing option: length None, failures ['stalemate'], audit []
+PASS  mate where the rule requires a reply: length 1, failures [], audit ['game ends where a reply is required']
+PASS  mate allowed either way: length 1, failures [], audit []
+PASS  mate stated but not mate: length None, failures ['mate stated but not mate'], audit []
+PASS  rook lost: length None, failures ['piece lost'], audit []
+PASS  illegal move: length None, failures ['illegal move'], audit []
+PASS  instruction gap: length None, failures ['instruction gap'], audit []
+PASS  no option and no gap: length None, failures ['no move'], audit []
+PASS  one-move rule with two moves: length 1, failures [], audit ['one-move rule with several moves']
+PASS  a note from the selector: length 1, failures [], audit ['selector note']
+PASS  cycle of board and memory: length None, failures ['cycle of board and memory'], audit []
+PASS  second occurrence, different memories, no third: length 3, failures [], audit [], most occurrences white/black to move (2, 1)
+PASS  third occurrence across different memories: length 5, failures [], audit [], most occurrences white/black to move (3, 2)
+PASS  same move with two continuations, one of them a gap: length None, failures ['instruction gap'], audit [], options kept apart at the start: 2
+PASS  longer than fifty moves: length None, failures ['longer than fifty moves'], audit []
+16 of 16 controls passed

@@ -1,0 +1,30 @@
+{
+ "method": "kqk-knight-follow",
+ "decisions": 195148,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "C2: own condition True": 136,
+  "C3: own condition True": 352,
+  "F1: own condition True": 416,
+  "F2: own condition True": 2404,
+  "F3: own condition True": 2404,
+  "M1: own condition True": 480,
+  "M2: own condition True": 40,
+  "M3: own condition True": 40
+ },
+ "passed-over evaluations per rule": {
+  "C2": 376,
+  "C3": 24,
+  "F1": 40616,
+  "F2": 38212,
+  "F3": 35808,
+  "M1": 1632,
+  "M2": 2112,
+  "M3": 1592
+ },
+ "rare corner start mate, branch and direction": {},
+ "unknown rule labels": {},
+ "continuation steps, not scanned": {},
+ "examples": {}
+}

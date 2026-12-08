@@ -1,0 +1,6 @@
+frozen: 2026-11-30T13:35:27Z
+reviewer: grok grok-4.7 effort high
+session: ee3376f9-2c5f-43b0-8ea7-77401218f1cd
+prompt: Read prompt.md in this folder and follow it.
+other inputs: none
+excluded: Rust target/ and Python __pycache__ directories

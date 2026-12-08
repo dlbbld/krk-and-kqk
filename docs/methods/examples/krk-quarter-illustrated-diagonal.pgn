@@ -1,0 +1,28 @@
+[Event "Quarter-board: 4.R4, the diagonal king step"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/4RK2/2k5 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "7"]
+[RulesCovered "4.R1 4.R2 4.R4 5.R1"]
+
+1. Ke3
+{ [%rule 4.R4] [%phase 4] The pieces are connected and Black is confined to ranks 1 and 2: a one-rank quarter cage with corner a1. Its rook cage lock square is c2 and its king cage lock square is b3. The rook cannot shrink while guarded. Our king is not on rank 3, the lock square's rank, but it is on the rook's rank. Move it diagonally to e3, the square that guards the rook and is outside the valid quarter cage. }
+1... Kb1 2. Rd2
+{ [%rule 4.R1] [%phase 4] Our king guards d2. Move the rook there: the valid cage shrinks from ten to eight squares and keeps its corner. }
+2... Ka1 3. Kd3
+{ [%rule 4.R4] [%phase 4] Our king is now on rank 3, the rank of its lock square b3. Step one square along that rank towards b3. }
+3... Kb1 4. Rc2
+{ [%rule 4.R1] [%phase 4] The rook reaches its cage lock square c2, guarded by our king. The valid cage has six squares. }
+4... Ka1 5. Kc3
+{ [%rule 4.R4] [%phase 4] The rook is on its lock square, but our king cannot yet reach b3. Step along rank 3 to c3. }
+5... Kb1 6. Kb3
+{ [%rule 4.R2] [%phase 4] The rook is on the rook cage lock square. Move our king onto the king cage lock square b3; this builds the target cage. Continue with the mating rules. }
+6... Ka1 7. Rc1#
+{ [%rule 5.R1] [%phase 5] Black is in the quarter cage's corner. Move the rook onto Black's king's rank: checkmate. }
+1-0

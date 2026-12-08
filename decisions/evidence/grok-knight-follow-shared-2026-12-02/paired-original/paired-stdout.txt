@@ -1,0 +1,52 @@
+{
+  "program": "tools/review_paired_compare.py",
+  "program_sha256": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+  "selector": "in/selector.py",
+  "selector_sha256": "be415946e32125a606132b8a464446b0f8509a8a58a3abdd3c6b7d08ddffc8c7",
+  "max_work": 1000000,
+  "comparison complete": true,
+  "graph": {
+    "source": "443117dacc17f82e",
+    "method": "KQK knight follow method",
+    "nodes": 195148
+  },
+  "compared": {
+    "starts paired": 144508,
+    "White move sets compared": 288280,
+    "shared moves compared for rule number": 670784,
+    "shared moves compared for manoeuvre step": 670784,
+    "Black reply sets compared": 670784,
+    "successors paired": 2082040,
+    "moves with several continuations under one rule": 0
+  },
+  "paired states": 288280,
+  "author nodes paired": 195148,
+  "author nodes not reached by pairing": 0,
+  "selector states paired": 285496,
+  "differences": {
+    "expected starts missing from the graph": 0,
+    "starts of the graph that are not expected": 0,
+    "selector exception": 0,
+    "selector reports a gap": 0,
+    "selector result that cannot be read": 0,
+    "White move sets that differ": 0,
+    "rule numbers that differ on a shared move": 0,
+    "continuations of one move under one rule that differ": 0,
+    "manoeuvre steps that differ": 0,
+    "Black reply sets or game endings that differ": 0,
+    "game ends where the selector expects a reply": 0,
+    "selector states mate where the game continues": 0,
+    "selector states mate at stalemate": 0,
+    "reply without a successor": 0
+  },
+  "examples": {},
+  "established": {
+    "no difference on any paired state": true,
+    "at least one start paired": true,
+    "every node of the author graph paired": true,
+    "starts of the graph equal the expected starts": true,
+    "expected starts": 144508
+  },
+  "complete equivalence on every paired state": true,
+  "seconds": 54.2
+}

@@ -1,0 +1,66 @@
+{
+  "source commit": "06fb64e61e4243581ad2c33a35c58ea5a4bfd1c0",
+  "runtime source": "443117dacc17f82e",
+  "program hashes (LF)": {
+    "review_checker.py": "5c6e07c5270f2fbb1bc87a86b0732871baefc72366ccc4ecb22a54ee5cad82bf",
+    "review_paired_compare.py": "01b9266973b3249a2813d8e5aace91f6739c992e64b6624380c7a1f3b91e09d0"
+  },
+  "graph SHA-256": "822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912",
+  "stage one archive SHA-256": "b00a44d30789285328cba861954f504717db602b64376d312990ee2f16b058c5",
+  "a1": {
+    "maximum": null,
+    "reached boards": 1,
+    "exploration complete": true,
+    "affected starts": {
+      "illegal move": 1
+    }
+  },
+  "a2": {
+    "maximum": null,
+    "reached boards": 149,
+    "exploration complete": false,
+    "affected starts": {
+      "exploration stopped at the state limit": 1
+    }
+  },
+  "a3": {
+    "maximum": 3,
+    "reached boards": 2,
+    "exploration complete": true,
+    "affected starts": {
+      "one-move rule with several moves": 1,
+      "inconsistent one-move declaration": 1
+    }
+  },
+  "a4": {
+    "maximum": null,
+    "reached boards": 1,
+    "exploration complete": true,
+    "affected starts": {
+      "instruction gap": 1
+    }
+  },
+  "history blind gate": "blind exploration incomplete",
+  "quarter-board": {
+    "starts": 175168,
+    "maximum": 36,
+    "mean": "24.908864633",
+    "author nodes paired": 176672,
+    "paired differences with original adapter": {
+      "manoeuvre steps that differ": 1880
+    },
+    "paired differences with numbered adapter": 0,
+    "original adapter SHA-256": "d64e02d42e028599f831198c3a82095dc33ff172be7a87824255fa62b3ae7977",
+    "numbered adapter SHA-256": "95fa85b6a8175482cfcb551834f8ac0fcb8f45c1615b27cb9758514e90ba0a9d",
+    "blind table hashes for both adapters": {
+      "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+      "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+      "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "paired state trace SHA-256": "e81171704038458a45299d5aa671b1996d81a7801e4e7a148cbcad6accfe32aa",
+    "direct frozen board comparator": {
+      "moves and per-start lengths agree": true,
+      "rule numbers agree": true
+    }
+  }
+}

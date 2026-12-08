@@ -1,0 +1,44 @@
+{
+  "program": "paired_compare.py (pilot 2026-12-01)",
+  "program_sha256": "ccc483f76b2df1fcfe393249bd0a4eac05337d560ae7c5fca8f047f529cb7a1e",
+  "graph": {
+    "source": "d3244f69d707d36c",
+    "method": "KRK quarter-board",
+    "nodes": 176672
+  },
+  "selector": "adapters/mutant_krk_quarter.py",
+  "compared": {
+    "starts paired": 175168,
+    "White move sets compared": 176672,
+    "shared moves compared for rule number": 509496,
+    "shared moves compared for manoeuvre step": 509495,
+    "Black reply sets compared": 509495,
+    "successors paired": 2611259
+  },
+  "paired states": 176672,
+  "author nodes paired": 176672,
+  "author nodes not reached by pairing": 0,
+  "selector states paired": 176672,
+  "differences": {
+    "selector reports a gap": 0,
+    "White move sets that differ": 0,
+    "rule numbers that differ on a shared move": 1,
+    "one move under one rule with several continuations (not paired)": 0,
+    "manoeuvre steps that differ": 0,
+    "Black reply sets or game endings that differ": 0,
+    "game ends where the selector expects a reply": 0,
+    "reply without a successor": 0
+  },
+  "examples": {
+    "rule numbers that differ on a shared move": [
+      {
+        "board": "4k2K/8/5R2/8/8/8/8/8 w - - 0 1",
+        "author memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false, quick_from_b1: false })",
+        "selector memory": "(1, 0)",
+        "detail": "f6g6: author ['1.4'] | selector ['1.3']"
+      }
+    ]
+  },
+  "complete equivalence on every paired state": false,
+  "seconds": 35.6
+}

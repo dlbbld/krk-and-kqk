@@ -1,0 +1,23 @@
+[Event "KRK half-board: file play and rank-play restart"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "KRK half-board method"]
+[Black "Best defence"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "4k3/8/8/8/8/8/8/6RK w - - 0 1"]
+
+{ The main line follows the half-board method and shows the longest defence
+  from this starting position: mate in 28 White moves. }
+1. Rf1 (1. Rg7 Kf8 { Start the method afresh from this position. With 2. Ra7,
+  White chooses rank play and mates in 11 White moves against best defence. }
+  2. Ra7 Ke8 3. Kg2 Kd8 4. Kf3 Kc8 5. Ke4 Kb8 6. Rh7 Kc8 7. Kd5 Kd8
+  8. Ke6 Kc8 9. Kd6 Kb8 10. Kc6 Ka8 11. Kb6 Kb8 12. Rh8#)
+1... Ke7 2. Kg2 Ke6 3. Kg3 Ke5 4. Kg4 Ke6 5. Kg5 Ke7 6. Kg6 Ke6
+7. Re1+ Kd5 8. Kf5 Kd4 9. Re8 Kd3 10. Kf4 Kd2 11. Kf3 Kd3
+12. Rd8+ Kc4 13. Ke4 Kc5 14. Rd1 Kc6 15. Ke5 Kc7 16. Ke6 Kc6
+17. Rc1+ Kb5 18. Kd5 Kb4 19. Rc8 Kb3 20. Kd4 Kb2 21. Kd3 Kb3
+22. Rb8+ Ka4 23. Kc4 Ka5 24. Rb1 Ka6 25. Kc5 Ka7 26. Kc6 Ka8
+27. Kc7 Ka7 28. Ra1# 1-0

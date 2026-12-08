@@ -1,8 +1,9 @@
-"""Export instruction-only, two-stage AI litmus packets for all six methods.
+"""Export instruction-only, two-stage AI litmus packets for the three methods.
 
 No controller, project checker, review or measured result is exported. Read
 definitions and core playing instructions from an exact Git commit. The
-measurement prompt is separate from the initial two-file ZIP.
+initial ZIP holds the instructions, the request and the method-neutral form
+of the selector; the assessment request is separate.
 """
 import argparse
 from dataclasses import dataclass
@@ -34,17 +35,19 @@ METHODS = (
            '## Definitions', '## Explanations'),
     Method('kqk-knight-follow', 'KQK knight follow', 'queen', 'kqk-knight-follow-method.md',
            '## Definitions', '## Explanations'),
-    Method('kqk-half', 'KQK half-board', 'queen', 'kqk-half-board-method.md',
-           '## The words', '## Explanations'),
-    Method('kqk-quarter', 'KQK quarter-board', 'queen', 'kqk-quarter-board-method.md',
-           '## The words', '## Explanation'),
-    Method('kqk-knight-push', 'KQK knight push', 'queen', 'kqk-knight-push-method.md',
-           '## The words', '## Explanations'),
 )
 
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def heading_anchor(heading):
+    return re.sub(r'[^\w -]', '', heading.lower()).replace(' ', '-')
+
+
+def heading_targets(markdown):
+    return {'#' + heading_anchor(h) for h in re.findall(r'^#{1,6} (.+)$', markdown, re.M)}
 
 
 def instruction_excerpt(source, method):
@@ -74,13 +77,16 @@ def instruction_excerpt(source, method):
         raise ValueError(f'{method.key}: missing playing-instruction section')
     if not re.search(r'^#{3,4} Phase (?:zero|one)\b', body, re.M):
         raise ValueError(f'{method.key}: missing first phase')
-    if re.search(r'\]\([^)]*\)|https?://', body):
+    targets = heading_targets(body)
+    checked = re.sub(r'(?<!!)\[([^\]\n]+)\]\((#[a-z0-9-]+)\)',
+                     lambda m: m[1] if m[2] in targets else m[0], body)
+    if re.search(r'\]\([^)]*\)|https?://', checked):
         raise ValueError(f'{method.key}: external input dependency; inspect before exporting')
     return f'# {method.name}\n\n{body}'.encode('utf-8')
 
 
 def archive_bytes(files):
-    """Stable two-file input archives can be compared by hash across exports."""
+    """Stable input archives can be compared by hash across exports."""
     output = io.BytesIO()
     with zipfile.ZipFile(output, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in sorted(files.items()):
@@ -94,14 +100,15 @@ def render(template, method):
     return template.replace('{{METHOD_NAME}}', method.name).replace('{{PIECE}}', method.piece).encode('utf-8')
 
 
-def package_files(sources, implementation_prompt, measurement_prompt, commit):
+def package_files(sources, implementation_prompt, measurement_prompt, commit, interface):
     """Pure package builder; coordinator metadata never enters the initial ZIPs."""
     files, entries = {}, []
     for method in METHODS:
         source = sources[method.key].replace('\r\n', '\n')
         instructions = instruction_excerpt(source, method)
         initial = {'instructions.md': instructions,
-                   'prompt.md': render(implementation_prompt, method)}
+                   'prompt.md': render(implementation_prompt, method),
+                   'selector-interface.md': interface.replace('\r\n', '\n').encode('utf-8')}
         packet = archive_bytes(initial)
         files[f'{method.key}/01-initial.zip'] = packet
         files[f'{method.key}/02-measure.md'] = render(measurement_prompt, method)
@@ -115,27 +122,30 @@ def package_files(sources, implementation_prompt, measurement_prompt, commit):
     manifest = dict(schema_version=1, purpose='Instruction-only first test; no AI run performed.',
                     source_commit=commit, builder_sha256_lf=sha256(Path(__file__).read_bytes().replace(b'\r\n', b'\n')),
                     hash_convention='SHA-256; input text is UTF-8 with LF line endings.',
-                    stage_one_access='Only the two files inside the selected initial ZIP.',
-                    stage_two_access='The frozen first-stage artifacts and the measurement prompt.',
+                    stage_one_access='Only the three files inside the selected initial ZIP.',
+                    stage_two_access="The frozen first-stage artifacts, the coordinator's blind result and the assessment request.",
                     methods=entries)
     files['manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode('utf-8')
     rows = '\n'.join(f'| {m.name} | [{m.key}/01-initial.zip]({m.key}/01-initial.zip) | '
                      f'[{m.key}/02-measure.md]({m.key}/02-measure.md) |' for m in METHODS)
-    files['README.md'] = ("""# Six-method instruction litmus test
+    files['README.md'] = ("""# Three-method instruction litmus test
 
-This package prepares six independent tests. No AI review or measurement has
+This package prepares three independent tests. No AI review or measurement has
 been run. Use a fresh AI context and a separate workspace for each method,
 outside the author's repository, with access restricted to the supplied files.
 
 1. Extract only the chosen `01-initial.zip` into that workspace. Give the AI
-   `prompt.md` and `instructions.md`. Do not upload this entire bundle or give
-   it repository, prior-chat, review or result access.
+   `prompt.md`, `instructions.md` and `selector-interface.md`. Do not upload
+   this entire bundle or give it repository, prior-chat, review or result
+   access.
 2. Save the complete initial response, interpretation, code, access record and
    every supplied input. Copy them to an immutable snapshot and record SHA-256
    hashes before continuing. Record any author clarification as another input;
    do not silently replace the independent reading.
-3. Then send that method's `02-measure.md`. Save the measurement harness,
-   results, games and hashes. Keep the original method source frozen.
+3. Run `tools/review_checker.py` on the frozen `selector.py` yourself, freeze
+   its result, copy it into the workspace as `blind-result/` and send that
+   method's `02-measure.md`. Save the assessment and hashes. Keep the
+   original selector frozen.
 4. Only after both stages are frozen compare with the author's implementation.
    Keep disagreements and failures. Fill `comparison.md` from the reports.
 
@@ -143,8 +153,8 @@ outside the author's repository, with access restricted to the supplied files.
 | --- | --- | --- |
 """ + rows + """
 
-The initial ZIPs contain only definitions, core playing instructions and a
-neutral implementation prompt. Explanations, example games, project code and
+The initial ZIPs contain only definitions, core playing instructions, a
+neutral implementation prompt and the method-neutral form of the selector. Explanations, example games, project code and
 known measurements are excluded. Tables within the
 definitions remain; explanatory tables do not become additional inputs. If
 essential information is missing, that is a finding, not permission to fetch it.
@@ -184,13 +194,14 @@ def export(destination, ref='HEAD'):
         sources[method.key] = data.decode('utf-8')
     prompts = [(ROOT / 'docs/litmus' / name).read_text(encoding='utf-8')
                for name in ('01-implement.md', '02-measure.md')]
-    files = package_files(sources, *prompts, commit)
+    interface = (ROOT / 'docs/litmus/selector-interface.md').read_text(encoding='utf-8')
+    files = package_files(sources, *prompts, commit, interface)
     destination.mkdir(parents=True)
     for name, data in files.items():
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    bundle = destination / 'six-method-litmus.zip'
+    bundle = destination / 'three-method-litmus.zip'
     bundle.write_bytes(archive_bytes(files))
     return bundle
 
@@ -204,7 +215,7 @@ def main():
         bundle = export(args.output.resolve(), args.ref)
     except (ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f'{exc}\n')
-    print(f'Created six instruction-only test packets: {bundle}')
+    print(f'Created three instruction-only test packets: {bundle}')
     print('No AI runs or method measurements have been performed.')
 
 

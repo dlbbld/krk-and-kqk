@@ -1,0 +1,14 @@
+k7/8/8/8/8/3Q4/5K2/8 w - - 0 1 | d3b1 | 2.2 Move to an adjacent rank or file
+k7/8/8/8/8/3Q4/5K2/8 w - - 0 1 | d3b3 | 2.2 Move to an adjacent rank or file
+k7/8/8/8/8/3Q4/5K2/8 w - - 0 1 | d3b5 | 2.2 Move to an adjacent rank or file
+k7/8/8/8/8/3Q4/5K2/8 w - - 0 1 | d3d7 | 2.2 Move to an adjacent rank or file
+k7/8/8/8/8/3Q4/5K2/8 w - - 0 1 | d3h7 | 2.2 Move to an adjacent rank or file
+1k6/3Q4/8/8/8/8/5K2/8 w - - 2 2 | f2e3 | 4.4 Approach diagonally
+3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1 | d2c1 | 1.2 Reach the edge
+3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1 | d2d1 | 1.2 Reach the edge
+3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1 | d2e1 | 1.2 Reach the edge
+3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1 | d2a2 | 1.2 Reach the edge
+3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1 | d2h2 | 1.2 Reach the edge
+3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1 | d2a5 | 1.2 Reach the edge
+3k4/8/3K4/8/8/8/3Q4/8 w - - 0 1 | d2h6 | 1.2 Reach the edge
+Legal Black replies after Qd7: ['a8b8']

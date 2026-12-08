@@ -1,6 +1,0 @@
-2026-10-26T03:59:15Z harness v1 krk_harness.py 11f651e8f203dafdc2b92ce095aeb730395fd151744dac571591dc574aaaa7bb
-2026-10-26T03:59:15Z controls v1 harness_controls.py 54f3a35dc9804e014565544f0b704a29c036c34918b97cc40c62b74c5f23f5d6
-2026-10-26T03:59:27Z harness v2 krk_harness.py a1616c3630ebccd5d9cb0017752fb8034e68087ffd1e28a26650063df058417c (fix: Graph.mem_str missing; v1 crashed in C01)
-2026-10-26T04:00:32Z harness v3 krk_harness.py 25fac11690c40c069f3f611092f58094b52792ff14dfa259199a267df5b4eb47 (progress logs in repetition/dp; counts written before witnesses; witness errors recorded)
-2026-10-26T04:00:32Z controls v2 harness_controls.py 29b722cc56f1954f3b6d81aa86daf3f60a225b1f73b3b78c0104940ff6a0f65e (adds C19 injected witness failure)
-2026-10-26T04:00:59Z harness v4 krk_harness.py 7cc28b63fb385b7400408658d0da0da15824105bb6d07e5ce9653dec021f530a (recorded command now includes script path)

@@ -1,0 +1,63 @@
+{
+  "candidate": "d3de1c1993860e82c3d9f09019481f18ebd8e2f2",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "methods": {
+    "krk-half": {
+      "graph_sha256": "3280ef7b7b1fb358e183f9a1c1bc68c9995b4a245c31eb39a6599b908feae943",
+      "graph_bytes": 83778233,
+      "headers": [
+        [
+          "source",
+          "893b5879864c4c90"
+        ],
+        [
+          "method",
+          "KRK half-board"
+        ]
+      ],
+      "cargo_build": "cargo build --release --bin krk_daniel --bin kqk_daniel",
+      "export_command": "krk_daniel --half graph",
+      "binary_sha256": "e10b3991a4148c7b4f18792baf02ca3f6c08e5c739a73f7435de7d50d1935b63",
+      "packet_zip_sha256": "2033ed4a8ec5adcd7eab0d37f5835de15b09289901f1bf8b0870ebbcdb8ab881",
+      "packet_files": 62
+    },
+    "krk-quarter": {
+      "graph_sha256": "8bda36c3158e3f4fa48898686a46bff82b18f442a8d52150b9192d7fe3e220bf",
+      "graph_bytes": 181249610,
+      "headers": [
+        [
+          "source",
+          "893b5879864c4c90"
+        ],
+        [
+          "method",
+          "KRK quarter-board"
+        ]
+      ],
+      "cargo_build": "cargo build --release --bin krk_daniel --bin kqk_daniel",
+      "export_command": "krk_daniel --quarter graph",
+      "binary_sha256": "e10b3991a4148c7b4f18792baf02ca3f6c08e5c739a73f7435de7d50d1935b63",
+      "packet_zip_sha256": "e0bca3edb05cd2475e01d4fd873fe3a7d2ec4445d62bc5c1cb201b6f08d49478",
+      "packet_files": 62
+    },
+    "kqk-knight-follow": {
+      "graph_sha256": "981466d88ef9ddb8c30a62fa8c9f5eb8c8399ee09028a751dae4e17941a8f34d",
+      "graph_bytes": 122740096,
+      "headers": [
+        [
+          "source",
+          "893b5879864c4c90"
+        ],
+        [
+          "method",
+          "KQK knight follow method"
+        ]
+      ],
+      "cargo_build": "cargo build --release --bin krk_daniel --bin kqk_daniel",
+      "export_command": "kqk_daniel --knight-follow graph",
+      "binary_sha256": "d7dd09b2c43f504641157a5dd748b6fa1d1e3f32a214dfebff7c603386b5af65",
+      "packet_zip_sha256": "5632453a31f761b184c81ff53171c1a1bb36fcde127402e1afe828e1a2d918b8",
+      "packet_files": 49
+    }
+  }
+}

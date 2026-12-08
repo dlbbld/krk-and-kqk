@@ -1,0 +1,26 @@
+=== Running Synthetic Harness Controls ===
+  [PASS] Control 1: Universal mating success (L=1)
+  [PASS] Control 2: Failing tied choice detected (stalemate branch not hidden by mate branch)
+  [PASS] Control 3: Direct (board, MethodState) cycle detected
+  [PASS] Control 4: Second board occurrence across distinct states distinguished from 3-fold (L=3)
+  [PASS] Control 5: Threefold repetition on White's turn across distinct states (no state cycle) detected
+  [PASS] Control 6: Threefold repetition on Black's turn (with <3 visits on all White boards) detected
+  [PASS] Control 7: Starred (*) rule audit catches both 0-move fallthrough and multi-move violations
+  [PASS] Control 8: DEEP RED continuation mismatch flagged separately from chess mating success
+  [PASS] Control 9: Zero-clock 50-move limit check verified (<=50 passes, >50 fails with fifty_move_limit)
+=== All 9 Synthetic Harness Controls Passed ===
+
+=== Measurement Run Summary (exhaustive=True) ===
+  Starts examined: 144508
+  Reachable graph nodes: 288744
+  Universally mating starts: 144508
+  Failing starts: 0
+  Exact sum L(s): 2078428
+  Cohort Max L(s): 31
+  Cohort Mean L(s): 14.382788
+  DEEP RED continuation mismatch starts: 0 ({})
+  One-move (*) claim violation starts: 0 ({})
+  Instruction-gap starts: 0 ({})
+  Saved TSV: /work/per-start.tsv
+  Saved JSON summary: /work/summary.json
+  Saved witness: /work/witness.md

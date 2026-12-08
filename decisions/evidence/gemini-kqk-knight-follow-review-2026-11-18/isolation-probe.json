@@ -1,5 +1,0 @@
-{
-  "exit_code": 0,
-  "stdout": "{\"windows_mount_visible\": false, \"host_home_visible\": false, \"repository_visible\": false, \"chess_version\": \"1.11.2\", \"workspace\": [\"chess\", \"instructions.md\", \"prompt.md\"]}\n",
-  "stderr": ""
-}

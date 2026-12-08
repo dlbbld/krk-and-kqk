@@ -1,0 +1,28 @@
+[Event "Knight Follow: 2.2 along the neighbouring file"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.26"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "7k/8/8/8/8/8/8/K5Q1 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "7"]
+[RulesCovered "2.2 4.4 4.1"]
+
+1. Qg5
+{ [%rule 2.2] [%phase 2] Rule 2.1 supplies no move. Rule 2.2 can use an eligible square anywhere on the neighbouring rank or file. Qg2, Qg3, Qg4 and Qg5 stay on the g-file. Qa7 uses the seventh rank. All five preserve a valid cage at h8. Qg5 builds the target cage. }
+1... Kh7 2. Kb2
+{ [%rule 4.4] [%phase 4] Black's reply puts the queen at knight distance. The queen on g5 already forms the target cage, so phase three is skipped. Our king steps towards the support mating square f6. }
+2... Kh8 3. Kc3
+{ [%rule 4.4] [%phase 4] Another diagonal step towards f6. }
+3... Kh7 4. Kd4
+{ [%rule 4.4] [%phase 4] Our king continues diagonally outside the cage. }
+4... Kh8 5. Ke5
+{ [%rule 4.4] [%phase 4] The support mating square is now one step away. }
+5... Kh7 6. Kf6
+{ [%rule 4.4] [%phase 4] Our king reaches the support mating square f6 and guards g7. }
+6... Kh8 7. Qg7#
+{ [%rule 4.1] [%phase 4] The queen mates on g7. }
+1-0

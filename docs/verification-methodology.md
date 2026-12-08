@@ -56,14 +56,15 @@ uses the longest permitted continuation, not optimal play.
 | Source and domain identity | The graph and executable correspond to the source being checked; roots are valid, distinct starting boards in the declared material/turn domain. | [Source identity](../tools/method_tools.py), [graph replay](../tools/method_graph.py) |
 | Independent chess replay | White moves are legal, every legal Black reply is present, successor boards agree, and a reported terminal result is checkmate. | [Graph verifier](../tools/method_graph.py), using python-chess |
 | Universal termination and bounds | A position succeeds only when all its permitted successors succeed; unresolved cycles or other failures cannot acquire a finite mating bound. | [Graph verifier](../tools/method_graph.py), [production graph analysis](../src/bin/support/measurement.rs) |
-| Instruction interpretation | Where a retained document model exists, its complete candidate sets, rule labels, ties and successor continuations are paired with the controller throughout reached play. | [Knight Push model](../tools/checks/kqk_knight_push_document_model.py), [KQK half-board model](../tools/checks/kqk_half_document_model.py), [KRK quarter-board pairing](../tools/checks/krk_quarter_continuation_check.py) |
+| Instruction interpretation | For each method a retained document model exists. Its complete candidate sets, rule labels, ties and successor continuations are paired with the controller throughout reached play. | [KRK half-board pairing](../tools/checks/krk_half_pairing_check.py), [KRK quarter-board pairing](../tools/checks/krk_quarter_continuation_check.py), [Knight Follow model](../tools/checks/kqk_knight_document_model.py) |
 | Rule priority and availability | Earlier written factual conditions are not silently passed over for lack of a move; the rule forms distinguish a fact from a move-availability condition. | [Skipped conditions](../tools/checks/skipped_condition_check.py), [rule forms](../tools/checks/rule_form_check.py) |
 | Written continuations | Proceeding to a phase and resuming at a named rule are distinguished; conditional continuations are evaluated at the stated time, before or after Black's reply. | [Explicit continuations](../tools/checks/explicit_continuations_check.py) |
 | Phase exits | Leaving a phase, including ending in mate, satisfies the exit state stated in the instructions. | [Exit-state checker](../tools/checks/exit_state_check.py) |
-| Terminal permissions and uniqueness claims | Mating moves agree with the instructions' explicit endings; marked one-move rules have the stated candidate count on reached play. | [Queen terminal choices](../tools/checks/kqk_terminal_choices_check.py), [move-choice counts](../tools/checks/move_choice_counts.py) |
+| Terminal permissions and uniqueness claims | Mating moves agree with the instructions' explicit endings; marked one-move rules have the stated candidate count on reached play. | [mating rules of all three methods](../tools/checks/mating_rules_check.py), [queen terminal choices](../tools/checks/kqk_terminal_choices_check.py), [move-choice counts](../tools/checks/move_choice_counts.py) |
 | Board history | Acyclic method-state play does not conceal a third occurrence of the same board with different memory; repetition is checked on White's and Black's turns. | [History library](../tools/checks/acyclic_board_history.py), [live runner](../tools/live_checks.py) |
-| Geometry and finishing data | Definition/table coordinates, direction-specific geometry and relevant board symmetries agree with the implemented moves. | [Finishing table check](../tools/checks/kqk_final_cage_table_check.py), [Knight Push audit](../tools/checks/knight_push_review_check.py) |
-| Published examples | Complete PGNs use the permitted moves and remembered continuations, their rule annotations agree with selection, and their lines end legally in mate. | [Example replay](../tools/checks/example_games_check.py), [illustrated-guide check](../tools/checks/illustrated_guides_check.py) |
+| Claims in the Notes | Every fact that a Note of a method document states holds on the complete graph or on every placement it speaks of; a Note the check does not know is refused. | [Note claims](../tools/checks/note_claims_check.py) |
+| Geometry and finishing data | Definition/table coordinates and direction-specific geometry agree with the implemented moves. | [Finishing table check](../tools/checks/kqk_final_cage_table_check.py) |
+| Published examples | Complete PGNs, including the three games of the paper's Appendix B with their side line and move tables, use the permitted moves and remembered continuations, their rule annotations agree with selection, and their lines end legally in mate. | [Example replay](../tools/checks/example_games_check.py), [illustrated-guide check](../tools/checks/illustrated_guides_check.py) |
 | Rejection controls | Deliberately malformed evidence, false claims or known counterexamples are rejected, testing the checker as well as the method. | [Tool controls](../tests/test_method_tools.py), [checker-library controls](../tests/test_check_libraries.py), [documentation controls](../tests/test_doc_gates.py) |
 
 The table describes complementary scopes, not one identical proof mechanism
@@ -98,9 +99,14 @@ the complete re-measurement and the focused checks for those starts.
 
 For half-board, the current coverage combines that play pairing with focused
 rule tests, full chess replay, continuation and exit checks, factual-condition
-checks and move-count markers. It does not use the same standalone
-document-model candidate-set pairing as the quarter-board method. Describe
-these scopes separately in the article. The half-board example validator
+checks and move-count markers. Since 2026-12-05 it also has a standalone
+document model, as the other two methods have: the
+[half-board instruction model](../tools/checks/krk_half_instruction_model.py)
+and its [pairing checker](../tools/checks/krk_half_pairing_check.py) compare
+rule numbers, candidate sets, Black replies, announced mates and longest lines
+throughout reached play. The
+[record](../decisions/krk-half-instruction-model-pairing-2026-12-05.md) has
+the result. The half-board example validator
 also carries the held axis; it cannot reselect an axis freely on every turn.
 
 ### KRK quarter-board
@@ -147,10 +153,10 @@ The architecture developed through repeated implementation-and-review
 iterations involving Codex and Claude Code. Review findings led to stronger
 tests for instruction compliance, continuation memory, terminal behaviour,
 repetition, source identity and the checkers' own rejection behaviour. Report
-these roles in the methodology and AI-assistance disclosure. Daniel describes
-more than ten review iterations; use "repeated review iterations" in the paper
-until an exact count and its counting convention are reconstructed from the
-dated records.
+the relevant roles in the AI-assistance disclosure. In the paper, explain
+which checks exercise the published rules, what those checks found and what
+limits apply. A brief statement that review was repeated communicates the
+extent of the work. Keep the sequence of individual reviews in the dated records.
 
 These development exchanges are not the publication gate's independent AI
 reviews. The distinction between code-aware development review and a fresh
@@ -168,7 +174,8 @@ For the paper, retain the instruction versions, committed production source,
 checker versions, commands, relevant outputs and scoped verification records.
 Distinguish a Git commit, runtime source identity and raw artifact hash. The
 existing measurement policy requires reproducible source identities and
-preservation of cited commits; see [Project DNA](../PROJECT_DNA.md).
+preservation of cited commits; see the
+[project decision log](../decisions/development/project-decisions.md).
 
 The graph checks are finite-domain computational verification. A separate
 [Lean formalisation](../proof/README.md) proves mating bounds of 37, 36

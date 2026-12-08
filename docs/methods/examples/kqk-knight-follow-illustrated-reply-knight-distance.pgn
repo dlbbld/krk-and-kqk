@@ -1,0 +1,22 @@
+[Event "Black’s reply establishes knight distance"]
+[Site "Illustrated companion"]
+[Date "2026.11.30"]
+[Round "?"]
+[White "KQK Knight Follow"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/6k1/8/8/KQ6 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "12"]
+[RulesCovered "2.2 3.4 3.1 4.4 4.1"]
+
+1. Qd3
+{ [%rule 2.2] [%phase 2] The queen reaches the neighbouring third rank. Black’s reply Kf4 puts the queen at knight distance. }
+1... Kf4 2. Qe2 { [%rule 3.4] [%phase 3] Phase three now supplies the first Follow move. }
+2... Kg5 3. Qe4 { [%rule 3.4] [%phase 3] } 3... Kh6 4. Qf5 { [%rule 3.4] [%phase 3] } 4...
+Kg7 5. Qe6 { [%rule 3.4] [%phase 3] } 5... Kh8 6. Qe7 { [%rule 3.1] [%phase 3] } 6... Kg8 7.
+Kb2 { [%rule 4.4] [%phase 4] } 7... Kh8 8. Kc3 { [%rule 4.4] [%phase 4] } 8... Kg8 9. Kd4
+{ [%rule 4.4] [%phase 4] } 9... Kh8 10. Ke5 { [%rule 4.4] [%phase 4] } 10... Kg8 11. Kf6
+{ [%rule 4.4] [%phase 4] } 11... Kh8 12. Qg7# { [%rule 4.1] [%phase 4] } 1-0

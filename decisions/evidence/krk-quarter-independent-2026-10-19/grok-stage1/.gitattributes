@@ -1,4 +1,0 @@
-*.md -text
-*.py -text
-inputs/*.md -text
-receipt.json text eol=lf

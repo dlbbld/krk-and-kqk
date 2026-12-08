@@ -1,0 +1,13 @@
+22:37:24 sandbox self-test: 16 of 16 as required
+22:37:24 reviewer account check: clean
+22:37:24 stage1: 3 files given
+22:37:26 STOPPED: stage1: the CLI's session files do not show what the settings require: turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses of turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 are recorded from model stand-in-other-model, not gpt-6.2-sol. This run is disqualified: no request follows and no stage of it is frozen. Keep it as evidence; a qualifying run needs a new settings file with a new folder.
+rehearsal other-model: the driver ended with exit 13
+workspace at the end: instructions.md prompt.md selector-interface.md
+frozen stages: none
+22:37:27 STOPPED: this run was stopped by the check of the CLI's record (2026-12-05T21:37:26Z stage1: turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses of turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 are recorded from model stand-in-other-model, not gpt-6.2-sol). It stays disqualified: no request follows and no stage of it is frozen. A qualifying run needs a new settings file with a new folder.
+restart after the stop: exit 13, requests 0
+22:37:27 STOPPED: this run was stopped by the check of the CLI's record (2026-12-05T21:37:26Z stage1: turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high; 1 responses of turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 are recorded from model stand-in-other-model, not gpt-6.2-sol). It stays disqualified: no request follows and no stage of it is frozen. A qualifying run needs a new settings file with a new folder.
+freeze by hand after the stop: exit 13, requests 0
+closed (partial, by the coordinator's decision: rehearsal of a session file that records another model); archives in /Users/claudecode/review-krk-half-codex-2026-12-05/rehearsal/other-model/krk-quarter/codex-after-review-archive
+rehearsal other-model: as expected

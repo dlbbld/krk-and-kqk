@@ -1,5 +1,358 @@
 # Changelog
 
+## 1.0.0 — Checkmating a lone king — 2026-12-08
+
+This version brings together three step-by-step procedures for king and rook
+or king and queen against a lone king. The paper gives their full playing
+instructions, complete games, and computational verification of the mating
+guarantees under the stated starting conditions.
+
+- The three illustrated method books are available as standalone HTML and A4
+  print editions.
+- The paper includes the written instructions, examples, and the results of
+  exhaustive graph checks and formal Lean proofs.
+- Gemini and Grok independently derived all three methods from the written
+  instructions. Their allowed moves and continuations agreed with the
+  reference program throughout reachable play.
+
+### Changes since 0.8.0
+
+- Lean witnesses, 2026-12-08: Daniel decided that the Lean witnesses replay the
+  games printed as a longest defence. The KRK half-board witness now replays
+  the game from Ka1, Rc6 against Kb3 that ends with 37.Rg8#, and the KQK
+  Knight Follow witness the game from Ka1, Qh3 against Kc2 that ends with
+  31.Qb7#. These are the games in the method texts, their example PGNs and
+  the method books. The KRK quarter-board witness already replayed its
+  printed game. Only the starting positions, the move lists and the comments
+  naming them changed. The kernel accepts both witnesses without a native
+  computation axiom and rejects each when its last move is changed. The
+  [proof guide](proof/README.md) names the three games and records the
+  rejection checks.
+- Unadopted experiments removed from the controller, 2026-12-07: Daniel
+  decided to remove the six quarter-board experiments (final-rank pattern,
+  last-rank chase, half-board finish, fixed rank or file play,
+  forced-opposition mate, edge-opposition finish) and the half-board
+  one-strip experiment with its `krk_one_strip_experiment` executable and
+  `tools/measure_one_strip.py`. The six quarter-board files had been compiled
+  in but lay outside the runtime source identity. Every compiled Rust source
+  file is now part of it. `SOURCE_FILES` has 15 entries and the runtime source
+  identity is `dfb8de021c2f3b69`. The method files `src/krk/half.rs`,
+  `src/krk/quarter.rs` and `src/kqk/knight_follow.rs` are unchanged. The
+  removed files are byte-identical at tag `0.8.0`; their decision records stay.
+- Claims in the Notes, 2026-12-05: Daniel decided that the facts stated in
+  the Notes of the method documents are checked. One check reads the 13 Notes
+  of KRK half-board, KRK quarter-board and KQK Knight Follow, refuses a Note
+  it does not know, and tests each claim on the complete graphs or on every
+  placement it speaks of. All hold; 27 of 27 live checks pass. The
+  [record](decisions/note-claims-2026-12-05.md) lists the claims and cases.
+  The [Codex audit](decisions/codex-verification-checker-audit-2026-12-06.md)
+  found a wording-matching gap, which Claude fixed in `1c5fc313`.
+- The same general checks for all three methods, 2026-12-05: the
+  rule-priority check now covers additional factual conditions of both rook
+  methods, a Lean kernel replay covers the 36-move quarter-board game, one mating-rules check
+  covers KRK half-board, KRK quarter-board and KQK Knight Follow, and the
+  quarter-board book has tests as the other two books have. 24 of 24 live
+  checks, 180 Python tests and the Lean build pass. The
+  [record](decisions/checks-for-all-three-methods-2026-12-05.md) has the
+  results. See the [Codex audit](decisions/codex-verification-checker-audit-2026-12-06.md)
+  for the recheck and the priority check's scope. On 6 December the priority check was
+  tightened to reject a wrongly directed rare corner mate, an earlier
+  condition it cannot evaluate and an unknown rule label; the results on the
+  verified graphs are unchanged.
+- KRK half-board instruction-model pairing, 2026-12-05: Daniel decided that a
+  general check which one method has, the other methods have too. KRK
+  half-board now has a model written from its instruction document and a
+  pairing check, as KRK quarter-board and KQK Knight Follow have. On runtime
+  source identity `443117dacc17f82e` it compares 313,984 paired states
+  without a difference, and all 21 live checks pass. The
+  [record](decisions/krk-half-instruction-model-pairing-2026-12-05.md) has
+  the result and the five rejection controls. The paper's coverage table
+  reads "yes" in that row for all three methods. The
+  [Codex audit](decisions/codex-verification-checker-audit-2026-12-06.md)
+  found a duplicate-start gap, which Claude fixed in `1c5fc313`.
+- Method books, 2026-12-05: Daniel decided that the worked answers are shown
+  the same way in all three books. The 20 rule and step labels above the
+  quarter-board answers now link to the playing instructions, as in the
+  other two books. The four half-board answers with a line of several moves
+  number White's moves, as the quarter-board answer does. Both book
+  checkers require the new form, and the
+  [book requirements](decisions/development/method-books/method-book-requirements.md#boards-games-and-exercises)
+  state it. No move, position or wording of an answer changed.
+- Method books, 2026-12-05: Daniel keeps the hints under the half-board
+  practice questions. The
+  [book requirements](decisions/development/method-books/method-book-requirements.md#boards-games-and-exercises)
+  now allow a short hint beside the facts a question states.
+- Whole-method verification, 2026-12-05: on a clean checkout of `d1ed7c9a`,
+  runtime source identity `443117dacc17f82e`, all Rust and Python tests, the
+  evidence harness, the audits, all 20 live checks and the Lean proofs pass.
+  The three methods mate from every start within 37, 36 and 31 White moves,
+  as the paper's result table says. The Lean rules agree with the program
+  graphs in every compared pair. The instruction excerpts and the program
+  graphs are those of the December reviews
+  ([record](decisions/whole-method-verification-2026-12-05.md)).
+- Licences, 2026-12-05: the software is licensed under GPL-3.0-only and the
+  written material under CC BY 4.0. The new `LICENSE` states the split and
+  names the chess-piece artwork by Colin M. L. Burnett, which keeps its own
+  licences; `LICENSES/GPL-3.0-only.txt` holds the GPL text. The package
+  declares the licence. No source file changed, so the runtime source
+  identity is the same
+  ([decision](decisions/development/project-decisions.md#licences-2026-12-05)).
+  Each method book states CC BY 4.0 above its artwork credit, so the PDF made
+  from the HTML carries it too, and the paper states both licences under
+  “Availability and reproducibility”.
+- KRK half-board explanations, 2026-12-05: Daniel had Grok's three points
+  fixed. The preparation example ends with 2.Rh8 Kd2 and says that 3.Rh3 is
+  then the 1.1 move. The tied 1.1 example is printed once, under one
+  heading; both example games stay, and the example generator lets two
+  games share a heading. A note under the plan of play names the rare corner
+  start. The playing instructions are unchanged: the instruction excerpt has
+  the same SHA-256 as in both independent reviews
+  ([record](decisions/grok-krk-half-shared-2026-12-02.md#proposals-and-daniels-decision)).
+- Paper files, 2026-12-04: the paper's source is `paper/paper.tex` (until
+  now `main.tex`) and its compiled PDF is committed beside it as
+  `paper/paper.pdf`. The copy `output/pdf/paper-draft.pdf` is removed, and
+  the front page links to the new place. The text of the paper is unchanged.
+  The front page calls it the paper, and the release procedure gains the
+  step to compile the PDF from its source last.
+- Method books, 2026-12-04: the playing instructions of each book hold the
+  playing instructions alone. **Tip · If you spot a mate** stands once, in
+  the illustrated **How this is organized** section, followed there by
+  **Tip · If you miss a step** and **How it works · How do we know the method
+  gives mate?**, which no longer close the playing instructions. All three
+  books; no playing instruction changed
+  ([decision](decisions/development/project-decisions.md#tips-and-the-verification-box-in-the-method-books-2026-12-04)).
+- Dated checker removed, 2026-12-04: `tools/checks/article_wording_check.py`
+  belonged to the wording refinements of 16 November. It last passed at
+  commit `df98729e`; three wording changes adopted from 28 to 30 November
+  replaced phrases it looked for. Its comparison of the quarter-board move
+  sets still passed. No test and no live check ran it
+  ([record](decisions/article-presentation-cage-lock-2026-11-16.md)).
+- Superseded review rounds, 2026-12-04: Daniel had the review reports and
+  transcripts older than each method's preceding independent review round
+  removed: 20 records and 5,260 evidence files, about 447 MB. The current
+  and the preceding round of every method stay, with the inputs of the
+  shared-checker pilot. The paper's section on the independent reviews now
+  cites the six reviews of 1 and 2 December, whose instruction text is the
+  text of Appendix A. No method, controller or measurement changed
+  ([record](decisions/superseded-review-rounds-removed-2026-12-04.md)).
+- Method books, 2026-12-04: Daniel restated the goal of the method books.
+  They are written so that anyone who wants to learn these mating methods
+  can try to do so, at every chess level and mainly for beginners. This
+  replaces the goal recorded on 2026-11-19, and two book notes follow
+  ([decision](decisions/development/project-decisions.md#the-goal-of-the-method-books-2026-12-04)).
+  One sentence of the author's own experience is removed from the closing
+  chapter of the Knight Follow book. The announcement of a proposed method
+  correction is written with one exclamation mark. No playing instruction
+  changed.
+- KRK quarter-board explanations, 2026-12-04: Daniel had the sentence
+  “Either piece may move” removed from the explanations of phases three and
+  four. Grok's review had pointed out that on a single turn only one piece
+  has a permitted move. The playing instructions are unchanged: the
+  instruction excerpt has the same SHA-256 as in both independent reviews
+  ([record](decisions/grok-krk-quarter-shared-2026-12-02.md#proposals-and-daniels-decision)).
+- Evidence scripts, 2026-12-04: two storing scripts of the Claude cloud
+  review of 26 October checked that a private account e-mail address did not
+  occur in the stored files, and so contained the address themselves. A
+  placeholder replaces it in both
+  (`freeze-cloud-measurement.py` and `freeze-cloud-comparison.py` under
+  `decisions/evidence/claude-review-2026-10-26/kqk-knight-approach/`). The
+  scripts as they ran are in commits `01393e1c` and `b1b9397a`. No record
+  stores a hash of either script, and no stored result changed. The folder
+  went with the superseded review rounds later the same day.
+- Review exchange, 2026-12-04: removed 42 files of the review exchange whose
+  findings are fixed or carried by a permanent record under `decisions/`.
+  The exchange keeps the quarter-board method book review of 4 December with
+  its reply and two checkers, and the working document of open review
+  findings. `TASKS.md` states the two points that were still open in the
+  removed files. No method, controller or measurement changed.
+- Independent AI review, 2026-12-02: Daniel removed the separate high-level
+  review procedure with its request and its packet command. There is one
+  review again, called the independent AI review; the optional fourth stage
+  checks the explanations and the companion. Dated records of earlier
+  high-level reviews keep their names. The scripts that run a reviewer on
+  the iMac are now in `tools/review_coordinator/`, with one settings file per
+  review. `tools/prepare_high_level_review.py` is now
+  `tools/review_written_material.py`, and `tools/high_level_review_compare.py`
+  is now `tools/review_board_compare.py` with a new description and the same
+  code. The release procedure gains a step to rebuild the companion PDFs.
+  No playing instruction and no method program changed
+  ([decision](decisions/development/project-decisions.md#one-name-for-the-review-and-no-high-level-procedure-2026-12-02)).
+- Fixed the remaining shared-checker findings and added the printed first
+  step to quarter-board manoeuvre labels 3.2, 5.R2 and 5.F2. The new
+  runtime source identity is `443117dacc17f82e`. All three methods retain
+  their moves, rule numbers and per-start lengths. The 50 illustrated games
+  now cite and replay against the new source. [Verification](decisions/shared-checker-repairs-2026-12-01.md)
+- Independent AI review, 2026-12-01: Daniel adopted a new division of work.
+  The reviewer derives its reading and one selector from the instructions
+  alone, in a method-neutral form. The coordinator measures the frozen
+  selector with `tools/review_checker.py` and compares it with the author's
+  graph on every paired state with `tools/review_paired_compare.py`. The
+  reviewer assesses its own blind result before any author material, still
+  reads the author's controller against its reading, and writes no measuring
+  or comparing program. The check of the explanations and the companion is
+  an optional fourth stage of the same review and no gate requirement; the
+  separate high-level review is no longer run as a routine second review.
+  Claude Code and Codex audit each other's review programs. No playing
+  instruction and no method program changed
+  ([adoption record](decisions/shared-review-checker-2026-12-01.md)).
+- Review programs, 2026-12-01: Codex's
+  [audit](decisions/shared-review-checker-audit-2026-12-01.md) found seven
+  defects before any live run, and both programs were corrected. The checker
+  now fails every start from which a board can occur a third time, always
+  ends, keeps the findings after every reply and writes every finding to a
+  file. The comparison certifies equivalence only with complete coverage,
+  checks both stated endings and the step numbers, and pairs several
+  continuations of one move by the play that follows. All five frozen
+  reviewer programs give the same figures as before
+  ([corrections](decisions/shared-review-checker-2026-12-01.md#audit-and-corrections)).
+- Comment correction, 2026-12-01: two comments beside `trap_moves` in
+  `src/krk/half.rs` named the phase-zero rules the wrong way round; rule 0.1
+  applies when the kings share a file and rule 0.2 when they share a rank.
+  Found by Gemini's instruction-first review of KRK half-board. No program
+  behaviour changed: the three exported graphs are identical apart from the
+  source header
+  ([verification note](decisions/krk-half-comment-correction-2026-12-01.md)).
+  The runtime source identity is `aea0023ce999e372`, and the 50 illustrated
+  games are pinned to the corrected source.
+- Follow-up to the review of the repository cleanup, 2026-12-01: `krk_daniel`
+  and `kqk_daniel` refuse an unknown option before or after the command. Until
+  then a retired selector after the command was ignored, so
+  `kqk_daniel audit --knight-push` reported the Knight Follow result. The
+  queen validator no longer offers the rook selectors. The stage-three driver
+  reads exactly the four current graphs and records success only after
+  reading them. The graph fingerprint names the methods it compared, and the
+  review packet export says three tests. Table 3 of the paper cites commit
+  `2db6041f` for the Knight Follow row; its figures were already those of
+  that program. The runtime source identity is `d3244f69d707d36c`; the exported graphs
+  are unchanged apart from the header, and the 50 illustrated games are
+  pinned to the new source.
+- Repository scope, 2026-11-30: KQK half-board, KQK quarter-board and KQK
+  Knight Push are removed, so that the repository covers the three methods of
+  the paper. They had been frozen since 2026-11-15 and carried no publication
+  claim. Removed with them: their instructions, controllers and command-line
+  modes, tests, checkers, example games, companions, research records and
+  evidence, the freeze record `FROZEN.md`, and the glossary terms only they
+  used. [Release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0)
+  holds their last complete version; none of the removed files changed after
+  it. Earlier entries of this changelog, the project decision log and records
+  that cover several methods keep their history and name the removed files
+  without a link. The programs of KRK half-board, KRK quarter-board and KQK
+  Knight Follow play as before: their exported graphs are identical apart from
+  the identity header. The source list is shorter, so the runtime source
+  identity is `1d9629b48765fa64`; the 50 illustrated games are pinned to the
+  new source and the three companions are rebuilt. `kqk_daniel` keeps
+  `--knight-follow` as its only method.
+- Programs and companions, 2026-11-30: the KRK quarter-board and Knight
+  Follow programs follow the playing instructions as fixed that day; the
+  runtime source identity is `893b5879864c4c90`. Quarter-board: rules 1.1 and
+  2.1 are labelled “Rare corner start”, 3.3 is the approach and 3.4 the king
+  waiting move, read from the opposition; the exported graph differs only in
+  these labels, and the rule listing prints 3.3 before 3.4. Knight Follow: phase one has 1.2 Reach the edge, 1.3 Go to a
+  corner and 1.4 Go to another corner, phase four has 4.1 Mate and the king's
+  walk 4.2 to 4.4, and 3.5 is named “Keep the queen in place”. All 144,508
+  starts mate; the longest line stays 31 White moves, the mean is
+  14.381792012 (14.382788496 before) and there are 195,148 reachable states
+  (195,172 before). The Knight Follow graph equals the Lean method by play in
+  288,336 compared pairs. The half-board program is unchanged; the two moves
+  of the trap mate keep the labels 2.R5(1), 2.R5(2) and 2.F5(1), 2.F5(2).
+  The 46 companion games of the three methods are pinned to the new source,
+  and the three companions are rebuilt. The Knight Follow companion has a new
+  12-move main game from the same start, a short game for 1.4, and entry
+  cases for 4.3 and the inversion from an edge file; the note that its games
+  followed earlier instructions is gone. The checkers that hold their own
+  reading of the rules follow the fixed text.
+- KRK quarter-board: phase two and rule 2.2 now say “build a valid quarter cage”.
+  The phase entry reads “there is no valid quarter cage”. The permitted moves
+  and the entry positions are unchanged.
+
+- KRK quarter-board, 2026-11-28: rule 1.2 has the heading “Connect with a
+  valid quarter cage” in place of “Build the quarter cage”. A valid quarter
+  cage already exists before 72,824 of the rule's 93,144 moves. The rule
+  text and the moves are unchanged. The heading is the program's label, so
+  the runtime source identity changes to `188249e2f85ea5e6`. The 25 example
+  games of the two previous identities are pinned to the new source and the
+  quarter-board companion is rebuilt. The pinned-games check, which had
+  stopped at the half-board source since rule 1.2 “Reach the edge”, accepts
+  that file again.
+- KRK quarter-board, 2026-11-28: rule 2.3 reads “Move the rook to a square
+  diagonally next to our king” in place of the two sentences that
+  distinguished the rook on our king's rank from the rook on our king's
+  file. The permitted moves are the same in all 1,312 positions where the
+  rule is played. A note says that 2.3 is played at most once. The program
+  and the runtime source identity are unchanged. An experiment of the same
+  day, a phase one without rule 1.2 and 2.3 as a two-move manoeuvre, was
+  measured and not adopted.
+- Method books, 2026-11-27 and 2026-11-28: each of the three method books
+  ends with an optional chapter “Why the method works” after “The longest
+  defence”: a short chess overview in the two rook books and the cage-total
+  argument in the Knight Follow book. Every chess statement in the chapters
+  was then compared with the program's graph. The Knight Follow argument
+  holds in every step; one caption said our king can take a reply away from
+  Black, which it never does. Eleven passages in the three chapters were
+  corrected, and the credits line moved to the end of each book. The
+  [check](decisions/method-books-why-the-method-works-check-2026-11-28.md)
+  lists the counts and the corrections, and
+  `tools/checks/why_the_method_works_counts.py` reproduces the counts. No
+  playing rule changed; the book checkers report no difference from the
+  program's graph.
+- KRK quarter-board method book, 2026-11-27: four editorial corrections
+  from the review of 2026-11-22. Two captions of “Wait beside the rook”
+  name the attacked target one king step away, e3 in the complete game and
+  c5 in the reflected game, instead of d2 and b4. “Step back in opposition”
+  says the king steps one square sideways onto the rook's line. The first
+  step of “Build the target cage” is headed “Shrink the cage”. The share of
+  starts that first connect the rook reads roughly 89%. No playing rule
+  changed; the book checker reports no difference from the program's graph.
+- Repository organisation, 2026-11-26: the README leads with the three
+  article methods, and a [research record index](decisions/README.md)
+  separates the evidence used in the paper from the development history.
+  The dated decision log moved from `PROJECT_DNA.md`, now a short summary, to
+  [decisions/development/project-decisions.md](decisions/development/project-decisions.md).
+  Processed correspondence in the review exchange, the records of the
+  retired protocol harness under `tests/` and three unused tools
+  (`atomic_publish.py`, `check_brief_claims.py` and
+  `build_playing_instructions_pdf.py`) were removed. The rest of the
+  exchange was then extracted and the folder emptied: open findings are in
+  [TASKS.md](TASKS.md), the measurements that were not adopted in an
+  [experiments record](decisions/experiments-not-adopted-2026-11-23-to-25.md)
+  with their patches and scripts, the Grok high-level runs in a
+  record of their own (`grok-high-level-reviews-2026-11-15-to-17.md`, removed on 2026-12-04),
+  and the three checkers that compare the method books with the program's
+  graph in `tools/checks/`. The Knight Follow book checker was brought up to
+  the current edition. No method, controller or measurement changed.
+- Independent review, 2026-11-26: Grok 4.7 reviewed KQK Knight Follow
+  instruction-first on the text changed between 2026-11-23 and 2026-11-26,
+  from the request and the instructions alone. Its own program mates from
+  all 144,508 legal starts, with a longest line of 31 White moves and a mean
+  of 14.382788496, and matches the author's program on every reached state.
+  No instruction gap and no continuation mismatch. Its findings are wording
+  points that are not reached in play; nothing was changed. This is one of
+  the two independent reviews; the second on this text is open. See the
+  [record](decisions/grok-kqk-knight-follow-review-2026-11-26.md).
+- KQK Knight Follow, 2026-11-26: the definitions now include **Square
+  attacked by Black's king**: a square next to Black's king, including
+  diagonally. Rules 1.1, 1.2, 1.3 and 2.2 used the words without a
+  definition, as Grok's high-level review of 2026-11-25 noted. Rule 4.1 no
+  longer says "staying outside the valid quarter cage" in its first
+  sentence: the clause was redundant, since the step along the support
+  mating square's rank or file never enters the cage and the straight step
+  states the condition itself. Both decided by Daniel. No permitted move
+  changes; the instruction excerpt and the paper's appendix C do. The
+  document model and the Lean rules follow the shorter 4.1. See the
+  [adoption record](decisions/kqk-knight-follow-wording-after-grok-2026-11-26.md).
+- KQK Knight Follow companion, 2026-11-26, after the same review, requested
+  by Daniel. The second overview caption describes the position shown, after
+  the king's waiting move and Black's reply. The legend says that the
+  diagram of a mating move has no rings, also when it shows the position
+  before the move. Game 1, move 7 says that an inversion may change the
+  corner and a 3.4 move keeps it; the longest defence says that it plays one
+  of the choices where two keep the length. Five short entry cases are
+  added, four with new games: a building move to a square next to both
+  kings, both cage outcomes after 1. Qh3+ under rule 1.2, the corner finish
+  3.1 where knight distance would stalemate, and a following move that
+  enlarges the cage.
+  The guides check replays 62 illustrated games with 546 White choices.
+
 ## 0.8.0 — Knight-follow and lean proofs — 2026-11-25
 
 This is a development release. It collects the revised KQK Knight Follow
@@ -87,7 +440,7 @@ not cleared for scientific publication and creates no archival deposit.
   names the selection of file play, and a short entry case shows an interior
   opposition check (White king c5, rook a6, Black king c7). No permitted
   move changed. See the
-  [review record](decisions/gemini-high-level-krk-half-2026-11-16.md).
+  review record (`gemini-high-level-krk-half-2026-11-16.md`, removed on 2026-12-04).
 - KRK quarter-board, 2026-11-17, approved by Daniel: "How to follow the
   instructions" no longer explains **3.2(2)** and **1.1(2)**. No instruction
   refers to a single manoeuvre step; the companion and the rule-numbering
@@ -135,7 +488,7 @@ not cleared for scientific publication and creates no archival deposit.
   decision. The Exit state definition changed in `c9922e39` while the review
   ran; Grok reviewed the earlier wording. No instruction changed by the
   review; publication status is unchanged. See the
-  [record](decisions/grok-kqk-knight-follow-review-2026-11-18.md).
+  record (`grok-kqk-knight-follow-review-2026-11-18.md`, removed on 2026-12-04).
 - Independent review, 2026-11-18: Grok 4.7 reviewed KRK half-board
   instruction-first at commit `737b6eb`, as an independent review of the
   publication gate, with the current Exit state wording. Its own program
@@ -230,7 +583,7 @@ It is not cleared for scientific publication and creates no archival deposit.
   illustrated companion with the measured figures removed, plays every
   permitted game and checks the companion; a program compares its result
   files with the author's graph. Packet builder, comparison and
-  [procedure](docs/high-level-review.md) added, with a packet for KRK
+  procedure added, with a packet for KRK
   half-board. It does not count towards the publication gate.
 - KRK half-board companion, 2026-11-15: the first caption of each of the
   four mate-trap games now names all three Black replies to the check. The
@@ -238,7 +591,8 @@ It is not cleared for scientific publication and creates no archival deposit.
   were forced. Moves, rule labels and diagrams are unchanged.
 - Frozen methods, 2026-11-15: Daniel froze KQK half-board, KQK quarter-board
   and KQK Knight Push, the methods outside the article. The
-  [freeze record](FROZEN.md) holds their state, the meaning of frozen and the
+  freeze record `FROZEN.md` (removed on 2026-11-30, kept in release 0.8.0)
+  holds their state, the meaning of frozen and the
   parked tasks; each method document carries a status line. No playing
   instruction changed.
 - Completed before the freeze, 2026-11-15: illustrated companions for KQK

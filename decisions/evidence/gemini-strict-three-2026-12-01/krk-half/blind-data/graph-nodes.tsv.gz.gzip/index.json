@@ -1,0 +1,14 @@
+{
+  "original": "graph-nodes.tsv.gz",
+  "bytes": 2265680,
+  "sha256": "d3c4ccb2f84ed7012beddc2ff899c92b9b4aefc36f6b75e1dbd8852cc9910a35",
+  "members": [
+    {
+      "file": "part-0000.gz",
+      "raw_bytes": 2265680,
+      "gzip_bytes": 1799767,
+      "gzip_sha256": "bc716646aa6074bbb6903ceca9ec16d380eb98fdb1c9582d7e77550898da148c"
+    }
+  ],
+  "reconstruct": "gzip -dc part-*.gz > graph-nodes.tsv.gz"
+}

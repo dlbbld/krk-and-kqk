@@ -235,7 +235,7 @@ The result is in [the symmetry result](evidence/explicit-continuations-symmetry-
 Daniel subsequently approved separate special/standard queen checks and
 direct continuations to the renumbered king approach: FR4/FR5 continue with
 FR6, and FF4/FF5 with FF6. The
-[queen check record](kqk-half-split-check.md) retains the new implementation,
+queen check record (removed on 2026-11-30, kept in release 0.8.0) retains the new implementation,
 merged checker identity and final continuation evidence. The earlier results
 above retain their original source and checker snapshots.
 

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import METHODS, SOURCE_FILES, artifact_identity, command
 
-METHOD_KEYS = ('half', 'half-optimized', 'quarter', 'queen', 'queen-half', 'queen-quarter')
+METHOD_KEYS = ('half', 'half-optimized', 'quarter', 'queen')
 
 
 def fingerprint(method, label_renames):
@@ -88,9 +88,11 @@ def main():
         result['comparison'] = dict(
             before_commit=before['commit'],
             before_snapshot_sha256=hashlib.sha256(args.compare.read_bytes()).hexdigest(),
-            all_six_graph_payloads_identical=True,
+            compared_methods=sorted(result['methods']),
+            all_compared_graph_payloads_identical=True,
             excluded_headers=['source', 'method'])
-        print('All six complete play graph payloads are identical.', flush=True)
+        print(f"All {len(result['methods'])} compared complete play graph payloads are identical: "
+              + ', '.join(sorted(result['methods'])) + '.', flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 

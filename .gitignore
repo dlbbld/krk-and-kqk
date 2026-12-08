@@ -2,9 +2,4 @@
 /.venv/
 *.pyc
 __pycache__/
-*.regen-tmp
-*.regen-bak
-*.dump-tmp
-*.dump-bak
-.publish-journal
 .DS_Store

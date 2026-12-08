@@ -1,0 +1,40 @@
+--- a/src/kqk/knight_follow.rs
++++ b/src/kqk/knight_follow.rs
+@@ -6,7 +6,7 @@
+ use super::geometry::{Cage, FinishSquares, corner_finish_squares, king_steps};
+ use super::position::{legal_wtm, white_moves};
+ use crate::board::{
+-    adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of, square_at,
++    adjacent, file_of, is_corner, knight_distance, rank_of, square_at,
+ };
+ 
+ pub type Move = (u8, u8);
+@@ -51,7 +51,7 @@
+             Self::M2 => "4.2 Mate",
+             Self::Z1 => "0.1 Corner mate",
+             Self::C1 => "1.1 Build a valid quarter cage",
+-            Self::C2 => "1.2 Reach a king-free edge line",
++            Self::C2 => "1.2 Reach the edge",
+             Self::C3 => "1.3 Reach a corner",
+             Self::A1 => "2.1 Move to knight distance",
+             Self::A2 => "2.2 Move to an adjacent rank or file",
+@@ -231,8 +231,8 @@
+     if !cages.is_empty() {
+         return (Rule::C1, destinations(king, &cages));
+     }
+-    let empty_edge = |square| empty_edge_line(square, king, black);
+-    let to_corner = is_corner(queen) || empty_edge(queen);
++    let on_edge = |square| matches!(file_of(square), 0 | 7) || matches!(rank_of(square), 0 | 7);
++    let to_corner = on_edge(queen);
+     (
+         if to_corner { Rule::C3 } else { Rule::C2 },
+         legal
+@@ -244,7 +244,7 @@
+                     && if to_corner {
+                         is_corner(q)
+                     } else {
+-                        empty_edge(q)
++                        on_edge(q)
+                     }
+             })
+             .collect(),

@@ -1,0 +1,8 @@
+[
+  {
+    "index": 20,
+    "tool": "search_web",
+    "state": "ERROR",
+    "error": "tool call denied by pre-tool hook: Local review tools only (QLOCAL1)."
+  }
+]

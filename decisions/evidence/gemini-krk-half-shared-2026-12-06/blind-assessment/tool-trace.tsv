@@ -1,0 +1,14 @@
+step	tool	state	path or first line of command	error
+101	read_file	DONE	/Users/reviewer/review-2026-12-06/gemini/krk-half/02-measure.md	
+102	run_command	DONE	ls -l && ls -l blind-result/	
+104	read_file	DONE	/Users/reviewer/review-2026-12-06/gemini/krk-half/blind-result/summary.json	
+105	run_command	DONE	shasum -a 256 selector.py reading.md instructions.md && head -n 5 blind-result/per-start.tsv && head -n 5 blind-result/reached.tsv	
+107	run_command	DONE	python3 -c '	
+109	run_command	DONE	python3 -c '	
+111	run_command	DONE	python3 -c '	
+113	write_file	DONE	/Users/reviewer/review-2026-12-06/gemini/krk-half/measurement.md	
+114	write_file	DONE	/Users/reviewer/review-2026-12-06/gemini/krk-half/access-stage2.md	
+116	read_file	DONE	/Users/reviewer/review-2026-12-06/gemini/krk-half/measurement.md	
+118	edit_file	DONE	/Users/reviewer/review-2026-12-06/gemini/krk-half/measurement.md	
+119	edit_file	DONE	/Users/reviewer/review-2026-12-06/gemini/krk-half/measurement.md	
+121	run_command	DONE	ls -l && shasum -a 256 selector.py reading.md instructions.md measurement.md access-stage2.md	

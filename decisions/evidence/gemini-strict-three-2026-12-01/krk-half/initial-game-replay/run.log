@@ -1,0 +1,6 @@
+[OK] Game 1: Phase Zero Rare Corner Start and Stalemate Avoidance (`0.2`) — 3 White moves verified (result=1-0, checkmate=True)
+[OK] Game 2: Phase One Tied Choices (`1.2` -> `1.3` -> `1.1`) into Rank Trap Mate (`2.R5`) — 11 White moves verified (result=1-0, checkmate=True)
+[OK] Game 3: Corner-to-Corner Start (`1.4`) and `h8` Corner Stalemate Defence — 11 White moves verified (result=1-0, checkmate=True)
+[OK] Game 4: Tied Phase Two Direction Selection into File Play (`2.F2` and `2.F5` Trap Mate) — 6 White moves verified (result=1-0, checkmate=True)
+[OK] Game 5: Long Stubborn Central Defence and Unequal-Depth Tie (`1.1`) — 23 White moves verified (result=1-0, checkmate=True)
+SUMMARY: OK — verified 5 games (54 White moves) in /work/games.md against python-chess and frozen selector.py.

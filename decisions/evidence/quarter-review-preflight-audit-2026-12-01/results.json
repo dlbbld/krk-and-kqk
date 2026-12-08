@@ -1,0 +1,307 @@
+{
+  "audited commit": "06fb64e61e4243581ad2c33a35c58ea5a4bfd1c0",
+  "run at": "176a85909955d31bbde46c44655446415dbbedf4",
+  "runtime source identity": "443117dacc17f82e",
+  "python": "3.13.18",
+  "python-chess": "1.11.1",
+  "programs": {
+    "review_checker.py": "5c6e07c5270f2fbb1bc87a86b0732871baefc72366ccc4ecb22a54ee5cad82bf",
+    "review_paired_compare.py": "01b9266973b3249a2813d8e5aace91f6739c992e64b6624380c7a1f3b91e09d0",
+    "high_level_review_compare.py": "674763c52d649d6779b4892af435787fa647e34c36d8991b4270ef33b4d0679e"
+  },
+  "graphs sha256": {
+    "krk-half": "d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2",
+    "krk-quarter": "822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912",
+    "kqk-knight-follow": "b3e333c2d21738c2bf6622cbd18b204c6f88bfb272dac601f6485e71990c0ca4"
+  },
+  "runs": {
+    "Gemini, KRK half-board, instruction-first 2026-12-01": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 37,
+      "mean": "18.143610705",
+      "states": 313984,
+      "exploration complete": true,
+      "findings": 0,
+      "most occurrences of a board, white and black to move": [
+        2,
+        1
+      ],
+      "paired states": 313984,
+      "author nodes paired": 242840,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "established": {
+        "no difference on any paired state": true,
+        "at least one start paired": true,
+        "every node of the author graph paired": true,
+        "starts of the graph equal the expected starts": true,
+        "expected starts": 175168
+      },
+      "complete equivalence on every paired state": true,
+      "state trace rows": 313984,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "seconds, four runs in parallel": {
+        "checker": 85.5,
+        "pairing": 90.9
+      },
+      "tables sha256": {
+        "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+        "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Gemini, KRK half-board, high-level 2026-11-30": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 37,
+      "mean": "18.143610705",
+      "states": 313984,
+      "exploration complete": true,
+      "findings": 0,
+      "most occurrences of a board, white and black to move": [
+        2,
+        1
+      ],
+      "paired states": 313984,
+      "author nodes paired": 242840,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "established": {
+        "no difference on any paired state": true,
+        "at least one start paired": true,
+        "every node of the author graph paired": true,
+        "starts of the graph equal the expected starts": true,
+        "expected starts": 175168
+      },
+      "complete equivalence on every paired state": true,
+      "state trace rows": 313984,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "seconds, four runs in parallel": {
+        "checker": 57.8,
+        "pairing": 61.6
+      },
+      "tables sha256": {
+        "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+        "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KRK half-board": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 37,
+      "mean": "18.143610705",
+      "states": 313984,
+      "exploration complete": true,
+      "findings": 0,
+      "most occurrences of a board, white and black to move": [
+        2,
+        1
+      ],
+      "paired states": 313984,
+      "author nodes paired": 242840,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "established": {
+        "no difference on any paired state": true,
+        "at least one start paired": true,
+        "every node of the author graph paired": true,
+        "starts of the graph equal the expected starts": true,
+        "expected starts": 175168
+      },
+      "complete equivalence on every paired state": true,
+      "state trace rows": 313984,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "seconds, four runs in parallel": {
+        "checker": 42.1,
+        "pairing": 44.5
+      },
+      "tables sha256": {
+        "per-start.tsv": "d035e8b05ef74df94884d31280132ce42cd28a6d46a8be71c03f34986007bd88",
+        "reached.tsv": "3fa2a5ff01117916a9180e2006bbe36c1567f16f0592aecacf0bdec5424c8536",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KRK quarter-board, pilot adapter as archived": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 36,
+      "mean": "24.908864633",
+      "states": 176672,
+      "exploration complete": true,
+      "findings": 0,
+      "most occurrences of a board, white and black to move": [
+        2,
+        2
+      ],
+      "paired states": 176672,
+      "author nodes paired": 176672,
+      "author nodes not reached by pairing": 0,
+      "differences": {
+        "manoeuvre steps that differ": 1880
+      },
+      "established": {
+        "no difference on any paired state": false,
+        "at least one start paired": true,
+        "every node of the author graph paired": true,
+        "starts of the graph equal the expected starts": true,
+        "expected starts": 175168
+      },
+      "complete equivalence on every paired state": false,
+      "state trace rows": 176672,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "seconds, four runs in parallel": {
+        "checker": 53.1,
+        "pairing": 59.6
+      },
+      "tables sha256": {
+        "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+        "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KRK quarter-board, adapter with the recorded step patch": {
+      "starts": 175168,
+      "starts that mate under every option and reply": 175168,
+      "maximum": 36,
+      "mean": "24.908864633",
+      "states": 176672,
+      "exploration complete": true,
+      "findings": 0,
+      "most occurrences of a board, white and black to move": [
+        2,
+        2
+      ],
+      "paired states": 176672,
+      "author nodes paired": 176672,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "established": {
+        "no difference on any paired state": true,
+        "at least one start paired": true,
+        "every node of the author graph paired": true,
+        "starts of the graph equal the expected starts": true,
+        "expected starts": 175168
+      },
+      "complete equivalence on every paired state": true,
+      "state trace rows": 176672,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "seconds, four runs in parallel": {
+        "checker": 54.8,
+        "pairing": 59.1
+      },
+      "tables sha256": {
+        "per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+        "reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "Grok, KQK Knight Follow": {
+      "starts": 144508,
+      "starts that mate under every option and reply": 144508,
+      "maximum": 31,
+      "mean": "14.381792012",
+      "states": 288336,
+      "exploration complete": true,
+      "findings": 0,
+      "most occurrences of a board, white and black to move": [
+        1,
+        1
+      ],
+      "paired states": 288336,
+      "author nodes paired": 195148,
+      "author nodes not reached by pairing": 0,
+      "differences": {},
+      "established": {
+        "no difference on any paired state": true,
+        "at least one start paired": true,
+        "every node of the author graph paired": true,
+        "starts of the graph equal the expected starts": true,
+        "expected starts": 144508
+      },
+      "complete equivalence on every paired state": true,
+      "state trace rows": 288336,
+      "board comparison passed": true,
+      "rule numbers agree by board": true,
+      "seconds, four runs in parallel": {
+        "checker": 61.1,
+        "pairing": 67.7
+      },
+      "tables sha256": {
+        "per-start.tsv": "a510015496d543f7996b9464cf83adba5d04be420ea33ca27da30216e10b6125",
+        "reached.tsv": "fb8a0d2b48cda9e0e86e00e5f5c14ed55a41b075e6d28a859c9e7c04c25e7ded",
+        "findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "quarter-board graph against the graph of aea0023ce999e372": {
+    "rows that differ apart from the header": {
+      "3.2(1) King to shrink target": 5280,
+      "5.F2(1) Rook waiting move": 4,
+      "5.R2(1) Rook waiting move": 4
+    },
+    "rows that differ after adding (1) to these three labels in the old graph": 0,
+    "half-board and Knight Follow graphs": "identical apart from the source header"
+  },
+  "history-keeping selector of the preflight, 8/8/5k2/8/8/2R5/8/K7 w - - 0 1": {
+    "checker --max-states 1000": {
+      "exit": 1,
+      "states": 1001,
+      "not examined": 889,
+      "seconds": 0.1,
+      "peak MB": 22
+    },
+    "checker --max-states 100000": {
+      "exit": 1,
+      "states": 100002,
+      "not examined": 87639,
+      "seconds": 2.1,
+      "peak MB": 94
+    },
+    "checker --max-states 400000": {
+      "exit": 1,
+      "states": 400009,
+      "not examined": 355546,
+      "seconds": 8.2,
+      "peak MB": 309
+    },
+    "pairing with the stopped summary": {
+      "exit": 2,
+      "reason": "blind exploration incomplete",
+      "seconds": 0.1,
+      "peak MB": 20
+    },
+    "pairing without a summary, all starts of the quarter-board graph, default --max-work 1000000": {
+      "exit": 2,
+      "reason": "comparison work limit 1000000 exceeded",
+      "seconds": 103.8,
+      "peak MB": 2402,
+      "state trace rows": 824778
+    }
+  },
+  "staged quarter-board packet at this head": {
+    "01-initial.zip sha256": "b00a44d30789285328cba861954f504717db602b64376d312990ee2f16b058c5",
+    "files": [
+      "instructions.md",
+      "prompt.md",
+      "selector-interface.md"
+    ],
+    "instructions.md sha256": "55b00c597dcf2bd807a68f2779e827535ce62a57a45ea95de8cd220f55789c9d",
+    "program hashes in the manifest equal the audited hashes": true
+  },
+  "B1, raising_selector.py with raising_starts.txt": {
+    "checker exit": 1,
+    "last line of the error output": "KeyError: 'no entry for this position'",
+    "output folder written": false,
+    "the first start alone": {
+      "exit": 0,
+      "per-start.tsv": "7k/8/7K/8/8/8/8/R7 w - - 0 1\t1\ta1a8\n"
+    }
+  }
+}

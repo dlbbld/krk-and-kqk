@@ -1,0 +1,29 @@
+[
+  {
+    "event": "init",
+    "conversation": "98d622f4-095f-4067-9c3c-57a555b4fb30",
+    "model": "gemini-4-argon-high"
+  },
+  {
+    "event": "tool",
+    "tool": "read_file",
+    "index": 2,
+    "parameters": {
+      "Path": "/work/prompt.md"
+    }
+  },
+  {
+    "event": "tool",
+    "tool": "read_file",
+    "index": 3,
+    "parameters": {
+      "Path": "/work/instructions.md"
+    }
+  },
+  {
+    "event": "result",
+    "status": "ERROR",
+    "duration_seconds": 334.356426332,
+    "response": ""
+  }
+]

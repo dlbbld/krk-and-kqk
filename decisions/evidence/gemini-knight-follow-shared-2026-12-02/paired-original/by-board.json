@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "rule_numbers_agree": true,
+  "author": {
+    "starts": 144508,
+    "mating_starts": 144508,
+    "maximum": 31,
+    "mean": "14.381792012"
+  },
+  "review": {
+    "starts": 144508,
+    "mating_starts": 144508,
+    "maximum": 31,
+    "mean": "14.381792012"
+  },
+  "boards": {
+    "author": 144508,
+    "review": 144508
+  },
+  "board_move_pairs": {
+    "author": 461648,
+    "review": 461648
+  },
+  "move_rule_pairs_by_rule": {
+    "0.1": {
+      "author": 192,
+      "review": 192
+    },
+    "1.1": {
+      "author": 354560,
+      "review": 354560
+    },
+    "1.2": {
+      "author": 936,
+      "review": 936
+    },
+    "1.3": {
+      "author": 624,
+      "review": 624
+    },
+    "1.4": {
+      "author": 48,
+      "review": 48
+    },
+    "2.1": {
+      "author": 54072,
+      "review": 54072
+    },
+    "2.2": {
+      "author": 36184,
+      "review": 36184
+    },
+    "3.1": {
+      "author": 416,
+      "review": 416
+    },
+    "3.2": {
+      "author": 1152,
+      "review": 1152
+    },
+    "3.3": {
+      "author": 1152,
+      "review": 1152
+    },
+    "3.4": {
+      "author": 28888,
+      "review": 28888
+    },
+    "3.5": {
+      "author": 3712,
+      "review": 3712
+    },
+    "4.1": {
+      "author": 16,
+      "review": 16
+    },
+    "4.2": {
+      "author": 192,
+      "review": 192
+    },
+    "4.3": {
+      "author": 16,
+      "review": 16
+    },
+    "4.4": {
+      "author": 672,
+      "review": 672
+    }
+  },
+  "differences": [],
+  "rule_number_differences": {
+    "kind": "same moves, another rule number",
+    "count": 0,
+    "examples": []
+  }
+}

@@ -5,7 +5,7 @@ technical verification of all six methods. This is code-aware preparation for
 later independent AI review. No independent AI review was started.
 
 **Subsequent resolution:** Daniel explicitly approved C1's mate ending. The
-[adoption and follow-up checks](kqk-half-wait-mate-ending-2026-11-01.md) close
+adoption and follow-up checks (removed on 2026-11-30, kept in release 0.8.0) close
 the finding and clear stage three's technical preparation. The sections below
 preserve the initial run and proposal before that approval; its original failure
 receipts remain unchanged.
@@ -111,7 +111,7 @@ that ending. This is the same type of continuation mismatch previously
 identified and explicitly resolved for A1 in the
 [early-mate assessment](kqk-early-mate-assessment.md).
 
-**Method correction proposed!!!!!!** Give 2.R6 and 2.F6 the explicit ending:
+**Method correction proposed!** Give 2.R6 and 2.F6 the explicit ending:
 "Then if this move produces mate, we are finished. Otherwise, after any Black
 move, continue with 2.R1" (2.F1 in file play).
 

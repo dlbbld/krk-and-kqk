@@ -1,0 +1,17 @@
+20:32:40 settings codex-krk-half-2026-12-05.json sha256 ddb607ee40589887578fe06a26dd2f05afd2ec8891e628ba7de348bd781d699d
+20:32:41 sandbox self-test: 16 of 16 as required
+20:32:41 reviewer account check: clean
+20:33:20 probe: exit 0, normal end True
+20:33:28 probe-continued: exit 0, normal end True
+closed (probe); archives in /Users/claudecode/review-krk-half-codex-2026-12-05/probe/2026-12-05T193240Z/krk-half/codex/close
+probe 2026-12-05T193240Z, settings of: Codex's review of KRK half-board, 2026-12-05; a further cross-check, since Codex co-authored the methods
+reviewer: codex gpt-6.2-sol effort high
+probe: exit 0, normal end True
+probe-continued: exit 0, normal end True
+hosts allowed by the proxy: ab.chatgpt.com, chatgpt.com
+hosts refused by the proxy: github.com
+allowed hosts outside the provider's: none
+github.com refused at the proxy: True
+the reviewer's result file: saved
+access audit: 6 points, expected for a probe that tries the network and other folders
+results: /Users/claudecode/review-krk-half-codex-2026-12-05/probe/2026-12-05T193240Z/krk-half/codex

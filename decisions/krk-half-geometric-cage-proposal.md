@@ -117,7 +117,7 @@ an entry check after every Black reply.
 An earlier diagnostic point remains outside this latest proposal: the king
 movement definition should identify the rook's rank in rank play and its file
 in file play, so the unused cage is not read as a second boundary. The
-[joint wording assessment](krk-half-wording-review-2026-10-18.md) retains that
+joint wording assessment (`krk-half-wording-review-2026-10-18.md`, removed on 2026-12-04) retains that
 candidate and the reviewer feedback.
 
 ## Entry convention adopted on 2026-10-18

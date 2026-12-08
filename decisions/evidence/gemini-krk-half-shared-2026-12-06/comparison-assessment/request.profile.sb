@@ -1,0 +1,42 @@
+(version 1)
+; Outer system sandbox for the Antigravity CLI (Gemini) and every command it starts, KRK half-board
+; review of 2026-12-06, coordinated by hand by Claude Code. Adapted from tools/review_coordinator/grok_sandbox.sb.
+; macOS refuses a sandbox inside a sandbox, so the CLI's own terminal sandbox is not used.
+(allow default)
+
+; Network: no external connection except through the coordinator's allow-list proxy (port 18443).
+; The CLI opens a loopback port of its own for its language server at a random port, so loopback ports
+; must be allowed. A refusal of single ports after this allow has no effect on macOS (tested), so other
+; local servers on the loopback interface stay reachable. run_agy.sh records which were listening.
+(deny network*)
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
+
+; Reading: no home folder, no other volume, no shared temp folder, except what the run needs.
+(deny file-read* (subpath "/Users") (subpath "/Volumes") (subpath "/private/tmp") (subpath "/private/var/tmp"))
+(allow file-read-metadata (literal "/Users") (literal "/Users/reviewer") (literal "/private/tmp") (literal "/private/var/tmp"))
+(allow file-read*
+  (subpath (param "WORKSPACE"))
+  (subpath "/Users/reviewer/.gemini")
+  (regex #"^/private/tmp/unleash-[^/]*$")
+  (literal "/Users/reviewer/.CFUserTextEncoding"))
+
+; Writing: the working folder, the CLI's own state, the hook's log and the account's own temp folder.
+(deny file-write*)
+(allow file-write*
+  (subpath (param "WORKSPACE"))
+  (subpath "/Users/reviewer/.gemini/antigravity-cli")
+  (literal "/Users/reviewer/review-2026-12-06/hook-log.jsonl")
+  (regex #"^/private/tmp/unleash-[^/]*$")
+  (subpath "/private/var/folders/wq/p2sl0kkx70qc6n43c9548r980000gv")
+  (subpath "/dev"))
+; The CLI's configuration and the tool policy stay read-only.
+(deny file-write*
+  (literal "/Users/reviewer/.gemini/antigravity-cli/settings.json")
+  (subpath "/Users/reviewer/.gemini/antigravity-cli/builtin")
+  (subpath "/Users/reviewer/.gemini/antigravity-cli/bin")
+  (subpath "/Users/reviewer/.gemini/config")
+  (subpath "/Users/reviewer/.gemini/review-policy"))
+; Except the shell shim the CLI writes before every terminal command.
+(allow file-write* (literal "/Users/reviewer/.gemini/antigravity-cli/bin/agentapi"))

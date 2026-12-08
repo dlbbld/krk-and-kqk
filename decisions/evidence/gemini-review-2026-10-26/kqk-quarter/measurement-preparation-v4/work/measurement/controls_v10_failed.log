@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-    import sys; sys.path.insert(0, "/work/measurement"); import controls_v10; controls_v10.control_8_descendant_audit_event_preservation_under_memoization()
-                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/work/measurement/controls_v10.py", line 521, in control_8_descendant_audit_event_preservation_under_memoization
-    assert len(old_sa.one_move_violations) == 1
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

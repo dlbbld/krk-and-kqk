@@ -47,10 +47,12 @@ half-cage API retains its open-side count for existing callers and experiments;
 the written depth is that value plus one. The independent KRK quarter-board
 document model now derives the explicit movement cases.
 
-The focused [wording checker](../tools/checks/article_wording_check.py)
-compares the revised document model with the previous guarded-square and
+The focused wording checker `tools/checks/article_wording_check.py` was
+removed on 2026-12-04. It last passed at commit `df98729e` of 28 November;
+later adopted wording changed the phrases it looked for. It
+compared the revised document model with the previous guarded-square and
 minimum-distance definitions over every legal connected position in the
-relevant phases. It checks the depth translation, phase-zero order, rule
+relevant phases. It checked the depth translation, phase-zero order, rule
 emphasis and inclusion of the starting domain in instruction-only exports.
 It is a local equivalence check. Complete-game measurement figures retain
 their exact source identities in the earlier adoption records.

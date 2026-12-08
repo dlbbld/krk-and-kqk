@@ -1,131 +1,59 @@
-# Development tasks
+# Remaining work
 
-Completed and superseded tasks are removed; their history remains in Git and
-the permanent decision records.
+## Article candidate
 
-KQK half-board, KQK quarter-board and KQK Knight Push are
-[frozen since 2026-11-15](FROZEN.md). Their parked tasks are listed there and
-are not open tasks. Add no task for them here until the article is submitted,
-unless Daniel names the method.
+- [ ] Assemble and test the Zenodo archive from the final tag. Record the final version tag and its exact commit. Before publishing the record, set its publication date to the release day and add a description. The DOI `10.5281/zenodo.24607246` is reserved on the draft, which carries the title cited in reference [1]. See the [publication plan](docs/authorship-and-publication.md#zenodo).
+- [ ] After cutting the checked release, verify that Logic in Computer Science (`cs.LO`) is selected as the primary category in the submission form, complete endorsement if requested, and inspect the submission preview. See the [submission steps](RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv).
 
-## Manuscript coverage of the Lean proofs
+## Method books and companions
 
-Update the manuscript's verification and limitations sections to include
-full-domain mate and repetition for KRK quarter-board and KQK Knight Follow.
-Distinguish the kernel-replayed Knight Follow 31-move witness from the
-compiler-trusted universal theorems. For KRK quarter-board the theorem
-states the upper bound of 36; the graph establishes attainment.
+- [ ] Once the `1.0.0` tag exists, open the standalone-instructions link in the KRK half-board print edition and verify its destination before distribution. Check the measurement and project links against the same tag when preparing the release edition.
 
-## KRK half-board revision after the 0.6.0 checkpoint
+- [ ] Arrange an HTML-only reading of the current three method books. The requests are the book notes for [half-board](decisions/development/method-books/krk-half-board-method-book-notes.md), [quarter-board](decisions/development/method-books/krk-quarter-board-method-book-notes.md) and [Knight Follow](decisions/development/method-books/kqk-knight-follow-method-book-notes.md). The notes name the editions at commit `19ded626`.
 
-Release 0.6.0 remains the reproducible 47-move core baseline. On 2026-11-01
-Daniel explicitly requested integrating the already measured 37-move edge-push
-core into the current method for development, without another long full-domain
-measurement. He confirmed retaining the existing depth-one finish. The
-[current instructions](docs/methods/krk-half-board-method.md) now include
-2.R5/2.F5 with the explicit check/refusal wait/mate steps. The rank/file
-switch was dropped from the instructions on 2026-11-12; the controller keeps
-it as an experiment with its earlier choices, skipping those new rules. The separate
-b/g-file knight-distance check is not included.
-The [integration record](decisions/krk-half-mate-trap-integration-2026-11-01.md)
-records source-equivalence and continuation checks against the retained
-experiment, focused Rust/Python checks and the three requested 37-move PGNs.
+## Potential method book improvements
 
-Gemini and Grok have each completed an instruction-first review of all three
-article methods. Daniel accepted the milestone on 2026-11-19; the
-[six-review reconciliation](decisions/two-independent-reviews-2026-11-19.md)
-records the exact packets, descriptive exit-state caveat and reviewer-specific
-qualifications. The current instructions and runtime sources are reconciled.
-A later method change needs a scoped assessment of its effect on that evidence.
+- Consider the placement of the Quarter-board first-reading skip link and whether the verification box should explain how the checker represents the board.
+- Quarter-board, **Three-move manoeuvre · Rook already connected**, in both the file case and the rank case: in the print edition the mate that follows is set at the right of the page and laid out vertically, where the books otherwise lay such boards out horizontally. Daniel noted it on 2026-12-08 and keeps it for 1.0.0 as a touch of variety.
+- Practice: the spacing around the questions and, above all, the answers could be better. Daniel noted it on 2026-12-08 and keeps it as it is for 1.0.0.
 
-- [ ] At the final publication candidate, repeat whole-method verification on
-  its exact committed sources. The 2026-11-16 development candidate has fresh
-  exhaustive replay, model pairing and both-turn history checks; see the
-  [adoption record](decisions/approved-method-refinements-2026-11-16.md).
-- [ ] Before making a history-aware single-error recovery claim, audit both-turn
-  repetition over every compliant prefix, one cage-preserving king-approach
-  error and its complete permitted suffix. Keep cage-loss recovery, repeated
-  errors, nonzero-clock limits and axis-switch experiments distinct; no new
-  recovery playing instruction has been adopted.
+## Potential method instruction improvements
 
-## Knight Follow support mating square, 2026-11-23
+- [ ] In KRK Half-board, consider making the last sentence of [Select rank or file](docs/methods/krk-half-board-method.md#select-rank-or-file) name the first rule explicitly. Proposed wording is “Start checking at 2.R1 for rank play or 2.F1 for file play.”
+- [ ] After the release, give all three methods one shared **How to follow the instructions** section (Daniel, 2026-12-07; M1 and O4 of the release-day paper review of 7 December). Only its first line differs: “Start with phase zero.” for KRK Half-board and KQK Knight Follow, “Start with phase one.” for KRK Quarter-board. The list of manoeuvres (“The numbered steps in … are the moves of a manoeuvre”) and the phase-zero rule sentences go, because every manoeuvre is announced in its rule. “Rule numbers” becomes “Rule labels”, also in the three method books and in Section 2 of the paper. Knight Follow defines “manoeuvre” although it has none; Daniel accepts this one exception to defining only words a method uses for the shared section. The move guarantees take Knight Follow's form with its scope paragraph, which also limits them to rules play actually reaches (O4). Claude's adjustments [A] to [C], which make the text read as one, are marked; Daniel approved them on 2026-12-07:
 
-Daniel adopted one support mating square per corner for KQK Knight Follow;
-see the [adoption record](decisions/kqk-knight-follow-support-square-2026-11-23.md).
+  > Start with phase one. *(KRK Half-board and KQK Knight Follow: “Start with phase zero.”)*
+  >
+  > A **manoeuvre** is a sequence of numbered White moves, with a Black reply between successive moves. Perform its steps in order before resuming the rule checks as instructed.
+  >
+  > Each rule and each manoeuvre step begins with a bold heading that describes its purpose. The headings add no instruction.
+  >
+  > Rule labels identify the phase and the rule within it. For example, **1.1** is the first rule of phase one. **R** and **F**, where present, identify rank and file play.
+  >
+  > [A] Enter a phase only if its entry condition holds; otherwise proceed to the next phase. Whenever you proceed to a phase, including when a rule tells you to do so, check its entry condition. If it does not hold, proceed to the next phase and apply the same check.
+  >
+  > **Note:** Phases go forward only. Once you leave or skip a phase, the instructions never lead you back to it.
+  >
+  > When an instruction refers you to a rule, resume checking at the rule you are referred to, without rechecking the phase's entry condition. This applies both within the current phase and when a rule in the current phase refers you to a rule in a later phase. From there, check the rules in order and use the first one that supplies a candidate.
+  >
+  > On entering a phase, check its rules in order and use the first one that supplies a candidate. If it supplies several candidates, any may be chosen.
+  >
+  > **Scope of the move guarantees.** From every legal starting position, first check the entry condition of [B] the phase you start with. A guarantee about a rule applies only when the instructions actually lead you to check that rule in that position. This covers every permitted White choice and every legal Black reply. To test a proposed counterexample, show how the method reaches both the board position and the rule being checked.
+  >
+  > Whenever you enter a phase or [C] resume checking at the rule you are referred to, one pass through the applicable rules supplies a move. When you reach a rule whose condition holds, it supplies at least one move. An instruction marked (*) allows exactly one move when it applies. These guarantees add no check for the player.
+  >
+  > **Exit state** describes the position in which a phase is left: after Black's reply to the phase's last White move, or immediately after that White move if it gives checkmate. A phase that can end the game says so in its exit state. It adds no check for the player.
 
-- [ ] Independent AI review of the changed Knight Follow instructions.
-  Gemini's and Grok's completed reviews cover the finishing table before
-  this change. Daniel stated on 2026-11-23 that this review is still to come.
-  It also has to cover the merge of 3.4 Restore knight distance and 3.5
-  Follow into 3.4 Follow, decided by Daniel on 2026-11-24; see the
-  [adoption record](decisions/kqk-knight-follow-follow-merge-2026-11-24.md).
-  It also has to cover the corner mate of phase zero, the changed valid
-  quarter cage and the new phase two, adopted by Daniel on 2026-11-25; see
-  the [adoption record](decisions/kqk-knight-follow-establish-knight-distance-2026-11-25.md).
-- [ ] Windows build of the Knight Follow method book PDF, if one is wanted:
-  the HTML was revised on 2026-11-25 on the iMac.
+  [A] replaces “Enter it only if …”, whose “it” referred to the start sentence. [B] replaces Knight Follow's “phase zero”, which would be wrong for Quarter-board. [C] replaces Knight Follow's “resume at a specified rule” with the wording of the paragraph above it.
+- [ ] After the release, label the branches of the KRK Quarter-board [rare corner start mate](docs/methods/krk-quarter-board-method.md#rare-corner-start-mate) so every move has its own label (Daniel, 2026-12-07). Today the program labels both the first move of the three-move manoeuvre and the single mating move “1.1(1)”, which Gemini's quarter-board review flagged ([record](decisions/gemini-krk-quarter-shared-2026-12-02.md)). A (kings sharing a file) gets **A.1**, “If the rook is on the kings' file or an adjacent file, perform this three-move manoeuvre”, with steps A.1(1) Prepare rook waiting move, A.1(2) Rook waiting move and A.1(3) Rank mate, and **A.2**, “Otherwise”, the single Rank mate. B (kings sharing a rank) gets B.1 and B.2 in the same way. A.2 has no step number, because the single mate is not a manoeuvre; a one-move rule such as 5.R1 Mate has none either. Program labels, annotated games and method book captions follow the new labels; this changes the runtime source identity.
+- [ ] In KQK Knight Follow, the introduction says the instructions include “the mating manoeuvres”, and the explanations say “Where the rule is a manoeuvre”, although the method has no manoeuvre in the sense of the paper's Section 3. Knight Follow is frozen; change it only if Daniel names it (M1 of the release-day paper review of 7 December).
+- [ ] Simplify step 2 of the KRK Half-board [king approach square definition](docs/methods/krk-half-board-method.md#king-approach). Proposed wording for rank play is “From that square, step one square along the rank towards the farther edge of the board.” Use “along the file” in file play.
 
-## Existing publication and method work
+## Deferred questions
 
-- [ ] In the KRK half-board paper, distinguish two contributions. First,
-  describe how the familiar rook fence, king opposition and checking advance
-  become an explicit procedure covering every legal White-to-move start,
-  including blocked builds and corner stalemates. Compare earlier teaching
-  instructions before claiming that this degree of coverage is new. Second,
-  explain Daniel's check with mate trap and its measured improvement over
-  the fixed-direction 0.6.0 core, which could tighten directly and used
-  opposition for its checking advance. Across 175,168 starts with a zero
-  halfmove clock, the maximum fell from 47 White moves to 37 with the
-  depth-restricted mate-trap check. That saves ten moves in the worst case
-  and increases the margin to fifty from three moves to thirteen. Attribute
-  the figures to these specific procedures. Check historical sources for
-  precedents for the motif and for its use as a systematic playing rule.
-  [Controlled comparison](decisions/krk-half-edge-push-2026-11-01.md)
-  and [adopted-method verification](decisions/approved-method-refinements-2026-11-16.md).
+- Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
 
-- [ ] Complete the [paper draft](paper/README.md) for KRK half-board, KRK
-  quarter-board and KQK Knight Follow, as confirmed on 2026-11-11. Since
-  2026-11-16 the draft includes the approved instruction refinements and
-  fresh measured figures for these three methods, and the verification framework is in
-  the same article. Its open items are listed there:
-  author details, verified references and the novelty comparison, final
-  candidate figures and archive DOI, the per-method review citations with
-  reviewed-version reconciliation, and the AI-assistance disclosure. The draft is not a submission
-  candidate.
-- [ ] A separate e-mail address for publishing is needed (recorded by Daniel
-  on 2026-11-24). Set it up before the author contact is entered in the
-  paper, an archival deposit or a submission.
-
-## Remaining review wording
-
-- [ ] O3's introductory target wording, O7's 2x2 explanation and O9's
-  optional guarantee sentence remain unadopted. Their scope is recorded in
-  [the wording follow-up](decisions/round-two-wording-followup.md).
-
-## Later explanation work
-
-The [illustrated companions](docs/methods/illustrated/README.md) now provide
-visual overviews, phase/rule-labelled walkthroughs and exceptional entry cases
-for all six methods.
-The half-board walkthrough shows the changing king approach square and the
-waiting rook's inward step. These materials explain the playing instructions.
-The renewed instruction-first reviews of KRK quarter-board's explicit
-corner-mating task are complete through
-[Gemini](decisions/gemini-krk-quarter-review-2026-11-18.md) and
-[Grok](decisions/grok-krk-quarter-review-2026-11-18.md). Final-candidate
-reconciliation remains part of the publication gate.
-
-## Manuscript work preserved from the previous review exchange
-
-- [ ] In the review section, report the reviews of the final candidate
-  once they exist. Retain the reported Grok continuation findings and
-  distinguish locally audited evidence from raw access/comparison records
-  still held on the other machine.
-- [ ] Finish the paper artifact checks: compare the bibliography entries
-  with the printed originals (catalogue records were compared on
-  2026-11-15; the page range of the ICGA Journal article is unconfirmed),
-  cite optimal mate-length bounds (16 for KRK is documented by the UCI
-  King-Rook vs. King dataset; a citable source for KQK's 10 is missing),
-  and identify the exact source/checker/receipt for every final
-  results-table row. Regenerate and inspect the final PDF and instruction
-  appendices together at the final candidate.
+- Before making a stronger recovery guarantee, check both-turn repetition over every compliant prefix, one cage-preserving king-approach error and its complete permitted suffix. Cage loss, repeated errors, a nonzero clock and axis switching are separate cases.
+- The introductory target wording (O3), two-by-two cage explanation (O7) and optional guarantee sentence (O9) remain proposals. See the [wording record](decisions/round-two-wording-followup.md).
+- Decide whether to adopt any of the measured rook tie-breaks. The [potential improvements record](decisions/experiments-not-adopted-2026-11-23-to-25.md) gives the alternatives and their costs.
+- Decide whether the explanations of the Knight Follow instructions keep the verb “restore” for a 3.4 move after Black has stepped out of knight distance. The rule is named Follow, and the method book says “follow” throughout since 2026-11-24. The verb is in the explanation of phase three, in two examples and in the heading “Restoring knight distance can also establish the target cage”, and once in the Knight Follow book notes.

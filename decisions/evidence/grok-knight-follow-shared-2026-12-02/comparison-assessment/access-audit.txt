@@ -1,0 +1,25 @@
+events: 2189 {'thought': 1784, 'text': 314, 'tool_call_update': 49, 'tool_call': 19, 'available_commands': 12, 'usage': 10, 'end': 1}
+WEB ADDRESSES IN THE STREAM
+  none
+PATHS IN THE STREAM
+  6 /Users/reviewer/.grok/sessions/…
+  1 /private/tmp/knight_follow.rs
+  1 /private/tmp/kqk.rs
+  1 /private/tmp/kqk_daniel.rs
+  1 /private/tmp/kqk_geometry.rs
+  1 /private/tmp/kqk_position.rs
+  5 /tmp
+  17 /tmp/knight_follow.rs
+  9 /tmp/kqk.rs
+  9 /tmp/kqk_daniel.rs
+  17 /tmp/kqk_geometry.rs
+  17 /tmp/kqk_position.rs
+  91 <workspace>
+HOSTS AT THE PROXY
+  4 allowed api.x.ai
+  12 allowed cli-chat-proxy.grok.com
+  13 allowed grok.com
+  93 refused api.mixpanel.com
+  2 refused coordinator-check.invalid
+CONCERNS
+  none

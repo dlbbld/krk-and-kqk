@@ -1,6 +1,0 @@
-build-id	e4e7d81c5b593e36
-nodes validated: 193772
-moves compared: 520752
-successor phases compared: 1764016
-mismatches: 0
-RESULT: PASS

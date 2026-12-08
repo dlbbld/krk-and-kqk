@@ -1,0 +1,149 @@
+{
+  "selectors": {
+    "gemini_low_level_krk_half": {
+      "starts": 175168,
+      "maximum": 37,
+      "boards": 175168,
+      "moves": {
+        "author": 216344,
+        "review": 216344
+      },
+      "rule_numbers_agree": true,
+      "paired_states": 313984,
+      "coverage_missing": 0,
+      "paired_differences": {
+        "selector reports a gap": 0,
+        "White move sets that differ": 0,
+        "rule numbers that differ on a shared move": 0,
+        "one move under one rule with several continuations (not paired)": 0,
+        "manoeuvre steps that differ": 0,
+        "Black reply sets or game endings that differ": 0,
+        "game ends where the selector expects a reply": 0,
+        "reply without a successor": 0
+      }
+    },
+    "grok_krk_half": {
+      "starts": 175168,
+      "maximum": 37,
+      "boards": 175168,
+      "moves": {
+        "author": 216344,
+        "review": 216344
+      },
+      "rule_numbers_agree": true,
+      "paired_states": 313984,
+      "coverage_missing": 0,
+      "paired_differences": {
+        "selector reports a gap": 0,
+        "White move sets that differ": 0,
+        "rule numbers that differ on a shared move": 0,
+        "one move under one rule with several continuations (not paired)": 0,
+        "manoeuvre steps that differ": 0,
+        "Black reply sets or game endings that differ": 0,
+        "game ends where the selector expects a reply": 0,
+        "reply without a successor": 0
+      }
+    },
+    "gemini_krk_half": {
+      "starts": 175168,
+      "maximum": 37,
+      "boards": 175168,
+      "moves": {
+        "author": 216344,
+        "review": 216344
+      },
+      "rule_numbers_agree": true,
+      "paired_states": 313984,
+      "coverage_missing": 0,
+      "paired_differences": {
+        "selector reports a gap": 0,
+        "White move sets that differ": 0,
+        "rule numbers that differ on a shared move": 0,
+        "one move under one rule with several continuations (not paired)": 0,
+        "manoeuvre steps that differ": 0,
+        "Black reply sets or game endings that differ": 0,
+        "game ends where the selector expects a reply": 0,
+        "reply without a successor": 0
+      }
+    },
+    "grok_krk_quarter": {
+      "starts": 175168,
+      "maximum": 36,
+      "boards": 175168,
+      "moves": {
+        "author": 508056,
+        "review": 508056
+      },
+      "rule_numbers_agree": true,
+      "paired_states": 176672,
+      "coverage_missing": 0,
+      "paired_differences": {
+        "selector reports a gap": 0,
+        "White move sets that differ": 0,
+        "rule numbers that differ on a shared move": 0,
+        "one move under one rule with several continuations (not paired)": 0,
+        "manoeuvre steps that differ": 0,
+        "Black reply sets or game endings that differ": 0,
+        "game ends where the selector expects a reply": 0,
+        "reply without a successor": 0
+      }
+    },
+    "grok_kqk_knight_follow": {
+      "starts": 144508,
+      "maximum": 31,
+      "boards": 144508,
+      "moves": {
+        "author": 461648,
+        "review": 461648
+      },
+      "rule_numbers_agree": true,
+      "paired_states": 288336,
+      "coverage_missing": 0,
+      "paired_differences": {
+        "selector reports a gap": 0,
+        "White move sets that differ": 0,
+        "rule numbers that differ on a shared move": 0,
+        "one move under one rule with several continuations (not paired)": 0,
+        "manoeuvre steps that differ": 0,
+        "Black reply sets or game endings that differ": 0,
+        "game ends where the selector expects a reply": 0,
+        "reply without a successor": 0
+      }
+    }
+  },
+  "quarter_board_mutants": {
+    "mutant-continuation": {
+      "rule numbers that differ on a shared move": 1
+    },
+    "mutant-drop": {
+      "White move sets that differ": 1
+    },
+    "mutant-rule": {
+      "rule numbers that differ on a shared move": 1
+    }
+  },
+  "graph_sha256_without_source_header": {
+    "krk-half": "46f71840d381f3f8d1aea989d5c57c645919bdd0d6c03658816d63bb175a0b1a",
+    "krk-quarter": "69e193a4d5842ecd73bbaa1ffa21b889c1c3fa484649821d6d333bfcc1bd2b33",
+    "kqk-knight-follow": "4495bb28560290aae36d390f386b6c93d0167ac260d25d838b3f152cd05420cd"
+  },
+  "original_low_level_projection": {
+    "per-start.tsv": {
+      "rows in first": 175168,
+      "rows in second": 175168,
+      "only in first": 0,
+      "only in second": 0,
+      "rows that differ": 0,
+      "examples": []
+    },
+    "reached.tsv": {
+      "rows in first": 175168,
+      "rows in second": 175168,
+      "only in first": 0,
+      "only in second": 0,
+      "rows that differ": 0,
+      "examples": []
+    },
+    "identical": true
+  }
+}

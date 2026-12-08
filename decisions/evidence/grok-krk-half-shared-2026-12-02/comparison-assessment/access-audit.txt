@@ -1,0 +1,30 @@
+events: 2520 {'thought': 2140, 'text': 267, 'tool_call_update': 57, 'tool_call': 21, 'available_commands': 18, 'usage': 16, 'end': 1}
+WEB ADDRESSES IN THE STREAM
+  none
+PATHS IN THE STREAM
+  7 /Users/reviewer/.grok/sessions/…
+  1 /private/tmp/author/src/bin/support/cli.rs
+  1 /private/tmp/author/src/bin/support/measurement.rs
+  1 /private/tmp/author/src/board.rs
+  1 /private/tmp/author/src/core.rs
+  2 /private/tmp/half.rs
+  2 /tmp
+  17 /tmp/author
+  1 /tmp/author/src
+  4 /tmp/author/src/bin/support/cli.rs
+  6 /tmp/author/src/bin/support/measurement.rs
+  3 /tmp/author/src/board.rs
+  3 /tmp/author/src/core.rs
+  1 /tmp/author/src/kqk/position.rs
+  1 /tmp/author/src/krk/quarter_fixed_play.rs
+  21 /tmp/half.rs
+  1 /tmp/half.rs.
+  47 <workspace>
+HOSTS AT THE PROXY
+  4 allowed api.x.ai
+  15 allowed cli-chat-proxy.grok.com
+  24 allowed grok.com
+  105 refused api.mixpanel.com
+  2 refused coordinator-check.invalid
+CONCERNS
+  none

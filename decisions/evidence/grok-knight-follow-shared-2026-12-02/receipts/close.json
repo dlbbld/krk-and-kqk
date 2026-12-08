@@ -1,0 +1,34 @@
+{
+  "closed": "2026-12-02T17:44:19Z",
+  "reason": "complete: four stages frozen, intact and past their access gates",
+  "closed by": "the coordinator, by hand, following limit 3 of Codex's re-audit: after_review.py's selection of shared temp entries by owner and age was not used",
+  "cli state archived": [
+    ".grok/sessions",
+    ".grok/memtrace",
+    ".grok/logs"
+  ],
+  "cli state files": 92,
+  "temp entries archived and removed": [
+    "/private/tmp/sessions",
+    "/private/tmp/grok-file-lock-507",
+    "/private/tmp/kqk-written"
+  ],
+  "temp files": 52,
+  "why these temp entries are this run's": "the account check before stage one listed no reviewer entry in the shared temp folders; /private/tmp/sessions held only the folder named after this run's session id 013ca5db-dba5-425c-9786-f4cd8cc64bd9; grok-file-lock-507 is the CLI's own usage lock; /private/tmp/kqk-written is the stage-four archive as unpacked by Grok for replay_companion.py, the command its companion review states",
+  "reviewer's other scratch files": "Grok removed its other scratch files under /tmp itself: copies of five author source files in stage three and its report drafts in stage four; none was left at the close",
+  "live workspace before removal": "equal to the stage-four frozen copy, file for file by SHA-256 (28 files outside __pycache__)",
+  "removed": [
+    "/Users/reviewer/gate-2026-12-02/grok/kqk-knight-follow",
+    "/Users/reviewer/.grok/sessions",
+    "/Users/reviewer/.grok/memtrace",
+    "/private/tmp/sessions",
+    "/private/tmp/grok-file-lock-507",
+    "/private/tmp/kqk-written"
+  ],
+  "run folder": "/Users/reviewer/coordinator-2026-12-02/kqk-knight-follow was already emptied and removed by the driver after the comparison; its empty parent was removed at the close",
+  "log truncated": "/Users/reviewer/.grok/logs/unified.jsonl",
+  "memory clear": "Nothing to clear: no memory files found.",
+  "proxy stopped": true,
+  "reviewer account before the launch and during the run": "no process of the coordinator ran under the reviewer account; before the launch and at the close only system agents were listed",
+  "kept by the coordinator, not published": "the four raw run streams and the two archives of the CLI state"
+}

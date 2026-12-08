@@ -1,0 +1,25 @@
+events: 16197 {'thought': 15412, 'text': 517, 'tool_call_update': 146, 'tool_call': 47, 'available_commands': 37, 'usage': 35, 'auto_compact_started': 1, 'auto_compact_completed': 1}
+WEB ADDRESSES IN THE STREAM
+  none
+PATHS IN THE STREAM
+  24 /Users/reviewer/.grok/sessions/…
+  8 /tmp
+  1 /tmp/explore.py
+  1 /tmp/explore.py.
+  1 /tmp/games_dump.txt
+  4 /tmp/kqk
+  19 /tmp/kqk_explore.py
+  19 /tmp/kqk_explore2.py
+  20 /tmp/kqk_explore3.py
+  29 /tmp/kqk_out.txt
+  19 /tmp/kqk_reach.py
+  19 /tmp/kqk_reach2.py
+  240 <workspace>
+HOSTS AT THE PROXY
+  4 allowed api.x.ai
+  83 allowed cli-chat-proxy.grok.com
+  81 allowed grok.com
+  216 refused api.mixpanel.com
+  2 refused coordinator-check.invalid
+CONCERNS
+  none

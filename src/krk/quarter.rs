@@ -55,8 +55,9 @@ pub const RULES: [Rule; 28] = [
     Rule::R1,
     Rule::R2,
     Rule::R2Rook,
-    Rule::R3,
+    // Document order: 3.3 Approach (R4), then 3.4 King waiting move (R3).
     Rule::R4,
+    Rule::R3,
     Rule::FR1,
     Rule::FR2,
     Rule::FR3,
@@ -78,18 +79,20 @@ pub const RULES: [Rule; 28] = [
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::C1 => "1.1 Stalemate prevention",
-            Self::C2 => "1.2 Build the quarter cage",
+            Self::C1 => "1.1 Rare corner start",
+            Self::C2 => "1.2 Connect with a valid quarter cage",
             Self::C3 => "1.3 Connect",
             Self::C4 => "1.4 Prepare the connection",
-            Self::B1 => "2.1 Stalemate prevention",
-            Self::B2 => "2.2 Build with the rook",
+            Self::B1 => "2.1 Rare corner start",
+            Self::B2 => "2.2 Build a valid quarter cage",
             Self::B4 => "2.3 Step the rook off the shared line",
             Self::R1 => "3.1 Shrink",
-            Self::R2 => "3.2 King to shrink target",
+            Self::R2 => "3.2(1) King to shrink target",
             Self::R2Rook => "3.2(2) Shrink with rook",
-            Self::R3 => "3.3 King waiting move",
-            Self::R4 => "3.4 Approach",
+            // Document order since 2026-11-29: the approach (R4) is rule 3.3
+            // and is checked first; the king waiting move (R3) is rule 3.4.
+            Self::R3 => "3.4 King waiting move",
+            Self::R4 => "3.3 Approach",
             // 4.R1/4.F1 is one shrink rule since 2026-11-14: reaching the final
             // rook target (FR1/FF1) and approaching it (FR2/FF2) share its label.
             Self::FR1 | Self::FR2 => "4.R1 Approach or reach the rook cage lock square",
@@ -101,10 +104,10 @@ impl Rule {
             Self::FF4 => "4.F3 King backward step to force shrinking",
             Self::FF5 => "4.F4 Approach the king cage lock square",
             Self::MR1 => "5.R1 Mate",
-            Self::MR2 => "5.R2 Rook waiting move",
+            Self::MR2 => "5.R2(1) Rook waiting move",
             Self::MR2Mate => "5.R2(2) Rank mate",
             Self::MF1 => "5.F1 Mate",
-            Self::MF2 => "5.F2 Rook waiting move",
+            Self::MF2 => "5.F2(1) Rook waiting move",
             Self::MF2Mate => "5.F2(2) File mate",
         }
     }
@@ -117,12 +120,12 @@ pub struct Play {
     quick_remaining: u8,
     r2_rook_pending: bool,
     finish_pending: bool,
-    /// The running corner mating task was started by 2.1, not by 1.1. Only its
+    /// The running rare corner start mate was started by 2.1, not by 1.1. Only its
     /// step labels use this; the prescribed moves do not depend on it.
     quick_from_b1: bool,
 }
 
-/// Public labels of the corner mating task's moves, in document order. The
+/// Public labels of the rare corner start mate's moves, in document order. The
 /// number names the rule that started the task and the step in its list.
 /// A connected rook is always on the kings' line or next to it, so 2.1 never
 /// reaches the task's single mating move.
@@ -498,35 +501,49 @@ fn reduce_king_moves(king: u8, rook: u8, black: u8, legal: &[Move]) -> (Option<R
     if !arrival.is_empty() {
         return result(Rule::R2, arrival);
     }
-    let guarded: Vec<_> = legal
+    let king_steps: Vec<_> = legal
         .iter()
         .copied()
-        .filter(|&(next_king, next_rook)| {
-            next_king != king && next_rook == rook && adjacent(next_king, rook)
-        })
+        .filter(|&(next_king, next_rook)| next_king != king && next_rook == rook)
         .collect();
-    let blocked = shrink_targets
+    // 3.3 Approach: our king is at king distance two from both king shrink
+    // targets. It moves along its rank onto the rook's file, or along its
+    // file onto the rook's rank.
+    if shrink_targets
         .iter()
-        .copied()
-        .filter(|&target| king_distance(king, target) == 1 && adjacent(target, black))
-        .collect::<Vec<_>>();
-    if !blocked.is_empty() {
-        let target = if file_of(king) == file_of(rook) {
-            square_at(file_of(black), rank_of(king))
-        } else if file_of(king) == file_of(black) {
-            square_at(file_of(rook), rank_of(king))
-        } else if rank_of(king) == rank_of(rook) {
-            square_at(file_of(king), rank_of(black))
-        } else {
-            square_at(file_of(king), rank_of(rook))
-        };
-        return result(Rule::R3, guarded.into_iter().filter(|&(k, _)| k == target));
+        .all(|&target| king_distance(king, target) == 2)
+    {
+        return result(
+            Rule::R4,
+            king_steps.into_iter().filter(|&(next_king, _)| {
+                (rank_of(next_king) == rank_of(king) && file_of(next_king) == file_of(rook))
+                    || (file_of(next_king) == file_of(king) && rank_of(next_king) == rank_of(rook))
+            }),
+        );
     }
+    // 3.4 King waiting move: out of opposition to the square next to the
+    // rook, otherwise into opposition.
+    let in_opposition = opposition(king, black);
     result(
-        Rule::R4,
-        guarded.into_iter().filter(|&(next_king, _)| {
-            file_of(next_king) == file_of(king) || rank_of(next_king) == rank_of(king)
+        Rule::R3,
+        king_steps.into_iter().filter(|&(next_king, _)| {
+            if in_opposition {
+                adjacent(next_king, rook) && !opposition(next_king, black)
+            } else {
+                opposition(next_king, black)
+            }
         }),
+    )
+}
+
+/// The kings share a rank or file with one square between them.
+fn opposition(king: u8, black: u8) -> bool {
+    matches!(
+        (
+            (file_of(king) - file_of(black)).abs(),
+            (rank_of(king) - rank_of(black)).abs()
+        ),
+        (0, 2) | (2, 0)
     )
 }
 
@@ -790,7 +807,7 @@ pub fn quick_shape(king: u8, rook: u8, black: u8) -> bool {
     quick_rule(king, rook, black).is_some()
 }
 
-/// One prescribed rook move of the explicit corner-mating task.
+/// One prescribed rook move of the rare corner start mate.
 /// Step 3 enters the task, step 2 is its waiting move, step 1 mates.
 /// The step counter is sequence memory, not a search depth or mating budget.
 pub fn corner_mate_moves(king: u8, rook: u8, black: u8, step: u8) -> Vec<Move> {

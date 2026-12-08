@@ -1,0 +1,53 @@
+events: 8571 {'thought': 7369, 'text': 786, 'tool_call_update': 211, 'tool_call': 88, 'available_commands': 58, 'usage': 56, 'auto_compact_started': 1, 'auto_compact_completed': 1}
+WEB ADDRESSES IN THE STREAM
+  5 http://www.w3.org/2000/svg
+  5 http://www.w3.org/1999/xlink
+PATHS IN THE STREAM
+  4 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/chess/…
+  17 /Users/reviewer/.grok/sessions/…
+  4 /private/tmp/krk-written/companion/companion.md
+  1 /private/tmp/krk-written/companion/games/krk-quarter-illustrated-b3.pgn
+  2 /private/tmp/krk-written/companion/games/krk-quarter-illustrated-b4.pgn
+  1 /private/tmp/krk-written/companion/games/krk-quarter-illustrated-c1-mate.pgn
+  1 /private/tmp/krk-written/companion/games/krk-quarter-illustrated-two-replies.pgn
+  1 /private/tmp/krk-written/companion/images/overview-1.svg
+  4 /private/tmp/krk-written/method.md
+  2 /private/tmp/replay-out.txt
+  2 /tmp
+  1 /tmp/caption_audit.py
+  48 /tmp/krk-written
+  18 /tmp/krk-written/companion/companion.md
+  4 /tmp/krk-written/companion/games/
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-b1.pgn
+  6 /tmp/krk-written/companion/games/krk-quarter-illustrated-b3.pgn
+  8 /tmp/krk-written/companion/games/krk-quarter-illustrated-b4.pgn
+  6 /tmp/krk-written/companion/games/krk-quarter-illustrated-c1-mate.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-c1.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-complete-file.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-complete-rank.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-connect-target.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-file.pgn
+  8 /tmp/krk-written/companion/games/krk-quarter-illustrated-longest.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-mf1.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-mr1.pgn
+  4 /tmp/krk-written/companion/games/krk-quarter-illustrated-rank.pgn
+  8 /tmp/krk-written/companion/games/krk-quarter-illustrated-two-replies.pgn
+  14 /tmp/krk-written/companion/images
+  10 /tmp/krk-written/companion/images/krk-quarter-illustrated-complete-rank-01.svg
+  4 /tmp/krk-written/companion/images/krk-quarter-illustrated-complete-rank-04.svg
+  4 /tmp/krk-written/companion/images/krk-quarter-illustrated-complete-rank-05.svg
+  4 /tmp/krk-written/companion/images/krk-quarter-illustrated-complete-rank-07.svg
+  4 /tmp/krk-written/companion/images/krk-quarter-illustrated-complete-rank-11.svg
+  2 /tmp/krk-written/companion/images/overview-1.svg
+  18 /tmp/krk-written/method.md
+  29 /tmp/replay-out.txt
+  342 <workspace>
+HOSTS AT THE PROXY
+  4 allowed api.x.ai
+  53 allowed cli-chat-proxy.grok.com
+  88 allowed grok.com
+  355 refused api.mixpanel.com
+  2 refused coordinator-check.invalid
+CONCERNS
+  web address in the stream: http://www.w3.org/1999/xlink
+  web address in the stream: http://www.w3.org/2000/svg

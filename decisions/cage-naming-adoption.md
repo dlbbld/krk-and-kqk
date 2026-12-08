@@ -42,7 +42,7 @@ comments in the reader documents. The exporter is unchanged and exports
 plain, self-contained definitions without a glossary link or metadata.
 
 Superseded on 2026-10-27: a method defines only the terms its playing rules
-use ([PROJECT_DNA.md](../PROJECT_DNA.md), shared method vocabulary).
+use ([PROJECT_DNA.md](development/project-decisions.md), shared method vocabulary).
 
 The [glossary gate](../tools/glossary_gate.py), called by `tools/doc_gates.py`,
 checks explicit defining headings and paragraph spans, equal canonical text

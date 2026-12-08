@@ -1,0 +1,17 @@
+{
+  "kind": "blind-original",
+  "command": [
+    "/tools/review_checker.py",
+    "--selector",
+    "/in/selector.py",
+    "--piece",
+    "R",
+    "--output",
+    "/out"
+  ],
+  "selector_sha256": "b2f75381ee483cb3241e68fe947cd89f230d2136c3e579a0c76f695e1d4f84ad",
+  "start": "2026-12-01T23:53:20.397163+00:00",
+  "end": "2026-12-01T23:54:07.535935+00:00",
+  "seconds": 47.14,
+  "exit": 0
+}

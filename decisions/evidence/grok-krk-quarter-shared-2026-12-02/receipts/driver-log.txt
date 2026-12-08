@@ -1,0 +1,13 @@
+14:24:07 sandbox self-test: 13 of 13 as required
+14:24:08 reviewer account check: clean
+14:24:08 stage1: 3 files given
+15:14:22 krk-quarter stage1 frozen: 56 files
+15:15:27 frozen blind-original: 7 files, ok
+15:15:28 stage2: 5 files given
+15:22:45 krk-quarter stage2 frozen: 73 files
+15:24:03 frozen paired-original: 9 files, ok
+15:24:04 stage3: 5 files given
+15:33:26 krk-quarter stage3 frozen: 87 files
+15:33:26 stage4: 2 files given
+16:09:52 krk-quarter stage4 frozen: 112 files
+16:09:52 STOPPED: stage4 is frozen, and its access audit has 2 points to read before the next stage: web address in the stream: http://www.w3.org/1999/xlink; web address in the stream: http://www.w3.org/2000/svg. Read /Users/claudecode/review-krk-quarter-2026-12-02/krk-quarter/grok/stage4-frozen/access-audit.txt, then record the reading with --access-reviewed stage4 "<why no breach>".

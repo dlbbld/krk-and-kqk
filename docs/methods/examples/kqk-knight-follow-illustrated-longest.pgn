@@ -6,17 +6,17 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/7Q/2k5/K7 w - - 0 1"]
 [SetUp "1"]
-[Source "c2ae5cb5aed561e8"]
-[SourceCommit "b18c7811f4d8f3c564d2a4cfbb12312d43bf2717"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
 [WhiteMoveCount "31"]
-[RulesCovered "1.3 1.1 3.5 3.4 4.1 4.2"]
+[RulesCovered "1.3 1.1 3.5 3.4 4.4 4.2 4.1"]
 
 1. Qh1
-{ [%rule 1.3] [%phase 1] Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen already stands on a king-free edge line, the h-file, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 31, the longest game the method permits. }
+{ [%rule 1.3] [%phase 1] Our king a1 stands inside the block between the queen h3 and the corner a1, so there is no quarter cage, and no queen move builds a valid one. The queen is on the edge, on the h-file, but not in a corner, so it moves to a free corner not attacked by Black's king: Qh1; Qh8 is also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. Where two choices both keep this length, the game plays one of them. It ends on move 31, the longest game the method permits. }
 1... Kd3 2. Qg2
 { [%rule 1.1] [%phase 1] From the corner the queen can build. Qg2 makes a valid quarter cage with corner a8: files a to g and ranks 2 to 8, with Black inside and our king outside on the first rank. g2 is not attacked by Black's king. Qb1+, Qb7, Qc1, Qc6 and Qh2 are also permitted. }
 2... Ke3 3. Kb1
-{ [%rule 3.5] [%phase 3] Phase two is skipped: the queen g2 is already at knight distance from Black's king e3. No other knight-distance square it can reach keeps a valid quarter cage with corner a8. No queen rule supplies a move. Waiting move: b1 is the only square outside the quarter cage that our king can step to. }
+{ [%rule 3.5] [%phase 3] Phase two is skipped: the queen g2 is already at knight distance from Black's king e3. No other knight-distance square it can reach keeps a valid quarter cage with corner a8. No queen rule supplies a move. Keep the queen in place: b1 is the only square outside the quarter cage that our king can step to. }
 3... Kf4 4. Qh3
 { [%rule 3.4] [%phase 3] Knight distance: g2 and f4. Follow to h3, the one other knight-distance square the queen can reach that keeps a valid quarter cage with corner a8. }
 4... Ke5 5. Qf3
@@ -24,7 +24,7 @@
 5... Kd4 6. Qe2
 { [%rule 3.4] [%phase 3] Knight distance: f3 and d4. Follow to e2. }
 6... Kc3 7. Ka1
-{ [%rule 3.5] [%phase 3] The queen e2 is at knight distance from Black's king c3, but no other knight-distance square it can reach keeps a valid quarter cage with corner a8. Waiting move: our king steps to a square outside the quarter cage. Kc1 is also permitted. }
+{ [%rule 3.5] [%phase 3] The queen e2 is at knight distance from Black's king c3, but no other knight-distance square it can reach keeps a valid quarter cage with corner a8. Keep the queen in place: our king steps to a square outside the quarter cage. Kc1 is also permitted. }
 7... Kd4 8. Qf3
 { [%rule 3.4] [%phase 3] Knight distance: e2 and d4. Follow to f3. }
 8... Ke5 9. Qg4
@@ -40,7 +40,7 @@
 13... Kb4 14. Qc2
 { [%rule 3.4] [%phase 3] Knight distance: d3 and b4. Follow to c2. }
 14... Ka3 15. Kb1
-{ [%rule 3.5] [%phase 3] The queen c2 is at knight distance from Black's king a3, but no other knight-distance square it can reach keeps a valid quarter cage with corner a8. Waiting move: b1 is the only square outside the quarter cage that our king can step to. Black's only reply is Kb4. }
+{ [%rule 3.5] [%phase 3] The queen c2 is at knight distance from Black's king a3, but no other knight-distance square it can reach keeps a valid quarter cage with corner a8. Keep the queen in place: b1 is the only square outside the quarter cage that our king can step to. Black's only reply is Kb4. }
 15... Kb4 16. Qd3
 { [%rule 3.4] [%phase 3] Knight distance: c2 and b4. Follow to d3. }
 16... Kc5 17. Qe4
@@ -62,15 +62,15 @@
 24... Ka7 25. Qb5
 { [%rule 3.4] [%phase 3] Restore knight distance once more. b5 is a queen cage lock square of a8, so this move also creates the target cage: Black's king has only a7 and a8. After Black's reply, continue with 4.1. }
 25... Ka8 26. Kc2
-{ [%rule 4.1] [%phase 4] The table row of b5 gives the support mating square c6 and the mating square b7. Our king shares neither rank nor file with c6, so it steps diagonally towards it, outside the quarter cage. }
+{ [%rule 4.4] [%phase 4] The table row of b5 gives the support mating square c6 and the mating square b7. Our king shares neither rank nor file with c6, so it steps diagonally towards it, outside the quarter cage. }
 26... Ka7 27. Kc3
-{ [%rule 4.1] [%phase 4] Our king shares the c-file with c6: step along that file. }
+{ [%rule 4.2] [%phase 4] Our king shares the c-file with c6: step along that file. }
 27... Ka8 28. Kc4
-{ [%rule 4.1] [%phase 4] Continue along the c-file. }
+{ [%rule 4.2] [%phase 4] Continue along the c-file. }
 28... Ka7 29. Kc5
-{ [%rule 4.1] [%phase 4] Continue along the c-file. }
+{ [%rule 4.2] [%phase 4] Continue along the c-file. }
 29... Ka8 30. Kc6
-{ [%rule 4.1] [%phase 4] Our king reaches the support mating square c6. }
+{ [%rule 4.2] [%phase 4] Our king reaches the support mating square c6. }
 30... Ka7 31. Qb7#
-{ [%rule 4.2] [%phase 4] Move the queen to the mating square b7: checkmate. }
+{ [%rule 4.1] [%phase 4] Move the queen to the mating square b7: checkmate. }
 1-0

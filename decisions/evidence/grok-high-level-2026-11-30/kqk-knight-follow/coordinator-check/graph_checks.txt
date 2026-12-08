@@ -1,0 +1,36 @@
+1. Board 8/k7/8/8/2Q5/8/8/K7 (Ka1, Qc4 against Ka7)
+   fresh start: Queen(Play { phase: EstablishDistance }); moves ['c4b5:2.1', 'c4c6:2.1']; longest defence 8
+   reached later: Queen(Play { phase: ReachFinalCage }); moves ['c4b5:3.4', 'c4c6:3.4']; longest defence 8
+   reached later: Queen(Play { phase: ContinueDistance }); moves ['c4b5:2.1', 'c4c6:2.1']; longest defence 8
+2. Boards on which 4.3 is played
+   1k2K3/3Q4/8/8/8/8/8/8  e8e7  king e8  corner: False  remembered states: 3
+   3K2k1/4Q3/8/8/8/8/8/8  d8d7  king d8  corner: False  remembered states: 3
+   3K3k/4Q3/8/8/8/8/8/8  d8d7  king d8  corner: False  remembered states: 2
+   7k/8/8/6Q1/7K/8/8/8  h4g4  king h4  corner: False  remembered states: 2
+   8/7k/8/6Q1/7K/8/8/8  h4g4  king h4  corner: False  remembered states: 3
+   8/8/8/7K/6Q1/8/7k/8  h5g5  king h5  corner: False  remembered states: 3
+   8/8/8/7K/6Q1/8/8/7k  h5g5  king h5  corner: False  remembered states: 2
+   8/8/8/8/8/8/3Q4/1k2K3  e1e2  king e1  corner: False  remembered states: 3
+   8/8/8/8/8/8/3Q4/k3K3  e1e2  king e1  corner: False  remembered states: 2
+   8/8/8/8/8/8/4Q3/3K2k1  d1d2  king d1  corner: False  remembered states: 3
+   8/8/8/8/8/8/4Q3/3K3k  d1d2  king d1  corner: False  remembered states: 2
+   8/8/8/K7/1Q6/8/8/k7  a5b5  king a5  corner: False  remembered states: 2
+   8/8/8/K7/1Q6/8/k7/8  a5b5  king a5  corner: False  remembered states: 3
+   8/k7/8/1Q6/K7/8/8/8  a4b4  king a4  corner: False  remembered states: 3
+   k3K3/3Q4/8/8/8/8/8/8  e8e7  king e8  corner: False  remembered states: 2
+   k7/8/8/1Q6/K7/8/8/8  a4b4  king a4  corner: False  remembered states: 2
+   boards: 16; with the king on a corner: 0
+3. Start 1K6/8/2k5/8/8/8/3Q4/8 (Kb8, Qd2 against Kc6): longest defence after each first move
+   d2a2 1.2: 28
+   d2a5 1.2: 27
+   d2c1 1.2: 24
+   d2d1 1.2: 21
+   d2d8 1.2: 28
+   d2e1 1.2: 28
+   d2h2 1.2: 31
+   d2h6 1.2: 25
+   longest defence of the start: 31
+4. Start 8/8/1Q6/8/8/8/8/K3k3 (Ka1, Qb6 against Ke1)
+   first moves ['b6b2:2.2', 'b6d4:2.2', 'b6d6:2.2', 'b6d8:2.2']; longest defence 15
+   after 1.Qb2 e1d1: ['b2c3:3.4']
+   after 1.Qb2 e1f1: ['b2d2:2.1']

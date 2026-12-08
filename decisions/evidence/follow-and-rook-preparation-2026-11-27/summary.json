@@ -1,0 +1,39 @@
+{
+  "runtime_source": "c2ae5cb5aed561e8",
+  "knight_follow": {
+    "legal_starts": 144508,
+    "diagonal_at_choice": {
+      "shorter": 2856,
+      "longer": 2744,
+      "equal": 656
+    },
+    "starts_shortened": 66204,
+    "ordinary": {
+      "maximum": 31,
+      "total": 2078428,
+      "mean": 14.382788496138621
+    },
+    "diagonal": {
+      "maximum": 25,
+      "total": 1896612,
+      "mean": 13.124615938217953
+    },
+    "graph_sha256": "a58110db9ea7e06f35443825628a76ffb13b6eb6b5e2fc090c25da1a4e7ed761"
+  },
+  "quarter_board": {
+    "legal_starts": 175168,
+    "step_off_shared_line": {
+      "positions": 1312,
+      "rook_steps": 2392,
+      "build_now": 8992,
+      "already_valid": 1920,
+      "corner_task": 8
+    },
+    "adjacent_only_preparation": {
+      "positions": 73248,
+      "no_preparation": 12,
+      "diagonal_connection_available_at_1.3": 149736
+    },
+    "graph_sha256": "ea0d3e2c8a14d045c80f21f7060aa31bf6cb105eb8ffb8ab111d1373ee0a1401"
+  }
+}

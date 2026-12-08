@@ -1,5 +1,6 @@
 """Numbering must preserve method identity, chess coordinates and model inputs."""
 from pathlib import Path
+import re
 import sys
 from types import SimpleNamespace
 import unittest
@@ -26,7 +27,7 @@ class RuleNumbers(unittest.TestCase):
         self.assertEqual(number('krk-half', 'B1'), '1.1')
         self.assertEqual(number('krk-quarter', 'B1'), '2.1')
         self.assertEqual(legacy('krk-quarter', '2.1'), 'B1')
-        self.assertEqual(legacy('kqk-knight-push', '2.1'), 'A1')
+        self.assertEqual(legacy('kqk-knight-follow', '2.1'), 'A1')
 
     def test_chess_coordinates_are_preserved_in_prose(self):
         text = 'White king C1, White rook B3, Black king A1. Continue with B1.'
@@ -41,11 +42,34 @@ class RuleNumbers(unittest.TestCase):
             self.assertEqual(rule_bullets(text), rule_bullets(normalized))
             self.assertTrue(rule_bullets(text))
 
+    def test_books_use_the_formal_rule_names_in_playing_order(self):
+        methods = ROOT / 'docs/methods'
+        for stem, guide in (('krk-half-board', 'chapter-instructions'),
+                            ('krk-quarter-board', 'chapter-guide'), ('kqk-knight-follow', 'guide')):
+            document = (methods / f'{stem}-method.md').read_text(encoding='utf-8')
+            instructions = document.split('## Playing instructions\n', 1)[1].split('## Explanations\n', 1)[0]
+            rules = re.findall(r'^- \*\*(\d+\.[RF]?\d+) (.+?)\.\*\*', instructions, re.M)
+            book = (methods / 'book' / f'{stem}-method-book.html').read_text(encoding='utf-8')
+            # Each book quotes every formal rule with its identifier and exact name, in source order.
+            chapters = {guide: rules}
+            if stem == 'krk-half-board':
+                # The rank and file appendices each repeat one set of phase 2 instructions.
+                chapters['rank-reference'] = [rule for rule in rules if rule[0].startswith('2.R')]
+                chapters['file-reference'] = [rule for rule in rules if rule[0].startswith('2.F')]
+            for chapter, expected in chapters.items():
+                with self.subTest(book=stem, chapter=chapter):
+                    self.assertTrue(expected)
+                    article = re.search(r'<article\b[^>]*aria-labelledby="' + chapter
+                                        + r'"[^>]*>(.*?)</article>', book, re.S)
+                    self.assertIsNotNone(article)
+                    quoted = re.findall(r'<p id="[^"]+"><strong>(\d+\.[RF]?\d+) ([^<]+?)\.</strong>', article[1])
+                    self.assertEqual(quoted, expected, 'Expected every formal rule in playing order')
+
     def test_graph_boundary_decodes_labels_and_keeps_other_columns(self):
-        text = 'source\tidentity\nnode\t0\t1\t0\t1\tfen\tmemory\nedge\t0\t0\ta1a2\t-\t-\t3.R2 Reach knight distance\n'
+        text = 'source\tidentity\nnode\t0\t1\t0\t1\tfen\tmemory\nedge\t0\t0\ta1a2\t-\t-\t2.R2 Reach knight distance\n'
         with patch('explicit_continuations_check.subprocess.run',
                    return_value=SimpleNamespace(stdout=text)):
-            output = run(Path('kqk_daniel'), '--knight-push', 'graph')
+            output = run(Path('krk_daniel'), '--half', 'graph')
         source, fens, labels, edges = read_graph(output)
         self.assertEqual(source, 'identity')
         self.assertEqual(fens, {'0': 'fen'})

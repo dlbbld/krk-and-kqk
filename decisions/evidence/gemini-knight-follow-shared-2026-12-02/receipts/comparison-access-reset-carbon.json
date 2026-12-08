@@ -1,0 +1,22 @@
+{
+  "label": "comparison-access-reset-carbon",
+  "kind": "review",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-02T08:45:33.876801+00:00",
+  "ended": "2026-12-02T08:46:44.417411+00:00",
+  "elapsed_seconds": 70.54,
+  "exit": 0,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "7ef1bc42-5e15-424c-ae97-feaf5cd89302",
+  "status": "SUCCESS",
+  "usage": {
+    "input_tokens": 685954,
+    "output_tokens": 335075,
+    "thinking_tokens": 262204,
+    "cache_read_tokens": 11949435,
+    "total_tokens": 1021029
+  },
+  "duration_seconds": 17900.010519652,
+  "num_turns": 9
+}

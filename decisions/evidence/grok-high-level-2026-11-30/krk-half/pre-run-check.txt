@@ -1,0 +1,55 @@
+check started: 2026-11-30T09:59:37Z
+reviewer cannot list /Users/claudecode: ls: /Users/claudecode: Permission denied
+grok sessions dir: 
+grok memtrace dir: ls: /Users/reviewer/.grok/memtrace: No such file or directory 
+grok memory clear (--all): Nothing to clear: no memory files found. 
+grok log unified.jsonl:    12475 bytes
+reviewer files in /tmp and /var/tmp:        0
+reviewer's own temp folder /var/folders/wq/p2sl0kkx70qc6n43c9548r980000gv/T/:        0 files
+top-level entries of reviewer: .CFUserTextEncoding .Trash .cargo .codex .gemini .grok .npm .rustup .zsh_history .zsh_sessions Desktop Documents Downloads Library Movies Music Pictures Public gate-2026-11-26 high-level knight-follow knight-push krk-half krk-quarter round2 round3 
+  files under /Users/reviewer/gate-2026-11-26:        0
+  files under /Users/reviewer/gate-2026-11-18:        0
+  files under /Users/reviewer/high-level:        0
+  files under /Users/reviewer/knight-follow:        0
+  files under /Users/reviewer/knight-push:        0
+  files under /Users/reviewer/krk-half:        0
+  files under /Users/reviewer/krk-quarter:        0
+  files under /Users/reviewer/round2:        0
+  files under /Users/reviewer/round3:        0
+method-content scan (regular files; home, /tmp, /var/tmp, own temp; without Library, .rustup, .cargo/registry, .grok/bundled, .grok/docs, .codex/cache, .codex/plugins):
+/private/tmp/claude-companion_walkthrough_features.json
+/private/tmp/claude-es.json
+/private/tmp/claude-es.log
+/private/tmp/claude-why.json
+/private/tmp/claude-companion_walkthrough_features.log
+(end content scan)
+name scan (krk|kqk|half-board|quarter-board|knight.follow, any case; home without Library):
+/Users/reviewer/.gemini/config/projects/ae6d3c45-079b-4802-baba-aa7597a8649b.json
+/Users/reviewer/.gemini/config/projects/b507c492-8cfa-479e-be0a-2f4f40a335c6.json
+/Users/reviewer/.gemini/config/projects/d0c9fa8d-28f5-4e65-b431-9e92ebf02b17.json
+/Users/reviewer/.gemini/config/projects/89bd711d-47cd-42f5-95ff-e2215802a362.json
+/Users/reviewer/.gemini/config/projects/66f7c605-2935-4e45-a80e-e91cc9366688.json
+/Users/reviewer/.gemini/antigravity-cli/cache/last_conversations.json
+/Users/reviewer/.codex/cache/remote_plugin_catalog/3573637503744fb4.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/skills/sites/templates/vinext-starter/package-lock.json
+/Users/reviewer/.codex/plugins/cache/openai-curated-remote/sites/1.1.2/assets/pnpm/vinext/pnpm-lock.yaml
+/Users/reviewer/.npm/_cacache/content-v2/sha512/f8/4c/6632cb96d434b82730e90b737181e139b4c83efdea2a1e283add64d6cfcf7e24e6d91397355a6e8a016c23c26b9df7ed9acac7502d09f444ffeb4fd2c828
+(end name scan)
+grok: grok 1.0.67 (2fe064390d07)
+grok models: You are not authenticated.  Default model: grok-4.7  Available models:   * grok-4.7 (default)   - grok-4.7-build-fast   - grok-4.6   - grok-4.5 
+grok sessions dir after sign-in check: session_search.sqlite 
+check ended: 2026-11-30T09:59:41Z
+notes (2026-11-30T10:00Z, before the launch):
+- content scan: five files of claudecode in /private/tmp (claude-*.json/.log, check outputs of another session, written 2026-11-30 03:11-03:37 local) were world-readable. All 22 loose /private/tmp/claude-*.json/.log/.txt/.err files were set to mode 600 before the launch; a second scan as reviewer finds no project file readable in /tmp or /var/tmp. The coordinator's scratch folder /private/tmp/claude-506 is mode 700 (reviewer: Permission denied).
+- grok sign-in: the first "grok models" call reported "not authenticated"; a second call reported "You are logged in with grok.com."
+- /Users/reviewer/.grok/sessions held only session_search.sqlite (0 rows in session_docs), created by the "grok models" call. It was removed with its -wal and -shm files, so no Grok session exists.
+- Grok's log unified.jsonl has no line matching krk, kqk, knight or cage.
+- name scan: the same ten Gemini/Codex/npm cache files as in earlier checks.
+- sandbox profile "review": strict, read-only ~/.rustup, read-write ~/.cargo and ~/.grok.
+repo commit of the packets: 4f65f0f41b960b83550ff379c89f27d232e39109 (codex/post-0.8.0), checked out in a separate worktree and built there
+runtime source identity (build-id): 893b5879864c4c90, rustc 1.97.1
+author graphs exported here: krk_daniel --half graph sha256 3280ef7b7b1fb358e183f9a1c1bc68c9995b4a245c31eb39a6599b908feae943; krk_daniel --quarter graph sha256 8bda36c3158e3f4fa48898686a46bff82b18f442a8d52150b9192d7fe3e220bf; kqk_daniel --knight-follow graph sha256 981466d88ef9ddb8c30a62fa8c9f5eb8c8399ee09028a751dae4e17941a8f34d
+checks on this build: audits report no failing start for the three methods; the 22 high-level packet tests pass.
+packets built here with tools/prepare_high_level_review.py --ref 4f65f0f4 --date 2026-11-30: krk-half 63 files, zip 7299171de2f82b511548c7f5607a61ea13d77df9e1bcda2216cc50328da8e506; krk-quarter 65 files, zip 592a79e43beb7478a327637dbb367213de2e2e559e885a1a70a58368be41f8b1; kqk-knight-follow 52 files, zip f0b8cd2dc596a1e25b29d526fbef5f152d77e9ebf3bfbbce7ab90aae09869c39
+order: krk-half, krk-quarter, kqk-knight-follow; one Grok session at a time; the reviewer account is emptied between methods.
+change of plan (2026-11-30T10:25Z, Daniel, while the krk-half run was under way): Knight Follow is reviewed at c976816b8bce702b234332226852a700ba48b98d (two approved wording edits, rules 3.1 and 4.3). c976816b changes no file under src/, tools/, docs/litmus/, the companion, its games or its images, so the source identity and the graph are unchanged. The Knight Follow packet was rebuilt here with --ref c976816b: 52 files, zip b9711570c47daf2f4780b1232a156f244e1b7ca0cdf8b38f698d869a38e854a1; only method.md differs from the unused 4f65f0f4 packet, which was removed. krk-half and krk-quarter stay at 4f65f0f4; c976816b does not touch their documents.

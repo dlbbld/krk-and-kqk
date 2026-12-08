@@ -8,15 +8,15 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/8/8/2k1K2R w - - 0 1"]
 [StartingAxis "not chosen"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
 [WhiteMoveCount "6"]
 [RulesCovered "1.1 1.4 2.F1 2.F4 2.F6"]
 
 1. Rh8
 { [%rule 1.4] [%phase 1] The rook is already in a corner. Move to another safe corner, then resume at 1.1. }
 1... Kb1 2. Rc8
-{ [%rule 1.1] [%phase 1] The rook now separates the kings. After Black replies, choose an available playing direction and keep it. }
+{ [%rule 1.1] [%phase 1] The rook now separates the kings. After any Black reply, only a file cage exists. Use file play for the rest of the game. }
 2... Ka1 3. Rb8
 { [%rule 2.F1] [%phase 2] Enter phase two and select file play: only a file cage exists. Tighten the file cage as far as safe tightening permits. }
 3... Ka2 4. Kd2

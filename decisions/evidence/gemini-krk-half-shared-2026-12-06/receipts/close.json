@@ -1,0 +1,14 @@
+{
+ "closed": "2026-12-06T01:27Z",
+ "live workspace equal to the stage-three freeze": true,
+ "reviewer temp entries left by the run": "none in /private/tmp; none in the account's temp folder",
+ "archived, then removed from the reviewer account": [
+  "the conversation's brain folder, conversation database, annotation, presence lock, implicit record and summaries",
+  "the CLI logs of the review",
+  "the tool-policy hook (.gemini/config/hooks.json, .gemini/review-policy) and its log",
+  "the review workspace /Users/reviewer/review-2026-12-06 and the empty run folder /Users/reviewer/coordinator-2026-12-06"
+ ],
+ "restored": "the reviewer's AGY settings.json as found before the run (preflight/agy-settings-before.json)",
+ "proxy": "stopped",
+ "archive": "the coordinator keeps the archive of the CLI state before and after the review; it is not published because it holds account identifiers and the model's reasoning text"
+}

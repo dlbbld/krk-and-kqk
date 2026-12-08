@@ -23,17 +23,18 @@ class InstructionLitmus(unittest.TestCase):
                        for m in litmus.METHODS}
         cls.prompts = [(ROOT / 'docs/litmus' / p).read_text(encoding='utf-8')
                        for p in ('01-implement.md', '02-measure.md')]
+        cls.interface = (ROOT / 'docs/litmus/selector-interface.md').read_text(encoding='utf-8')
 
-    def test_all_six_initial_packets_have_only_the_two_permitted_inputs(self):
-        files = litmus.package_files(self.sources, *self.prompts, 'coordinator-only-commit')
+    def test_all_initial_packets_have_only_the_three_permitted_inputs(self):
+        files = litmus.package_files(self.sources, *self.prompts, 'coordinator-only-commit', self.interface)
         manifest = json.loads(files['manifest.json'])
-        self.assertEqual(len(manifest['methods']), 6)
+        self.assertEqual(len(manifest['methods']), 3)
         for entry in manifest['methods']:
             key = entry['method']
             packet = files[f'{key}/01-initial.zip']
             self.assertEqual(litmus.sha256(packet), entry['initial_zip_sha256'])
             with zipfile.ZipFile(io.BytesIO(packet)) as archive:
-                self.assertEqual(set(archive.namelist()), {'instructions.md', 'prompt.md'})
+                self.assertEqual(set(archive.namelist()), {'instructions.md', 'prompt.md', 'selector-interface.md'})
                 for name in archive.namelist():
                     data = archive.read(name)
                     self.assertEqual(litmus.sha256(data), entry['initial_inputs_sha256'][name])
@@ -52,6 +53,14 @@ class InstructionLitmus(unittest.TestCase):
                 self.assertNotIn('Optional Optimization', instructions)
             self.assertNotIn(b'{{', files[f'{key}/02-measure.md'])
 
+    def test_the_selector_interface_names_nothing_of_any_method(self):
+        text = self.interface.lower()
+        for word in ('phase', 'cage', 'rook', 'queen', 'opposition', 'corner', 'knight', 'lock square',
+                     'krk', 'kqk', 'half-board', 'quarter-board', 'rank play', 'file play'):
+            self.assertNotIn(word, text)
+        self.assertNotRegex(text, r'\b\d+\.[rf]?\d+\b')
+        self.assertNotRegex(text, r'\b1\d\d,\d{3}\b')
+
     def test_material_outside_instruction_boundaries_cannot_leak(self):
         for method in litmus.METHODS:
             original = self.sources[method.key]
@@ -69,23 +78,22 @@ class InstructionLitmus(unittest.TestCase):
             with self.assertRaises(ValueError):
                 litmus.instruction_excerpt(changed, method)
 
-    def test_an_external_dependency_in_the_input_is_not_silently_exported(self):
+    def test_links_must_resolve_inside_the_exported_instructions(self):
         method = litmus.METHODS[0]
         original = self.sources[method.key]
-        changed = original.replace(method.start, method.start + '\n[lookup](../../src/krk/half.rs)', 1)
-        with self.assertRaises(ValueError):
-            litmus.instruction_excerpt(changed, method)
+        for target in ('../../src/krk/half.rs', '#explanations', '#missing'):
+            changed = original.replace(method.start, method.start + f'\n[lookup]({target})', 1)
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                litmus.instruction_excerpt(changed, method)
 
-    def test_definition_tables_remain_in_both_queen_methods(self):
+    def test_definition_table_remains_in_the_queen_method(self):
         methods = {m.key: m for m in litmus.METHODS}
         cage = litmus.instruction_excerpt(self.sources['kqk-knight-follow'], methods['kqk-knight-follow'])
-        quarter = litmus.instruction_excerpt(self.sources['kqk-quarter'], methods['kqk-quarter'])
         self.assertIn(b'| a8 | d7 | c6 | b7 |', cage)
-        self.assertIn(b'| a8 | d7 | b6 | b7 |', quarter)
 
     def test_packets_are_reproducible_and_existing_outputs_are_preserved(self):
-        first = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')
-        second = litmus.package_files(self.sources, *self.prompts, 'frozen-commit')
+        first = litmus.package_files(self.sources, *self.prompts, 'frozen-commit', self.interface)
+        second = litmus.package_files(self.sources, *self.prompts, 'frozen-commit', self.interface)
         self.assertEqual(first, second)
         with tempfile.TemporaryDirectory() as directory:
             destination = Path(directory)

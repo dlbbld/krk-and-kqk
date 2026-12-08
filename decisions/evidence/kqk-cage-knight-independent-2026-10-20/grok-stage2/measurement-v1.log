@@ -1,9 +1,0 @@
-measurement start 2026-10-20T18:06:53.374446+00:00
-repetition keys with 3 or more nodes: 1
-repetition dp nodes 0 entries 1
-repetition keys with 3 or more nodes: 1
-repetition dp nodes 0 entries 1
-repetition keys with 3 or more nodes: 16
-repetition dp nodes 0 entries 0
-controls ok
-frozen hash mismatch for access: 9a9979a2c2a4f27e9597e6ec0302bbdeebd6d384cfe9dd58534e75a825b00d31 != 9a9979a2c2a4f27e9597e6ec0302bbdeeebd6d384cfe9dd58534e75a825b00d31

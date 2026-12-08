@@ -1,0 +1,43 @@
+(version 1)
+; Outer system sandbox for the reviewer CLI and every command it starts. macOS refuses a sandbox inside a
+; sandbox, so the CLI runs with its own sandbox off and this profile does both jobs:
+; files as the CLI's "strict" profile (working folder, system paths, its own folder, temp folders),
+; and the network, which the CLI's own sandbox leaves open on macOS.
+(allow default)
+
+; Network: nothing but the coordinator's allow-list proxy on the loopback interface.
+(deny network*)
+(allow network-outbound (remote ip "localhost:18443"))
+
+; Reading: no home folder and no other volume, except what the run needs.
+(deny file-read* (subpath "/Users") (subpath "/Volumes") (subpath "/private/tmp/claude-506"))
+(allow file-read-metadata (literal "/Users") (literal "/Users/reviewer"))
+(allow file-read*
+  (subpath (param "WORKSPACE"))
+  (subpath "/Users/reviewer/.grok")
+  (subpath "/Users/reviewer/.rustup")
+  (subpath "/Users/reviewer/.cargo")
+  (literal "/Users/reviewer/.CFUserTextEncoding"))
+
+; Writing: the working folder, the CLI's own state, the Rust package cache and temp folders.
+(deny file-write*)
+(allow file-write*
+  (subpath (param "WORKSPACE"))
+  (subpath "/Users/reviewer/.grok")
+  (subpath "/Users/reviewer/.cargo")
+  (subpath "/private/tmp")
+  (subpath "/private/var/tmp")
+  (subpath "/private/var/folders")
+  (subpath "/dev"))
+(deny file-write* (subpath "/private/tmp/claude-506"))
+; The CLI's configuration stays read-only, as under its own sandbox.
+(deny file-write*
+  (subpath "/Users/reviewer/.grok/hooks")
+  (subpath "/Users/reviewer/.grok/bundled")
+  (subpath "/Users/reviewer/.grok/bundles")
+  (literal "/Users/reviewer/.grok/hooks-paths")
+  (literal "/Users/reviewer/.grok/config.toml")
+  (literal "/Users/reviewer/.grok/trusted_folders.toml")
+  (literal "/Users/reviewer/.grok/managed_config.toml")
+  (literal "/Users/reviewer/.grok/requirements.toml")
+  (literal "/Users/reviewer/.grok/sandbox.toml"))

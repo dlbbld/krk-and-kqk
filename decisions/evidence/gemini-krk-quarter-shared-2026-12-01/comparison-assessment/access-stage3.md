@@ -1,0 +1,22 @@
+# Access Record — Stage Three Addendum (`access-stage3.md`)
+
+- **Date / Time (UTC):** 2026-12-02 (`2026-12-01T23:59:55Z` through `2026-12-02T00:07Z`)
+- **Prior Stage Freeze Status:** All Stage One (`reading.md`, `selector.py`, `games.md`, `play_games.py`, `usability.md`, `access.md`) and Stage Two (`measurement.md`, `access-stage2.md`) artifacts remained frozen and unmodified.
+- **Agent / Provider / Model:** Antigravity CLI (Google DeepMind); session setting metadata reports **Gemini 4 Carbon (High)**.
+- **New Inputs Received & Read in Stage Three:**
+  - Coordinator Stage Three prompt (`2026-12-01T23:59:55Z`)
+  - `/work/03-compare.md` (SHA-256: `b077724fc717492dab9f18bff726ef9eb5d8993c846595d682b852e93d1da71f`)
+  - `/work/comparison/paired.json` (SHA-256: `2ab4a90d7a3a5b17a5f5e493c3e4c055c8520924ebb15ce49da22f12a252da45`)
+  - `/work/comparison/by-board.json` (SHA-256: `7ee86a1e339dfb72440ab4efdc815f9898e7b8766f4e5b498b26909a81ce98b8`)
+  - `/work/comparison/differences.jsonl` (`0` bytes; SHA-256: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+  - `/work/03-author-source.zip` (SHA-256: `184b9bf84f6495747848a2059f5dabdcba467738574098b22e3025222ba5e27f`) and unpacked `/work/author-source/`:
+    - Crate identity: `krk-and-kqk` `0.8.0` (`Cargo.toml`), runtime FNV-1a `build_id = 443117dacc17f82e` (verified across the 17 runtime files listed in `src/lib.rs`).
+    - Files read directly: `Cargo.toml`, `src/lib.rs`, `src/core.rs`, `src/board.rs`, `src/bin/krk_daniel.rs`, `src/bin/support/cli.rs` (lines 1–60), and `src/krk/quarter.rs` (all 866 lines; SHA-256: `f5e762b27b1b9f229ce0df8b3e278132280a1865c2a79467f884923b99d97531`), plus read-only byte hashing of the 17 runtime files in `src/lib.rs` to confirm `build_id = 443117dacc17f82e`.
+    - Per `03-compare.md`, the Rust source was **not** compiled or executed.
+- **Tools & Libraries Used in Stage Three:**
+  - `run_command` (sandboxed bash terminal in `/work`, running `ls`, `cat`, `head`, `find`, `sha256sum`, and `python3` `3.14.4`). No external/network tools or subagents were used.
+- **Files Saved in Stage Three:**
+  - `/work/comparison.md`
+  - `/work/access-stage3.md`
+- **Additional Explanations Received:**
+  - None beyond `/work/03-compare.md`, `/work/comparison/`, and `/work/author-source/`.

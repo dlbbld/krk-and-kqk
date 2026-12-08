@@ -2,7 +2,7 @@
 
 Release title: **Method refinements**. Checked on 2026-10-14.
 **Development release, not yet certified for learners**, under Daniel's
-development-release decision of 2026-10-14 in [PROJECT_DNA.md](../PROJECT_DNA.md).
+development-release decision of 2026-10-14 in [PROJECT_DNA.md](development/project-decisions.md).
 This technical verification is not a publication-readiness review: the
 [gate](../publication-readiness.md) still requires two independent AI reviews
 and recorded human practice, and remains pending.

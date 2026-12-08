@@ -1,18 +1,13 @@
-"""Check the two KQK table definitions against all legal White-turn positions.
+"""Check Knight Follow's table definition against all legal White-turn positions.
 
-Read each document's corner-level table independently of the controller, select
+Read the document's corner-level table independently of the controller, select
 each cage's lock square from the table (on the queen's rank for a rank cage,
-on the queen's file for a file cage; the quarter-board document states this
-rule for one-line cages, Knight Follow names the lock squares of the corner),
-compare
-Knight Follow's production finish detector with the Knight Follow table on the
-complete domain, then check the knight follow rules that explicitly test the
-final cage after White's move.
+on the queen's file for a file cage; Knight Follow names the lock squares of
+the corner), compare Knight Follow's production finish detector with the table
+on the complete domain, then check the knight follow rules that explicitly
+test the final cage after White's move.
 
-Since 2026-11-23 Knight Follow has one support mating square per corner. The
-frozen quarter-board method keeps the earlier one, so the two tables are
-required to agree only on the lock squares and the mating squares; the
-quarter-board support mating squares are no longer compared here.
+Since 2026-11-23 Knight Follow has one support mating square per corner.
 """
 import argparse
 import hashlib
@@ -28,11 +23,8 @@ from method_tools import SOURCE_FILES, artifact_identity, command
 from rule_labels import legacy
 from kqk_terminal_choices_check import adjacent, placement, queen_checks
 
-DOCUMENTS = ('kqk-quarter-board-method.md', 'kqk-knight-follow-method.md')
+DOCUMENTS = ('kqk-knight-follow-method.md',)
 FINAL = 'Final cage. A valid quarter cage with our queen on a cage lock square of its corner.'
-LOCK = ("Cage lock square of a one-line quarter cage. For a one-rank quarter cage, "
-        "the cage lock square of its corner on the queen's rank. For a one-file quarter "
-        "cage, the one on the queen's file.")
 
 
 def square(name):
@@ -46,23 +38,16 @@ def name(s):
 def read_table(document):
     words = document.replace('## How to follow the instructions', '## How to play').split('## How to play')[0]
     plain = ' '.join(words.replace('**', '').split())
+    final = FINAL
     if '### Finishing squares and cages' in words:
         final = FINAL.replace('its corner', 'its quarter cage corner')
-        lock = LOCK.replace('its corner', 'its quarter cage corner').replace(
-            "cage, the one on the queen's file.",
-            "cage, the cage lock square of its quarter cage corner on the queen's file.")
-    else:
-        final, lock = FINAL, LOCK
-    if '**Target cage.**' in words:
-        # Knight Follow defines the target cage by the queen cage lock squares
-        # of its corner alone. Since 2026-11-23 it no longer defines a
-        # one-line quarter cage or that cage's lock square.
-        final = final.replace('Final cage', 'Target cage').replace('cage lock square', 'queen cage lock square')
-        assert plain.count(final) == 1
-        assert 'One-line quarter cage' not in plain
-    else:
-        assert plain.count(final) == plain.count(lock) == 1
-        assert '**One-line quarter cage.**' in words
+    # Knight Follow defines the target cage by the queen cage lock squares
+    # of its corner alone. Since 2026-11-23 it no longer defines a
+    # one-line quarter cage or that cage's lock square.
+    assert '**Target cage.**' in words
+    final = final.replace('Final cage', 'Target cage').replace('cage lock square', 'queen cage lock square')
+    assert plain.count(final) == 1
+    assert 'One-line quarter cage' not in plain
     table = {}
     for line in words.splitlines():
         # Since 2026-10-25 one corner-level table: two cage lock squares per corner.
@@ -133,10 +118,7 @@ def main():
         retained = subprocess.check_output(['git', 'show', f'{commit}:{path}'], cwd=ROOT)
         assert retained.replace(b'\r\n', b'\n') == raw, path
         hashes[path] = hashlib.sha256(raw).hexdigest()
-    tables = [read_table((ROOT / 'docs/methods' / n).read_text(encoding='utf-8')) for n in DOCUMENTS]
-    locks_and_mates = [{key: (row[0], row[2]) for key, row in t.items()} for t in tables]
-    assert locks_and_mates[0] == locks_and_mates[1]
-    table = tables[DOCUMENTS.index('kqk-knight-follow-method.md')]
+    table = read_table((ROOT / 'docs/methods' / DOCUMENTS[0]).read_text(encoding='utf-8'))
     source, binary_hash = artifact_identity('queen')
     positions = [(k, q, b) for k in range(64) for q in range(64) for b in range(64)
                  if len({k, q, b}) == 3 and not adjacent(k, b) and not queen_checks(k, q, b)]
@@ -180,12 +162,12 @@ def main():
     result = dict(commit=commit, runtime_source_identity=source, binary_sha256=binary_hash,
                   dependency_sha256_lf=hashes, legal_white_turn_positions=len(positions),
                   final_cages=len(finals), differences=0, finishing_square_differences=0,
-                  lock_and_mating_squares_identical=True, after_white_checks=checked,
+                  after_white_checks=checked,
                   after_white_differences=0, scope='White-turn definitions and reached F4 after-White tests')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes((json.dumps(result, indent=2, sort_keys=True) + '\n').encode())
     print(f'Knight Follow table agrees: 144508 positions, 896 final cages, no differences; '
-          f'both tables share lock and mating squares; after-White checks {checked}.')
+          f'after-White checks {checked}.')
 
 
 if __name__ == '__main__':

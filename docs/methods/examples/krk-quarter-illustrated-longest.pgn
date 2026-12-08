@@ -6,73 +6,73 @@
 [Result "1-0"]
 [FEN "7R/8/8/8/8/4k3/8/1K6 w - - 0 1"]
 [SetUp "1"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
 [WhiteMoveCount "36"]
-[RulesCovered "1.4 1.3 2.2 3.3 3.1 3.4 3.2 3.2(2) 4.R4 4.R2 5.R2 5.R2(2)"]
+[RulesCovered "1.4 1.3 2.2 3.4 3.1 3.3 3.2(1) 3.2(2) 4.R4 4.R2 5.R2(1) 5.R2(2)"]
 
 1. Ra8
-{ [%rule 1.4] [%phase 1] No rook move from h8 can reach a square next to our king b1. Ra8 reaches the adjacent a-file; Rb8, Rc8, Rh1 and Rh2 are also permitted. From here on, this game takes at every turn the permitted White move and the Black reply that make the game longest. It ends on move 36, the longest game the method permits. }
+{ [%rule 1.4] [%phase 1] No rook move from h8 can reach a square next to our king b1. Ra8 reaches the adjacent a-file; Rb8, Rc8, Rh1 and Rh2 are also permitted. From here on, this game takes at every turn a permitted White move and a Black reply that preserve the longest line. It ends on move 36, the longest game the method permits. }
 1... Kd2 2. Ra1
 { [%rule 1.3] [%phase 1] Guarded rook moves are available, but none creates a valid quarter cage. Ra1 connects the pieces; Ra2+ is also permitted. Phase two is still needed. }
 2... Kc3 3. Ra2
 { [%rule 2.2] [%phase 2] Move the rook to the square guarded by our king which builds a valid quarter cage. After Black replies, proceed to phase three. }
 3... Kb3 4. Ka1
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Ka1 breaks opposition and keeps the rook guarded. }
 4... Kc4 5. Rb2
 { [%rule 3.1] [%phase 3] The rook can move to a square guarded by our king which creates a smaller valid quarter cage with the same corner. Play the move creating the smallest one. }
 5... Kd4 6. Ka2
-{ [%rule 3.4] [%phase 3] The rook cannot shrink the quarter cage and our king is not next to a king shrink target. Move our king onto the rook's rank or file; Kb1 is also permitted. }
+{ [%rule 3.3] [%phase 3] The rook cannot shrink the quarter cage and our king is two king steps from both king shrink targets. Move our king onto the rook's rank or file; Kb1 is also permitted. Both king moves preserve the longest line here. }
 6... Kc3 7. Ka3
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Ka3 brings the kings into opposition. }
 7... Kd3 8. Kb3
-{ [%rule 3.2] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
+{ [%rule 3.2(1)] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
 8... Ke4 9. Rc2
-{ [%rule 3.2(2)] [%phase 3] Complete the manoeuvre: move the rook one square towards Black's king. This restores a smaller valid quarter cage with the same corner. }
+{ [%rule 3.2(2)] [%phase 3] Our king shares the rook’s file. Move the rook one square along its rank to c2. This restores a smaller valid quarter cage with the same corner. }
 9... Kd3 10. Kb2
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Kb2 breaks opposition and keeps the rook guarded. }
 10... Ke4 11. Rc3
 { [%rule 3.1] [%phase 3] The rook can move to a square guarded by our king which creates a smaller valid quarter cage with the same corner. Play the move creating the smallest one. }
 11... Ke5 12. Kb3
-{ [%rule 3.4] [%phase 3] The rook cannot shrink the quarter cage and our king is not next to a king shrink target. Move our king onto the rook's rank or file; Kc2 is also permitted. }
+{ [%rule 3.3] [%phase 3] The rook cannot shrink the quarter cage and our king is two king steps from both king shrink targets. Move our king onto the rook's rank or file; Kc2 is also permitted. }
 12... Kd4 13. Kb4
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Kb4 brings the kings into opposition. }
 13... Ke4 14. Kc4
-{ [%rule 3.2] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
+{ [%rule 3.2(1)] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
 14... Kf5 15. Rd3
-{ [%rule 3.2(2)] [%phase 3] Complete the manoeuvre: move the rook one square towards Black's king. This restores a smaller valid quarter cage with the same corner. }
+{ [%rule 3.2(2)] [%phase 3] Our king shares the rook’s file. Move the rook one square along its rank to d3. This restores a smaller valid quarter cage with the same corner. }
 15... Ke4 16. Kc3
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Kc3 breaks opposition and keeps the rook guarded. }
 16... Kf5 17. Rd4
 { [%rule 3.1] [%phase 3] The rook can move to a square guarded by our king which creates a smaller valid quarter cage with the same corner. Play the move creating the smallest one. }
 17... Kf6 18. Kc4
-{ [%rule 3.4] [%phase 3] The rook cannot shrink the quarter cage and our king is not next to a king shrink target. Move our king onto the rook's rank or file; Kd3 is also permitted. }
+{ [%rule 3.3] [%phase 3] The rook cannot shrink the quarter cage and our king is two king steps from both king shrink targets. Move our king onto the rook's rank or file; Kd3 is also permitted. }
 18... Ke5 19. Kc5
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Kc5 brings the kings into opposition. }
 19... Kf5 20. Kd5
-{ [%rule 3.2] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
+{ [%rule 3.2(1)] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
 20... Kg6 21. Re4
-{ [%rule 3.2(2)] [%phase 3] Complete the manoeuvre: move the rook one square towards Black's king. This restores a smaller valid quarter cage with the same corner. }
+{ [%rule 3.2(2)] [%phase 3] Our king shares the rook’s file. Move the rook one square along its rank to e4. This restores a smaller valid quarter cage with the same corner. }
 21... Kf5 22. Kd4
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Kd4 breaks opposition and keeps the rook guarded. }
 22... Kg6 23. Re5
 { [%rule 3.1] [%phase 3] The rook can move to a square guarded by our king which creates a smaller valid quarter cage with the same corner. Play the move creating the smallest one. }
 23... Kg7 24. Kd5
-{ [%rule 3.4] [%phase 3] The rook cannot shrink the quarter cage and our king is not next to a king shrink target. Move our king onto the rook's rank or file; Ke4 is also permitted. }
+{ [%rule 3.3] [%phase 3] The rook cannot shrink the quarter cage and our king is two king steps from both king shrink targets. Move our king onto the rook's rank or file; Ke4 is also permitted. }
 24... Kf6 25. Kd6
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Kd6 brings the kings into opposition. }
 25... Kg6 26. Ke6
-{ [%rule 3.2] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
+{ [%rule 3.2(1)] [%phase 3] Our king can step onto a king shrink target. This is the first move of the two-move manoeuvre; the quarter cage is given up for one move. }
 26... Kh7 27. Rf5
-{ [%rule 3.2(2)] [%phase 3] Complete the manoeuvre: move the rook one square towards Black's king. This restores a smaller valid quarter cage with the same corner. }
+{ [%rule 3.2(2)] [%phase 3] Our king shares the rook’s file. Move the rook one square along its rank to f5. This restores a smaller valid quarter cage with the same corner. }
 27... Kg6 28. Ke5
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Ke5 breaks opposition and keeps the rook guarded. }
 28... Kh7 29. Rf6
 { [%rule 3.1] [%phase 3] The rook can move to a square guarded by our king which creates a smaller valid quarter cage with the same corner. Play the move creating the smallest one. }
 29... Kh8 30. Ke6
-{ [%rule 3.4] [%phase 3] The rook cannot shrink the quarter cage and our king is not next to a king shrink target. Move our king onto the rook's rank or file; Kf5 is also permitted. }
+{ [%rule 3.3] [%phase 3] The rook cannot shrink the quarter cage and our king is two king steps from both king shrink targets. Move our king onto the rook's rank or file; Kf5 is also permitted. }
 30... Kg7 31. Ke7
-{ [%rule 3.3] [%phase 3] Black attacks the king shrink target next to our king. Step our king aside to a square that guards the rook, staying next to that same target. }
+{ [%rule 3.4] [%phase 3] Ke7 brings the kings into opposition. }
 31... Kh8 32. Rf7
 { [%rule 3.1] [%phase 3] The rook shrinks the quarter cage to one rank. After Black replies, proceed to phase four: the rook cage lock square is f7 and the king cage lock square is g6. }
 32... Kg8 33. Kf6
@@ -80,7 +80,7 @@
 33... Kh8 34. Kg6
 { [%rule 4.R2] [%phase 4] The rook is on its cage lock square and our king can step onto g6. The target cage is built. }
 34... Kg8 35. Rf6
-{ [%rule 5.R2] [%phase 5] Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its file to f6, the square guarded by our king. Black's only reply is into the corner. }
+{ [%rule 5.R2(1)] [%phase 5] Black is not in the quarter cage's corner. Begin the two-move manoeuvre: move the rook one square along its file to f6, the square guarded by our king. Black's only reply is into the corner. }
 35... Kh8 36. Rf8#
-{ [%rule 5.R2(2)] [%phase 5] Move the rook along its file onto Black's rank: checkmate. }
+{ [%rule 5.R2(2)] [%phase 5] Move the rook onto Black's rank: checkmate. }
 1-0

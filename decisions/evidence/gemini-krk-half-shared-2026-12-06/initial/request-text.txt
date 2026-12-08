@@ -1,0 +1,1 @@
+Your task is described in prompt.md in the current folder. Read prompt.md, instructions.md and selector-interface.md in this folder, then carry out prompt.md completely and save every deliverable it asks for in this folder. These three files are your only inputs. No clarification is available; record any uncertainty as a finding.

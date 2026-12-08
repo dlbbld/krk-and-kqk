@@ -1,0 +1,15 @@
+22:36:29 sandbox self-test: 16 of 16 as required
+22:36:29 reviewer account check: clean
+22:36:30 stage1: 3 files given
+22:36:32 krk-quarter stage1 frozen: 21 files
+22:37:16 frozen blind-original: 7 files, ok
+22:37:16 stage2: 5 files given
+22:37:18 stage2 ended without: measurement.md; a dated access addendum for this stage, as a new file with "access" in its name
+22:37:20 stage2-retry1 ended without: measurement.md; a dated access addendum for this stage, as a new file with "access" in its name
+22:37:23 stage2-retry2 ended without: measurement.md; a dated access addendum for this stage, as a new file with "access" in its name
+22:37:23 STOPPED: stage2 still lacks measurement.md; a dated access addendum for this stage, as a new file with "access" in its name after two reminders. Partial work is kept in /Users/claudecode/review-krk-half-codex-2026-12-05/rehearsal/no-assessment/krk-quarter/codex/stage2-candidate-3. No later stage was given.
+rehearsal no-assessment: the driver ended with exit 8
+workspace at the end: 02-measure.md access.md blind-result games.md instructions.md prompt.md reading.md sandbox-observations.txt selector-interface.md selector.py usability.md
+author material in the workspace: none
+closed (partial, by the coordinator's decision: rehearsal of a stage without its assessment); archives in /Users/claudecode/review-krk-half-codex-2026-12-05/rehearsal/no-assessment/krk-quarter/codex-after-review-archive
+rehearsal no-assessment: as expected

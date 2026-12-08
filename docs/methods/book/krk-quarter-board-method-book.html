@@ -1,0 +1,1560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The KRK Quarter-Board Method Book · Daniel Bächli</title>
+<style>
+.phase-intro {break-inside:avoid;break-after:avoid}
+.phase-intro h2 {font:600 20px/1.25 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:0}
+:root {color-scheme:light; --ink:#152e30; --teal:#1d6059; --paper:#fffef9}
+* {box-sizing:border-box}
+body {margin:0;background:#dfdfd7;color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif}
+#start,.chapter {width:min(100%,210mm);margin:20px auto;padding:13mm 16mm 8mm;background:var(--paper)}
+header,small,.notation {font-family:"Segoe UI",Arial,sans-serif;color:#4a6560}
+header {text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-size:12px;font-weight:700;margin-bottom:1em}
+h1,h2,h3 {font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:.25em 0 .45em}
+h1 {font-size:44px} h2 {font-size:36px} h3 {font-size:24px;margin-top:1em}
+p {margin:.5em 0 .9em} a,summary {color:var(--teal)}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1.65rem;margin:1.15rem 0}
+figure {margin:0;break-inside:avoid} figure>svg {display:block;width:100%;max-width:210px}
+figcaption {font-size:14px;line-height:1.42;margin-top:.35em}
+figcaption b {display:block;color:var(--teal);font-size:16px}
+.notation {display:block;font-size:13px;margin:.12em 0 .28em}.notation strong {color:var(--ink)}
+.note {display:flex;align-items:flex-start;gap:.75em;background:#fff5cf;border:1px solid #dfc670;border-radius:6px;padding: .75em 1em;margin:1em 0}
+.note > svg {width:8mm;height:8mm;flex:none}
+#quicker-mate {break-inside:avoid}
+#quicker-mate figure > svg {width:100%}
+ol {padding-left:1.6em} li {margin:.6em 0} li strong {color:var(--teal)}
+summary {cursor:pointer;font-weight:600}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;background:#eef2e9;padding:1em;user-select:all}
+#start .lead {font:22px/1.35 Georgia,serif}
+.chapter > h2 {margin:0 0 .6em;padding-bottom:.4em;border-bottom:2px solid var(--teal)}
+.chapter section + section {border-top:1px solid #c9d6ce;margin-top:1.6em;padding-top:.7em}
+.chapter h3 {font-size:28px;color:var(--teal)}
+.chapter h4,#start .legend-title {font:600 18px/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .4em}
+.chapter h5 {font-size:16px;line-height:1.3;color:var(--teal);margin:1em 0 .4em}
+.legend-icon {width:1.2em;height:1.2em;vertical-align:-.2em}
+.variation {display:block;margin-top:.4em}
+.exercise-number {display:block;width:fit-content;margin-bottom:1mm;font-size:15px;line-height:1.2}
+@media print {
+  .exercise-number a {display:block;width:fit-content}
+  #guide li, #guide .note {break-inside:avoid}
+  #chapter-idea, #chapter-idea + p {break-after:avoid}
+  #counting-starts {break-inside:avoid}
+  .setup :is(h3,h4), .setup h3 + p {break-after:avoid}
+  .chapter.setup h3 {margin:.65em 0 .3em}
+  .setup .grid {gap:3mm 6mm;margin:2mm 0 3mm}
+  .setup figure > svg {max-width:41mm}
+  .chapter[aria-labelledby="chapter-test"] :is(h3,h4,h5,summary) {break-after:avoid}
+  .cage-play :is(h3,h4,h5), #guide :is(h3,h4) {break-after:avoid}
+  #one-line-cage {break-inside:avoid}
+}
+.branches, .corner-sequence {grid-template-columns:repeat(3,minmax(0,1fr))}
+.corner-examples > div ~ div {border-top:1px solid #c9d6ce;padding-top:.4em}
+.corner-examples .direct-mate figure {display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);align-items:start;gap:1.2rem}
+.board-note {min-width:0;break-inside:avoid}
+.board-note .note {margin:.5em 0 0}
+.note.tip {display:block;position:relative;break-inside:avoid;margin:4mm 0;padding:2.5mm 4mm 1mm 14.5mm;border-radius:2.5mm;background:#FFCC00;border-color:#deb885}
+.note.tip > svg {position:absolute;left:3.5mm;top:2.5mm}
+.note > div > b:first-child {display:block;margin:0 0 1.2mm;font:700 12px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#7a5600}
+.note p {margin:0 0 1.5mm;font-size:14px;line-height:1.4}
+.remember {background:#eef4f1;border-color:#b6cdc7}
+.note.remember > div > b:first-child {color:#195950}
+@media screen and (max-width:620px){#start,.chapter{padding:22px 17px 18px;margin:0 auto 8px}.grid{gap:1rem}h1{font-size:35px}h2{font-size:29px}.chapter h3{font-size:24px}}
+@media screen and (max-width:620px){.branches{grid-template-columns:1fr}}
+@media screen and (max-width:480px){.grid{grid-template-columns:1fr}figure{display:grid;grid-template-columns:minmax(108px,.9fr) minmax(0,1fr);align-items:start;gap:10px}figcaption{margin:0}}
+@media print{@page{size:A4;margin:12mm}body{background:white}#start,.chapter{width:auto;margin:0;padding:0}.chapter{break-before:page}*{print-color-adjust:exact}details{break-inside:auto}}
+.chapter.explanation {background:#fff8dc}
+.chapter.back-matter h3 {font:600 1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
+#start .method-key-title {font:600 1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
+.book-contents {margin:1.5em 0 2em;break-inside:avoid}
+.book-contents h2 {font:normal 26px/1.2 Georgia,serif;margin:0 0 .4em}
+.book-contents ol {margin:0;padding-left:1.8em}
+.book-contents li {margin:.18em 0;padding-left:.18em}
+.book-contents a {color:var(--teal);text-decoration:underline}
+.opening-copyright {font-size:.875em;margin:-.75em 0 2em}
+@media print {
+  .opening-copyright {display:none}
+  @page :first {
+    @bottom-left {
+      content:"© 2026 Daniel Bächli. Book text licensed under CC BY 4.0.";
+      font:9pt "Segoe UI",Arial,sans-serif;
+      color:#303030;
+    }
+  }
+}
+@media print {
+  .book-contents {margin:1em 0 0;break-after:page}
+  .book-contents li {line-height:1.25;margin:.04em 0}
+}
+.book-definitions {margin:1em 0 2em}
+.glossary-text {border-left:3px solid var(--teal);padding:.65em 1em;margin:.7em 0 1em}
+.glossary-text h3 {font:600 1.1em/1.3 "Segoe UI",Arial,sans-serif;color:var(--teal);margin:1em 0 .35em}
+.glossary-text p {margin:.4em 0}
+.glossary-text strong {color:var(--teal)}
+.glossary-text, .method-excerpt {background:#f1f6f4}
+.method-excerpt {border-left:3px solid var(--teal);padding:.65em 1em;margin:.7em 0 1em}
+.method-excerpt p {margin:0 0 .45em}
+.method-excerpt p:last-child {margin-bottom:0}
+.method-excerpt strong {color:var(--teal)}
+.method-excerpt :is(ol,ul) {margin:.4em 0 .55em;padding-left:1.65em}
+.method-excerpt li {margin:.22em 0}
+.method-excerpt a {color:var(--teal);text-decoration:underline}
+.method-excerpt a[href^="#def-"] {text-decoration-style:dotted;text-underline-offset:.15em}
+.rule-example {align-items:start}
+@media print {
+  .method-excerpt {break-inside:avoid;border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
+  .phase-overview {break-inside:auto}
+  .phase-overview :is(p,ol,ul) {break-inside:avoid}
+  .phase-overview :is(h4,h5,p:has(+ ol),p:has(+ ul)) {break-after:avoid}
+  #chapter-begin > .phase-overview {break-inside:avoid}
+  .phase-direction, .book-definitions h3 {break-after:avoid}
+  .book-definitions p {break-inside:avoid}
+  .glossary-text {line-height:1.35;border-left-width:1.5pt;padding:.3em .75em;margin:.5em 0 .7em}
+  .glossary-text p {margin:.25em 0}
+  .glossary-text h3 {margin:.7em 0 .3em}
+  #chapter-begin .method-excerpt {line-height:1.35}
+  #chapter-begin .method-excerpt li {margin:.1em 0}
+  #chapter-begin figure > svg {max-width:43mm}
+  .corner-examples > div {break-inside:avoid}
+  .corner-examples > .note {break-inside:avoid;break-before:avoid}
+  .corner-examples .corner-sequence {column-gap:5mm}
+  .corner-examples h5 {margin:2mm 0}
+  .corner-examples {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:3mm;align-items:start}
+  .corner-examples > * {grid-column:1/-1}
+  .corner-examples > .connected-rook {grid-column:span 3}
+  .corner-examples > .direct-mate {grid-column:span 1;border-left:1px solid #c9d6ce;padding-left:2.5mm;align-self:stretch}
+  .corner-examples > .direct-mate figure {display:block}
+  .corner-examples > .connected-rook .corner-sequence {column-gap:3mm}
+  #chapter-begin .corner-examples > .note {margin:1.5mm 0;padding:.5em .75em}
+  #chapter-begin .corner-examples > .connected-rook figure > svg, #chapter-begin .corner-examples > .direct-mate figure > svg {max-width:38mm}
+  #paired .grid:has(> .board-note) > .board-note {display:contents}
+  #paired .grid:has(> .board-note) .note {grid-column:1/-1;grid-row:2;break-inside:avoid}
+  .rule-example {break-inside:avoid}
+}
+/* Practice answers: the solution line is set at text size and marked as the solution. */
+details figure:has(> .exercise-number) .notation, details figure:has(> .exercise-number) .practice-line {display:flex;flex-wrap:wrap;align-items:center;column-gap:.4em;width:fit-content;max-width:100%;margin:.4em 0 .55em;padding:.18em .6em .18em .45em;border-left:3px solid var(--teal);border-radius:4px;background:#e4f0ea;color:var(--ink);font:600 15px/1.35 "Segoe UI",Arial,sans-serif}
+details figure:has(> .exercise-number) .notation::before, details figure:has(> .exercise-number) .practice-line::before {content:"";flex:none;width:1.05em;height:1.05em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231d6059'/%3E%3Cpath d='M6.8 12.6l3.3 3.3 7.1-7.4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+details figure:has(> .exercise-number) .practice-line .notation {display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit}
+details figure:has(> .exercise-number) .practice-line .notation::before {content:none}
+/* Practice answers sit in a light grey section, apart from the questions. */
+details:has(.exercise-number) {background:#efeeea;border-radius:6px;padding:.6em .9em .8em;margin:.9em 0 1.2em}
+details:has(.exercise-number) > summary > h4 {display:inline;margin:0}
+</style></head>
+<body>
+<section id="start"><header>Written by Daniel Bächli</header><h1>The KRK Quarter-Board Method Book</h1>
+<p><small>First edition &middot; Version 1.0.0 &middot; <time datetime="2026-12-08">8 December 2026</time></small></p>
+<p class="lead">This book shows how to checkmate a lone king with your king and rook.</p>
+<p>This book is based on the <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">KRK quarter-board method instructions</a>. The <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">accompanying paper (PDF)</a> describes the method and how it was checked. This book explains how to play it step by step and can be read on its own. The rook’s rank and file divide the board into four regions, hence the name <em>quarter-board</em>.</p>
+<p>This book assumes you know the rules of chess. You play White and move first.</p>
+<p>I used AI assistance to create and revise this method book. In a work of this size, small inaccuracies may remain in the explanations, diagrams or exercises. A computer checked the formal playing instructions from every starting position the method covers. Every permitted line ended in mate.</p>
+<h2 id="plan-overview" class="legend-title">Plan overview</h2>
+<p>Your rook closes two sides of a rectangle, and the board edges close the other two. Your king guards the rook as you shrink the cage until Black has just one rank or file left. Then bring your pieces closer until Black has only the corner and the square beside it. From there your king and rook can force mate.</p>
+<p>You can see the plan in the <a href="#chapter-game">complete example game</a> and then learn it one phase at a time.</p>
+<nav class="book-contents" aria-labelledby="contents-title">
+<h2 id="contents-title">Table of contents</h2>
+<ol>
+<li><a href="#plan-overview">Plan overview</a></li>
+<li><a href="#reading-diagrams">How to read the explanations</a></li>
+<li><a href="#chapter-idea">Four example positions</a></li>
+<li><a href="#how-this-is-organized">How this is organized</a></li>
+<li><a href="#how-to-follow-the-rules">How to follow the rules</a></li>
+<li><a href="#definitions">Definitions</a></li>
+<li><a href="#connect">Phase one: connect king and rook</a></li>
+<li><a href="#build">Phase two: build a valid quarter cage</a></li>
+<li><a href="#chapter-play">Phase three: reduce the quarter cage to one line</a></li>
+<li><a href="#chapter-target">Phase four: build the target cage</a></li>
+<li><a href="#finish">Phase five: mate</a></li>
+<li><a href="#chapter-guide">The playing instructions</a></li>
+<li><a href="#chapter-game">A complete game</a></li>
+<li><a href="#chapter-appendix">The same game reflected across the diagonal</a></li>
+<li><a href="#chapter-test">Practice</a></li>
+<li><a href="#chapter-longest">A longest defence</a></li>
+<li><a href="#why-the-method-works">Why the method works</a></li>
+</ol>
+</nav>
+<p class="opening-copyright">© 2026 Daniel Bächli. Book text licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>.</p>
+<div class="diagram-key">
+<h2 id="reading-diagrams" class="legend-title">How to read the explanations</h2>
+<p>We use standard chess notation. <strong>K</strong> means king and <strong>R</strong> means rook. The square name tells you where the piece goes. For example, <strong>Kd6</strong> means the king moves to d6. Three dots introduce Black’s move, as in <strong>…Kd6</strong>. A <strong>+</strong> marks check, <strong>#</strong> marks checkmate and <strong>x</strong> marks a capture.</p>
+<p>Orange arrows show White’s moves. Where a diagram follows one of several permitted moves, that move is darker and the others lighter. Blue arrows show Black’s replies. Green shading shows the rook’s rectangle. Amber highlights a line or squares controlled by White. Dark outlines show closed escape squares on diagrams of Black’s replies and of checkmate. Diagonal hatching marks the mated king.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg> <strong>How it works</strong> explains why a move works. You can read it after trying the move.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg> <strong>To remember</strong> marks a point to keep in mind during play.</p>
+<p><svg class="legend-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg> <strong>Tip</strong> gives practical advice.</p>
+</div>
+<aside class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you spot a mate</b><p>The method gives you patterns to follow. Spot a mate in one or another forced mate the pattern misses? Go ahead and play it! If you stick with the pattern, you get to mate another way.</p></div></aside>
+<h3 class="method-key-title">Additional diagram markings</h3>
+<p>The two amber walls lie on the rook’s rank and file. Green rings mark the two squares where our king can help the rook shrink the cage. These are the <a href="#def-king-shrink-targets">king shrink targets</a>. Count the shortest route for a king on an empty board, including diagonal steps. The nearer target has a solid ring and the farther target a dashed ring. Equally near targets both have solid rings. Plum rings mark the lock squares in the finish: a small R marks the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and a small K the <a href="#def-king-cage-lock-square">king cage lock square</a>. On a mating board, amber shows the rook’s checking line and the squares our king guards.</p>
+<h2 id="chapter-idea">Four example positions</h2>
+<p>Each diagram shows a separate position.</p>
+<div class="grid">
+<figure data-pos="d5 d6 e3" data-turn="black"><figcaption><b>Bring the rook beside its king</b><span class="notation">After Rd6</span>White has just played Rd6. From d5 the king guards d6. A black king could never capture the rook on a square our king guards. That would put the kings next to each other. The pieces are connected, but they have yet to enclose Black.</figcaption></figure>
+<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1"><figcaption><b>Build the rectangle</b>The rook closes rank 4 and the c-file. Its king on d5 guards it diagonally. Black is confined to the shaded rectangle towards h1.</figcaption></figure>
+<figure data-pos="g3 f2 g1" data-turn="white" data-corner="h1" data-locks="f2 g3"><figcaption><b>Leave just two squares</b>The same corner, much later. The king still guards the rook. Only g1 and h1 remain available to Black. White can now force Black into the corner.</figcaption></figure>
+<figure data-pos="g3 f1 h1" data-turn="mate" data-control="a1 b1 c1 d1 e1 g1 h1 f2 g2 h2 f3 h3 f4 g4 h4 f1" data-closed="g1 h1 g2 h2"><figcaption><b>Give mate along the edge</b>The rook covers g1 and the king covers g2 and h2. Those are all three neighbours of h1. Black is in check, with nowhere to go.</figcaption></figure>
+</div>
+
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How long does mate take?</b><p>A computer checked all <strong>175,168</strong> legal starting positions with White to move. Even against the longest defence, White always gave mate within <strong>36 White moves</strong>. On average, the longest game from a starting position took <strong>24.91 White moves</strong>.</p><p><a href="#chapter-longest">See the game in the book.</a> <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper about the methods contains more details.</a></p></div></aside>
+<div class="phase-intro">
+<h2 id="how-this-is-organized">How this is organized</h2>
+<p>On a first reading, start with the <a href="#chapter-game">complete game</a>. Watch the space around Black’s king get smaller until only two squares are left. Then come back to the phases below to learn how to find those moves yourself.</p>
+<h2 id="how-to-follow-the-rules">How to follow the rules</h2>
+<p>Start with phase one. If its entry condition does not apply, go on to the next phase. Check the rules in order. Play the first rule that gives a move, then follow its continuation. On each turn, concentrate on the rules of your current phase. Steps can repeat, but the phases go forward only. Once you leave or skip a phase, you can set it aside for the rest of the game.</p>
+<p>A green line in the margin marks a passage from the method instructions. Rule labels give the phase and the order within it. For example, <a href="#lesson-1-2">1.2</a> is the second rule of phase 1. In phases 4 and 5, R marks the rules for a one-rank quarter cage and F those for a one-file quarter cage, so <a href="#lesson-4-r1">4.R1</a> and <a href="#lesson-4-f1">4.F1</a> are the same rule in the two directions. In <a href="#lesson-3-2-king">3.2(1) King to shrink target</a>, (1) means the first step of the manoeuvre. In a rare corner start mate label, A means the kings start on the same file and B means they start on the same rank. The <strong>exit state</strong> describes the position in which you leave a phase and requires no extra check. A <strong>Note</strong> gives background you can skip during play.</p>
+<p>In the phase lessons, a caption links to the rule or step where you learn the move. In the complete games, it links to that move in <a href="#chapter-guide">The playing instructions</a>.</p>
+<aside id="lose-your-place" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · If you miss a step</b><p>Outside a manoeuvre, you can return to the start of the playing instructions when it is your turn. During a manoeuvre, play the next prescribed move.</p></div></aside>
+</div>
+<section id="guide-phase-3-definitions" class="book-definitions" aria-labelledby="definitions">
+<h2 id="definitions">Definitions</h2>
+<div class="glossary-text">
+<!-- formal:front definitions -->
+<h3>Distances and squares</h3>
+<p id="def-king-distance"><strong>King distance (Chebyshev distance).</strong> Compare the file and rank differences. Use the greater number; if they are equal, use that value.</p>
+<p id="def-opposition"><strong>Opposition.</strong> The kings share a rank or file with one square between them.</p>
+<p id="def-square-guarded-by-our-king"><strong>Square guarded by our king.</strong> A square next to our king, including diagonally.</p>
+<p id="def-square-attacked-by-blacks-king"><strong>Square attacked by Black's king.</strong> A square next to Black's king, including diagonally.</p>
+<p id="def-connected"><strong>Connected.</strong> Our rook is on a square guarded by our king.</p>
+<h3>Quarter cages</h3>
+<p id="def-quarter-cage"><strong>Quarter cage.</strong> Consider the rectangular blocks of board squares whose opposite corners are the rook's square and a board corner, including both. We call such a block a quarter cage when Black's king occupies a square of the block that is not on the rook's rank or file and our king is outside the whole block. The block's board corner is the quarter cage's corner.</p>
+<p id="def-valid-quarter-cage"><strong>Valid quarter cage.</strong> A quarter cage that does not consist of two times two squares.</p>
+<p><strong>Note:</strong> If our king guards the rook in a quarter cage of two times two squares and Black's king is in the corner, Black has no legal move when it is Black's turn. This is stalemate.</p>
+<p id="def-quarter-cage-size"><strong>Quarter cage size.</strong> The number of squares in the quarter cage. A smaller quarter cage has fewer squares.</p>
+<p id="def-one-rank-quarter-cage"><strong>One-rank quarter cage.</strong> A valid quarter cage whose squares are contained on exactly two ranks.</p>
+<p id="def-one-file-quarter-cage"><strong>One-file quarter cage.</strong> A valid quarter cage whose squares are contained on exactly two files.</p>
+<p id="def-one-line-quarter-cage"><strong>One-line quarter cage.</strong> A one-rank quarter cage or a one-file quarter cage.</p>
+<p id="def-king-shrink-targets"><strong>King shrink targets.</strong> They exist only when there is a valid quarter cage. They are the two squares next to the rook towards the quarter cage's corner: one on the rook's file and one on the rook's rank.</p>
+<h3>Finishing squares</h3>
+<p id="def-rook-cage-lock-square"><strong>Rook cage lock square.</strong> For a one-line quarter cage, the square of the quarter cage a knight's move from the quarter cage's corner.</p>
+<p id="def-king-cage-lock-square"><strong>King cage lock square.</strong> For a one-line quarter cage, the square outside the quarter cage a knight's move from the quarter cage's corner.</p>
+<p id="def-target-cage"><strong>Target cage.</strong> A one-line quarter cage with our rook on the rook cage lock square and our king on the king cage lock square.</p>
+<p><strong>Note:</strong> In the target cage, only two squares of the quarter cage are not on the rook's rank or file: the quarter cage's corner and one square next to it. Black's king is confined to these two squares.</p>
+<!-- /formal -->
+</div>
+</section>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · How do we know the method gives mate?</b>
+<p>A computer checked every permitted White move and every legal Black reply from every starting position covered by this method. With a fresh fifty-move count, every line ended in checkmate within 50 White moves. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/paper/paper.pdf">The paper explains this in detail.</a></p></div></aside>
+</section>
+<article class="chapter setup" aria-labelledby="connect">
+<div class="method-excerpt">
+<!-- formal:front asterisk -->
+<p>An instruction marked (*) allows exactly one move when it applies. This applies to positions reached by following the method and adds no check for the player.</p>
+<!-- /formal -->
+</div>
+<h2 id="connect">Phase one: connect king and rook</h2>
+<div class="method-excerpt phase-overview">
+<!-- formal:lesson phase-1-entry -->
+<p><strong>Enter if:</strong> our king and rook are not <a href="#def-connected">connected</a>.</p>
+<p><strong>Exit state:</strong> our king and rook connected, or checkmate.</p>
+<!-- /formal -->
+<!-- formal:overview phase-1 -->
+<p><strong><a href="#example-1-1">1.1 Rare corner start.</a></strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
+<p><strong><a href="#example-1-2">1.2 Connect with a valid quarter cage.</a></strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> so that there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
+<p><strong><a href="#example-1-3">1.3 Connect.</a></strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a>, do so - Then after any Black move, proceed to <a href="#build">phase two</a>.</p>
+<p><strong><a href="#example-1-4">1.4 Prepare the connection.</a></strong> Move the rook to our king's file or an adjacent file, or to our king's rank or an adjacent rank, to a square not <a href="#def-square-attacked-by-blacks-king">attacked by Black's king</a> - Then after any Black move, continue with <a href="#lesson-1-1">1.1</a>.</p>
+<!-- /formal -->
+</div>
+<p>If our pieces are already <a href="#def-connected">connected</a>, go straight to <a href="#build">Phase two: build a valid quarter cage</a>.</p>
+<section id="chapter-begin" aria-labelledby="rare-corner-start">
+<h3 id="example-1-1"><span id="rare-corner-start">1.1 Rare corner start</span></h3>
+<p id="entry">On your first reading, skip rule 1.1 and go straight to <a href="#connect-with-cage">1.2 Connect with a valid quarter cage</a>. Only about 0.25% of legal starting positions begin with this corner mate. At the board, check 1.1 first in this phase.</p>
+<div class="method-excerpt">
+<!-- formal:lesson 1.1 -->
+<p id="lesson-1-1"><strong>1.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
+<!-- /formal -->
+</div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the corner mate first?</b><p>Here the rook can give mate in one move or by a forced three-move manoeuvre. Handling this corner start separately keeps the rules for connecting the rook simple.</p></div></aside>
+<h4 id="corner">Rare corner start mate</h4>
+<p>Our king stays still throughout the mate. <a href="#lesson-2-1">Rule 2.1</a> uses the same manoeuvre in phase 2.</p>
+<div class="method-excerpt phase-overview">
+<!-- formal:lesson corner-intro -->
+<p>Follow <a href="#lesson-corner-file">A</a> if the kings share a file; follow <a href="#lesson-corner-rank">B</a> if the kings share a rank.</p>
+<!-- /formal -->
+<!-- formal:lesson corner-file -->
+<h5 id="lesson-corner-file">A: kings sharing a file</h5>
+<p>If the rook is on the kings' file or an adjacent file, perform this three-move manoeuvre:</p>
+<ol>
+  <li id="lesson-corner-file-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to file c if the kings are on file a, or to file f if the kings are on file h.</li>
+  <li id="lesson-corner-file-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead.</li>
+  <li id="lesson-corner-file-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank. This is mate.</li>
+</ol>
+<p>Otherwise:</p>
+<ol>
+  <li id="lesson-corner-file-direct"><strong>Rank mate.</strong> * Move the rook onto Black's king's rank. This is mate.</li>
+</ol>
+<!-- /formal -->
+<!-- formal:lesson corner-rank -->
+<h5 id="lesson-corner-rank">B: kings sharing a rank</h5>
+<p>If the rook is on the kings' rank or an adjacent rank, perform this three-move manoeuvre:</p>
+<ol>
+  <li id="lesson-corner-rank-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8.</li>
+  <li id="lesson-corner-rank-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead.</li>
+  <li id="lesson-corner-rank-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file. This is mate.</li>
+</ol>
+<p>Otherwise:</p>
+<ol>
+  <li id="lesson-corner-rank-direct"><strong>File mate.</strong> * Move the rook onto Black's king's file. This is mate.</li>
+</ol>
+<!-- /formal -->
+<!-- formal:lesson corner-note -->
+<p><strong>Note:</strong> In either three-move manoeuvre, Black has exactly one legal reply after the first move and exactly one after the second. No mating search is required.</p>
+<!-- /formal -->
+</div>
+<p>See the examples with the kings <a href="#corner-file">sharing a file (A)</a> or <a href="#corner-rank">sharing a rank (B)</a>.</p>
+<h4 id="corner-file">A · Worked examples with kings on one file</h4>
+<p>Each example begins with our king on a3 and Black’s king on a1. Only the rook’s starting square changes.</p>
+<div class="corner-examples">
+<div>
+<h5>Three-move manoeuvre · Rook away from the edge</h5>
+<div class="grid corner-sequence">
+<figure data-pos="a3 b5 a1" data-turn="white" data-control="a2 b1 b2 b3 b4 b5 b6 b7 b8" data-moves="b5c5"><figcaption><b><a href="#lesson-corner-file-prepare">1.1.A(1) Prepare rook waiting move</a></b><span class="notation">Rc5</span>From b5 the rook covers b1. Our king guards a2. Rc5 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
+<figure data-pos="a3 c5 b1" data-turn="white" data-control="a2 b2 c1 c2 c3 c4 c5 c6 c7 c8" data-moves="c5c6"><figcaption><b><a href="#lesson-corner-file-wait">1.1.A(2) Rook waiting move</a></b><span class="notation">Rc6</span>From c5 the rook has room to move one square farther from Black’s king. Rc6 keeps the c-file closed. Our king guards a2 and b2, so Black must return to a1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4 c1" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">1.1.A(3) Rank mate</a></b><span class="notation">Rc1#</span>From c6, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
+</div>
+</div>
+<div>
+<h5>Three-move manoeuvre · Rook at the edge</h5>
+<div class="grid corner-sequence">
+<figure data-pos="a3 b8 a1" data-turn="white" data-control="a2 b1 b2 b3 b4 b5 b6 b7 b8" data-moves="b8c8"><figcaption><b><a href="#lesson-corner-file-prepare">1.1.A(1) Prepare rook waiting move</a></b><span class="notation">Rc8</span>Even from b8, the rook controls the b-file all the way down to b1. Our king guards a2. A quiet move along the same file, such as <strong>Rb4</strong>, would stalemate Black. Rc8 opens b1 for Black’s only reply, …Kb1.</figcaption></figure>
+<figure data-pos="a3 c8 b1" data-turn="white" data-control="a2 b2 c1 c2 c3 c4 c5 c6 c7 c8" data-moves="c8c7"><figcaption><b><a href="#lesson-corner-file-wait">1.1.A(2) Rook waiting move</a></b><span class="notation">Rc7</span>From c8 the rook controls the c-file down to c1. Our king guards a2 and b2. The rook is already on the eighth rank, so it waits by moving one square inward to c7. Black must return to a1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4 c1" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">1.1.A(3) Rank mate</a></b><span class="notation">Rc1#</span>From c7, the rook moves to c1 and checks along rank 1. The rook covers b1 and our king covers a2 and b2.</figcaption></figure>
+</div>
+</div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the rare corner start mate before connecting?</b>
+<p>Every connection from b5 or b8 (Rb2, Rb3 or Rb4) keeps b1 covered. Our king guards a2 and b2, so connecting would stalemate Black. Moving the rook to the c-file gives Black b1.</p></div></aside>
+<div class="connected-rook">
+<h5 id="corner-file-connected">Three-move manoeuvre · Rook already connected</h5>
+<div class="grid corner-sequence">
+<figure data-pos="a3 b2 a1" data-turn="white" data-control="a2 b1 b2 b3 b4 b5 b6 b7 b8" data-moves="b2c2"><figcaption><b><a href="#lesson-corner-file-prepare">2.1.A(1) Prepare rook waiting move</a></b><span class="notation">Rc2</span>Our king already guards b2, so this rare corner start mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kb3 would stalemate Black. Keep the king on a3 and play Rc2. Black can now leave a1 only for b1.</figcaption></figure>
+<figure data-pos="a3 c2 b1" data-turn="white" data-control="a2 b2 c1 c2 c3 c4 c5 c6 c7 c8" data-moves="c2c3"><figcaption><b><a href="#lesson-corner-file-wait">2.1.A(2) Rook waiting move</a></b><span class="notation">Rc3</span>Move the rook from c2 to c3, one rank farther from Black’s king. After Rc3 our king guards a2 and b2, and the rook shuts off the c-file. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="a3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 b3 a4 b4 c1" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-file-mate">2.1.A(3) Rank mate</a></b><span class="notation">Rc1#</span>The rook has come down to Black’s rank. The white king seals a2 and b2.</figcaption></figure>
+</div>
+</div>
+<div class="direct-mate">
+<h5>Mate in one</h5>
+<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><figcaption><b><a href="#lesson-corner-file-direct">1.1.A(1) Rank mate</a></b><span class="notation">Rd1#</span>The kings share the a-file. Here the rook starts on d5, beyond the neighbouring b-file. Go straight to Black’s rank.</figcaption></figure>
+<figure data-pos="a3 d1 a1" data-turn="mate" data-control="a1 b1 c1 e1 f1 g1 h1 a2 b2 b3 a4 b4 d1" data-closed="a1 b1 a2 b2"><figcaption><b>The resulting mate</b><span class="notation">After Rd1#</span>The rook checks along rank 1 and covers b1. Our king guards a2 and b2.</figcaption></figure>
+</div>
+</div>
+<h4 id="corner-rank">B · Worked examples with kings on one rank</h4>
+<p>Each example begins with our king on c1 and Black’s king on a1. Only the rook’s starting square changes.</p>
+<div class="corner-examples">
+<div>
+<h5>Three-move manoeuvre · Rook away from the edge</h5>
+<div class="grid corner-sequence">
+<figure data-pos="c1 e2 a1" data-turn="white" data-control="b1 a2 b2 c2 d2 e2 f2 g2 h2" data-moves="e2e3"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1.B(1) Prepare rook waiting move</a></b><span class="notation">Re3</span>From e2 the rook covers a2. Our king guards b1. Re3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white" data-control="b1 b2 a3 b3 c3 d3 e3 f3 g3 h3" data-moves="e3f3"><figcaption><b><a href="#lesson-corner-rank-wait">1.1.B(2) Rook waiting move</a></b><span class="notation">Rf3</span>From e3 the rook has room to move one square farther from Black’s king. Rf3 keeps rank 3 closed. Our king guards b1 and b2, so Black must return to a1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8 a3" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">1.1.B(3) File mate</a></b><span class="notation">Ra3#</span>From f3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
+</div>
+</div>
+<div>
+<h5>Three-move manoeuvre · Rook at the edge</h5>
+<div class="grid corner-sequence">
+<figure data-pos="c1 h2 a1" data-turn="white" data-control="b1 a2 b2 c2 d2 e2 f2 g2 h2" data-moves="h2h3"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1.B(1) Prepare rook waiting move</a></b><span class="notation">Rh3</span>Even from h2, the rook controls rank 2 all the way across to a2. Our king guards b1. A quiet move along the same rank, such as <strong>Rd2</strong>, would stalemate Black. Rh3 opens a2 for Black’s only reply, …Ka2.</figcaption></figure>
+<figure data-pos="c1 h3 a2" data-turn="white" data-control="b1 b2 a3 b3 c3 d3 e3 f3 g3 h3" data-moves="h3g3"><figcaption><b><a href="#lesson-corner-rank-wait">1.1.B(2) Rook waiting move</a></b><span class="notation">Rg3</span>From h3 the rook controls rank 3 across to a3. Our king guards b1 and b2. The rook is already on the h-file, so it waits by moving one square inward to g3. Black must return to a1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8 a3" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">1.1.B(3) File mate</a></b><span class="notation">Ra3#</span>From g3, the rook moves to a3 and checks along the a-file. The rook covers a2 and our king covers b1 and b2.</figcaption></figure>
+</div>
+</div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why check for the rare corner start mate before connecting?</b>
+<p>Every connection from e2 or h2 (Rb2, Rc2 or Rd2) keeps a2 covered. Our king guards b1 and b2, so connecting would stalemate Black. Moving the rook to the third rank gives Black a2.</p></div></aside>
+<div class="connected-rook">
+<h5 id="corner-rank-connected">Three-move manoeuvre · Rook already connected</h5>
+<div class="grid corner-sequence">
+<figure data-pos="c1 b2 a1" data-turn="white" data-control="b1 a2 b2 c2 d2 e2 f2 g2 h2" data-moves="b2b3"><figcaption><b><a href="#lesson-corner-rank-prepare">2.1.B(1) Prepare rook waiting move</a></b><span class="notation">Rb3</span>Our king already guards b2, so this rare corner start mate comes under <a href="#lesson-2-1">rule 2.1</a>. Kc2 would stalemate Black. Keep the king on c1 and play Rb3. Black can now leave a1 only for a2.</figcaption></figure>
+<figure data-pos="c1 b3 a2" data-turn="white" data-control="b1 b2 a3 b3 c3 d3 e3 f3 g3 h3" data-moves="b3c3"><figcaption><b><a href="#lesson-corner-rank-wait">2.1.B(2) Rook waiting move</a></b><span class="notation">Rc3</span>Move the rook from b3 to c3, one file farther from Black’s king. After Rc3 our king guards b1 and b2, and the rook shuts off rank 3. Black’s only reply is …Ka1.</figcaption></figure>
+<figure data-pos="c1 a3 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a4 a5 a6 a7 a8 a3" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-corner-rank-mate">2.1.B(3) File mate</a></b><span class="notation">Ra3#</span>The rook has come across to Black’s file. The white king seals b1 and b2.</figcaption></figure>
+</div>
+</div>
+<div class="direct-mate">
+<h5>Mate in one</h5>
+<figure data-pos="c1 e4 a1" data-turn="white" data-moves="e4a4"><figcaption><b><a href="#lesson-corner-rank-direct">1.1.B(1) File mate</a></b><span class="notation">Ra4#</span>The kings share rank 1. Here the rook starts on e4, beyond the neighbouring second rank. Go straight to Black’s file.</figcaption></figure>
+<figure data-pos="c1 a4 a1" data-turn="mate" data-control="a1 b1 d1 a2 b2 c2 d2 a3 a5 a6 a7 a8 a4" data-closed="a1 b1 a2 b2"><figcaption><b>The resulting mate</b><span class="notation">After Ra4#</span>The rook checks along the a-file and covers a2. Our king guards b1 and b2.</figcaption></figure>
+</div>
+</div>
+</section>
+<h3 id="example-1-2"><span id="connect-with-cage">1.2 Connect with a valid quarter cage</span></h3>
+<div class="method-excerpt">
+<!-- formal:lesson 1.2 -->
+<p id="lesson-1-2"><strong>1.2 Connect with a valid quarter cage.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> so that there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
+<!-- /formal -->
+</div>
+<p>Our king is on a3 and our rook is on b5. Which rook move brings it next to our king and keeps Black’s king fenced in?</p>
+<div class="grid">
+<figure data-pos="a3 b5 c2" data-turn="white" data-corner="h1" data-moves="b5b4 b5b3" data-chosen="b5b4"><figcaption><b><a href="#lesson-1-2">1.2 Connect with a valid quarter cage</a></b><span class="notation">Rb4 or Rb3</span>Play Rb4. Our king guards the rook on b4, and the rook fences in Black’s king on c2. Rb3 also does both jobs.</figcaption></figure>
+<figure data-pos="a3 b4 c2" data-turn="black" data-corner="h1" id="rectangle"><figcaption><b>A valid quarter cage</b><span class="notation">After Rb4</span>Trace the rectangle from the rook on b4 to the corner h1, including the rook’s rank and file. Black’s king is inside, off both rook lines. Our king is outside the whole rectangle. A rectangle just two squares by two is too small. After Black replies, go to <a href="#chapter-play">Phase three: reduce the quarter cage to one line</a>.</figcaption></figure>
+</div>
+<h3 id="example-1-3">1.3 Connect</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 1.3 -->
+<p id="lesson-1-3"><strong>1.3 Connect.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a>, do so - Then after any Black move, proceed to <a href="#build">phase two</a>.</p>
+<!-- /formal -->
+</div>
+<div class="grid">
+<figure data-pos="d5 f6 e3" data-turn="white" data-moves="f6d6 f6c6 f6e6" data-chosen="f6d6"><figcaption><b><a href="#lesson-1-3">1.3 Connect</a></b><span class="notation">Rd6</span>The rook can reach the king’s guard on rank 6, but none of the guarded destinations makes a valid cage. After Rd6 or Rc6 our king on d5 is inside the rectangle towards h1. Re6+ checks on Black’s file. Choose Rd6. After Black replies, go to <a href="#build">Phase two: build a valid quarter cage</a>. Also permitted: Rc6, Re6+.</figcaption></figure>
+<figure data-pos="d5 d6 e3" data-turn="black" data-candidate="h1" data-example="king-inside"><figcaption><b>Our king is inside</b>After Rd6, look from the rook on d6 to h1. The dashed rectangle includes our king on d5, right on its d-file boundary. This rook move connects the pieces but leaves White without a valid cage.</figcaption></figure>
+</div>
+<h3 id="example-1-4">1.4 Prepare the connection</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 1.4 -->
+<p id="lesson-1-4"><strong>1.4 Prepare the connection.</strong> Move the rook to our king's file or an adjacent file, or to our king's rank or an adjacent rank, to a square not <a href="#def-square-attacked-by-blacks-king">attacked by Black's king</a> - Then after any Black move, continue with <a href="#lesson-1-1">1.1</a>.</p>
+<!-- /formal -->
+</div>
+<h4>Connect after …Kd2</h4>
+<div class="grid">
+<figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8h1 h8h2 h8b8 h8c8" data-chosen="h8a8"><figcaption><b><a href="#lesson-1-4">1.4 Prepare the connection</a></b><span class="notation">1.Ra8 Kd2</span>The rook on h8 cannot reach any neighbour of b1 in one move. Ra8 brings it onto a file next to our king’s. The other arrows show the four alternatives, Rh1, Rh2, Rb8 and Rc8.</figcaption></figure>
+<figure data-pos="b1 a8 d2" data-turn="white" data-moves="a8a1 a8a2" data-chosen="a8a1" data-rule="1.3"><figcaption><b><a href="#lesson-1-3">1.3 Connect</a></b><span class="notation">2.Ra1</span>After …Kd2, Black is away from the corner. Our king guards a1 and a2. Neither square builds a cage. Choose Ra1 or Ra2+. After Black replies, go to <a href="#build">Phase two: build a valid quarter cage</a>.</figcaption></figure>
+</div>
+<h4>Rare corner start after …Ka1</h4>
+<div class="grid">
+<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3e2 e3e1 e3c3 e3d3" data-chosen="e3e2"><figcaption><b><a href="#lesson-1-4">1.4 Prepare the connection</a></b><span class="notation">1.Re2+ Ka1</span>Choose Re2+ from the four rook moves. After …Ka1, Black is in the corner. Our king on c1 faces it across b1.</figcaption></figure>
+<figure data-pos="c1 e2 a1" data-turn="white" data-moves="e2e3" data-rule="1.1.B(1)"><figcaption><b><a href="#lesson-corner-rank-prepare">1.1.B(1) Prepare rook waiting move</a></b><span class="notation">2.Re3 Ka2 3.Rf3 Ka1 4.Ra3#</span>We have reached <a href="#example-1-1">1.1 Rare corner start</a>. Play Re3 to give Black its only escape, a2. After …Ka2, wait with Rf3. Black must return to a1, and Ra3 gives mate.</figcaption></figure>
+</div>
+<aside class="note" id="quicker-mate"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div>
+<b>How it works · Why connect when Ra3 is mate?</b>
+<p>Here is a different position. Our king is on c2. Our rook has just moved from e4 to e3, forcing …Ka1. Now White has a choice between following the method and finishing the game immediately.</p>
+<div class="grid">
+<figure data-pos="c2 e3 a1" data-turn="white" data-moves="e3b3" data-rule="1.2"><figcaption><b><a href="#lesson-1-2">1.2 Connect with a valid quarter cage</a></b><span class="notation">2.Rb3</span>The kings are offset, so the rare corner start does not apply. After Rb3 our king guards the rook, and the rook builds a cage towards a1. You can find this move without searching for mate.</figcaption></figure>
+<figure data-pos="c2 a3 a1" data-turn="mate" data-control="a1 b1 c1 d1 a2 b2 d2 b3 c3 d3 a4 a5 a6 a7 a8 a3" data-closed="a1 a2 b1 b2"><figcaption><b>Mate in one outside the method</b><span class="notation">2.Ra3#</span>From e3 the rook can also go straight to a3. It checks down the a-file and covers a2. Our king guards b1 and b2. Black has no escape.</figcaption></figure>
+</div></div></aside>
+</article>
+<article class="chapter setup" aria-labelledby="build">
+<h2 id="build">Phase two: build a valid quarter cage</h2>
+<div class="method-excerpt phase-overview">
+<!-- formal:lesson phase-2-entry -->
+<p><strong>Enter if:</strong> there is no <a href="#def-valid-quarter-cage">valid quarter cage</a>.</p>
+<p><strong>Exit state:</strong> a valid quarter cage, or checkmate.</p>
+<!-- /formal -->
+<!-- formal:overview phase-2 -->
+<p><strong><a href="#example-2-1">2.1 Rare corner start.</a></strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
+<p><strong><a href="#example-2-2">2.2 Build a valid quarter cage.</a></strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which builds a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
+<p><strong><a href="#example-2-3">2.3 Step the rook off the shared line.</a></strong> Move the rook to a square diagonally next to our king - Then after Black's move, if there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, proceed to <a href="#chapter-play">phase three</a>. Otherwise, continue with <a href="#lesson-2-1">2.1</a>.</p>
+<p><strong>Note:</strong> <a href="#lesson-2-3">2.3</a> is played at most once. After Black's reply there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, or <a href="#lesson-2-1">2.1</a> or <a href="#lesson-2-2">2.2</a> supplies the move.</p>
+<!-- /formal -->
+</div>
+<p>If a <a href="#def-valid-quarter-cage">valid quarter cage</a> is already on the board, go straight to <a href="#chapter-play">Phase three: reduce the quarter cage to one line</a>.</p>
+<h3 id="example-2-1">2.1 Rare corner start</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 2.1 -->
+<p id="lesson-2-1"><strong>2.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#corner">rare corner start mate</a>.</p>
+<!-- /formal -->
+</div>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · The same corner mate</b><p>With the rook already connected, handling the <a href="#example-1-1">same corner mate</a> first keeps the cage-building rules simple.</p></div></aside>
+<p>In the two examples with our rook on b2, our king already guards the rook and Black is in the corner on a1. With our king on a3, the kings face each other along the a-file. <a href="#corner-file-connected">Start the rare corner start mate with Rc2.</a> With our king on c1, the kings face each other along rank 1. <a href="#corner-rank-connected">Start the rare corner start mate with Rb3.</a></p>
+<h3 id="example-2-2">2.2 Build a valid quarter cage</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 2.2 -->
+<p id="lesson-2-2"><strong>2.2 Build a valid quarter cage.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which builds a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#chapter-play">phase three</a>.</p>
+<!-- /formal -->
+</div>
+<p>Follow the rook down the c-file in the first diagram. In the second, trace the new cage from c4 to h1.</p>
+<div class="grid">
+<figure data-pos="d5 c6 e2" data-turn="white" data-moves="c6c4"><figcaption><b><a href="#lesson-2-2">2.2 Build a valid quarter cage</a></b><span class="notation">Rc4</span>Play Rc4. Our king on d5 guards the rook there. Black’s king on e2 is inside the rectangle from c4 to h1, and our king is outside.</figcaption></figure>
+<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1"><figcaption><b>See what Black’s reply leaves</b>After Rc4 and …Kd3, the cage runs from c4 to h1. Our king guards the rook and Black is inside. Now look for a guarded shrink.</figcaption></figure>
+</div>
+<h4>When the rectangle is two squares by two</h4>
+<div class="grid">
+<figure data-pos="b3 b2 a1" data-turn="white" data-candidate="a1" data-example="two-by-two" data-moves="b2c2"><figcaption><b><a href="#lesson-2-2">2.2 Build a valid quarter cage</a></b><span class="notation">Rc2</span>The kings are offset, so the rare corner start mate does not apply. The dashed rectangle is only two squares by two. Play Rc2. The rook is still guarded, and the cage now extends from c2 to a1. After …Kb1 Black has one rank left and both white pieces stand on their lock squares, so play continues in <a href="#finish">Phase five: mate</a>. There <a href="#lesson-5-r2">5.R2 Wait and mate</a> begins with its <em>Rook waiting move</em>, Rc3. Black must return to a1, and Rc1# gives mate.</figcaption></figure>
+</div>
+<h3 id="example-2-3">2.3 Step the rook off the shared line</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 2.3 -->
+<p id="lesson-2-3"><strong>2.3 Step the rook off the shared line.</strong> Move the rook to a square diagonally next to our king - Then after Black's move, if there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, proceed to <a href="#chapter-play">phase three</a>. Otherwise, continue with <a href="#lesson-2-1">2.1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="grid">
+<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><figcaption><b><a href="#lesson-2-3">2.3 Step the rook off the shared line</a></b><span class="notation">Rc6 or Re6</span>Our king and rook share the d-file. From d6 the rook has no guarded move that builds a valid cage. Either marked square is diagonally next to our king. After Rc6 and …Ke2 we reach the position in <a href="#example-2-2">2.2 Build a valid quarter cage</a> and can play Rc4.</figcaption></figure>
+</div>
+<h4>When Black’s reply completes the cage</h4>
+<div class="grid">
+<figure data-pos="b1 a1 d2" data-turn="white" data-moves="a1a2"><figcaption><b><a href="#lesson-2-3">2.3 Step the rook off the shared line</a></b><span class="notation">Ra2+</span>Here our king and rook share rank 1. Ra2+ keeps the rook next to our king on b1. While Black is on rank 2 it is on the rook’s line. Look again after the reply.</figcaption></figure>
+<figure data-pos="b1 a2 c3" data-turn="white" data-corner="h8"><figcaption><b>See what Black’s reply leaves</b><span class="notation">After …Kc3</span>The rook on a2 and the corner h8 now define a valid cage, and our king on b1 guards the rook. Go to <a href="#chapter-play">Phase three: reduce the quarter cage to one line</a>.</figcaption></figure>
+</div>
+<div class="method-excerpt">
+<!-- formal:lesson phase-2-note -->
+<p><strong>Note:</strong> <a href="#lesson-2-3">2.3</a> is played at most once. After Black's reply there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, or <a href="#lesson-2-1">2.1</a> or <a href="#lesson-2-2">2.2</a> supplies the move.</p>
+<!-- /formal -->
+</div>
+<aside class="note" id="counting-starts"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Counting the starts</b><p>Among all 175,168 legal starts, 155,112 begin with connection, 8,472 with cage building and 11,152 with a guarded, valid cage ready for play. The remaining 432 begin with the rare corner start mate. Each position counts once, according to White’s first job. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/docs/methods/krk-quarter-board-method.md#playing-instructions">Read the entry conditions in the formal instructions.</a></p></div></aside>
+</article>
+<article class="chapter cage-play" aria-labelledby="chapter-play">
+<h2 id="chapter-play">Phase three: reduce the quarter cage to one line</h2>
+<aside id="keep-the-rook-guarded" class="note tip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tip-compass"/></svg><div><b>Tip · Keep the rook guarded</b><p>Your king already guards the rook when you enter this phase. From now on until the mating move, consider only moves that leave your king guarding the rook.</p></div></aside>
+<div class="method-excerpt phase-overview">
+<!-- formal:lesson phase-3-entry -->
+<p><strong>Enter if:</strong> there is no <a href="#def-one-line-quarter-cage">one-line quarter cage</a>.</p>
+<p><strong>Exit state:</strong> a one-line quarter cage.</p>
+<!-- /formal -->
+<!-- formal:overview phase-3 -->
+<p>Before checking rules <a href="#lesson-3-2">3.2</a> and <a href="#lesson-3-3">3.3</a>, determine the <a href="#def-king-shrink-targets">king shrink targets</a> from the rook's current square.</p>
+<p><strong><a href="#lesson-3-1">3.1 Shrink.</a></strong> * If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage. Immediately after moving the rook, check whether there is a <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. If so, proceed to <a href="#chapter-target">phase four</a> after Black's reply. Otherwise, continue with <a href="#lesson-3-1">3.1</a> after Black's reply.</p>
+<p><strong><a href="#lesson-3-2">3.2 Shrink with king and rook.</a></strong> If our king can move to a <a href="#def-king-shrink-targets">king shrink target</a>, perform this two-move manoeuvre:</p>
+<ol>
+  <li><strong>King to shrink target.</strong> * Move our king to that king shrink target.</li>
+  <li><strong>Shrink with rook.</strong> * After Black's reply, if our king is on the rook's rank, move the rook one square along its file towards Black's king's rank. Otherwise move the rook one square along its rank towards Black's king's file.</li>
+</ol>
+<p>Immediately after moving the rook, check whether there is a <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. If so, proceed to <a href="#chapter-target">phase four</a> after Black's reply. Otherwise, continue with <a href="#lesson-3-1">3.1</a> after Black's reply.</p>
+<p><strong><a href="#lesson-3-3">3.3 Approach.</a></strong> If our king is at <a href="#def-king-distance">king distance</a> two from both <a href="#def-king-shrink-targets">king shrink targets</a>, move our king along its rank onto the rook's file, or along its file onto the rook's rank. Either move may be chosen. Then after any Black move, continue with <a href="#lesson-3-1">3.1</a>.</p>
+<p><strong><a href="#lesson-3-4">3.4 King waiting move.</a></strong> * If the kings are in <a href="#def-opposition">opposition</a>, make the only king move that breaks opposition and keeps the rook guarded. Otherwise, move our king into opposition. Then after any Black move, continue with <a href="#lesson-3-1">3.1</a>.</p>
+<p><strong>Note:</strong> When <a href="#lesson-3-1">3.1</a> applies, the rook moves at most two squares.</p>
+<!-- /formal -->
+</div>
+<p>Shrink the cage until Black’s king has only one rank or one file left. You can see both shapes <a href="#one-line-cage">at the end of this phase</a>. If Black already has just one line, go straight to <a href="#chapter-target">Phase four: build the target cage</a>.</p>
+<section id="shrink"><h3>3.1 Shrink</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 3.1 -->
+<p id="lesson-3-1"><strong>3.1 Shrink.</strong> * If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage. Immediately after moving the rook, check whether there is a <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. If so, proceed to <a href="#chapter-target">phase four</a> after Black's reply. Otherwise, continue with <a href="#lesson-3-1">3.1</a> after Black's reply.</p>
+<!-- /formal -->
+<!-- formal:lesson shrink-note -->
+<p><strong>Note:</strong> When <a href="#lesson-3-1">3.1</a> applies, the rook moves at most two squares.</p>
+<!-- /formal -->
+</div>
+<p>On these two boards, compare the <a href="#def-quarter-cage-size">quarter cage size</a> before and after Rd4, including the squares on the rook’s rank and file.</p>
+<div class="grid">
+<figure data-pos="c5 c4 e3" data-turn="white" data-corner="h1" data-moves="c4d4"><figcaption><b><a href="#lesson-3-1">3.1 Shrink</a></b><span class="notation">Rd4</span>Count the shaded cage before White moves. Files c through h and ranks 1 through 4 make six times four, or 24 squares. From c4 the rook can move to d4, still guarded diagonally by c5. Moving on to e4 would give up the cage because Black is on the e-file.</figcaption></figure>
+<figure data-pos="c5 d4 e3" data-turn="black" data-corner="h1"><figcaption><b>Count the squares after the shrink</b><span class="notation">After Rd4</span>The new cage spans files d through h and ranks 1 through 4. Five times four is 20. Rd4 shrinks the cage from 24 squares to 20. The four squares on the c-file are now outside it.</figcaption></figure>
+</div>
+<p>A shrink moves the rook one square, or two at most. Two squares are possible when 3.1 is the first move of phase three, even against Black’s longest defence. Later in the phase, they happen only right after <a href="#lesson-3-2">3.2 Shrink with king and rook</a>, when Black’s king runs away instead of making the longest defence. In the next lesson, Kd4 …Ke2 Rc3 leaves Black to move, and the longest defence is …Kd2, staying beside the rook’s wall. On the first board below, Black has run with …Kf2 instead.</p>
+<div class="grid">
+<figure data-pos="d4 c3 f2" data-turn="white" data-corner="h1" data-moves="c3e3"><figcaption><b><a href="#lesson-3-1">3.1 Shrink</a></b><span class="notation">…Kf2 Re3</span>Black has left the rook behind. Our king on d4 guards both d3 and e3, so the rook can move one square or two. Re3 creates the smaller cage, so the rook moves two squares.</figcaption></figure>
+<figure data-pos="d4 e3 f2" data-turn="black" data-corner="h1"><figcaption><b>Count the squares after the shrink</b><span class="notation">After Re3</span>The cage shrinks from files c through h to files e through h, still on ranks 1 through 3. Six times three is 18, and four times three is 12. Two files are now outside it.</figcaption></figure>
+</div>
+</section>
+<section id="paired"><h3>3.2 Shrink with king and rook</h3>
+<div class="method-excerpt" id="lesson-3-2">
+<!-- formal:lesson 3.2 -->
+<p>Before checking rules <a href="#lesson-3-2">3.2</a> and <a href="#lesson-3-3">3.3</a>, determine the <a href="#def-king-shrink-targets">king shrink targets</a> from the rook's current square.</p>
+<p><strong>3.2 Shrink with king and rook.</strong> If our king can move to a <a href="#def-king-shrink-targets">king shrink target</a>, perform this two-move manoeuvre:</p>
+<ol>
+  <li id="lesson-3-2-king"><strong>King to shrink target.</strong> * Move our king to that king shrink target.</li>
+  <li id="lesson-3-2-rook"><strong>Shrink with rook.</strong> * After Black's reply, if our king is on the rook's rank, move the rook one square along its file towards Black's king's rank. Otherwise move the rook one square along its rank towards Black's king's file.</li>
+</ol>
+<p>Immediately after moving the rook, check whether there is a <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. If so, proceed to <a href="#chapter-target">phase four</a> after Black's reply. Otherwise, continue with <a href="#lesson-3-1">3.1</a> after Black's reply.</p>
+<!-- /formal -->
+</div>
+<p>The green rings mark the targets on d4 and c3. This time Black’s king is on the d-file. See how our king and rook can still shrink the cage in two moves.</p>
+<div class="grid">
+<div class="board-note"><figure data-pos="c5 c4 d2" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d4"><figcaption><b><a href="#lesson-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">Kd4</span>Rd4 would put Black on the rook’s file. Instead our king steps onto d4, on the rook’s rank. For one turn our king is inside the old rectangle. From d4 it guards both the rook on c4 and the square c3 where the rook will restore a smaller cage.</figcaption></figure>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why Black is on the d-file</b><p>If Black stood farther to the right, White could have played Rd4 straight away. In 3.2 Shrink with king and rook, the target and Black’s king share a file when our king steps onto the rook’s rank. When it steps onto the rook’s file, the target and Black’s king share a rank.</p></div></aside></div>
+<figure data-pos="d4 c4 d2" data-turn="black" data-replies="d2d1 d2e1 d2e2" data-closed="c1 c2 c3 d3 e3"><figcaption><b>Black has only three replies</b><span class="notation">After Kd4 · …Kd1, …Ke1 or …Ke2</span>Our king on d4 controls c3, d3 and e3. The rook on c4 closes the c-file. Black cannot step up to rank 3 and must stay on rank 2 or go to rank 1. Wherever it goes, our king still guards c3.</figcaption></figure>
+</div>
+<h4>Rc3 restores the cage after every reply</h4>
+<p>These diagrams show the position <em>after</em> White plays Rc3. In each, the rook closes rank 3, our king is outside the cage again and the corner is still h1. Count the shaded squares: six files by three ranks, down from 24 squares to 18.</p>
+<div class="grid branches">
+<figure data-pos="d4 c3 d1" data-turn="black" data-corner="h1"><figcaption><b>Black retreats straight back</b><span class="notation">…Kd1 Rc3</span>Black is on d1, below the rook’s new wall.</figcaption></figure>
+<figure data-pos="d4 c3 e1" data-turn="black" data-corner="h1"><figcaption><b>Black retreats diagonally</b><span class="notation">…Ke1 Rc3</span>From e1, Black is inside the same rectangle.</figcaption></figure>
+<figure data-pos="d4 c3 e2" data-turn="black" data-corner="h1"><figcaption><b>Black stays on rank 2</b><span class="notation">…Ke2 Rc3</span>Even on e2, Black is still below rank 3. The rook shrinks the cage by one rank.</figcaption></figure>
+</div>
+<h4>When the king steps onto the rook’s file</h4>
+<div class="grid">
+<figure data-pos="e3 d3 b4" data-turn="white" data-corner="a8" data-targets="c3 d4" data-rule="3.2(1)" data-moves="e3d4"><figcaption><b><a href="#lesson-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">Kd4</span>Our king steps onto the rook’s file. A direct Rd4 would put Black on the rook’s rank. After Kd4 Black may play …Ka4, …Ka5 or …Kb5.</figcaption></figure>
+<figure data-pos="d4 d3 a4" data-turn="white" data-rule="3.2(2)" data-moves="d3c3"><figcaption><b><a href="#lesson-3-2-rook">3.2(2) Shrink with rook</a></b><span class="notation">After …Ka4 · Rc3</span>Our king and rook now share the d-file. Move the rook one square along rank 3 towards Black’s file. On c3 the rook restores a smaller cage towards a8. The same move follows either of Black’s other replies.</figcaption></figure>
+</div>
+<aside class="note remember"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bookmark"/></svg><div><b>To remember · Finish 3.2 Shrink with king and rook</b><p>Once your king has stepped onto a shrink target, let Black reply, then shrink the cage with the rook before checking the rules again.</p></div></aside>
+</section>
+<section id="approach-shrink-target"><h3>3.3 Approach</h3>
+<div class="method-excerpt" id="lesson-3-3">
+<!-- formal:lesson 3.3 -->
+<p>Before checking rules <a href="#lesson-3-2">3.2</a> and <a href="#lesson-3-3">3.3</a>, determine the <a href="#def-king-shrink-targets">king shrink targets</a> from the rook's current square.</p>
+<p><strong>3.3 Approach.</strong> If our king is at <a href="#def-king-distance">king distance</a> two from both <a href="#def-king-shrink-targets">king shrink targets</a>, move our king along its rank onto the rook's file, or along its file onto the rook's rank. Either move may be chosen. Then after any Black move, continue with <a href="#lesson-3-1">3.1</a>.</p>
+<!-- /formal -->
+</div>
+<p>From c4 our king needs two moves to reach either green ring. The arrows show the two first steps it can choose between.</p>
+<div class="grid">
+<figure data-pos="c4 d3 f1" data-turn="white" data-corner="h1" data-targets="e3 d2" data-moves="c4d4 c4c3"><figcaption><b><a href="#lesson-3-3">3.3 Approach</a></b><span class="notation">Kd4 or Kc3</span>Our king is diagonally beside the rook but guards neither e3 nor d2, so the rook cannot shrink the cage. These two squares are the targets. Either Kd4 onto the rook’s file or Kc3 onto its rank gets the king closer while it guards the rook. After Black replies, start again with <em>Shrink</em>.</figcaption></figure>
+</div>
+</section>
+<section id="wait"><h3>3.4 King waiting move</h3>
+<div class="method-excerpt">
+<!-- formal:lesson 3.4 -->
+<p id="lesson-3-4"><strong>3.4 King waiting move.</strong> * If the kings are in <a href="#def-opposition">opposition</a>, make the only king move that breaks opposition and keeps the rook guarded. Otherwise, move our king into opposition. Then after any Black move, continue with <a href="#lesson-3-1">3.1</a>.</p>
+<!-- /formal -->
+</div>
+<p>When our king breaks opposition or moves into it, it keeps the rook guarded.</p>
+<h4>3.4 · Break opposition</h4>
+<div class="grid">
+<div class="board-note">
+<h5>Opposition on a file</h5>
+<figure data-pos="e5 d4 e3" data-turn="white" data-corner="h1" data-targets="e4 d3" data-moves="e5d5"><figcaption><b><a href="#lesson-3-4">3.4 King waiting move</a></b><span class="notation">Kd5</span>The rook cannot shrink: Re4 would put Black on the rook’s file, Rf4 would leave Black outside the cage and our king does not guard d3. The kings face each other on the e-file and Black attacks the target e4. Kd5 is the only move that breaks opposition and keeps d4 guarded.</figcaption></figure>
+</div>
+<div class="board-note">
+<h5>Opposition on a rank</h5>
+<figure data-pos="e5 d4 c5" data-turn="white" data-corner="a8" data-targets="c4 d5" data-moves="e5e4"><figcaption><b><a href="#lesson-3-4">3.4 King waiting move</a></b><span class="notation">Ke4</span>The rook cannot shrink: Rd5 would put Black on the rook’s rank, Rd6 would leave Black outside the cage and our king does not guard c4. The kings face each other on rank 5 and Black attacks the target d5. Ke4 is the only move that breaks opposition and keeps d4 guarded.</figcaption></figure>
+</div>
+</div>
+<h5>After Kd5 breaks opposition on the e-file</h5>
+<div class="grid">
+<figure data-pos="d5 d4 e3" data-turn="black" data-corner="h1" data-replies="e3f3 e3e2 e3f2" data-closed="d2 d3 d4 e4 f4"><figcaption><b>Black has three replies</b><span class="notation">Black to move</span>After Kd5 breaks opposition on the e-file, Black can stay on the third rank with …Kf3 or retreat to e2 or f2. After each reply, first see whether the rook can shrink the cage.</figcaption></figure>
+<figure data-pos="d5 d4 f3" data-turn="white" data-corner="h1" data-moves="d4e4"><figcaption><b><a href="#lesson-3-1">3.1 Shrink</a></b><span class="notation">…Kf3 · Re4</span>Black has left the e-file. Re4 moves the wall from the d-file to the e-file, and our king on d5 still guards the rook. Re4 also shrinks the cage after …Kf2.</figcaption></figure>
+<figure data-pos="d5 d4 e2" data-turn="white" data-corner="h1" data-targets="e4 d3" data-moves="d5e4"><figcaption><b><a href="#lesson-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">…Ke2 · Ke4</span>Black still occupies the e-file, so Re4 would leave Black on the new wall. Our king can now reach e4. After Ke4 Kf2, Rd3 completes 3.2 Shrink with king and rook.</figcaption></figure>
+</div>
+<h4>3.4 · Move into opposition</h4>
+<div class="grid">
+<div class="board-note">
+<h5>Opposition on a file</h5>
+<figure data-pos="c5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d5"><figcaption><b><a href="#lesson-3-4">3.4 King waiting move</a></b><span class="notation">Kd5</span>The rook cannot shrink: Rd4 would put Black on the rook’s file and our king does not guard c3. The kings are out of opposition and Black attacks d4. Kd5 puts the kings on the d-file with d4 between them. From d5 our king still guards c4.</figcaption></figure>
+</div>
+<div class="board-note">
+<h5>Opposition on a rank</h5>
+<figure data-pos="e3 d3 c4" data-turn="white" data-corner="a8" data-targets="c3 d4" data-moves="e3e4"><figcaption><b><a href="#lesson-3-4">3.4 King waiting move</a></b><span class="notation">Ke4</span>The rook cannot shrink: Rd4 would put Black on the rook’s rank and our king does not guard c3. The kings are out of opposition and Black attacks d4. Ke4 puts the kings on rank 4 with d4 between them. From e4 our king still guards d3.</figcaption></figure>
+</div>
+</div>
+</section>
+<section id="one-line-cage"><h3>Black has one line left</h3>
+<p>In a <a href="#def-one-line-quarter-cage">one-line quarter cage</a>, the rook holds one of the cage’s two ranks or files. Black can move only on the other. The diagrams show the position after Black’s reply in each example game.</p>
+<div class="grid">
+<figure data-pos="e3 d2 e1" data-turn="white" data-corner="h1"><figcaption><b>One-rank quarter cage</b><span class="notation">After 12.Rd2 Ke1</span>The rook on d2 controls rank 2 and the d-file. Black’s king can use only e1, f1, g1 and h1, all on rank 1.</figcaption></figure>
+<figure data-pos="c5 b4 a5" data-turn="white" data-corner="a8"><figcaption><b>One-file quarter cage</b><span class="notation">After 12.Rb4 Ka5</span>The rook on b4 controls the b-file and rank 4. Black’s king can use only a5, a6, a7 and a8, all on the a-file.</figcaption></figure>
+</div>
+<p>It is White’s turn again. With Black confined to one line, continue with <a href="#chapter-target">Phase four: build the target cage</a>.</p>
+</section>
+</article>
+<article class="chapter cage-play" aria-labelledby="chapter-target">
+<h2 id="chapter-target">Phase four: build the target cage</h2>
+<div class="method-excerpt phase-overview">
+<!-- formal:lesson phase-4-entry -->
+<p>Before deciding whether to enter <a href="#chapter-target">phase four</a>, identify the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and the <a href="#def-king-cage-lock-square">king cage lock square</a> for the current <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. These two squares define the <a href="#def-target-cage">target cage</a>. If you enter <a href="#chapter-target">phase four</a>, use the same two lock squares and the target cage they define throughout the phase.</p>
+<p><strong>Note:</strong> They do not change while the one-line quarter cage keeps its corner.</p>
+<p><strong>Enter if:</strong> there is no target cage.</p>
+<p><strong>Exit state:</strong> the target cage.</p>
+<!-- /formal -->
+<!-- formal:overview phase-4 -->
+<p><strong>For a <a href="#def-one-rank-quarter-cage">one-rank quarter cage</a>, follow <a href="#lesson-4-r1">4.R1</a>–<a href="#lesson-4-r4">4.R4</a>.</strong></p>
+<p><strong><a href="#lesson-4-r1">4.R1 Approach or reach the rook cage lock square.</a></strong> * If the rook is not on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage - Then after any Black move, continue with <a href="#lesson-4-r1">4.R1</a>.</p>
+<p><strong><a href="#lesson-4-r2">4.R2 Build the target cage.</a></strong> * If the rook is on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and our king can move onto the <a href="#def-king-cage-lock-square">king cage lock square</a>, do so - Then after any Black move, continue with <a href="#lesson-5-r1">5.R1</a>.</p>
+<p><strong><a href="#lesson-4-r3">4.R3 King backward step to force shrinking.</a></strong> * If the kings share a file with one square between them, move our king onto the rook's file, guarding the rook - Then after any Black move, continue with <a href="#lesson-4-r1">4.R1</a>.</p>
+<p><strong><a href="#lesson-4-r4">4.R4 Approach the king cage lock square.</a></strong> *</p>
+<ul>
+  <li>If our king is on the <a href="#def-king-cage-lock-square">king cage lock square</a>'s rank, move our king one square along that rank towards the king cage lock square.</li>
+  <li>Otherwise, if our king is on the rook's rank, move our king diagonally to the square that guards the rook and is outside the <a href="#def-valid-quarter-cage">valid quarter cage</a>.</li>
+  <li>Otherwise, move our king one square along its file onto the rook's rank.</li>
+</ul>
+<p>Then after any Black move, continue with <a href="#lesson-4-r1">4.R1</a>.</p>
+<p><strong>Otherwise, follow <a href="#lesson-4-f1">4.F1</a>–<a href="#lesson-4-f4">4.F4</a>.</strong></p>
+<p><strong><a href="#lesson-4-f1">4.F1 Approach or reach the rook cage lock square.</a></strong> * If the rook is not on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage - Then after any Black move, continue with <a href="#lesson-4-f1">4.F1</a>.</p>
+<p><strong><a href="#lesson-4-f2">4.F2 Build the target cage.</a></strong> * If the rook is on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and our king can move onto the <a href="#def-king-cage-lock-square">king cage lock square</a>, do so - Then after any Black move, continue with <a href="#lesson-5-f1">5.F1</a>.</p>
+<p><strong><a href="#lesson-4-f3">4.F3 King backward step to force shrinking.</a></strong> * If the kings share a rank with one square between them, move our king onto the rook's rank, guarding the rook - Then after any Black move, continue with <a href="#lesson-4-f1">4.F1</a>.</p>
+<p><strong><a href="#lesson-4-f4">4.F4 Approach the king cage lock square.</a></strong> *</p>
+<ul>
+  <li>If our king is on the <a href="#def-king-cage-lock-square">king cage lock square</a>'s file, move our king one square along that file towards the king cage lock square.</li>
+  <li>Otherwise, if our king is on the rook's file, move our king diagonally to the square that guards the rook and is outside the <a href="#def-valid-quarter-cage">valid quarter cage</a>.</li>
+  <li>Otherwise, move our king one square along its rank onto the rook's file.</li>
+</ul>
+<p>Then after any Black move, continue with <a href="#lesson-4-f1">4.F1</a>.</p>
+<!-- /formal -->
+</div>
+<section id="locks"><h3>Find the lock squares</h3>
+<p>Follow a knight’s move from h1 on the first board and from a8 on the second. The plum rings mark the <a href="#def-rook-cage-lock-square">rook cage lock square</a> inside the cage and the <a href="#def-king-cage-lock-square">king cage lock square</a> outside it. If both pieces already occupy their squares, go straight to <a href="#finish">Phase five: mate</a>.</p>
+<div class="grid">
+<figure data-pos="e3 d2 e1" data-turn="white" data-corner="h1" data-locks="f2 g3"><figcaption><b>A rank cage towards h1</b><span class="notation">Rook f2 · king g3</span>From h1, go two files left and one rank up to find f2 inside the cage. Two ranks up and one file left gives g3 outside.</figcaption></figure>
+<figure data-pos="c5 b4 a5" data-turn="white" data-corner="a8" data-locks="b6 c7"><figcaption><b>A file cage towards a8</b><span class="notation">Rook b6 · king c7</span>From a8, go two ranks down and one file right to find b6 inside the cage. Two files right and one rank down gives c7 outside.</figcaption></figure>
+</div>
+</section>
+<section id="target-cage"><h3>When Black has one rank left</h3>
+<div class="method-excerpt">
+<!-- formal:lesson phase-4-rank -->
+<p><strong>For a <a href="#def-one-rank-quarter-cage">one-rank quarter cage</a>, follow <a href="#lesson-4-r1">4.R1</a>–<a href="#lesson-4-r4">4.R4</a>.</strong></p>
+<!-- /formal -->
+</div>
+<p>On these boards Black’s remaining rank is rank 1. The cage corner is h1, the rook’s lock is f2 and the king’s lock is g3.</p>
+<h4>4.R1 Approach or reach the rook cage lock square</h4>
+<div class="grid rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 4.R1 -->
+<p id="lesson-4-r1"><strong>4.R1 Approach or reach the rook cage lock square.</strong> * If the rook is not on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage - Then after any Black move, continue with <a href="#lesson-4-r1">4.R1</a>.</p>
+<!-- /formal -->
+</div>
+<figure data-pos="d3 d2 f1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-rule="4.R1" data-moves="d2e2"><figcaption><b><a href="#lesson-4-r1">4.R1 Approach or reach the rook cage lock square</a></b><span class="notation">Re2</span>The king on d3 guards e2. Re2 shrinks the cage by one file. The lock on f2 is still beyond the king’s guard. After Black replies, start again with <a href="#lesson-4-r1">4.R1 Approach or reach the rook cage lock square</a>.</figcaption></figure>
+</div>
+<h4>4.R2 Build the target cage</h4>
+<div class="grid rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 4.R2 -->
+<p id="lesson-4-r2"><strong>4.R2 Build the target cage.</strong> * If the rook is on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and our king can move onto the <a href="#def-king-cage-lock-square">king cage lock square</a>, do so - Then after any Black move, continue with <a href="#lesson-5-r1">5.R1</a>.</p>
+<!-- /formal -->
+</div>
+<figure data-pos="f3 f2 h1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-rule="4.R2" data-moves="f3g3"><figcaption><b><a href="#lesson-4-r2">4.R2 Build the target cage</a></b><span class="notation">One-rank cage · Kg3</span>The rook is on f2. Kg3 puts our king on its lock and keeps the rook guarded. Black must step to g1. Then continue with <a href="#lesson-5-r1">5.R1 Mate</a>. Black is not in the corner, so <a href="#lesson-5-r2">5.R2 Wait and mate</a> applies.</figcaption></figure>
+</div>
+<h4>4.R3 King backward step to force shrinking</h4>
+<div class="grid rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 4.R3 -->
+<p id="lesson-4-r3"><strong>4.R3 King backward step to force shrinking.</strong> * If the kings share a file with one square between them, move our king onto the rook's file, guarding the rook - Then after any Black move, continue with <a href="#lesson-4-r1">4.R1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="board-note"><figure data-pos="e3 d2 e1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-rule="4.R3" data-moves="e3d3"><figcaption><b><a href="#lesson-4-r3">4.R3 King backward step to force shrinking</a></b><span class="notation">Kd3</span>The rook cannot shrink. The kings face each other across e2. Kd3 steps onto the rook’s file, keeps d2 guarded and forces Black off e1. After …Kf1, start again with <a href="#lesson-4-r1">4.R1 Approach or reach the rook cage lock square</a>.</figcaption></figure>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why step away from the lock?</b><p>A step from e3 to f3 would bring our king closer to g3 but leave the rook on d2 unguarded. After Kd3 and …Kf1, the rook can shrink with Re2.</p></div></aside></div>
+</div>
+<div id="rank-guide">
+<h4>4.R4 Approach the king cage lock square</h4>
+<div class="method-excerpt">
+<!-- formal:lesson 4.R4 -->
+<p id="lesson-4-r4"><strong>4.R4 Approach the king cage lock square.</strong> *</p>
+<ul>
+  <li>If our king is on the <a href="#def-king-cage-lock-square">king cage lock square</a>'s rank, move our king one square along that rank towards the king cage lock square.</li>
+  <li>Otherwise, if our king is on the rook's rank, move our king diagonally to the square that guards the rook and is outside the <a href="#def-valid-quarter-cage">valid quarter cage</a>.</li>
+  <li>Otherwise, move our king one square along its file onto the rook's rank.</li>
+</ul>
+<p>Then after any Black move, continue with <a href="#lesson-4-r1">4.R1</a>.</p>
+<!-- /formal -->
+</div>
+<p>Compare our king’s starting square in the three diagrams. From rank 3 it can walk towards g3. From rank 2 or rank 1 it first has to reach rank 3 while keeping the rook guarded. After each of these king moves and Black’s reply, start again with <a href="#lesson-4-r1">4.R1 Approach or reach the rook cage lock square</a>.</p>
+<div class="grid">
+<div class="board-note">
+<h5>4.R4 · Along the rank</h5>
+<figure data-pos="b3 b2 c1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-rule="4.R4" data-moves="b3c3"><figcaption><b><a href="#lesson-4-r4">4.R4 Approach the king cage lock square</a></b><span class="notation">On the lock’s rank · Kc3</span>Our king is already on rank 3. Step along it towards g3. From c3 it still guards b2.</figcaption></figure>
+</div>
+<div class="board-note">
+<h5>4.R4 · Diagonally</h5>
+<figure data-pos="a2 b2 c1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-rule="4.R4" data-moves="a2b3"><figcaption><b><a href="#lesson-4-r4">4.R4 Approach the king cage lock square</a></b><span class="notation">On the rook’s rank · Kb3</span>From a2, step diagonally to b3. Our king is outside the cage, still guards b2 and has reached the lock’s rank.</figcaption></figure>
+</div>
+<div class="board-note">
+<h5>4.R4 · Onto the rook’s rank</h5>
+<figure data-pos="a1 b2 c1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-rule="4.R4" data-moves="a1a2"><figcaption><b><a href="#lesson-4-r4">4.R4 Approach the king cage lock square</a></b><span class="notation">On the bottom edge · Ka2</span>The kings share rank 1. In a rank cage <em>King backward step to force shrinking</em> requires a shared file. Ka2 brings our king onto the rook’s rank.</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+<section id="target-file"><h3>When Black has one file left</h3>
+<div class="method-excerpt">
+<!-- formal:lesson phase-4-file -->
+<p><strong>Otherwise, follow <a href="#lesson-4-f1">4.F1</a>–<a href="#lesson-4-f4">4.F4</a>.</strong></p>
+<!-- /formal -->
+</div>
+<p>Read the same four rules with ranks and files exchanged. In the first diagram the cage corner is a8, the rook’s lock is b6 and the king’s lock is c7.</p>
+<h4>4.F1 Approach or reach the rook cage lock square</h4>
+<div class="grid rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 4.F1 -->
+<p id="lesson-4-f1"><strong>4.F1 Approach or reach the rook cage lock square.</strong> * If the rook is not on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage - Then after any Black move, continue with <a href="#lesson-4-f1">4.F1</a>.</p>
+<!-- /formal -->
+</div>
+<figure data-pos="c4 b4 a6" data-turn="white" data-corner="a8" data-locks="b6 c7" data-rule="4.F1" data-moves="b4b5"><figcaption><b><a href="#lesson-4-f1">4.F1 Approach or reach the rook cage lock square</a></b><span class="notation">Rb5</span>The king on c4 guards b5. Rb5 shrinks the cage by one rank. The lock on b6 is still beyond the king’s guard. After Black replies, start again with <a href="#lesson-4-f1">4.F1 Approach or reach the rook cage lock square</a>.</figcaption></figure>
+</div>
+<h4>4.F2 Build the target cage</h4>
+<div class="grid rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 4.F2 -->
+<p id="lesson-4-f2"><strong>4.F2 Build the target cage.</strong> * If the rook is on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and our king can move onto the <a href="#def-king-cage-lock-square">king cage lock square</a>, do so - Then after any Black move, continue with <a href="#lesson-5-f1">5.F1</a>.</p>
+<!-- /formal -->
+</div>
+<figure data-pos="c6 b6 a8" data-turn="white" data-corner="a8" data-locks="b6 c7" data-rule="4.F2" data-moves="c6c7"><figcaption><b><a href="#lesson-4-f2">4.F2 Build the target cage</a></b><span class="notation">One-file cage · Kc7</span>The rook is on b6. Kc7 puts our king on its lock and keeps the rook guarded. Black must step to a7. Then continue with <a href="#lesson-5-f1">5.F1 Mate</a>. Black is not in the corner, so <a href="#lesson-5-f2">5.F2 Wait and mate</a> applies.</figcaption></figure>
+</div>
+<h4>4.F3 King backward step to force shrinking</h4>
+<div class="grid rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 4.F3 -->
+<p id="lesson-4-f3"><strong>4.F3 King backward step to force shrinking.</strong> * If the kings share a rank with one square between them, move our king onto the rook's rank, guarding the rook - Then after any Black move, continue with <a href="#lesson-4-f1">4.F1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="board-note"><figure data-pos="c5 b4 a5" data-turn="white" data-corner="a8" data-locks="b6 c7" data-rule="4.F3" data-moves="c5c4"><figcaption><b><a href="#lesson-4-f3">4.F3 King backward step to force shrinking</a></b><span class="notation">Kc4</span>The rook cannot shrink. The kings face each other across b5. Kc4 steps onto the rook’s rank, keeps b4 guarded and forces Black off a5. After …Ka6, start again with <a href="#lesson-4-f1">4.F1 Approach or reach the rook cage lock square</a>.</figcaption></figure>
+<aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><div><b>How it works · Why step away from the lock?</b><p>A step from c5 to c6 would bring our king closer to c7 but leave the rook on b4 unguarded. After Kc4 and …Ka6, the rook can shrink with Rb5.</p></div></aside></div>
+</div>
+<h4>4.F4 Approach the king cage lock square</h4>
+<div class="method-excerpt">
+<!-- formal:lesson 4.F4 -->
+<p id="lesson-4-f4"><strong>4.F4 Approach the king cage lock square.</strong> *</p>
+<ul>
+  <li>If our king is on the <a href="#def-king-cage-lock-square">king cage lock square</a>'s file, move our king one square along that file towards the king cage lock square.</li>
+  <li>Otherwise, if our king is on the rook's file, move our king diagonally to the square that guards the rook and is outside the <a href="#def-valid-quarter-cage">valid quarter cage</a>.</li>
+  <li>Otherwise, move our king one square along its rank onto the rook's file.</li>
+</ul>
+<p>Then after any Black move, continue with <a href="#lesson-4-f1">4.F1</a>.</p>
+<!-- /formal -->
+</div>
+<p>Compare our king’s starting square in the three diagrams. From the c-file it can walk towards c7. From the b-file or a-file it first has to reach the c-file while keeping the rook guarded. After each of these king moves and Black’s reply, start again with <a href="#lesson-4-f1">4.F1 Approach or reach the rook cage lock square</a>.</p>
+<div class="grid">
+<div class="board-note">
+<h5>4.F4 · Along the file</h5>
+<figure data-pos="c2 b2 a3" data-turn="white" data-corner="a8" data-locks="b6 c7" data-rule="4.F4" data-moves="c2c3"><figcaption><b><a href="#lesson-4-f4">4.F4 Approach the king cage lock square</a></b><span class="notation">On the lock’s file · Kc3</span>Our king is already on the c-file. Step along it towards c7. From c3 it still guards b2.</figcaption></figure>
+</div>
+<div class="board-note">
+<h5>4.F4 · Diagonally</h5>
+<figure data-pos="b1 b2 a3" data-turn="white" data-corner="a8" data-locks="b6 c7" data-rule="4.F4" data-moves="b1c2"><figcaption><b><a href="#lesson-4-f4">4.F4 Approach the king cage lock square</a></b><span class="notation">On the rook’s file · Kc2</span>From b1, step diagonally to c2. Our king is outside the cage, still guards b2 and has reached the lock’s file.</figcaption></figure>
+</div>
+<div class="board-note">
+<h5>4.F4 · Onto the rook’s file</h5>
+<figure data-pos="a1 b2 a3" data-turn="white" data-corner="a8" data-locks="b6 c7" data-rule="4.F4" data-moves="a1b1"><figcaption><b><a href="#lesson-4-f4">4.F4 Approach the king cage lock square</a></b><span class="notation">On the left edge · Kb1</span>The kings share the a-file. In a file cage <em>King backward step to force shrinking</em> requires a shared rank. Kb1 brings our king onto the rook’s file.</figcaption></figure>
+</div>
+</div>
+</section>
+</article>
+<article class="chapter cage-play" aria-labelledby="finish">
+<h2 id="finish">Phase five: mate</h2>
+<div class="method-excerpt phase-overview">
+<!-- formal:lesson phase-5-entry -->
+<p><strong>Enter this phase whenever you reach it.</strong></p>
+<p><strong>Exit state:</strong> checkmate.</p>
+<!-- /formal -->
+<!-- formal:overview phase-5 -->
+<p><strong>For a <a href="#def-one-rank-quarter-cage">one-rank quarter cage</a>, follow <a href="#lesson-5-r1">5.R1</a>–<a href="#lesson-5-r2">5.R2</a>.</strong></p>
+<p><strong><a href="#lesson-5-r1">5.R1 Mate.</a></strong> * If Black's king is in the <a href="#def-quarter-cage">quarter cage</a>'s corner, move the rook onto Black's king's rank. That is mate.</p>
+<p><strong><a href="#lesson-5-r2">5.R2 Wait and mate.</a></strong> Perform this two-move manoeuvre:</p>
+<ol>
+  <li><strong>Rook waiting move.</strong> * Move the rook one square along its file to the <a href="#def-square-guarded-by-our-king">square guarded by our king</a>.</li>
+  <li><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank. That is mate.</li>
+</ol>
+<p><strong>Otherwise, for a <a href="#def-one-file-quarter-cage">one-file quarter cage</a>, follow <a href="#lesson-5-f1">5.F1</a>–<a href="#lesson-5-f2">5.F2</a>.</strong></p>
+<p><strong><a href="#lesson-5-f1">5.F1 Mate.</a></strong> * If Black's king is in the <a href="#def-quarter-cage">quarter cage</a>'s corner, move the rook onto Black's king's file. That is mate.</p>
+<p><strong><a href="#lesson-5-f2">5.F2 Wait and mate.</a></strong> Perform this two-move manoeuvre:</p>
+<ol>
+  <li><strong>Rook waiting move.</strong> * Move the rook one square along its rank to the <a href="#def-square-guarded-by-our-king">square guarded by our king</a>.</li>
+  <li><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file. That is mate.</li>
+</ol>
+<!-- /formal -->
+</div>
+<p>Find Black’s two remaining squares in the <a href="#def-target-cage">target cage</a>. Where Black stands decides whether the rook can give mate immediately or needs a waiting move first.</p>
+<section id="finish-along-rank"><h3>Finish along a rank</h3>
+<div class="method-excerpt">
+<!-- formal:lesson phase-5-rank -->
+<p><strong>For a <a href="#def-one-rank-quarter-cage">one-rank quarter cage</a>, follow <a href="#lesson-5-r1">5.R1</a>–<a href="#lesson-5-r2">5.R2</a>.</strong></p>
+<!-- /formal -->
+</div>
+<p>Our king on b3 and rook on c2 leave Black just a1 and b1. Compare the two starting squares.</p>
+<h4>5.R1 Mate</h4>
+<div class="rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 5.R1 -->
+<p id="lesson-5-r1"><strong>5.R1 Mate.</strong> * If Black's king is in the <a href="#def-quarter-cage">quarter cage</a>'s corner, move the rook onto Black's king's rank. That is mate.</p>
+<!-- /formal -->
+</div>
+<div class="grid">
+<figure data-pos="b3 c2 a1" data-turn="white" data-corner="a1" data-locks="c2 b3" data-rule="5.R1" data-moves="c2c1"><figcaption><b><a href="#lesson-5-r1">5.R1 Mate</a></b><span class="notation">Rc1#</span>From c1 the rook will cover b1 while the king on b3 guards a2 and b2.</figcaption></figure>
+<figure data-pos="b3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 c2 a3 c3 a4 b4 c4 c1" data-closed="a1 b1 a2 b2"><figcaption><b>The resulting mate</b><span class="notation">After Rc1#</span>The rook checks along rank 1 and covers b1. Our king guards a2 and b2.</figcaption></figure>
+</div>
+</div>
+<h4>5.R2 Wait and mate</h4>
+<div class="method-excerpt">
+<!-- formal:lesson 5.R2 -->
+<p id="lesson-5-r2"><strong>5.R2 Wait and mate.</strong> Perform this two-move manoeuvre:</p>
+<ol>
+  <li id="lesson-5-r2-wait"><strong>Rook waiting move.</strong> * Move the rook one square along its file to the <a href="#def-square-guarded-by-our-king">square guarded by our king</a>.</li>
+  <li id="lesson-5-r2-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank. That is mate.</li>
+</ol>
+<!-- /formal -->
+</div>
+<div class="grid wait-mate-sequence">
+<figure data-pos="b3 c2 b1" data-turn="white" data-corner="a1" data-locks="c2 b3" data-rule="5.R2(1)" data-moves="c2c3"><figcaption><b><a href="#lesson-5-r2-wait">5.R2(1) Rook waiting move</a></b><span class="notation">Rc3</span>Checking on c1 now would put the rook beside the black king, where it could be taken. Slide it one square to c3. The white king still guards it.</figcaption></figure>
+<figure data-pos="b3 c3 b1" data-turn="black" data-replies="b1a1" data-control="c1 a2 b2 c2 a3 c3 a4 b4 c4 c5 c6 c7 c8" data-closed="c1 a2 b2 c2"><figcaption><b>Black must enter the corner</b><span class="notation">…Ka1</span>The rook closes c1 and c2. Our king closes a2 and b2, and also guards c2. Black must enter the corner.</figcaption></figure>
+<figure data-pos="b3 c1 a1" data-turn="mate" data-control="a1 b1 d1 e1 f1 g1 h1 a2 b2 c2 a3 c3 a4 b4 c4 c1" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-5-r2-mate">5.R2(2) Rank mate</a></b><span class="notation">Rc1#</span>After …Ka1, move the rook from c3 to c1. It checks along rank 1 and covers b1. Our king guards a2 and b2.</figcaption></figure>
+</div>
+</section>
+<section id="file-guide"><h3>Finish along a file</h3>
+<div class="method-excerpt">
+<!-- formal:lesson phase-5-file -->
+<p><strong>Otherwise, for a <a href="#def-one-file-quarter-cage">one-file quarter cage</a>, follow <a href="#lesson-5-f1">5.F1</a>–<a href="#lesson-5-f2">5.F2</a>.</strong></p>
+<!-- /formal -->
+</div>
+<p>Our king on c2 and rook on b3 leave Black just a1 and a2. Compare the two starting squares.</p>
+<h4>5.F1 Mate</h4>
+<div class="rule-example">
+<div class="method-excerpt">
+<!-- formal:lesson 5.F1 -->
+<p id="lesson-5-f1"><strong>5.F1 Mate.</strong> * If Black's king is in the <a href="#def-quarter-cage">quarter cage</a>'s corner, move the rook onto Black's king's file. That is mate.</p>
+<!-- /formal -->
+</div>
+<div class="grid">
+<figure data-pos="c2 b3 a1" data-turn="white" data-corner="a1" data-locks="b3 c2" data-rule="5.F1" data-moves="b3a3"><figcaption><b><a href="#lesson-5-f1">5.F1 Mate</a></b><span class="notation">Ra3#</span>From a3 the rook will cover a2 while the king on c2 guards b1 and b2.</figcaption></figure>
+<figure data-pos="c2 a3 a1" data-turn="mate" data-control="a1 b1 c1 d1 a2 b2 d2 b3 c3 d3 a4 a5 a6 a7 a8 a3" data-closed="a1 b1 a2 b2"><figcaption><b>The resulting mate</b><span class="notation">After Ra3#</span>The rook checks along the a-file and covers a2. Our king guards b1 and b2.</figcaption></figure>
+</div>
+</div>
+<h4>5.F2 Wait and mate</h4>
+<div class="method-excerpt">
+<!-- formal:lesson 5.F2 -->
+<p id="lesson-5-f2"><strong>5.F2 Wait and mate.</strong> Perform this two-move manoeuvre:</p>
+<ol>
+  <li id="lesson-5-f2-wait"><strong>Rook waiting move.</strong> * Move the rook one square along its rank to the <a href="#def-square-guarded-by-our-king">square guarded by our king</a>.</li>
+  <li id="lesson-5-f2-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file. That is mate.</li>
+</ol>
+<!-- /formal -->
+</div>
+<div class="grid wait-mate-sequence">
+<figure data-pos="c2 b3 a2" data-turn="white" data-corner="a1" data-locks="b3 c2" data-rule="5.F2(1)" data-moves="b3c3"><figcaption><b><a href="#lesson-5-f2-wait">5.F2(1) Rook waiting move</a></b><span class="notation">Rc3</span>Checking on a3 now would put the rook beside the black king, where it could be taken. Slide it one square to c3. The white king still guards it.</figcaption></figure>
+<figure data-pos="c2 c3 a2" data-turn="black" data-replies="a2a1" data-control="b1 c1 d1 b2 d2 a3 b3 c3 d3 e3 f3 g3 h3" data-closed="b1 b2 a3 b3"><figcaption><b>Black must enter the corner</b><span class="notation">…Ka1</span>The rook closes a3 and b3. Our king closes b1 and b2, and also guards b3. Black must enter the corner.</figcaption></figure>
+<figure data-pos="c2 a3 a1" data-turn="mate" data-control="a1 b1 c1 d1 a2 b2 d2 b3 c3 d3 a4 a5 a6 a7 a8 a3" data-closed="a1 b1 a2 b2"><figcaption><b><a href="#lesson-5-f2-mate">5.F2(2) File mate</a></b><span class="notation">Ra3#</span>After …Ka1, move the rook from c3 to a3. It checks along the a-file and covers a2. Our king guards b1 and b2.</figcaption></figure>
+</div>
+</section>
+</article>
+<article class="chapter" id="guide" aria-labelledby="chapter-guide">
+<h2 id="chapter-guide">The playing instructions</h2>
+<h3 id="guide-phase-1">Phase one: connect king and rook</h3>
+<div class="method-excerpt">
+<!-- formal:reference phase-1-entry -->
+<p><strong>Enter if:</strong> our king and rook are not <a href="#def-connected">connected</a>.</p>
+<p><strong>Exit state:</strong> our king and rook connected, or checkmate.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 1.1 -->
+<p id="guide-1-1"><strong>1.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#guide-corner">rare corner start mate</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 1.2 -->
+<p id="guide-1-2"><strong>1.2 Connect with a valid quarter cage.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> so that there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#guide-phase-3">phase three</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 1.3 -->
+<p id="guide-1-3"><strong>1.3 Connect.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a>, do so - Then after any Black move, proceed to <a href="#guide-phase-2">phase two</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 1.4 -->
+<p id="guide-1-4"><strong>1.4 Prepare the connection.</strong> Move the rook to our king's file or an adjacent file, or to our king's rank or an adjacent rank, to a square not <a href="#def-square-attacked-by-blacks-king">attacked by Black's king</a> - Then after any Black move, continue with <a href="#guide-1-1">1.1</a>.</p>
+<!-- /formal -->
+</div>
+<h3 id="guide-phase-2">Phase two: build a valid quarter cage</h3>
+<div class="method-excerpt">
+<!-- formal:reference phase-2-entry -->
+<p><strong>Enter if:</strong> there is no <a href="#def-valid-quarter-cage">valid quarter cage</a>.</p>
+<p><strong>Exit state:</strong> a valid quarter cage, or checkmate.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 2.1 -->
+<p id="guide-2-1"><strong>2.1 Rare corner start.</strong> If Black's king is in a corner and the kings are in <a href="#def-opposition">opposition</a>, perform the <a href="#guide-corner">rare corner start mate</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 2.2 -->
+<p id="guide-2-2"><strong>2.2 Build a valid quarter cage.</strong> If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which builds a <a href="#def-valid-quarter-cage">valid quarter cage</a>, do so - Then after any Black move, proceed to <a href="#guide-phase-3">phase three</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 2.3 -->
+<p id="guide-2-3"><strong>2.3 Step the rook off the shared line.</strong> Move the rook to a square diagonally next to our king - Then after Black's move, if there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, proceed to <a href="#guide-phase-3">phase three</a>. Otherwise, continue with <a href="#guide-2-1">2.1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference phase-2-note -->
+<p><strong>Note:</strong> <a href="#guide-2-3">2.3</a> is played at most once. After Black's reply there is a <a href="#def-valid-quarter-cage">valid quarter cage</a>, or <a href="#guide-2-1">2.1</a> or <a href="#guide-2-2">2.2</a> supplies the move.</p>
+<!-- /formal -->
+</div>
+<h3 id="guide-phase-3">Phase three: reduce the quarter cage to one line</h3>
+<div class="method-excerpt">
+<!-- formal:reference phase-3-entry -->
+<p><strong>Enter if:</strong> there is no <a href="#def-one-line-quarter-cage">one-line quarter cage</a>.</p>
+<p><strong>Exit state:</strong> a one-line quarter cage.</p>
+<!-- /formal -->
+<!-- formal:reference targets-check -->
+<p>Before checking rules <a href="#guide-3-2">3.2</a> and <a href="#guide-3-3">3.3</a>, determine the <a href="#def-king-shrink-targets">king shrink targets</a> from the rook's current square.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 3.1 -->
+<p id="guide-3-1"><strong>3.1 Shrink.</strong> * If the rook can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage. Immediately after moving the rook, check whether there is a <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. If so, proceed to <a href="#guide-phase-4">phase four</a> after Black's reply. Otherwise, continue with <a href="#guide-3-1">3.1</a> after Black's reply.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 3.2 -->
+<p id="guide-3-2"><strong>3.2 Shrink with king and rook.</strong> If our king can move to a <a href="#def-king-shrink-targets">king shrink target</a>, perform this two-move manoeuvre:</p>
+<ol>
+  <li id="guide-3-2-king"><strong>King to shrink target.</strong> * Move our king to that king shrink target.</li>
+  <li id="guide-3-2-rook"><strong>Shrink with rook.</strong> * After Black's reply, if our king is on the rook's rank, move the rook one square along its file towards Black's king's rank. Otherwise move the rook one square along its rank towards Black's king's file.</li>
+</ol>
+<p>Immediately after moving the rook, check whether there is a <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. If so, proceed to <a href="#guide-phase-4">phase four</a> after Black's reply. Otherwise, continue with <a href="#guide-3-1">3.1</a> after Black's reply.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 3.3 -->
+<p id="guide-3-3"><strong>3.3 Approach.</strong> If our king is at <a href="#def-king-distance">king distance</a> two from both <a href="#def-king-shrink-targets">king shrink targets</a>, move our king along its rank onto the rook's file, or along its file onto the rook's rank. Either move may be chosen. Then after any Black move, continue with <a href="#guide-3-1">3.1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 3.4 -->
+<p id="guide-3-4"><strong>3.4 King waiting move.</strong> * If the kings are in <a href="#def-opposition">opposition</a>, make the only king move that breaks opposition and keeps the rook guarded. Otherwise, move our king into opposition. Then after any Black move, continue with <a href="#guide-3-1">3.1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference shrink-note -->
+<p><strong>Note:</strong> When <a href="#guide-3-1">3.1</a> applies, the rook moves at most two squares.</p>
+<!-- /formal -->
+</div>
+<h3 id="guide-phase-4">Phase four: build the target cage</h3>
+<div class="method-excerpt">
+<!-- formal:reference phase-4-entry -->
+<p>Before deciding whether to enter <a href="#guide-phase-4">phase four</a>, identify the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and the <a href="#def-king-cage-lock-square">king cage lock square</a> for the current <a href="#def-one-line-quarter-cage">one-line quarter cage</a>. These two squares define the <a href="#def-target-cage">target cage</a>. If you enter <a href="#guide-phase-4">phase four</a>, use the same two lock squares and the target cage they define throughout the phase.</p>
+<p><strong>Note:</strong> They do not change while the one-line quarter cage keeps its corner.</p>
+<p><strong>Enter if:</strong> there is no target cage.</p>
+<p><strong>Exit state:</strong> the target cage.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt phase-direction">
+<!-- formal:reference phase-4-rank -->
+<p><strong>For a <a href="#def-one-rank-quarter-cage">one-rank quarter cage</a>, follow <a href="#guide-4-r1">4.R1</a>–<a href="#guide-4-r4">4.R4</a>.</strong></p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.R1 -->
+<p id="guide-4-r1"><strong>4.R1 Approach or reach the rook cage lock square.</strong> * If the rook is not on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage - Then after any Black move, continue with <a href="#guide-4-r1">4.R1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.R2 -->
+<p id="guide-4-r2"><strong>4.R2 Build the target cage.</strong> * If the rook is on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and our king can move onto the <a href="#def-king-cage-lock-square">king cage lock square</a>, do so - Then after any Black move, continue with <a href="#guide-5-r1">5.R1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.R3 -->
+<p id="guide-4-r3"><strong>4.R3 King backward step to force shrinking.</strong> * If the kings share a file with one square between them, move our king onto the rook's file, guarding the rook - Then after any Black move, continue with <a href="#guide-4-r1">4.R1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.R4 -->
+<p id="guide-4-r4"><strong>4.R4 Approach the king cage lock square.</strong> *</p>
+<ul>
+  <li>If our king is on the <a href="#def-king-cage-lock-square">king cage lock square</a>'s rank, move our king one square along that rank towards the king cage lock square.</li>
+  <li>Otherwise, if our king is on the rook's rank, move our king diagonally to the square that guards the rook and is outside the <a href="#def-valid-quarter-cage">valid quarter cage</a>.</li>
+  <li>Otherwise, move our king one square along its file onto the rook's rank.</li>
+</ul>
+<p>Then after any Black move, continue with <a href="#guide-4-r1">4.R1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt phase-direction">
+<!-- formal:reference phase-4-file -->
+<p><strong>Otherwise, follow <a href="#guide-4-f1">4.F1</a>–<a href="#guide-4-f4">4.F4</a>.</strong></p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.F1 -->
+<p id="guide-4-f1"><strong>4.F1 Approach or reach the rook cage lock square.</strong> * If the rook is not on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and can move to a <a href="#def-square-guarded-by-our-king">square guarded by our king</a> which creates a <a href="#def-quarter-cage-size">smaller</a> <a href="#def-valid-quarter-cage">valid quarter cage</a> with the same <a href="#def-quarter-cage">quarter cage</a> corner, play the move creating the smallest such valid quarter cage - Then after any Black move, continue with <a href="#guide-4-f1">4.F1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.F2 -->
+<p id="guide-4-f2"><strong>4.F2 Build the target cage.</strong> * If the rook is on the <a href="#def-rook-cage-lock-square">rook cage lock square</a> and our king can move onto the <a href="#def-king-cage-lock-square">king cage lock square</a>, do so - Then after any Black move, continue with <a href="#guide-5-f1">5.F1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.F3 -->
+<p id="guide-4-f3"><strong>4.F3 King backward step to force shrinking.</strong> * If the kings share a rank with one square between them, move our king onto the rook's rank, guarding the rook - Then after any Black move, continue with <a href="#guide-4-f1">4.F1</a>.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 4.F4 -->
+<p id="guide-4-f4"><strong>4.F4 Approach the king cage lock square.</strong> *</p>
+<ul>
+  <li>If our king is on the <a href="#def-king-cage-lock-square">king cage lock square</a>'s file, move our king one square along that file towards the king cage lock square.</li>
+  <li>Otherwise, if our king is on the rook's file, move our king diagonally to the square that guards the rook and is outside the <a href="#def-valid-quarter-cage">valid quarter cage</a>.</li>
+  <li>Otherwise, move our king one square along its rank onto the rook's file.</li>
+</ul>
+<p>Then after any Black move, continue with <a href="#guide-4-f1">4.F1</a>.</p>
+<!-- /formal -->
+</div>
+<h3 id="guide-phase-5">Phase five: mate</h3>
+<div class="method-excerpt">
+<!-- formal:reference phase-5-entry -->
+<p><strong>Enter this phase whenever you reach it.</strong></p>
+<p><strong>Exit state:</strong> checkmate.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt phase-direction">
+<!-- formal:reference phase-5-rank -->
+<p><strong>For a <a href="#def-one-rank-quarter-cage">one-rank quarter cage</a>, follow <a href="#guide-5-r1">5.R1</a>–<a href="#guide-5-r2">5.R2</a>.</strong></p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 5.R1 -->
+<p id="guide-5-r1"><strong>5.R1 Mate.</strong> * If Black's king is in the <a href="#def-quarter-cage">quarter cage</a>'s corner, move the rook onto Black's king's rank. That is mate.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 5.R2 -->
+<p id="guide-5-r2"><strong>5.R2 Wait and mate.</strong> Perform this two-move manoeuvre:</p>
+<ol>
+  <li id="guide-5-r2-wait"><strong>Rook waiting move.</strong> * Move the rook one square along its file to the <a href="#def-square-guarded-by-our-king">square guarded by our king</a>.</li>
+  <li id="guide-5-r2-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank. That is mate.</li>
+</ol>
+<!-- /formal -->
+</div>
+<div class="method-excerpt phase-direction">
+<!-- formal:reference phase-5-file -->
+<p><strong>Otherwise, for a <a href="#def-one-file-quarter-cage">one-file quarter cage</a>, follow <a href="#guide-5-f1">5.F1</a>–<a href="#guide-5-f2">5.F2</a>.</strong></p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 5.F1 -->
+<p id="guide-5-f1"><strong>5.F1 Mate.</strong> * If Black's king is in the <a href="#def-quarter-cage">quarter cage</a>'s corner, move the rook onto Black's king's file. That is mate.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference 5.F2 -->
+<p id="guide-5-f2"><strong>5.F2 Wait and mate.</strong> Perform this two-move manoeuvre:</p>
+<ol>
+  <li id="guide-5-f2-wait"><strong>Rook waiting move.</strong> * Move the rook one square along its rank to the <a href="#def-square-guarded-by-our-king">square guarded by our king</a>.</li>
+  <li id="guide-5-f2-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file. That is mate.</li>
+</ol>
+<!-- /formal -->
+</div>
+<h3 id="guide-corner">Rare corner start mate</h3>
+<div class="method-excerpt">
+<!-- formal:reference corner-intro -->
+<p>Follow <a href="#guide-corner-file">A</a> if the kings share a file; follow <a href="#guide-corner-rank">B</a> if the kings share a rank.</p>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference corner-file -->
+<h4 id="guide-corner-file">A: kings sharing a file</h4>
+<p>If the rook is on the kings' file or an adjacent file, perform this three-move manoeuvre:</p>
+<ol>
+  <li id="guide-corner-file-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to file c if the kings are on file a, or to file f if the kings are on file h.</li>
+  <li id="guide-corner-file-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its file farther from Black's king's rank. If that would leave the board, move it one square the other way instead.</li>
+  <li id="guide-corner-file-mate"><strong>Rank mate.</strong> * After Black's reply, move the rook onto Black's king's rank. This is mate.</li>
+</ol>
+<p>Otherwise:</p>
+<ol>
+  <li id="guide-corner-file-direct"><strong>Rank mate.</strong> * Move the rook onto Black's king's rank. This is mate.</li>
+</ol>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference corner-rank -->
+<h4 id="guide-corner-rank">B: kings sharing a rank</h4>
+<p>If the rook is on the kings' rank or an adjacent rank, perform this three-move manoeuvre:</p>
+<ol>
+  <li id="guide-corner-rank-prepare"><strong>Prepare rook waiting move.</strong> * Move the rook to rank 3 if the kings are on rank 1, or to rank 6 if the kings are on rank 8.</li>
+  <li id="guide-corner-rank-wait"><strong>Rook waiting move.</strong> * After Black's reply, move the rook one square along its rank farther from Black's king's file. If that would leave the board, move it one square the other way instead.</li>
+  <li id="guide-corner-rank-mate"><strong>File mate.</strong> * After Black's reply, move the rook onto Black's king's file. This is mate.</li>
+</ol>
+<p>Otherwise:</p>
+<ol>
+  <li id="guide-corner-rank-direct"><strong>File mate.</strong> * Move the rook onto Black's king's file. This is mate.</li>
+</ol>
+<!-- /formal -->
+</div>
+<div class="method-excerpt">
+<!-- formal:reference corner-note -->
+<p><strong>Note:</strong> In either three-move manoeuvre, Black has exactly one legal reply after the first move and exactly one after the second. No mating search is required.</p>
+<!-- /formal -->
+</div>
+</article>
+<article class="chapter" aria-labelledby="chapter-game">
+<h2 id="chapter-game">A complete game</h2>
+<section id="rank-game"><h3>Build the first cage and wait with the king</h3>
+<p>At the start, the rook is not connected to our king. Follow the darker orange arrow for White’s move and the <strong>bold reply</strong> for Black’s move. Lighter orange arrows show White’s other choices. Black chooses a longest defence against each White move shown. The notation is repeated in a copyable score at the end.</p>
+<div class="grid">
+<figure data-pos="d5 f6 e3" data-turn="white" data-moves="f6d6 f6c6 f6e6" data-chosen="f6d6"><figcaption><b><a href="#guide-1-3">1.3 Connect</a></b><span class="notation">1.Rd6 <strong>1…Kd2</strong></span>Rd6 or Rc6 puts our king on d5 inside the rectangle towards h1. Re6+ puts Black on the rook’s file. Choose Rd6 to connect the pieces. Also permitted: Rc6, Re6+.</figcaption></figure>
+<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6" data-chosen="d6c6"><figcaption><b><a href="#guide-2-3">2.3 Step the rook off the shared line</a></b><span class="notation">2.Rc6 <strong>2…Ke2</strong></span>The rook and king share a file. The rook steps sideways and stays guarded. See where Black goes before choosing the build. Also permitted: Re6.</figcaption></figure>
+<figure data-pos="d5 c6 e2" data-turn="white" data-moves="c6c4" data-chosen="c6c4"><figcaption><b><a href="#guide-2-2">2.2 Build a valid quarter cage</a></b><span class="notation">3.Rc4 <strong>3…Kd3</strong></span>The rook can now reach c4 with the king beside it. Its rectangle towards h1 has 24 squares.</figcaption></figure>
+<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="d5c5" data-chosen="d5c5"><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">4.Kc5 <strong>4…Kd2</strong></span>The nearby target is d4. Black on d3 attacks it. Kc5 keeps the rook safe while Black must decide whether to hold its ground. <span class="variation"><em>Variation after the king waiting move.</em> After 4…Ke3, White plays 5.Rd4. The reply allows <em>Shrink</em>.</span></figcaption></figure>
+</div>
+
+</section>
+<section id="rank-game-5"><h3>Shrink the cage with king and rook, then with the rook alone</h3>
+<p>First look for a guarded rook move that shrinks the cage. If one is available, play the move that leaves the smallest valid cage around the same corner. Here the rook cannot shrink the cage yet, so the king steps onto a shrink target. After Black replies, the rook must complete the shrink.</p>
+<div class="grid">
+<figure data-pos="c5 c4 d2" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d4" data-chosen="c5d4"><figcaption><b><a href="#guide-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">5.Kd4 <strong>5…Kd1</strong></span>Black has left d3. The target d4 is open, so our king steps there. After Black replies, the rook must complete the shrink.</figcaption></figure>
+<figure data-pos="d4 c4 d1" data-turn="white" data-moves="c4c3" data-chosen="c4c3"><figcaption><b><a href="#guide-3-2-rook">3.2(2) Shrink with rook</a></b><span class="notation">6.Rc3 <strong>6…Kd2</strong></span>Our king on d4 shares the rook’s rank. Moving the rook to c3 completes the shrink. The cage now covers 18 squares.</figcaption></figure>
+<figure data-pos="d4 c3 d2" data-turn="white" data-corner="h1" data-targets="d3 c2" data-moves="d4c4" data-chosen="d4c4"><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">7.Kc4 <strong>7…Ke2</strong></span>Black on d2 attacks d3. The king moves to c4, where it still guards the rook and stays within a step of d3.</figcaption></figure>
+<figure data-pos="c4 c3 e2" data-turn="white" data-corner="h1" data-moves="c3d3" data-chosen="c3d3"><figcaption><b><a href="#guide-3-1">3.1 Shrink</a></b><span class="notation">8.Rd3 <strong>8…Kf1</strong></span>Black has moved to e2. Black attacks d3 but our king on c4 guards it. Rd3 shrinks the cage towards h1 to 15 squares.</figcaption></figure>
+</div>
+</section>
+<section id="rank-game-9"><h3>Bring the king to a shrink target and leave Black one line</h3>
+<p>If the king has just stepped onto a shrink target, complete the manoeuvre with the rook after Black replies. Otherwise, look first for a direct rook move to shrink the cage.</p>
+<div class="grid">
+<figure data-pos="c4 d3 f1" data-turn="white" data-corner="h1" data-targets="e3 d2" data-moves="c4d4 c4c3" data-chosen="c4d4"><figcaption><b><a href="#guide-3-3">3.3 Approach</a></b><span class="notation">9.Kd4 <strong>9…Ke2</strong></span>The rook cannot shrink the cage directly. From c4 the king can play Kd4 towards the target e3, or Kc3 towards d2.</figcaption></figure>
+<figure data-pos="d4 d3 e2" data-turn="white" data-corner="h1" data-targets="e3 d2" data-moves="d4e4" data-chosen="d4e4"><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">10.Ke4 <strong>10…Ke1</strong></span>Black on e2 attacks e3. From d4 the king steps across to e4, keeping the rook on d3 guarded.</figcaption></figure>
+<figure data-pos="e4 d3 e1" data-turn="white" data-corner="h1" data-targets="e3 d2" data-moves="e4e3" data-chosen="e4e3"><figcaption><b><a href="#guide-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">11.Ke3 <strong>11…Kf1</strong></span>Black stepped away from e2. White can now put the king on e3. After Black replies, the rook must complete the shrink.</figcaption></figure>
+<figure data-pos="e3 d3 f1" data-turn="white" data-moves="d3d2" data-chosen="d3d2"><figcaption><b><a href="#guide-3-2-rook">3.2(2) Shrink with rook</a></b><span class="notation">12.Rd2 <strong>12…Ke1</strong></span>From d3 the rook steps to d2. Black can now use only rank 1. The locks for the h1 corner are f2 for the rook and g3 for our king.</figcaption></figure>
+</div>
+</section>
+<section id="rank-game-13"><h3>Bring the rook to its lock square</h3>
+<p>Black has only one line left. Keep the two lock squares fixed. Look first for a guarded rook move that shrinks the cage towards the rook’s lock.</p>
+<div class="grid">
+<figure data-pos="e3 d2 e1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="e3d3" data-chosen="e3d3"><figcaption><b><a href="#guide-4-r3">4.R3 King backward step to force shrinking</a></b><span class="notation">13.Kd3 <strong>13…Kf1</strong></span>Black holds e1 opposite our king. Re2 would put Black on the rook’s file, outside any valid cage. The backward step forces Black to give up e1.</figcaption></figure>
+<figure data-pos="d3 d2 f1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="d2e2" data-chosen="d2e2"><figcaption><b><a href="#guide-4-r1">4.R1 Approach or reach the rook cage lock square</a></b><span class="notation">14.Re2 <strong>14…Kg1</strong></span>Black has left e1. Our king on d3 guards e2, so Re2 shrinks the cage by one file.</figcaption></figure>
+<figure data-pos="d3 e2 g1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="d3e3" data-chosen="d3e3"><figcaption><b><a href="#guide-4-r4">4.R4 Approach the king cage lock square</a></b><span class="notation">15.Ke3 <strong>15…Kh1</strong></span>The king approaches its lock along rank 3. From e3 it will guard f2, where the rook belongs.</figcaption></figure>
+<figure data-pos="e3 e2 h1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="e2f2" data-chosen="e2f2"><figcaption><b><a href="#guide-4-r1">4.R1 Approach or reach the rook cage lock square</a></b><span class="notation">16.Rf2 <strong>16…Kg1</strong></span>The rook can now reach f2 safely. Our king still has two steps to go.</figcaption></figure>
+</div>
+</section>
+<section id="rank-game-17"><h3>Complete the target cage and give mate</h3>
+<p>The rook has arrived. Bring the king onto its own lock square, then let Black’s position decide the timing of the mate.</p>
+<div class="grid">
+<figure data-pos="e3 f2 g1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="e3f3" data-chosen="e3f3"><figcaption><b><a href="#guide-4-r4">4.R4 Approach the king cage lock square</a></b><span class="notation">17.Kf3 <strong>17…Kh1</strong></span>The king stays beside the rook and comes one step nearer g3.</figcaption></figure>
+<figure data-pos="f3 f2 h1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="f3g3" data-chosen="f3g3"><figcaption><b><a href="#guide-4-r2">4.R2 Build the target cage</a></b><span class="notation">18.Kg3 <strong>18…Kg1</strong></span>Both white pieces now occupy their locks. Only g1 and h1 remain for Black.</figcaption></figure>
+<figure data-pos="g3 f2 g1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="f2f3" data-chosen="f2f3"><figcaption><b><a href="#guide-5-r2-wait">5.R2(1) Rook waiting move</a></b><span class="notation">19.Rf3 <strong>19…Kh1</strong></span>Black is beside the corner. Keep the king on g3 and move the rook one guarded square away from the edge.</figcaption></figure>
+<figure data-pos="g3 f3 h1" data-turn="white" data-moves="f3f1" data-chosen="f3f1"><figcaption><b><a href="#guide-5-r2-mate">5.R2(2) Rank mate</a></b><span class="notation">20.Rf1#</span>Black has returned to the corner. The rook moves from f3 to f1 and checks along the first rank.</figcaption></figure>
+<figure data-pos="g3 f1 h1" data-turn="mate" data-control="a1 b1 c1 d1 e1 g1 h1 f2 g2 h2 f3 h3 f4 g4 h4 f1" data-closed="g1 h1 g2 h2"><figcaption><b>The final position</b><span class="notation">After 20.Rf1#</span>The white king covers g2 and h2, and the rook closes g1.</figcaption></figure>
+</div>
+<details><summary>Copyable PGN · Rank finish</summary><pre id="rank-score">[Event &quot;A complete game with a rank finish&quot;]
+[Site &quot;The KRK Quarter-Board Method Book&quot;]
+[Date &quot;2026.12.08&quot;]
+[Round &quot;?&quot;]
+[White &quot;KRK quarter-board method&quot;]
+[Black &quot;Illustrative defence&quot;]
+[Result &quot;1-0&quot;]
+[FEN &quot;8/8/5R2/3K4/8/4k3/8/8 w - - 0 1&quot;]
+[SetUp &quot;1&quot;]
+
+1. Rd6 { 1.3 Connect. } 1... Kd2 2. Rc6 { 2.3 Step the rook off the shared line. }
+2... Ke2 3. Rc4 { 2.2 Build a valid quarter cage. } 3... Kd3 4. Kc5
+{ 3.4 King waiting move. } 4... Kd2 ( 4... Ke3 5. Rd4
+{ 3.1 Shrink. } ) 5. Kd4 { 3.2(1) King to shrink target. } 5... Kd1 6. Rc3
+{ 3.2(2) Shrink with rook. } 6... Kd2 7. Kc4 { 3.4 King waiting move. } 7... Ke2 8. Rd3
+{ 3.1 Shrink. } 8... Kf1 9. Kd4 { 3.3 Approach. } 9...
+Ke2 10. Ke4 { 3.4 King waiting move. } 10... Ke1 11. Ke3 { 3.2(1) King to shrink target. }
+11... Kf1 12. Rd2 { 3.2(2) Shrink with rook. } 12... Ke1 13. Kd3
+{ 4.R3 King backward step to force shrinking. } 13... Kf1 14. Re2 { 4.R1 Approach or reach the rook cage lock square. } 14... Kg1 15. Ke3
+{ 4.R4 Approach the king cage lock square. } 15... Kh1 16. Rf2 { 4.R1 Approach or reach the rook cage lock square. } 16... Kg1 17.
+Kf3 { 4.R4 Approach the king cage lock square. } 17... Kh1 18. Kg3 { 4.R2 Build the target cage. } 18...
+Kg1 19. Rf3 { 5.R2(1) Rook waiting move. } 19... Kh1 20. Rf1# { 5.R2(2) Rank mate. } 1-0</pre></details>
+</section>
+<p>Continue with <a href="#how-to-follow-the-rules">How to follow the rules</a> and <a href="#connect">Phase one: connect king and rook</a>.</p>
+</article>
+<article class="chapter" aria-labelledby="chapter-appendix">
+<h2 id="chapter-appendix">The same game reflected across the diagonal</h2>
+<section id="file-game"><h3>Build the first cage and wait with the king</h3>
+<p>This is the same teaching game reflected across the a1–h8 diagonal. Every decision stays the same. Here White shrinks the cage until Black has only the a-file, and the last check runs along that file. Follow the darker orange arrow for White’s move and the <strong>bold reply</strong> for Black’s move. Lighter orange arrows show White’s other choices. The complete score is at the end.</p>
+<div class="grid">
+<figure data-pos="e4 f6 c5" data-turn="white" data-moves="f6f4 f6f3 f6f5" data-chosen="f6f4"><figcaption><b><a href="#guide-1-3">1.3 Connect</a></b><span class="notation">1.Rf4 <strong>1…Kb4</strong></span>Rf4 or Rf3 puts our king on e4 inside the rectangle towards a8. Rf5+ puts Black on the rook’s rank. Choose Rf4 to connect the pieces. Also permitted: Rf3, Rf5+.</figcaption></figure>
+<figure data-pos="e4 f4 b4" data-turn="white" data-moves="f4f3 f4f5" data-chosen="f4f3"><figcaption><b><a href="#guide-2-3">2.3 Step the rook off the shared line</a></b><span class="notation">2.Rf3 <strong>2…Kb5</strong></span>The rook and king share a rank. The rook steps sideways and stays guarded. See where Black goes before choosing the build. Also permitted: Rf5.</figcaption></figure>
+<figure data-pos="e4 f3 b5" data-turn="white" data-moves="f3d3" data-chosen="f3d3"><figcaption><b><a href="#guide-2-2">2.2 Build a valid quarter cage</a></b><span class="notation">3.Rd3 <strong>3…Kc4</strong></span>The rook can now reach d3 with the king beside it. Its rectangle towards a8 has 24 squares.</figcaption></figure>
+<figure data-pos="e4 d3 c4" data-turn="white" data-corner="a8" data-targets="c3 d4" data-moves="e4e3" data-chosen="e4e3"><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">4.Ke3 <strong>4…Kb4</strong></span>The nearby target is d4. Black on c4 attacks it. Ke3 keeps the rook safe while Black must decide whether to hold its ground. <span class="variation"><em>Variation after the king waiting move.</em> After 4…Kc5, White plays 5.Rd4. The reply allows <em>Shrink</em>.</span></figcaption></figure>
+</div>
+
+</section>
+<section id="file-game-5"><h3>Shrink the cage with king and rook, then with the rook alone</h3>
+<p>First look for a guarded rook move that shrinks the cage. If one is available, play the move that leaves the smallest valid cage around the same corner. Here the rook cannot shrink the cage yet, so the king steps onto a shrink target. After Black replies, the rook must complete the shrink.</p>
+<div class="grid">
+<figure data-pos="e3 d3 b4" data-turn="white" data-corner="a8" data-targets="c3 d4" data-moves="e3d4" data-chosen="e3d4"><figcaption><b><a href="#guide-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">5.Kd4 <strong>5…Ka4</strong></span>Black has left c4. The target d4 is open, so our king steps there. After Black replies, the rook must complete the shrink.</figcaption></figure>
+<figure data-pos="d4 d3 a4" data-turn="white" data-moves="d3c3" data-chosen="d3c3"><figcaption><b><a href="#guide-3-2-rook">3.2(2) Shrink with rook</a></b><span class="notation">6.Rc3 <strong>6…Kb4</strong></span>Our king on d4 shares the rook’s file. Moving the rook to c3 completes the shrink. The cage now covers 18 squares.</figcaption></figure>
+<figure data-pos="d4 c3 b4" data-turn="white" data-corner="a8" data-targets="b3 c4" data-moves="d4d3" data-chosen="d4d3"><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">7.Kd3 <strong>7…Kb5</strong></span>Black on b4 attacks c4. The king moves to d3, where it still guards the rook and stays within a step of c4.</figcaption></figure>
+<figure data-pos="d3 c3 b5" data-turn="white" data-corner="a8" data-moves="c3c4" data-chosen="c3c4"><figcaption><b><a href="#guide-3-1">3.1 Shrink</a></b><span class="notation">8.Rc4 <strong>8…Ka6</strong></span>Black has moved to b5. Black attacks c4 but our king on d3 guards it. Rc4 shrinks the cage towards a8 to 15 squares.</figcaption></figure>
+</div>
+</section>
+<section id="file-game-9"><h3>Bring the king to a shrink target and leave Black one line</h3>
+<p>If the king has just stepped onto a shrink target, complete the manoeuvre with the rook after Black replies. Otherwise, look first for a direct rook move to shrink the cage.</p>
+<div class="grid">
+<figure data-pos="d3 c4 a6" data-turn="white" data-corner="a8" data-targets="b4 c5" data-moves="d3d4 d3c3" data-chosen="d3d4"><figcaption><b><a href="#guide-3-3">3.3 Approach</a></b><span class="notation">9.Kd4 <strong>9…Kb5</strong></span>The rook cannot shrink the cage directly. From d3 the king can play Kd4 towards the target c5, or Kc3 towards b4.</figcaption></figure>
+<figure data-pos="d4 c4 b5" data-turn="white" data-corner="a8" data-targets="b4 c5" data-moves="d4d5" data-chosen="d4d5"><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">10.Kd5 <strong>10…Ka5</strong></span>Black on b5 attacks c5. From d4 the king steps across to d5, keeping the rook on c4 guarded.</figcaption></figure>
+<figure data-pos="d5 c4 a5" data-turn="white" data-corner="a8" data-targets="b4 c5" data-moves="d5c5" data-chosen="d5c5"><figcaption><b><a href="#guide-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">11.Kc5 <strong>11…Ka6</strong></span>Black stepped away from b5. White can now put the king on c5. After Black replies, the rook must complete the shrink.</figcaption></figure>
+<figure data-pos="c5 c4 a6" data-turn="white" data-moves="c4b4" data-chosen="c4b4"><figcaption><b><a href="#guide-3-2-rook">3.2(2) Shrink with rook</a></b><span class="notation">12.Rb4 <strong>12…Ka5</strong></span>From c4 the rook steps to b4. Black can now use only the a-file. The locks for the a8 corner are b6 for the rook and c7 for our king.</figcaption></figure>
+</div>
+</section>
+<section id="file-game-13"><h3>Bring the rook to its lock square</h3>
+<p>Black has only one line left. Keep the two lock squares fixed. Look first for a guarded rook move that shrinks the cage towards the rook’s lock.</p>
+<div class="grid">
+<figure data-pos="c5 b4 a5" data-turn="white" data-corner="a8" data-locks="b6 c7" data-moves="c5c4" data-chosen="c5c4"><figcaption><b><a href="#guide-4-f3">4.F3 King backward step to force shrinking</a></b><span class="notation">13.Kc4 <strong>13…Ka6</strong></span>Black holds a5 opposite our king. Rb5 would put Black on the rook’s rank, outside any valid cage. The backward step forces Black to give up a5.</figcaption></figure>
+<figure data-pos="c4 b4 a6" data-turn="white" data-corner="a8" data-locks="b6 c7" data-moves="b4b5" data-chosen="b4b5"><figcaption><b><a href="#guide-4-f1">4.F1 Approach or reach the rook cage lock square</a></b><span class="notation">14.Rb5 <strong>14…Ka7</strong></span>Black has left a5. Our king on c4 guards b5, so Rb5 shrinks the cage by one rank.</figcaption></figure>
+<figure data-pos="c4 b5 a7" data-turn="white" data-corner="a8" data-locks="b6 c7" data-moves="c4c5" data-chosen="c4c5"><figcaption><b><a href="#guide-4-f4">4.F4 Approach the king cage lock square</a></b><span class="notation">15.Kc5 <strong>15…Ka8</strong></span>The king approaches its lock along the c-file. From c5 it will guard b6, where the rook belongs.</figcaption></figure>
+<figure data-pos="c5 b5 a8" data-turn="white" data-corner="a8" data-locks="b6 c7" data-moves="b5b6" data-chosen="b5b6"><figcaption><b><a href="#guide-4-f1">4.F1 Approach or reach the rook cage lock square</a></b><span class="notation">16.Rb6 <strong>16…Ka7</strong></span>The rook can now reach b6 safely. Our king still has two steps to go.</figcaption></figure>
+</div>
+</section>
+<section id="file-game-17"><h3>Complete the target cage and give mate</h3>
+<p>The rook has arrived. Bring the king onto its own lock square, then let Black’s position decide the timing of the mate.</p>
+<div class="grid">
+<figure data-pos="c5 b6 a7" data-turn="white" data-corner="a8" data-locks="b6 c7" data-moves="c5c6" data-chosen="c5c6"><figcaption><b><a href="#guide-4-f4">4.F4 Approach the king cage lock square</a></b><span class="notation">17.Kc6 <strong>17…Ka8</strong></span>The king stays beside the rook and comes one step nearer c7.</figcaption></figure>
+<figure data-pos="c6 b6 a8" data-turn="white" data-corner="a8" data-locks="b6 c7" data-moves="c6c7" data-chosen="c6c7"><figcaption><b><a href="#guide-4-f2">4.F2 Build the target cage</a></b><span class="notation">18.Kc7 <strong>18…Ka7</strong></span>Both white pieces now occupy their locks. Only a7 and a8 remain for Black.</figcaption></figure>
+<figure data-pos="c7 b6 a7" data-turn="white" data-corner="a8" data-locks="b6 c7" data-moves="b6c6" data-chosen="b6c6"><figcaption><b><a href="#guide-5-f2-wait">5.F2(1) Rook waiting move</a></b><span class="notation">19.Rc6 <strong>19…Ka8</strong></span>Black is beside the corner. Keep the king on c7 and move the rook one guarded square away from the edge.</figcaption></figure>
+<figure data-pos="c7 c6 a8" data-turn="white" data-moves="c6a6" data-chosen="c6a6"><figcaption><b><a href="#guide-5-f2-mate">5.F2(2) File mate</a></b><span class="notation">20.Ra6#</span>Black has returned to the corner. The rook moves from c6 to a6 and checks along the a-file.</figcaption></figure>
+<figure data-pos="c7 a6 a8" data-turn="mate" data-control="a1 a2 a3 a4 a5 b6 c6 d6 a7 b7 d7 a8 b8 c8 d8 a6" data-closed="a7 b7 a8 b8"><figcaption><b>The final position</b><span class="notation">After 20.Ra6#</span>The white king covers b7 and b8, and the rook closes a7.</figcaption></figure>
+</div>
+<details><summary>Copyable PGN · File finish</summary><pre id="file-score">[Event &quot;A complete game with a file finish&quot;]
+[Site &quot;The KRK Quarter-Board Method Book&quot;]
+[Date &quot;2026.12.08&quot;]
+[Round &quot;?&quot;]
+[White &quot;KRK quarter-board method&quot;]
+[Black &quot;Illustrative defence&quot;]
+[Result &quot;1-0&quot;]
+[FEN &quot;8/8/5R2/2k5/4K3/8/8/8 w - - 0 1&quot;]
+[SetUp &quot;1&quot;]
+
+1. Rf4 { 1.3 Connect. } 1... Kb4 2. Rf3 { 2.3 Step the rook off the shared line. }
+2... Kb5 3. Rd3 { 2.2 Build a valid quarter cage. } 3... Kc4 4. Ke3
+{ 3.4 King waiting move. } 4... Kb4 ( 4... Kc5 5. Rd4
+{ 3.1 Shrink. } ) 5. Kd4 { 3.2(1) King to shrink target. } 5... Ka4 6. Rc3
+{ 3.2(2) Shrink with rook. } 6... Kb4 7. Kd3 { 3.4 King waiting move. } 7... Kb5 8. Rc4
+{ 3.1 Shrink. } 8... Ka6 9. Kd4 { 3.3 Approach. } 9...
+Kb5 10. Kd5 { 3.4 King waiting move. } 10... Ka5 11. Kc5 { 3.2(1) King to shrink target. }
+11... Ka6 12. Rb4 { 3.2(2) Shrink with rook. } 12... Ka5 13. Kc4
+{ 4.F3 King backward step to force shrinking. } 13... Ka6 14. Rb5 { 4.F1 Approach or reach the rook cage lock square. } 14... Ka7 15. Kc5
+{ 4.F4 Approach the king cage lock square. } 15... Ka8 16. Rb6 { 4.F1 Approach or reach the rook cage lock square. } 16... Ka7 17.
+Kc6 { 4.F4 Approach the king cage lock square. } 17... Ka8 18. Kc7 { 4.F2 Build the target cage. } 18...
+Ka7 19. Rc6 { 5.F2(1) Rook waiting move. } 19... Ka8 20. Ra6# { 5.F2(2) File mate. } 1-0</pre></details>
+
+</section>
+</article>
+<article class="chapter" aria-labelledby="chapter-test">
+<h2 id="chapter-test">Practice</h2>
+<div id="test"><p>In each position below, White is to move. Which move or moves does the method allow? For a line with several moves, play Black’s replies on your board before you open the answers.</p></div>
+<section id="practice-connect"><h3>Phase one: connect king and rook</h3>
+<h4 id="practice-corner">Questions · The rare corner start mate</h4>
+<div class="grid">
+<figure data-pos="a3 d5 a1" data-turn="white"><b class="exercise-number"><a id="q1-1" href="#a1-1" aria-label="Q1.1, go to answer A1.1">Q1.1</a></b></figure>
+<figure data-pos="h6 g1 h8" data-turn="white"><b class="exercise-number"><a id="q1-2" href="#a1-2" aria-label="Q1.2, go to answer A1.2">Q1.2</a></b><figcaption><b>Play the full manoeuvre</b>Work out the rook moves and Black’s replies.</figcaption></figure>
+</div>
+<details id="answers"><summary><h4>Answers · The rare corner start mate</h4></summary>
+<div class="grid">
+<figure data-pos="a3 d5 a1" data-turn="white" data-moves="d5d1"><b class="exercise-number"><a id="a1-1" href="#q1-1" aria-label="A1.1, return to question Q1.1">A1.1</a></b><figcaption><b><a href="#guide-corner-file-direct">1.1.A(1) Rank mate</a></b><span class="notation">Rd1#</span>Play Rd1#. Black’s king is in the corner and the kings face each other along the a-file, so <em>1.1 Rare corner start</em> applies. The rook stands away from the a- and b-files, so it mates at once along rank 1. The king on a3 covers a2 and b2.</figcaption></figure>
+<figure data-pos="h6 g1 h8" data-turn="white" data-moves="g1f1"><b class="exercise-number"><a id="a1-2" href="#q1-2" aria-label="A1.2, return to question Q1.2">A1.2</a></b><figcaption><b><a href="#guide-corner-file-prepare">1.1.A(1) Prepare rook waiting move</a></b><span class="notation">1.Rf1 Kg8 2.Rf2 Kh8 3.Rf8#</span>Play Rf1. Black’s king is in the corner, the kings face each other along the h-file and the rook stands on the adjacent g-file, so <em>1.1 Rare corner start</em> first moves the rook to the f-file. Both Black replies are forced. After …Kg8, the rook is already on rank 1, so <em>1.1.A(2) Rook waiting move</em> takes it one square inward to f2. After …Kh8, <em>1.1.A(3) Rank mate</em> gives Rf8#.</figcaption></figure>
+</div>
+</details>
+<h4>Questions · Connecting the pieces</h4>
+<div class="grid">
+<figure data-pos="d4 f3 e2" data-turn="white"><b class="exercise-number"><a id="q1-3" href="#a1-3" aria-label="Q1.3, go to answer A1.3">Q1.3</a></b><figcaption>Which moves both connect the rook and build a cage?</figcaption></figure>
+<figure data-pos="b1 h8 e3" data-turn="white"><b class="exercise-number"><a id="q1-4" href="#a1-4" aria-label="Q1.4, go to answer A1.4">Q1.4</a></b><figcaption>Find all the preparations.</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white"><b class="exercise-number"><a id="q1-5" href="#a1-5" aria-label="Q1.5, go to answer A1.5">Q1.5</a></b><figcaption>Find all the preparations.</figcaption></figure>
+</div>
+<details><summary><h4>Answers · Connecting the pieces</h4></summary>
+<div class="grid">
+<figure data-pos="d4 f3 e2" data-turn="white" data-moves="f3c3 f3d3"><b class="exercise-number"><a id="a1-3" href="#q1-3" aria-label="A1.3, return to question Q1.3">A1.3</a></b><figcaption><b><a href="#guide-1-2">1.2 Connect with a valid quarter cage</a></b><span class="notation">Rc3 or Rd3</span>Play Rc3 or Rd3. Both moves leave the king guarding the rook and Black inside a valid quarter cage towards h1, so <em>1.2 Connect with a valid quarter cage</em> applies. On e3 the rook would check along Black’s file, so Re3+ would leave Black outside any quarter cage.</figcaption></figure>
+<figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8b8 h8c8 h8h1 h8h2"><b class="exercise-number"><a id="a1-4" href="#q1-4" aria-label="A1.4, return to question Q1.4">A1.4</a></b><figcaption><b><a href="#guide-1-4">1.4 Prepare the connection</a></b><span class="notation">Ra8, Rb8, Rc8, Rh1 or Rh2</span>Play Ra8, Rb8, Rc8, Rh1 or Rh2. No rook move reaches a square guarded by our king, so <em>1.4 Prepare the connection</em> applies. These five moves put the rook on the a-, b- or c-file or on rank 1 or 2, on squares Black’s king does not attack.</figcaption></figure>
+<figure data-pos="c1 e3 a2" data-turn="white" data-moves="e3c3 e3d3 e3e1 e3e2"><b class="exercise-number"><a id="a1-5" href="#q1-5" aria-label="A1.5, return to question Q1.5">A1.5</a></b><figcaption><b><a href="#guide-1-4">1.4 Prepare the connection</a></b><span class="notation">Rc3, Rd3, Re1 or Re2+</span>Play Rc3, Rd3, Re1 or Re2+. Black’s king is not in a corner and no rook move reaches a square guarded by our king, so <em>1.4 Prepare the connection</em> applies. On b3 the rook would be attacked by Black’s king.</figcaption></figure>
+</div>
+</details>
+</section>
+<section id="practice-build"><h3>Phase two: build a valid quarter cage</h3>
+<h4>Questions</h4>
+<div class="grid">
+<figure data-pos="b3 b2 a1" data-turn="white"><b class="exercise-number"><a id="q2-1" href="#a2-1" aria-label="Q2.1, go to answer A2.1">Q2.1</a></b></figure>
+<figure data-pos="d5 d6 d2" data-turn="white"><b class="exercise-number"><a id="q2-2" href="#a2-2" aria-label="Q2.2, go to answer A2.2">Q2.2</a></b></figure>
+<figure data-pos="b1 a1 d2" data-turn="white"><b class="exercise-number"><a id="q2-3" href="#a2-3" aria-label="Q2.3, go to answer A2.3">Q2.3</a></b></figure>
+</div>
+<details><summary><h4>Answers</h4></summary>
+<div class="grid">
+<figure data-pos="b3 b2 a1" data-turn="white" data-moves="b2c2"><b class="exercise-number"><a id="a2-1" href="#q2-1" aria-label="A2.1, return to question Q2.1">A2.1</a></b><figcaption><b><a href="#guide-2-2">2.2 Build a valid quarter cage</a></b><span class="notation">Rc2</span>Play Rc2. Black’s king is in the corner, but the kings are not in opposition, so <em>2.1 Rare corner start</em> gives no move. The present two-by-two block is not a valid quarter cage. Rc2 builds a valid three-by-two cage towards a1, with b1 available to Black.</figcaption></figure>
+<figure data-pos="d5 d6 d2" data-turn="white" data-moves="d6c6 d6e6"><b class="exercise-number"><a id="a2-2" href="#q2-2" aria-label="A2.2, return to question Q2.2">A2.2</a></b><figcaption><b><a href="#guide-2-3">2.3 Step the rook off the shared line</a></b><span class="notation">Rc6 or Re6</span>Play Rc6 or Re6. Our king and rook share a file, and no rook move to a guarded square builds a valid quarter cage, so <em>2.3 Step the rook off the shared line</em> applies. Either move steps the rook diagonally next to our king.</figcaption></figure>
+<figure data-pos="b1 a1 d2" data-turn="white" data-moves="a1a2"><b class="exercise-number"><a id="a2-3" href="#q2-3" aria-label="A2.3, return to question Q2.3">A2.3</a></b><figcaption><b><a href="#guide-2-3">2.3 Step the rook off the shared line</a></b><span class="notation">Ra2+</span>Play Ra2+. Our king and rook share rank 1 and there is no valid quarter cage. The only guarded square the rook can reach is a2, where it shares Black’s rank, so <em>2.2 Build a valid quarter cage</em> gives no move and <em>2.3 Step the rook off the shared line</em> plays Ra2+.</figcaption></figure>
+</div>
+</details>
+</section>
+<section id="practice-shrink"><h3>Phase three: reduce the quarter cage to one line</h3>
+<h4>Questions</h4>
+<div class="grid">
+<figure data-pos="e5 d4 g2" data-turn="white"><b class="exercise-number"><a id="q3-1" href="#a3-1" aria-label="Q3.1, go to answer A3.1">Q3.1</a></b></figure>
+<figure data-pos="e3 d3 b4" data-turn="white"><b class="exercise-number"><a id="q3-2" href="#a3-2" aria-label="Q3.2, go to answer A3.2">Q3.2</a></b></figure>
+<figure data-pos="d4 c4 d1" data-turn="white"><b class="exercise-number"><a id="q3-3" href="#a3-3" aria-label="Q3.3, go to answer A3.3">Q3.3</a></b><figcaption>Our king just stepped from c5 to d4, and Black replied …Kd1.</figcaption></figure>
+<figure data-pos="c4 d3 f1" data-turn="white"><b class="exercise-number"><a id="q3-4" href="#a3-4" aria-label="Q3.4, go to answer A3.4">Q3.4</a></b></figure>
+<figure data-pos="d5 c4 d3" data-turn="white"><b class="exercise-number"><a id="q3-5" href="#a3-5" aria-label="Q3.5, go to answer A3.5">Q3.5</a></b></figure>
+<figure data-pos="c5 c4 d3" data-turn="white"><b class="exercise-number"><a id="q3-6" href="#a3-6" aria-label="Q3.6, go to answer A3.6">Q3.6</a></b></figure>
+<figure data-pos="e5 d4 c5" data-turn="white"><b class="exercise-number"><a id="q3-7" href="#a3-7" aria-label="Q3.7, go to answer A3.7">Q3.7</a></b></figure>
+</div>
+<details><summary><h4>Answers</h4></summary>
+<div class="grid">
+<figure data-pos="e5 d4 g2" data-turn="white" data-corner="h1" data-moves="d4f4"><b class="exercise-number"><a id="a3-1" href="#q3-1" aria-label="A3.1, return to question Q3.1">A3.1</a></b><figcaption><b><a href="#guide-3-1">3.1 Shrink</a></b><span class="notation">Rf4</span>Play Rf4. Re4 would leave four files, while Rf4 leaves three. The king on e5 still guards f4, so the rook can shrink the cage by two files.</figcaption></figure>
+<figure data-pos="e3 d3 b4" data-turn="white" data-corner="a8" data-targets="c3 d4" data-moves="e3d4"><b class="exercise-number"><a id="a3-2" href="#q3-2" aria-label="A3.2, return to question Q3.2">A3.2</a></b><figcaption><b><a href="#guide-3-2-king">3.2(1) King to shrink target</a></b><span class="notation">Kd4</span>Play Kd4. On d4 the rook would share Black’s rank, so <em>3.1 Shrink</em> gives no move. Our king reaches the king shrink target d4 on the rook’s file, so <em>3.2 Shrink with king and rook</em> applies. After Black’s reply, <em>3.2(2) Shrink with rook</em> gives Rc3.</figcaption></figure>
+<figure data-pos="d4 c4 d1" data-turn="white" data-moves="c4c3"><b class="exercise-number"><a id="a3-3" href="#q3-3" aria-label="A3.3, return to question Q3.3">A3.3</a></b><figcaption><b><a href="#guide-3-2-rook">3.2(2) Shrink with rook</a></b><span class="notation">Rc3</span>Play Rc3. Kd4 was <em>3.2(1) King to shrink target</em>, so the manoeuvre’s second step is due. Our king stands on the rook’s rank. Move the rook one square down its file. Rc3 leaves Black in a smaller valid quarter cage towards h1, with our king outside it.</figcaption></figure>
+<figure data-pos="c4 d3 f1" data-turn="white" data-corner="h1" data-targets="e3 d2" data-moves="c4c3 c4d4"><b class="exercise-number"><a id="a3-4" href="#q3-4" aria-label="A3.4, return to question Q3.4">A3.4</a></b><figcaption><b><a href="#guide-3-3">3.3 Approach</a></b><span class="notation">Kc3 or Kd4</span>Play Kc3 or Kd4. No guarded rook move makes a smaller quarter cage. The king shrink targets e3 and d2 are each two king steps away, so <em>3.3 Approach</em> applies. Kc3 brings our king onto the rook’s rank and Kd4 onto its file.</figcaption></figure>
+<figure data-pos="d5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="d5c5"><b class="exercise-number"><a id="a3-5" href="#q3-5" aria-label="A3.5, return to question Q3.5">A3.5</a></b><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">Kc5</span>Play Kc5. Rd4 would stand on Black’s file and Re4 would leave Black outside the cage, so <em>3.1 Shrink</em> gives no move. Black’s king attacks the shrink target d4, and the other target c3 is two king steps away. The kings face each other across d4, so <em>3.4 King waiting move</em> applies. Kc5 breaks opposition and keeps c4 guarded.</figcaption></figure>
+<figure data-pos="c5 c4 d3" data-turn="white" data-corner="h1" data-targets="d4 c3" data-moves="c5d5"><b class="exercise-number"><a id="a3-6" href="#q3-6" aria-label="A3.6, return to question Q3.6">A3.6</a></b><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">Kd5</span>Play Kd5. Rd4 would stand on Black’s file, Black’s king attacks d4 and the other shrink target c3 is two king steps away. The kings are not in opposition, so <em>3.4 King waiting move</em> takes opposition with Kd5.</figcaption></figure>
+<figure data-pos="e5 d4 c5" data-turn="white" data-corner="a8" data-targets="c4 d5" data-moves="e5e4"><b class="exercise-number"><a id="a3-7" href="#q3-7" aria-label="A3.7, return to question Q3.7">A3.7</a></b><figcaption><b><a href="#guide-3-4">3.4 King waiting move</a></b><span class="notation">Ke4</span>Play Ke4. Rd5 would stand on Black’s rank and Rd6 would leave Black outside the cage, so <em>3.1 Shrink</em> gives no move. Black’s king attacks the shrink target d5, and the other target c4 is two king steps away. The kings face each other across d5, so <em>3.4 King waiting move</em> applies. Ke4 breaks opposition and keeps d4 guarded.</figcaption></figure>
+</div>
+</details>
+</section>
+<section id="practice-target"><h3>Phase four: build the target cage</h3>
+<h4>Questions</h4>
+<div class="grid">
+<figure data-pos="c3 d2 c1" data-turn="white"><b class="exercise-number"><a id="q4-1" href="#a4-1" aria-label="Q4.1, go to answer A4.1">Q4.1</a></b></figure>
+<figure data-pos="a2 b2 c1" data-turn="white"><b class="exercise-number"><a id="q4-2" href="#a4-2" aria-label="Q4.2, go to answer A4.2">Q4.2</a></b></figure>
+<figure data-pos="f3 g4 h3" data-turn="white"><b class="exercise-number"><a id="q4-3" href="#a4-3" aria-label="Q4.3, go to answer A4.3">Q4.3</a></b></figure>
+</div>
+<details><summary><h4>Answers</h4></summary>
+<div class="grid">
+<figure data-pos="c3 d2 c1" data-turn="white" data-corner="a1" data-locks="c2 b3" data-moves="c3d3"><b class="exercise-number"><a id="a4-1" href="#q4-1" aria-label="A4.1, return to question Q4.1">A4.1</a></b><figcaption><b><a href="#guide-4-r3">4.R3 King backward step to force shrinking</a></b><span class="notation">Kd3</span>Play Kd3. The lock squares are c2 for the rook and b3 for the king. Rc2+ would put the rook on Black’s file, so no rook move makes a smaller valid quarter cage. The kings share the c-file with one square between them, so <em>4.R3 King backward step to force shrinking</em> applies. Kd3 breaks opposition while guarding d2.</figcaption></figure>
+<figure data-pos="a2 b2 c1" data-turn="white" data-corner="h1" data-locks="f2 g3" data-moves="a2b3"><b class="exercise-number"><a id="a4-2" href="#q4-2" aria-label="A4.2, return to question Q4.2">A4.2</a></b><figcaption><b><a href="#guide-4-r4">4.R4 Approach the king cage lock square</a></b><span class="notation">Kb3</span>Play Kb3. The lock squares are f2 and g3. No guarded rook move makes a smaller valid quarter cage, and the kings do not share a file. Our king stands on the rook’s rank, so <em>4.R4 Approach the king cage lock square</em> steps it diagonally outside the cage to b3, where it guards the rook.</figcaption></figure>
+<figure data-pos="f3 g4 h3" data-turn="white" data-corner="h1" data-locks="g3 f2" data-moves="f3f4"><b class="exercise-number"><a id="a4-3" href="#q4-3" aria-label="A4.3, return to question Q4.3">A4.3</a></b><figcaption><b><a href="#guide-4-f3">4.F3 King backward step to force shrinking</a></b><span class="notation">Kf4</span>Play Kf4. The lock squares are g3 for the rook and f2 for the king. Rg3+ would put the rook on Black’s rank, so no rook move makes a smaller valid quarter cage. The kings share rank 3 with one square between them, so <em>4.F3 King backward step to force shrinking</em> applies. Kf4 breaks opposition while guarding g4.</figcaption></figure>
+</div>
+</details>
+</section>
+<section id="practice-mate"><h3>Phase five: mate</h3>
+<h4>Questions</h4>
+<div class="grid">
+<figure data-pos="g6 f7 g8" data-turn="white"><b class="exercise-number"><a id="q5-1" href="#a5-1" aria-label="Q5.1, go to answer A5.1">Q5.1</a></b></figure>
+<figure data-pos="c2 b3 a1" data-turn="white"><b class="exercise-number"><a id="q5-2" href="#a5-2" aria-label="Q5.2, go to answer A5.2">Q5.2</a></b></figure>
+</div>
+<details><summary><h4>Answers</h4></summary>
+<div class="grid">
+<figure data-pos="g6 f7 g8" data-turn="white" data-corner="h8" data-locks="f7 g6" data-moves="f7f6"><b class="exercise-number"><a id="a5-1" href="#q5-1" aria-label="A5.1, return to question Q5.1">A5.1</a></b><figcaption><b><a href="#guide-5-r2-wait">5.R2(1) Rook waiting move</a></b><span class="notation">Rf6</span>Play Rf6. Black’s king is on g8, not in the corner h8, so <em>5.R1 Mate</em> gives no move and <em>5.R2 Wait and mate</em> applies. An immediate Rf8+ would allow …Kxf8. Rf6 leaves Black only h8, and after …Kh8, <em>5.R2(2) Rank mate</em> gives Rf8#.</figcaption></figure>
+<figure data-pos="c2 b3 a1" data-turn="white" data-corner="a1" data-locks="b3 c2" data-moves="b3a3"><b class="exercise-number"><a id="a5-2" href="#q5-2" aria-label="A5.2, return to question Q5.2">A5.2</a></b><figcaption><b><a href="#guide-5-f1">5.F1 Mate</a></b><span class="notation">Ra3#</span>Play Ra3#. Black’s king is in the quarter cage’s corner a1, so <em>5.F1 Mate</em> moves the rook onto Black’s file. The king on c2 covers b1 and b2.</figcaption></figure>
+</div>
+</details>
+</section>
+</article>
+<article class="chapter" aria-labelledby="chapter-longest">
+<h2 id="chapter-longest">A longest defence</h2>
+<div id="longest">
+<p>The method has been checked by computer from all 175,168 legal starting positions with White’s king and rook against Black’s king, White to move and a fresh fifty-move count. Every permitted White choice wins against every legal Black reply within 36 White moves. The longest games from those starts average <strong>24.91 White moves</strong>. The following game reaches the 36-move maximum. In all, 1,096 starting positions reach 36 moves. Counting rotations and reflections together leaves 137 distinct starts. <a href="https://github.com/dlbbld/krk-and-kqk/blob/1.0.0/decisions/longest-games-up-to-symmetry-2026-12-03.md">See the count of longest games.</a></p>
+<div class="grid">
+<figure data-pos="b1 h8 e3" data-turn="white" data-moves="h8a8 h8b8 h8c8 h8h1 h8h2" data-chosen="h8a8"><figcaption><b><a href="#guide-1-4">1.4 Prepare the connection</a></b><span class="notation">White to move · 1.Ra8</span>The rook is too far from b1 to connect immediately. Ra8 brings the rook onto a file next to our king’s. The lighter arrows show the other four preparations. The score follows Ra8 all the way to mate.</figcaption></figure>
+</div>
+<details><summary>Copyable PGN · The 36-move defence</summary><pre id="longest-score">[Event &quot;A longest defence&quot;]
+[Site &quot;The KRK Quarter-Board Method Book&quot;]
+[Date &quot;2026.12.08&quot;]
+[Round &quot;?&quot;]
+[White &quot;KRK quarter-board method&quot;]
+[Black &quot;Longest defence&quot;]
+[Result &quot;1-0&quot;]
+[FEN &quot;7R/8/8/8/8/4k3/8/1K6 w - - 0 1&quot;]
+[SetUp &quot;1&quot;]
+
+1. Ra8 { 1.4 Prepare the connection. } 1... Kd2 2. Ra1 { 1.3 Connect. } 2...
+Kc3 3. Ra2 { 2.2 Build a valid quarter cage. } 3... Kb3 4. Ka1
+{ 3.4 King waiting move. } 4... Kc4 5. Rb2 { 3.1 Shrink. } 5... Kd4 6.
+Ka2 { 3.3 Approach. } 6... Kc3 7. Ka3 { 3.4 King waiting move. }
+7... Kd3 8. Kb3 { 3.2(1) King to shrink target. } 8... Ke4 9. Rc2
+{ 3.2(2) Shrink with rook. } 9... Kd3 10. Kb2
+{ 3.4 King waiting move. } 10... Ke4 11. Rc3 { 3.1 Shrink. } 11... Ke5
+12. Kb3 { 3.3 Approach. } 12... Kd4 13. Kb4
+{ 3.4 King waiting move. } 13... Ke4 14. Kc4 { 3.2(1) King to shrink target. } 14...
+Kf5 15. Rd3 { 3.2(2) Shrink with rook. } 15... Ke4 16. Kc3
+{ 3.4 King waiting move. } 16... Kf5 17. Rd4 { 3.1 Shrink. } 17... Kf6
+18. Kc4 { 3.3 Approach. } 18... Ke5 19. Kc5
+{ 3.4 King waiting move. } 19... Kf5 20. Kd5 { 3.2(1) King to shrink target. } 20...
+Kg6 21. Re4 { 3.2(2) Shrink with rook. } 21... Kf5 22. Kd4
+{ 3.4 King waiting move. } 22... Kg6 23. Re5 { 3.1 Shrink. } 23... Kg7
+24. Kd5 { 3.3 Approach. } 24... Kf6 25. Kd6
+{ 3.4 King waiting move. } 25... Kg6 26. Ke6 { 3.2(1) King to shrink target. } 26...
+Kh7 27. Rf5 { 3.2(2) Shrink with rook. } 27... Kg6 28. Ke5
+{ 3.4 King waiting move. } 28... Kh7 29. Rf6 { 3.1 Shrink. } 29... Kh8
+30. Ke6 { 3.3 Approach. } 30... Kg7 31. Ke7
+{ 3.4 King waiting move. } 31... Kh8 32. Rf7 { 3.1 Shrink. } 32... Kg8
+33. Kf6 { 4.R4 Approach the king cage lock square. } 33... Kh8 34. Kg6 { 4.R2 Build the target cage. }
+34... Kg8 35. Rf6 { 5.R2(1) Rook waiting move. } 35... Kh8 36. Rf8# { 5.R2(2) Rank mate. } 1-0</pre></details>
+</div>
+</article>
+<article class="chapter explanation" aria-labelledby="why-the-method-works">
+<h2 id="why-the-method-works">Why the method works</h2>
+<p><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><use href="#bulb"/></svg> <strong>Optional reading.</strong> This overview explains the idea behind the moves. You can play using the <a href="#guide">playing instructions</a> alone.</p>
+<p>Unless the rare corner start mate already gives a forced mate, White can force the connection and build a valid cage against any defence. If the rook cannot reach a square beside our king at once, it prepares the connection on an unattacked square on our king’s rank or file, or on a neighbouring one. Once our king guards the rook, the rook can build the rectangle directly or step off the line it shares with our king. That step leaves the rook diagonally beside our king. After Black’s reply the cage is already there, or the guarded rook can build it on the next move. If Black’s reply makes the rare corner start mate apply along the way, White plays it instead.</p>
+<p>Black is now confined between the rook’s two walls and the board edges. First look for a rook move that shrinks the cage. If there is none, our king works towards a shrink target, one of the two squares beside the rook towards the cage corner. Black can keep a shrink target under attack for a time. The king’s approach and waiting moves eventually force Black to allow a smaller cage. Once our king steps onto the target, the rook completes the shrink whatever Black replies.</p>
+<p>With Black confined to one rank or file, White can force the target cage. The king and rook work towards their fixed lock squares, using a backward king step if Black holds them up. From the target cage Black has only two squares. If Black is in the corner, the rook mates along the edge. If Black is beside the corner, a rook waiting move forces the king into it, and the same check mates.</p>
+<h3>Mate within fifty moves</h3>
+<p>We used a computer to play through all 175,168 legal starting positions with White to move, no castling rights and a fresh fifty-move count. Whenever the instructions gave White a choice, the computer tried each move. After each one it tried every legal reply for Black and followed each continuation to the end. Every line ended in checkmate. We counted the longest game from each starting position once. The maximum was <a href="#chapter-longest"><strong>36 White moves</strong></a> and the average was <strong>24.91 White moves</strong>.</p>
+<p>The overview above explains why each phase brings mate closer. The guarantee of mate within fifty moves rests on this exhaustive check, not on the overview.</p>
+</article>
+<footer class="chapter back-matter">
+<p><small>© 2026 Daniel Bächli. This book is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, the Creative Commons Attribution 4.0 International licence. You may share and adapt it, also commercially, if you give credit, link to the licence and say whether you changed anything. The chess-piece artwork keeps its own licences.</small></p>
+<p><small>Chess-piece artwork by Colin M. L. Burnett, via python-chess, available under the GFDL, BSD and GPL licences. This book uses the <a href="#artwork-licence">BSD licence</a>.</small></p>
+<p>If you see a way to improve the method or make these instructions clearer, I&rsquo;d be glad to hear from you at <a href="mailto:daniel.baechli.chess@gmail.com">daniel.baechli.chess@gmail.com</a>.</p>
+<h3 id="artwork-licence">Chess-piece artwork notice</h3>
+<p>Copyright © Colin M. L. Burnett. Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</li>
+<li>Neither the name of the author nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.</li>
+</ol>
+<p>This software is provided by the author and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the author and contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.</p>
+</footer>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="mate-hatching" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#3d3d3d" stroke-opacity=".85" stroke-width="1.5"/></pattern><symbol id="tip-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#edf1fb" stroke="#364b77" stroke-width="1.7"/><path d="m17 7-3.2 6.8L7 17l3.2-6.8z" fill="#647ba6" stroke="#364b77" stroke-width="1.1"/><path d="m17 7-5 5-1.8-1.8z" fill="#364b77"/></symbol><symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="#4a7576" stroke="#284d50" stroke-width="1.3"/></symbol><symbol id="bulb" viewBox="0 0 24 24"><path d="M12 2.2a6.8 6.8 0 0 0-3.9 12.4c.6.5.9 1 .9 1.7v.9h6v-.9c0-.7.3-1.2.9-1.7A6.8 6.8 0 0 0 12 2.2z" fill="#ffd84a" stroke="#7a5600" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.6 19.3h4.8M10.4 21.5h3.2" fill="none" stroke="#7a5600" stroke-width="1.4" stroke-linecap="round"/><path d="M10.2 16.6v-3.4l-1.5-2.3M13.8 16.6v-3.4l1.5-2.3" fill="none" stroke="#7a5600" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></symbol><g id="white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g>
+<g id="white-rook" class="white rook" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt" /><path d="M34 14l-3 3H14l-3-3" /><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" /><path d="M11 14h23" fill="none" stroke-linejoin="miter" /></g>
+<g id="black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g></defs></svg>
+<script>
+const svgNS = "http://www.w3.org/2000/svg";
+const files = "abcdefgh";
+function draw(parent, name, attributes, label) {
+  const element = document.createElementNS(svgNS, name);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  if (label !== undefined) element.textContent = label;
+  parent.appendChild(element);
+  return element;
+}
+function centre(square) {
+  return [16 + 20 + 40 * files.indexOf(square[0]), 20 + (8 - Number(square[1])) * 40];
+}
+// Every arrow's tip ends on the centre of its target square. Another permitted move (secondary)
+// is drawn in two parts: its light line first, under the played move, then its head on top, light
+// with a white edge, so the played move's line cannot hide where the other move would go.
+function arrow(svg, move, side = "white", secondary = false, part = "all") {
+  const colour = side === "black" ? "#003088" : "#a85520";
+  const [x,y] = centre(move.slice(0,2));
+  const [endX,endY] = centre(move.slice(2));
+  const length = Math.hypot(endX-x,endY-y);
+  const dx = (endX-x)/length, dy = (endY-y)/length;
+  const baseX = endX-13*dx, baseY = endY-13*dy;
+  const head = `${endX},${endY} ${baseX-6.5*dy},${baseY+6.5*dx} ${baseX+6.5*dy},${baseY-6.5*dx}`;
+  if (part !== "head") {
+    const group = draw(svg,"g",{opacity:side === "black" ? 0.6 : secondary ? 0.38 : 0.85});
+    draw(group,"line",{x1:x+15*dx,y1:y+15*dy,x2:baseX,y2:baseY,stroke:colour,"stroke-width":3.6,"stroke-linecap":"round"});
+    if (!secondary) draw(group,"polygon",{points:head,fill:colour});
+  }
+  if (secondary && part !== "line") {
+    draw(svg,"polygon",{points:head,fill:"none",stroke:"#fff","stroke-width":2.2,"stroke-linejoin":"round",opacity:0.9});
+    draw(svg,"polygon",{points:head,fill:"#e2b48f"});
+  }
+}
+
+function words(value) { return value ? value.split(" ") : []; }
+function makeBoard(figure) {
+  const {pos, turn, corner, candidate, targets, locks, control, closed, moves, chosen, replies} = figure.dataset;
+  const [king, rook, black] = pos.split(" ");
+  const side = turn === "mate" ? "Checkmate" : turn === "black" ? "Black to move" : "White to move";
+  const description = [side, "White king " + king + " and rook " + rook + ", Black king " + black,
+    corner && "Rectangle from " + rook + " to " + corner,
+    candidate && "Dashed outline of the candidate rectangle from " + rook + " to " + candidate, targets && "King shrink targets " + targets,
+    locks && "Rook and king lock squares " + locks, moves && "White moves " + moves,
+    chosen && "White plays " + chosen, replies && "Black replies " + replies,
+    closed && "Closed squares " + closed].filter(Boolean).join(". ");
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("viewBox","0 -2 338 340");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label",description);
+  draw(svg,"title",{},description);
+  const between = (v,a,b) => (a<=v && v<=b) || (b<=v && v<=a);
+  for (let rank=1; rank<=8; rank++) {
+    for (let file=0; file<8; file++) {
+      const sq=files[file]+rank, x=16+40*file, y=(8-rank)*40;
+      const dark=(file+rank)%2===1;
+      const cage=corner && between(sq[0],rook[0],corner[0]) && between(sq[1],rook[1],corner[1]);
+      draw(svg,"rect",{x,y,width:40,height:40,fill:cage ? (dark?"#91b7ac":"#d6e7db") : (dark?"#bec0ac":"#f4ecd9")});
+      if (words(control).includes(sq) || (cage && (sq[0]===rook[0] || sq[1]===rook[1])))
+        draw(svg,"rect",{x,y,width:40,height:40,fill:"#e68f00","fill-opacity":0.45});
+      if (turn==="mate" && sq===black) draw(svg,"rect",{x,y,width:40,height:40,fill:"url(#mate-hatching)"});
+    }
+    draw(svg,"text",{x:7,y:(8-rank)*40+25,fill:"#36524f","font-size":13,"text-anchor":"middle"},rank);
+    draw(svg,"text",{x:36+40*(rank-1),y:334,fill:"#36524f","font-size":13,"text-anchor":"middle"},files[rank-1]);
+  }
+  if (candidate) {
+    const [rx,ry] = centre(rook);
+    const [cx,cy] = centre(candidate);
+    draw(svg,"rect",{x:Math.min(rx,cx)-18,y:Math.min(ry,cy)-18,
+      width:Math.abs(cx-rx)+36,height:Math.abs(cy-ry)+36,
+      fill:"none",stroke:"#465657","stroke-width":2.5,"stroke-dasharray":"7 4"});
+  }
+  for (const sq of words(closed)) {
+    const [x,y]=centre(sq);
+    draw(svg,"rect",{x:x-20,y:y-20,width:40,height:40,fill:"none",stroke:"#555","stroke-width":1.5});
+  }
+  const shrinkTargets = words(targets);
+  const kingSteps = square => Math.max(Math.abs(files.indexOf(square[0]) - files.indexOf(king[0])),
+                                        Math.abs(Number(square[1]) - Number(king[1])));
+  const nearest = Math.min(...shrinkTargets.map(kingSteps));
+  for (const square of shrinkTargets) {
+    const [cx,cy] = centre(square);
+    const ring = draw(svg,"circle",{cx,cy,r:17.5,fill:"none",stroke:"#15781b","stroke-opacity":0.6,"stroke-width":2.8});
+    if (kingSteps(square) > nearest) ring.setAttribute("stroke-dasharray","5 4");
+  }
+  for (const square of words(locks)) {
+    const [cx,cy] = centre(square);
+    draw(svg,"circle",{cx,cy,r:17.5,fill:"none",stroke:"#79577e","stroke-width":2.8});
+  }
+  for (const [piece,sq] of [["white-king",king],["white-rook",rook],["black-king",black]]) {
+    const [x,y]=centre(sq);
+    draw(svg,"use",{href:"#"+piece,transform:`translate(${x-20} ${y-20}) scale(${40/45})`});
+  }
+  const others = chosen ? words(moves).filter(m => m !== chosen) : [];
+  for (const m of others) arrow(svg,m,"white",true,"line");
+  for (const m of chosen ? [chosen] : words(moves)) arrow(svg,m);
+  for (const m of others) arrow(svg,m,"white",true,"head");
+  for (const m of words(replies)) arrow(svg,m,"black");
+  // A small letter in the upper right corner of each plum ring's square names its piece:
+  // the first ring is the rook's (R), the second our king's (K).
+  words(locks).forEach((square, i) => {
+    const [cx,cy] = centre(square);
+    draw(svg,"text",{x:cx+15.5,y:cy-10.5,fill:"#79577e",stroke:"#fff","stroke-width":2.4,"paint-order":"stroke",
+      "font-size":10,"font-weight":700,"text-anchor":"middle"},["R","K"][i]);
+  });
+  figure.insertBefore(svg, figure.querySelector("figcaption"));
+}
+document.querySelectorAll("figure[data-pos]").forEach(makeBoard);
+const openedForPrint = new Set();
+window.addEventListener("beforeprint", () => {
+  for (const section of document.querySelectorAll("details:not([open])")) {
+    openedForPrint.add(section);
+    section.open = true;
+  }
+});
+window.addEventListener("afterprint", () => {
+  for (const section of openedForPrint) section.open = false;
+  openedForPrint.clear();
+});
+</script></body></html>

@@ -1,5 +1,7 @@
 # KRK quarter-board: fixed rank or file play in phase three — 2026-11-11
 
+**Code removed, 2026-12-07.** The experiment's code and its command-line selector were removed from the controller; they are kept in [release 0.8.0](https://github.com/dlbbld/krk-and-kqk/tree/0.8.0).
+
 **Experiment, not adopted.** Daniel's proposal: in phase three the player
 decides for rank play or file play and from then on always uses one king
 shrink target instead of two:

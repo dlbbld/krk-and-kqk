@@ -10,7 +10,7 @@ recommend them and check them within the task's scope. Isolated experimental
 variants do not need prior agreement; label them clearly as experiments.
 If checking a proposal reveals
 unresolved cases requiring an additional playing rule or correction, prominently
-say **"Method correction proposed!!!!!!"**, explain a concrete failure and the
+say **"Method correction proposed!"**, explain a concrete failure and the
 proposed correction, and explicitly ask whether Daniel agrees to adopt it. Make
 that request prominent enough that he notices the proposed change and decision.
 Wait for his explicit agreement before changing the adopted instructions or
@@ -30,7 +30,8 @@ The publication gate in [publication-readiness.md](publication-readiness.md)
 applies to manuscripts, archival deposits, readiness announcements and releases
 presented as ready. Clearly labelled development releases follow
 [RELEASING.md](RELEASING.md) without it.
-Current status: **NOT READY FOR FURTHER PUBLICATION**.
+Current status: **RELEASE 1.0.0 READY FOR PUBLICATION** (candidate `4bb074e3`, Daniel's
+decision of 2026-12-08). Later versions are not certified.
 
 On 2026-10-29 Daniel removed practical tests by chess players and mandatory
 human practice as publication requirements. His final 2026-11-18 framing is:
@@ -53,8 +54,9 @@ finished method. Review the revised instructions again. Daniel permits removing
 superseded first-round results after replacement results have been received
 and recorded; no permanent historical collection is required. Preserve current
 decisions, unresolved work and necessary current evidence, and update affected
-references. No deletion is requested now. Follow the iterative-review policy
-in [PROJECT_DNA.md](PROJECT_DNA.md) and
+references. On 2026-12-04 he had the rounds older than the immediately
+preceding one removed. Follow the iterative-review policy
+in the [project decision log](decisions/development/project-decisions.md) and
 [publication-readiness.md](publication-readiness.md).
 
 For both independent AI reviews, first assess and derive the written method

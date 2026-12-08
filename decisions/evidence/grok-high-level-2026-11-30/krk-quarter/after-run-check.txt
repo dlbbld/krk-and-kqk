@@ -1,0 +1,10 @@
+after-run cleanup: 2026-11-30T12:31:41Z
+frozen workspace equals the live workspace (all files except target/ and __pycache__, by SHA-256): 72 files
+packet inputs changed in the frozen workspace: none
+reviewer temp entries archived to grok-after-run-archive/reviewer-tmp.tgz: 13 (list in reviewer-tmp-list.txt)
+Grok sessions, memtrace and logs archived to grok-after-run-archive/grok-state.tgz
+removed: reviewer workspace, Grok session files and memtrace, reviewer temp files; Grok log emptied
+grok memory clear (--all): Nothing to clear: no memory files found. 
+files under /Users/reviewer/high-level: 0
+grok sessions dir: ls: /Users/reviewer/.grok/sessions: No such file or directory 
+reviewer files in /tmp, /var/tmp and own temp: 2

@@ -1,4 +1,5 @@
-//! Six methods with independent playing rules, including the Knight Push development copy.
+//! Three methods with independent playing rules: KRK half-board, KRK quarter-board
+//! and KQK Knight Follow.
 //! Methods are grouped by piece set under `krk` and `kqk`.
 //! `board` contains material-neutral primitives, `core`
 //! contains KRK legality, and `kqk::position` contains KQK legality. Executable
@@ -11,7 +12,7 @@ pub mod kqk;
 pub mod krk;
 
 /// Runtime source files in the fixed order used for the implementation identity.
-pub const SOURCE_FILES: [&str; 22] = [
+pub const SOURCE_FILES: [&str; 15] = [
     "src/lib.rs",
     "src/board.rs",
     "src/core.rs",
@@ -26,19 +27,12 @@ pub const SOURCE_FILES: [&str; 22] = [
     "src/bin/krk_daniel.rs",
     "src/bin/krk_multi.rs",
     "src/bin/kqk_daniel.rs",
-    "src/krk/half_one_strip.rs",
-    "src/bin/krk_one_strip_experiment.rs",
-    "src/kqk/half.rs",
     "src/kqk/geometry.rs",
-    "src/kqk/quarter.rs",
-    "src/kqk/knight_push.rs",
-    "src/kqk/knight_push/geometry.rs",
-    "src/kqk/knight_push/position.rs",
 ];
 
 /// FNV-1a over the complete implementation, with checkout line endings normalised.
 pub fn build_id() -> String {
-    const SOURCES: [&str; 22] = [
+    const SOURCES: [&str; 15] = [
         include_str!("lib.rs"),
         include_str!("board.rs"),
         include_str!("core.rs"),
@@ -53,14 +47,7 @@ pub fn build_id() -> String {
         include_str!("bin/krk_daniel.rs"),
         include_str!("bin/krk_multi.rs"),
         include_str!("bin/kqk_daniel.rs"),
-        include_str!("krk/half_one_strip.rs"),
-        include_str!("bin/krk_one_strip_experiment.rs"),
-        include_str!("kqk/half.rs"),
         include_str!("kqk/geometry.rs"),
-        include_str!("kqk/quarter.rs"),
-        include_str!("kqk/knight_push.rs"),
-        include_str!("kqk/knight_push/geometry.rs"),
-        include_str!("kqk/knight_push/position.rs"),
     ];
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for source in SOURCES {

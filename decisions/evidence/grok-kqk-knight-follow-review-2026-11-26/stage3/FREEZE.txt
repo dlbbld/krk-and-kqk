@@ -1,0 +1,6 @@
+frozen: 2026-11-26T13:52:37Z
+reviewer: grok grok-4.7 effort high
+session: c5ae5c30-4df6-45cd-b8e8-60cd97c1a8ad
+prompt: Your first two stages are complete. Read 03-compare.md in this folder and follow it.
+other inputs: none
+excluded: Rust target/ build directories

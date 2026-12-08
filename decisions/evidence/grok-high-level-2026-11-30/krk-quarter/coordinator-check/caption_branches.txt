@@ -1,0 +1,10 @@
+krk-quarter-illustrated-b3.pgn	5.Kc3	4.F4 branch 1	straight	lock c7	8/8/8/k7/8/1R6/2K5/8
+krk-quarter-illustrated-b3.pgn	6.Kc4	4.F4 branch 1	straight	lock c7	8/8/8/8/k7/1RK5/8/8
+krk-quarter-illustrated-b3.pgn	9.Kc5	4.F4 branch 1	straight	lock c7	8/k7/8/1R6/2K5/8/8/8
+krk-quarter-illustrated-b3.pgn	10.Kc6	4.F4 branch 1	straight	lock c7	8/8/k7/1RK5/8/8/8/8
+krk-quarter-illustrated-b4.pgn	3.Kd2	4.R4 branch 3	straight	lock b3	8/8/8/8/8/8/2R5/1k1K4
+krk-quarter-illustrated-b4.pgn	4.Kc3	4.R4 branch 2	diagonal	lock b3	8/8/8/8/8/8/2RK4/k7
+krk-quarter-illustrated-file.pgn	12.Kc5	4.F4 branch 1	straight	lock c7	8/k7/8/1R6/2K5/8/8/8
+krk-quarter-illustrated-file.pgn	13.Kc6	4.F4 branch 1	straight	lock c7	8/8/k7/1RK5/8/8/8/8
+krk-quarter-illustrated-rank.pgn	14.Ke3	4.R4 branch 1	straight	lock g3	8/8/8/8/8/3K4/4R3/6k1
+krk-quarter-illustrated-rank.pgn	15.Kf3	4.R4 branch 1	straight	lock g3	8/8/8/8/8/4K3/4R3/5k2

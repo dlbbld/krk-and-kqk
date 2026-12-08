@@ -1,7 +1,10 @@
 # Project instructions for AI assistants
 
-Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It records
-Daniel's standing decisions about the methods, their presentation and publication.
+Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It
+summarises Daniel's standing decisions about the methods, their presentation
+and publication. The dated decisions themselves are in the
+[project decision log](decisions/development/project-decisions.md); consult
+the entries for the area you work in.
 
 ## Take initiative; get agreement before adopting additional method changes
 
@@ -15,7 +18,7 @@ is needed to investigate or test an isolated experimental variant. Clearly
 distinguish experiments and recommendations from the adopted method.
 
 If checking his proposal reveals unresolved cases or a need for an additional
-playing instruction, prominently say **"Method correction proposed!!!!!!"**.
+playing instruction, prominently say **"Method correction proposed!"**.
 Explain the failure with a concrete example, the proposed correction and the
 rules it would affect. Explicitly and prominently ask whether he agrees to
 adopt it, so the decision cannot be missed, then wait for his explicit agreement
@@ -39,7 +42,8 @@ explicit request for that action and follows the applicable policy below.
 
 ## Publication gate
 
-The project is **NOT READY FOR FURTHER PUBLICATION**. Before preparing or carrying
+The status is **RELEASE 1.0.0 READY FOR PUBLICATION**: Daniel's readiness decision of 2026-12-08
+covers candidate `4bb074e3` only, and later versions are not certified. Before preparing or carrying
 out a release presented as ready, public manuscript submission, archival deposit
 or publication-readiness announcement, read:
 
@@ -82,8 +86,9 @@ The initial AI review round is diagnostic, not final confirmation. Review the
 revised instructions in a further round. After replacement results are received
 and recorded, Daniel permits removing superseded first-round results rather
 than keeping a historical collection. Preserve information still needed for
-the current candidate and update affected references. No deletion is requested
-now. See the iterative-review policy in [PROJECT_DNA.md](PROJECT_DNA.md) and
+the current candidate and update affected references. On 2026-12-04 he had the
+rounds older than the immediately preceding one removed. See the iterative-review policy in the
+[project decision log](decisions/development/project-decisions.md) and
 [Publication readiness](publication-readiness.md).
 
 Development branches, development pull requests, reviews and draft documents may
@@ -95,8 +100,9 @@ version tag and GitHub release, not yet cleared for scientific publication.
 Describe the methods and the scope of their computational verification. Prepare
 one only when Daniel asks for it. They follow [RELEASING.md](RELEASING.md) and need its
 technical verification, not the readiness evidence. They must not create an
-archival deposit, and they do not pass the gate. [PROJECT_DNA.md](PROJECT_DNA.md)
-records the decision and what follows from it.
+archival deposit, and they do not pass the gate. The
+[project decision log](decisions/development/project-decisions.md) records the
+decision and what follows from it.
 
 Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.
@@ -120,7 +126,8 @@ pushed. Do not end at a launched background stage or wait for Daniel to ask
 for the next checkpoint. Investigate stalls, preserve partial artifacts/logs,
 and nudge or resume the isolated context when needed. Keep all isolation and
 verification gates. See [the review procedure](docs/instruction-litmus-test.md)
-and the 2026-11-18 standing decision in [PROJECT_DNA.md](PROJECT_DNA.md).
+and the 2026-11-18 standing decision in the
+[project decision log](decisions/development/project-decisions.md).
 
 `review-process/` is the correspondence between two assistants, and **nothing
 outside it may depend on a file inside it**. The reviewer writes this round's
@@ -147,7 +154,8 @@ Anything that must outlive the round is extracted **before the round is closed**
 - rules into the method documents under `docs/methods/`;
 - open work into [TASKS.md](TASKS.md), stated in full rather than as a link into
   the exchange folder;
-- standing decisions into [PROJECT_DNA.md](PROJECT_DNA.md);
+- standing decisions into [PROJECT_DNA.md](PROJECT_DNA.md), with their detailed
+  rationale in the [project decision log](decisions/development/project-decisions.md);
 - measured evidence into a record under `decisions/`, with its data under
   `decisions/evidence/` and its checker under `tools/checks/`.
 

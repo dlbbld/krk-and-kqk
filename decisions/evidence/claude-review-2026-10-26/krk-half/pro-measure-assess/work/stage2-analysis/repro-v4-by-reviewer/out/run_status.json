@@ -1,7 +1,0 @@
-{
- "command": "/usr/bin/python3 harness/krk_harness.py full --out /work/stage2-analysis/repro-v4-by-reviewer/out",
- "started": "2026-10-26T05:17:19Z",
- "ended": "2026-10-26T05:18:17Z",
- "exit_status": 0,
- "complete": true
-}

@@ -1,0 +1,10 @@
+manifest ok: KQK knight follow dd962a8 c2ae5cb5aed561e8
+0fc69fefcbaac53785bacd7c104896f6a591e5e378a8701059671cd37d915c0f  /Users/reviewer/gate-2026-11-26/grok/kqk-knight-follow/prompt.md
+0348b3252e395c003f20e20c2711f47d8d7652415f76bcec24d640c10a79e77b  /Users/reviewer/gate-2026-11-26/grok/kqk-knight-follow/instructions.md
+frozen grok kqk-knight-follow stage1:       58 files
+kqk-knight-follow stage1 frozen
+frozen grok kqk-knight-follow stage2:      123 files
+kqk-knight-follow stage2 frozen
+frozen grok kqk-knight-follow stage3:      215 files
+kqk-knight-follow stage3 frozen
+grok knight follow stages complete; workspace kept until reviewed

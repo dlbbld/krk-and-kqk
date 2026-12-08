@@ -1,4 +1,4 @@
-[Event "Half-board: 0.1 stalemate prevention, kings sharing a file"]
+[Event "Half-board: 0.1 rare corner start, kings sharing a file"]
 [Site "Illustrated companion; selected permitted choices"]
 [Date "2026.11.12"]
 [White "KRK half-board method"]
@@ -8,15 +8,15 @@
 [SetUp "1"]
 [FEN "8/8/1R6/8/8/K7/8/k7 w - - 0 1"]
 [StartingAxis "not chosen"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
 [WhiteMoveCount "3"]
 [RulesCovered "0.1(1) 0.1(2) 0.1(3)"]
 
 1. Rc6
-{ [%rule 0.1(1)] [%phase 0] The kings share the a-file. Rb2 would be stalemate. The first move of the manoeuvre takes the rook along its rank one square further from the kings' file. Black has one reply. }
+{ [%rule 0.1(1)] [%phase 0] The kings share the a-file. The kings are on file a, so the first move of the manoeuvre takes the rook to file c. Black has one reply. }
 1... Kb1 2. Rc7
 { [%rule 0.1(2)] [%phase 0] The second move takes the rook one square along its file farther from Black's king's rank: Rc7. Black has one reply, back into the corner. }
 2... Ka1 3. Rc1#
-{ [%rule 0.1(3)] [%phase 0] The third move takes the rook along its file onto Black's rank: mate. }
+{ [%rule 0.1(3)] [%phase 0] The third move takes the rook onto Black's rank: mate. }
 1-0

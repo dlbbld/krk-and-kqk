@@ -1,0 +1,113 @@
+candidate 4bb074e3dd86566a24288e73981113f91c2a4140
+started 2026-12-08T15:57:21Z
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+Python 3.12.8
+python-chess 1.11.1
+pytest 9.2.0
+macOS 26.6.2 arm64
+=== 00-cargo-build: cargo build --release --bins
+exit 0 after 6 s
+=== 01-cargo-test: cargo test --all-targets
+exit 0 after 16 s
+=== 02-evidence-harness: python3 tests/evidence_harness.py
+exit 0 after 304 s
+=== 03-fmt: cargo fmt --all -- --check
+exit 0 after 0 s
+=== 04-clippy: cargo clippy --all-targets -- -D warnings
+exit 0 after 1 s
+=== 05-doc-gates: python3 tools/doc_gates.py
+exit 0 after 1 s
+=== 06-pytest: python3 -m pytest -q tests
+exit 0 after 22 s
+=== 07-audit-krk-half: ./target/release/krk_daniel --half audit
+exit 0 after 0 s
+=== 08-audit-krk-half-optimized: ./target/release/krk_daniel --half-optimized audit
+exit 0 after 0 s
+=== 09-audit-krk-quarter: ./target/release/krk_daniel --quarter audit
+exit 0 after 0 s
+=== 10-audit-kqk-knight-follow: ./target/release/kqk_daniel --knight-follow audit
+exit 0 after 1 s
+=== 11-live-checks: python3 tools/live_checks.py
+exit 0 after 390 s
+=== 12-build-id: ./target/release/krk_daniel build-id
+exit 0 after 0 s
+=== 13-method-surface: python3 tools/checks/method_surface_check.py --binary-dir target/release
+exit 0 after 0 s
+=== 14-glossary: python3 tools/glossary_gate.py
+exit 0 after 0 s
+git status after the runs:
+finished 2026-12-08T16:09:46Z
+ALL-DONE
+candidate 4bb074e3dd86566a24288e73981113f91c2a4140
+Lean checks, started 2026-12-08T15:57:33Z
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== 15-lean-build: lake build
+exit 0 after 49 s
+=== 16-lean-dumps: lake build Dump KnightFollowDump QuarterDump
+exit 0 after 77 s
+=== 17-compare-krk-half-labels: python3 compare_with_graph.py half-graph.txt table.bin edges.txt
+exit 0 after 11 s
+=== 18-compare-krk-half: python3 compare_reachable.py half-graph.txt table.bin edges.txt
+exit 0 after 7 s
+=== 19-compare-kqk-knight-follow: python3 compare_reachable.py kf-graph.txt kf-table.bin kf-edges.txt
+exit 0 after 12 s
+=== 20-compare-krk-quarter: python3 compare_reachable.py quarter-graph.txt quarter-table.bin quarter-edges.txt
+exit 0 after 13 s
+Lean checks finished 2026-12-08T16:00:22Z
+LEAN-DONE
+candidate 4bb074e3dd86566a24288e73981113f91c2a4140
+=== 21-instruction-hashes
+krk-half faa5a4dbcffbc6c11c1e66d1d3b4a99a0a559da42f052f1986d416131c0aa46b
+krk-quarter c16562f50f61695f334b2485b70c1b19ebe65cd4ac9c7335706edb38f8193efd
+kqk-knight-follow 8759a97d727cdb644a9d93b1ce11310393b0370cdc216a91cae72a135b809a12
+=== 22-sync-half-book: python3 tools/sync_method_book.py --check
+exit 0 after 0 s
+=== 23-sync-quarter-book: python3 tools/sync_quarter_book.py --check
+exit 0 after 0 s
+=== 24-half-book: python3 tools/checks/krk_half_method_book_html_check.py docs/methods/book/krk-half-board-method-book.html half-graph.txt
+exit 0 after 3 s
+=== 25-quarter-book: python3 tools/checks/krk_quarter_book_html_check.py docs/methods/book/krk-quarter-board-method-book.html quarter-graph.txt
+exit 0 after 3 s
+=== 26-knight-follow-book: python3 tools/checks/kqk_knight_follow_book_html_check.py docs/methods/book/kqk-knight-follow-method-book.html kf-graph.txt
+exit 0 after 12 s
+=== 27-half-examples: python3 tools/krk_pgn.py --half-board-examples --check
+exit 0 after 2 s
+=== 28-half-explanation-games: python3 tools/krk_half_explanation_games.py --check
+exit 0 after 0 s
+=== 29-paper-appendices: python3 paper/tools/instructions_to_tex.py
+krk-half: faa5a4dbcffbc6c11c1e66d1d3b4a99a0a559da42f052f1986d416131c0aa46b
+krk-quarter: c16562f50f61695f334b2485b70c1b19ebe65cd4ac9c7335706edb38f8193efd
+kqk-knight-follow: 8759a97d727cdb644a9d93b1ce11310393b0370cdc216a91cae72a135b809a12
+git status of paper/generated after regeneration: []
+=== 30-graph-hashes (raw SHA-256 of the exported graphs, LF)
+5b9cd238a85a0990991f8172d41c7f261ef38d41381bf86dc284af2941ae8b5e  half-graph.txt
+14aac70260e2f19a93371a804de4ad0743fc70bbf6e35c5d429fe16f2384b0ae  quarter-graph.txt
+844d0bc7c6503517889d04f03d94001ef714d7b8e6f2c3049a0f0318a0b88de2  kf-graph.txt
+=== 31-book-bookmarks: python3 tools/fix_method_book_bookmarks.py --check (three book PDFs)
+exit 0 after 0 s
+git status after the runs:
+DOCS-DONE
+candidate 4bb074e3dd86566a24288e73981113f91c2a4140
+=== 32-paper-figure-sources: python3 paper/tools/make_figures.py --output <scratch> --channel chrome; compare the 15 SVG sources
+exit 0 after 3 s; identical 15 of 15; different: []
+=== 33-paper-tectonic: tectonic paper.tex (copy of the tracked sources); page text against the committed paper/paper.pdf
+exit 0 after 2 s; 33 pages; page text identical to the committed PDF: True
+=== 34-arxiv-zip-build: ZIP of the 20 arXiv inputs, extracted to an empty directory; pdflatex, bibtex, pdflatex, pdflatex
+after 1 s; 20 files; ZIP 245389 bytes, SHA-256 28d03c89621d7a742a7739ff2f31f49f4351936391790814ae20d92106c8dd22; pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026); 33 pages; undefined: 0; overfull: 0; underfull: 1; BibTeX warnings: 0; bibliography entries: 24
+=== 35-paper-pdf-facts
+reading copy (committed paper/paper.pdf): SHA-256 9adaf41c8d43408bf4615b793d9eccf668d845dc1ab721f1e757c113d057974f; 33 pages; 26 bookmarks; 85 internal links, 54 external, 0 unresolved
+arXiv build: SHA-256 472beff3cfea8fce906d699424e667e03dae9dce59b5afff7840146e218873e7; 33 pages; 26 bookmarks; 87 internal links, 53 external, 0 unresolved
+Table 3 prints dfb8de021c2f3b69 on p. [12]; 443117dacc17f82e on p. [11]
+links from p. 23 to p. 26 (rare corner start mate; heading on p. 26: True): 2, destinations ['section*.19']
+trap-mate links (page, link text, target page, destination): [(19, 'trap mate in rank', 20, 'section*.14'), (20, 'trap mate in file', 20, 'section*.15')]; headings on p. 20: True and True
+page-text digest of the reading copy (pdftotext -layout, pdftotext version 26.07.0): 12455a7647a1703dbd3010d4df1b2bdf7a57123dcfaf8560c58964e70f14e0e1
+characters without spaces and hyphens: reading copy 71255, arXiv build 71256; differing code points: U+FE04 x1
+=== 36-book-pdf-facts
+krk-half-board: SHA-256 56cf5f6ebcc59a4b31ee88e1050fc961b870646a64acc20abd547dd0ba75da1d; 86 pages; 129 bookmarks; 554 internal links, 8 external, 0 unresolved; edition line on p. 1: True; cover copyright line on p. 1: True; complete PGNs in the HTML: 6, found whole in the PDF text: 6
+krk-quarter-board: SHA-256 83db96615083ccbfe711ed66b7d30acc06bb95fa2a26566b1fed9d7cdf5184e9; 72 pages; 121 bookmarks; 600 internal links, 9 external, 0 unresolved; edition line on p. 1: True; cover copyright line on p. 1: True; complete PGNs in the HTML: 3, found whole in the PDF text: 3
+kqk-knight-follow: SHA-256 844f6d766e6c49676d629a7db711274cf485fe910ccbc6ec857fa384354c1b66; 54 pages; 82 bookmarks; 391 internal links, 8 external, 0 unresolved; edition line on p. 1: True; cover copyright line on p. 1: True; complete PGNs in the HTML: 2, found whole in the PDF text: 2
+internal links in the three books together: 1545; complete PGNs: 11
+git status after the runs:
+
+PDF-DONE

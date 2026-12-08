@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "read_url(*)",
+      "execute_url(*)",
+      "read_file(/Users/reviewer/round2/grok)",
+      "read_file(/Users/reviewer/.grok)"
+    ]
+  }
+}

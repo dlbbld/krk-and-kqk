@@ -25,8 +25,8 @@ including its starting domain and reading guidance, not merely rule headings.
 | KRK half-board | [Grok](grok-krk-half-review-2026-11-18.md) | `737b6eb8` | Identical |
 | KRK quarter-board | [Gemini](gemini-krk-quarter-review-2026-11-18.md) | `c9922e39` | Identical |
 | KRK quarter-board | [Grok](grok-krk-quarter-review-2026-11-18.md) | `f3520fc3` | Exit-state definition only |
-| KQK Knight Follow | [Gemini](gemini-kqk-knight-follow-review-2026-11-18.md) | `db07505a` | Identical |
-| KQK Knight Follow | [Grok](grok-kqk-knight-follow-review-2026-11-18.md) | `063a1e81` | Exit-state definition only |
+| KQK Knight Follow | Gemini (`gemini-kqk-knight-follow-review-2026-11-18.md`, removed on 2026-12-04) | `db07505a` | Identical |
+| KQK Knight Follow | Grok (`grok-kqk-knight-follow-review-2026-11-18.md`, removed on 2026-12-04) | `063a1e81` | Exit-state definition only |
 
 The earlier definition described the exit position only after Black's reply.
 Commit `c9922e39` adds the immediate exit after White's prescribed checkmate.

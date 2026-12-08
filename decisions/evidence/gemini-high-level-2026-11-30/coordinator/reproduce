@@ -1,0 +1,18 @@
+set -euo pipefail
+base=/var/tmp/gemini-high-level-d3de1c19-nov30
+co="$base/coordinator"
+k=$1
+case "$k" in
+ krk-half) program=krk_measure; std=-std=gnu++17;;
+ krk-quarter) program=krk_measure; std=-std=c++20;;
+ kqk-knight-follow) program=kqk_exhaustive; std=-std=c++17;;
+ *) exit 2;;
+esac
+frozen="$co/frozen/$k/work"
+replica="$base/replay-$k"
+test ! -e "$replica"
+install -d -m 0700 -o kqkreview -g kqkreview "$replica"
+install -m 0444 "$frozen/$program.cpp" "$replica/$program.cpp"
+runuser -u kqkreview -- "$base/offline-replay" "$k" "$replica" /bin/bash -c 'set -eu; ulimit -v 1100000; g++ -O3 "$2" "$1.cpp" -o program; ./program' _ "$program" "$std" >"$co/$k-offline.log" 2>&1
+for n in per-start.tsv reached.tsv; do cmp "$replica/$n" "$frozen/$n"; done
+(cd "$replica"; sha256sum "$program.cpp" per-start.tsv reached.tsv) >"$co/$k-offline.sha256"

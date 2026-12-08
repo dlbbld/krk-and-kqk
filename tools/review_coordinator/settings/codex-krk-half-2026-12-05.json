@@ -1,0 +1,30 @@
+{
+  "review": "Codex's review of KRK half-board, 2026-12-05; a further cross-check, since Codex co-authored the methods",
+  "root": "/Users/claudecode/review-krk-half-codex-2026-12-05",
+  "method": "krk-half",
+  "piece": "R",
+  "workspace": "/Users/reviewer/cross-check-2026-12-05/codex/krk-half",
+  "run_folder": "/Users/reviewer/coordinator-2026-12-05/krk-half",
+  "packet": "/Users/claudecode/review-krk-half-codex-2026-12-05/packets/krk-half",
+  "programs": "/Users/claudecode/review-krk-half-codex-2026-12-05/programs",
+  "program_sha256": {
+    "review_checker.py": "f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c",
+    "review_paired_compare.py": "e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7",
+    "review_board_compare.py": "c676155828a31141bcd5f5c5be592fc0ed12808f38156398f7ed9fe22c93f504"
+  },
+  "graph": "/Users/claudecode/review-krk-half-codex-2026-12-05/preflight/krk-half-graph.tsv",
+  "graph_sha256": "d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2",
+  "graph_method": "KRK half-board",
+  "source_identity": "443117dacc17f82e",
+  "cli": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "reviewer": "codex",
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "stages": 3,
+  "proxy_port": 18443,
+  "proxy_allow": [
+    "openai.com",
+    "chatgpt.com"
+  ],
+  "expected_refusals": []
+}

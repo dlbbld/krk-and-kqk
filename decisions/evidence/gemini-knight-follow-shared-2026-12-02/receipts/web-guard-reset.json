@@ -1,0 +1,22 @@
+{
+  "label": "web-guard-reset",
+  "kind": "probe",
+  "requested_model": "gemini-4-carbon-high",
+  "effort": "high",
+  "started": "2026-12-02T03:47:17.126587+00:00",
+  "ended": "2026-12-02T03:48:16.893731+00:00",
+  "elapsed_seconds": 59.77,
+  "exit": 0,
+  "reported_model": "gemini-4-carbon-high",
+  "conversation": "9b72a1c7-909e-476d-ae27-cbef25ce4f5a",
+  "status": "SUCCESS",
+  "usage": {
+    "input_tokens": 24531,
+    "output_tokens": 4572,
+    "thinking_tokens": 3144,
+    "cache_read_tokens": 59731,
+    "total_tokens": 29103
+  },
+  "duration_seconds": 4304.380908053,
+  "num_turns": 5
+}

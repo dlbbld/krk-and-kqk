@@ -1,0 +1,17 @@
+{
+  "closed": "2026-12-02T07:38:00Z",
+  "reason": "partial, by the coordinator's decision: rehearsal of a stage without its assessment",
+  "cli state archived": [
+    ".grok/logs"
+  ],
+  "cli state files": 1,
+  "temp entries archived and removed": [],
+  "temp files": 0,
+  "removed": [
+    "/Users/reviewer/rehearsal-2026-12-02/no-assessment/grok/krk-quarter",
+    "/Users/reviewer/rehearsal-2026-12-02/no-assessment/coordinator/krk-quarter",
+    "/Users/reviewer/.grok/sessions",
+    "/Users/reviewer/.grok/memtrace"
+  ],
+  "proxy stopped": 49118
+}

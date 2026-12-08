@@ -1,0 +1,81 @@
+{
+  "program": "tools/review_paired_compare.py",
+  "program_sha256": "4e7346a0718af7d38c11cd051a7c6fd8a849c9f125393e77193775c0e1db7a8b",
+  "selector": "decisions/evidence/shared-review-checker-2026-12-01/adapters/grok_krk_quarter.py",
+  "selector_sha256": "d64e02d42e028599f831198c3a82095dc33ff172be7a87824255fa62b3ae7977",
+  "graph": {
+    "source": "aea0023ce999e372",
+    "method": "KRK quarter-board",
+    "nodes": 176672
+  },
+  "compared": {
+    "starts paired": 175168,
+    "White move sets compared": 176672,
+    "shared moves compared for rule number": 509496,
+    "shared moves compared for manoeuvre step": 509496,
+    "Black reply sets compared": 509496,
+    "successors paired": 2611264,
+    "moves with several continuations under one rule": 0
+  },
+  "paired states": 176672,
+  "author nodes paired": 176672,
+  "author nodes not reached by pairing": 0,
+  "selector states paired": 176672,
+  "differences": {
+    "expected starts missing from the graph": 0,
+    "starts of the graph that are not expected": 0,
+    "selector reports a gap": 0,
+    "selector result that cannot be read": 0,
+    "White move sets that differ": 0,
+    "rule numbers that differ on a shared move": 0,
+    "continuations of one move under one rule that differ": 0,
+    "manoeuvre steps that differ": 432,
+    "Black reply sets or game endings that differ": 0,
+    "game ends where the selector expects a reply": 0,
+    "selector states mate where the game continues": 0,
+    "reply without a successor": 0
+  },
+  "examples": {
+    "manoeuvre steps that differ": [
+      {
+        "board": "4RK1k/8/8/8/8/8/8/8 w - - 0 1",
+        "author memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false, quick_from_b1: false })",
+        "selector memory": "(2, 0)",
+        "detail": "e8e6 2.1: author step 1 | selector step None"
+      },
+      {
+        "board": "3R1K1k/8/8/8/8/8/8/8 w - - 0 1",
+        "author memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false, quick_from_b1: false })",
+        "selector memory": "(1, 0)",
+        "detail": "d8d6 1.1: author step 1 | selector step None"
+      },
+      {
+        "board": "2R2K1k/8/8/8/8/8/8/8 w - - 0 1",
+        "author memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false, quick_from_b1: false })",
+        "selector memory": "(1, 0)",
+        "detail": "c8c6 1.1: author step 1 | selector step None"
+      },
+      {
+        "board": "1R3K1k/8/8/8/8/8/8/8 w - - 0 1",
+        "author memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false, quick_from_b1: false })",
+        "selector memory": "(1, 0)",
+        "detail": "b8b6 1.1: author step 1 | selector step None"
+      },
+      {
+        "board": "R4K1k/8/8/8/8/8/8/8 w - - 0 1",
+        "author memory": "Quarter(Play { quick_task: false, quick_remaining: 0, r2_rook_pending: false, finish_pending: false, quick_from_b1: false })",
+        "selector memory": "(1, 0)",
+        "detail": "a8a6 1.1: author step 1 | selector step None"
+      }
+    ]
+  },
+  "established": {
+    "no difference on any paired state": false,
+    "at least one start paired": true,
+    "every node of the author graph paired": true,
+    "starts of the graph equal the expected starts": true,
+    "expected starts": 175168
+  },
+  "complete equivalence on every paired state": false,
+  "seconds": 75.1
+}

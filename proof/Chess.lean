@@ -1,4 +1,4 @@
-/-! Chess rules for king and rook against king (experiment, not project evidence).
+/-! Chess rules for king and rook against king.
 
 Squares are numbers 0..63: file + 8 * rank, with file 0 = a and rank 0 = rank 1.
 White has king and rook; Black has only the king.

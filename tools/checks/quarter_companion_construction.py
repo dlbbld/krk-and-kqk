@@ -54,7 +54,7 @@ def main():
         assert len(white) == 18
         labels = [rule(n) for n in white]
         assert labels[:3] == ['1.3', '2.3', '2.2']
-        assert {'3.1', '3.2', '3.2(2)', '3.3', '3.4'} <= set(labels)
+        assert {'3.1', '3.2(1)', '3.2(2)', '3.3', '3.4'} <= set(labels)
         assert {f'4.{axis}{n}' for n in range(1, 5)} <= set(labels)
         board = game.board()
         assert board.is_valid() and board.turn and board.halfmove_clock == 0
@@ -65,7 +65,8 @@ def main():
         assert initial and initial[0] == 24
         shrink = white[4]
         before, after = shrink.parent.board(), shrink.board()
-        assert rule(white[3]) == '3.3' and rule(shrink) == '3.1'
+        # Move 4 is the king waiting move, rule 3.4 since 2026-11-29.
+        assert rule(white[3]) == '3.4' and rule(shrink) == '3.1'
         assert cage(before) == initial and cage(after) == (20, initial[1])
         assert before.king(chess.WHITE) == after.king(chess.WHITE)
         for node in nodes:

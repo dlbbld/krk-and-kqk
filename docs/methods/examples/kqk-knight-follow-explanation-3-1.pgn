@@ -1,0 +1,12 @@
+[Event "KQK Knight Follow: example of 3.1"]
+[Site "Method explanation; rule example"]
+[Date "2026.12.02"]
+[Round "?"]
+[White "?"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "2Q5/8/8/8/3K4/8/1k6/8 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "4"]
+
+1. Qc4 { [%rule 2.1] Move to knight distance. } 1... Ka1 2. Qb4 { [%rule 3.1] Corner finish. } 2... Ka2 3. Kc3 { [%rule 4.4] Approach diagonally. } 3... Ka1 4. Qb2# { [%rule 4.1] Mate. } 1-0

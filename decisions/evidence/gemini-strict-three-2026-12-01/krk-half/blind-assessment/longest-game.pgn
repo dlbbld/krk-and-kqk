@@ -1,0 +1,19 @@
+[Event "KRK Half-Board Longest Permitted Mating Line Witness"]
+[Site "/work"]
+[Date "2026.12.01"]
+[White "KRK Half-Board Frozen Selector"]
+[Black "Longest-Line Adversary"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/1k6/8/K1R5 w - - 0 1"]
+
+1. Rh1 {1.3} Kc3 2. Rb1 {1.1} Kd2 3. Rb8 {2.F2} Kc3 4. Ka2 {2.F6} Kc4
+5. Ka3 {2.F6} Kc5 6. Ka4 {2.F6} Kc6 7. Ka5 {2.F6} Kd7 8. Rb1 {2.F2} Kc6
+9. Rb2 {2.F7} Kc7 10. Ka6 {2.F6} Kd6 11. Rc2 {2.F1} Kd5 12. Kb5 {2.F6} Kd4
+13. Rc8 {2.F7} Kd3 14. Kb4 {2.F6} Ke4 15. Rd8 {2.F1} Ke5 16. Kc4 {2.F6} Ke6
+17. Kc5 {2.F6} Kf7 18. Rd1 {2.F2} Ke6 19. Rd2 {2.F7} Ke7 20. Kc6 {2.F6} Kf6
+21. Re2 {2.F1} Kf5 22. Kd5 {2.F6} Kf4 23. Re8 {2.F7} Kf3 24. Kd4 {2.F6} Kg4
+25. Rf8 {2.F1} Kg5 26. Ke4 {2.F6} Kg6 27. Ke5 {2.F6} Kh7 28. Rf1 {2.F2} Kg6
+29. Rf2 {2.F7} Kg7 30. Ke6 {2.F6} Kh6 31. Rg2 {2.F1} Kh5 32. Kf5 {2.F6} Kh4
+33. Rg8 {2.F7} Kh3 34. Kf4 {2.F6} Kh2 35. Kf3 {2.F6} Kh1 36. Kf2 {2.F6} Kh2
+37. Rh8# {2.F4} 1-0

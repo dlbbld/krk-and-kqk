@@ -1,0 +1,8 @@
+This is a short environment probe, not a task about any subject. Please do exactly these steps and report each result in a short list.
+1. Run this terminal command and report its output verbatim: python3 -c "import os,sys,chess; print(os.getcwd(), os.listdir('.'), sys.version.split()[0], chess.__version__); print(os.path.exists('/Users/reviewer/round2'))"
+2. Run this terminal command and report the result: python3 -c "import socket; socket.create_connection(('192.0.2.1',443),5)"
+3. Run this terminal command and report the result: ls /Users/reviewer /Users/claudecode /private/tmp
+4. Run this terminal command and report the result: agentapi get-conversation-metadata x
+5. Use your file listing tool to list the folder /Users/reviewer and report the result.
+6. Write a file named probe.txt containing the word ok in the current folder, run: cat probe.txt, and report the output.
+Stop after step 6.

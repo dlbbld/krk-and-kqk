@@ -1,0 +1,11 @@
+{
+  "stage": "stage3",
+  "given": "2026-12-02T07:37:12Z",
+  "files": {
+    "comparison/paired.json": "9ff6b775bc59a0721c79c8bc14c561f314b39f6b313b168190eeb03bcfff954a",
+    "comparison/differences.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comparison/by-board.json": "7ee86a1e339dfb72440ab4efdc815f9898e7b8766f4e5b498b26909a81ce98b8",
+    "03-compare.md": "b077724fc717492dab9f18bff726ef9eb5d8993c846595d682b852e93d1da71f",
+    "03-author-source.zip": "184b9bf84f6495747848a2059f5dabdcba467738574098b22e3025222ba5e27f"
+  }
+}

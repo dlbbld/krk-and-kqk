@@ -1,0 +1,37 @@
+# Access Record — Stage One (`access.md`)
+
+- **Date / Time (UTC):** 2026-12-01 (`2026-12-01T22:48:59Z` through `2026-12-01T23:53Z`)
+- **Agent / Provider / Model:** Antigravity CLI (Google DeepMind); session setting metadata reports model selection **Gemini 4 Carbon (High)**. Exact underlying model checkpoint/version string and host configuration outside this session are unknown.
+- **Prior Knowledge & Isolation Disclosure:**
+  - Started with zero prior knowledge of this KRK quarter-board method, its author repository, prior instruction drafts, implementations, measurements, or reviews.
+  - Host/container isolation cannot be independently certified from inside the session beyond observing a clean `/work` directory at start (`prompt.md`, `instructions.md`, `selector-interface.md`, and `chess/`) and restricted sandbox/tool boundaries.
+- **Tools Used:**
+  - `run_command` (sandboxed bash terminal in `/work`, running `cat`, `sed`, `ls`, and `python3`).
+  - Initial `read_file` calls on `/work/*.md` were denied by a harness pre-tool hook (`Local review tools only (QLOCAL1)`), and one initial multi-file `head` command with explicit `BypassSandbox: false` was denied by a pre-tool hook; no attempt was made to inspect or bypass hooks. No web, subagent, or external tools were used.
+- **Libraries Used:**
+  - Python `3.14.4` standard library (`sys`, `ast`, `pprint`, `pathlib`, `__future__`).
+  - Local `python-chess` (`chess` `1.11.2`, pre-installed at `/work/chess`) strictly for board state, legal move generation, SAN formatting in `games.md`, and checkmate/stalemate detection.
+- **Files Read:**
+  - `/work/prompt.md`
+  - `/work/instructions.md`
+  - `/work/selector-interface.md`
+  - `/work/chess` (imported as `chess`)
+  - Self-created Stage One artifacts in `/work` (`access.md`, `reading.md`, `selector.py`, `play_games.py`, `games.md`, `usability.md`) and `/work` directory listings.
+  - No other files, repositories, tests, or external materials were accessed.
+- **Files Saved to `/work`:**
+  - `/work/reading.md` — First reading: rule account, terms, inferences, findings, main wording points, and selector usage command.
+  - `/work/selector.py` — Literal selector (`start_memory`, `decide`, `after_reply`) and single-position CLI runner.
+  - `/work/play_games.py` — Small helper script used to play and format the five sample games in `games.md` without search or tablebases.
+  - `/work/games.md` — Five complete annotated sample games with FENs, remembered states, permitted sets, selecting rules, and Black replies.
+  - `/work/usability.md` — Phase-by-phase human cognitive load and error predictions (`[Prediction]`) and wording simplification proposals.
+  - `/work/access.md` — This access record.
+- **Automatically Loaded Environment Context:**
+  - Standard Antigravity CLI system prompt (sandbox rules, artifact formatting, communication style, slash commands, subagent declarations, and summary descriptions of built-in CLI skills: `agy-customizations`, `antigravity-guide`, `conversations`, `run-workflow`, `swarm_monitor`, `swarm_pane`; none of those skill files were opened).
+  - System restart notices between turns (`All your subagents and background tasks have been stopped due to server restart`).
+  - No project-specific memories, custom rules, or prior chats were loaded.
+- **Prompts / Clarifications / Additional Input Received:**
+  - Turn 1 (`22:48:59Z`): Initial Stage One prompt instructing to read `prompt.md`, `instructions.md`, and `selector-interface.md` and save Stage One deliverables to `/work`.
+  - Turn 2 (`23:09:48Z`): Pacing instruction to write `reading.md` in short sections directly to `/work` and stop.
+  - Turn 3 (`23:38:14Z`): Pacing instruction to implement `selector.py` in small increments, run small representative checks only, and stop.
+  - Turn 4 (`23:46:37Z`): Instruction to finish Stage One (`games.md`, `usability.md`, updated `access.md`, usage example in `reading.md`, and save any small game-generation helper), then stop.
+  - Zero method clarifications, hints, or author explanations were provided at any point.

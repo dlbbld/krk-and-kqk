@@ -1,0 +1,20 @@
+[Event "Quarter-board: the 1.1 rare corner start mate, kings sharing a file"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK quarter-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/R7/8/K7/8/k7 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "3"]
+[RulesCovered "1.1(1) 1.1(2) 1.1(3)"]
+
+1. Rc5
+{ [%rule 1.1(1)] [%phase 1] Black's king is in the corner and the kings are in opposition on the a-file. The rook is on the kings' file, so the three-move manoeuvre applies. The kings are on file a, so move the rook to file c. Black has only one reply. }
+1... Kb1 2. Rc6
+{ [%rule 1.1(2)] [%phase 1] Move the rook one square along its file farther from Black's rank: Rc6. Black must return to the corner. }
+2... Ka1 3. Rc1#
+{ [%rule 1.1(3)] [%phase 1] Move the rook onto Black's rank: checkmate. Our king has stayed on a3 throughout. }
+1-0

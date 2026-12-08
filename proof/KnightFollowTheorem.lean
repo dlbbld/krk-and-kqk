@@ -1,7 +1,7 @@
 import KnightFollowGame
 
-/-! The mating guarantee of the KQK Knight Follow method (experiment, not
-project evidence). `native_decide` runs the check as compiled code, so this
+/-! The mating guarantee of the KQK Knight Follow method.
+`native_decide` runs the check as compiled code, so this
 proof trusts Lean's compiler in addition to its kernel. -/
 namespace Kqk.KnightFollow
 

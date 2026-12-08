@@ -1,0 +1,23 @@
+{
+  "label": "comparison-hydrogen",
+  "kind": "review",
+  "requested_model": "gemini-4-hydrogen-high",
+  "effort": "high",
+  "started": "2026-12-02T00:06:17.805445+00:00",
+  "ended": "2026-12-02T00:06:20.473606+00:00",
+  "elapsed_seconds": 2.67,
+  "exit": 3,
+  "reported_model": "gemini-4-hydrogen-high",
+  "conversation": "90263550-361e-47e4-a528-9c91bd7e2574",
+  "status": "ERROR",
+  "usage": {
+    "input_tokens": 635474,
+    "output_tokens": 295194,
+    "thinking_tokens": 218176,
+    "cache_read_tokens": 7564628,
+    "total_tokens": 930668
+  },
+  "duration_seconds": 4639.843814431,
+  "num_turns": 8,
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 3h39m4s."
+}

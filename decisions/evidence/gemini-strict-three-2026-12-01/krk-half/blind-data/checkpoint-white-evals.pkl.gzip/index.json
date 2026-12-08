@@ -1,0 +1,14 @@
+{
+  "original": "checkpoint-white-evals.pkl",
+  "bytes": 19258855,
+  "sha256": "d4a3b2c1d0c738b2f0fa8b33b975fcc5b4fa03b282bffc54f532f38410a6ed97",
+  "members": [
+    {
+      "file": "part-0000.gz",
+      "raw_bytes": 19258855,
+      "gzip_bytes": 2276679,
+      "gzip_sha256": "86ba5109196712aaa207d0e2e18c558b8d29740ebb83cc2d2127915868a279fc"
+    }
+  ],
+  "reconstruct": "gzip -dc part-*.gz > checkpoint-white-evals.pkl"
+}

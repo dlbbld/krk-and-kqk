@@ -1,0 +1,26 @@
+[Event "Half-board: both half cages exist, file play chosen"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/k7/8/2R5/8/4K3/8/8 w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "5"]
+[RulesCovered "2.F1 2.F3 2.F4 2.F6"]
+
+1. Rb5
+{ [%rule 2.F1] [%phase 2] Both half cages exist: the rook's rank separates the kings, and so does its file. Either direction may be chosen. This game chooses file play and keeps it to the end. Tighten the file cage from depth three to depth two. The square b5 is not attacked. }
+1... Ka8 2. Kd4
+{ [%rule 2.F6] [%phase 2] Black's king is on the file next to the rook's file. Recompute the king approach square from the current position: c7. Step diagonally towards it. }
+2... Ka7 3. Kc5
+{ [%rule 2.F6] [%phase 2] The king approach square is now c6. Step diagonally towards it. }
+3... Ka6 4. Rb1
+{ [%rule 2.F3] [%phase 2] Black's king attacks the rook. Our king guards it, yet 2.F3 still moves the rook along the file to the far edge rank. The file cage keeps its depth. }
+4... Ka5 5. Ra1#
+{ [%rule 2.F4] [%phase 2] The kings are in opposition on rank 5. Move the rook onto Black's file. The check is on the a-file: mate. }
+1-0

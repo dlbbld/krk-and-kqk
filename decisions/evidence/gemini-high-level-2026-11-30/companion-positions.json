@@ -1,0 +1,124 @@
+{
+  "candidate": "d3de1c1993860e82c3d9f09019481f18ebd8e2f2",
+  "half_waiting": {
+    "rank": [
+      "6k1/R7/5K2/8/8/8/8/8 w - - 26 14",
+      "Rb7"
+    ],
+    "file": [
+      "8/7k/5K2/8/8/8/8/6R1 w - - 26 14",
+      "Rg2"
+    ]
+  },
+  "quarter_longest": [
+    {
+      "turn": 4,
+      "fen": "8/8/8/8/8/1k6/R7/1K6 w - - 6 4",
+      "move": "Ka1",
+      "enters_opposition": false,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 7,
+      "fen": "8/8/8/8/8/2k5/KR6/8 w - - 12 7",
+      "move": "Ka3",
+      "enters_opposition": true,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 10,
+      "fen": "8/8/8/8/8/1K1k4/2R5/8 w - - 18 10",
+      "move": "Kb2",
+      "enters_opposition": false,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 13,
+      "fen": "8/8/8/8/3k4/1KR5/8/8 w - - 24 13",
+      "move": "Kb4",
+      "enters_opposition": true,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 16,
+      "fen": "8/8/8/8/2K1k3/3R4/8/8 w - - 30 16",
+      "move": "Kc3",
+      "enters_opposition": false,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 19,
+      "fen": "8/8/8/4k3/2KR4/8/8/8 w - - 36 19",
+      "move": "Kc5",
+      "enters_opposition": true,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 22,
+      "fen": "8/8/8/3K1k2/4R3/8/8/8 w - - 42 22",
+      "move": "Kd4",
+      "enters_opposition": false,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 25,
+      "fen": "8/8/5k2/3KR3/8/8/8/8 w - - 48 25",
+      "move": "Kd6",
+      "enters_opposition": true,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 28,
+      "fen": "8/8/4K1k1/5R2/8/8/8/8 w - - 54 28",
+      "move": "Ke5",
+      "enters_opposition": false,
+      "destination_is_e7": false
+    },
+    {
+      "turn": 31,
+      "fen": "8/6k1/4KR2/8/8/8/8/8 w - - 60 31",
+      "move": "Ke7",
+      "enters_opposition": true,
+      "destination_is_e7": true
+    }
+  ],
+  "queen_histories": {
+    "start": "8/8/8/8/8/2K3Q1/k7/8",
+    "line": "1. Qb8 Ka1",
+    "reached": "1Q6/8/8/8/8/2K5/8/k7",
+    "initial": [
+      [
+        "b8b2",
+        "0.1"
+      ]
+    ],
+    "after_line": [
+      [
+        "b8b4",
+        "2.2"
+      ],
+      [
+        "b8b5",
+        "2.2"
+      ],
+      [
+        "b8b6",
+        "2.2"
+      ],
+      [
+        "b8b7",
+        "2.2"
+      ],
+      [
+        "b8h2",
+        "2.2"
+      ]
+    ],
+    "by_rule": {
+      "0.1": 72,
+      "0.1 and 2.2": 96,
+      "0.1 and 4.1": 8,
+      "0.1 and 4.2": 16
+    }
+  }
+}

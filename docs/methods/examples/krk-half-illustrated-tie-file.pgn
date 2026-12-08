@@ -1,0 +1,22 @@
+[Event "Half-board: 1.1 tied choice, the smallest file cage"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/8/k7/8/2K5/8/8/3R4 w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "3"]
+[RulesCovered "1.1 2.F4 2.F7"]
+
+1. Rb1
+{ [%rule 1.1] [%phase 1] There is no half cage. The rook can make one in two ways: Rb1 makes the smallest file cage, of depth two, and Rd5 makes the smallest rank cage, of depth four. Either may be chosen, even though the depths differ. This game plays Rb1. }
+1... Ka5 2. Rb2
+{ [%rule 2.F7] [%phase 2] Enter phase two and select file play: only a file cage exists. No tightening is possible. The king approach square is c4, and our king already stands on it. Wait with the rook: it is already on the far edge rank, so it moves one square inward. }
+2... Ka4 3. Ra2#
+{ [%rule 2.F4] [%phase 2] The kings are in opposition on rank 4. Move the rook onto Black's file. The check is on the a-file: mate. }
+1-0

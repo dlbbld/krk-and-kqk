@@ -5,9 +5,7 @@
 
 use super::geometry::{Cage, FinishSquares, corner_finish_squares, king_steps};
 use super::position::{legal_wtm, white_moves};
-use crate::board::{
-    adjacent, empty_edge_line, file_of, is_corner, knight_distance, rank_of, square_at,
-};
+use crate::board::{adjacent, file_of, is_corner, knight_distance, rank_of, square_at};
 
 pub type Move = (u8, u8);
 
@@ -15,10 +13,13 @@ pub type Move = (u8, u8);
 pub enum Rule {
     M1,
     M2,
+    M3,
+    M4,
     Z1,
     C1,
     C2,
     C3,
+    C4,
     A1,
     A2,
     F1,
@@ -28,11 +29,12 @@ pub enum Rule {
     F5,
 }
 
-pub const RULES: [Rule; 13] = [
+pub const RULES: [Rule; 16] = [
     Rule::Z1,
     Rule::C1,
     Rule::C2,
     Rule::C3,
+    Rule::C4,
     Rule::A1,
     Rule::A2,
     Rule::F1,
@@ -40,26 +42,33 @@ pub const RULES: [Rule; 13] = [
     Rule::F3,
     Rule::F4,
     Rule::F5,
-    Rule::M1,
     Rule::M2,
+    Rule::M1,
+    Rule::M3,
+    Rule::M4,
 ];
 
 impl Rule {
     pub fn label(self) -> &'static str {
         match self {
-            Self::M1 => "4.1 Reach the support mating square",
-            Self::M2 => "4.2 Mate",
+            // Phase four since 2026-11-28: the mate (M2) is rule 4.1; the
+            // king's walk to the support mating square is rules 4.2 to 4.4.
+            Self::M2 => "4.1 Mate",
+            Self::M1 => "4.2 Approach along a rank or file",
+            Self::M3 => "4.3 Walk around the queen",
+            Self::M4 => "4.4 Approach diagonally",
             Self::Z1 => "0.1 Corner mate",
             Self::C1 => "1.1 Build a valid quarter cage",
-            Self::C2 => "1.2 Reach a king-free edge line",
-            Self::C3 => "1.3 Reach a corner",
+            Self::C2 => "1.2 Reach the edge",
+            Self::C3 => "1.3 Go to a corner",
+            Self::C4 => "1.4 Go to another corner",
             Self::A1 => "2.1 Move to knight distance",
             Self::A2 => "2.2 Move to an adjacent rank or file",
             Self::F1 => "3.1 Corner finish",
             Self::F2 => "3.2 Invert from edge rank",
             Self::F3 => "3.3 Invert from edge file",
             Self::F4 => "3.4 Follow",
-            Self::F5 => "3.5 King waiting move",
+            Self::F5 => "3.5 Keep the queen in place",
         }
     }
 }
@@ -134,11 +143,8 @@ impl Play {
                     .collect();
                 return actions(Rule::M2, moves, Phase::Mate);
             }
-            return actions(
-                Rule::M1,
-                reach_support(king, queen, black, squares.support_mating_square, &legal),
-                Phase::Mate,
-            );
+            let (rule, moves) = reach_support(king, queen, squares.support_mating_square, &legal);
+            return actions(rule, moves, Phase::Mate);
         }
         let (rule, moves) = match phase {
             Phase::BuildCage => build_cage(king, queen, black, &legal),
@@ -231,24 +237,38 @@ fn build_cage(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move
     if !cages.is_empty() {
         return (Rule::C1, destinations(king, &cages));
     }
-    let empty_edge = |square| empty_edge_line(square, king, black);
-    let to_corner = is_corner(queen) || empty_edge(queen);
+    // 1.2 Reach the edge: the queen is off the edge and moves to any edge
+    // square that Black's king does not attack. 1.3 Go to a corner: the queen
+    // is on the edge but not in a corner. 1.4 Go to another corner: it is in
+    // a corner. The queen's own square is never among its moves.
+    let rule = if !is_edge(queen) {
+        Rule::C2
+    } else if !is_corner(queen) {
+        Rule::C3
+    } else {
+        Rule::C4
+    };
     (
-        if to_corner { Rule::C3 } else { Rule::C2 },
+        rule,
         legal
             .iter()
             .copied()
             .filter(|&(k, q)| {
                 k == king
                     && !adjacent(q, black)
-                    && if to_corner {
-                        is_corner(q)
+                    && if rule == Rule::C2 {
+                        is_edge(q)
                     } else {
-                        empty_edge(q)
+                        is_corner(q)
                     }
             })
             .collect(),
     )
+}
+
+/// Rank 1, rank 8, the a-file or the h-file.
+fn is_edge(square: u8) -> bool {
+    matches!(rank_of(square), 0 | 7) || matches!(file_of(square), 0 | 7)
 }
 
 fn establish_distance(king: u8, queen: u8, black: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
@@ -368,8 +388,8 @@ fn cage_moves(
 
 /// The finishing squares of the target cage. Knight Follow uses one support
 /// mating square per corner, two diagonal steps from the corner, for both
-/// queen cage lock squares. The frozen quarter-board method keeps the shared
-/// table in `geometry`.
+/// queen cage lock squares; it replaces the support square of the table in
+/// `geometry`.
 pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
     let mut squares = super::geometry::final_squares(king, queen, black)?;
     let (file, rank) = (
@@ -381,29 +401,50 @@ pub fn final_squares(king: u8, queen: u8, black: u8) -> Option<FinishSquares> {
     Some(squares)
 }
 
-fn reach_support(king: u8, queen: u8, black: u8, target: u8, legal: &[Move]) -> Vec<Move> {
-    let Some(cage) = cage(king, queen, black) else {
-        return Vec::new();
-    };
+/// Phase four's king move, rules 4.2 to 4.4, with our king away from the
+/// support mating square `target`.
+fn reach_support(king: u8, queen: u8, target: u8, legal: &[Move]) -> (Rule, Vec<Move>) {
     let (file, rank) = (file_of(king), rank_of(king));
-    let file_step = (file_of(target) - file).signum();
-    let rank_step = (rank_of(target) - rank).signum();
-    let direct = square_at(file + file_step, rank + rank_step);
-    let diagonal_blocked = file_step != 0 && rank_step != 0 && cage.contains(direct);
-    legal
+    let towards = square_at(
+        file + (file_of(target) - file).signum(),
+        rank + (rank_of(target) - rank).signum(),
+    );
+    let (rule, steps) = if file == file_of(target) || rank == rank_of(target) {
+        // 4.2: one square along the shared line towards the square.
+        (Rule::M1, vec![towards])
+    } else if is_edge(king)
+        && (file_of(queen) - file).abs() == 1
+        && (rank_of(queen) - rank).abs() == 1
+    {
+        // 4.3: one square straight off the edge our king stands on. The rule
+        // is marked as allowing exactly one move, so a corner supplies none.
+        let mut off = Vec::new();
+        if rank == 0 {
+            off.push(square_at(file, 1));
+        }
+        if rank == 7 {
+            off.push(square_at(file, 6));
+        }
+        if file == 0 {
+            off.push(square_at(1, rank));
+        }
+        if file == 7 {
+            off.push(square_at(6, rank));
+        }
+        if off.len() != 1 {
+            off.clear();
+        }
+        (Rule::M3, off)
+    } else {
+        // 4.4: one square diagonally, closer to the square's rank and file.
+        (Rule::M4, vec![towards])
+    };
+    let moves = legal
         .iter()
         .copied()
-        .filter(|&(next_king, next_queen)| {
-            next_queen == queen
-                && !cage.contains(next_king)
-                && if diagonal_blocked {
-                    next_king == square_at(file + file_step, rank)
-                        || next_king == square_at(file, rank + rank_step)
-                } else {
-                    next_king == direct
-                }
-        })
-        .collect()
+        .filter(|&(next_king, next_queen)| next_queen == queen && steps.contains(&next_king))
+        .collect();
+    (rule, moves)
 }
 
 fn same_side(old: u8, new: u8, black: u8) -> bool {

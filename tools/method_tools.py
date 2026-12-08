@@ -17,24 +17,16 @@ SOURCE_FILES = (
     'src/kqk.rs', 'src/kqk/knight_follow.rs', 'src/kqk/position.rs',
     'src/bin/support/measurement.rs', 'src/bin/support/cli.rs',
     'src/bin/krk_daniel.rs', 'src/bin/krk_multi.rs', 'src/bin/kqk_daniel.rs',
-    'src/krk/half_one_strip.rs', 'src/bin/krk_one_strip_experiment.rs',
-    'src/kqk/half.rs', 'src/kqk/geometry.rs',
-    'src/kqk/quarter.rs',
-    'src/kqk/knight_push.rs', 'src/kqk/knight_push/geometry.rs',
-    'src/kqk/knight_push/position.rs',
+    'src/kqk/geometry.rs',
 )
 METHODS = {'half': 'KRK half-board',
            'half-optimized': 'KRK half-board optional optimization',
-           'one-strip': 'KRK half-board mandatory one-strip switch',
            'quarter': 'KRK quarter-board',
-           'queen': 'KQK knight follow method',
-           'queen-push': 'KQK knight push method',
-           'queen-half': 'KQK half-board',
-           'queen-quarter': 'KQK quarter-board development draft'}
+           'queen': 'KQK knight follow method'}
 
 
 def executable(method):
-    name = {'queen': 'kqk_daniel', 'queen-push': 'kqk_daniel', 'queen-half': 'kqk_daniel', 'queen-quarter': 'kqk_daniel', 'one-strip': 'krk_one_strip_experiment'}.get(method, 'krk_daniel')
+    name = 'kqk_daniel' if method == 'queen' else 'krk_daniel'
     # WSL validation keeps its artifacts separate from native Windows builds.
     directory = Path(os.environ.get('METHOD_BINARY_DIR', ROOT / 'target/release'))
     return directory / (name + ('.exe' if os.name == 'nt' else ''))
@@ -42,11 +34,7 @@ def executable(method):
 
 def command(method, mode):
     args = [str(executable(method))]
-    if method in ('queen-half', 'queen-quarter'):
-        args.append('--half' if method == 'queen-half' else '--quarter')
-    elif method == 'queen-push':
-        args.append('--knight-push')
-    elif method not in ('queen', 'one-strip'):
+    if method != 'queen':
         args.append('--' + method)
     return args + [mode]
 
@@ -91,7 +79,7 @@ def artifact_identity(method):
 
 def position(fen, method):
     board = chess.Board(fen)
-    piece = chess.QUEEN if method in ('queen', 'queen-push', 'queen-half', 'queen-quarter') else chess.ROOK
+    piece = chess.QUEEN if method == 'queen' else chess.ROOK
     expected = {(chess.KING, chess.WHITE): 1, (piece, chess.WHITE): 1,
                 (chess.KING, chess.BLACK): 1}
     actual = {(kind, color): len(board.pieces(kind, color))

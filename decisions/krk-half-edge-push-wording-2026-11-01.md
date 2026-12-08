@@ -33,7 +33,7 @@ axis-switch extension. The proposed additions are:
 - Renumber the existing king approach and wait to 2.R6–2.R7 / 2.F6–2.F7,
   preserving their moves and restarts.
 
-**Method correction proposed!!!!!!** The depth restriction, mandatory priority
+**Method correction proposed!** The depth restriction, mandatory priority
 and remembered refusal continuation remain proposals requiring Daniel's explicit
 agreement before adoption under [AGENTS.md](../AGENTS.md). Checking a proposal
 does not authorize these additions to the adopted method or controller.

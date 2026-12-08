@@ -1,0 +1,30 @@
+[Event "Half-board: both half cages exist, rank play chosen"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.12.02"]
+[White "KRK half-board method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[Variant "From Position"]
+[SetUp "1"]
+[FEN "8/k7/8/2R5/8/4K3/8/8 w - - 0 1"]
+[StartingAxis "not chosen"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "7"]
+[RulesCovered "2.R1 2.R3 2.R4 2.R6"]
+
+1. Rc6
+{ [%rule 2.R1] [%phase 2] Both half cages exist: the rook's rank separates the kings, and so does its file. Either direction may be chosen. This game chooses rank play and keeps it to the end. Tighten the rank cage from depth four to depth three. The square c6 is not attacked. }
+1... Ka8 2. Rc7
+{ [%rule 2.R1] [%phase 2] Tighten again, to depth two. The square c7 is not attacked. }
+2... Kb8 3. Rh7
+{ [%rule 2.R3] [%phase 2] Black's king attacks the rook. Move it along the rank to the far edge file. The rank cage keeps its depth. }
+3... Ka8 4. Kd4
+{ [%rule 2.R6] [%phase 2] Black's king is on the rank next to the rook's rank. Recompute the king approach square from the current position: b6. Step diagonally towards it. }
+4... Kb8 5. Kc5
+{ [%rule 2.R6] [%phase 2] The king approach square is now c6. Step diagonally towards it. }
+5... Ka8 6. Kb6
+{ [%rule 2.R6] [%phase 2] The king approach square is b6 again. Our king reaches it. }
+6... Kb8 7. Rh8#
+{ [%rule 2.R4] [%phase 2] The kings are in opposition on the b-file. Move the rook onto Black's rank. The check is on rank 8: mate. }
+1-0

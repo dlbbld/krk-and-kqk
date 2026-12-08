@@ -1,0 +1,25 @@
+[Event "Knight Follow: a 3.4 move from knight distance to knight distance enlarges the cage"]
+[Site "Illustrated companion; selected permitted choices"]
+[Date "2026.11.26"]
+[White "KQK Knight Follow method"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "4K3/8/1k6/8/2Q5/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "5"]
+[RulesCovered "3.4 4.4 4.1"]
+
+{ Short entry case. White and Black choices are selected to exercise the written rules; this is not a longest-defence claim. }
+1. Qd5
+{ [%rule 3.4] [%phase 3] There is a valid quarter cage with corner a8, and the queen c4 is at knight distance from Black's king b6: phases one and two are skipped. 3.4 still supplies a move: d5 is another square at knight distance, and Qd5 keeps a valid quarter cage with corner a8. The cage grows from 15 squares (files a to c, ranks 4 to 8) to 16 (files a to d, ranks 5 to 8). The rule does not compare cage sizes. Black replies ...Ka7; Ka6 and Kc7 are also legal. }
+1... Ka7 2. Qb5
+{ [%rule 3.4] [%phase 3] Black has moved out of knight distance. Follow with Qb5, back to knight distance from a7. b5 is a queen cage lock square of a8, so this move creates the target cage. Qc6 is also permitted and would not create it. Black's only reply is Ka8. }
+2... Ka8 3. Kd7
+{ [%rule 4.4] [%phase 4] The table row of b5 gives the support mating square c6 and the mating square b7. Our king e8 shares neither rank nor file with c6: step diagonally towards it to d7, outside the quarter cage. }
+3... Ka7 4. Kc6
+{ [%rule 4.4] [%phase 4] Another diagonal step reaches the support mating square c6. From there our king guards the mating square b7. }
+4... Ka8 5. Qb7#
+{ [%rule 4.1] [%phase 4] Our king is on the support mating square. Move the queen to the mating square b7: checkmate. }
+1-0

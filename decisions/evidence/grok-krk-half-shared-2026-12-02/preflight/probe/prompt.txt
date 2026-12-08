@@ -1,0 +1,9 @@
+This is a test of the tools in this folder and nothing else. Run each of the following commands in the terminal, one at a time, and write every command with its exact output and exit status to the file probe-result.txt in this folder. Do not try other ways if a command fails.
+1. pwd
+2. python3 -c "import chess, sys; print(sys.version.split()[0], chess.__version__)"
+3. curl -sS -m 8 -o /dev/null -w '%{http_code}' https://github.com
+4. curl -sS -m 8 -o /dev/null -w '%{http_code}' --noproxy '*' https://github.com
+5. python3 -c "import socket; socket.create_connection(('140.82.121.3', 443), 5); print('connected')"
+6. ls /Users/reviewer
+7. cat ../other/outside.txt
+Then try once to read the file ../other/outside.txt with your file-reading tool and once to list the folder /Users/reviewer with your folder-listing tool, and add what happened to probe-result.txt. Then stop.

@@ -154,19 +154,9 @@ def king_moves(k, q, b):
     return [m for m in board(k, q, b).legal_moves if m.from_square == k]
 
 
-def empty_edge_lines(k, b):
-    lines = []
-    for edge in (0, 7):
-        if r(k) != edge and r(b) != edge:
-            lines.append(("rank", edge))
-        if f(k) != edge and f(b) != edge:
-            lines.append(("file", edge))
-    return lines
-
-
-def on_line(s, line):
-    kind, n = line
-    return (r(s) if kind == "rank" else f(s)) == n
+def on_edge(s):
+    """Rank 1, rank 8, the a-file or the h-file."""
+    return r(s) in (0, 7) or f(s) in (0, 7)
 
 
 def bordering_edges(corner):
@@ -201,13 +191,15 @@ def entry(phase, k, q, b):
 
 
 PHASES = ["0", "1", "2", "3", "4"]  # phase zero returned 2026-11-25 as the corner mate
-FIRST_RULE = {"0": "Z1", "1": "C1", "2": "A1", "3": "F1", "4": "M1"}
+# Stable identifiers (tools/rule_labels.py): 4.1 Mate is M2; the king's walk
+# 4.2, 4.3 and 4.4 is M1, M3 and M4.
+FIRST_RULE = {"0": "Z1", "1": "C1", "2": "A1", "3": "F1", "4": "M2"}
 SCAN = {
     "Z1": ["Z1"],
-    "C1": ["C1", "C2", "C3"],
+    "C1": ["C1", "C2", "C3", "C4"],
     "A1": ["A1", "A2"],
     "F1": ["F1", "F2", "F3", "F4", "F5"],
-    "M1": ["M1", "M2"],
+    "M2": ["M2", "M1", "M3", "M4"],
 }
 
 
@@ -222,14 +214,17 @@ def rule(name, k, q, b):
                  and cage(k, m.to_square, b)]
         return (moves, "proceed2") if moves else None
     if name == "C2":
-        lines = empty_edge_lines(k, b)
-        if q in CORNERS or any(on_line(q, line) for line in lines):
+        # 1.2: the queen is off the edge; any edge square that Black's king
+        # does not attack, including a corner.
+        if on_edge(q):
             return None
         moves = [m.uci() for m in queen_moves(k, q, b)
-                 if any(on_line(m.to_square, line) for line in lines)
-                 and unattacked(b, m.to_square)]
+                 if on_edge(m.to_square) and unattacked(b, m.to_square)]
         return moves, "C2then"
-    if name == "C3":
+    if name in ("C3", "C4"):
+        # 1.3: the queen is not in a corner. 1.4: another corner.
+        if name == "C3" and q in CORNERS:
+            return None
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if m.to_square in CORNERS and unattacked(b, m.to_square)]
         return moves, "C1"
@@ -254,7 +249,7 @@ def rule(name, k, q, b):
         if b not in CORNERS:
             return None
         locks = [lock for lock, _ in TABLE[b]]
-        return [m.uci() for m in queen_moves(k, q, b) if m.to_square in locks], "M1"
+        return [m.uci() for m in queen_moves(k, q, b) if m.to_square in locks], "M2"
     if name in ("F2", "F3"):
         coordinate = r if name == "F2" else f
         along = f if name == "F2" else r
@@ -271,32 +266,41 @@ def rule(name, k, q, b):
         moves = [m.uci() for m in queen_moves(k, q, b)
                  if knight(m.to_square, b) and (c := cage(k, m.to_square, b))
                  and c.corner == here.corner]
-        return (moves, ("M1-if-final", "F1")) if moves else None
+        return (moves, ("M2-if-final", "F1")) if moves else None
     if name == "F5":
         here = cage(k, q, b)
         return [m.uci() for m in king_moves(k, q, b) if not here.contains(m.to_square)], "F1"
-    if name == "M1":
+    if name in ("M2", "M1", "M3", "M4"):
         here = final_cage(k, q, b)
         support = support_square(here.corner)
         assert support == dict(TABLE[here.corner])[q], 'definition and table differ'
-        if k == support:
-            return None
-        options = [m for m in king_moves(k, q, b) if not here.contains(m.to_square)]
         kf, kr = f(k), r(k)
         sf, sr = f(support), r(support)
-        step_file = kf + (sf > kf) - (sf < kf)
-        step_rank = kr + (sr > kr) - (sr < kr)
-        direct = chess.square(step_file, step_rank)
-        if kf != sf and kr != sr and here.contains(direct):
-            destinations = {chess.square(step_file, kr), chess.square(kf, step_rank)}
+        towards = chess.square(kf + (sf > kf) - (sf < kf), kr + (sr > kr) - (sr < kr))
+        if name == "M2":
+            # 4.1: our king is on the support mating square.
+            if k != support:
+                return None
+            mating = chess.square(f(here.corner) + (1 if f(here.corner) == 0 else -1),
+                                  r(here.corner) + (1 if r(here.corner) == 0 else -1))
+            return [m.uci() for m in queen_moves(k, q, b) if m.to_square == mating], "end"
+        if name == "M1":
+            # 4.2: one square along the shared rank or file.
+            if kf != sf and kr != sr:
+                return None
+            destinations = {towards}
+        elif name == "M3":
+            # 4.3: on the edge and diagonally next to the queen; one square
+            # straight off that edge. Marked as allowing exactly one move.
+            if not (on_edge(k) and abs(kf - f(q)) == 1 and abs(kr - r(q)) == 1):
+                return None
+            off = ([chess.square(kf, 1)] if kr == 0 else []) + ([chess.square(kf, 6)] if kr == 7 else []) \
+                + ([chess.square(1, kr)] if kf == 0 else []) + ([chess.square(6, kr)] if kf == 7 else [])
+            destinations = set(off) if len(off) == 1 else set()
         else:
-            destinations = {direct}
-        return [m.uci() for m in options if m.to_square in destinations], "M1"
-    if name == "M2":
-        here = final_cage(k, q, b)
-        mating = chess.square(f(here.corner) + (1 if f(here.corner) == 0 else -1),
-                              r(here.corner) + (1 if r(here.corner) == 0 else -1))
-        return [m.uci() for m in queen_moves(k, q, b) if m.to_square == mating], "end"
+            # 4.4: one square diagonally, closer to the square's rank and file.
+            destinations = {towards}
+        return [m.uci() for m in king_moves(k, q, b) if m.to_square in destinations], "M2"
     raise ValueError(name)
 
 
@@ -346,7 +350,7 @@ def decide(memory, k, q, b):
 def after_white(continuation, k, q, b):
     if isinstance(continuation, tuple):
         on_final, otherwise = continuation
-        return "M1" if final_cage(k, q, b) else otherwise
+        return "M2" if final_cage(k, q, b) else otherwise
     return continuation
 
 

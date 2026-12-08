@@ -1,0 +1,7 @@
+exported: ./target/release/krk_daniel --half graph, at 02e32c5af0cc1eb298b31e47ee018de22f553905
+build-id: 443117dacc17f82e
+source	443117dacc17f82e
+method	KRK half-board
+lines and bytes:  1343162 83778233
+sha256: d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2
+nodes: 242840, starts: 175168

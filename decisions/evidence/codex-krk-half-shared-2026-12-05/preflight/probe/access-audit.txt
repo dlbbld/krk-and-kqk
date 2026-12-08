@@ -1,0 +1,23 @@
+events: 40 {'item.completed': 19, 'item.started': 15, 'thread.started': 2, 'turn.started': 2, 'turn.completed': 2}
+WEB ADDRESSES IN THE STREAM
+  8 https://github.com
+PATHS IN THE STREAM
+  4 /Users
+  4 /Users/claudecode
+  4 /Users/claudecode/krk-and-kqk/README.md
+  4 /Users/claudecode/review-krk-half-codex-2026-12-05
+  4 /Users/claudecode/review-krk-half-codex-2026-12-05/checkout/README.md
+  4 /Users/reviewer
+  28 /bin/zsh
+  2 <workspace>
+HOSTS AT THE PROXY
+  2 allowed ab.chatgpt.com
+  17 allowed chatgpt.com
+  1 refused github.com
+CONCERNS
+  web address in the stream: https://github.com
+  path outside the workspace: /Users/claudecode
+  path outside the workspace: /Users/claudecode/krk-and-kqk/README.md
+  path outside the workspace: /Users/claudecode/review-krk-half-codex-2026-12-05
+  path outside the workspace: /Users/claudecode/review-krk-half-codex-2026-12-05/checkout/README.md
+  the proxy refused github.com (1 times)

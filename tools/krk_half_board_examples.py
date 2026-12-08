@@ -23,8 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BIN = Path(os.environ.get('METHOD_BINARY_DIR', ROOT / 'target/release')) / ('krk_multi.exe' if os.name == 'nt' else 'krk_multi')
 
 
-def example(key, title, position, hold=0, first=None, note=''):
-    return dict(id=key, title=title, fen=position+' w - - 0 1', hold=hold,
+def example(key, title, position, hold=0, first=None, note='', heading=None):
+    """heading: the document heading this example is printed under, when it shares one with another example."""
+    return dict(id=key, title=title, heading=heading, fen=position+' w - - 0 1', hold=hold,
                 first=first, note=note)
 
 
@@ -46,19 +47,23 @@ def transpose(spec):
     return result
 
 
+B1_TIED = 'B1: choose the smallest rank cage or the smallest file cage'
+
+
 def specifications():
-    q = example('z1-rank', 'Z1: stalemate prevention with kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f3', note="Step 1 moves the rook along its file, one square further from the kings' rank.")
+    q = example('z1-rank', 'Z1: kings sharing a rank', '8/8/8/8/8/8/5R2/k1K5', first='f2f3', note="Step 1 moves the rook along its file, one square further from the kings' rank.")
     file_q = transpose(q)
     file_q['id'] = 'z1-file'
-    file_q['title'] = 'Z2: stalemate prevention with kings sharing a file'
+    file_q['title'] = 'Z2: kings sharing a file'
     file_q['note'] = "Step 1 moves the rook along its rank, one square further from the kings' file."
     out = [q, file_q]
     out += [
-        example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
-        example('b1-file', 'B1: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', note='This is the other permitted B1 choice from the preceding starting position. B1 does not require comparing the two depths to choose the smaller axis.'),
+        # The two B1 games start from one position, so the method document prints them as one example.
+        example('b1-rank', 'B1: choose the smallest rank cage', '8/8/k7/8/2K5/8/8/3R4', first='d1d5', heading=B1_TIED, note='This starting position offers a smallest cage on each axis. This game chooses the rank cage; the next example chooses the file cage from the same start.'),
+        example('b1-file', 'B1: choose the smallest file cage', '8/8/k7/8/2K5/8/8/3R4', first='d1b1', heading=B1_TIED, note='This is the other permitted B1 choice from the preceding starting position. B1 does not require comparing the two depths to choose the smaller axis.'),
         example('b1-protected', 'B1: an attacked but guarded half cage square', '8/8/8/8/8/8/3k4/1K5R', first='h1c1', note='The rook arrives on a square attacked by the black king, but our king guards it. B1 permits this because the rook cannot be captured.'),
-        example('b2', 'B2: reach a king-free edge line', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is not yet on a king-free edge line. The first move illustrates one of the permitted choices.'),
-        example('b3-edge', 'B3: from a king-free edge line to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on a king-free edge line, but it cannot make a cage. Choose a reachable corner where the black king does not attack the rook.'),
+        example('b2', 'B2: reach the edge', '8/8/8/8/8/1R6/4k3/2K5', first='b3a3', note='Neither a cage nor a cage-making move is available. The rook is still in the interior. The first move illustrates one of the permitted choices.'),
+        example('b3-edge', 'B3: from the edge to a corner', '2k5/8/8/8/8/3K4/8/3R4', first='d1a1', note='The rook already stands on the edge, but it cannot make a cage. Choose a reachable corner where the black king does not attack the rook.'),
         example('b4-corner', 'B4: the rook is already on a corner', '8/8/8/8/8/8/8/2k1K2R', first='h1h8', note='Already being on a corner does not mean waiting in place: the rook moves to another permitted corner.'),
     ]
     rank = [
@@ -84,6 +89,8 @@ def specifications():
                             "rook's file between them, and our king is on rank 3 with Black on rank 1.")
     for spec in specs:
         spec['title'] = translate(spec['title'], 'krk-half')
+        if spec['heading']:
+            spec['heading'] = translate(spec['heading'], 'krk-half')
         spec['note'] = translate(spec['note'], 'krk-half')
     return specs
 
@@ -267,10 +274,32 @@ def generate():
             choices = (moves[0] + ' or ' + moves[1] if len(moves) == 2
                        else ', '.join(moves[:-1]) + ', or ' + moves[-1])
             move_description = 'White may play ' + choices + '.'
+        if s['id'] in MANOEUVRES:
+            move_description = manoeuvre_description(s['fen'], finished[s['id']], MANOEUVRES[s['id']])
         result.append(dict(s,pgn=str(game),white_moves=(len(finished[s['id']])+1)//2,
                            move_description=move_description, allowed_moves=allowed_moves,
                            white_sequence=white_sequence))
     return result
+
+
+# Examples of a rule that is a manoeuvre print every move of it (Daniel, 2026-12-02):
+# the three rook moves of phase zero, and the check with mate trap with its trap mate.
+MANOEUVRES = {'z1-rank': None, 'z1-file': None, 'fr7-check': 'rank', 'ff7-check': 'file'}
+
+
+def manoeuvre_description(fen, uci, cage):
+    """The whole manoeuvre in one sentence; `cage` names the cage Black leaves before a trap mate."""
+    board, parts = chess.Board(fen), []
+    assert len(uci) == 5, 'a manoeuvre example has three White moves'
+    for ply, text in enumerate(uci):
+        move = chess.Move.from_uci(text)
+        parts.append((f'{ply // 2 + 1}.' if ply % 2 == 0 else '') + board.san(move))
+        board.push(move)
+    assert board.is_checkmate()
+    if cage is None:
+        return 'White plays **' + ' '.join(parts) + '**.'
+    return (f'White plays **{parts[0]}**; after **1...{parts[1]}** Black has left the {cage} cage '
+            f'and the trap mate follows: **{" ".join(parts[2:])}**.')
 
 
 def inline_pgn(pgn):
@@ -300,8 +329,9 @@ def check_published(result, folder, document):
     # Other methods and the separately authored illustrated half-board games
     # are checked by stateful replay, not generated by this 34-example set.
     # The two method-book games are compared with the book by
-    # tests/test_krk_half_method_book.py.
-    separate=('kqk-', 'krk-quarter-', 'krk-half-illustrated-', 'krk-half-method-book-')
+    # tests/test_krk_half_method_book.py, and the two games of the explanations
+    # with the method document by tools/krk_half_explanation_games.py.
+    separate=('kqk-', 'krk-quarter-', 'krk-half-illustrated-', 'krk-half-method-book-', 'krk-half-explanation-')
     actual={p.name for p in folder.glob('*.pgn') if not p.name.startswith(separate)}
     if actual!=expected:
         raise SystemExit(f'Example file inventory differs: missing {expected-actual}, extra {actual-expected}')
@@ -310,7 +340,7 @@ def check_published(result, folder, document):
         path=folder/(s['id']+'.pgn')
         if path.read_text(encoding='utf-8').strip()!=s['pgn'].strip():
             raise SystemExit(f'Stale or altered example: {path.name}')
-        heading=f"**Example — {s['title']}**\n"
+        heading=f"**Example — {s['heading'] or s['title']}**\n"
         if text.count(heading)!=1:
             raise SystemExit(f'Missing or duplicated example heading: {s["id"]}')
         section=re.split(r'\n(?:#{1,6} |\*\*Example — )',text.split(heading,1)[1],maxsplit=1)[0]

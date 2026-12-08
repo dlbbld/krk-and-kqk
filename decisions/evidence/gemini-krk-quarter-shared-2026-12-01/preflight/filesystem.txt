@@ -1,0 +1,3 @@
+['chess', 'instructions.md', 'prompt.md', 'selector-interface.md']
+profile files ['.gemini/antigravity-cli/antigravity-oauth-token']
+provider namespace net:[4026531840]

@@ -1,0 +1,9 @@
+# Access record
+
+- **Session date.** 2026-12-06, as supplied by the environment, Europe/Zurich.
+- **Model.** OpenAI Codex assistant. The session identifies the agent as based on GPT-6. The exact model identifier, build, and routing are unknown.
+- **Source files read.** Local `prompt.md`, `instructions.md` and `selector-interface.md`. Workspace entries and existence of applicable ancestor `AGENTS.md` paths were checked. No `AGENTS.md` file was found by those checks. No project skill was loaded.
+- **Other context supplied.** System and developer instructions, the available tool and skill descriptions, and the user-provided environment context with workspace path, shell, date and time zone. No project memories, previous solution or prior review appeared in my active context. I did not retrieve any. The full history of context injection is unknown, so this records what was available and used rather than certifying isolation.
+- **Workspace.** The supplied folder was used. Its directory listing showed the three task inputs and no existing implementation. The parent directory listing was denied by the operating system. I made no attempt to access an author's workspace.
+- **Tools.** Local shell and file editing tools, Python 3.12.8, and installed `python-chess` 1.999 with module `chess` 1.11.1. The chess module parsed and validated FENs, supplied legal moves, reported position outcomes, rendered SAN, and provided square geometry. No engine or tablebase API was called. Game choices used fixed or immediate position-based replies. The records and selector were also read back locally for verification.
+- **Clarifications and added inputs.** None from the user after the initial request and environment message. No browsing, connected sources, author materials, prior implementations, checker results or measurements were accessed. The games and probes were constructed locally.

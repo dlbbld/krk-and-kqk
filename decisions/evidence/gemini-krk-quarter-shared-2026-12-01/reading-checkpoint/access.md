@@ -1,0 +1,22 @@
+# Access Record (Stage One)
+
+- **Date / Time (UTC):** 2026-12-01 (session started `2026-12-01T22:48:59Z`)
+- **Agent / Provider / Model:** Antigravity CLI (Google DeepMind); session metadata indicates model selection **Gemini 4 Carbon (High)**. Exact underlying model build/checkpoint identifier and host-side configuration outside the session context are unknown.
+- **Prior Knowledge & Isolation Disclosure:** Started with zero prior knowledge of this KRK quarter-board method, its author repository, prior versions, tests, or reviews. Isolation cannot be independently certified from inside the session beyond observing a clean `/work` directory containing only `prompt.md`, `instructions.md`, `selector-interface.md`, and `chess/`, and restricted tool/sandbox boundaries.
+- **Tools Used:**
+  - `run_command` (sandboxed bash terminal in `/work`, running `cat`, `sed`, `ls`, and `python3`).
+  - Note: Direct `read_file` calls on `/work/*.md` at start were denied by a harness pre-tool hook (`Local review tools only (QLOCAL1)`), and a multi-argument `head` call with explicit `BypassSandbox: false` was denied by a pre-tool hook; no attempt was made to inspect or bypass hooks.
+- **Libraries Used:**
+  - Python `3.14.4` standard library.
+  - Local `python-chess` (`chess` `1.11.2`, pre-installed at `/work/chess`) for board representation, legal move generation, and terminal state (checkmate/stalemate) detection only.
+- **Files Read:**
+  - `/work/prompt.md`
+  - `/work/instructions.md`
+  - `/work/selector-interface.md`
+  - `/work/chess` (imported via `import chess` in Python)
+  - Workspace listing of `/work` (`ls -la`)
+- **Automatically Loaded Environment Context:**
+  - Standard Antigravity CLI system instructions (sandbox rules, artifact formatting, communication style, slash commands, subagent declarations, and summary descriptions of built-in CLI skills: `agy-customizations`, `antigravity-guide`, `conversations`, `run-workflow`, `swarm_monitor`, `swarm_pane`; none of those skill files were opened).
+  - No project-specific memories, rules, repository history, or prior conversation transcripts were loaded.
+- **Clarifications / Additional Input:**
+  - None. Only the initial stage-one user prompt and the three supplied markdown files in `/work` were received.

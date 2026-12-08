@@ -1,0 +1,65 @@
+stage1-checkpoint.jsonl
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\selector.py
+stage1-driver.jsonl
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\stage1-smoke.txt
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\sample_games.py
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\findings-log.md
+stage1-reports.jsonl
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\stage1-samples.txt
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\selector-approachgap.py
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\reading.md
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\games.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\games.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\games.md
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\usability.md
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\access.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\findings-log.md
+stage1.jsonl
+Glob  **/*
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\prompt.md
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\instructions.md
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\selector-interface.md
+stage2-witness-confirmation.jsonl
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\stage2-witness-results.txt
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\measurement.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\measurement.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\measurement.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\measurement.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\measurement.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\access-stage2.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\access-stage2.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\access-stage2.md
+stage2.jsonl
+Glob  **/*
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\02-measure.md
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\approach-witness.txt
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\frozen-input-sha256.txt
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result\summary.json
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result-approachgap\summary.json
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result\findings.jsonl
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result-approachgap\findings.jsonl
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result\per-start.tsv
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result\reached.tsv
+Grep C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result ^8/8/8/8/8/2R5/k7/2K5
+Grep C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\blind-result ^8/8/8/8/8/1k6/8/K1R5
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\measurement.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\measurement.md
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\witness_checks.py
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\witness_checks.py
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\access-stage2.md
+stage3.jsonl
+Glob  **/*
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\03-compare.md
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\comparison\paired.json
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\author-source-identity.txt
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\comparison\by-board.json
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\comparison\differences.jsonl
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\author-source\src\krk\half.rs
+Grep C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\author-source\src fn (rook_safe|legal_wtm|adjacent|white_moves|half_board_cage|is_corner|corner_frame|north_frame)\b
+Grep C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\author-source\src\bin\krk_daniel.rs half|optimized|Play::new|allowed_moves
+Read C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\author-source\src\bin\krk_daniel.rs
+Grep C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\author-source\src\bin\support half::|Half\b|--half|optimized
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\comparison.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\comparison.md
+Write C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\access-stage3.md
+Edit C:\Users\ClaudeCode\AppData\Local\Temp\claude-krk-half-2026-12-05-stage-workspace\access-stage3.md

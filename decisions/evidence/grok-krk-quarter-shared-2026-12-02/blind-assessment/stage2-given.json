@@ -1,0 +1,11 @@
+{
+  "stage": "stage2",
+  "given": "2026-12-02T14:15:28Z",
+  "files": {
+    "blind-result/summary.json": "0f2eef8047c341a5b82ad3f087e34ba222d8538cd5e3fcde9bf6dbb82a682755",
+    "blind-result/per-start.tsv": "fff85ba7a4d7d96182afb2c7b0a00b83e0092437cbb725e79b72ceb5c19e4949",
+    "blind-result/reached.tsv": "2b3d2e1d9e31b26649c05481066ace89e4969205d3f41b85ccfdbaa2e7317dbe",
+    "blind-result/findings.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "02-measure.md": "35211f8c45afa02113acc0acc1ff0f30748e6499424313587b98bc4fb7369b8a"
+  }
+}

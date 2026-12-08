@@ -1,0 +1,25 @@
+# Access Record — Stage Two Addendum (`access-stage2.md`)
+
+- **Date / Time (UTC):** 2026-12-01 (`2026-12-01T23:54:15Z` through `2026-12-01T23:58Z`)
+- **Stage One Freeze Status:** All Stage One files (`reading.md`, `selector.py`, `games.md`, `play_games.py`, `usability.md`, `access.md`) remained strictly read-only and unmodified (`selector.py` SHA-256 `b2f75381ee483cb3241e68fe947cd89f230d2136c3e579a0c76f695e1d4f84ad`).
+- **Agent / Provider / Model:** Antigravity CLI (Google DeepMind); session setting metadata reports **Gemini 4 Carbon (High)**. Exact underlying model checkpoint/build identifier and external host configuration remain unknown.
+- **Tools Used in Stage Two:**
+  - `run_command` (sandboxed bash terminal in `/work`, running `ls`, `cat`, `head`, `sha256sum`, and `python3`). No network, web, or subagent tools were used.
+- **Libraries Used in Stage Two:**
+  - Python `3.14.4` standard library.
+  - Local `python-chess` (`chess` `1.11.2` in `/work/chess`) and frozen `/work/selector.py` (used only to reproduce the 36-move longest line and the two 2-occurrence board-history examples from `summary.json`).
+- **Files Read in Stage Two:**
+  - `/work/02-measure.md`
+  - `/work/blind-result/summary.json`
+  - `/work/blind-result/findings.jsonl` (verified 0 bytes / SHA-256)
+  - `/work/blind-result/per-start.tsv` (header/first 5 lines and SHA-256)
+  - `/work/blind-result/reached.tsv` (header/first 5 lines and SHA-256)
+  - Frozen Stage One files `/work/selector.py`, `/work/reading.md`, and `/work/instructions.md` (for SHA-256 verification and witness reproduction via `import selector`).
+- **Files Saved in Stage Two:**
+  - `/work/measurement.md`
+  - `/work/access-stage2.md`
+  - (No `selector-corrected.py` was saved because `summary.json` and `findings.jsonl` reported zero failures and zero audit findings across all `175,168` starts.)
+- **Automatically Loaded Environment Context:**
+  - Same standard Antigravity CLI system instructions and built-in skill summary list as Stage One (no skill files opened), plus one system server-restart notice at `2026-12-01T23:54:15Z`.
+- **Additional Input Received:**
+  - Coordinator Stage Two prompt (`23:54:15Z`), `/work/02-measure.md`, and `/work/blind-result/` (`summary.json`, `findings.jsonl`, `per-start.tsv`, `reached.tsv`). No author code, author results, or intended interpretations were provided.

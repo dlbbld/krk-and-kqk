@@ -1,0 +1,14 @@
+{
+  "original": "per-start.tsv",
+  "bytes": 10388037,
+  "sha256": "dcb8870168c5c4c5f1047cea12481cddc51788bf162d3762bc39771dad0894af",
+  "members": [
+    {
+      "file": "part-0000.gz",
+      "raw_bytes": 10388037,
+      "gzip_bytes": 1259861,
+      "gzip_sha256": "1d0dd6693085f104527d09b4c8647b13507a3b050ac5212d11487f584cb1d0a3"
+    }
+  ],
+  "reconstruct": "gzip -dc part-*.gz > per-start.tsv"
+}

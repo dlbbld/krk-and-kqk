@@ -1,56 +1,92 @@
-# Measure the frozen implementation: {{METHOD_NAME}}
+# Assess the measured result: {{METHOD_NAME}}
 
-Use your saved first-stage interpretation and implementation. Record SHA-256
-hashes of the instruction input, reading and method source before measuring.
-You may add a generic measurement harness. Keep the method selector unchanged;
-if it needs a correction, preserve the original result and report the problem.
-Any revised interpretation or implementation is a separate run.
+Your first-stage artifacts are saved and frozen. The coordinator has run your
+frozen `selector.py` with the checker that `selector-interface.md` describes.
+You did not write that checker and you do not write a measuring program now.
 
-Enumerate every legal position with exactly White's king and {{PIECE}}, Black's
-king, and White to move. Use half-move clock zero, no castling rights and no
-en-passant square. Derive and report the number of starts independently. Run
-only the supplied method; do not add an optional extension from elsewhere.
+The checker started from every legal position with exactly White's king and
+{{PIECE}}, Black's king and White to move, with half-move clock zero, no
+castling rights and no en-passant square. It followed every entry your
+selector returned and every legal Black reply. It supplied no move and chose
+none. All knowledge of the method in this result is yours.
 
-For every start, explore every permitted White candidate and every legal Black
-reply, including all tied choices. Do not select convenient, shortest or random
-White moves. The state must retain the method's required memory, not just piece
-squares. Preserve distinct interpretations as separate results.
+## New inputs
 
-For the chess-outcome statistics, a start succeeds only if every permitted
-continuation reaches checkmate.
-Missing or illegal instructed moves, stalemate, loss of the {{PIECE}}, a possible
-draw or non-terminating play are failures. Check repetition on actual board
-history, on both turns, rather than just looking for cycles in method memory.
-State explicitly if repetition or the fifty-move limit was not checked; the
-test is incomplete if a required check could not be completed. A failure on
-one branch cannot be hidden by a successful branch.
+The folder `blind-result/` holds:
 
-**DEEP RED — INSTRUCTION/CONTINUATION MISMATCH.** Also audit every stated
-phase result and rule continuation on every permitted branch. If a rule
-requires a Black reply and subsequent continuation but its White move ends
-the game, flag it prominently even when that move is checkmate, unless the
-instructions explicitly authorize termination there. Do not silently add a
-terminal-position exception, filter out the prescribed move, or treat winning
-as resolving the mismatch. Give the FEN, method memory, selecting rule,
-exact instruction quotation and a concrete witness line. Count affected
-starts separately from chess-outcome failures. Report all such findings;
-do not call the instructions fully confirmed while any remain unresolved.
-Successful mating figures do not clear these red findings.
+- `summary.json`: the number of starts, the starts that mate under every
+  option and reply, the maximum and mean of the longest lines, the states
+  reached, the starts affected by each kind of failure and audit finding with
+  up to five witnesses each, the board history, the SHA-256 of your selector
+  and of the checker, and one longest line with the rule of each White move;
+- `per-start.tsv`: for each start the longest line L(s), counted in White
+  moves including the mating move, or `-` if the start fails, and the moves
+  permitted at the start;
+- `reached.tsv`: for each board reached with White to move, every permitted
+  move with its rule number;
+- `findings.jsonl`: every failure and audit finding, one record each, with
+  the board, your memory, the detail and a line from a start. The summary
+  keeps only up to five witnesses of each kind.
 
-**One-move claims.** If the instructions mark rules as allowing exactly one
-move, check that claim at every reached position where such a rule supplies
-the move. Report each position where it supplies no move or several moves,
-with FEN, method memory, rule, exact quotation and a line reaching it.
-Count affected starts separately. Explore every move found; do not reduce a
-starred rule to one move. These findings do not change chess success, but
-the instructions are not confirmed while any remain.
+If you saved a second reading, its result is in `blind-result-<name>/`.
 
-**Instruction gaps.** Count every labelled instruction-gap result from the
-frozen selector as a missing-move failure, with its rule and a witness line.
-Do not replace it with a default move to continue the search.
+Do not consult the author's results or code. You have not been given them.
 
-For each successful start s, let L(s) be its longest permitted mating line,
-counted in White moves, including White's mating move. Report:
+## What to do
+
+Keep `selector.py` unchanged. Record the SHA-256 of `selector.py`,
+`reading.md` and `instructions.md` in your report.
+
+**1. Every failure and audit finding.** For each kind that `summary.json`
+reports for at least one start, reproduce a witness with your selector and
+classify it as one of:
+
+- **Coding mistake:** the text is clear and your selector departs from it.
+- **Your reading:** another reading of the same text avoids the result.
+- **The text:** followed literally, the instructions give this result.
+
+Give the FEN, the method memory, the selecting rule, the exact instruction
+quotation and the witness line. A failure on one branch is not excused by a
+successful branch.
+
+**DEEP RED — INSTRUCTION/CONTINUATION MISMATCH.** The checker reports every
+game that ends under an entry whose `expect` is `'reply'`. Treat each as a
+mismatch between the instruction and the play, even when the move is
+checkmate, unless the instructions explicitly authorize termination there.
+Do not add a terminal-position exception and do not treat winning as
+resolving the mismatch. Report all such findings; do not call the
+instructions fully confirmed while any remain unresolved.
+
+**One-move claims.** The checker reports every position where an instruction
+with `one_move` returned several moves. It also flags conflicting marks for
+the same rule and step in a single selector decision. It cannot see an instruction marked
+as allowing one move that supplied none, unless your selector reported that
+as a gap or a note. Say how your selector handles that case.
+
+**Selector exceptions.** A callback that raises leaves a finding at that board.
+The witness names the callback, the input memory or token when present, and
+the exception. Every start that reaches the failure loses its mating length.
+Other starts keep their results. Inspect the frozen selector at that witness
+before attributing the failure to a playing instruction.
+
+**Instruction gaps.** Every gap your selector returned counts as a missing
+move. Do not replace it with a default move.
+
+**2. A corrected selector, if needed.** If a finding is a coding mistake or
+rests on your reading, you may save a corrected program as a new file,
+`selector-corrected.py`, and say exactly what changed and why. The original
+stays as it is. The coordinator runs the corrected file as a separate run;
+the original result is kept.
+
+**3. Board history.** `summary.json` gives the most occurrences of one board
+on a single line, for each side to move, also across different memories.
+Three or more is a possible draw by repetition. The checker counts it as a
+failure of every start that can reach such a line, under "third occurrence
+of a board". State the figures and, for two or more, the example.
+
+**4. Report.** Write `measurement.md` with this table, copied from
+`summary.json` and labelled as measured by the coordinator's checker on your
+frozen selector:
 
 | Indicator | Result |
 | --- | --- |
@@ -62,38 +98,18 @@ counted in White moves, including White's mating move. Report:
 | DEEP RED instruction/continuation mismatches and affected starts | |
 | One-move claim violations, rules and affected starts | |
 | Instruction-gap results, rules and affected starts | |
-| Exhaustive run and draw checks complete? | |
+| Most occurrences of one board on a line, White to move and Black to move | |
 
-The mean is the average of per-start longest lines, not an average over games
-or random choices. If any start fails or the run is incomplete, leave the
-all-start maximum and mean undefined. You may separately report figures for
-universally successful starts, naming that cohort and its denominator.
-Failure categories may overlap; do not add them to obtain a total.
+If any start fails, leave the all-start maximum and mean undefined. Add your
+classification of every finding, the longest line from `summary.json`, and a
+list of what this result does not show: readings you did not implement,
+claims of the text that neither your selector nor the checker tests, and
+anything you could not reproduce.
 
-Retain reproducible measurement code and commands, the frozen source hashes,
-and the full result in `measurement.md`. Include one longest-line FEN and PGN
-with the selecting rule for each White move. If there is a failure, instead
-prioritise a concrete FEN and complete line to it; for a loop show the repeated
-board and method state. List any untested claim or interpretation needed.
+**5. Access.** Keep the first-stage access record frozen. Supply a dated
+stage-two access addendum listing model, provider and version if known, the
+tools and libraries used, every file read, automatically loaded environment
+documents and every additional input.
 
-Do not consult the author's results or code yet. Freeze these artifacts and
-their hashes before any later comparison with the author's implementation.
-
-Record the exact measurement harness's SHA-256 before running it and include
-that identity in the result. Retain the original stdout/progress logs, command,
-start/end dates, exit status and a machine-readable summary if produced. If a
-log or graph was not saved, state that; do not recreate an original run log.
-Any harness revision or graph reanalysis has a separate identity and must say
-which version produced each result. Preserve previous versions and results.
-
-Check the measurement harness with small controls for success, a failing choice,
-cycles and repetitions on both turns across distinct method states. Distinguish
-a second board occurrence from a claimable threefold repetition. These controls
-test the harness, not the method. Do not let successful controls replace the
-full-domain measurement or present an incomplete run as a complete result.
-
-Keep the first-stage access record frozen. Supply a dated stage-two access
-addendum listing model/provider/version if known, tools/libraries, all files
-read, automatically loaded environment documents and every additional input.
-Retain the original conversation/tool trace if available; otherwise state that
-limitation explicitly.
+Stop here. These artifacts are frozen before any comparison with the author's
+implementation.

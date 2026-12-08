@@ -1,0 +1,83 @@
+candidate d1ed7c9a94c81bd5d96089c2b293d1b968209a8f
+started 2026-12-05T08:37:45Z
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+Python 3.12.8
+python-chess 1.11.1
+macOS 26.6.2 arm64
+=== 01-cargo-test: cargo test --all-targets
+exit 0 after 13 s
+=== 02-evidence-harness: python3 tests/evidence_harness.py
+exit 0 after 296 s
+=== 03-fmt: cargo fmt --all -- --check
+exit 0 after 0 s
+=== 04-clippy: cargo clippy --all-targets -- -D warnings
+exit 0 after 1 s
+=== 05-doc-gates: python3 tools/doc_gates.py
+exit 0 after 1 s
+=== 06-pytest: python3 -m pytest -q tests
+exit 0 after 6 s
+=== 07-audit-krk-half: ./target/release/krk_daniel --half audit
+exit 0 after 1 s
+=== 08-audit-krk-half-optimized: ./target/release/krk_daniel --half-optimized audit
+exit 0 after 0 s
+=== 09-audit-krk-quarter: ./target/release/krk_daniel --quarter audit
+exit 0 after 0 s
+=== 10-audit-kqk-knight-follow: ./target/release/kqk_daniel --knight-follow audit
+exit 0 after 1 s
+=== 11-live-checks: python3 tools/live_checks.py
+exit 0 after 266 s
+=== 12-build-id: ./target/release/krk_daniel build-id
+exit 0 after 0 s
+=== 13-method-surface: python3 tools/checks/method_surface_check.py --binary-dir target/release
+exit 0 after 0 s
+=== 14-glossary: python3 tools/glossary_gate.py
+exit 0 after 0 s
+git status after the runs:
+finished 2026-12-05T08:47:31Z
+
+candidate d1ed7c9a94c81bd5d96089c2b293d1b968209a8f
+Lean checks, started 2026-12-05T08:37:47Z
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+=== 15-lean-build: lake build
+exit 0 after 46 s
+=== 16-lean-dumps: lake build Dump KnightFollowDump QuarterDump
+exit 0 after 80 s
+=== 17-compare-krk-half-labels: python3 compare_with_graph.py run/half-graph.txt table.bin edges.txt
+exit 0 after 11 s
+=== 18-compare-krk-half: python3 compare_reachable.py run/half-graph.txt table.bin edges.txt
+exit 0 after 8 s
+=== 19-compare-kqk-knight-follow: python3 compare_reachable.py run/kf-graph.txt kf-table.bin kf-edges.txt
+exit 0 after 13 s
+=== 20-compare-krk-quarter: python3 compare_reachable.py run/quarter-graph.txt quarter-table.bin quarter-edges.txt
+exit 0 after 12 s
+git status after the Lean runs:
+Lean checks finished 2026-12-05T08:40:41Z
+
+Document, book and identity checks, same checkout
+=== 22-sync-half-book: python3 tools/sync_method_book.py --check
+exit 0 after 0 s
+=== 23-sync-quarter-book: python3 tools/sync_quarter_book.py --check
+exit 0 after 1 s
+=== 24-half-book: python3 tools/checks/krk_half_method_book_html_check.py docs/methods/book/krk-half-board-method-book.html run/half-graph.txt
+exit 0 after 3 s
+=== 25-quarter-book: python3 tools/checks/krk_quarter_book_html_check.py docs/methods/book/krk-quarter-board-method-book.html run/quarter-graph.txt
+exit 0 after 3 s
+=== 26-knight-follow-book: python3 tools/checks/kqk_knight_follow_book_html_check.py docs/methods/book/kqk-knight-follow-method-book.html run/kf-graph.txt
+exit 0 after 3 s
+=== 27-half-examples: python3 tools/krk_pgn.py --half-board-examples --check
+exit 0 after 1 s
+=== 28-half-explanation-games: python3 tools/krk_half_explanation_games.py --check
+exit 0 after 0 s
+=== 21-instruction-hashes
+krk-half 2be3ea6db90f9e6a342ea10007eccb246f9ee9f3f362136bdb9950e810dc2e8c SAME as reviewed
+krk-quarter 55b00c597dcf2bd807a68f2779e827535ce62a57a45ea95de8cd220f55789c9d SAME as reviewed
+kqk-knight-follow 3ae6200cd84cb068bdbd4c0638775f43c6193909f6ec18f28a0b2ee4129f12e0 SAME as reviewed
+=== 29-paper-appendices: python3 paper/tools/instructions_to_tex.py (git status stayed empty)
+krk-half: 2be3ea6db90f9e6a342ea10007eccb246f9ee9f3f362136bdb9950e810dc2e8c
+krk-quarter: 55b00c597dcf2bd807a68f2779e827535ce62a57a45ea95de8cd220f55789c9d
+kqk-knight-follow: 3ae6200cd84cb068bdbd4c0638775f43c6193909f6ec18f28a0b2ee4129f12e0
+=== 30-graph-hashes (raw SHA-256 of the exported graphs, LF)
+d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2  half-graph.txt
+b3e333c2d21738c2bf6622cbd18b204c6f88bfb272dac601f6485e71990c0ca4  kf-graph.txt
+822dac9f753971651078f91aac29661d06830546fd42dd225bd7db3688f51912  quarter-graph.txt

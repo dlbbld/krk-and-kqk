@@ -1,0 +1,34 @@
+{
+  "closed": "2026-12-02T15:12:20Z",
+  "reason": "complete: four stages frozen, intact and past their access gates",
+  "closed by": "the coordinator, by hand, following limit 3 of Codex's re-audit: after_review.py's selection of shared temp entries by owner and age was not used",
+  "cli state archived": [
+    ".grok/sessions",
+    ".grok/memtrace",
+    ".grok/logs"
+  ],
+  "cli state files": 79,
+  "temp entries archived and removed": [
+    "/private/tmp/sessions",
+    "/private/tmp/grok-file-lock-507",
+    "/private/tmp/krk-written"
+  ],
+  "temp files": 65,
+  "why these temp entries are this run's": "the account check before stage one listed no reviewer entry in the shared temp folders; /private/tmp/sessions held only the folder named after this run's session id 5a0e818a-cd14-4c1d-831b-3498e498e6db; grok-file-lock-507 is the CLI's own usage lock; /private/tmp/krk-written is the stage-four archive as unpacked by Grok's replay_companion.py, which names that path",
+  "reviewer's other scratch files": "Grok removed its other scratch files under /tmp itself in stages one, three and four",
+  "live workspace before removal": "equal to the stage-four frozen copy, file for file by SHA-256",
+  "removed": [
+    "/Users/reviewer/gate-2026-12-02/grok/krk-quarter",
+    "/Users/reviewer/coordinator-2026-12-02/krk-quarter",
+    "/Users/reviewer/.grok/sessions",
+    "/Users/reviewer/.grok/memtrace",
+    "/private/tmp/sessions",
+    "/private/tmp/grok-file-lock-507",
+    "/private/tmp/krk-written"
+  ],
+  "log truncated": "/Users/reviewer/.grok/logs/unified.jsonl",
+  "memory clear": "Nothing to clear: no memory files found.",
+  "proxy stopped": true,
+  "coordinator's leftover process": "A search of the reviewer's home folder for method text, started by the coordinator at the close of the half-board run (11:30 UTC), was still running under the reviewer account during this run and was stopped at this close. Its command line held the terms 'half cage', 'rank cage' and 'krk'. Grok's four run streams contain no process listing, no 'half cage' and no trace of that command.",
+  "kept by the coordinator, not published": "the four raw run streams and the two archives of the CLI state"
+}

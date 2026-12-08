@@ -7,15 +7,15 @@
 [Result "1-0"]
 [FEN "3R4/8/8/8/8/2K5/8/4k3 w - - 0 1"]
 [SetUp "1"]
-[Source "4d241a147da76bb8"]
-[SourceCommit "f3d1549457614420079e56ba7d11615b324798b4"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
 [WhiteMoveCount "3"]
 [RulesCovered "2.F5 2.F5(1) 2.F5(2)"]
 
 1. Re8+
-{ [%rule 2.F5] [%phase 2] The file cage has depth five. Black's king is two files from ours with the rook's file between them, and our king is on rank 3 with Black on rank 1: Check with mate trap. Re8+ checks on Black's file. Here Black steps to d1, on our king's side of the rook's file, so there is no file cage now: continue with the two-move manoeuvre. The other replies, Kf1 and Kf2, are on the far side: see game 6. }
+{ [%rule 2.F5] [%phase 2] The file cage has depth five. Our king, the rook and Black's king stand on three consecutive files with the rook on the middle one, Black's king is not on file a or file h, and our king is on rank 3 with Black's king on rank 1: Check with mate trap. Re8+ checks on Black's file. Here Black steps to d1, on our king's side of the rook's file, so there is no file cage now: perform the trap mate. The other replies, Kf1 and Kf2, are on the far side. The file-retreat example illustrates that type of reply from a different position. }
 1... Kd1 2. Re7
 { [%rule 2.F5(1)] [%phase 2] The rook is already on rank 8, the edge rank farthest from Black's rank, so it moves one square inward: Re7. Black has just one reply. }
 2... Kc1 3. Re1#
-{ [%rule 2.F5(2)] [%phase 2] Move the rook along its file onto Black's rank: Re1 mate. Our king on c3 covers b2, c2 and d2. }
+{ [%rule 2.F5(2)] [%phase 2] Move the rook onto Black's rank: Re1 mate. Our king on c3 covers b2, c2 and d2. }
 1-0

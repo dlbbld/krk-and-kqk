@@ -1,0 +1,17 @@
+08:35:28 sandbox self-test: 13 of 13 as required
+08:35:28 reviewer account check: clean
+08:35:28 stage1: 3 files given
+08:35:28 krk-quarter stage1 frozen: 19 files
+08:36:12 frozen blind-original: 7 files, ok
+08:36:13 stage2: 5 files given
+08:36:13 krk-quarter stage2 frozen: 26 files
+08:37:12 frozen paired-original: 9 files, ok
+08:37:12 stage3: 5 files given
+08:37:12 krk-quarter stage3 frozen: 33 files
+08:37:13 stage4: 2 files given
+08:37:13 krk-quarter stage4 frozen: 38 files
+08:37:13 krk-quarter: all four stages frozen; the workspace is kept until the coordinator has reviewed them
+rehearsal good: the driver ended with exit 0
+workspace at the end: 02-measure.md 03-author-source.zip 03-compare.md 04-explanations-and-companion.md 04-written-material.zip access-stage2.md access-stage3.md access-stage4.md access.md blind-result companion-review.md comparison comparison.md explanations-review.md games.md instructions.md measurement.md prompt.md reading.md sandbox-observations.txt selector-interface.md selector.py usability.md
+closed (complete: four stages frozen); archives in /Users/claudecode/review-krk-half-2026-12-02/rehearsal/good/krk-quarter/grok-after-review-archive
+rehearsal good: as expected

@@ -1,0 +1,22 @@
+{
+ "results": {
+  "krk-half-pairing": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 126.1
+  },
+  "krk-quarter-pairing": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 26.2
+  },
+  "knight-document-model": {
+   "passed": true,
+   "exit": 0,
+   "seconds": 21.6
+  }
+ },
+ "failed": [],
+ "passed": true,
+ "seconds": 178.6
+}

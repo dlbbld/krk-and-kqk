@@ -38,7 +38,7 @@ and the 32-move Knight Follow game. Each includes the standard game headers,
 SetUp/FEN starting position, result, and every White rule identifier as a
 comment, such as `{ 2.R4 }`. The linked fully annotated original PGNs remain.
 
-The [export checker](../tools/checks/longest_pgn_exports.py) parses the actual
+The [export checker](https://github.com/dlbbld/krk-and-kqk/blob/420d115cd15bc86bf91ab47723e9a23007d76489/tools/checks/longest_pgn_exports.py) parses the actual
 Markdown code blocks and text extracted from the PDFs. It requires the same
 starting FEN, complete move sequence, White rule comments, result and final
 checkmate as the original PGN. This verifies importable syntax and preserved

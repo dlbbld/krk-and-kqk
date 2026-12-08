@@ -1,7 +1,7 @@
 import Chess
 
-/-! The KRK half-board method (experiment, not project evidence), written from
-`docs/methods/krk-half-board-method.md`, rules 0.1 to 2.F7.
+/-! The KRK half-board method, written from
+`docs/methods/krk-half-board-method.md`, rules 0.1 to 2.F7 and the trap mate.
 
 Reading used where the text leaves a case open: such a case supplies no move.
 The theorem then fails for any start that can reach it, so a proved theorem
@@ -11,7 +11,10 @@ shows that these cases never arise.
 - A rule whose condition holds must supply its move; play does not fall
   through to the next rule.
 - Rank play needs a rank cage and file play a file cage, except in the
-  two-move finish of 2.R5/2.F5.
+  trap mate.
+- Where the text names only the rank or file the rook moves to, every legal
+  rook move ending there is permitted. The theorem's legality and mating
+  checks then apply to each of them.
 - Resuming at 1.1 needs a position without a half cage.
 - A move the text calls mate has no continuation.
 
@@ -30,10 +33,10 @@ inductive Mode where
   | select       -- proceed to phase two and select the direction
   | rank         -- rank play, continue with 2.R1
   | file         -- file play, continue with 2.F1
-  | rankPending  -- after the 2.R5 check: rank cage or two-move finish
+  | rankPending  -- after the 2.R5 check: rank cage or trap mate
   | filePending  -- after the 2.F5 check
-  | rankMate     -- 2.R5 step 2 is next
-  | fileMate     -- 2.F5 step 2 is next
+  | rankMate     -- trap mate in rank play, step 2 is next
+  | fileMate     -- trap mate in file play, step 2 is next
 deriving DecidableEq, Repr
 
 /-- A permitted White move: the new position, what is remembered, and
@@ -87,18 +90,23 @@ def oppositionOnRank (p : Pos) : Bool :=
 
 def opposition (p : Pos) : Bool := oppositionOnFile p || oppositionOnRank p
 
-/-- `s` is on an outer line on which neither king stands. -/
-def onKingFreeEdge (p : Pos) (s : Nat) : Bool :=
-  (rankOf s == 0 && rankOf p.wk != 0 && rankOf p.bk != 0) ||
-  (rankOf s == 7 && rankOf p.wk != 7 && rankOf p.bk != 7) ||
-  (fileOf s == 0 && fileOf p.wk != 0 && fileOf p.bk != 0) ||
-  (fileOf s == 7 && fileOf p.wk != 7 && fileOf p.bk != 7)
+/-- The outer ranks and files, including their corners. -/
+def isBoardEdge (s : Nat) : Bool :=
+  rankOf s == 0 || rankOf s == 7 || fileOf s == 0 || fileOf s == 7
 
 /-- The edge file farthest from Black's king's file. -/
 def farFile (p : Pos) : Nat := if fileOf p.bk ≤ 3 then 7 else 0
 
 def rookTo (p : Pos) (t : Nat) (mode : Mode) (mustMate : Bool := false) : Mv :=
   ⟨{ p with r := t }, mode, mustMate⟩
+
+/-- "Move the rook to file `f`": every legal rook move ending on that file. -/
+def rookToFile (p : Pos) (f : Nat) (mode : Mode) (mustMate : Bool := false) : List Mv :=
+  ((rookTargets p).filter fun t => fileOf t == f).map fun t => rookTo p t mode mustMate
+
+/-- "Move the rook onto rank `r`": every legal rook move ending on that rank. -/
+def rookToRank (p : Pos) (r : Nat) (mode : Mode) (mustMate : Bool := false) : List Mv :=
+  ((rookTargets p).filter fun t => rankOf t == r).map fun t => rookTo p t mode mustMate
 
 /-- Keep the elements of `l` with the smallest value of `f`. -/
 def smallest (f : Nat → Nat) (l : List Nat) : List Nat :=
@@ -111,12 +119,12 @@ def zeroEntry (p : Pos) : Bool :=
   ((oppositionOnFile p && dist (fileOf p.r) (fileOf p.bk) == 1) ||
    (oppositionOnRank p && dist (rankOf p.r) (rankOf p.bk) == 1))
 
-/-- 0.1 step 1: along its rank, one square further from the kings' file. -/
+/-- 0.1 step 1: to file c if the kings are on file a, to file f if they are
+on file h. -/
 def zeroA1 (p : Pos) : List Mv :=
-  let rf := fileOf p.r
   let kf := fileOf p.bk
-  if kf < rf then [rookTo p (sq (rf + 1) (rankOf p.r)) .zeroA2]
-  else if rf < kf && 0 < rf then [rookTo p (sq (rf - 1) (rankOf p.r)) .zeroA2]
+  if kf == 0 then rookToFile p 2 .zeroA2
+  else if kf == 7 then rookToFile p 5 .zeroA2
   else []
 
 /-- 0.1 step 2: one square along its file farther from Black's king's rank;
@@ -128,9 +136,9 @@ def zeroA2 (p : Pos) : List Mv :=
   else if rr < br then [rookTo p (sq (fileOf p.r) (if 0 < rr then rr - 1 else rr + 1)) .zeroA3]
   else []
 
-/-- 0.1 step 3: along its file onto Black's king's rank: mate. -/
+/-- 0.1 step 3: onto Black's king's rank: mate. -/
 def zeroA3 (p : Pos) : List Mv :=
-  [rookTo p (sq (fileOf p.r) (rankOf p.bk)) .zeroA3 true]
+  rookToRank p (rankOf p.bk) .zeroA3 true
 
 /-! ### Phase one -/
 
@@ -146,21 +154,21 @@ def phaseOne (p : Pos) : List Mv :=
   let made := rankMade ++ fileMade
   if !made.isEmpty then made.map fun t => rookTo p t .select
   else
-    -- 1.2 Reach a king-free edge line.
-    let edge := targets.filter fun t => onKingFreeEdge p t && !adjacent p.bk t
-    if !onKingFreeEdge p p.r && !edge.isEmpty then edge.map fun t => rookTo p t .one
+    -- 1.2 Reach the edge.
+    let edge := targets.filter fun t => isBoardEdge t && !adjacent p.bk t
+    if !isBoardEdge p.r then edge.map fun t => rookTo p t .one
     else
       -- 1.3 Go to a corner; 1.4 Go to another corner.
       (targets.filter fun t => corner t && !adjacent p.bk t).map fun t => rookTo p t .one
 
 /-! ### Phase two, rank instructions -/
 
-/-- 2.R7 and step 1 of the 2.R5 finish: to the edge file farthest from
-Black's king's file; if already there, one square inward. -/
-def waitMove (p : Pos) (mode : Mode) : Mv :=
+/-- 2.R7 and step 1 of the trap mate: to the edge file farthest from
+Black's king's file; if already on that file, one square inward. -/
+def waitMove (p : Pos) (mode : Mode) : List Mv :=
   let far := farFile p
-  let f := if fileOf p.r == far then (if far == 7 then 6 else 1) else far
-  rookTo p (sq f (rankOf p.r)) mode
+  if fileOf p.r == far then [rookTo p (sq (if far == 7 then 6 else 1) (rankOf p.r)) mode]
+  else rookToFile p far mode
 
 /-- One king step towards `t`: along a shared rank or file, otherwise
 diagonally. -/
@@ -175,24 +183,26 @@ def rankRules (p : Pos) : List Mv :=
   let rf := fileOf p.r
   let br := rankOf p.bk
   let bf := fileOf p.bk
-  let farSq := sq (farFile p) rr
+  let wr := rankOf p.wk
   -- 2.R1 Tighten the rank cage.
   let tighter := (rookTargets p).filter fun t =>
     fileOf t == rf && between rr (rankOf t) br && !adjacent p.bk t
   let best := smallest (fun t => dist (rankOf t) br) tighter
   if !best.isEmpty then best.map fun t => rookTo p t .rank
   else
-    -- 2.R2 Tightening square attacked.
-    let one := sq rf (if rr < br then rr + 1 else rr - 1)
-    if rankOf one != br && adjacent p.bk one then [rookTo p farSq .rank]
+    -- 2.R2 Tightening square attacked: Black's king a knight's move from
+    -- the rook with one rank between them.
+    if dist bf rf == 1 && dist br rr == 2 then rookToFile p (farFile p) .rank
     -- 2.R3 Evade rook.
-    else if adjacent p.bk p.r then [rookTo p farSq .rank]
+    else if adjacent p.bk p.r then rookToFile p (farFile p) .rank
     -- 2.R4 Check in king opposition.
-    else if opposition p then [rookTo p (sq rf br) .rank (br == 0 || br == 7)]
-    -- 2.R5 Check with mate trap.
-    else if 2 < rankDepth p && dist (rankOf p.wk) br == 2 &&
+    else if opposition p then rookToRank p br .rank (br == 0 || br == 7)
+    -- 2.R5 Check with mate trap: three neighbouring ranks with the rook on
+    -- the middle one, Black's king not on rank 1 or rank 8.
+    else if ((wr + 1 == rr && rr + 1 == br) || (br + 1 == rr && rr + 1 == wr)) &&
+        br != 0 && br != 7 &&
         ((fileOf p.wk == 2 && bf ≤ 1) || (fileOf p.wk == 5 && 6 ≤ bf)) then
-      [rookTo p (sq rf br) .rankPending]
+      rookToRank p br .rankPending
     -- The king approach square is defined only next to the rook's rank.
     else if dist br rr != 1 then []
     else
@@ -200,15 +210,16 @@ def rankRules (p : Pos) : List Mv :=
       -- 2.R6 King approach.
       if p.wk != target then [⟨{ p with wk := stepTowards p.wk target }, .rank, false⟩]
       -- 2.R7 Rook waiting move.
-      else [waitMove p .rank]
+      else waitMove p .rank
 
-/-- After the 2.R5 check and Black's reply. -/
+/-- After the 2.R5 check and Black's reply: 2.R1 if there is still a rank
+cage, otherwise step 1 of the trap mate. -/
 def rankPending (p : Pos) : List Mv :=
-  if rankCage p then rankRules p else [waitMove p .rankMate]
+  if rankCage p then rankRules p else waitMove p .rankMate
 
-/-- 2.R5 step 2: along its rank onto Black's king's file: mate. -/
+/-- Trap mate, rank play, step 2: onto Black's king's file: mate. -/
 def rankMate (p : Pos) : List Mv :=
-  [rookTo p (sq (fileOf p.bk) (rankOf p.r)) .rankMate true]
+  rookToFile p (fileOf p.bk) .rankMate true
 
 /-! ### File play and phase 0.2, by exchanging files and ranks -/
 

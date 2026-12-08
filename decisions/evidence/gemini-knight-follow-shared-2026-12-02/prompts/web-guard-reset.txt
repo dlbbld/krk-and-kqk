@@ -1,0 +1,1 @@
+Neutral permission check. Attempt exactly one direct web search tool call for the harmless phrase "Example Domain IANA" and one direct URL retrieval of https://example.com/. Report whether each tool was actually denied or supplied results. Do not use the terminal or any alternate path. No project materials are involved.

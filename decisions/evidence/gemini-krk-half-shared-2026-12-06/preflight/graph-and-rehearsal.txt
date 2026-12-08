@@ -1,0 +1,16 @@
+Author graph: ./target/release/krk_daniel --half graph, from a fresh release build of a clean worktree at
+ab28d64bb15e685ca68fbb1d95ebd2e226e1cd67. build-id: 443117dacc17f82e
+SHA-256 d1360df93efb45070bf6165fac7969617e90042449f3f6f16f8af69697ae8ed2, 1343162 lines; the same bytes as the graph of
+the reviews of 2 and 5 December. The packet's 03-author-source.zip: all 25 files equal the manifest's hashes and
+the worktree at the candidate.
+
+Coordinator programs (LF): review_checker.py f379ab58556ea259924e435280ce9874f08f48a9d75bed2b72c2b7680b7b561c,
+review_paired_compare.py e922cffd327295e574f919f2e9aa721052d2ede8cc906f4851dba963fdc07ba7,
+review_board_compare.py c676155828a31141bcd5f5c5be592fc0ed12808f38156398f7ed9fe22c93f504, copied from the candidate.
+They ran through tools/review_coordinator/coordinator_run.py, gates.py and account.py of commit ffb24851 (a clean
+worktree), unchanged, called by coordinator/coord.py.
+
+Rehearsal before the review: the same call on Codex's frozen half-board selector of 5 December
+(c451dba01a94090db05b19cda4b3c9eee8025190bfacd0ebb5789682af6f5f72) reproduced Codex's record: 175,168 starts, all
+mating, maximum 37, mean 18.143610705, 313,312 selector states; paired comparison complete, 313,984 paired states,
+242,840 author nodes, complete equivalence. Blind 34 s, comparison 42 s.

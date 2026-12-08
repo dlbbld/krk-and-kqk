@@ -1,8 +1,11 @@
 import QuarterFinish
 import Game
 
-/-! The KRK quarter-board procedure. Direct continuations are distinct from
-phase entry. In phase four the chosen corner and orientation are remembered. -/
+/-! The KRK quarter-board procedure, written from
+`docs/methods/krk-quarter-board-method.md`. Direct continuations are distinct
+from phase entry. In phase four the chosen corner and orientation are
+remembered. Where the text names only the rank or file the rook moves to,
+every legal rook move ending there is permitted. -/
 namespace Quarter
 
 inductive Memory where
@@ -39,17 +42,27 @@ def shrinks (p : Pos) (c : Corner) : List Nat :=
 
 def closer (a b : Nat) : Nat := if a < b then a+1 else if b < a then a-1 else a
 
+/-- King distance: the larger of the file and rank differences. -/
+def kingDist (a b : Nat) : Nat := max (dist (fileOf a) (fileOf b)) (dist (rankOf a) (rankOf b))
+
+/-- The prescribed mate: 5.R1, 5.F1, the last step of 5.R2 and 5.F2, and the
+mating moves of the rare corner start mate. -/
+def mate (p : Pos) (ax : Axis) : List Move :=
+  (matingMoves p ax).map fun q => ⟨q, .lastMate ax, true⟩
+
+/-- The rare corner start mate. A: the kings share a file; B: they share a
+rank. Step 1 goes to file c or f (rank 3 or 6), by the kings' edge line. -/
 def cornerTask (p : Pos) : List Move :=
   let ax := if oppositionOnFile p then Axis.rank else Axis.file
   let across := match ax with
     | .rank => dist (fileOf p.r) (fileOf p.bk)
     | .file => dist (rankOf p.r) (rankOf p.bk)
   if across ≤ 1 then
-    let t := match ax with
-      | .rank => sq (if fileOf p.bk == 0 then 2 else 5) (rankOf p.r)
-      | .file => sq (fileOf p.r) (if rankOf p.bk == 0 then 2 else 5)
-    [rook p t (.cornerWait ax)]
-  else [⟨matingMove p ax, .lastMate ax, true⟩]
+    let ts := match ax with
+      | .rank => (rookTargets p).filter fun t => fileOf t == (if fileOf p.bk == 0 then 2 else 5)
+      | .file => (rookTargets p).filter fun t => rankOf t == (if rankOf p.bk == 0 then 2 else 5)
+    ts.map fun t => rook p t (.cornerWait ax)
+  else mate p ax
 
 def cornerWait (p : Pos) (ax : Axis) : List Move :=
   -- The same waiting step as half-board 0.1(2), transposed for shared ranks.
@@ -76,9 +89,10 @@ def phaseTwo (p : Pos) : List Move :=
   if corner p.bk && opposition p then cornerTask p else
   let build := guardedBuild p
   if !build.isEmpty then build.map fun t => rook p t .enterThree else
-  ((rookTargets p).filter fun t => adjacent p.r t &&
-    (if rankOf p.r == rankOf p.wk then fileOf t == fileOf p.r
-     else rankOf t == rankOf p.r)).map fun t => rook p t .afterStep
+  -- 2.3: to a square diagonally next to our king.
+  ((rookTargets p).filter fun t =>
+    dist (fileOf t) (fileOf p.wk) == 1 && dist (rankOf t) (rankOf p.wk) == 1).map
+    fun t => rook p t .afterStep
 
 def afterShrink (p : Pos) (t : Nat) : Move :=
   let q := {p with r := t}
@@ -98,19 +112,24 @@ def phaseThree (p : Pos) (c : Corner) : List Move :=
   let f := fileOf p.r
   let r := rankOf p.r
   let targets := [sq (closer f (fileOf k)) r, sq f (closer r (rankOf k))]
+  -- 3.2 Shrink with king and rook.
   let steps := targets.filter (whiteKingMoveOK p)
   if !steps.isEmpty then steps.map fun t => king p t .restore
-  else if targets.any (fun t => t != p.wk && adjacent p.wk t && adjacent p.bk t) then
-    let t := if fileOf p.wk == f then sq (fileOf p.bk) (rankOf p.wk)
-      else if fileOf p.wk == fileOf p.bk then sq f (rankOf p.wk)
-      else if rankOf p.wk == r then sq (fileOf p.wk) (rankOf p.bk)
-      else sq (fileOf p.wk) r
-    [king p t .three]
-  else ([sq f (rankOf p.wk), sq (fileOf p.wk) r].filter (whiteKingMoveOK p)).map
-    fun t => king p t .three
+  -- 3.3 Approach: at king distance two from both king shrink targets. Both
+  -- moves are permitted; neither is tested for legality here.
+  else if targets.all (fun t => kingDist p.wk t == 2) then
+    [sq f (rankOf p.wk), sq (fileOf p.wk) r].map fun t => king p t .three
+  -- 3.4 King waiting move: out of opposition to the square next to the rook,
+  -- otherwise into opposition.
+  else
+    let steps := (List.range 64).filter (whiteKingMoveOK p)
+    let ts := if opposition p then
+        steps.filter fun t => adjacent t p.r && !opposition {p with wk := t}
+      else steps.filter fun t => opposition {p with wk := t}
+    ts.map fun t => king p t .three
 
 def phaseFive (p : Pos) (c : Corner) (ax : Axis) : List Move :=
-  if p.bk == fromCorner c 0 0 then [⟨matingMove p ax, .lastMate ax, true⟩] else
+  if p.bk == fromCorner c 0 0 then mate p ax else
   (waits p ax).map fun t => rook p t (.lastMate ax)
 
 def phaseFour (p : Pos) (c : Corner) (ax : Axis) : List Move :=
@@ -162,6 +181,6 @@ def permitted (p : Pos) : Memory → List Move
   | .approach c ax => phaseFour p c ax
   | .finish c ax => phaseFive p c ax
   | .cornerWait ax => cornerWait p ax
-  | .lastMate ax => [⟨matingMove p ax, .lastMate ax, true⟩]
+  | .lastMate ax => mate p ax
 
 end Quarter

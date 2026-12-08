@@ -1,0 +1,19 @@
+[Event "Connect directly into the target cage"]
+[Site "Illustrated companion"]
+[Date "2026.11.30"]
+[Round "?"]
+[White "KRK quarter-board"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/4R3/2K5/k7 w - - 0 1"]
+[SetUp "1"]
+[Source "dfb8de021c2f3b69"]
+[SourceCommit "3d0a722b0bf455bb912fd72719a1387ed6b43376"]
+[WhiteMoveCount "3"]
+[RulesCovered "1.2 5.F2(1) 5.F2(2)"]
+
+1. Rb3
+{ [%rule 1.2] [%phase 1] Rb3 puts the rook under its king’s guard and puts both pieces on their lock squares. }
+1... Ka2 2. Rc3
+{ [%rule 5.F2(1)] [%phase 5] Black is on a2. Wait one move to force the corner. } 2... Ka1 3.
+Ra3# { [%rule 5.F2(2)] [%phase 5] } 1-0

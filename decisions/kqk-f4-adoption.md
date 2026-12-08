@@ -16,7 +16,7 @@ diagonal preference has not become a mandatory rule or an adopted explanation ti
 
 The [playing instructions](../docs/methods/kqk-knight-follow-method.md), explanations,
 examples, [implementation guide](../docs/implementation.md), Rust move generator,
-independent instruction model and [standing decision](../PROJECT_DNA.md) now agree.
+independent instruction model and [standing decision](development/project-decisions.md) now agree.
 F4 retains all legal king steps outside the cage. The distance comparison and
 its reduce-or-maintain branch have been removed.
 

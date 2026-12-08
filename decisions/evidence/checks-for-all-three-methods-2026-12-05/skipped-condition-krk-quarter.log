@@ -1,0 +1,30 @@
+{
+ "method": "krk-quarter",
+ "decisions": 175168,
+ "passed-over true conditions": {},
+ "undefined conditions": {},
+ "positive control (a rule's own condition where it is chosen)": {
+  "B1: own condition True": 32,
+  "C1: own condition True": 400,
+  "FF4: own condition True": 20,
+  "FR4: own condition True": 20,
+  "MF1: own condition True": 4,
+  "MR1: own condition True": 4,
+  "R4: own condition True": 1600
+ },
+ "passed-over evaluations per rule": {
+  "B1": 8472,
+  "C1": 155112,
+  "FF4": 260,
+  "FR4": 260,
+  "MF1": 4,
+  "MR1": 4,
+  "R4": 480
+ },
+ "rare corner start mate, branch by the rook's line": {
+  "agrees: File mate": 168,
+  "agrees: Prepare rook waiting move": 96,
+  "agrees: Rank mate": 168
+ },
+ "examples": {}
+}

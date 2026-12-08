@@ -1,0 +1,60 @@
+{
+  "reviewer": "Grok CLI 1.0.67, model grok-4.7 (reported as grok-4.7-build), effort high",
+  "source": "the end record of each stage's run stream, as copied into the stage launch records",
+  "stages": {
+    "stage1": {
+      "started": "2026-12-02T13:24:08Z",
+      "ended": "2026-12-02T14:14:22Z",
+      "seconds": 3014,
+      "input_tokens": 301007,
+      "output_tokens": 193495,
+      "reasoning_tokens (part of output)": 151411,
+      "cache_read_input_tokens": 1858304,
+      "model_calls": 20,
+      "cost_usd_reported": 2.692136
+    },
+    "stage2": {
+      "started": "2026-12-02T14:15:28Z",
+      "ended": "2026-12-02T14:22:44Z",
+      "seconds": 436,
+      "input_tokens": 39404,
+      "output_tokens": 30078,
+      "reasoning_tokens (part of output)": 19173,
+      "cache_read_input_tokens": 889600,
+      "model_calls": 16,
+      "cost_usd_reported": 0.704076
+    },
+    "stage3": {
+      "started": "2026-12-02T14:24:04Z",
+      "ended": "2026-12-02T14:33:25Z",
+      "seconds": 561,
+      "input_tokens": 50998,
+      "output_tokens": 31565,
+      "reasoning_tokens (part of output)": 25556,
+      "cache_read_input_tokens": 1396736,
+      "model_calls": 14,
+      "cost_usd_reported": 0.989754
+    },
+    "stage4": {
+      "started": "2026-12-02T14:33:26Z",
+      "ended": "2026-12-02T15:09:52Z",
+      "seconds": 2186,
+      "input_tokens": 248318,
+      "output_tokens": 129630,
+      "reasoning_tokens (part of output)": 93069,
+      "cache_read_input_tokens": 7249280,
+      "model_calls": 56,
+      "cost_usd_reported": 5.235782
+    }
+  },
+  "review total": {
+    "seconds": 6197,
+    "input_tokens": 639727,
+    "output_tokens": 384768,
+    "reasoning_tokens (part of output)": 289209,
+    "cache_read_input_tokens": 11393920,
+    "model_calls": 106,
+    "cost_usd_reported": 9.621748
+  },
+  "first request to stage-four freeze, seconds": 6344
+}

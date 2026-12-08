@@ -1,3 +1,0 @@
-*.md -text
-*.py -text
-*.json text eol=lf

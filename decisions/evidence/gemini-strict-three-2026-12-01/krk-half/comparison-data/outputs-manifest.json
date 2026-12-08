@@ -1,0 +1,30 @@
+{
+  "scope": "Code-aware paired-state comparison output; see reviewer assessment for coverage",
+  "files": [
+    {
+      "path": "comparison-states.jsonl",
+      "sha256": "4ea4b377a0e9edb6c8a7b4ff190daba4f868307afa970261beee88ee3329217f",
+      "bytes": 407345706
+    },
+    {
+      "path": "comparison-summary.json",
+      "sha256": "6350982d7603dabf09f59c3241de802621a8c70d37c0c976b0c2281151b6c3a4",
+      "bytes": 16159
+    },
+    {
+      "path": "exit-status.txt",
+      "sha256": "40888cb3f54c213d14e8ce689bdc5f2298b94541e5cbd7193a8527fd4222a8dc",
+      "bytes": 88
+    },
+    {
+      "path": "frozen-hashes.sha256",
+      "sha256": "eb3ef02a7b2152f48bf874df7a35068d3561fbf02862f13c8e0e60493aaab269",
+      "bytes": 1111
+    },
+    {
+      "path": "run.log",
+      "sha256": "1627d597f6c330887b81c506a084541bbcb655037ad7b625a80c5f60bcd17e65",
+      "bytes": 1609
+    }
+  ]
+}

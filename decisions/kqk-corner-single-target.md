@@ -61,7 +61,7 @@ It does not repair a queen shift that was itself illegal or stalemating.
 These bounds exclude the initial queen shift. Including it can add one White
 move, giving up to nine for this fixed-target refinement where that shift is
 valid. This is not a bound for an adopted whole half-board method. The
-[earlier startup investigation](kqk-half-corner-finish.md) still has occupied
+earlier startup investigation (removed on 2026-11-30, kept in release 0.8.0) still has occupied
 destinations and stalemating shifts, and the need for a local entry during
 ordinary play.
 

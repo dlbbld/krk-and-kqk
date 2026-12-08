@@ -1,0 +1,7 @@
+starts 144508 states 285848 memories 7 boards 144508
+problems 0 []
+mate under a rule that requires a Black reply 0 []
+all mate True max 31 sum 2078428 starts with the maximum 64
+rules ['0.1', '1.1', '1.2', '1.3', '2.1', '2.2', '3.1', '3.2', '3.3', '3.4', '3.5', '4.1', '4.2']
+starred rules, (rule, number of moves) -> states [(('0.1', 1), 192), (('3.1', 1), 832), (('3.2', 1), 3408), (('3.3', 1), 3408), (('4.1', 1), 3408), (('4.2', 1), 56)]
+memories [('enter phase 0', 144508), ('enter phase 2', 69008), ('enter phase 3', 24688), ('resume at 3.1', 22528), ('resume at 2.1', 19360), ('resume at 1.1', 4868), ('resume at 4.1', 888)]

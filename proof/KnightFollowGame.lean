@@ -1,8 +1,8 @@
 import KnightFollow
 import Table
 
-/-! The game between the Knight Follow method and Black (experiment, not
-project evidence), and the argument that a table of move counts proves the
+/-! The game between the Knight Follow method and Black,
+and the argument that a table of move counts proves the
 mating guarantee. The structure follows `Game.lean`. -/
 namespace Kqk.KnightFollow
 

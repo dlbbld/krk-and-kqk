@@ -1,0 +1,151 @@
+{
+  "reviewer": "Grok 4.7 (Grok CLI 1.0.67), effort high, web search disabled, sandbox profile review",
+  "runtime_source_identity": "893b5879864c4c90",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "cargo_build": "cargo build --release --bin krk_daniel --bin kqk_daniel",
+  "comparison_command": "python3 tools/high_level_review_compare.py --graph <graph> --per-start <frozen>/per-start.tsv --reached <frozen>/reached.tsv --output comparison.json",
+  "note": "Program, graphs and packets were built on the review host from the pinned commits with the committed builder. No program file differs between 4f65f0f4 and c976816b, so the Knight Follow graph exported at 4f65f0f4 is the graph of c976816b.",
+  "methods": {
+    "krk-half": {
+      "reviewed_commit": "4f65f0f41b960b83550ff379c89f27d232e39109",
+      "export_command": "krk_daniel --half graph",
+      "graph_sha256": "3280ef7b7b1fb358e183f9a1c1bc68c9995b4a245c31eb39a6599b908feae943",
+      "graph_bytes": 83778233,
+      "headers": [
+        [
+          "source",
+          "893b5879864c4c90"
+        ],
+        [
+          "method",
+          "KRK half-board"
+        ]
+      ],
+      "packet_zip_sha256": "7299171de2f82b511548c7f5607a61ea13d77df9e1bcda2216cc50328da8e506",
+      "packet_files": 63,
+      "session": "03ada8bc-32d0-446d-96cf-dbd75230130a",
+      "frozen": "2026-11-30T11:00:37Z",
+      "frozen_files": 136,
+      "comparison": {
+        "passed": true,
+        "rule_numbers_agree": true,
+        "author": {
+          "starts": 175168,
+          "mating_starts": 175168,
+          "maximum": 37,
+          "mean": "18.143610705"
+        },
+        "review": {
+          "starts": 175168,
+          "mating_starts": 175168,
+          "maximum": 37,
+          "mean": "18.143610705"
+        },
+        "boards": {
+          "author": 175168,
+          "review": 175168
+        },
+        "board_move_pairs": {
+          "author": 216344,
+          "review": 216344
+        },
+        "differences": 0,
+        "rule_number_differences": 0
+      }
+    },
+    "krk-quarter": {
+      "reviewed_commit": "4f65f0f41b960b83550ff379c89f27d232e39109",
+      "export_command": "krk_daniel --quarter graph",
+      "graph_sha256": "8bda36c3158e3f4fa48898686a46bff82b18f442a8d52150b9192d7fe3e220bf",
+      "graph_bytes": 181249610,
+      "headers": [
+        [
+          "source",
+          "893b5879864c4c90"
+        ],
+        [
+          "method",
+          "KRK quarter-board"
+        ]
+      ],
+      "packet_zip_sha256": "592a79e43beb7478a327637dbb367213de2e2e559e885a1a70a58368be41f8b1",
+      "packet_files": 65,
+      "session": "0db6b74f-49bf-4fc9-8c88-4f1b2fdd6c36",
+      "frozen": "2026-11-30T12:30:41Z",
+      "frozen_files": 138,
+      "comparison": {
+        "passed": true,
+        "rule_numbers_agree": true,
+        "author": {
+          "starts": 175168,
+          "mating_starts": 175168,
+          "maximum": 36,
+          "mean": "24.908864633"
+        },
+        "review": {
+          "starts": 175168,
+          "mating_starts": 175168,
+          "maximum": 36,
+          "mean": "24.908864633"
+        },
+        "boards": {
+          "author": 175168,
+          "review": 175168
+        },
+        "board_move_pairs": {
+          "author": 508056,
+          "review": 508056
+        },
+        "differences": 0,
+        "rule_number_differences": 0
+      }
+    },
+    "kqk-knight-follow": {
+      "reviewed_commit": "c976816b8bce702b234332226852a700ba48b98d",
+      "export_command": "kqk_daniel --knight-follow graph",
+      "graph_sha256": "981466d88ef9ddb8c30a62fa8c9f5eb8c8399ee09028a751dae4e17941a8f34d",
+      "graph_bytes": 122740096,
+      "headers": [
+        [
+          "source",
+          "893b5879864c4c90"
+        ],
+        [
+          "method",
+          "KQK knight follow method"
+        ]
+      ],
+      "packet_zip_sha256": "b9711570c47daf2f4780b1232a156f244e1b7ca0cdf8b38f698d869a38e854a1",
+      "packet_files": 52,
+      "session": "ee3376f9-2c5f-43b0-8ea7-77401218f1cd",
+      "frozen": "2026-11-30T13:35:27Z",
+      "frozen_files": 108,
+      "comparison": {
+        "passed": true,
+        "rule_numbers_agree": true,
+        "author": {
+          "starts": 144508,
+          "mating_starts": 144508,
+          "maximum": 31,
+          "mean": "14.381792012"
+        },
+        "review": {
+          "starts": 144508,
+          "mating_starts": 144508,
+          "maximum": 31,
+          "mean": "14.381792012"
+        },
+        "boards": {
+          "author": 144508,
+          "review": 144508
+        },
+        "board_move_pairs": {
+          "author": 461648,
+          "review": 461648
+        },
+        "differences": 0,
+        "rule_number_differences": 0
+      }
+    }
+  }
+}

@@ -9,10 +9,7 @@
       "Chebyshev distance"
     ],
     "methods": [
-      "krk-quarter",
-      "kqk-half",
-      "kqk-quarter",
-      "kqk-knight-push"
+      "krk-quarter"
     ],
     "name": "King distance (Chebyshev distance)",
     "paragraphs": 1
@@ -29,9 +26,7 @@
     "relation": "Direct opposition is the standard chess sense used here; the term does not identify which side has the opposition.",
     "methods": [
       "krk-half",
-      "krk-quarter",
-      "kqk-half",
-      "kqk-quarter"
+      "krk-quarter"
     ],
     "name": "Opposition",
     "paragraphs": 1
@@ -47,27 +42,27 @@
     "chess_source": "https://handbook.fide.com/chapter/E012023",
     "relation": "King-only qualification of the ordinary notion of a defended square; not defence by any friendly piece.",
     "methods": [
+      "krk-half",
       "krk-quarter",
-      "kqk-quarter",
-      "kqk-knight-follow",
-      "kqk-knight-push"
+      "kqk-knight-follow"
     ],
     "name": "Square guarded by our king",
     "paragraphs": 1
   },
   {
-    "id": "available",
+    "id": "attacked",
     "depends": [],
     "scope": "All positions in which the term is used.",
     "branches": [],
     "forms": [
-      "Available square"
+      "attacked by Black's king"
     ],
     "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
+      "krk-half",
+      "krk-quarter",
+      "kqk-knight-follow"
     ],
-    "name": "Available square",
+    "name": "Square attacked by Black's king",
     "paragraphs": 1
   },
   {
@@ -79,8 +74,7 @@
       "Free corner"
     ],
     "methods": [
-      "kqk-knight-follow",
-      "kqk-knight-push"
+      "kqk-knight-follow"
     ],
     "name": "Free corner",
     "paragraphs": 1
@@ -94,8 +88,7 @@
       "Inward"
     ],
     "methods": [
-      "krk-half",
-      "kqk-half"
+      "krk-half"
     ],
     "name": "Inward",
     "paragraphs": 1
@@ -109,19 +102,11 @@
       "knight distance"
     ],
     "methods": [
-      "kqk-half",
-      "kqk-knight-follow",
-      "kqk-knight-push"
+      "kqk-knight-follow"
     ],
     "name": "Knight distance",
     "paragraphs": 1,
-    "group": "kqk",
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "Knight distance (kqk-knight-follow)",
-        "paragraphs": 1
-      }
-    }
+    "group": "kqk"
   },
   {
     "id": "rook_rank_cage",
@@ -175,62 +160,11 @@
     "heading": "Half cage (KRK)"
   },
   {
-    "id": "queen_rank_cage",
-    "depends": [],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Rank cage"
-    ],
-    "methods": [
-      "kqk-half"
-    ],
-    "name": "Rank cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "Rank cage (KQK)"
-  },
-  {
-    "id": "queen_file_cage",
-    "depends": [],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "File cage"
-    ],
-    "methods": [
-      "kqk-half"
-    ],
-    "name": "File cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "File cage (KQK)"
-  },
-  {
-    "id": "queen_half_cage",
-    "depends": [
-      "queen_rank_cage",
-      "queen_file_cage"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Half cage"
-    ],
-    "methods": [
-      "kqk-half"
-    ],
-    "name": "Half cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "Half cage (KQK)"
-  },
-  {
     "id": "depth",
     "depends": [
-      "{piece}_rank_cage",
-      "{piece}_file_cage",
-      "{piece}_half_cage"
+      "rook_rank_cage",
+      "rook_file_cage",
+      "rook_half_cage"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [
@@ -241,22 +175,15 @@
       "Depth"
     ],
     "methods": [
-      "krk-half",
-      "kqk-half"
+      "krk-half"
     ],
     "name": "Depth",
-    "paragraphs": 1,
-    "method_definitions": {
-      "krk-half": {
-        "heading": "Depth (krk-half)",
-        "paragraphs": 1
-      }
-    }
+    "paragraphs": 1
   },
   {
     "id": "tightening",
     "depends": [
-      "{piece}_half_cage",
+      "rook_half_cage",
       "depth"
     ],
     "scope": "All positions in which the term is used.",
@@ -265,8 +192,7 @@
       "Tightening"
     ],
     "methods": [
-      "krk-half",
-      "kqk-half"
+      "krk-half"
     ],
     "name": "Tightening",
     "paragraphs": 1
@@ -296,9 +222,7 @@
       "Quarter cage"
     ],
     "methods": [
-      "kqk-quarter",
-      "kqk-knight-follow",
-      "kqk-knight-push"
+      "kqk-knight-follow"
     ],
     "name": "Quarter cage",
     "paragraphs": 1,
@@ -377,101 +301,6 @@
     "paragraphs": 1,
     "group": "krk",
     "heading": "One-line quarter cage (KRK)"
-  },
-  {
-    "id": "queen_size",
-    "depends": [
-      "queen_quarter_cage"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Quarter cage size"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "Quarter cage size",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "Quarter cage size (KQK)"
-  },
-  {
-    "id": "queen_one_rank",
-    "depends": [
-      "valid_queen_quarter"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "One-rank quarter cage"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "One-rank quarter cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "One-rank quarter cage (KQK)"
-  },
-  {
-    "id": "queen_one_file",
-    "depends": [
-      "valid_queen_quarter"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "One-file quarter cage"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "One-file quarter cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "One-file quarter cage (KQK)"
-  },
-  {
-    "id": "queen_one_line",
-    "depends": [
-      "queen_one_rank",
-      "queen_one_file"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "One-line quarter cage"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "One-line quarter cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "One-line quarter cage (KQK)"
-  },
-  {
-    "id": "queen_targets",
-    "depends": [
-      "valid_queen_quarter"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Queen shrink targets"
-    ],
-    "methods": [
-      "kqk-quarter"
-    ],
-    "name": "Queen shrink targets",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "Queen shrink targets"
   },
   {
     "id": "rook_targets",
@@ -563,87 +392,9 @@
     "heading": "Target cage (KRK)"
   },
   {
-    "id": "final_cage",
-    "depends": [
-      "valid_queen_quarter",
-      "locks"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Final cage"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "Final cage",
-    "paragraphs": 1,
-    "method_definitions": {},
-    "group": "kqk"
-  },
-  {
-    "id": "waiting_move_target",
-    "depends": [
-      "valid_queen_quarter"
-    ],
-    "scope": "Quarter cages with the queen on neither an edge rank nor an edge file; the term is not used in play with the queen on an edge.",
-    "branches": [],
-    "forms": [
-      "Waiting move target"
-    ],
-    "methods": [
-      "kqk-knight-push"
-    ],
-    "name": "Waiting move target",
-    "paragraphs": 2
-  },
-  {
-    "id": "locks",
-    "depends": [],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "cage lock square"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "Cage lock squares",
-    "paragraphs": 1,
-    "group": "kqk"
-  },
-  {
-    "id": "line_lock",
-    "depends": [
-      "queen_one_rank",
-      "queen_one_file",
-      "locks"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [
-      "rank",
-      "file"
-    ],
-    "forms": [
-      "Cage lock square of a one-line quarter cage"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "Cage lock square of a one-line quarter cage",
-    "paragraphs": 1,
-    "method_definitions": {},
-    "group": "kqk"
-  },
-  {
     "id": "support",
     "depends": [
-      "queen_one_line",
-      "line_lock",
-      "locks"
+      "queen_quarter_cage"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -651,26 +402,15 @@
       "Support mating square"
     ],
     "methods": [
-      "kqk-quarter",
-      "kqk-knight-follow",
-      "kqk-knight-push"
+      "kqk-knight-follow"
     ],
     "name": "Support mating square",
-    "paragraphs": 1,
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "Support mating square (kqk-knight-follow)",
-        "paragraphs": 1,
-        "depends": [
-          "queen_quarter_cage"
-        ]
-      }
-    }
+    "paragraphs": 1
   },
   {
     "id": "mating",
     "depends": [
-      "locks"
+      "queen_locks"
     ],
     "scope": "All positions in which the term is used.",
     "branches": [],
@@ -678,36 +418,9 @@
       "Mating square"
     ],
     "methods": [
-      "kqk-quarter",
-      "kqk-knight-follow",
-      "kqk-knight-push"
+      "kqk-knight-follow"
     ],
     "name": "Mating square",
-    "paragraphs": 1,
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "Mating square (kqk-knight-follow)",
-        "paragraphs": 1,
-        "depends": [
-          "queen_locks"
-        ]
-      }
-    }
-  },
-  {
-    "id": "empty_edge",
-    "depends": [],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Empty edge line"
-    ],
-    "methods": [
-      "kqk-half",
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "Empty edge line",
     "paragraphs": 1
   },
   {
@@ -722,17 +435,10 @@
       "King approach square"
     ],
     "methods": [
-      "krk-half",
-      "kqk-half"
+      "krk-half"
     ],
     "name": "King approach square",
-    "paragraphs": 2,
-    "method_definitions": {
-      "krk-half": {
-        "heading": "King approach square (krk-half)",
-        "paragraphs": 5
-      }
-    }
+    "paragraphs": 5
   },
   {
     "id": "king_towards",
@@ -743,57 +449,10 @@
       "Moving our king towards a square"
     ],
     "methods": [
-      "krk-half",
-      "kqk-half"
+      "krk-half"
     ],
     "name": "Moving our king towards a square",
     "paragraphs": 1
-  },
-  {
-    "id": "starting_corner",
-    "depends": [],
-    "scope": "KQK half-board and quarter-board phase zero B, including their preparatory moves.",
-    "branches": [],
-    "forms": [
-      "Black's starting corner"
-    ],
-    "methods": [],
-    "name": "Black's starting corner",
-    "paragraphs": 1
-  },
-  {
-    "id": "queen_rank_count",
-    "depends": [
-      "queen_quarter_cage"
-    ],
-    "scope": "Quarter cages in KQK Knight Push.",
-    "branches": [],
-    "forms": [
-      "Rank count"
-    ],
-    "methods": [
-      "kqk-knight-push"
-    ],
-    "name": "Rank count",
-    "paragraphs": 1,
-    "group": "kqk"
-  },
-  {
-    "id": "queen_file_count",
-    "depends": [
-      "queen_quarter_cage"
-    ],
-    "scope": "Quarter cages in KQK Knight Push.",
-    "branches": [],
-    "forms": [
-      "File count"
-    ],
-    "methods": [
-      "kqk-knight-push"
-    ],
-    "name": "File count",
-    "paragraphs": 1,
-    "group": "kqk"
   },
   {
     "id": "valid_rook_quarter",
@@ -809,28 +468,9 @@
       "krk-quarter"
     ],
     "name": "Valid quarter cage",
-    "paragraphs": 1,
-    "group": "krk",
-    "heading": "Valid quarter cage (KRK)"
-  },
-  {
-    "id": "invalid_rook_quarter",
-    "depends": [
-      "rook_quarter_cage",
-      "valid_rook_quarter"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Invalid quarter cage"
-    ],
-    "methods": [
-      "krk-quarter"
-    ],
-    "name": "Invalid quarter cage",
     "paragraphs": 2,
     "group": "krk",
-    "heading": "Invalid quarter cage (KRK)"
+    "heading": "Valid quarter cage (KRK)"
   },
   {
     "id": "valid_queen_quarter",
@@ -843,98 +483,12 @@
       "Valid quarter cage"
     ],
     "methods": [
-      "kqk-quarter",
-      "kqk-knight-follow",
-      "kqk-knight-push"
-    ],
-    "name": "Valid quarter cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "Valid quarter cage (KQK)",
-    "method_definitions": {
-      "kqk-knight-follow": {
-        "heading": "Valid quarter cage (KQK) (kqk-knight-follow)",
-        "paragraphs": 2
-      }
-    }
-  },
-  {
-    "id": "invalid_queen_quarter",
-    "depends": [
-      "queen_quarter_cage",
-      "valid_queen_quarter"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Invalid quarter cage"
-    ],
-    "methods": [
-      "kqk-quarter",
-      "kqk-knight-push"
-    ],
-    "name": "Invalid quarter cage",
-    "paragraphs": 2,
-    "group": "kqk",
-    "heading": "Invalid quarter cage (KQK)",
-    "method_definitions": {}
-  },
-  {
-    "id": "valid_queen_half",
-    "depends": [
-      "queen_half_cage",
-      "knight_distance"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Valid half cage",
-      "Valid rank cage",
-      "Valid file cage"
-    ],
-    "methods": [
-      "kqk-half"
-    ],
-    "name": "Valid half cage",
-    "paragraphs": 1,
-    "group": "kqk",
-    "heading": "Valid half cage (KQK)"
-  },
-  {
-    "id": "invalid_queen_half",
-    "depends": [
-      "queen_half_cage",
-      "knight_distance"
-    ],
-    "scope": "All positions in which the term is used.",
-    "branches": [],
-    "forms": [
-      "Invalid half cage",
-      "Invalid rank cage",
-      "Invalid file cage"
-    ],
-    "methods": [
-      "kqk-half"
-    ],
-    "name": "Invalid half cage",
-    "paragraphs": 2,
-    "group": "kqk",
-    "heading": "Invalid half cage (KQK)"
-  },
-  {
-    "id": "king_free_edge",
-    "depends": [],
-    "scope": "The four outer board lines, including their corners.",
-    "branches": [],
-    "forms": [
-      "King-free edge line"
-    ],
-    "methods": [
-      "krk-half",
       "kqk-knight-follow"
     ],
-    "name": "King-free edge line",
-    "paragraphs": 2
+    "name": "Valid quarter cage",
+    "paragraphs": 2,
+    "group": "kqk",
+    "heading": "Valid quarter cage (KQK)"
   },
   {
     "id": "queen_locks",

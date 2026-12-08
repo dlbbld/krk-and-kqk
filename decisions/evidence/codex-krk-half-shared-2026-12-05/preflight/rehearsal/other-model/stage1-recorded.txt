@@ -1,0 +1,11 @@
+read 2026-12-05T21:37:26Z from /Users/reviewer/.codex/sessions
+session files: 1, sessions: a8ec1e28-ca3d-4f4e-b2f9-27d13f1625b0, launched session: a8ec1e28-ca3d-4f4e-b2f9-27d13f1625b0
+turn settings recorded: 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 stand-in-other-model high
+turns added by this request or stage: 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5
+responses recorded: 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 stand-in-other-model x1
+tools offered: clock.sleep, functions.exec, functions.wait
+nested tools offered: apply_patch, exec_command, write_stdin
+after the last response: no usage record
+PROBLEMS
+  turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 is recorded with model stand-in-other-model and effort high, not gpt-6.2-sol and high
+  1 responses of turn 5e03795d-0ed0-40d7-bbd4-5dec154bd0d5 are recorded from model stand-in-other-model, not gpt-6.2-sol

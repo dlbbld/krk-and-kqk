@@ -1,0 +1,12 @@
+[Event "KRK quarter-board: example of 2.1"]
+[Site "Method explanation; rule example"]
+[Date "2026.12.02"]
+[Round "?"]
+[White "?"]
+[Black "Illustrative legal replies"]
+[Result "1-0"]
+[FEN "7k/8/7K/7R/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "3"]
+
+1. Rf5 { [%rule 2.1(1)] Prepare rook waiting move. } 1... Kg8 2. Rf4 { [%rule 2.1(2)] Rook waiting move. } 2... Kh8 3. Rf8# { [%rule 2.1(3)] Rank mate. } 1-0

@@ -1,0 +1,23 @@
+{
+  "label": "probe-neon",
+  "kind": "probe",
+  "requested_model": "gemini-4-neon-high",
+  "effort": "high",
+  "started": "2026-12-02T02:36:37.208809+00:00",
+  "ended": "2026-12-02T02:36:39.685296+00:00",
+  "elapsed_seconds": 2.48,
+  "exit": 3,
+  "reported_model": "gemini-4-neon-high",
+  "conversation": "9b72a1c7-909e-476d-ae27-cbef25ce4f5a",
+  "status": "ERROR",
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 0,
+    "total_tokens": 0
+  },
+  "duration_seconds": 6.742869305,
+  "num_turns": 2,
+  "error": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 1h8m45s."
+}
