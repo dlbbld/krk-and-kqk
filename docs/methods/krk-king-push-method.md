@@ -40,3 +40,5 @@ The [recovered prototype](https://github.com/dlbbld/krk-and-kqk/commit/5305f821c
 The open design questions are how to choose the pushing direction and enter the formation from an arbitrary legal KRK position. A general move bound and a comparison of speed across all starting positions also remain open.
 
 The [direction and formation experiment](../../decisions/drafts/krk-king-push-entry.md) measures proposed preparation rules across the full starting domain.
+
+The [quarter-board preparation trial](../../decisions/drafts/krk-king-push-quarter-preparation.md) tests connecting, shrinking and stepping into the cage with board rules.
