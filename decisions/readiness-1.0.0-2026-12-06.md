@@ -216,7 +216,11 @@ the paper PDF have changed. Repeat the preflight on the final tag.
 books in HTML and PDF, approved the candidate and asked to cut the release.
 He noted two layout points and keeps them for 1.0.0; they are in
 [TASKS.md](../TASKS.md#potential-method-book-improvements). His decision
-covers this candidate, `4bb074e3`, which then passed the full check. The
+covers this candidate, `4bb074e3`, which then passed the full check. Before
+publication he named the release “Human-readable mating procedures for KRK
+and KQK”, after the paper, in place of the repository title; the changelog
+heading and the README link changed, and the unpublished tag was recreated
+on the merge commit of that change. The
 [publication checklist](../publication-readiness.md) governs tagging and
 publication. The [release procedure](../RELEASING.md#publish) governs the
 separate checks of the tagged draft and its assets.
