@@ -1,0 +1,38 @@
+KRK half-board - Down to rank 1 (37 White moves)
+K7/4R3/6k1/8/8/8/8/8 w - - 0 1
+
+KRK half-board - Mirror to the a-file (37 White moves)
+8/5k2/8/6R1/8/8/8/7K w - - 0 1
+
+KRK half-board - Up to rank 8 (37 White moves)
+8/8/2R5/8/8/1k6/8/K7 w - - 0 1
+
+KRK half-board - Across to the h-file (37 White moves)
+8/8/8/8/8/7R/2k5/K7 w - - 0 1
+
+KRK half-board - Forced rank 1 (36 White moves)
+K7/8/8/1k6/8/8/8/R7 w - - 0 1
+
+KRK half-board - Forced a-file (36 White moves)
+8/8/8/8/8/8/4k3/R6K w - - 0 1
+
+KRK quarter-board - Down to rank 1 (36 White moves)
+8/K7/8/k7/8/8/8/2R5 w - - 0 1
+
+KRK quarter-board - Mirror to the a-file (36 White moves)
+8/8/8/8/8/R7/8/4k1K1 w - - 0 1
+
+KRK quarter-board - Rook in the centre (36 White moves)
+8/8/8/8/3R4/4k3/8/1K6 w - - 0 1
+
+KRK quarter-board - Forced rank 1 (20 White moves)
+8/8/8/8/R7/8/K7/2k5 w - - 0 1
+
+KQK Knight Follow - King in the corner (31 White moves)
+8/8/8/8/8/7Q/2k5/K7 w - - 0 1
+
+KQK Knight Follow - Queen on e7 (31 White moves)
+8/4Q3/8/8/8/5k2/8/6K1 w - - 0 1
+
+KQK Knight Follow - King and queen adjacent (24 White moves)
+1QK5/4k3/8/8/8/8/8/8 w - - 0 1

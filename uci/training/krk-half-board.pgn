@@ -1,0 +1,83 @@
+[Event "KRK half-board - Down to rank 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Player"]
+[Black "KRK half-board UCI"]
+[Result "*"]
+[FEN "K7/4R3/6k1/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+[MethodMate "37"]
+[LongestEdge "1"]
+
+{ 37 White moves when both sides prolong the game under the method. Every longest line uses rank play and mates on rank 1. The engine starts with 1.Kb8. } *
+
+[Event "KRK half-board - Mirror to the a-file"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Player"]
+[Black "KRK half-board UCI"]
+[Result "*"]
+[FEN "8/5k2/8/6R1/8/8/8/7K w - - 0 1"]
+[SetUp "1"]
+[MethodMate "37"]
+[LongestEdge "a"]
+
+{ 37 White moves when both sides prolong the game under the method. Diagonal mirror of exercise 1. The engine starts with 1.Kh2. } *
+
+[Event "KRK half-board - Up to rank 8"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Player"]
+[Black "KRK half-board UCI"]
+[Result "*"]
+[FEN "8/8/2R5/8/8/1k6/8/K7 w - - 0 1"]
+[SetUp "1"]
+[MethodMate "37"]
+[LongestEdge "8"]
+
+{ 37 White moves when both sides prolong the game under the method. Every longest line finishes on rank 8. } *
+
+[Event "KRK half-board - Across to the h-file"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Player"]
+[Black "KRK half-board UCI"]
+[Result "*"]
+[FEN "8/8/8/8/8/7R/2k5/K7 w - - 0 1"]
+[SetUp "1"]
+[MethodMate "37"]
+[LongestEdge "h"]
+
+{ 37 White moves when both sides prolong the game under the method. Every longest line finishes on the h-file. } *
+
+[Event "KRK half-board - Forced rank 1"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Player"]
+[Black "KRK half-board UCI"]
+[Result "*"]
+[FEN "K7/8/8/1k6/8/8/8/R7 w - - 0 1"]
+[SetUp "1"]
+[MethodMate "36"]
+[ForcedEdge "1"]
+
+{ 36 White moves when both sides prolong the game under the method. Every permitted attacking choice leads to rank-one mate against longest defence. } *
+
+[Event "KRK half-board - Forced a-file"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Player"]
+[Black "KRK half-board UCI"]
+[Result "*"]
+[FEN "8/8/8/8/8/8/4k3/R6K w - - 0 1"]
+[SetUp "1"]
+[MethodMate "36"]
+[ForcedEdge "a"]
+
+{ 36 White moves when both sides prolong the game under the method. Mirror of exercise 5. Every permitted attacking choice leads to a-file mate against longest defence. } *
