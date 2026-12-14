@@ -2,6 +2,8 @@
 
 **Development study.** King-push is the working name for a third rook method. The starting point is Jesús de la Villa’s *100 Basic Endgames You Must Know: A Starter’s Guide to Chess Endings* (New In Chess, 2026), chapter 1, Ending 6. The book illustrates how the king and rook work together to take space from the defending king. The rules below describe the experimental program developed from that idea. Credit de la Villa for the source idea in any publication.
 
+**Adopted basic method.** On 2026-12-14 Daniel adopted the six rules in the [basic method draft](../../decisions/drafts/krk-king-push-basic-method.md). They mate within 26 White moves from the position below. The rest of this page describes the earlier prototype, which those rules replace as the definition of the method.
+
 ## Try the position
 
 White has a king on b4 and a rook on b1. Black’s king is on d5. White moves first. Play **1.Rb3**. In this orientation the rook cuts off files from the left and White’s king approaches from below, aiming to push Black towards rank eight. For example, **1...Ke5 2.Rc3 Kd4 3.Kb3** brings the king into play behind the rook’s new fence.
