@@ -1,0 +1,47 @@
+[Event "Set-up and complete push"]
+[Site "?"]
+[Date "2026.12.15"]
+[Round "-"]
+[White "King-push"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "7R/8/5k2/8/8/2K5/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb8 { Step 6: line next to our king } 1... Ke6 2. Rb2 { Step 5: rook behind the king } 2... Kd5 3. Kd3 { Step 2: opposition, the push begins } 3... Kc5 4. Rb1 Kc6 5. Kc4 Kd6 6. Kd4 Kc6 7. Rb2 Kc7 8. Kc5 Kd7 9. Kd5 Kc7 10. Rb1 Kd7 11. Rc1 Ke7 12. Ke5 Kd7 13. Rc2 Ke7 14. Rd2 Kf7 15. Kf5 Ke7 16. Rd1 Kf7 17. Re1 Kg7 18. Kg5 Kf7 19. Re2 Kg7 20. Rf2 Kh7 21. Kh5 Kg7 22. Rf1 Kh7 23. Rg1 Kh8 24. Kg6 Kg8 25. Rf1 Kh8 26. Rf8# 1-0
+
+[Event "Walk to Black"]
+[Site "?"]
+[Date "2026.12.15"]
+[Round "-"]
+[White "King-push"]
+[Black "Longest defence"]
+[Result "*"]
+[FEN "k7/8/8/8/1R2K3/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb3 { Step 6: line next to our king } 1... Ka7 2. Rf3 { Step 5: rook behind the king } 2... Kb6 3. Kd5 { Step 4: walk to Black } 3... Kb5 4. Rf4 { Step 2: already in opposition, the push begins } *
+
+[Event "King off the edge"]
+[Site "?"]
+[Date "2026.12.15"]
+[Round "-"]
+[White "King-push"]
+[Black "Longest defence"]
+[Result "*"]
+[FEN "8/8/8/7R/8/k7/8/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Kb1 { Step 3: out of the corner } 1... Kb3 2. Rh8 { Step 3: rook far from Black } 2... Kc3 3. Rb8 { Step 3: rook to the file beside Black } 3... Kd4 4. Kb2 { Step 3: king off the edge } 4... Kd5 5. Ra8 { Step 6: line next to our king } 5... Kc5 6. Ra1 { Step 5: rook behind the king } 6... Kb4 7. Ra2 { Step 2: already in opposition, the push begins } *
+
+[Event "A longest game"]
+[Site "?"]
+[Date "2026.12.15"]
+[Round "-"]
+[White "King-push"]
+[Black "Longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/2k5/K2R4 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf1 { Step 3: rook to the file beside Black } 1... Kb3 2. Kb1 { Step 3: out of the corner } 2... Kc3 3. Rf8 { Step 3: rook far from Black } 3... Kb3 4. Ra8 { Step 3: rook to the file beside Black } 4... Kc3 5. Rb8 { Step 3: rook to the file beside Black } 5... Kd4 6. Kb2 { Step 3: king off the edge } 6... Kd5 7. Ra8 { Step 6: line next to our king } 7... Kc5 8. Ra1 { Step 5: rook behind the king } 8... Kb4 9. Ra2 { Step 2: already in opposition, the push begins } 9... Kc4 10. Kc2 Kb4 11. Ra1 Kb5 12. Kb3 Kc5 13. Kc3 Kb5 14. Ra2 Kb6 15. Kb4 Kc6 16. Kc4 Kb6 17. Ra1 Kb7 18. Kb5 Kc7 19. Kc5 Kb7 20. Ra2 Kc7 21. Rb2 Kd7 22. Kd5 Kc7 23. Rb1 Kd7 24. Rc1 Ke7 25. Ke5 Kd7 26. Rc2 Ke7 27. Rd2 Kf7 28. Kf5 Ke7 29. Rd1 Kf7 30. Re1 Kg7 31. Kg5 Kf7 32. Re2 Kg7 33. Rf2 Kh7 34. Kh5 Kg7 35. Rf1 Kh7 36. Rg1 Kh8 37. Kg6 Kg8 38. Rf1 Kh8 39. Rf8# 1-0

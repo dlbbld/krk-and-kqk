@@ -4,6 +4,8 @@
 
 The rules are established for one starting position: White Kb4, Rb1; Black Kd5; White to move. Arbitrary starting positions come later.
 
+**Extended on 2026-12-15.** The [King-push rules for every starting position](krk-king-push-all-starts.md) extend this method and replace it where they differ. This page remains the record of the first step.
+
 ## The idea
 
 The rook pushes Black's king from one side, and our king pushes from the other. There are two pushes, mirror images of each other:

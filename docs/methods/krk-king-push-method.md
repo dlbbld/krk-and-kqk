@@ -2,7 +2,7 @@
 
 **Development study.** King-push is the working name for a third rook method. The starting point is Jesús de la Villa’s *100 Basic Endgames You Must Know: A Starter’s Guide to Chess Endings* (New In Chess, 2026), chapter 1, Ending 6. The book illustrates how the king and rook work together to take space from the defending king. The rules below describe the experimental program developed from that idea. Credit de la Villa for the source idea in any publication.
 
-**Adopted basic method.** On 2026-12-14 Daniel adopted the six rules in the [basic method draft](../../decisions/drafts/krk-king-push-basic-method.md). They mate within 26 White moves from the position below. The rest of this page describes the earlier prototype, which those rules replace as the definition of the method.
+**Adopted method.** Daniel adopted the [King-push rules for every starting position](../../decisions/drafts/krk-king-push-all-starts.md) on 2026-12-15. They mate from all 175,168 positions with White to move, within 39 White moves. They extend the [basic method](../../decisions/drafts/krk-king-push-basic-method.md) of 2026-12-14 for the position below. The rest of this page describes the earlier prototype, which those rules replace as the definition of the method.
 
 ## Try the position
 
