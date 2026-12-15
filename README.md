@@ -10,6 +10,10 @@ The software is licensed under GPL-3.0-only and the written material under CC BY
 
 See the [1.0.0 changelog](CHANGELOG.md#100--human-readable-mating-procedures-for-krk-and-kqk--2026-12-08) for the release contents. Release 1.0.0 passed the [publication gate](publication-readiness.md) on 8 December 2026.
 
+## Random winning play
+
+[How long does random winning play take to give mate?](decisions/random-measure.md) compares KQK, KRK and KBNK. The study gives the starting positions, mathematical derivation, certified bounds and reproduction commands.
+
 ## Verify the methods
 
 Run these commands from the repository root on Linux or macOS with Rust,
