@@ -1,6 +1,6 @@
 # King-push from every starting position
 
-**Working draft. Adopted by Daniel on 2026-12-15** as the King-push method for all starting positions. It extends the [basic method](krk-king-push-basic-method.md) he adopted on 2026-12-14, which covered one starting position. Where the two differ, this page applies. The method starts from the idea in Jesús de la Villa's Ending 6.
+**Working draft. Adopted by Daniel on 2026-12-15** as the King-push method for all starting positions. It extends the [basic method](krk-king-push-basic-method.md) he adopted on 2026-12-14, which covered one starting position. Where the two differ, this page applies. The method starts from the idea in Jesús de la Villa's Ending 6. The [playing instructions](../../docs/methods/krk-king-push-method.md) state these rules in the form of the released methods.
 
 White has a king and a rook, Black has only a king, and White moves first. The rules mate from all 175,168 such positions, within 39 White moves.
 

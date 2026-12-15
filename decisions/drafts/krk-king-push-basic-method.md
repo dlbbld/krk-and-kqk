@@ -1,6 +1,6 @@
 # King-push: the basic method
 
-**Working draft. Adopted by Daniel on 2026-12-14** as the basic King-push method. The rules were derived from his [worked lines](../evidence/krk-king-push-study/de-villa-nov30.pgn), which start from the idea in Jesús de la Villa's Ending 6, and from the corrections he made to them. They replace the [prototype's priorities](../../docs/methods/krk-king-push-method.md#how-the-prototype-chooses) as the definition of the method.
+**Working draft. Adopted by Daniel on 2026-12-14** as the basic King-push method. The rules were derived from his [worked lines](../evidence/krk-king-push-study/de-villa-nov30.pgn), which start from the idea in Jesús de la Villa's Ending 6, and from the corrections he made to them. They replace the [prototype's priorities](https://github.com/dlbbld/krk-and-kqk/blob/3d121517/docs/methods/krk-king-push-method.md#how-the-prototype-chooses) as the definition of the method.
 
 The rules are established for one starting position: White Kb4, Rb1; Black Kd5; White to move. Arbitrary starting positions come later.
 
