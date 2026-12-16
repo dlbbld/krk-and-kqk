@@ -1,4 +1,4 @@
-"""Rebuild and certify the three random-play expectations using Python 3.10+ and g++."""
+"""Rebuild and certify the random-play expectations using Python 3.10+ and g++."""
 
 import argparse
 from array import array
@@ -73,7 +73,7 @@ def certify(path):
     small, large = Fraction(scale), Fraction(0)
     for i, value in enumerate(h):
         moves = white.moves(i)
-        assert 1 <= len(moves) <= 35
+        assert 1 <= len(moves) <= 36
         denominator = len(moves) * common
         numerator = sum(replies[j] for j in moves) - value * denominator
         if numerator <= 0:
@@ -95,7 +95,7 @@ def certify(path):
 
 
 def main():
-    games = ("KQK", "KRK", "KBNK")
+    games = ("KQK", "KRK", "KBNK", "KBBK", "KRRK", "KRRK-safe")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", nargs="?", choices=games)
     args = parser.parse_args()
