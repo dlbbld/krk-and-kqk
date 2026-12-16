@@ -1,0 +1,60 @@
+== KRRK
+KRRK: legal White starts 4162592, won 4162592, max DTM 7, starts at max 11428
+  sub KRK: legal 175168 won 175168 max 16
+start DTM 7, canonical label 4251
+first moves: legal 21 eligible 21; reachable White 396190 (single-rook 21717) Black 815768; edges W 12006145 B 1521709; maxReplies 8; noEligible 0
+series: 4000 iterations, score scaled by 2^160
+states 396190; d range relative width 9.466e-49
+lower 27,713,591,825.978272891998664411611053697287
+upper 27,713,591,825.978272891998664411611053697287
+certified to 37 decimals: 27,713,591,825.9782728919986644116110536972874761591
+== KRRK-safe
+KRRK-safe: legal White starts 4162592, won 4162592, max DTM 7, starts at max 11428
+  sub KRK: legal 175168 won 175168 max 16
+start DTM 7, canonical label 4251
+first moves: legal 21 eligible 18; reachable White 374006 (single-rook 0) Black 670302; edges W 10035462 B 1352527; maxReplies 8; noEligible 0
+series: 4000 iterations, score scaled by 2^160
+states 374006; d range relative width 1.023e-48
+lower 6,107.788585943880058689903383075713
+upper 6,107.788585943880058689903383075713
+certified to 40 decimals: 6,107.7885859438800586899033830757134477065642
+== KQK
+KQK: legal White starts 144508, won 144508, max DTM 10, starts at max 8
+start DTM 10, canonical label 613
+first moves: legal 24 eligible 22; reachable White 13124 (single-rook 0) Black 25143; edges W 333534 B 50975; maxReplies 8; noEligible 0
+series: 3000 iterations, score scaled by 2^160
+states 13124; d range relative width 8.703e-49
+lower 714,850.823417811795696553004419267688
+upper 714,850.823417811795696553004419267688
+certified to 40 decimals: 714,850.8234178117956965530044192676889018034249
+states 13124, initial nnz 705585, max nnz 42178071, multiply-adds 86164509624
+direct elimination, double precision: E = 714850.82341781084
+== KRK
+KRK: legal White starts 175168, won 175168, max DTM 16, starts at max 916
+start DTM 16, canonical label 4755
+first moves: legal 18 eligible 12; reachable White 14235 (single-rook 0) Black 24418; edges W 246343 B 45392; maxReplies 8; noEligible 0
+series: 3000 iterations, score scaled by 2^160
+states 14235; d range relative width 9.009e-49
+lower 27,714,941,952.368893290257099826727721958749
+upper 27,714,941,952.368893290257099826727721958749
+certified to 37 decimals: 27,714,941,952.3688932902570998267277219587494719306
+states 14235, initial nnz 488485, max nnz 16189513, multiply-adds 16711534557
+direct elimination, double precision: E = 27714941952.368916
+== KBBK
+KBBK: legal White starts 2504128, won 2503608, max DTM 19, starts at max 120
+start DTM 19, canonical label 13914
+first moves: legal 19 eligible 7; reachable White 217794 (single-rook 0) Black 335122; edges W 4239971 B 726433; maxReplies 8; noEligible 0
+series: 4000 iterations, score scaled by 2^160
+states 217794; d range relative width 1.045e-48
+lower 1,610,861,095,610.585150228334165630474507672721
+upper 1,610,861,095,610.585150228334165630474507672721
+certified to 35 decimals: 1,610,861,095,610.58515022833416563047450767272127635
+== KBNK
+KBNK: legal White starts 10875504, won 10822184, max DTM 33, starts at max 1104
+start DTM 33, canonical label 418261
+first moves: legal 16 eligible 1; reachable White 943929 (single-rook 0) Black 1325649; edges W 14997414 B 3144527; maxReplies 8; noEligible 0
+series: 6000 iterations, score scaled by 2^180
+states 943929; d range relative width 2.563e-50
+lower 958,305,983,265,910,998,165,319.628837309284179676265448788655
+upper 958,305,983,265,910,998,165,319.628837309284179676265448813214
+certified to 24 decimals: 958,305,983,265,910,998,165,319.628837309284179676265448

@@ -41,7 +41,8 @@ perfect-play DTM and maximizing the random player's expected wait are
 different questions.
 
 [Exact bounds and counts](evidence/random-measure.txt) ·
-[Calculation](#the-calculation) · [Reproduction](#reproduce-the-results)
+[Calculation](#the-calculation) · [Reproduction](#reproduce-the-results) ·
+[Independent verification](#independent-verification)
 
 ## Play from the five positions
 
@@ -399,3 +400,77 @@ matched their Git blobs byte for byte. SHA-256 hashes of the LF bytes are
 0b88ffeb5229af2b3ac5d967e734abc13e54c49e912934a0f0ab97b37c82bae8  tools/checks/random_measure.cpp
 6d40208607687daa167be05f5b8124eb05296f16587788fdc84290a5620a1012  tools/checks/random_measure.py
 ```
+
+## Independent verification
+
+A second check reached the same six means without the study's C++ or
+Python files. It was written from this document alone. Its
+[sources](../tools/checks/random_measure_independent/) and
+[recorded output](evidence/random-measure-independent.txt) are in the
+repository.
+
+**The same chain.** A separate program builds the five tablebases and the
+sampling graph from the move rules. It reproduces every count in the
+tables above and in the [study's output](evidence/random-measure.txt):
+legal and won starts, maximum DTM, starts at the maximum, eligible first
+moves, reachable White and Black classes, single-rook classes, both edge
+counts and the start labels. The edge counts are the number of eligible
+White moves summed over the reachable White classes, and the number of
+longest Black replies summed over the reachable Black classes.
+
+**A different way to find the score.** Write $r$ for the probability of
+immediate mate. The check computes $a_n=Q^n r$, the probability that mate
+comes on White move $n+1$, in 256-bit fixed point. After a few hundred
+moves every position loses probability at the same rate, so the remaining
+tail of $E=\sum_k Q^k\mathbf 1$ is a geometric series. Adding that tail
+gives an estimate of $E$ at every White position. Multiplied by a power
+of two and rounded down, the estimate becomes the score for the bound in
+[How to certify the digits](#how-to-certify-the-digits). A separate
+Python program computes the decreases exactly with integers and reports
+the two rational bounds.
+
+| Endgame | Decimals certified by the check | The 18 decimals in the table |
+| --- | ---: | --- |
+| KRRK | 37 | agree |
+| KRRK-safe | 40 | agree |
+| KQK | 40 | agree |
+| KRK | 37 | agree |
+| KBBK | 35 | agree |
+| KBNK | 24 | agree |
+
+**Further cross-checks.**
+
+- Direct state elimination in double precision, a method with no score at
+  all, gives 714,850.82341781084 for KQK and 27,714,941,952.368916 for
+  KRK. These agree with the certified values to 14 and 15 significant
+  digits.
+- A third program, written in Rust, repeats KQK and KRK on the graph
+  without identifying symmetric positions: 104,892 and 113,512 White
+  positions. Its own certificate gives 38 significant digits for each.
+  For KQK, 10,000 simulated games average 717,029 moves with a standard
+  error of 7,169. [Output](evidence/random-measure-second-engine.txt).
+- The public Lichess tablebase confirms every move list, distance to mate,
+  longest defence and draw in [Play from the five positions](#play-from-the-five-positions),
+  including the KRRK-safe cycle. [Output](evidence/random-measure-tablebase-claims.txt).
+
+### Reproduce the verification
+
+The main check needs a C++20 compiler, GMP, MPFR and Python 3. From the
+repository root, run
+
+```sh
+sh tools/checks/random_measure_independent/core/run.sh
+```
+
+Add `--direct` to include the direct elimination for KQK and KRK, which
+takes about ten minutes each. Set `RUNS` to choose endgames, for example
+`RUNS="KQK KRK"`. The Rust program runs with
+`cargo run --release -- both 10000` in
+`tools/checks/random_measure_independent/second_engine`. The tablebase
+check needs python-chess and network access:
+`python3 tools/checks/random_measure_independent/tablebase_claims/verify.py`.
+It sends only positions to the Lichess tablebase.
+
+The recorded runs on 16 December 2026 used macOS 26.6 on Apple M3, Apple
+clang 17.0.0, GMP 6.3.0, MPFR 4.2.2, Python 3.12.8, python-chess 1.11.1 and
+rustc 1.97.1.

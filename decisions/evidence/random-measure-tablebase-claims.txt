@@ -1,0 +1,183 @@
+KQK: legal White-to-move = 144508, won = 144508, max DTM = 10, positions at max = 8, start DTM = 10
+KRK: legal White-to-move = 175168, won = 175168, max DTM = 16, positions at max = 916, start DTM = 16
+
+Calibration: 7k/8/6K1/8/8/8/8/1Q6 w (Qb8# mate in one):  1 plies -> ('win', 1)
+
+=== KQK: 8/8/8/5k2/8/8/1Q6/K7 w - - 0 1
+start: win, DTM = 10 White moves
+legal moves: 24
+  Ka2      -> lost  total=10  black-capture-legal=False
+  Kb1      -> lost  total=10  black-capture-legal=False
+  Qa2      -> lost  total=10  black-capture-legal=False
+  Qa3      -> lost  total=10  black-capture-legal=False
+  Qb1+     -> lost  total=10  black-capture-legal=False
+  Qb3      -> lost  total=10  black-capture-legal=False
+  Qb4      -> lost  total=10  black-capture-legal=False
+  Qb5+     -> lost  total=10  black-capture-legal=False
+  Qb6      -> lost  total=10  black-capture-legal=False
+  Qb7      -> lost  total=10  black-capture-legal=False
+  Qb8      -> lost  total=10  black-capture-legal=False
+  Qc1      -> lost  total=10  black-capture-legal=False
+  Qc2+     -> lost  total=10  black-capture-legal=False
+  Qc3      -> lost  total=10  black-capture-legal=False
+  Qd2      -> lost  total=10  black-capture-legal=False
+  Qd4      -> lost  total=10  black-capture-legal=False
+  Qe2      -> lost  total=10  black-capture-legal=False
+  Qf2+     -> lost  total=10  black-capture-legal=False
+  Qg2      -> lost  total=10  black-capture-legal=False
+  Qg7      -> lost  total=10  black-capture-legal=False
+  Qh2      -> lost  total=10  black-capture-legal=False
+  Qh8      -> lost  total=10  black-capture-legal=False
+  Qe5+     -> draw  total=None  black-capture-legal=True
+  Qf6+     -> draw  total=None  black-capture-legal=True
+moves keeping the win: 22; keeping DTM 10: 22
+non-winning: ['Qf6+', 'Qe5+']
+winning totals: [10]
+
+=== KRK: 8/8/8/8/8/3k4/2R5/1K6 w - - 0 1
+start: win, DTM = 16 White moves
+legal moves: 18
+  Kb2      -> lost  total=16  black-capture-legal=False
+  Kc1      -> lost  total=16  black-capture-legal=False
+  Ra2      -> lost  total=16  black-capture-legal=False
+  Rb2      -> lost  total=16  black-capture-legal=False
+  Rc1      -> lost  total=16  black-capture-legal=False
+  Rc5      -> lost  total=16  black-capture-legal=False
+  Rc7      -> lost  total=16  black-capture-legal=False
+  Rc8      -> lost  total=16  black-capture-legal=False
+  Rg2      -> lost  total=16  black-capture-legal=False
+  Rh2      -> lost  total=16  black-capture-legal=False
+  Rc6      -> lost  total=17  black-capture-legal=False
+  Rf2      -> lost  total=17  black-capture-legal=False
+  Ka1      -> draw  total=None  black-capture-legal=True
+  Ka2      -> draw  total=None  black-capture-legal=True
+  Rc3+     -> draw  total=None  black-capture-legal=True
+  Rc4      -> draw  total=None  black-capture-legal=True
+  Rd2+     -> draw  total=None  black-capture-legal=True
+  Re2      -> draw  total=None  black-capture-legal=True
+moves keeping the win: 12; keeping DTM 16: 10
+allow immediate rook capture: ['Rc4', 'Rc3+', 'Re2', 'Rd2+', 'Ka2', 'Ka1']
+non-winning: ['Rc4', 'Rc3+', 'Re2', 'Rd2+', 'Ka2', 'Ka1']
+winning with total 17: ['Rc6', 'Rf2']
+winning totals: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17]
+
+=== KBNK: 8/8/8/6B1/8/5k2/8/1K5N w - - 0 1
+start: win, DTM = 33 White moves
+legal moves: 16
+  Bh4      -> lost  total=33  black-capture-legal=False
+  Bc1      -> draw  total=None  black-capture-legal=False
+  Bd2      -> draw  total=None  black-capture-legal=False
+  Bd8      -> draw  total=None  black-capture-legal=False
+  Be3      -> draw  total=None  black-capture-legal=True
+  Be7      -> draw  total=None  black-capture-legal=False
+  Bf4      -> draw  total=None  black-capture-legal=True
+  Bf6      -> draw  total=None  black-capture-legal=False
+  Bh6      -> draw  total=None  black-capture-legal=False
+  Ka1      -> draw  total=None  black-capture-legal=False
+  Ka2      -> draw  total=None  black-capture-legal=False
+  Kb2      -> draw  total=None  black-capture-legal=False
+  Kc1      -> draw  total=None  black-capture-legal=False
+  Kc2      -> draw  total=None  black-capture-legal=False
+  Nf2      -> draw  total=None  black-capture-legal=True
+  Ng3      -> draw  total=None  black-capture-legal=True
+moves keeping the win: 1; keeping DTM 33: 1
+winning: ['Bh4']
+allow immediate capture: ['Bf4', 'Be3', 'Ng3', 'Nf2']
+other non-winning moves (11):
+  1.Bd8 Kg2 -> White to move: draw
+  1.Be7 Kg2 -> White to move: draw
+  1.Bh6 Kg2 -> White to move: draw
+  1.Bf6 Kg2 -> White to move: draw
+  1.Bd2 Kg2 -> White to move: draw
+  1.Bc1 Kg2 -> White to move: draw
+  1.Kc2 Kg2 -> White to move: draw
+  1.Kb2 Kg2 -> White to move: draw
+  1.Ka2 Kg2 -> White to move: draw
+  1.Kc1 Kg2 -> White to move: draw
+  1.Ka1 Kg2 -> White to move: draw
+1.Ka1 Kg2: ('draw', None)
+   2.Bd8: black captures available ['Kxh1']
+   2.Be7: black captures available ['Kxh1']
+   2.Bh6: black captures available ['Kxh1']
+   2.Bf6: black captures available ['Kxh1']
+   2.Bh4: black captures available ['Kxh1']
+   2.Bf4: black captures available ['Kxh1']
+   2.Be3: black captures available ['Kxh1']
+   2.Bd2: black captures available ['Kxh1']
+   2.Bc1: black captures available ['Kxh1']
+   2.Ng3: black captures available ['Kxg3']
+   2.Nf2: black captures available ['Kxf2']
+   2.Kb2: black captures available ['Kxh1']
+   2.Ka2: black captures available ['Kxh1']
+   2.Kb1: black captures available ['Kxh1']
+1.Bh4 Black replies: [('Kg4', 32), ('Kf4', 31), ('Ke4', 31), ('Ke3', 31), ('Kg2', 30), ('Ke2', 30)]
+1.Bh4 longest defence: 32 ['Kg4']
+1.Bh4 Kg2 white moves:
+   2.Ng3: draw None
+   2.Nf2: lost 29
+1.Bh4 Kg2 2.Ng3 replies: [('Kh3', 'draw', None), ('Kf3', 'win', 33), ('Kh2', 'win', 27), ('Kf2', 'win', 30), ('Kg1', 'win', 27)]
+
+=== KBBK: 8/8/8/8/1Bk5/8/8/K2B4 w - - 0 1
+start: win, DTM = 19 White moves
+legal moves: 19
+  Ba3      -> lost  total=19  black-capture-legal=False
+  Ba5      -> lost  total=19  black-capture-legal=False
+  Bd2      -> lost  total=19  black-capture-legal=False
+  Bd6      -> lost  total=19  black-capture-legal=False
+  Be1      -> lost  total=19  black-capture-legal=False
+  Be7      -> lost  total=19  black-capture-legal=False
+  Bf8      -> lost  total=19  black-capture-legal=False
+  Ba4      -> draw  total=None  black-capture-legal=True
+  Bb3+     -> draw  total=None  black-capture-legal=True
+  Bc2      -> draw  total=None  black-capture-legal=True
+  Bc3      -> draw  total=None  black-capture-legal=True
+  Bc5      -> draw  total=None  black-capture-legal=True
+  Be2+     -> draw  total=None  black-capture-legal=True
+  Bf3      -> draw  total=None  black-capture-legal=True
+  Bg4      -> draw  total=None  black-capture-legal=True
+  Bh5      -> draw  total=None  black-capture-legal=True
+  Ka2      -> draw  total=None  black-capture-legal=True
+  Kb1      -> draw  total=None  black-capture-legal=True
+  Kb2      -> draw  total=None  black-capture-legal=True
+moves keeping the win: 7; keeping DTM 19: 7
+allow immediate capture: 12 ['Bc5', 'Bc3', 'Bh5', 'Bg4', 'Ba4', 'Bf3', 'Bb3+', 'Be2+', 'Bc2', 'Kb2', 'Ka2', 'Kb1']
+winning: [('Ba3', 19), ('Ba5', 19), ('Bd2', 19), ('Bd6', 19), ('Be1', 19), ('Be7', 19), ('Bf8', 19)]
+
+=== KRRK: 8/8/8/8/3k4/8/8/KRR5 w - - 0 1
+start: win, DTM = 7 White moves
+legal moves: 21
+  Kb2      -> lost  total=7  black-capture-legal=False
+  Rb2      -> lost  total=7  black-capture-legal=False
+  Rb5      -> lost  total=7  black-capture-legal=False
+  Rb6      -> lost  total=7  black-capture-legal=False
+  Rb8      -> lost  total=7  black-capture-legal=False
+  Rc8      -> lost  total=7  black-capture-legal=False
+  Rd1+     -> lost  total=7  black-capture-legal=False
+  Re1      -> lost  total=7  black-capture-legal=False
+  Rf1      -> lost  total=7  black-capture-legal=False
+  Rh1      -> lost  total=7  black-capture-legal=False
+  Ka2      -> lost  total=8  black-capture-legal=False
+  Rb3      -> lost  total=8  black-capture-legal=False
+  Rb4+     -> lost  total=8  black-capture-legal=False
+  Rb7      -> lost  total=8  black-capture-legal=False
+  Rc2      -> lost  total=8  black-capture-legal=False
+  Rc6      -> lost  total=8  black-capture-legal=False
+  Rc7      -> lost  total=8  black-capture-legal=False
+  Rg1      -> lost  total=8  black-capture-legal=False
+  Rc5      -> lost  total=14  black-capture-legal=True
+  Rc3      -> lost  total=15  black-capture-legal=True
+  Rc4+     -> lost  total=15  black-capture-legal=True
+moves keeping the win: 21; keeping DTM 7: 10
+allow a capture: ['Rc5', 'Rc4+', 'Rc3']
+non-winning: []
+1.Rc3: Black longest ['Kxc3'] value 14 (White-to-move DTM after the reply); total from start 15
+1.Rc4+: Black longest ['Kxc4'] value 14 (White-to-move DTM after the reply); total from start 15
+1.Rc5: Black longest ['Kxc5'] value 13 (White-to-move DTM after the reply); total from start 14
+
+=== KRRK-safe cycle 1.Rc8 Ke5 2.Rh8 Kd4 3.Rc8
+  W Rc8: result lost, remaining 6; black captures legal: []
+  B to move: longest value 6: ['Ke5', 'Kd5', 'Ke4', 'Ke3']; all: [('Kd3', 5), ('Kd5', 6), ('Ke3', 6), ('Ke4', 6), ('Ke5', 6)]
+  W Rh8: result lost, remaining 6; black captures legal: []
+  B to move: longest value 6: ['Kd6', 'Kd5', 'Ke4', 'Kd4']; all: [('Kd4', 6), ('Kd5', 6), ('Kd6', 6), ('Ke4', 6), ('Ke6', 5), ('Kf4', 5), ('Kf5', 5), ('Kf6', 5)]
+  W Rc8: result lost, remaining 6; black captures legal: []
+  position after 3.Rc8 == after 1.Rc8: True 2R5/8/8/8/3k4/8/8/KR6 b
