@@ -4,7 +4,7 @@ For the current instructions and results, start with the [three article methods]
 
 ## Random winning play
 
-[Expected time to mate in KQK, KRK and KBNK](random-measure.md) compares random winning moves against longest tablebase defence.
+[Expected time to mate in KQK, KRK, KBNK, KBBK and KRRK](random-measure.md) compares random winning moves against longest tablebase defence, including two policies for keeping the rooks.
 
 ## Evidence used in the paper
 

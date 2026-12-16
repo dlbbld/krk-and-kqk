@@ -6,41 +6,55 @@ moves. Black always chooses a longest tablebase defence. How many White
 moves will it take, on average, to checkmate the lone king?
 
 For each endgame we start from one position with the longest **distance
-to mate** (DTM) under perfect play. The last column gives the first 18
-decimal places of the mean, certified by exact rational bounds. The count
-includes the mating move.
+to mate** (DTM) under perfect play. For two rooks we use that same position
+twice, changing only whether White may offer a rook. The last column gives
+the first 18 decimal places of the mean, certified by exact rational
+bounds. The count includes the mating move.
 
-| Endgame | Perfect play, White moves | Winning first moves / legal | Expected White moves under random winning play |
+| Endgame | Perfect play, White moves | Eligible first moves / legal | Expected White moves under random winning play |
 | --- | ---: | ---: | ---: |
+| Two rooks, captures allowed (KRRK) | 7 | 21 / 21 | 27,713,591,825.978272891998664411… |
+| Two rooks, keep both (KRRK-safe) | 7 | 18 / 21 | 6,107.788585943880058689… |
 | King and queen (KQK) | 10 | 22 / 24 | 714,850.823417811795696553… |
 | King and rook (KRK) | 16 | 12 / 18 | 27,714,941,952.368893290257099826… |
+| Two opposite-coloured bishops (KBBK) | 19 | 7 / 19 | 1,610,861,095,610.585150228334165630… |
 | King, bishop and knight (KBNK) | 33 | 1 / 16 | 958,305,983,265,910,998,165,319.628837309284179676… |
 
-In these positions the expected wait for rook mate is about **38,770
+**Why two results for two rooks?** Losing a rook can leave a forced win.
+Under the original rule, Black takes a rook on the first move with
+probability 1/7 and may take one later. Play then continues with one
+rook from the resulting position. The KRRK mean is within 0.005% of the KRK mean.
+Requiring White to keep both rooks reduces the mean by a factor of about
+**4.54 million**. Both runs use the same tablebase defence and
+exclude stalemate. [See the three first moves that allow a capture](#two-rooks).
+
+The two bishops take about **58.1 times** as long on average as one rook
+in the selected positions. The expected wait for rook mate is about **38,770
 times** the wait for queen mate. The expected wait for bishop and knight
 mate is about **34.6 trillion times** the wait for rook mate. The ratio
 between KBNK and KQK is about **1.34 × 10¹⁸**.
 
 White can give back progress repeatedly while keeping a forced win
 available. Even a mate in one receives just one share of the probability.
-The figures concern the three starting positions below. Maximizing
+The figures concern the five starting positions below. Maximizing
 perfect-play DTM and maximizing the random player's expected wait are
 different questions.
 
 [Exact bounds and counts](evidence/random-measure.txt) ·
 [Calculation](#the-calculation) · [Reproduction](#reproduce-the-results)
 
-## Play from the three positions
+## Play from the five positions
 
-All three starts have White to move, with no castling rights. Ignore
+All five starts have White to move, with no castling rights. Ignore
 repetition and move-count draws. Returning to a position gives the same
 choices and fresh probabilities as before.
 
 1. White chooses uniformly among the legal moves after which White can
    still force mate against every defence. Immediate checkmates qualify.
-   Stalemates, immediate losses of material and moves that let Black force
-   a draw later are excluded. With four winning moves, each has probability
-   1/4. Rejected moves consume no turns.
+   Stalemates and moves that let Black force a draw, immediately or later,
+   are excluded. Only KRRK-safe adds the requirement to keep both rooks.
+   With four eligible moves, each has probability 1/4. Rejected moves
+   consume no turns.
 2. After a non-mating move, Black chooses uniformly among all legal replies
    that maximize the remaining DTM against **perfect** White play. Black
    uses the ordinary mate tablebase throughout, including when the random
@@ -95,14 +109,75 @@ matters. After **1.Bh4 Kg2**, **2.Nf2** wins, while **2.Ng3 Kh3!** draws
 with best play. In the measured game Black chooses **1...Kg4**, the
 unique longest defence after **1.Bh4**.
 
+### Two bishops on opposite colours
+
+White Ka1, Bd1, Bb4. Black Kc4.
+
+```text
+8/8/8/8/1Bk5/8/8/K2B4 w - - 0 1
+```
+
+The bishop on b4 is attacked. Of 19 legal moves, twelve allow an
+immediate capture. White chooses with probability 1/7 each among
+**1.Ba3, 1.Ba5, 1.Bd2, 1.Bd6, 1.Be1, 1.Be7 and 1.Bf8**. Each preserves
+mate in 19 with best play. For example, **1.Bd2** moves the attacked
+bishop to safety. The two bishops must occupy opposite square colours
+throughout the study.
+
+### Two rooks
+
+White Ka1, Rb1, Rc1. Black Kd4.
+
+```text
+8/8/8/8/3k4/8/8/KRR5 w - - 0 1
+```
+
+The ordinary tablebase gives mate in seven. All 21 legal moves retain a
+forced win, even though only ten retain mate in seven. Three choices
+illustrate what the definition of the measure means here.
+
+| White move | Black's unique longest defence | Remaining DTM after capture, White moves |
+| --- | --- | ---: |
+| 1.Rc3 | 1...Kxc3 | 14 |
+| 1.Rc4+ | 1...Kxc4 | 14 |
+| 1.Rc5 | 1...Kxc5 | 13 |
+
+**Allow one rook to be taken (KRRK).** Each of the 21 moves has probability
+1/21. Black therefore captures a rook immediately with probability
+3/21 = 1/7. After **1.Rc4+ Kxc4**, for instance, play continues with
+White Ka1, Rb1 and Black Kc4, White to move. The calculation includes
+the expected time from that particular KRK position. Black may take a
+rook later as well, whenever a capture is a longest defence. Once only
+one rook remains, White must keep it to preserve the win.
+
+**Keep both rooks (KRRK-safe).** Here White also rejects any move that
+would allow a legal rook capture on Black's next turn, even if Black
+would prefer another reply. White chooses among 18 first moves with
+probability 1/18 each. This restriction applies on every White turn.
+The ordinary DTM table is computed first and used for Black in both
+runs. The two runs use the same start and differ only in White's filter.
+Each excludes stalemates. The checker verifies that White has an eligible
+move in every reachable White position.
+
+Allowing the capture applies the same test in all five endgames. A
+move qualifies whenever White can still force mate. The second
+measurement isolates the effect of retaining both rooks.
+
 ## The calculation
 
 ### Build the distance-to-mate table first
 
 Enumerate distinct piece placements with nonadjacent kings. On White's
-turn Black must be out of check. A legal capture by Black leaves too
-little material for mate in all three endgames. Mark those Black
-positions and stalemates as draws. Give checkmates distance zero.
+turn Black must be out of check. For KBBK require one bishop on a light
+square and one on a dark square. Count identical pieces as an unordered
+pair. Give checkmates distance zero and mark stalemates as draws.
+
+When Black can take the queen, the last rook, a bishop or a knight,
+the remaining material cannot force mate. Mark these Black positions as
+draws. When Black can take one of two rooks, include the capture as an
+ordinary reply leading to the resulting White-to-move KRK position.
+Solve the combined graph so the KRK distance competes with the distances
+of all other replies, including ties.
 
 Work backwards in layers. A White position enters layer $d$ when a move
 first reaches a Black position at distance $d-1$. A Black position joins
@@ -113,23 +188,31 @@ detects the delayed knight trap.
 
 | Endgame | Legal White starts | Won for White | Starts at maximum DTM | Reachable White classes | Reachable Black classes |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| KRRK | 4,162,592 | 4,162,592 | 11,428 | 396,190 | 815,768 |
+| KRRK-safe | 4,162,592 | 4,162,592 | 11,428 | 374,006 | 670,302 |
 | KQK | 144,508 | 144,508 | 8 | 13,124 | 25,143 |
 | KRK | 175,168 | 175,168 | 916 | 14,235 | 24,418 |
+| KBBK | 2,504,128 | 2,503,608 | 120 | 217,794 | 335,122 |
 | KBNK | 10,875,504 | 10,822,184 | 1,104 | 943,929 | 1,325,649 |
 
-The first three counts include every board orientation. The last two
-count positions reached from the chosen start under the sampling rules,
-identifying rotations and reflections. The Black counts include mates.
-The code keeps White and Black turns separate so that each average runs
-over the correct set of moves.
+The first three counts use ordinary chess and include every board
+orientation. For both rook-pair rows these counts concern only starts
+with two rooks. The last two columns count positions reached from the
+chosen start under the sampling rules, identifying rotations and
+reflections. The Black counts include mates.
+The KRRK reachable counts include the one-rook continuations. Of its
+396,190 White classes, 21,717 have one rook. In KRRK-safe every reachable
+White class still has both rooks.
 
 ### Why mate occurs with probability one
 
-Let $T$ count White moves to mate. In each endgame let $D$ be the maximum
-DTM and $M$ an upper bound on the number of legal White moves. We may
-take $(D,M)$ equal to $(10,35)$, $(16,22)$ and $(33,29)$ respectively.
-For example, a bishop has at most 13 moves, a knight eight and a king
-eight.
+Let $T$ count White moves to mate. For the original rule, take $D$ to be
+an upper bound on perfect-play DTM over **all reachable White positions**
+and $M$ an upper bound on the number of legal White moves. We can use
+$(10,35)$ for KQK, $(16,22)$ for KRK, $(19,34)$ for KBBK and $(33,29)$
+for KBNK. For KRRK use $(16,36)$ because a capture can leave KRK, where
+the maximum DTM is 16. The seven-move maximum applies to positions with
+both rooks.
 
 Every White turn begins with a forced win still available. On that turn
 the probability of picking a DTM-optimal move is at least $1/M$. A run
@@ -143,17 +226,25 @@ $$
 $$
 
 This tends to zero, so mate occurs with probability one. Summing the tail
-probabilities in blocks gives $\mathbb E[T]\le D/p<\infty$. The block bound proves finiteness but is far too large to estimate the
-mean accurately.
+probabilities in blocks gives $\mathbb E[T]\le D/p<\infty$. The block
+bound is far too large to estimate the mean accurately.
 
-Why is there no fixed deadline? In each example the certified mean
-exceeds the number of reachable White classes. Some path must therefore
-revisit a class before mate. Every move along that cycle has positive
-probability, so the cycle can occur arbitrarily many times.
+For **KRRK-safe**, the extra filter could remove an optimal move. The
+positive expected decrease $L$ verified below gives a direct proof.
+Stop after $n$ White moves or at mate, whichever comes first. Since the
+score stays nonnegative, $L\,\mathbb E[\min(T,n)]\le V(s_0)$. Letting
+$n$ increase proves a finite mean and thus almost sure mate, even with
+the extra restriction.
+
+Why is there no fixed deadline? For the original rule each certified mean
+exceeds the number of reachable White classes. Some path must revisit
+a class, and its cycle has positive probability of repeating arbitrarily
+often. For KRRK-safe, **1.Rc8 Ke5 2.Rh8 Kd4 3.Rc8** returns to the
+position after 1.Rc8. Both Black replies are longest defences.
 
 ### Turn the chess choices into equations
 
-Write $W(s)$ for the winning moves from a White position $s$, and $B(s,a)$
+Write $W(s)$ for the eligible moves from a White position $s$, and $B(s,a)$
 for Black's longest replies after White plays $a$. Let $s_{ab}$ be the
 position after both moves. The expected remaining number of White moves
 is $E(s)$. Define the continuation after the first move by
@@ -256,7 +347,7 @@ The recorded run used x86-64 Ubuntu under WSL, Python 3.14.4 and g++ 15.2.0.
 Use Python 3.10 or newer with assertions enabled, a C++17 compiler
 available as `g++` with OpenMP support, and a writable temporary directory
 that permits execution. Python uses only its standard library. The program
-builds all three tablebases locally from the move rules.
+builds all five tablebases locally from the move rules.
 
 From the repository root on Linux or in Ubuntu under WSL, run
 
@@ -264,16 +355,20 @@ From the repository root on Linux or in Ubuntu under WSL, run
 python3 tools/checks/random_measure.py
 ```
 
-To calculate just one endgame, append `KQK`, `KRK` or `KBNK`. For example,
+To select one run, append `KQK`, `KRK`, `KBNK`, `KBBK`, `KRRK` or
+`KRRK-safe`. To repeat the three measurements with identical pieces, run
 
 ```sh
-python3 tools/checks/random_measure.py KQK
+python3 tools/checks/random_measure.py KBBK
+python3 tools/checks/random_measure.py KRRK
+python3 tools/checks/random_measure.py KRRK-safe
 ```
 
-The two three-piece runs are short. Allow several minutes for KBNK. The
-default is six OpenMP threads. Set `OMP_NUM_THREADS` to choose a different
-count. The score search uses 1,099 updates for each three-piece game and
-4,749 for KBNK. Progress goes to standard error. Compilation, move lists
+Allow several minutes for the four-piece runs. The default is six OpenMP
+threads. Set `OMP_NUM_THREADS` to choose a different count. The score
+search uses 1,099 updates for each three-piece game, 4,749 for KBNK,
+3,500 for KBBK, 2,800 for KRRK and 2,400 for KRRK-safe.
+Progress goes to standard error. Compilation, move lists
 and scores use a temporary directory that is removed when the run ends.
 
 To compare a fresh run with the stored evidence, use
@@ -288,16 +383,19 @@ An empty diff means the counts, bounds and decimal prefixes agree. To read
 the start labels in the output, number squares from a1 = 0 through h8 = 63.
 Pack the white king, queen or rook, and black king as base-64 digits, most
 significant first. In KBNK the four digits are white king, bishop, knight,
-black king. Use the smallest label over all eight symmetries.
+black king. For an identical pair, use the lower and higher square numbers
+as the second and third digits after each transformation. Use the smallest
+label over all eight symmetries. Within the combined KRRK graph, add
+$2^{24}$ to each KRK label to keep the two material classes distinct.
 
 ### Recorded source
 
-The run of 15 December 2026 used the two standalone checker files at
-[commit `a6d2f93f`](https://github.com/dlbbld/krk-and-kqk/commit/a6d2f93f689ae8dd8abd21b8e931343a806be1b0).
-The inputs are the three piece placements in the C++ source. Both files
+The measurements on 16 December 2026 used the two checker files at
+[commit `5af387a1`](https://github.com/dlbbld/krk-and-kqk/commit/5af387a1faafcf371494c72145da13e6c1d9b5ce).
+The inputs are the five starting positions in the C++ source. The files
 matched their Git blobs byte for byte. SHA-256 hashes of the LF bytes are
 
 ```text
-56bcd1956551c1ad90924335aa6d4d8e763be0a1e81ae1176711d7f94587d7d4  tools/checks/random_measure.cpp
-678e7b21163cec48935ddf0d8d6bb7d410ccb2080c9c5ec6a3522b29d939bb28  tools/checks/random_measure.py
+0b88ffeb5229af2b3ac5d967e734abc13e54c49e912934a0f0ab97b37c82bae8  tools/checks/random_measure.cpp
+6d40208607687daa167be05f5b8124eb05296f16587788fdc84290a5620a1012  tools/checks/random_measure.py
 ```

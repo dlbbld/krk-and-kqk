@@ -12,7 +12,7 @@ See the [1.0.0 changelog](CHANGELOG.md#100--human-readable-mating-procedures-for
 
 ## Random winning play
 
-[How long does random winning play take to give mate?](decisions/random-measure.md) compares KQK, KRK and KBNK. The study gives the starting positions, mathematical derivation, certified bounds and reproduction commands.
+[How long does random winning play take to give mate?](decisions/random-measure.md) compares five endgames including two bishops on opposite colours and two rooks. The study measures how allowing a rook capture affects the mean and gives the starting positions, mathematical derivation, certified bounds and reproduction commands.
 
 ## Verify the methods
 
