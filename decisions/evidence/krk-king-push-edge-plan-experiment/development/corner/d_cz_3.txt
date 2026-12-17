@@ -1,0 +1,49 @@
+cz: 26,284 of 175,168 starts mate; longest 26, mean 12.2681; stuck 0, unsafe 0, states 195,704, unsolved states 150,108
+    1.2 2 already in opposition 96
+    1.2 2 opposition 2840
+    1.C already cut 4836
+    1.C cut 20872
+    3 king off the edge 55436
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2540
+    4 walk 12028
+    5 rook behind 16296
+    6 line behind 57196
+    C2 push has begun 376
+    C2 start the push 1544
+    C3 rook closer 1632
+    C4 rook behind 3256
+    C5 walk 2848
+    C6 wait 224
+    C7 rook away 456
+    mate 2120
+    push: corner 416
+    push: opposition 6592
+    push: rook 2584
+start 8/8/6R1/k7/8/8/7K/8 w - - 0 1 None
+   8/8/6R1/k7/8/8/7K/8          None                         3 king off the edge            Kg3 ... Kb5
+   8/8/6R1/1k6/8/6K1/8/8        None                         6 line behind                  Rh6 ... Kc5
+   8/8/7R/2k5/8/6K1/8/8         None                         5 rook behind                  Rh2 ... Kd6
+   8/8/3k4/8/8/6K1/7R/8         None                         4 walk                         Kf4 ... Ke7
+   8/4k3/8/8/5K2/8/7R/8         None                         4 walk                         Kf5 ... Kf8
+   5k2/8/8/5K2/8/8/7R/8         None                         4 walk                         Kg6 ... Kg8
+   6k1/8/6K1/8/8/8/7R/8         None                         4 walk                         Kg5 ... Kf8
+   5k2/8/8/6K1/8/8/7R/8         None                         4 walk                         Kg6 ... Kg8
+start 8/8/8/8/8/4k3/5R2/7K w - - 0 1 None
+   8/8/8/8/8/4k3/5R2/7K         None                         3 king off the edge            Kg2 ... Ke4
+   8/8/8/8/4k3/8/5RK1/8         None                         6 line behind                  Rf1 ... Ke5
+   8/8/8/4k3/8/8/6K1/5R2        None                         5 rook behind                  Rh1 ... Ke6
+   8/8/4k3/8/8/8/6K1/7R         None                         4 walk                         Kf3 ... Kf7
+   8/5k2/8/8/8/5K2/8/7R         None                         4 walk                         Kg4 ... Kg8
+   6k1/8/8/8/6K1/8/8/7R         None                         4 walk                         Kg5 ... Kf8
+   5k2/8/8/6K1/8/8/8/7R         None                         4 walk                         Kg6 ... Kg8
+   6k1/8/6K1/8/8/8/8/7R         None                         4 walk                         Kg5 ... Kf8
+start 8/7R/4k3/8/4K3/8/8/8 w - - 0 1 None
+   8/7R/4k3/8/4K3/8/8/8         None                         6 line behind                  Rh3 ... Kf7
+   8/5k2/8/8/4K3/7R/8/8         None                         5 rook behind                  Rd3 ... Kg8
+   6k1/8/8/8/4K3/3R4/8/8        None                         4 walk                         Kf5 ... Kf8
+   5k2/8/8/5K2/8/3R4/8/8        None                         4 walk                         Ke6 ... Kg8
+   6k1/8/4K3/8/8/3R4/8/8        None                         4 walk                         Ke7 ... Kh7
+   8/4K2k/8/8/8/3R4/8/8         None                         4 walk                         Kf6 ... Kg8
+   6k1/8/5K2/8/8/3R4/8/8        None                         4 walk                         Ke7 ... Kh7

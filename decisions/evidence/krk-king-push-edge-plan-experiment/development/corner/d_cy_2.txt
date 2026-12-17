@@ -1,0 +1,47 @@
+cy: 140,368 of 175,168 starts mate; longest 31, mean 21.1443; stuck 1032, unsafe 0, states 200,648, unsolved states 39,616
+    1.C already cut 4208
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 384
+    3 rook beside Black 1556
+    3 rook far away 2744
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C none 1032
+    C2 push has begun 456
+    C2 start the push 1560
+    C3 rook closer 3104
+    C4 walk 4768
+    C5 rook behind 1664
+    C6 wait 640
+    mate 2272
+    push: corner 416
+    push: opposition 8008
+    push: rook 3072
+  stuck 5k1K/6R1/8/8/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 7K/5k2/6R1/8/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 4R2K/5k2/8/8/8/8/8/8 w - - 0 1 ('C', ('file', 1))
+  stuck 7K/5k2/8/6R1/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 7K/8/5k2/6R1/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+start 8/8/4k3/3R4/8/8/K7/8 w - - 0 1 None
+   8/8/4k3/3R4/8/8/K7/8         None                         3 rook beside Black            Rh5 ... Kd7
+   8/3k4/8/7R/8/8/K7/8          None                         3 king off the edge            Kb2 ... Kc8
+   2k5/8/8/7R/8/8/1K6/8         None                         6 line behind                  Ra5 ... Kb7
+   8/1k6/8/R7/8/8/1K6/8         None                         1.C cut                        Rc5 ... Ka7
+   8/k7/8/2R5/8/8/1K6/8         ('C', ('file', -1))          C3 rook closer                 Rb5 ... Ka6
+   8/8/k7/1R6/8/8/1K6/8         ('C', ('file', -1))          C none                         STUCK ... K
+start 7R/8/8/8/8/8/8/3K2k1 w - - 0 1 None
+   7R/8/8/8/8/8/8/3K2k1         None                         3 king off the edge            Kd2 ... Kf2
+   7R/8/8/8/8/8/3K1k2/8         None                         1.C cut                        Rh3 ... Kf1
+   8/8/8/8/8/7R/3K4/5k2         ('C', ('rank', -1))          C3 rook closer                 Rh2 ... Kg1
+   8/8/8/8/8/8/3K3R/6k1         ('C', ('rank', -1))          C none                         STUCK ... K
+start 8/8/8/8/7K/8/3k4/6R1 w - - 0 1 None
+   8/8/8/8/7K/8/3k4/6R1         None                         3 king off the edge            Kg5 ... Ke3
+   8/8/8/6K1/8/4k3/8/6R1        None                         6 line behind                  Rh1 ... Kf3
+   8/8/8/6K1/8/5k2/8/7R         None                         1.C cut                        Re1 ... Kg3
+   8/8/8/6K1/8/6k1/8/4R3        ('C', ('file', 1))           C3 rook closer                 Rf1 ... Kh3
+   8/8/8/6K1/8/7k/8/5R2         ('C', ('file', 1))           C3 rook closer                 Rg1 ... Kh2
+   8/8/8/6K1/8/8/7k/6R1         ('C', ('file', 1))           C none                         STUCK ... K

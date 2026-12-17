@@ -1,0 +1,39 @@
+cw: 174,968 of 175,168 starts mate; longest 37, mean 23.4066; stuck 0, unsafe 0, states 192,496, unsolved states 216
+    1.C already cut 2840
+    1.C cut 12880
+    2 already in opposition 1360
+    2 opposition 9792
+    3 king off the edge 59756
+    3 out of the corner 456
+    3 rook beside Black 1932
+    3 rook far away 3240
+    4 walk 8228
+    5 rook behind 16064
+    6 line behind 57108
+    C2 push has begun 232
+    C2 start the push 712
+    C3 rook closer 1080
+    C4 into the strip 440
+    C5 rook behind 1336
+    C6 walk 1096
+    C7 wait 32
+    C8 rook away 336
+    mate 2120
+    push: corner 416
+    push: opposition 8008
+    push: rook 3032
+start 8/8/8/8/8/1k6/8/1K4R1 w - - 0 1 None
+   8/8/8/8/8/1k6/8/1K4R1        None                         1.C cut                        Rc1 ... Ka3
+   8/8/8/8/8/k7/8/1KR5          ('C', ('file', -1))          C6 walk                        Ka1 ... Kb3
+   8/8/8/8/8/1k6/8/K1R5         ('C', ('file', -1))          C6 walk                        Kb1 ... Ka3
+start K4R2/8/2k5/8/8/8/8/8 w - - 0 1 None
+   K4R2/8/2k5/8/8/8/8/8         None                         3 out of the corner            Kb8 ... Kb6
+   1K3R2/8/1k6/8/8/8/8/8        None                         1.C cut                        Rc8 ... Ka6
+   1KR5/8/k7/8/8/8/8/8          ('C', ('file', -1))          C6 walk                        Ka8 ... Kb6
+   K1R5/8/1k6/8/8/8/8/8         ('C', ('file', -1))          C6 walk                        Kb8 ... Ka6
+start 3R3K/4k3/8/8/8/8/8/8 w - - 0 1 None
+   3R3K/4k3/8/8/8/8/8/8         None                         3 rook beside Black            Ra8 ... Kf6
+   R6K/8/5k2/8/8/8/8/8          None                         3 out of the corner            Kg8 ... Kg6
+   R5K1/8/6k1/8/8/8/8/8         None                         1.C cut                        Rf8 ... Kh6
+   5RK1/8/7k/8/8/8/8/8          ('C', ('file', 1))           C6 walk                        Kh8 ... Kg6
+   5R1K/8/6k1/8/8/8/8/8         ('C', ('file', 1))           C6 walk                        Kg8 ... Kh6

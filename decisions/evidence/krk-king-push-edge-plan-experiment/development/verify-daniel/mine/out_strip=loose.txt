@@ -1,0 +1,3 @@
+strip=loose: 175,168 of 175,168 starts mate; longest 33, mean 22.6857; stuck 0, unsafe 0, states 195,144, unsolved states 0
+mean exact 22.68565034709536
+replay ok ; my length for its start: 33

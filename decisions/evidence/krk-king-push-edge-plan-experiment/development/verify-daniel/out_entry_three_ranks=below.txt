@@ -1,0 +1,26 @@
+{'entry_rook_already_on_cut': False, 'entry_three_ranks': 'below', 'strip': 'strict', 'e2_any_direction': True}
+verify-daniel: 175,168 of 175,168 starts mate; longest 35, mean 22.9246; stuck 0, unsafe 0, states 193,560, unsolved states 0
+    1.1 mate 1512
+    1.2E cut 11616
+    2 already in opposition 1232
+    2 opposition 9456
+    3 king off the edge 63004
+    3 out of the corner 992
+    3 rook beside Black 2324
+    3 rook far away 3464
+    4 walk 8204
+    5 rook behind 16304
+    6 line behind 57060
+    E.1 mate 64
+    E.2 2 already in opposition 352
+    E.2 2 opposition 1176
+    E.3 corner 152
+    E.4 rook out of reach 232
+    E.5 rook closer 1112
+    E.6 king walk 2824
+    E.7 wait 504
+    mate 568
+    push: corner 416
+    push: opposition 8008
+    push: rook 2984
+mean exact 22.9246437705517

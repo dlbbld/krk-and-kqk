@@ -1,0 +1,41 @@
+cw8: 159,300 of 175,168 starts mate; longest 32, mean 21.3687; stuck 0, unsafe 0, states 199,336, unsolved states 15,868
+    1.C already cut 4836
+    1.C cut 20872
+    1.C rook far 7300
+    2 already in opposition 1024
+    2 opposition 9016
+    3 king off the edge 50476
+    3 out of the corner 116
+    3 rook beside Black 940
+    3 rook far away 2260
+    4 walk 8164
+    5 rook behind 14944
+    6 line behind 53708
+    C2 push has begun 352
+    C2 start the push 1504
+    C3 rook closer 2512
+    C3b rook along 240
+    C4 into the strip 1344
+    C5 rook behind 912
+    C6 walk 4328
+    C7 wait 32
+    C8 rook away 808
+    mate 2184
+    push: corner 416
+    push: opposition 8008
+    push: rook 3040
+start 8/8/5R2/8/4k3/8/8/4K3 w - - 0 1 None
+   8/8/5R2/8/4k3/8/8/4K3        None                         3 king off the edge            Kf2 ... Ke5
+   8/8/5R2/4k3/8/8/5K2/8        None                         6 line behind                  Rg6 ... Kf5
+   8/8/6R1/5k2/8/8/5K2/8        None                         1.C rook far                   Ra6 ... Ke5
+   8/8/R7/4k3/8/8/5K2/8         None                         6 line behind                  Rg6 ... Kf5
+start 8/8/K4R2/8/4k3/8/8/8 w - - 0 1 None
+   8/8/K4R2/8/4k3/8/8/8         None                         3 king off the edge            Kb7 ... Ke5
+   8/1K6/5R2/4k3/8/8/8/8        None                         6 line behind                  Rf8 ... Ke6
+   5R2/1K6/4k3/8/8/8/8/8        None                         1.C rook far                   Rf1 ... Ke5
+   8/1K6/8/4k3/8/8/8/5R2        None                         6 line behind                  Rf8 ... Ke6
+start 3K4/8/8/5R2/3k4/8/8/8 w - - 0 1 None
+   3K4/8/8/5R2/3k4/8/8/8        None                         3 king off the edge            Kc7 ... Kd3
+   8/2K5/8/5R2/8/3k4/8/8        None                         6 line behind                  Rb5 ... Kc4
+   8/2K5/8/1R6/2k5/8/8/8        None                         1.C rook far                   Rh5 ... Kd4
+   8/2K5/8/7R/3k4/8/8/8         None                         6 line behind                  Rb5 ... Kc4

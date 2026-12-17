@@ -1,0 +1,5 @@
+[Event "Daniel's lines"]
+[FEN "8/8/8/8/8/8/2k5/K2R4 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf1 (1. Rh1 Kd3 2. Rh4 Kc3 (2... Kc2 3. Rh3 Kd2 (3... Kc1 4. Rh2 Kd1 5. Kb1 Ke1 6. Kc1 Kf1 7. Kd1 Kg1 8. Ra2 Kf1 9. Rb2 Kg1 10. Ke1 Kh1 11. Kf2 Kh2 12. Rb3 Kh1 13. Rh3#) 4. Kb1) 3. Ka2 Kc2 4. Rh3 Kd2 5. Kb1 Kd1 (5... Ke2 6. Kc1) 6. Rh2) 1... Kb3 2. Kb1 Kc3 3. Rf8 Kb3 4. Ra8 (4. Rc8 Ka3 (4... Kb4 5. Ka2 Ka4 (5... Kb5 6. Ka3 Ka5 (6... Kb6 7. Ka4 Ka6 (7... Kb7 8. Rc1 Kb6 9. Rc2 Kb7 (9... Ka6 10. Rb2 Ka7 11. Ka5 Ka8 12. Kb6 Kb8 13. Rc2 Ka8 14. Rc8#) 10. Ka5) 8. Rb8) 7. Rb8) 6. Rb8) 5. Rb8 Ka4 6. Ka2 Ka5 7. Ka3 Ka6 8. Ka4 Ka7 9. Rb1 Ka6 10. Rb2 Ka7 11. Ka5 Ka8 12. Kb6 Kb8 13. Rc2 Ka8 14. Rc8#) 4... Kc3 5. Rb8 Kd4 6. Kb2 Kd5 7. Ra8 Kc5 8. Ra1 Kb4 9. Ra2 Kc4 10. Kc2 Kb4 11. Ra1 Kb5 12. Kb3 Kc5 13. Kc3 Kb5 14. Ra2 Kb6 15. Kb4 Kc6 16. Kc4 Kb6 17. Ra1 Kb7 18. Kb5 Kc7 19. Kc5 Kb7 20. Ra2 Kc7 21. Rb2 Kd7 22. Kd5 Kc7 23. Rb1 Kd7 24. Rc1 Ke7 25. Ke5 Kd7 26. Rc2 Ke7 27. Rd2 Kf7 28. Kf5 Ke7 29. Rd1 Kf7 30. Re1 Kg7 31. Kg5 Kf7 32. Re2 Kg7 33. Rf2 Kh7 34. Kh5 Kg7 35. Rf1 Kh7 36. Rg1 Kh8 37. Kg6 Kg8 38. Rf1 Kh8 39. Rf8# *

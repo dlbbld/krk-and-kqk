@@ -1,0 +1,17 @@
+m1n0 (46s): 24,000 of 175,168 starts mate; longest 31, mean 10.6167; stuck 0, unsafe 0, states 187,384, unsolved states 151,168
+    2 already in opposition 2480
+    2 opposition 11488
+    3 king off the edge 47532
+    3 out of the corner 740
+    3 rook beside Black 2284
+    3 rook far away 3232
+    4 walk 3760
+    5 rook behind 12000
+    6 line behind 40664
+    E.a cut 39552
+    E.b walk 8112
+    E.c rook behind 1812
+    mate 2080
+    push: corner 416
+    push: opposition 8192
+    push: rook 3040

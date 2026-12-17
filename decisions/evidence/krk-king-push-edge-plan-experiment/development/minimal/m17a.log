@@ -1,0 +1,20 @@
+m17a (100s): 170,520 of 175,168 starts mate; longest 31, mean 21.2080; stuck 0, unsafe 0, states 201,256, unsolved states 5,248
+    1.E edge 40236
+    2 already in opposition 640
+    2 opposition 7448
+    3 king off the edge 47924
+    3 out of the corner 200
+    3 rook beside Black 1292
+    3 rook far away 2828
+    4 walk 7252
+    5 rook behind 14128
+    6 line behind 51996
+    E1 mate 168
+    E2 push 1560
+    E3 rook beside 3088
+    E4 walk 6192
+    E7 rook far 2288
+    mate 2120
+    push: corner 416
+    push: opposition 8008
+    push: rook 3472

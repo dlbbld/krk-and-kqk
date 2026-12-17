@@ -1,0 +1,39 @@
+cw8: 161,848 of 175,168 starts mate; longest 33, mean 21.4617; stuck 0, unsafe 0, states 199,336, unsolved states 13,320
+    1.C already cut 4836
+    1.C cut 20872
+    1.C rook far 7300
+    2 already in opposition 1024
+    2 opposition 9016
+    3 king off the edge 50476
+    3 out of the corner 116
+    3 rook beside Black 940
+    3 rook far away 2260
+    4 walk 8164
+    5 rook behind 14944
+    6 line behind 53708
+    C2 push has begun 352
+    C2 start the push 1504
+    C3 rook closer 2512
+    C3b rook along 240
+    C4 into the strip 1344
+    C5 rook behind 912
+    C6 walk 4328
+    C7 wait 32
+    C8 rook away 808
+    mate 2184
+    push: corner 416
+    push: opposition 8008
+    push: rook 3040
+start 8/5k2/8/R7/8/8/8/5K2 w - - 0 1 None
+   8/5k2/8/R7/8/8/8/5K2         None                         3 king off the edge            Kf2 ... Ke7
+   8/4k3/8/R7/8/8/5K2/8         None                         6 line behind                  Rg5 ... Kf6
+   8/8/5k2/6R1/8/8/5K2/8        None                         1.C rook far                   Ra5 ... Kf7
+   8/5k2/8/R7/8/8/5K2/8         None                         6 line behind                  Rg5 ... Kf6
+start 8/1RK5/8/8/2k5/8/8/8 w - - 0 1 None
+   8/1RK5/8/8/2k5/8/8/8         None                         1.C rook far                   Ra7 ... Kd5
+   8/R1K5/8/3k4/8/8/8/8         None                         6 line behind                  Rb7 ... Kc4
+start 7K/8/8/8/6R1/4k3/8/8 w - - 0 1 None
+   7K/8/8/8/6R1/4k3/8/8         None                         3 king off the edge            Kg7 ... Kf3
+   8/6K1/8/8/6R1/5k2/8/8        None                         1.C rook far                   Ra4 ... Kf2
+   8/6K1/8/8/R7/8/5k2/8         None                         6 line behind                  Rh4 ... Kg3
+   8/6K1/8/8/7R/6k1/8/8         None                         1.C rook far                   Ra4 ... Kf2

@@ -1,0 +1,44 @@
+x3: 174,976 of 175,168 starts mate; longest 35, mean 22.5719; stuck 0, unsafe 0, states 197,040, unsolved states 416
+    1.1 mate 1512
+    1.E  17888
+    1.E begun/E2 corner 80
+    1.E begun/E2 push begun 160
+    1.E begun/E2 start the push 464
+    1.E begun/E3 rook away 1032
+    1.E begun/E5 king to the walking line 872
+    1.E begun/E6 walk 1024
+    1.E begun/E7 rook down 328
+    1.E begun/E8 wait 88
+    1.E begun/E8 wait far 24
+    E1 mate 32
+    E2 corner 136
+    E2 push begun: push: rook 312
+    E2 start the push 1280
+    E3 rook away 872
+    E4 rook closer 2304
+    E5 king to the walking line 2728
+    E6 walk 1616
+    E7 rook down 360
+    E8 wait 104
+    E8 wait far 128
+    adopted 2 already in opposition 1360
+    adopted 2 opposition 9120
+    adopted 3 king off the edge 56628
+    adopted 3 out of the corner 432
+    adopted 3 rook beside Black 1684
+    adopted 3 rook far away 3032
+    adopted 4 walk 8164
+    adopted 5 rook behind 15576
+    adopted 6 line behind 55700
+    mate 568
+    push: corner 416
+    push: opposition 8008
+    push: rook 3008
+unsafe:
+Counter()
+stuck: Counter()
+unsolved (not stuck/unsafe): 416 [('1.E ', 144), ('E8 wait far', 104), ('E7 rook down', 56), ('E3 rook away', 48), ('adopted 3 rook beside Black', 48), ('E8 wait', 16)]
+unsolved reaching bad: 0  pure cycling: 416
+cycle:
+   8/5k1K/8/8/8/8/8/4R3 w - - 0 1 ('E', 1, -1, 'file') [E8 wait far]
+   5k2/7K/8/8/8/8/4R3/8 w - - 0 1 ('E', 1, -1, 'file') [E8 wait far]

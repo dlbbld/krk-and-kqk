@@ -1,0 +1,29 @@
+m5n2strip (82s): 66,948 of 175,168 starts mate; longest 31, mean 15.0350; stuck 8, unsafe 0, states 210,656, unsolved states 119,476
+    1.E edge 32808
+    2 already in opposition 960
+    2 opposition 8008
+    3 king off the edge 51108
+    3 out of the corner 368
+    3 rook beside Black 1868
+    3 rook far away 3216
+    4 walk 7412
+    5 rook behind 15272
+    6 line behind 52636
+    E corner 392
+    E mate 336
+    E none 8
+    E opposition 4456
+    E rook behind 2656
+    E rook beside 5312
+    E rook far 1376
+    E wait 2816
+    E walk 5608
+    mate 2080
+    push: corner 416
+    push: opposition 8008
+    push: rook 3536
+  stuck 6k1/3KR3/8/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 8/7k/8/6R1/6K1/8/8/8 w - - 0 1 ('E', (1, -1, 'file'))
+  stuck 8/k7/8/1R6/1K6/8/8/8 w - - 0 1 ('E', (-1, -1, 'file'))
+  stuck 1k6/3RK3/8/8/8/8/8/8 w - - 0 1 ('E', (1, 1, 'rank'))
+  stuck 8/8/8/6K1/6R1/8/7k/8 w - - 0 1 ('E', (1, 1, 'file'))

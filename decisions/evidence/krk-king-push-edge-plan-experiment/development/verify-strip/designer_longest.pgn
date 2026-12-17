@@ -1,0 +1,8 @@
+[Event "EXPERIMENT strip: longest permitted game, 33 White moves"]
+[White "strip variant"]
+[Black "longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/2k5/3R4/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf2 1... Kb3 2. Kb1 2... Kc3 3. Rf8 3... Kd4 4. Kc2 4... Ke5 5. Rb8 5... Kd5 6. Rb1 6... Kd4 7. Kd2 7... Kc4 8. Rb2 8... Kc5 9. Kc3 9... Kd5 10. Kd3 10... Kc5 11. Rb1 11... Kc6 12. Kc4 12... Kd6 13. Kd4 13... Kc6 14. Rb2 14... Kc7 15. Kc5 15... Kd7 16. Kd5 16... Kc7 17. Rb1 17... Kd7 18. Rc1 18... Ke7 19. Ke5 19... Kd7 20. Rc2 20... Ke7 21. Rd2 21... Kf7 22. Kf5 22... Ke7 23. Rd1 23... Kf7 24. Re1 24... Kg7 25. Kg5 25... Kf7 26. Re2 26... Kg7 27. Rf2 27... Kh7 28. Kh5 28... Kg7 29. Rf1 29... Kh7 30. Rg1 30... Kh8 31. Kg6 31... Kg8 32. Rf1 32... Kh8 33. Rf8# 1-0

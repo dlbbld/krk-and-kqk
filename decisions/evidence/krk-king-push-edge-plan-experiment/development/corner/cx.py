@@ -1,0 +1,140 @@
+"""EXPERIMENT corner 'cx' (not the adopted method): set-up aims the push at Black's nearest edge.
+
+Phase one (no memory):
+  1.1 mate
+  1.2 adopted start of the push, but only for a push whose rook drives Black towards
+      an edge nearest to him (push corner on that edge)
+  1.3 cut: rook along its line to the line next to Black's king, on the side away from an
+      edge nearest to him (cut holds) -> cut phase with that edge (the cut edge)
+      if the rook already stands there: enter the cut phase now and choose the move there
+  1.4 rook far: rook to a square as far from Black's king as possible (files plus ranks)
+Cut phase (memory: the cut edge). Picture: the cut edge is file h; our king's end at the bottom.
+  C2 start the push (opposition below/above Black on his file, rook behind) -> phase two
+  C3 rook closer: rook along its row to the file directly left of Black (cut holds)
+  C4 walk / rook placement / wait (see code)
+"""
+from base import *
+import os
+OPT = dict(walkd=os.environ.get("WALKD", "king"))
+
+EDGES = [("file", 1), ("file", -1), ("rank", 1), ("rank", -1)]
+
+def frames(E):
+    kind, s = E
+    return [p for p in PUSHES if p[2] == kind and (p[0] if kind == "file" else p[1]) == s]
+
+def edge_d(sq, E):
+    p = frames(E)[0]
+    return 7 - view(sq, p)[0]
+
+def nearest_edges(sq):
+    d = edist(sq)
+    return [E for E in EDGES if edge_d(sq, E) == d]
+
+def kd(a, b):
+    return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+
+def cut_holds(K, R, B):
+    (k_a, k_h), (r_a, r_h), (b_a, b_h) = K, R, B
+    if r_a >= b_a: return False
+    if k_a == r_a and not (k_h < r_h <= b_h or k_h > r_h >= b_h): return False
+    return True
+
+def cut_rules(king, rook, black, E, available):
+    ok = lambda kk, r: available.get((kk, r)) is not None
+    tag = ("C", E)
+    fr = frames(E)
+    # C2 start the push: opposition on Black's file with the rook behind (any orientation)
+    found = []
+    for p in fr:
+        K, R, B = (view(s, p) for s in (king, rook, black))
+        (k_a, k_h), (r_a, r_h), (b_a, b_h) = K, R, B
+        t = square_at(b_a, b_h - 2, p)
+        if t is not None and ok(t, rook) and forward(king, t, p) and r_a < b_a and r_h < b_h - 2:
+            found.append((t, rook, p))
+    if found:
+        return "C2 start the push", found
+    for p in fr:
+        K, R, B = (view(s, p) for s in (king, rook, black))
+        (k_a, k_h), (r_a, r_h), (b_a, b_h) = K, R, B
+        if k_a == b_a and b_h - k_h == 2 and r_a < k_a and r_h < k_h:
+            found += phase_two(king, rook, black, p, available)[1]
+    if found:
+        return "C2 push has begun", found
+    p = fr[0]
+    K, R, B = (view(s, p) for s in (king, rook, black))
+    (k_a, k_h), (r_a, r_h), (b_a, b_h) = K, R, B
+    # C3 rook closer
+    if r_a < b_a - 1:
+        t = square_at(b_a - 1, r_h, p)
+        if ok(king, t) and cut_holds(K, (b_a - 1, r_h), B):
+            return "C3 rook closer", [(king, t, tag)]
+    # orientation: our king's end at the bottom
+    ors = [q for q in fr if view(king, q)[1] <= view(black, q)[1]]
+    # C4 rook behind: our king in the strip, rook not on his far side from Black
+    out = []
+    for q in ors:
+        K, R, B = (view(s, q) for s in (king, rook, black))
+        (k_a, k_h), (r_a, r_h), (b_a, b_h) = K, R, B
+        if k_a > r_a and k_h < b_h and r_h >= k_h:
+            c = [square_at(r_a, h, q) for h in range(0, k_h)]
+            out += [(king, s, tag) for s in c if ok(king, s)]
+    if out:
+        return "C4 rook behind", out
+    # C5 walk: our king nearer the opposition square, cut holds
+    out = []
+    for q in ors:
+        K, R, B = (view(s, q) for s in (king, rook, black))
+        (k_a, k_h), (r_a, r_h), (b_a, b_h) = K, R, B
+        T = (b_a, b_h - 2)
+        if T[1] < 0: continue
+        here = kd(K, T)
+        for (kk, r) in available:
+            if r != rook or kk == king or not ok(kk, r): continue
+            V = view(kk, q)
+            if not cut_holds(V, R, B): continue
+            if kd(V, T) < here: out.append((kd(V, T), kk))
+    if out:
+        m = min(out)[0]
+        return "C5 walk", sorted({(kk, rook, tag) for d, kk in out if d == m})
+    # C6 wait: rook one square along its file, cut holds, else any square of its file
+    K, R, B = (view(s, p) for s in (king, rook, black))
+    (k_a, k_h), (r_a, r_h), (b_a, b_h) = K, R, B
+    c = [(abs(h - r_h), square_at(r_a, h, p)) for h in range(8) if h != r_h]
+    c = [(d, s) for d, s in c if ok(king, s) and cut_holds(K, view(s, p), B)]
+    if c:
+        m = min(c)[0]
+        return "C6 wait", [(king, s, tag) for d, s in c if d == m]
+    return "C none", []
+
+def push_good(push, black):
+    return 7 - view(black, push)[0] == edist(black)
+
+def rule_moves(king, rook, black, push=None):
+    available = moves(king, rook, black)
+    mates = [(a, b, push) for (a, b), r in available.items() if r == []]
+    if mates: return "mate", mates
+    if push and push[0] == "C":
+        return cut_rules(king, rook, black, push[1], available)
+    if push: return phase_two(king, rook, black, push, available)
+    ok = lambda kk, r: available.get((kk, r)) is not None
+    lab, found = push_starts(king, rook, black, available)
+    good = [m for m in found if push_good(m[2], black)]
+    if good: return "1.2 " + lab, good
+    out, already = [], []
+    for E in nearest_edges(black):
+        p = frames(E)[0]
+        K, R, B = (view(s, p) for s in (king, rook, black))
+        if R[0] == B[0] - 1 and cut_holds(K, R, B):
+            already.append(E); continue
+        t = square_at(B[0] - 1, R[1], p)
+        if t is not None and ok(king, t) and cut_holds(K, (B[0] - 1, R[1]), B):
+            out.append((king, t, ("C", E)))
+    if already:
+        mv = []
+        for E in already: mv += cut_rules(king, rook, black, E, available)[1]
+        if mv: return "1.3 already cut", mv
+    if out: return "1.3 cut", out
+    rm = [r for (kk, r) in available if kk == king and r != rook and ok(kk, r)]
+    far = max((steps(r, black) for r in rm), default=0)
+    return "1.4 rook far", [(king, r, None) for r in rm if steps(r, black) == far]

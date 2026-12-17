@@ -1,0 +1,67 @@
+strip10: 175,168 of 175,168 starts mate; longest 35, mean 21.5681; stuck 0, unsafe 0, states 194,880, unsolved states 0
+    1.1 mate 1512
+    1.E  21120
+    1.E begun/E2 corner, push begins 40
+    1.E begun/E2 push begun: push: corner 40
+    1.E begun/E2 push begun: push: rook 80
+    1.E begun/E2 start the push 80
+    1.E begun/E3 rook away 1776
+    1.E begun/E5 walk 2056
+    1.E begun/E6 rook down 352
+    1.E begun/E7 rook to the far end 24
+    1.E begun/E7 wait 224
+    1.E begun/E7 wait level 16
+    2.0 to edge/E5 walk 224
+    2.0 to edge/E6 rook down 8
+    2.0 to edge/E7 wait 72
+    2.0 to edge/E7 wait level 8
+    E1 mate 144
+    E2 corner, push begins 144
+    E2 push begun: push: rook 80
+    E2 start the push 80
+    E3 rook away 1432
+    E4 rook closer 1992
+    E5 walk 3320
+    E6 rook down 328
+    E7 rook to the far end 24
+    E7 wait 144
+    E7 wait level 16
+    adopted 2 already in opposition 1280
+    adopted 2 opposition 8208
+    adopted 3 king off the edge 56412
+    adopted 3 out of the corner 456
+    adopted 3 rook beside Black 1724
+    adopted 3 rook far away 3064
+    adopted 4 walk 7812
+    adopted 5 rook behind 15056
+    adopted 6 line behind 53836
+    mate 576
+    push: corner 416
+    push: opposition 7832
+    push: rook 2872
+longest 35 count 20
+[(28, 10768), (29, 15432), (30, 5892), (31, 9344), (32, 14956), (33, 1488), (34, 232), (35, 20)]
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/8/8/2k5/3R4/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf2 { adopted 3 rook beside Black } 1... Kb3 2. Kb1 { adopted 3 out of the corner } 2... Kc3 3. Rf8 { adopted 3 rook far away } 3... Kd4 4. Kb2 { adopted 3 king off the edge } 4... Ke5 5. Ra8 { adopted 6 line behind } 5... Kd5 6. Ra1 { adopted 5 rook behind } 6... Kd4 7. Kb3 { adopted 4 walk } 7... Kd3 8. Ra2 { adopted 2 already in opposition } 8... Kd4 9. Kb4 { push: opposition } 9... Kd3 10. Rb2 { push: rook } 10... Kd4 11. Rb3 { push: rook } 11... Kd5 12. Kb5 { push: opposition } 12... Kd4 13. Ra3 { push: rook } 13... Kd5 14. Ra4 { push: rook } 14... Kd6 15. Kb6 { push: opposition } 15... Kd5 16. Rb4 { push: rook } 16... Kd6 17. Rb5 { push: rook } 17... Kd7 18. Kb7 { push: opposition } 18... Kd6 19. Ra5 { push: rook } 19... Ke6 20. Kc6 { push: opposition } 20... Ke7 21. Kc7 { push: opposition } 21... Ke6 22. Rb5 { push: rook } 22... Kf6 23. Kd6 { push: opposition } 23... Kf7 24. Kd7 { push: opposition } 24... Kf6 25. Ra5 { push: rook } 25... Kg6 26. Ke6 { push: opposition } 26... Kg7 27. Ke7 { push: opposition } 27... Kg6 28. Rb5 { push: rook } 28... Kg7 29. Rb6 { push: rook } 29... Kg8 30. Ke8 { push: opposition } 30... Kg7 31. Ra6 { 2.0 to edge/E7 wait } 31... Kg8 32. Ra7 { E4 rook closer } 32... Kh8 33. Kf7 { E2 corner, push begins } 33... Kh7 34. Ra6 { push: rook } 34... Kh8 35. Rh6# { mate } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/8/1R6/2k5/8/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb6 { adopted 3 rook beside Black } 1... Kc2 2. Ka2 { adopted 3 out of the corner } 2... Kc3 3. Rh6 { adopted 3 rook far away } 3... Kd4 4. Kb2 { adopted 3 king off the edge } 4... Ke5 5. Ra6 { adopted 6 line behind } 5... Kd5 6. Ra1 { adopted 5 rook behind } 6... Kd4 7. Kb3 { adopted 4 walk } 7... Kd3 8. Ra2 { adopted 2 already in opposition } 8... Kd4 9. Kb4 { push: opposition } 9... Kd3 10. Rb2 { push: rook } 10... Kd4 11. Rb3 { push: rook } 11... Kd5 12. Kb5 { push: opposition } 12... Kd4 13. Ra3 { push: rook } 13... Kd5 14. Ra4 { push: rook } 14... Kd6 15. Kb6 { push: opposition } 15... Kd5 16. Rb4 { push: rook } 16... Kd6 17. Rb5 { push: rook } 17... Kd7 18. Kb7 { push: opposition } 18... Kd6 19. Ra5 { push: rook } 19... Ke6 20. Kc6 { push: opposition } 20... Ke7 21. Kc7 { push: opposition } 21... Ke6 22. Rb5 { push: rook } 22... Kf6 23. Kd6 { push: opposition } 23... Kf7 24. Kd7 { push: opposition } 24... Kf6 25. Ra5 { push: rook } 25... Kg6 26. Ke6 { push: opposition } 26... Kg7 27. Ke7 { push: opposition } 27... Kg6 28. Rb5 { push: rook } 28... Kg7 29. Rb6 { push: rook } 29... Kg8 30. Ke8 { push: opposition } 30... Kg7 31. Ra6 { 2.0 to edge/E7 wait } 31... Kg8 32. Ra7 { E4 rook closer } 32... Kh8 33. Kf7 { E2 corner, push begins } 33... Kh7 34. Ra6 { push: rook } 34... Kh8 35. Rh6# { mate } *
+

@@ -1,0 +1,39 @@
+cz: 161,024 of 175,168 starts mate; longest 31, mean 21.7970; stuck 0, unsafe 0, states 197,808, unsolved states 15,512
+    1.C already cut 4836
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2540
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C2 push has begun 408
+    C2 start the push 1600
+    C3 rook closer 1648
+    C4 rook behind 3312
+    C5 walk 2864
+    C6 wait 224
+    C7 rook away 456
+    mate 2168
+    push: corner 416
+    push: opposition 8008
+    push: rook 3048
+start R7/8/8/8/8/4k3/8/4K3 w - - 0 1 None
+   R7/8/8/8/8/4k3/8/4K3         None                         1.C cut                        Ra4 ... Kf3
+   8/8/8/8/R7/5k2/8/4K3         ('C', ('rank', -1))          C6 wait                        Rb4 ... Ke3
+   8/8/8/8/1R6/4k3/8/4K3        ('C', ('rank', -1))          C4 rook behind                 Rh4 ... Kf3
+   8/8/8/8/7R/5k2/8/4K3         ('C', ('rank', -1))          C4 rook behind                 Ra4 ... Ke3
+   8/8/8/8/R7/4k3/8/4K3         ('C', ('rank', -1))          C4 rook behind                 Rh4 ... Kf3
+start 8/K7/4k3/8/8/8/8/1R6 w - - 0 1 None
+   8/K7/4k3/8/8/8/8/1R6         None                         1.C cut                        Rb5 ... Kd7
+   8/K2k4/8/1R6/8/8/8/8         ('C', ('rank', 1))           C3 rook closer                 Rb6 ... Kc8
+   2k5/K7/1R6/8/8/8/8/8         ('C', ('rank', 1))           C5 walk                        Ka8 ... Kc7
+   K7/2k5/1R6/8/8/8/8/8         ('C', ('rank', 1))           C5 walk                        Ka7 ... Kc8
+start 7K/8/4k3/8/8/8/R7/8 w - - 0 1 None
+   7K/8/4k3/8/8/8/R7/8          None                         1.C cut                        Ra5 ... Ke7
+   7K/4k3/8/R7/8/8/8/8          ('C', ('rank', 1))           C3 rook closer                 Ra6 ... Kf7
+   7K/5k2/R7/8/8/8/8/8          ('C', ('rank', 1))           C5 walk                        Kh7 ... Kf8
+   5k2/7K/R7/8/8/8/8/8          ('C', ('rank', 1))           C5 walk                        Kh8 ... Kf7

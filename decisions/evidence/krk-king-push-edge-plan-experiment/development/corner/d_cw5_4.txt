@@ -1,0 +1,57 @@
+cw5: 107,964 of 175,168 starts mate; longest 31, mean 17.9007; stuck 64, unsafe 0, states 208,072, unsolved states 69,940
+    1.C already cut 6236
+    1.C cut 25736
+    2 already in opposition 856
+    2 opposition 8712
+    3 king off the edge 52032
+    3 out of the corner 244
+    3 rook beside Black 1172
+    3 rook far away 2456
+    4 walk 8136
+    5 rook behind 14720
+    6 line behind 53356
+    C none 64
+    C2 push has begun 440
+    C2 start the push 2352
+    C3 rook closer 4480
+    C3b rook along 400
+    C4 into the strip 2072
+    C5 rook behind 1448
+    C6 walk 8032
+    C7 wait 96
+    C8 rook away 1256
+    mate 2288
+    push: corner 416
+    push: opposition 8008
+    push: rook 3064
+  stuck 3R4/4k1K1/8/8/8/8/8/8 w - - 0 1 ('C', ('file', 1))
+  stuck 8/6K1/8/6k1/7R/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 6K1/8/6k1/7R/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 6K1/8/8/6k1/7R/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 8/5K2/8/5k2/7R/8/8/8 w - - 0 1 ('C', ('rank', 1))
+start 8/8/5k2/4R3/8/8/3K4/8 w - - 0 1 None
+   8/8/5k2/4R3/8/8/3K4/8        None                         6 line behind                  Rc5 ... Ke6
+   8/8/4k3/2R5/8/8/3K4/8        None                         5 rook behind                  Rc1 ... Kd5
+   8/8/8/3k4/8/8/3K4/2R5        None                         1.C cut                        Re1 ... Kc6
+   8/8/2k5/8/8/8/3K4/4R3        ('C', ('file', -1))          C6 walk                        Kc3 ... Kb7
+   8/1k6/8/8/8/2K5/8/4R3        ('C', ('file', -1))          C6 walk                        Kc4 ... Kb8
+   1k6/8/8/8/2K5/8/8/4R3        ('C', ('file', -1))          C6 walk                        Kc5 ... Ka8
+   k7/8/8/2K5/8/8/8/4R3         ('C', ('file', -1))          C6 walk                        Kc6 ... Ka7
+   8/k7/2K5/8/8/8/8/4R3         ('C', ('file', -1))          C6 walk                        Kc5 ... Ka8
+start 8/2R5/6k1/8/8/8/8/4K3 w - - 0 1 None
+   8/2R5/6k1/8/8/8/8/4K3        None                         3 king off the edge            Ke2 ... Kf6
+   8/2R5/5k2/8/8/8/4K3/8        None                         6 line behind                  Rd7 ... Ke5
+   8/3R4/8/4k3/8/8/4K3/8        None                         1.C already cut                Kf3 ... Kf6
+   8/3R4/5k2/8/8/5K2/8/8        ('C', ('file', 1))           C6 walk                        Kf4 ... Kg6
+   8/3R4/6k1/8/5K2/8/8/8        ('C', ('file', 1))           C5 rook behind                 Rd1 ... Kh7
+   8/7k/8/8/5K2/8/8/3R4         ('C', ('file', 1))           C6 walk                        Kf5 ... Kh8
+   7k/8/8/5K2/8/8/8/3R4         ('C', ('file', 1))           C6 walk                        Kf6 ... Kh7
+   8/7k/5K2/8/8/8/8/3R4         ('C', ('file', 1))           C6 walk                        Kf5 ... Kh8
+start 2R5/8/8/8/4k2K/8/8/8 w - - 0 1 None
+   2R5/8/8/8/4k2K/8/8/8         None                         1.C cut                        Rd8 ... Ke5
+   3R4/8/8/4k3/7K/8/8/8         ('C', ('file', 1))           C6 walk                        Kg3 ... Ke6
+   3R4/8/4k3/8/8/6K1/8/8        ('C', ('file', 1))           C6 walk                        Kf4 ... Kf7
+   3R4/5k2/8/8/5K2/8/8/8        ('C', ('file', 1))           C6 walk                        Kf5 ... Kg7
+   3R4/6k1/8/5K2/8/8/8/8        ('C', ('file', 1))           C5 rook behind                 Rd1 ... Kh8
+   7k/8/8/5K2/8/8/8/3R4         ('C', ('file', 1))           C6 walk                        Kf6 ... Kh7
+   8/7k/5K2/8/8/8/8/3R4         ('C', ('file', 1))           C6 walk                        Kf5 ... Kh8

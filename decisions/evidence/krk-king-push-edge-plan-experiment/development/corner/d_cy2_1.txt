@@ -1,0 +1,23 @@
+cy2: 175,168 of 175,168 starts mate; longest 37, mean 23.3359; stuck 0, unsafe 0, states 192,600, unsolved states 0
+    1.C already cut 2840
+    1.C cut 12880
+    2 already in opposition 1360
+    2 opposition 9792
+    3 king off the edge 59756
+    3 out of the corner 456
+    3 rook beside Black 1932
+    3 rook far away 3240
+    4 walk 8228
+    5 rook behind 16064
+    6 line behind 57108
+    C2 push has begun 240
+    C2 start the push 640
+    C3 rook closer 1080
+    C4 walk 2408
+    C5 rook behind 504
+    C6 wait 112
+    C7 rook away 376
+    mate 2128
+    push: corner 416
+    push: opposition 8008
+    push: rook 3032

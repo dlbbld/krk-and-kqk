@@ -30,7 +30,8 @@ The reading Daniel confirmed before the experiment was built:
 
 Both of Daniel's deviations, 1.Rh1 and 4.Rc8, are already permitted by the adopted rule 1.3c; the
 39-move game takes the slowest permitted choice at each move. His lines leave the adopted method
-where our king walks along the edge, which 1.3a forbids. A KRK tablebase gives the start mate in
+right after the cut: 1.3a then demands that our king step off the edge, while Daniel keeps him on it,
+with rook steps and the walk along the edge. A KRK tablebase gives the start mate in
 13 (only 1.Rd8 keeps that) and the position before move 4 mate in 11, where 4.Rc8 is the only
 best move.
 
@@ -53,21 +54,54 @@ None of the four reaches Daniel's expected 25. Against the adopted method, minim
 103,340 starts, leaves 65,248 unchanged and lengthens 6,580 (by at most 7 moves).
 
 Daniel's 83 White moves include the 36 moves of the adopted 39-move continuation from 4.Ra8, which
-the edge plan replaces; most of the moves not permitted are there. In the daniel and strip designs
+the edge plan replaces. In minimal, daniel and strip most of the moves not permitted are there; in
+corner 7 of 15. In the daniel and strip designs
 every move of his two improved lines is permitted except 10.Ka5 in one daniel line, where the
 opposition with the rook behind (10.Kb5) is already available.
 
 ## Why the longest game stays above 30
 
-In every design the longest games use no edge-plan rule at all. Our king starts in a corner with
-Black's king close by, for example White Ka1, Rd2, Black Kc3. While the adopted set-up runs, Black's
-king runs to the centre (Kd4, Ke5). On d4, e4, d5 and e5 he is three lines from every edge, so the
+In every design the longest games use no edge-plan rule at all. In minimal, daniel and strip our
+king starts in a corner with Black's king close by, for example White Ka1, Rd2, Black Kc3; in corner
+Black's king starts on d4, e4, d5 or e5. While the adopted set-up runs, Black's
+king runs to the centre (Kd4, Ke5). On d4, e4, d5 and e5 he is at least three lines from every edge, so the
 edge plan has no strip to shut. The adopted push then drives him the long way.
 
 Letting the cut start with Black's king three lines from an edge failed in every design: a strip four
 files wide cannot be closed by our king, Black's king slips past along the far file, and tens of
 thousands of positions repeat. Getting near 25 needs a separate treatment of the centre, or a
 different choice of push corner in phase one. Both lie outside Daniel's two-step reading.
+
+## Intermediate results
+
+Daniel's two steps alone do not mate from every start. Every design needed further rules to get
+there: entry conditions for the cut, keeping our king where Black's king cannot slip past him in the
+strip, moving the rook out of reach, and waiting moves. These additions are part of each rule text
+below. The steps that failed on the way:
+
+- **First attempts** (`development/first-attempts/`). Edge picture fixed at White's first move by
+  Black's nearest edge: only 27,808 starts mate. Edge phase entered from phase one when Black's king
+  is within one line of an edge and our king is lower: 30,752 starts mate. In both, Black's king
+  leaves the strip before the rook shuts it, and our king, not allowed to move back, cannot follow.
+- **Edge rules mixed into phase one without a phase of their own** repeat positions: the adopted
+  rules undo the cut whenever Black's king steps away from the edge or between two near edges
+  (32,000 to 153,000 starts mate). A separate edge phase, entered by the cut move, removes this.
+- **Strips four files wide** (cut with Black's king three lines from the edge): 68,000 to 75,000
+  positions repeat, or only 88,468 starts mate. Our king cannot close such a strip.
+- **The cut after rule 1.2 instead of before it**: longest 37, because 1.2 starts the long push first.
+- **Our king slipping:** without the condition that keeps him on or next to every strip file, a few
+  hundred starts repeat; letting him stand on the cut file of a wider strip broke 2,000 starts.
+- **Corner preferences in 1.2, 1.5 and 1.6 alone**, without a cut: longest still 39.
+- **Turning the push** (the rook jumps to the other side of Black's king) without the opposition:
+  107,040 starts mate.
+- Variants that mate everywhere ended between 32 and 37; the four designs above are the best of each
+  approach.
+
+The development files, with the code of every version and the run logs, are in
+[development](../evidence/krk-king-push-edge-plan-experiment/development/), and the four designers'
+and four rebuilders' full answers are in
+[agent-results.json](../evidence/krk-king-push-edge-plan-experiment/development/agent-results.json).
+These files keep the paths they ran with; `designs/` and `checks/` are the runnable copies.
 
 ## Independent rebuilds
 
@@ -83,8 +117,9 @@ designer's code, and solved all starts.
 
 With the designer's reading each rebuild gives the same number of moves for every start as the
 design. The rule texts below state the designers' readings, so they and the programs agree. For
-corner, the literal wording repeats positions from 24,884 starts and leaves 16 positions without a
-move, for example White Kf8, Rg7, Black Kh8.
+corner, the literal wording leaves 24,900 starts without a sure mate: 16 positions have no move (for
+example White Kf8, Rg7, Black Kh8), and even with 1.C passing on to 1.2 there, 24,884 starts can
+reach a repetition.
 
 ## A longest game
 
@@ -101,7 +136,8 @@ Longest games of all four designs are in [games](../evidence/krk-king-push-edge-
 
 ## The rule texts
 
-All four keep the adopted definitions and rules 1.1 to 1.6 and 2.1 to 2.5 word for word. "Use the
+All four keep the adopted definitions and rules 1.1 to 1.6 and 2.1 to 2.5 word for word, except that
+corner adds preferences to 1.2, 1.5 and 1.6. "Use the
 first rule that supplies a move", "if it supplies several, any may be chosen" and "phases go forward
 only" still hold. The order is phase one, then the edge phase (optional), then phase two. Pictures
 follow the adopted board picture of a file push with push corner h8: the edge chosen is file h.

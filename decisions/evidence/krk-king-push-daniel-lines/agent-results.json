@@ -1,0 +1,3030 @@
+{
+ "tablebase": {
+  "start_dtm": 13,
+  "max_dtm": 16,
+  "summary": "I wrote a KRK DTM solver from scratch and checked every move of the PGN. Solver: /private/tmp/claude-506/s/995144866266/scratchpad/daniel/tb/krk_dtm.py. Results: /private/tmp/claude-506/s/995144866266/scratchpad/daniel/tb/result.json.\n\nThe solver works backwards from mate over all 262,144 square placements (Python with python-chess, no project code). It passes the required check: the longest White-to-move win is 16 moves (Black to move is also 16 at most; 175,168 White-to-move positions are wins). A separate script, verify.py in the same folder, took 64,010 random legal positions and compared every value with python-chess's own legal moves: no mismatches.\n\nHow to read the numbers. DTM is the number of White moves to mate with best play. For a White move, dtm_after = the value of the resulting Black-to-move position + 1, so it counts the move just played and can be compared directly with dtm_before. loss = dtm_after - dtm_before. Black-node dtm values are the White moves still needed from that position. A mated position has 0.\n\nStart and first moves. The start position is mate in 13. The only optimal first move is 1.Rd8. 1.Rf1 and 1.Rh1 both keep the win but lose 2 moves: each leaves mate in 15 counting the first move (Black-to-move value 14). After 1.Rf1 the only longest defences are 1...Kc3 and 1...Kd3; the played 1...Kb3 shortens the game by 4. After 1.Rh1 the only longest defence is 1...Kc3; the played 1...Kd3 shortens it by 1.\n\nRequested positions:\n- After 1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 (FEN 5R2/8/8/8/8/1k6/8/1K6 w - - 6 4) it is mate in 11.\n- 4.Rc8 is the only optimal move. It keeps mate in 11 (Black-to-move value 10).\n- 4.Ra8 loses 4 moves: mate in 15 counting 4.Ra8 (Black-to-move value 14).\n\nNo White move anywhere in the tree gives away the win. Every line that ends in mate is legal.\n\nMain line (mate on White move 39). White plays sub-optimally many times. The losses in moves are:\n- 1.Rf1 (2), 2.Kb1 (4, best 2.Rc1), 3.Rf8 (3, best 3.Rf4 or 3.Rd1), 4.Ra8 (4), 5.Rb8 (4, best 5.Rd8)\n- 7.Ra8 (1), 8.Ra1 (3, best 8.Rd8), 9.Ra2 (5, best 9.Rc1), 10.Kc2 (1), 13.Kc3 (4, best 13.Rd1)\n- 14.Ra2 (1), 16.Kc4 (3, best 16.Rd2), 17.Ra1 (1), 19.Kc5 (3, best 19.Rd1), 20.Ra2 (1)\n- 21.Rb2 (2), 22.Kd5 (2), 24.Rc1 (2, best 24.Rb7+), 25.Ke5 (1), 27.Rd2 (2, best 27.Rc7+)\n- 31.Kg5 (1), 34.Kh5 (2, best 34.Kf6), 35.Rf1 (1)\nThe game still reaches mate only because Black often fails to make the longest defence as well.\n\nVariations:\n- 4.Rc8 line: White plays optimally in all of these lines except 8.Rb8 (loses 1, best 8.Rc6+) and 10.Ka5 (loses 1, best 10.Kb5). After 4...Ka3, and in the 9...Ka6 sub-line, it mates on White move 14.\n- 1.Rh1 line: after 1...Kd3, White plays optimally in every line except 6.Kc1 in the 3...Kc1 line (loses 1, best 6.Kc2). That line mates on White move 13.\n\nLine ends:\n- Mate: main line on move 39; 4.Rc8 Ka3 line on move 14; 4.Rc8 Kb4 ... 9...Ka6 line on move 14; 1.Rh1 ... 3...Kc1 line on move 13.\n- Unfinished (Black to move; DTM = White moves still needed):\n  - after 6.Rb8 (4...Kb4 5.Ka2 Ka4): DTM 7\n  - after 7.Rb8 (5...Kb5 6.Ka3 Ka5): DTM 7\n  - after 8.Rb8 (7...Ka6): DTM 6\n  - after 10.Ka5 (9...Kb7): DTM 4\n  - after 6.Rh2 (5...Kd1): DTM 7\n  - after 6.Kc1 (5...Ke2): DTM 8\n  - after 4.Kb1 (3...Kd2 in the 2...Kc2 line): DTM 9",
+  "key_positions": [
+   {
+    "description": "Start position, White to move (only optimal move 1.Rd8)",
+    "fen": "8/8/8/8/8/8/2k5/K2R4 w - - 0 1",
+    "dtm": 13
+   },
+   {
+    "description": "After 1.Rh1 (Black to move): 15 White moves counting 1.Rh1 (14 still needed); loses 2",
+    "fen": "8/8/8/8/8/8/2k5/K6R b - - 1 1",
+    "dtm": 15
+   },
+   {
+    "description": "After 1.Rf1 (Black to move): 15 White moves counting 1.Rf1 (14 still needed); loses 2",
+    "fen": "8/8/8/8/8/8/2k5/K4R2 b - - 1 1",
+    "dtm": 15
+   },
+   {
+    "description": "After 1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3, White to move",
+    "fen": "5R2/8/8/8/8/1k6/8/1K6 w - - 6 4",
+    "dtm": 11
+   },
+   {
+    "description": "After 4.Rc8 (Black to move): 11 counting 4.Rc8 (10 still needed); the only optimal move",
+    "fen": "2R5/8/8/8/8/1k6/8/1K6 b - - 7 4",
+    "dtm": 11
+   },
+   {
+    "description": "After 4.Ra8 (Black to move): 15 counting 4.Ra8 (14 still needed); loses 4",
+    "fen": "R7/8/8/8/8/1k6/8/1K6 b - - 7 4",
+    "dtm": 15
+   }
+  ],
+  "line_ends": [
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6 Kg8 38.Rf1 Kh8 39.Rf8#",
+    "result": "checkmate on White move 39",
+    "fen": "5R1k/8/6K1/8/8/8/8/8 b - - 77 39",
+    "dtm": 0
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8 14.Rc8#",
+    "result": "checkmate on White move 14",
+    "fen": "k1R5/8/1K6/8/8/8/8/8 b - - 27 14",
+    "dtm": 0
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Ka4 6.Rb8",
+    "result": "unfinished (Black to move, 7 White moves still needed)",
+    "fen": "1R6/8/8/8/k7/8/K7/8 b - - 11 6",
+    "dtm": 7
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Ka5 7.Rb8",
+    "result": "unfinished (Black to move, 7 White moves still needed)",
+    "fen": "1R6/8/8/k7/8/K7/8/8 b - - 13 7",
+    "dtm": 7
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Ka6 8.Rb8",
+    "result": "unfinished (Black to move, 6 White moves still needed)",
+    "fen": "1R6/8/k7/8/K7/8/8/8 b - - 15 8",
+    "dtm": 6
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Kb7 10.Ka5",
+    "result": "unfinished (Black to move, 4 White moves still needed)",
+    "fen": "8/1k6/8/K7/8/8/2R5/8 b - - 19 10",
+    "dtm": 4
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8 14.Rc8#",
+    "result": "checkmate on White move 14",
+    "fen": "k1R5/8/1K6/8/8/8/8/8 b - - 27 14",
+    "dtm": 0
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Kd1 6.Rh2",
+    "result": "unfinished (Black to move, 7 White moves still needed)",
+    "fen": "8/8/8/8/8/8/7R/1K1k4 b - - 11 6",
+    "dtm": 7
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Ke2 6.Kc1",
+    "result": "unfinished (Black to move, 8 White moves still needed)",
+    "fen": "8/8/8/8/8/7R/4k3/2K5 b - - 11 6",
+    "dtm": 8
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kd2 4.Kb1",
+    "result": "unfinished (Black to move, 9 White moves still needed)",
+    "fen": "8/8/8/8/8/7R/3k4/1K6 b - - 7 4",
+    "dtm": 9
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2 Kh2 12.Rb3 Kh1 13.Rh3#",
+    "result": "checkmate on White move 13",
+    "fen": "8/8/8/8/8/7R/5K2/7k b - - 25 13",
+    "dtm": 0
+   }
+  ],
+  "nodes": [
+   {
+    "path": "1.Rf1",
+    "side": "white",
+    "move": "Rf1",
+    "optimal": false,
+    "dtm_before": 13,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 2,
+    "best_alternative": "Rd8"
+   },
+   {
+    "path": "1.Rf1 Kb3",
+    "side": "black",
+    "move": "Kb3",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 10,
+    "loss": 4,
+    "keeps_win": true,
+    "best_alternative": "Kd3, Kc3 (14)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1",
+    "side": "white",
+    "move": "Kb1",
+    "optimal": false,
+    "dtm_before": 10,
+    "dtm_after": 14,
+    "keeps_win": true,
+    "loss": 4,
+    "best_alternative": "Rc1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3",
+    "side": "black",
+    "move": "Kc3",
+    "optimal": true,
+    "dtm_before": 13,
+    "dtm_after": 13,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kc4, Kc3 (13)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8",
+    "side": "white",
+    "move": "Rf8",
+    "optimal": false,
+    "dtm_before": 13,
+    "dtm_after": 16,
+    "keeps_win": true,
+    "loss": 3,
+    "best_alternative": "Rf4, Rd1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3",
+    "side": "black",
+    "move": "Kb3",
+    "optimal": false,
+    "dtm_before": 15,
+    "dtm_after": 11,
+    "loss": 4,
+    "keeps_win": true,
+    "best_alternative": "Kd4 (15)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8",
+    "side": "white",
+    "move": "Ra8",
+    "optimal": false,
+    "dtm_before": 11,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 4,
+    "best_alternative": "Rc8"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3",
+    "side": "black",
+    "move": "Kc3",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 12,
+    "loss": 2,
+    "keeps_win": true,
+    "best_alternative": "Kc4 (14)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8",
+    "side": "white",
+    "move": "Rb8",
+    "optimal": false,
+    "dtm_before": 12,
+    "dtm_after": 16,
+    "keeps_win": true,
+    "loss": 4,
+    "best_alternative": "Rd8"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4",
+    "side": "black",
+    "move": "Kd4",
+    "optimal": true,
+    "dtm_before": 15,
+    "dtm_after": 15,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd4 (15)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2",
+    "side": "white",
+    "move": "Kb2",
+    "optimal": true,
+    "dtm_before": 15,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Re8, Ra8, Kc2, Kb2, Kc1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5",
+    "side": "black",
+    "move": "Kd5",
+    "optimal": true,
+    "dtm_before": 14,
+    "dtm_after": 14,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd5, Ke4 (14)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8",
+    "side": "white",
+    "move": "Ra8",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Re8, Kc3, Kb3"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5",
+    "side": "black",
+    "move": "Kc5",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 12,
+    "loss": 2,
+    "keeps_win": true,
+    "best_alternative": "Kd6, Ke4, Kd4 (14)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1",
+    "side": "white",
+    "move": "Ra1",
+    "optimal": false,
+    "dtm_before": 12,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 3,
+    "best_alternative": "Rd8"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4",
+    "side": "black",
+    "move": "Kb4",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 10,
+    "loss": 4,
+    "keeps_win": true,
+    "best_alternative": "Kd5, Kd4 (14)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2",
+    "side": "white",
+    "move": "Ra2",
+    "optimal": false,
+    "dtm_before": 10,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 5,
+    "best_alternative": "Rc1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4",
+    "side": "black",
+    "move": "Kc4",
+    "optimal": true,
+    "dtm_before": 14,
+    "dtm_after": 14,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kc4 (14)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2",
+    "side": "white",
+    "move": "Kc2",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Ra5"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4",
+    "side": "black",
+    "move": "Kb4",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 13,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kd4 (14)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1",
+    "side": "white",
+    "move": "Ra1",
+    "optimal": true,
+    "dtm_before": 13,
+    "dtm_after": 13,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kd3, Ra8, Ra7, Ra1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5",
+    "side": "black",
+    "move": "Kb5",
+    "optimal": false,
+    "dtm_before": 12,
+    "dtm_after": 11,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kc5, Kc4 (12)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3",
+    "side": "white",
+    "move": "Kb3",
+    "optimal": true,
+    "dtm_before": 11,
+    "dtm_after": 11,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kc3, Kb3"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5",
+    "side": "black",
+    "move": "Kc5",
+    "optimal": false,
+    "dtm_before": 10,
+    "dtm_after": 9,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kc6 (10)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3",
+    "side": "white",
+    "move": "Kc3",
+    "optimal": false,
+    "dtm_before": 9,
+    "dtm_after": 13,
+    "keeps_win": true,
+    "loss": 4,
+    "best_alternative": "Rd1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5",
+    "side": "black",
+    "move": "Kb5",
+    "optimal": false,
+    "dtm_before": 12,
+    "dtm_after": 10,
+    "loss": 2,
+    "keeps_win": true,
+    "best_alternative": "Kd6 (12)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2",
+    "side": "white",
+    "move": "Ra2",
+    "optimal": false,
+    "dtm_before": 10,
+    "dtm_after": 11,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Rd1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6",
+    "side": "black",
+    "move": "Kb6",
+    "optimal": false,
+    "dtm_before": 10,
+    "dtm_after": 9,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kc6, Kc5 (10)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4",
+    "side": "white",
+    "move": "Kb4",
+    "optimal": true,
+    "dtm_before": 9,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kc4, Kb4"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6",
+    "side": "black",
+    "move": "Kc6",
+    "optimal": false,
+    "dtm_before": 8,
+    "dtm_after": 7,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kc7 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4",
+    "side": "white",
+    "move": "Kc4",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 10,
+    "keeps_win": true,
+    "loss": 3,
+    "best_alternative": "Rd2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6",
+    "side": "black",
+    "move": "Kb6",
+    "optimal": false,
+    "dtm_before": 9,
+    "dtm_after": 8,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kd7, Kd6 (9)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1",
+    "side": "white",
+    "move": "Ra1",
+    "optimal": false,
+    "dtm_before": 8,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Rd2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7",
+    "side": "black",
+    "move": "Kb7",
+    "optimal": false,
+    "dtm_before": 8,
+    "dtm_after": 6,
+    "loss": 2,
+    "keeps_win": true,
+    "best_alternative": "Kc7, Kc6 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5",
+    "side": "white",
+    "move": "Kb5",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb5"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7",
+    "side": "black",
+    "move": "Kc7",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kc7 (5)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5",
+    "side": "white",
+    "move": "Kc5",
+    "optimal": false,
+    "dtm_before": 5,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 3,
+    "best_alternative": "Rd1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7",
+    "side": "black",
+    "move": "Kb7",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 6,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kd7 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2",
+    "side": "white",
+    "move": "Ra2",
+    "optimal": false,
+    "dtm_before": 6,
+    "dtm_after": 7,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Kb5, Rd1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7",
+    "side": "black",
+    "move": "Kc7",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kc7 (6)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2",
+    "side": "white",
+    "move": "Rb2",
+    "optimal": false,
+    "dtm_before": 6,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 2,
+    "best_alternative": "Rd2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7",
+    "side": "black",
+    "move": "Kd7",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd7 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5",
+    "side": "white",
+    "move": "Kd5",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 2,
+    "best_alternative": "Re2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7",
+    "side": "black",
+    "move": "Kc7",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ke7, Kc7 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1",
+    "side": "white",
+    "move": "Rb1",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kc5, Rb5, Rb4, Rb3, Rb1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7",
+    "side": "black",
+    "move": "Kd7",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd7 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1",
+    "side": "white",
+    "move": "Rc1",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 2,
+    "best_alternative": "Rb7+"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7",
+    "side": "black",
+    "move": "Ke7",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ke7 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5",
+    "side": "white",
+    "move": "Ke5",
+    "optimal": false,
+    "dtm_before": 8,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Rf1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7",
+    "side": "black",
+    "move": "Kd7",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kf7, Kd7 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2",
+    "side": "white",
+    "move": "Rc2",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc5, Rc4, Rc3, Rc2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7",
+    "side": "black",
+    "move": "Ke7",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ke7 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2",
+    "side": "white",
+    "move": "Rd2",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 2,
+    "best_alternative": "Rc7+"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7",
+    "side": "black",
+    "move": "Kf7",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kf7 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5",
+    "side": "white",
+    "move": "Kf5",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kf5, Rd5, Rg2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7",
+    "side": "black",
+    "move": "Ke7",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ke7 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1",
+    "side": "white",
+    "move": "Rd1",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rd5, Rd4, Rd3, Rd1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7",
+    "side": "black",
+    "move": "Kf7",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kf7 (6)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1",
+    "side": "white",
+    "move": "Re1",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rd7+, Re1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7",
+    "side": "black",
+    "move": "Kg7",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kg7 (5)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5",
+    "side": "white",
+    "move": "Kg5",
+    "optimal": false,
+    "dtm_before": 5,
+    "dtm_after": 6,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Re7+"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7",
+    "side": "black",
+    "move": "Kf7",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kf7 (5)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2",
+    "side": "white",
+    "move": "Re2",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Re5, Re4, Re3, Re2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7",
+    "side": "black",
+    "move": "Kg7",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kg7 (4)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2",
+    "side": "white",
+    "move": "Rf2",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rf2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7",
+    "side": "black",
+    "move": "Kh7",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh8, Kh7 (3)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5",
+    "side": "white",
+    "move": "Kh5",
+    "optimal": false,
+    "dtm_before": 3,
+    "dtm_after": 5,
+    "keeps_win": true,
+    "loss": 2,
+    "best_alternative": "Kf6"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7",
+    "side": "black",
+    "move": "Kg7",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kg7 (4)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1",
+    "side": "white",
+    "move": "Rf1",
+    "optimal": false,
+    "dtm_before": 4,
+    "dtm_after": 5,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Kg5"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7",
+    "side": "black",
+    "move": "Kh7",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh7 (4)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1",
+    "side": "white",
+    "move": "Rg1",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rf7+, Rg1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8",
+    "side": "black",
+    "move": "Kh8",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh8 (3)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6",
+    "side": "white",
+    "move": "Kg6",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kg6"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6 Kg8",
+    "side": "black",
+    "move": "Kg8",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kg8 (2)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6 Kg8 38.Rf1",
+    "side": "white",
+    "move": "Rf1",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rf1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6 Kg8 38.Rf1 Kh8",
+    "side": "black",
+    "move": "Kh8",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh8 (1)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6 Kg8 38.Rf1 Kh8 39.Rf8#",
+    "side": "white",
+    "move": "Rf8#",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rf8#"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8",
+    "side": "white",
+    "move": "Rc8",
+    "optimal": true,
+    "dtm_before": 11,
+    "dtm_after": 11,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc8"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3",
+    "side": "black",
+    "move": "Ka3",
+    "optimal": false,
+    "dtm_before": 10,
+    "dtm_after": 9,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kb4 (10)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8",
+    "side": "white",
+    "move": "Rb8",
+    "optimal": true,
+    "dtm_before": 9,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb8"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4",
+    "side": "black",
+    "move": "Ka4",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka4 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2",
+    "side": "white",
+    "move": "Ka2",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb2, Kc2, Kb2, Ka2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5",
+    "side": "black",
+    "move": "Ka5",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka5 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3",
+    "side": "white",
+    "move": "Ka3",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Kb3"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6",
+    "side": "black",
+    "move": "Ka6",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka6 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4",
+    "side": "white",
+    "move": "Ka4",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb4, Rb3, Rb2, Rb1, Kb4, Ka4, Kb3"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7",
+    "side": "black",
+    "move": "Ka7",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka7 (6)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1",
+    "side": "white",
+    "move": "Rb1",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb5, Rb4, Rb3, Rb2, Rb1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6",
+    "side": "black",
+    "move": "Ka6",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka8, Ka6 (5)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2",
+    "side": "white",
+    "move": "Rb2",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb5, Rb4, Rb3, Rb2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7",
+    "side": "black",
+    "move": "Ka7",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka7 (4)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5",
+    "side": "white",
+    "move": "Ka5",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Ka5"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8",
+    "side": "black",
+    "move": "Ka8",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka8 (3)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6",
+    "side": "white",
+    "move": "Kb6",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb6"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8",
+    "side": "black",
+    "move": "Kb8",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb8 (2)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2",
+    "side": "white",
+    "move": "Rc2",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8",
+    "side": "black",
+    "move": "Ka8",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka8 (1)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8 14.Rc8#",
+    "side": "white",
+    "move": "Rc8#",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc8#"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4",
+    "side": "black",
+    "move": "Kb4",
+    "optimal": true,
+    "dtm_before": 10,
+    "dtm_after": 10,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb4 (10)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2",
+    "side": "white",
+    "move": "Ka2",
+    "optimal": true,
+    "dtm_before": 10,
+    "dtm_after": 10,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kc2, Kb2, Ka2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Ka4",
+    "side": "black",
+    "move": "Ka4",
+    "optimal": false,
+    "dtm_before": 9,
+    "dtm_after": 8,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kb5 (9)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Ka4 6.Rb8",
+    "side": "white",
+    "move": "Rb8",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb8"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5",
+    "side": "black",
+    "move": "Kb5",
+    "optimal": true,
+    "dtm_before": 9,
+    "dtm_after": 9,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb5 (9)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3",
+    "side": "white",
+    "move": "Ka3",
+    "optimal": true,
+    "dtm_before": 9,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb3, Ka3"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Ka5",
+    "side": "black",
+    "move": "Ka5",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb6, Ka5 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Ka5 7.Rb8",
+    "side": "white",
+    "move": "Rb8",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb8, Rc5+, Rc4"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6",
+    "side": "black",
+    "move": "Kb6",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb6, Ka5 (8)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4",
+    "side": "white",
+    "move": "Ka4",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc4, Kb4, Ka4"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Ka6",
+    "side": "black",
+    "move": "Ka6",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 6,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kb7 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Ka6 8.Rb8",
+    "side": "white",
+    "move": "Rb8",
+    "optimal": false,
+    "dtm_before": 6,
+    "dtm_after": 7,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Rc6+"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7",
+    "side": "black",
+    "move": "Kb7",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb7 (7)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1",
+    "side": "white",
+    "move": "Rc1",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc5, Rc4, Rc3, Rc2, Rc1"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6",
+    "side": "black",
+    "move": "Kb6",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb6 (6)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2",
+    "side": "white",
+    "move": "Rc2",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb4, Rc4, Rc3, Rc2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Kb7",
+    "side": "black",
+    "move": "Kb7",
+    "optimal": false,
+    "dtm_before": 5,
+    "dtm_after": 4,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Ka7, Ka6 (5)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Kb7 10.Ka5",
+    "side": "white",
+    "move": "Ka5",
+    "optimal": false,
+    "dtm_before": 4,
+    "dtm_after": 5,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Kb5"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6",
+    "side": "black",
+    "move": "Ka6",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka7, Ka6 (5)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2",
+    "side": "white",
+    "move": "Rb2",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7",
+    "side": "black",
+    "move": "Ka7",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka7 (4)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5",
+    "side": "white",
+    "move": "Ka5",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Ka5"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8",
+    "side": "black",
+    "move": "Ka8",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka8 (3)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6",
+    "side": "white",
+    "move": "Kb6",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb6"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8",
+    "side": "black",
+    "move": "Kb8",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kb8 (2)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2",
+    "side": "white",
+    "move": "Rc2",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc2"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8",
+    "side": "black",
+    "move": "Ka8",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ka8 (1)"
+   },
+   {
+    "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8 14.Rc8#",
+    "side": "white",
+    "move": "Rc8#",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rc8#"
+   },
+   {
+    "path": "1.Rh1",
+    "side": "white",
+    "move": "Rh1",
+    "optimal": false,
+    "dtm_before": 13,
+    "dtm_after": 15,
+    "keeps_win": true,
+    "loss": 2,
+    "best_alternative": "Rd8"
+   },
+   {
+    "path": "1.Rh1 Kd3",
+    "side": "black",
+    "move": "Kd3",
+    "optimal": false,
+    "dtm_before": 14,
+    "dtm_after": 13,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kc3 (14)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4",
+    "side": "white",
+    "move": "Rh4",
+    "optimal": true,
+    "dtm_before": 13,
+    "dtm_after": 13,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rh4"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3",
+    "side": "black",
+    "move": "Kc3",
+    "optimal": true,
+    "dtm_before": 12,
+    "dtm_after": 12,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ke3, Kc3 (12)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2",
+    "side": "white",
+    "move": "Ka2",
+    "optimal": true,
+    "dtm_before": 12,
+    "dtm_after": 12,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Ka2"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2",
+    "side": "black",
+    "move": "Kc2",
+    "optimal": true,
+    "dtm_before": 11,
+    "dtm_after": 11,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd3, Kd2, Kc2 (11)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3",
+    "side": "white",
+    "move": "Rh3",
+    "optimal": true,
+    "dtm_before": 11,
+    "dtm_after": 11,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rh3"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2",
+    "side": "black",
+    "move": "Kd2",
+    "optimal": true,
+    "dtm_before": 10,
+    "dtm_after": 10,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd2 (10)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1",
+    "side": "white",
+    "move": "Kb1",
+    "optimal": true,
+    "dtm_before": 10,
+    "dtm_after": 10,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb3, Kb2, Kb1"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Kd1",
+    "side": "black",
+    "move": "Kd1",
+    "optimal": false,
+    "dtm_before": 9,
+    "dtm_after": 8,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Ke2 (9)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Kd1 6.Rh2",
+    "side": "white",
+    "move": "Rh2",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rh2"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Ke2",
+    "side": "black",
+    "move": "Ke2",
+    "optimal": true,
+    "dtm_before": 9,
+    "dtm_after": 9,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ke2 (9)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Ke2 6.Kc1",
+    "side": "white",
+    "move": "Kc1",
+    "optimal": true,
+    "dtm_before": 9,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kc2, Kc1"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2",
+    "side": "black",
+    "move": "Kc2",
+    "optimal": false,
+    "dtm_before": 12,
+    "dtm_after": 11,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Ke3, Kc3 (12)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3",
+    "side": "white",
+    "move": "Rh3",
+    "optimal": true,
+    "dtm_before": 11,
+    "dtm_after": 11,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rh3"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kd2",
+    "side": "black",
+    "move": "Kd2",
+    "optimal": true,
+    "dtm_before": 10,
+    "dtm_after": 10,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd2 (10)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kd2 4.Kb1",
+    "side": "white",
+    "move": "Kb1",
+    "optimal": true,
+    "dtm_before": 10,
+    "dtm_after": 10,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb2, Kb1"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1",
+    "side": "black",
+    "move": "Kc1",
+    "optimal": false,
+    "dtm_before": 10,
+    "dtm_after": 9,
+    "loss": 1,
+    "keeps_win": true,
+    "best_alternative": "Kd2 (10)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2",
+    "side": "white",
+    "move": "Rh2",
+    "optimal": true,
+    "dtm_before": 9,
+    "dtm_after": 9,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rh2"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1",
+    "side": "black",
+    "move": "Kd1",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kd1 (8)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1",
+    "side": "white",
+    "move": "Kb1",
+    "optimal": true,
+    "dtm_before": 8,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kb2, Kb1"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1",
+    "side": "black",
+    "move": "Ke1",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Ke1 (7)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1",
+    "side": "white",
+    "move": "Kc1",
+    "optimal": false,
+    "dtm_before": 7,
+    "dtm_after": 8,
+    "keeps_win": true,
+    "loss": 1,
+    "best_alternative": "Kc2"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1",
+    "side": "black",
+    "move": "Kf1",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kf1 (7)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1",
+    "side": "white",
+    "move": "Kd1",
+    "optimal": true,
+    "dtm_before": 7,
+    "dtm_after": 7,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rd2, Rc2, Rb2, Ra2, Kd2, Kc2, Kd1"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1",
+    "side": "black",
+    "move": "Kg1",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kg1 (6)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2",
+    "side": "white",
+    "move": "Ra2",
+    "optimal": true,
+    "dtm_before": 6,
+    "dtm_after": 6,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Re2, Rd2, Rc2, Rb2, Ra2"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1",
+    "side": "black",
+    "move": "Kf1",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh1, Kf1 (5)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2",
+    "side": "white",
+    "move": "Rb2",
+    "optimal": true,
+    "dtm_before": 5,
+    "dtm_after": 5,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Re2, Rd2, Rc2, Rb2"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1",
+    "side": "black",
+    "move": "Kg1",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kg1 (4)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1",
+    "side": "white",
+    "move": "Ke1",
+    "optimal": true,
+    "dtm_before": 4,
+    "dtm_after": 4,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Ke1"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1",
+    "side": "black",
+    "move": "Kh1",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh1 (3)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2",
+    "side": "white",
+    "move": "Kf2",
+    "optimal": true,
+    "dtm_before": 3,
+    "dtm_after": 3,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Kf2"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2 Kh2",
+    "side": "black",
+    "move": "Kh2",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh2 (2)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2 Kh2 12.Rb3",
+    "side": "white",
+    "move": "Rb3",
+    "optimal": true,
+    "dtm_before": 2,
+    "dtm_after": 2,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rb3"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2 Kh2 12.Rb3 Kh1",
+    "side": "black",
+    "move": "Kh1",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "loss": 0,
+    "keeps_win": true,
+    "best_alternative": "Kh1 (1)"
+   },
+   {
+    "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2 Kh2 12.Rb3 Kh1 13.Rh3#",
+    "side": "white",
+    "move": "Rh3#",
+    "optimal": true,
+    "dtm_before": 1,
+    "dtm_after": 1,
+    "keeps_win": true,
+    "loss": 0,
+    "best_alternative": "Rh3#"
+   }
+  ]
+ },
+ "rule_trace": {
+  "nodes": [
+   {
+    "path": "[main] 1.Rf1",
+    "rule": "1.3c King off the edge (rook beside Black's king)",
+    "permitted": [
+     "Rf1",
+     "Rg1",
+     "Rh1"
+    ],
+    "daniel_move": "Rf1",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest remaining after each permitted move: Rf1 39, Rg1 39, Rh1 39",
+    "fen": "8/8/8/8/8/8/2k5/K2R4 w - - 0 1"
+   },
+   {
+    "path": "[main] ...1.Rf1 Kb3 | 2.Kb1",
+    "rule": "1.3b King off the edge (out of the corner)",
+    "permitted": [
+     "Kb1"
+    ],
+    "daniel_move": "Kb1",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Kb1 38"
+   },
+   {
+    "path": "[main] ...2.Kb1 Kc3 | 3.Rf8",
+    "rule": "1.3d King off the edge (rook far from Black's king)",
+    "permitted": [
+     "Rf8"
+    ],
+    "daniel_move": "Rf8",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Rf8 37"
+   },
+   {
+    "path": "[main] ...3.Rf8 Kb3 | 4.Ra8",
+    "rule": "1.3c King off the edge (rook beside Black's king)",
+    "permitted": [
+     "Ra8",
+     "Rc8"
+    ],
+    "daniel_move": "Ra8",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Ra8 36, Rc8 23",
+    "fen": "5R2/8/8/8/8/1k6/8/1K6 w - - 6 4"
+   },
+   {
+    "path": "[main] ...4.Ra8 Kc3 | 5.Rb8",
+    "rule": "1.3c King off the edge (rook beside Black's king)",
+    "permitted": [
+     "Rb8"
+    ],
+    "daniel_move": "Rb8",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Rb8 35"
+   },
+   {
+    "path": "[main] ...5.Rb8 Kd4 | 6.Kb2",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kc2",
+     "Kb2"
+    ],
+    "daniel_move": "Kb2",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Kc2 30, Kb2 34"
+   },
+   {
+    "path": "[main] ...6.Kb2 Kd5 | 7.Ra8",
+    "rule": "1.6 Prepare the rook move",
+    "permitted": [
+     "Ra8"
+    ],
+    "daniel_move": "Ra8",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Ra8 33"
+   },
+   {
+    "path": "[main] ...7.Ra8 Kc5 | 8.Ra1",
+    "rule": "1.5 Rook behind the king",
+    "permitted": [
+     "Ra1"
+    ],
+    "daniel_move": "Ra1",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Ra1 32"
+   },
+   {
+    "path": "[main] ...8.Ra1 Kb4 | 9.Ra2",
+    "rule": "1.2 Start the push (already in opposition), then 2.5 Wait",
+    "permitted": [
+     "Ra2"
+    ],
+    "daniel_move": "Ra2",
+    "daniel_permitted": true,
+    "push": "none -> file push, push corner h8",
+    "note": "push begins here: Kb2, Ra1, Black Kb4; longest: Ra2 31"
+   },
+   {
+    "path": "[main] ...9.Ra2 Kc4 | 10.Kc2",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kc2"
+    ],
+    "daniel_move": "Kc2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kc2 30"
+   },
+   {
+    "path": "[main] ...10.Kc2 Kb4 | 11.Ra1",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Ra1"
+    ],
+    "daniel_move": "Ra1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Ra1 29"
+   },
+   {
+    "path": "[main] ...11.Ra1 Kb5 | 12.Kb3",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kb3"
+    ],
+    "daniel_move": "Kb3",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kb3 28"
+   },
+   {
+    "path": "[main] ...12.Kb3 Kc5 | 13.Kc3",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kc3"
+    ],
+    "daniel_move": "Kc3",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kc3 27"
+   },
+   {
+    "path": "[main] ...13.Kc3 Kb5 | 14.Ra2",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Ra2"
+    ],
+    "daniel_move": "Ra2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Ra2 26"
+   },
+   {
+    "path": "[main] ...14.Ra2 Kb6 | 15.Kb4",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kb4"
+    ],
+    "daniel_move": "Kb4",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kb4 25"
+   },
+   {
+    "path": "[main] ...15.Kb4 Kc6 | 16.Kc4",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kc4"
+    ],
+    "daniel_move": "Kc4",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kc4 24"
+   },
+   {
+    "path": "[main] ...16.Kc4 Kb6 | 17.Ra1",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Ra1",
+     "Ra3"
+    ],
+    "daniel_move": "Ra1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Ra1 23, Ra3 23"
+   },
+   {
+    "path": "[main] ...17.Ra1 Kb7 | 18.Kb5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kb5"
+    ],
+    "daniel_move": "Kb5",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kb5 22"
+   },
+   {
+    "path": "[main] ...18.Kb5 Kc7 | 19.Kc5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kc5"
+    ],
+    "daniel_move": "Kc5",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kc5 21"
+   },
+   {
+    "path": "[main] ...19.Kc5 Kb7 | 20.Ra2",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Ra2"
+    ],
+    "daniel_move": "Ra2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Ra2 20"
+   },
+   {
+    "path": "[main] ...20.Ra2 Kc7 | 21.Rb2",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rb2"
+    ],
+    "daniel_move": "Rb2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rb2 19"
+   },
+   {
+    "path": "[main] ...21.Rb2 Kd7 | 22.Kd5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kd5"
+    ],
+    "daniel_move": "Kd5",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kd5 18"
+   },
+   {
+    "path": "[main] ...22.Kd5 Kc7 | 23.Rb1",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Rb1",
+     "Rb3"
+    ],
+    "daniel_move": "Rb1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rb1 17, Rb3 17"
+   },
+   {
+    "path": "[main] ...23.Rb1 Kd7 | 24.Rc1",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rc1"
+    ],
+    "daniel_move": "Rc1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rc1 16"
+   },
+   {
+    "path": "[main] ...24.Rc1 Ke7 | 25.Ke5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Ke5"
+    ],
+    "daniel_move": "Ke5",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Ke5 15"
+   },
+   {
+    "path": "[main] ...25.Ke5 Kd7 | 26.Rc2",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Rc2"
+    ],
+    "daniel_move": "Rc2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rc2 14"
+   },
+   {
+    "path": "[main] ...26.Rc2 Ke7 | 27.Rd2",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rd2"
+    ],
+    "daniel_move": "Rd2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rd2 13"
+   },
+   {
+    "path": "[main] ...27.Rd2 Kf7 | 28.Kf5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kf5"
+    ],
+    "daniel_move": "Kf5",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kf5 12"
+   },
+   {
+    "path": "[main] ...28.Kf5 Ke7 | 29.Rd1",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Rd1",
+     "Rd3"
+    ],
+    "daniel_move": "Rd1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rd1 11, Rd3 11"
+   },
+   {
+    "path": "[main] ...29.Rd1 Kf7 | 30.Re1",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Re1"
+    ],
+    "daniel_move": "Re1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Re1 10"
+   },
+   {
+    "path": "[main] ...30.Re1 Kg7 | 31.Kg5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kg5"
+    ],
+    "daniel_move": "Kg5",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kg5 9"
+   },
+   {
+    "path": "[main] ...31.Kg5 Kf7 | 32.Re2",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Re2"
+    ],
+    "daniel_move": "Re2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Re2 8"
+   },
+   {
+    "path": "[main] ...32.Re2 Kg7 | 33.Rf2",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rf2"
+    ],
+    "daniel_move": "Rf2",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rf2 7"
+   },
+   {
+    "path": "[main] ...33.Rf2 Kh7 | 34.Kh5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Kh5"
+    ],
+    "daniel_move": "Kh5",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kh5 6"
+   },
+   {
+    "path": "[main] ...34.Kh5 Kg7 | 35.Rf1",
+    "rule": "2.5 Wait",
+    "permitted": [
+     "Rf1",
+     "Rf3"
+    ],
+    "daniel_move": "Rf1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rf1 5, Rf3 5"
+   },
+   {
+    "path": "[main] ...35.Rf1 Kh7 | 36.Rg1",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rg1"
+    ],
+    "daniel_move": "Rg1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rg1 4"
+   },
+   {
+    "path": "[main] ...36.Rg1 Kh8 | 37.Kg6",
+    "rule": "2.2 Corner",
+    "permitted": [
+     "Kg6"
+    ],
+    "daniel_move": "Kg6",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Kg6 3"
+   },
+   {
+    "path": "[main] ...37.Kg6 Kg8 | 38.Rf1",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rf1"
+    ],
+    "daniel_move": "Rf1",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rf1 2"
+   },
+   {
+    "path": "[main] ...38.Rf1 Kh8 | 39.Rf8#",
+    "rule": "2.1 Mate",
+    "permitted": [
+     "Rf8#"
+    ],
+    "daniel_move": "Rf8#",
+    "daniel_permitted": true,
+    "push": "file push, push corner h8",
+    "note": "longest: Rf8# 1"
+   },
+   {
+    "path": "[4.Rc8] ...3.Rf8 Kb3 | 4.Rc8",
+    "rule": "1.3c King off the edge (rook beside Black's king)",
+    "permitted": [
+     "Ra8",
+     "Rc8"
+    ],
+    "daniel_move": "Rc8",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "Daniel's 4.Rc8 IS method-permitted; longest: Ra8 36, Rc8 23",
+    "fen": "5R2/8/8/8/8/1k6/8/1K6 w - - 6 4"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...4.Rc8 Ka3 | 5.Rb8",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kc2"
+    ],
+    "daniel_move": "Rb8",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kc2 22",
+    "fen": "2R5/8/8/8/8/k7/8/1K6 w - - 8 5"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...5.Rb8 Ka4 | 6.Ka2",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kc2",
+     "Kb2"
+    ],
+    "daniel_move": "Ka2",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kc2 22, Kb2 19",
+    "fen": "1R6/8/8/8/k7/8/8/1K6 w - - 10 6"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...6.Ka2 Ka5 | 7.Ka3",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb3",
+     "Kb2"
+    ],
+    "daniel_move": "Ka3",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb3 16, Kb2 19",
+    "fen": "1R6/8/8/k7/8/8/K7/8 w - - 12 7"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...7.Ka3 Ka6 | 8.Ka4",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb4",
+     "Kb3",
+     "Kb2"
+    ],
+    "daniel_move": "Ka4",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb4 13, Kb3 16, Kb2 19",
+    "fen": "1R6/8/k7/8/8/K7/8/8 w - - 14 8"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...8.Ka4 Ka7 | 9.Rb1",
+    "rule": "1.3d King off the edge (rook far from Black's king)",
+    "permitted": [
+     "Rh8"
+    ],
+    "daniel_move": "Rb1",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted (every king move leaves Rb8 to Kxb8; 1.3c has no reachable square); method state restarted in phase one; longest: Rh8 32",
+    "fen": "1R6/k7/8/8/K7/8/8/8 w - - 16 9"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...9.Rb1 Ka6 | 10.Rb2",
+    "rule": "1.2 Start the push (already in opposition), then 2.5 Wait",
+    "permitted": [
+     "Rb2"
+    ],
+    "daniel_move": "Rb2",
+    "daniel_permitted": true,
+    "push": "none -> file push, push corner a8",
+    "note": "longest: Rb2 5"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...10.Rb2 Ka7 | 11.Ka5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Ka5"
+    ],
+    "daniel_move": "Ka5",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Ka5 4"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...11.Ka5 Ka8 | 12.Kb6",
+    "rule": "2.2 Corner",
+    "permitted": [
+     "Kb6"
+    ],
+    "daniel_move": "Kb6",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Kb6 3"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...12.Kb6 Kb8 | 13.Rc2",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rc2"
+    ],
+    "daniel_move": "Rc2",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Rc2 2"
+   },
+   {
+    "path": "[4.Rc8 Ka3] ...13.Rc2 Ka8 | 14.Rc8#",
+    "rule": "2.1 Mate",
+    "permitted": [
+     "Rc8#"
+    ],
+    "daniel_move": "Rc8#",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Rc8# 1"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...4.Rc8 Kb4 | 5.Ka2",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kc2",
+     "Kb2"
+    ],
+    "daniel_move": "Ka2",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kc2 22, Kb2 18",
+    "fen": "2R5/8/8/8/1k6/8/8/1K6 w - - 8 5"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...5.Ka2 Ka4 | 6.Rb8",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb2"
+    ],
+    "daniel_move": "Rb8",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb2 18",
+    "fen": "2R5/8/8/8/k7/8/K7/8 w - - 10 6"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...5.Ka2 Kb5 | 6.Ka3",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb3",
+     "Kb2"
+    ],
+    "daniel_move": "Ka3",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb3 15, Kb2 18",
+    "fen": "2R5/8/8/1k6/8/8/K7/8 w - - 10 6"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...6.Ka3 Ka5 | 7.Rb8",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb3",
+     "Kb2"
+    ],
+    "daniel_move": "Rb8",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb3 15, Kb2 18",
+    "fen": "2R5/8/8/k7/8/K7/8/8 w - - 12 7"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...6.Ka3 Kb6 | 7.Ka4",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb4",
+     "Kb3",
+     "Kb2"
+    ],
+    "daniel_move": "Ka4",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb4 12, Kb3 15, Kb2 18",
+    "fen": "2R5/8/1k6/8/8/K7/8/8 w - - 12 7"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...7.Ka4 Ka6 | 8.Rb8",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb4",
+     "Kb3"
+    ],
+    "daniel_move": "Rb8",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb4 12, Kb3 15",
+    "fen": "2R5/8/k7/8/K7/8/8/8 w - - 14 8"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...7.Ka4 Kb7 | 8.Rc1",
+    "rule": "1.3d King off the edge (rook far from Black's king)",
+    "permitted": [
+     "Rh8",
+     "Rc1"
+    ],
+    "daniel_move": "Rc1",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Rh8 32, Rc1 15",
+    "fen": "2R5/1k6/8/8/K7/8/8/8 w - - 14 8"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...8.Rc1 Kb6 | 9.Rc2",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb4",
+     "Kb3"
+    ],
+    "daniel_move": "Rc2",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb4 10, Kb3 14",
+    "fen": "8/8/1k6/8/K7/8/8/2R5 w - - 16 9"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...9.Rc2 Kb7 | 10.Ka5",
+    "rule": "1.2 Start the push (first bullet)",
+    "permitted": [
+     "Kb5"
+    ],
+    "daniel_move": "Ka5",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one (line ends after 10.Ka5); longest: Kb5 7",
+    "fen": "8/1k6/8/8/K7/8/2R5/8 w - - 18 10"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...9.Rc2 Ka6 | 10.Rb2",
+    "rule": "1.2 Start the push (already in opposition), then 2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rb2"
+    ],
+    "daniel_move": "Rb2",
+    "daniel_permitted": true,
+    "push": "none -> file push, push corner a8",
+    "note": "longest: Rb2 5"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...10.Rb2 Ka7 | 11.Ka5",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Ka5"
+    ],
+    "daniel_move": "Ka5",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Ka5 4"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...11.Ka5 Ka8 | 12.Kb6",
+    "rule": "2.2 Corner",
+    "permitted": [
+     "Kb6"
+    ],
+    "daniel_move": "Kb6",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Kb6 3"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...12.Kb6 Kb8 | 13.Rc2",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rc2"
+    ],
+    "daniel_move": "Rc2",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Rc2 2"
+   },
+   {
+    "path": "[4.Rc8 Kb4] ...13.Rc2 Ka8 | 14.Rc8#",
+    "rule": "2.1 Mate",
+    "permitted": [
+     "Rc8#"
+    ],
+    "daniel_move": "Rc8#",
+    "daniel_permitted": true,
+    "push": "file push, push corner a8",
+    "note": "longest: Rc8# 1"
+   },
+   {
+    "path": "[1.Rh1] 1.Rh1",
+    "rule": "1.3c King off the edge (rook beside Black's king)",
+    "permitted": [
+     "Rf1",
+     "Rg1",
+     "Rh1"
+    ],
+    "daniel_move": "Rh1",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "Daniel's 1.Rh1 IS method-permitted; longest: Rf1 39, Rg1 39, Rh1 39",
+    "fen": "8/8/8/8/8/8/2k5/K2R4 w - - 0 1"
+   },
+   {
+    "path": "[1.Rh1] ...1.Rh1 Kd3 | 2.Rh4",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb2"
+    ],
+    "daniel_move": "Rh4",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb2 33",
+    "fen": "8/8/8/8/8/3k4/8/K6R w - - 2 2"
+   },
+   {
+    "path": "[1.Rh1] ...2.Rh4 Kc3 | 3.Ka2",
+    "rule": "1.3b King off the edge (out of the corner)",
+    "permitted": [
+     "Ka2",
+     "Kb1"
+    ],
+    "daniel_move": "Ka2",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Ka2 37, Kb1 37"
+   },
+   {
+    "path": "[1.Rh1] ...3.Ka2 Kc2 | 4.Rh3",
+    "rule": "1.3c King off the edge (rook beside Black's king)",
+    "permitted": [
+     "Rh1",
+     "Rh3"
+    ],
+    "daniel_move": "Rh3",
+    "daniel_permitted": true,
+    "push": "none -> none",
+    "note": "longest: Rh1 36, Rh3 23"
+   },
+   {
+    "path": "[1.Rh1] ...4.Rh3 Kd2 | 5.Kb1",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb3",
+     "Kb2"
+    ],
+    "daniel_move": "Kb1",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb3 22, Kb2 18",
+    "fen": "8/8/8/8/8/7R/K2k4/8 w - - 8 5"
+   },
+   {
+    "path": "[1.Rh1] ...5.Kb1 Kd1 | 6.Rh2",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb2"
+    ],
+    "daniel_move": "Rh2",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb2 18",
+    "fen": "8/8/8/8/8/7R/8/1K1k4 w - - 10 6"
+   },
+   {
+    "path": "[1.Rh1] ...5.Kb1 Ke2 | 6.Kc1",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kc2",
+     "Kb2"
+    ],
+    "daniel_move": "Kc1",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kc2 15, Kb2 18",
+    "fen": "8/8/8/8/8/7R/4k3/1K6 w - - 10 6"
+   },
+   {
+    "path": "[1.Rh1] ...2.Rh4 Kc2 | 3.Rh3",
+    "rule": "1.3b King off the edge (out of the corner)",
+    "permitted": [
+     "Ka2"
+    ],
+    "daniel_move": "Rh3",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Ka2 36",
+    "fen": "8/8/8/8/7R/8/2k5/K7 w - - 4 3"
+   },
+   {
+    "path": "[1.Rh1] ...3.Rh3 Kd2 | 4.Kb1",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb2"
+    ],
+    "daniel_move": "Kb1",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb2 18",
+    "fen": "8/8/8/8/8/7R/3k4/K7 w - - 6 4"
+   },
+   {
+    "path": "[1.Rh1] ...3.Rh3 Kc1 | 4.Rh2",
+    "rule": "1.3b King off the edge (out of the corner)",
+    "permitted": [
+     "Ka2"
+    ],
+    "daniel_move": "Rh2",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Ka2 37",
+    "fen": "8/8/8/8/8/7R/8/K1k5 w - - 6 4"
+   },
+   {
+    "path": "[1.Rh1] ...4.Rh2 Kd1 | 5.Kb1",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kb2"
+    ],
+    "daniel_move": "Kb1",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kb2 19",
+    "fen": "8/8/8/8/8/8/7R/K2k4 w - - 8 5"
+   },
+   {
+    "path": "[1.Rh1] ...5.Kb1 Ke1 | 6.Kc1",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kc2",
+     "Kb2"
+    ],
+    "daniel_move": "Kc1",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kc2 16, Kb2 19",
+    "fen": "8/8/8/8/8/8/7R/1K2k3 w - - 10 6"
+   },
+   {
+    "path": "[1.Rh1] ...6.Kc1 Kf1 | 7.Kd1",
+    "rule": "1.3a King off the edge",
+    "permitted": [
+     "Kd2",
+     "Kc2",
+     "Kb2"
+    ],
+    "daniel_move": "Kd1",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Kd2 13, Kc2 16, Kb2 19",
+    "fen": "8/8/8/8/8/8/7R/2K2k2 w - - 12 7"
+   },
+   {
+    "path": "[1.Rh1] ...7.Kd1 Kg1 | 8.Ra2",
+    "rule": "1.3d King off the edge (rook far from Black's king)",
+    "permitted": [
+     "Rh8"
+    ],
+    "daniel_move": "Ra2",
+    "daniel_permitted": false,
+    "push": "none -> restart in phase one (push None)",
+    "note": "not permitted; method state restarted in phase one; longest: Rh8 32",
+    "fen": "8/8/8/8/8/8/7R/3K2k1 w - - 14 8"
+   },
+   {
+    "path": "[1.Rh1] ...8.Ra2 Kf1 | 9.Rb2",
+    "rule": "1.2 Start the push (already in opposition), then 2.5 Wait",
+    "permitted": [
+     "Rb2"
+    ],
+    "daniel_move": "Rb2",
+    "daniel_permitted": true,
+    "push": "none -> rank push, push corner h1",
+    "note": "longest: Rb2 5"
+   },
+   {
+    "path": "[1.Rh1] ...9.Rb2 Kg1 | 10.Ke1",
+    "rule": "2.3 Opposition",
+    "permitted": [
+     "Ke1"
+    ],
+    "daniel_move": "Ke1",
+    "daniel_permitted": true,
+    "push": "rank push, push corner h1",
+    "note": "longest: Ke1 4"
+   },
+   {
+    "path": "[1.Rh1] ...10.Ke1 Kh1 | 11.Kf2",
+    "rule": "2.2 Corner",
+    "permitted": [
+     "Kf2"
+    ],
+    "daniel_move": "Kf2",
+    "daniel_permitted": true,
+    "push": "rank push, push corner h1",
+    "note": "longest: Kf2 3"
+   },
+   {
+    "path": "[1.Rh1] ...11.Kf2 Kh2 | 12.Rb3",
+    "rule": "2.4 Rook to the line beside Black",
+    "permitted": [
+     "Rb3"
+    ],
+    "daniel_move": "Rb3",
+    "daniel_permitted": true,
+    "push": "rank push, push corner h1",
+    "note": "longest: Rb3 2"
+   },
+   {
+    "path": "[1.Rh1] ...12.Rb3 Kh1 | 13.Rh3#",
+    "rule": "2.1 Mate",
+    "permitted": [
+     "Rh3#"
+    ],
+    "daniel_move": "Rh3#",
+    "daniel_permitted": true,
+    "push": "rank push, push corner h1",
+    "note": "longest: Rh3# 1"
+   }
+  ],
+  "why_rf1_not_rh1": "The method does not prefer 1.Rf1 to 1.Rh1: both are permitted, and so is 1.Rg1. At the start (Ka1, Rd1, Black Kc2) the first rule that supplies a move is 1.3c. 1.1: no move mates. 1.2: Black's king is not in a corner. The only square where our king would stand in opposition is a2 (rank 2, b2 between). The rook cannot be \"behind\" him there because Black's king's file c lies to the right and there is no file left of a. Ka2 also lets Kxd1, so it is not permitted. The kings are not yet in opposition. 1.3: our king is on the edge. 1.3a (\"Move our king off the edge\"): b2 is next to Black's king. 1.3b (\"move him out of the corner along the edge\"): b1 is next to Black's king, and Ka2 leaves the rook on d1 to Kxd1, so neither is permitted. 1.3c: \"in a corner, either of his two edges will do\". With rank 1 at the bottom, the rook needs file b at rank 5 or higher, which d1 cannot reach. With file a at the bottom, the picture's \"file next to Black's king's file, on our king's side\" is rank 1, and \"at least three ranks above Black's king\" means file f or beyond (c + 3). So 1.3c supplies Rf1, Rg1 and Rh1, and \"If it supplies several, any may be chosen.\" Each gives a longest method game of 39 (Black's 1...Kb3 leaves 38). The 39-move table shows 1.Rf1 only because it lists one longest game; 1.Rh1 is an equal choice. Daniel's 1.Rh1 line leaves the method at move 2. After 1.Rh1 Kd3, 1.3a supplies only 2.Kb2, because our king can now leave the edge (\"Move our king off the edge\"), and 2.Rh4 does not do that. The same rule rejects his later edge walks: 5.Kb1 (after 4...Kd2; Kb3 or Kb2 required), and 4.Kb1, 5.Kb1, 6.Kc1 and 7.Kd1 in the 2...Kc2 sub-line. In that sub-line 3.Rh3 and 4.Rh2 also fail 1.3b, which requires Ka2. 8.Ra2 fails 1.3d, which asks for \"a square as far from Black's king as possible\" (Rh8). From 9.Rb2 on, his moves match the method (1.2 already in opposition, rank push to h1).",
+  "why_ra8_not_rc8": "Again the method allows both. Before move 4 (Kb1, Rf8, Black Kb3) the first rule that supplies a move is 1.3c. 1.1: no mate. 1.2: the kings already stand in opposition on file b, but the rook on f8 is not behind our king (it is on rank 8, above him), and no king move reaches a new opposition with the rook behind. 1.3a: a2, b2 and c2 are all next to Black's king. 1.3b: our king is not in a corner. 1.3c says \"If Black's king is on our king's file, the file on either side will do\". So files a and c count, at rank 6 or higher (three ranks above b3). From f8 the rook reaches a8 and c8, both permitted. Choosing 4.Ra8 keeps the longest method game at 36 more moves (39 in all). 4.Rc8 limits it to 23 (26 in all). The table plays 4.Ra8 because it shows the longest permitted game, where White picks the slowest permitted move. It is not because the rules forbid 4.Rc8. Daniel's continuations after 4.Rc8 break 1.3a, because our king can step off the edge. After 4...Ka3 the method requires 5.Kc2 (not 5.Rb8). After 4...Kb4 it requires 5.Kc2 or 5.Kb2 (not 5.Ka2). Later 6.Ka2, 7.Ka3, 8.Ka4, 6.Rb8, 6.Ka3, 7.Rb8, 7.Ka4, 8.Rb8 and 9.Rc2 all fail 1.3a in the same way. 9.Rb1 fails 1.3d (Rh8 only). 10.Ka5 fails 1.2, which takes the opposition with Kb5. The method's own play after 4.Rc8 (for example 5.Kc2 Ka4 6.Rd8 Kb4 7.Rd1 Kc4 8.Rd2) also starts a file push towards a8, with Black's king on c4. Daniel walks his king up the a-file edge while the rook keeps Black's king cut off. 1.3a never allows that walk.",
+  "push_corner_explanation": "Definition: \"Push corner: the corner on Black's side of the rook, both by files and by ranks\". It is fixed when the push begins and \"kept until mate\". In the main line the push begins at move 9 in the position Kb2, Ra1, Black Kb4 (White to move; FEN 8/8/8/8/1k6/8/1K6/R7 w). The kings stand in opposition on file b (b3 between), and the rook on a1 is behind our king, so 1.2 (\"Otherwise, if the kings already stand in opposition with the rook behind our king, the push has begun\") sends the move to phase two, and 2.5 plays 9.Ra2. Because the kings share a file, it is a file push. Black's king on b4 is to the right of the rook's file a and above its rank 1, so the push corner is h8. Black's king was on b4, one file from the a-file edge and three ranks from rank 1. Yet the push drives him right across six files (b to h) and up four ranks (4 to 8), to the corner farthest from where he stood. The reason is that nothing in phase one considers Black's nearest edge. 1.6 and 1.5 put the rook \"behind our king\" (here 7.Ra8 then 8.Ra1, the only square diagonally next to Kb2 that is behind him with Black's king on c5). The push corner is then whatever corner lies beyond Black's king as seen from the rook, so a rook to Black's left always pushes him to the right. After Daniel's 4.Rc8, the method's own longest line ends with the rook on the d-file, to the right of Black's king on c4. That push heads for a8 and takes 19 phase-two moves instead of 31.",
+  "phase_lengths_main_line": "Main line 39 White moves. Phase one: moves 1-8 (8 White moves: 1.3c, 1.3b, 1.3d, 1.3c, 1.3c, 1.3a, 1.6, 1.5). The push begins at move 9 under 1.2's second bullet, which hands the move to phase two (2.5 plays Ra2). Phase two: moves 9-39 = 31 White moves (17 under 2.3, 13 under 2.4 or 2.5 and 2.2, plus the final 2.1 mate). If the transition move 9 is counted with phase one instead, the split is 9 + 30.",
+  "method_lengths": [
+   {
+    "position": "Start (Ka1, Rd1, Black Kc2), White to move: longest method game",
+    "fen": "8/8/8/8/8/8/2k5/K2R4 w - - 0 1",
+    "longest": 39
+   },
+   {
+    "position": "After 1.Rh1 Kd3, White to move: remaining longest 33 (34 in all). The method continues 2.Kb2, Ra1, Ra2 and pushes from Black Kb4 towards h8, 31 phase-two moves. Note: after 1.Rh1, the reply 1...Kb3 still gives 38 more moves (39 in all), the same as after 1.Rf1 or 1.Rg1.",
+    "fen": "8/8/8/8/8/3k4/8/K6R w - - 2 2",
+    "longest": 33
+   },
+   {
+    "position": "After 1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3, White to move: remaining longest 22 (26 in all). The method continues 5.Kc2; the push starts with Black Kc4, corner a8, 19 phase-two moves.",
+    "fen": "2R5/8/8/8/8/k7/8/1K6 w - - 8 5",
+    "longest": 22
+   },
+   {
+    "position": "After 1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4, White to move: remaining longest 22 (26 in all). Every Black reply to 4.Rc8 (Ka3, Ka4, Kb4) leaves 22.",
+    "fen": "2R5/8/8/8/1k6/8/8/1K6 w - - 8 5",
+    "longest": 22
+   },
+   {
+    "position": "For comparison, after 1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3, White to move: remaining longest 35 (39 in all)",
+    "fen": "R7/8/8/8/8/2k5/8/1K6 w - - 8 5",
+    "longest": 35
+   }
+  ],
+  "edge_distance_table": [
+   {
+    "edge_distance": 0,
+    "starts": 6806,
+    "max_phase_two": 17,
+    "mean_phase_two": 5.2048,
+    "max_total": 18
+   },
+   {
+    "edge_distance": 1,
+    "starts": 92528,
+    "max_phase_two": 31,
+    "mean_phase_two": 23.7854,
+    "max_total": 39
+   },
+   {
+    "edge_distance": 2,
+    "starts": 54036,
+    "max_phase_two": 29,
+    "mean_phase_two": 22.4887,
+    "max_total": 34
+   },
+   {
+    "edge_distance": 3,
+    "starts": 19738,
+    "max_phase_two": 27,
+    "mean_phase_two": 22.6442,
+    "max_total": 31
+   }
+  ],
+  "summary": "Main finding: both of Daniel's deviations are method-permitted. 1.Rh1 is one of three equal choices of rule 1.3c (Rf1, Rg1, Rh1, each with a longest game of 39). 4.Rc8 is one of two choices of 1.3c (Ra8 or Rc8); it lowers the longest game from 39 to 26. His lines leave the method at the next move because he walks our king along the edge (Kb1-Kc1-Kd1; Ka2-Ka3-Ka4) while the rook cuts Black off. Rule 1.3a (\"Move our king off the edge\") forbids this whenever an off-edge king move is permitted. The 39-move table is the longest permitted game (White picks the slowest permitted move), not the method's preferred line.\n\nAll 83 White-to-move nodes of the PGN tree are listed: 59 have a permitted Daniel move and 24 do not. Every non-permitted move is decided by 1.3a, 1.3b, 1.3d or 1.2. Where a move was not permitted, the method state was restarted in phase one at the next White move. After each restart, Daniel's endings match the method from the 1.2 \"already in opposition\" move on: 9.Rb2 (rank push to h1) in the Rh1 line, and 10.Rb2 (file push to a8) in both Rc8 lines.\n\nPush corner (main line): the push begins at move 9 (Kb2, Ra1, Black Kb4) as a file push with corner h8, because the rook on a1 is left of and below Black's king. Black's king is one file from the a-edge, yet he is driven across six files. Phase one takes 8 moves and phase two 31 (moves 9-39).\n\nAll-starts statistics (175,168 starts; longest method game per start with ties broken by SAN of White's move, then Black's reply; phase-two moves count from the move 1.2 hands to phase two, or from the move after Black's reply to a 1.2 first-bullet move). The push starts as \"already in opposition\" in 131,003 starts and via a 1.2 king move in 42,105. 2,060 starts mate in phase one without a push (at most 3 moves). By Black's king's distance to the nearest edge when the push begins:\n- distance 0: 6,806 starts, phase two max 17, mean 5.20\n- distance 1: 92,528 starts, max 31, mean 23.79\n- distance 2: 54,036 starts, max 29, mean 22.49\n- distance 3: 19,738 starts, max 27, mean 22.64\n\nAdditional split (corner_split.py): when Black's king is within 1 of an edge the push leads away from (the left or bottom edge in the board picture), there are 59,269 starts with phase two max 31, mean 28.65. When the nearer edge is at the push-corner side, there are 28,605 starts with max 20, mean 14.01. Distance 2 splits 24,526 starts (mean 27.09, max 29) against 21,659 (mean 17.38, max 23). This supports Daniel's observation that the push often heads away from the edge Black is already near.\n\nChoosing the push corner by Black's nearest edge would be a new playing rule, a method correction that needs Daniel's explicit agreement. Nothing was changed in the repo.\n\nScripts (import the repo checker; solve() cached in solve_cache.pkl): /private/tmp/claude-506/s/995144866266/scratchpad/daniel/rules/common.py, /private/tmp/claude-506/s/995144866266/scratchpad/daniel/rules/tree.py (writes tree.json), /private/tmp/claude-506/s/995144866266/scratchpad/daniel/rules/lengths.py, /private/tmp/claude-506/s/995144866266/scratchpad/daniel/rules/line.py, /private/tmp/claude-506/s/995144866266/scratchpad/daniel/rules/longest.py (writes longest.json), /private/tmp/claude-506/s/995144866266/scratchpad/daniel/rules/corner_split.py."
+ },
+ "cross_check": {
+  "summary": "Both analyses hold up almost entirely. I found two small errors and left two side statistics unchecked. No repo files were changed. My scripts are in /private/tmp/claude-506/s/995144866266/scratchpad/verify.\n\n(a) I worked out the method's moves from the written rules alone (docs/methods/krk-king-push-method.md).\n- Start (Ka1, Rd1, Black Kc2). 1.1 gives no mate. Under 1.2, a2 is the only opposition square, and there the rook cannot be behind our king; Ka2 would also let Black play Kxd1. Under 1.3a, b2 is next to Black's king. Under 1.3b, b1 is next to Black's king and Ka2 leaves the rook to Kxd1. Rule 1.3c then supplies Rf1, Rg1 and Rh1 (with file a at the bottom, rank 1 qualifies from file f onward). The method has no preference between Rf1 and Rh1.\n- Kb1, Rf8, Black Kb3 (before move 4). The kings stand in opposition, but the rook is not behind our king, so 1.2 gives nothing. Under 1.3a, a2, b2 and c2 are all next to Black's king. Rule 1.3c, with Black's king on our king's file, gives a8 and c8. Both are permitted, so the method allows both.\n- Running the repo checker read-only confirms the longest method games. Rf1, Rg1 and Rh1 each give 39 (after 1...Kb3 38 remain; after 1...Kd3 or Kd2, 33). At move 4, Ra8 gives 36 and Rc8 gives 23 (26 in all). After 1.Rh1 Kd3 the method continues with 2.Kb2 only, then Ra1 and Ra2, and pushes towards h8 with 31 phase-two moves.\n- I replayed all 83 White decision points in the PGN with the checker: 59 of Daniel's moves are permitted and 24 are not. The permitted-move sets match the rule analysis.\n\n(b) I wrote a separate DTM solver with its own move generation; it runs in 6 seconds. It agrees with the tablebase analysis's tb.pkl on all 175,168 White-to-move positions and all 201,700 won Black-to-move positions, with zero differences. The longest win is 16 moves for either side to move. On all 163 PGN nodes it reproduces every before value, after value and loss, and the set of best White moves. Separately, the Syzygy KRvK file on this machine (/Users/claudecode/datasets/syzygy) matches all 159 non-mate child positions. This covers the start (mate in 13, 1.Rd8 the only best move), the move-4 position (mate in 11, 4.Rc8 the only best move, 4.Ra8 losing 4), every line end (mates on moves 39, 14, 14 and 13) and the unfinished values 7, 7, 6, 4, 7, 8, 9.\n\n(c) The two analyses agree on move legality, mates, move numbers and FENs. One error in the tablebase summary: it says the 4.Rc8 lines are optimal except 8.Rb8 and 10.Ka5, but its own node data shows 7.Ka3 in the 4...Ka3 line also loses one move (best 7.Kb3). I confirmed that independently.\n\n(d) The push-corner explanation matches the definition. At move 9 (Kb2, Ra1, Black Kb4) the kings stand in opposition on file b with the rook behind our king. That makes it a file push with corner h8, and 2.5 plays Ra2. 8.Ra1 is the only 1.5 square. After 4.Rc8 the method's own longest line pushes towards a8 from Black Kc4, taking 19 phase-two moves out of 26. One error in the phase-length breakdown: phase two (moves 9-39) has 12 moves under 2.3, 17 under 2.4 or 2.5, 1 under 2.2 and the final mate, not \"17 under 2.3, 13 under 2.4/2.5 and 2.2\". The total of 31 is right.\n\nUnchecked: the all-starts edge-distance table and the corner-split numbers. Their totals do add up: 173,108 pushes plus 2,060 mates without a push make 175,168.",
+  "claims": [
+   {
+    "claim": "Start position (Ka1 Rd1 / Kc2): rules 1.1, 1.2, 1.3a and 1.3b supply nothing; 1.3c supplies Rf1, Rg1 and Rh1, so the method does not prefer 1.Rf1 to 1.Rh1",
+    "verdict": "confirmed",
+    "evidence": "Derived by hand from the written rules. 1.2: a2 is the only opposition square; there the rook cannot be behind (no file left of a), and Ka2 also lets Kxd1. 1.3a: b2 is next to Kc2. 1.3b: b1 is next to Kc2, and Ka2 leaves Rd1 to Kxd1. 1.3c with file a at the bottom: rank 1, files c+3 or beyond gives f1, g1, h1, all reachable from d1. With rank 1 at the bottom, b5-b8 cannot be reached. The checker's rule_moves agrees: 'rook beside Black' ['Rf1','Rg1','Rh1']."
+   },
+   {
+    "claim": "Each of 1.Rf1, 1.Rg1 and 1.Rh1 has a longest method game of 39; after 1...Kb3, 38 remain; after 1.Rh1 Kd3, 33 remain and the method plays 2.Kb2 only, then pushes towards h8 with 31 phase-two moves",
+    "verdict": "confirmed",
+    "evidence": "Running the repo checker read-only gives the replies to each of the three moves as d3 33, c3 37, b3 38, d2 33. From 1.Rh1 Kd3 the longest is 33, the only permitted move is 2.Kb2, and my traced longest line is 2.Kb2, 3.Ra1, 4.Ra2, push (1,1,file) = h8, 31 phase-two moves, 34 in all. By hand: after 1.Rh1 Kd3, 1.3a allows Kb2 (b2 is two squares from d3), so 2.Rh4 is not permitted."
+   },
+   {
+    "claim": "Position Kb1 Rf8 / Kb3 (before move 4): 1.3c permits both Ra8 and Rc8; Ra8 gives 36 more (39 in all) and Rc8 gives 23 (26 in all); the table shows Ra8 only because it is the longest permitted game",
+    "verdict": "confirmed",
+    "evidence": "By hand: the kings are in opposition, but rook f8 is not behind our king, and no king move reaches a new opposition (a2, b2, c2 are next to b3), so 1.2 gives nothing. 1.3a: a2, b2, c2 are all next to Kb3. 1.3b: not in a corner. 1.3c: Black is on our king's file, so files a or c at rank 6 or higher; from f8 the rook reaches a8 and c8, both safe and not stalemate. The checker gives b1a8 36 and b1c8 23 (every reply to Rc8: b4, a4, a3 each 22)."
+   },
+   {
+    "claim": "Earlier moves of the 39-move table are the only rule moves: 2.Kb1 (1.3b), 3.Rf8 (1.3d), and 8.Ra1 as the only 1.5 square",
+    "verdict": "confirmed",
+    "evidence": "By hand. Move 2: a2 and b2 are next to b3, so Kb1 is the only 1.3b move. Move 3: Rf8 is 8 files plus ranks from c3, the maximum among the rook's squares. Move 8: of Kb2's diagonal squares, only a1 is behind with Black on c5. The checker replay matches."
+   },
+   {
+    "claim": "Daniel's later moves after 4.Rc8 and in the 1.Rh1 line are rejected by 1.3a, 1.3b, 1.3d or 1.2 as listed (for example 5.Kc2 required after 4...Ka3, 9.Rb1 rejected for Rh8, 10.Ka5 rejected for Kb5); 83 White nodes, 59 permitted",
+    "verdict": "confirmed",
+    "evidence": "The checker replay with restarts gives 83 nodes, 59 permitted, and the same permitted sets as the rule analysis. By hand: at Ka4 Rb8 / Ka7 every king move leaves b8 to Kxb8 and 1.3c has no reachable square, so 1.3d gives Rh8 (8, the maximum). At Ka4 Rc2 / Kb7, Kb5 takes the opposition with the rook behind, moving diagonally up for the a8 push, so 1.2 forces it. At Ka4 Rc1 / Kb6, Kb4 would be moving back for the a8 push, so 1.3a gives Kb3 or Kb4."
+   },
+   {
+    "claim": "Tablebase: start is mate in 13, the only optimal first move is 1.Rd8, and 1.Rf1 and 1.Rh1 each lose 2 (Black-to-move value 14)",
+    "verdict": "confirmed",
+    "evidence": "My own retrograde solver (own move generation, not python-chess) gives W=13 at the start, best set {Rd8}, and 14 after either move. Syzygy DTZ after 1.Rh1 is -28 plies, which equals 2*14."
+   },
+   {
+    "claim": "Tablebase: 1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 is mate in 11; 4.Rc8 is the only optimal move (keeps 11); 4.Ra8 loses 4 (15)",
+    "verdict": "confirmed",
+    "evidence": "My solver: before 11, Rc8 after 11, Ra8 after 15, best set {Rc8}. Syzygy agrees on both child positions."
+   },
+   {
+    "claim": "Tablebase per-node values for all 163 PGN nodes, the solver passes max DTM 16, and all 175,168 White-to-move positions are wins",
+    "verdict": "confirmed",
+    "evidence": "Independent solver: 175,168 wins, max W 16, max B 16. Full-table comparison with tb.pkl: 0 differences over 175,168 White-to-move and 201,700 won Black-to-move positions. All 163 node values and losses match, all White best-move sets match, and Syzygy KRvK DTZ matches all 159 non-mate children."
+   },
+   {
+    "claim": "Line ends: mates on White moves 39, 14, 14 and 13; unfinished positions have DTM 7, 7, 6, 4, 7, 8, 9; every line is legal and no White move gives away the win",
+    "verdict": "confirmed",
+    "evidence": "Replayed with python-chess, the end FENs match. is_checkmate is true for the four mates, and my solver gives the same seven unfinished values. Every value in the tree is finite."
+   },
+   {
+    "claim": "Tablebase summary: in the 4.Rc8 lines White is optimal except 8.Rb8 (loses 1) and 10.Ka5 (loses 1)",
+    "verdict": "refuted",
+    "evidence": "In the 4...Ka3 line, 7.Ka3 also loses 1: before 7, after 8, best 7.Kb3. The analysis's own node data says so, and my solver confirms it. Only the prose summary leaves it out."
+   },
+   {
+    "claim": "Tablebase main-line loss list (1.Rf1 2, 2.Kb1 4, 3.Rf8 3, 4.Ra8 4, 5.Rb8 4, 7.Ra8 1, ... 34.Kh5 2, 35.Rf1 1) and the 1.Rh1-line statement (only 6.Kc1 in the 3...Kc1 line suboptimal)",
+    "verdict": "confirmed",
+    "evidence": "My solver reproduces every listed loss and best alternative; it finds no other suboptimal White move in those lines."
+   },
+   {
+    "claim": "The two analyses agree where they overlap (move legality, mates, move numbers, FENs)",
+    "verdict": "confirmed",
+    "evidence": "Both trees have the same moves and FENs (for example 8/1k6/8/8/K7/8/2R5/8 w - - 18 10 and 8/8/8/8/8/8/7R/3K2k1 w - - 14 8), and mate move numbers agree (39, 14, 14, 13). Their assessments differ only by criterion, not by fact: 4.Rc8 is permitted and tablebase-optimal, while 4.Ra8 is permitted but loses 4."
+   },
+   {
+    "claim": "Push-corner explanation: the push begins at move 9 (Kb2, Ra1 / Kb4) under 1.2's second bullet; it is a file push with corner h8; 2.5 plays Ra2; Black is driven from b4 across six files and up four ranks; phase one never considers Black's nearest edge",
+    "verdict": "confirmed",
+    "evidence": "By the definition: the kings are in opposition on file b with b3 between. Rook a1 is behind (Black may share our file; rank 1 < 2 < 4). Black is right of and above the rook, so the corner is h8. 2.4 does not apply (the rook is already on file a); 2.5 has no square below rank 2, so the rook moves up level: Ra2. Rules 1.3-1.6 refer only to Black's king's file or rank, files plus ranks, knight squares and 'side away from Black's king', never to Black's nearest edge. The checker replay gives push (1,1,'file')."
+   },
+   {
+    "claim": "After 4.Rc8 the method's longest play pushes towards a8 from Black Kc4 (rook on the d-file) with 19 phase-two moves, 26 in all",
+    "verdict": "confirmed",
+    "evidence": "Checker trace from 4.Rc8 Ka3 and from 4.Rc8 Kb4: 5.Kc2, 6.Rd8 (1.6), 7.Rd1 (1.5), then 8.Rd2 starts the push ('already in opposition', push (-1,1,file) = a8), phase two moves 8-26 = 19. The cited line 5.Kc2 Ka4 6.Rd8 Kb4 7.Rd1 Kc4 8.Rd2 follows the rules by hand, and the a4 reply also leaves 21."
+   },
+   {
+    "claim": "Main-line phase lengths: phase one moves 1-8 (1.3c, 1.3b, 1.3d, 1.3c, 1.3c, 1.3a, 1.6, 1.5), phase two moves 9-39 = 31",
+    "verdict": "confirmed",
+    "evidence": "The checker replay rules match this sequence, and the push begins at move 9."
+   },
+   {
+    "claim": "Phase-two breakdown: 17 moves under 2.3, 13 under 2.4 or 2.5 and 2.2, plus the final mate",
+    "verdict": "refuted",
+    "evidence": "The method's own 39-move table and the checker replay give 12 moves under 2.3 (10,12,13,15,16,18,19,22,25,28,31,34), 17 under 2.4 or 2.5 (10 Wait, including move 9, and 7 Rook-to-line), 1 under 2.2 (37) and 1 mate (39). The total of 31 is right; the split is wrong."
+   },
+   {
+    "claim": "All-starts edge-distance statistics (distances 0-3: 6,806 / 92,528 / 54,036 / 19,738 starts, maxima 17/31/29/27) and the corner-split figures",
+    "verdict": "unverified",
+    "evidence": "Not recomputed, because the result depends on the analysis's own tie-breaking script. The totals add up: 173,108 pushes (131,003 + 42,105) plus 2,060 mates without a push make 175,168."
+   }
+  ]
+ }
+}

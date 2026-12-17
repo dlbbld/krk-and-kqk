@@ -1,0 +1,41 @@
+cz2: 160,296 of 175,168 starts mate; longest 31, mean 21.7893; stuck 0, unsafe 0, states 198,016, unsolved states 16,520
+    1.C already cut 4836
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2540
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C2 push has begun 408
+    C2 start the push 1600
+    C3 rook closer 1648
+    C4 rook behind 3328
+    C5 walk 2864
+    C6 wait 368
+    C7 rook away 520
+    mate 2152
+    push: corner 416
+    push: opposition 8008
+    push: rook 3048
+start R7/8/8/8/8/4k3/8/4K3 w - - 0 1 None
+   R7/8/8/8/8/4k3/8/4K3         None                         1.C cut                        Ra4 ... Kf3
+   8/8/8/8/R7/5k2/8/4K3         ('C', (1, -1, 'rank'))       C6 wait                        Rb4 ... Ke3
+   8/8/8/8/1R6/4k3/8/4K3        ('C', (1, -1, 'rank'))       C6 wait                        Ra4 ... Kf3
+start 8/8/5K2/2k5/8/1R6/8/8 w - - 0 1 None
+   8/8/5K2/2k5/8/1R6/8/8        None                         6 line behind                  Rb7 ... Kd6
+   8/1R6/3k1K2/8/8/8/8/8        None                         1.C cut                        Rb5 ... Kd7
+   8/3k4/5K2/1R6/8/8/8/8        ('C', (-1, 1, 'rank'))       C4 rook behind                 Rh5 ... Ke8
+   4k3/8/5K2/7R/8/8/8/8         ('C', (-1, 1, 'rank'))       C6 wait                        Rg5 ... Kf8
+   5k2/8/5K2/6R1/8/8/8/8        ('C', (-1, 1, 'rank'))       C6 wait                        Rh5 ... Ke8
+start 5K2/8/8/6R1/5k2/8/8/8 w - - 0 1 None
+   5K2/8/8/6R1/5k2/8/8/8        None                         3 rook beside Black            Rg1 ... Kf5
+   5K2/8/8/5k2/8/8/8/6R1        None                         1.C cut                        Re1 ... Kg6
+   5K2/8/6k1/8/8/8/8/4R3        ('C', (1, -1, 'file'))       C5 walk                        Kg8 ... Kh6
+   6K1/8/7k/8/8/8/8/4R3         ('C', (1, -1, 'file'))       C5 walk                        Kh8 ... Kg5
+   7K/8/8/6k1/8/8/8/4R3         ('C', (1, -1, 'file'))       C3 rook closer                 Rf1 ... Kg6
+   7K/8/6k1/8/8/8/8/5R2         ('C', (1, -1, 'file'))       C5 walk                        Kg8 ... Kh6
+   6K1/8/7k/8/8/8/8/5R2         ('C', (1, -1, 'file'))       C5 walk                        Kh8 ... Kg6

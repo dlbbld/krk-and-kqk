@@ -1,0 +1,60 @@
+strip11: 174,848 of 175,168 starts mate; longest 35, mean 20.8372; stuck 224, unsafe 0, states 202,296, unsolved states 3,416
+    1.1 mate 1512
+    1.E  28600
+    1.E begun/E2 corner, push begins 40
+    1.E begun/E2 push begun: push: corner 40
+    1.E begun/E2 push begun: push: rook 80
+    1.E begun/E2 start the push 80
+    1.E begun/E2b block 1280
+    1.E begun/E3 rook away 2176
+    1.E begun/E5 walk 2056
+    1.E begun/E6 rook down 352
+    1.E begun/E7 rook to the far end 24
+    1.E begun/E7 wait 224
+    1.E begun/E7 wait level 16
+    2.0 to edge/E5 walk 224
+    2.0 to edge/E6 rook down 8
+    2.0 to edge/E7 wait 72
+    2.0 to edge/E7 wait level 8
+    E none 224
+    E1 mate 192
+    E2 corner, push begins 184
+    E2 push begun: push: rook 80
+    E2 start the push 80
+    E2b block 3424
+    E3 rook away 1728
+    E4 rook closer 3312
+    E5 walk 4192
+    E6 rook down 376
+    E7 rook to the far end 32
+    E7 wait 1280
+    E7 wait level 16
+    adopted 2 already in opposition 1280
+    adopted 2 opposition 7448
+    adopted 3 king off the edge 50748
+    adopted 3 out of the corner 416
+    adopted 3 rook beside Black 1580
+    adopted 3 rook far away 2944
+    adopted 4 walk 7252
+    adopted 5 rook behind 14416
+    adopted 6 line behind 52604
+    mate 576
+    push: corner 416
+    push: opposition 7832
+    push: rook 2872
+  stuck 7K/8/7k/R7/8/8/8/8 w - - 0 1 ('E', -1, 1, 'rank')
+  stuck 5k1K/8/8/8/8/8/8/4R3 w - - 0 1 ('E', 1, -1, 'file')
+  stuck 6K1/8/5k2/7R/8/8/8/8 w - - 0 1 ('E', -1, 1, 'rank')
+  stuck 5K2/8/6k1/7R/8/8/8/8 w - - 0 1 ('E', -1, 1, 'rank')
+  stuck 1k5K/R7/8/8/8/8/8/8 w - - 0 1 ('E', 1, 1, 'rank')
+unsafe:
+Counter()
+stuck: Counter({'E none': 224})
+  7K/8/7k/R7/8/8/8/8 w - - 0 1 ('E', -1, 1, 'rank') [E none]
+  5k1K/8/8/8/8/8/8/4R3 w - - 0 1 ('E', 1, -1, 'file') [E none]
+  6K1/8/5k2/7R/8/8/8/8 w - - 0 1 ('E', -1, 1, 'rank') [E none]
+  5K2/8/6k1/7R/8/8/8/8 w - - 0 1 ('E', -1, 1, 'rank') [E none]
+  1k5K/R7/8/8/8/8/8/8 w - - 0 1 ('E', 1, 1, 'rank') [E none]
+  2k4K/R7/8/8/8/8/8/8 w - - 0 1 ('E', 1, 1, 'rank') [E none]
+unsolved (not stuck/unsafe): 3192 [('E7 wait', 1096), ('E5 walk', 872), ('E4 rook closer', 816), ('1.E ', 240), ('adopted 3 rook beside Black', 80), ('E2b block', 40), ('E3 rook away', 40), ('E7 rook to the far end', 8)]
+unsolved reaching bad: 3192  pure cycling: 0

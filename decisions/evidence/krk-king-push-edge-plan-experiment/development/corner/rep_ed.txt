@@ -1,0 +1,84 @@
+  1. Rf1    ok  3 rook beside Black
+  2. Kb1    NO  enter E3 rook beside (not permitted; restarted: still not permitted)   [8/8/8/8/8/1k6/8/K4R2 w - - 2 2]
+  3. Rf8    NO  enter E3 rook beside (not permitted; restarted: still not permitted)   [8/8/8/8/8/2k5/8/1K3R2 w - - 4 3]
+  4. Ra8    NO  enter E3 rook beside (not permitted; restarted: still not permitted)   [5R2/8/8/8/8/1k6/8/1K6 w - - 6 4]
+  5. Rb8    NO  enter E3 rook beside (not permitted; restarted: still not permitted)   [R7/8/8/8/8/2k5/8/1K6 w - - 8 5]
+  6. Kb2    ok  3 king off the edge
+  7. Ra8    ok  6 line behind
+  8. Ra1    NO  enter E3 rook beside (not permitted; restarted: still not permitted)   [R7/8/8/2k5/8/8/1K6/8 w - - 14 8]
+  9. Ra2    NO  enter E3 rook beside (not permitted; restarted: still not permitted)   [8/8/8/8/1k6/8/1K6/R7 w - - 16 9]
+ 10. Kc2    NO  5 rook behind (not permitted; restarted: still not permitted)   [8/8/8/8/2k5/8/RK6/8 w - - 18 10]
+ 11. Ra1    ok  6 line behind
+ 12. Kb3    ok  2 opposition
+ 13. Kc3    ok  push: opposition
+ 14. Ra2    ok  push: rook
+ 15. Kb4    ok  push: opposition
+ 16. Kc4    ok  push: opposition
+ 17. Ra1    ok  push: rook
+ 18. Kb5    ok  push: opposition
+ 19. Kc5    ok  push: opposition
+ 20. Ra2    ok  push: rook
+ 21. Rb2    ok  push: rook
+ 22. Kd5    ok  push: opposition
+ 23. Rb1    ok  push: rook
+ 24. Rc1    ok  push: rook
+ 25. Ke5    ok  push: opposition
+ 26. Rc2    ok  push: rook
+ 27. Rd2    ok  push: rook
+ 28. Kf5    ok  push: opposition
+ 29. Rd1    ok  push: rook
+ 30. Re1    ok  push: rook
+ 31. Kg5    ok  push: opposition
+ 32. Re2    ok  push: rook
+ 33. Rf2    ok  push: rook
+ 34. Kh5    ok  push: opposition
+ 35. Rf1    ok  push: rook
+ 36. Rg1    ok  push: rook
+ 37. Kg6    ok  push: corner
+ 38. Rf1    ok  push: rook
+ 39. Rf8#   ok  mate
+  4. Rc8    ok  enter E3 rook beside
+  5. Rb8    ok  E3 rook beside
+  6. Ka2    ok  E5 walk
+  7. Ka3    ok  E5 walk
+  8. Ka4    ok  E5 walk
+  9. Rb1    ok  E4 rook behind
+ 10. Rb2    ok  E2 push has begun, push: rook
+ 11. Ka5    ok  push: opposition
+ 12. Kb6    ok  push: corner
+ 13. Rc2    ok  push: rook
+ 14. Rc8#   ok  mate
+  5. Ka2    ok  E5 walk
+  6. Rb8    ok  E3 rook beside
+  6. Ka3    ok  E5 walk
+  7. Rb8    ok  E3 rook beside
+  7. Ka4    ok  E5 walk
+  8. Rb8    ok  E3 rook beside
+  8. Rc1    ok  E4 rook behind
+  9. Rc2    ok  E6 wait
+ 10. Ka5    ok  E5 walk
+ 10. Rb2    ok  E2 push has begun, push: rook
+ 11. Ka5    ok  push: opposition
+ 12. Kb6    ok  push: corner
+ 13. Rc2    ok  push: rook
+ 14. Rc8#   ok  mate
+  1. Rh1    ok  3 rook beside Black
+  2. Rh4    NO  3 king off the edge (not permitted; restarted: still not permitted)   [8/8/8/8/8/3k4/8/K6R w - - 2 2]
+  3. Ka2    ok  enter E5 walk
+  4. Rh3    ok  E3 rook beside
+  5. Kb1    ok  E5 walk
+  6. Rh2    ok  E3 rook beside
+  6. Kc1    ok  E5 walk
+  3. Rh3    ok  enter E3 rook beside
+  4. Kb1    ok  E5 walk
+  4. Rh2    ok  E3 rook beside
+  5. Kb1    ok  E5 walk
+  6. Kc1    ok  E5 walk
+  7. Kd1    ok  E5 walk
+  8. Ra2    ok  E4 rook behind
+  9. Rb2    ok  E2 push has begun, push: rook
+ 10. Ke1    ok  push: opposition
+ 11. Kf2    ok  push: corner
+ 12. Rb3    ok  push: rook
+ 13. Rh3#   ok  mate
+ed: 75 of 83 White moves permitted

@@ -1,0 +1,11 @@
+[Event "EXPERIMENT minimal: Daniel's start, longest permitted line"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/2k5/K2R4 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf1 { 3 rook beside Black } 1... Kc3 2. Ka2 { 3 out of the corner } 2... Kd4 3. Kb3 { 3 king off the edge } 3... Ke5 4. Rf2 { 6 line behind } 4... Kd5 5. Ra2 { 5 rook behind } 5... Kd4 6. Kb4 { 2 opposition } 6... Kd3 7. Rb2 { push: rook } 7... Kd4 8. Rb3 { push: rook } 8... Kd5 9. Kb5 { push: opposition } 9... Kd4 10. Ra3 { push: rook } 10... Kd5 11. Ra4 { push: rook } 11... Kd6 12. Kb6 { push: opposition } 12... Kd5 13. Rb4 { push: rook } 13... Kd6 14. Rb5 { push: rook } 14... Kd7 15. Kb7 { push: opposition } 15... Kd6 16. Ra5 { push: rook } 16... Kd7 17. Ra6 { push: rook } 17... Kd8 18. Kb8 { push: opposition } 18... Kd7 19. Rb6 { push: rook } 19... Ke7 20. Kc7 { push: opposition } 20... Ke8 21. Kc8 { push: opposition } 21... Ke7 22. Ra6 { push: rook } 22... Kf7 23. Kd7 { push: opposition } 23... Kf8 24. Kd8 { push: opposition } 24... Kf7 25. Rb6 { push: rook } 25... Kg7 26. Ke7 { push: opposition } 26... Kg8 27. Ke8 { push: opposition } 27... Kg7 28. Ra6 { push: rook } 28... Kg8 29. Ra7 { push: rook } 29... Kh8 30. Kf7 { push: corner } 30... Kh7 31. Ra6 { push: rook } 31... Kh8 32. Rh6# { mate } 1-0

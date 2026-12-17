@@ -1,0 +1,53 @@
+cy3: 156,268 of 175,168 starts mate; longest 31, mean 21.5093; stuck 0, unsafe 0, states 199,864, unsolved states 20,412
+    1.C already cut 4836
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2540
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C2 push has begun 456
+    C2 start the push 1560
+    C3 rook closer 2672
+    C4 walk 5200
+    C5 rook behind 1296
+    C6 wait 448
+    C7 rook away 864
+    mate 2216
+    push: corner 416
+    push: opposition 8008
+    push: rook 3072
+start 8/8/8/8/4k3/8/K7/6R1 w - - 0 1 None
+   8/8/8/8/4k3/8/K7/6R1         None                         3 king off the edge            Kb3 ... Kf4
+   8/8/8/8/5k2/1K6/8/6R1        None                         6 line behind                  Rg2 ... Ke3
+   8/8/8/8/8/1K2k3/6R1/8        None                         1.C cut                        Rg4 ... Kf2
+   8/8/8/8/6R1/1K6/5k2/8        ('C', ('rank', -1))          C4 walk                        Kc2 ... Kf1
+   8/8/8/8/6R1/8/2K5/5k2        ('C', ('rank', -1))          C4 walk                        Kd1 ... Kf2
+   8/8/8/8/6R1/8/5k2/3K4        ('C', ('rank', -1))          C5 rook behind                 Ra4 ... Kf3
+   8/8/8/8/R7/5k2/8/3K4         ('C', ('rank', -1))          C6 wait                        Rb4 ... Ke3
+   8/8/8/8/1R6/4k3/8/3K4        ('C', ('rank', -1))          C6 wait                        Ra4 ... Kf3
+start 7K/3k4/8/8/8/2R5/8/8 w - - 0 1 None
+   7K/3k4/8/8/8/2R5/8/8         None                         3 king off the edge            Kg7 ... Ke6
+   8/6K1/4k3/8/8/2R5/8/8        None                         1.C cut                        Rc5 ... Kd7
+   8/3k2K1/8/2R5/8/8/8/8        ('C', ('rank', 1))           C4 walk                        Kf7 ... Kd8
+   3k4/5K2/8/2R5/8/8/8/8        ('C', ('rank', 1))           C4 walk                        Kf8 ... Kd7
+   5K2/3k4/8/2R5/8/8/8/8        ('C', ('rank', 1))           C5 rook behind                 Rh5 ... Ke6
+   5K2/8/4k3/7R/8/8/8/8         ('C', ('rank', 1))           C6 wait                        Rg5 ... Kf6
+   5K2/8/5k2/6R1/8/8/8/8        ('C', ('rank', 1))           C5 rook behind                 Ra5 ... Kg6
+   5K2/8/6k1/R7/8/8/8/8         ('C', ('rank', 1))           C6 wait                        Rb5 ... Kh6
+   5K2/8/7k/1R6/8/8/8/8         ('C', ('rank', 1))           C6 wait                        Ra5 ... Kg6
+start 2R5/8/8/4k3/8/8/8/3K4 w - - 0 1 None
+   2R5/8/8/4k3/8/8/8/3K4        None                         3 king off the edge            Kc2 ... Kd6
+   2R5/8/3k4/8/8/8/2K5/8        None                         6 line behind                  Rb8 ... Kc6
+   1R6/8/2k5/8/8/8/2K5/8        None                         1.C cut                        Rd8 ... Kb7
+   3R4/1k6/8/8/8/8/2K5/8        ('C', ('file', -1))          C4 walk                        Kb3 ... Ka7
+   3R4/k7/8/8/8/1K6/8/8         ('C', ('file', -1))          C4 walk                        Ka4 ... Kb7
+   3R4/1k6/8/8/K7/8/8/8         ('C', ('file', -1))          C4 walk                        Kb5 ... Ka7
+   3R4/k7/8/1K6/8/8/8/8         ('C', ('file', -1))          C4 walk                        Ka5 ... Kb7
+   3R4/1k6/8/K7/8/8/8/8         ('C', ('file', -1))          C5 rook behind                 Rd1 ... Kc7
+   8/2k5/8/K7/8/8/8/3R4         ('C', ('file', -1))          C6 wait                        Rd2 ... Kc6
+   8/8/2k5/K7/8/8/3R4/8         ('C', ('file', -1))          C6 wait                        Rd1 ... Kc7

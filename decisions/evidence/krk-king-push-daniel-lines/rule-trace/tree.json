@@ -1,0 +1,1497 @@
+[
+ {
+  "path": "1.Rf1",
+  "fen": "8/8/8/8/8/8/2k5/K2R4 w - - 0 1",
+  "push_before": "None (phase one)",
+  "label": "3 rook beside Black",
+  "rule": "1.3c King off the edge (rook beside Black's king)",
+  "permitted": [
+   "Rf1",
+   "Rg1",
+   "Rh1"
+  ],
+  "longest_after_each_permitted": {
+   "Rf1": 39,
+   "Rg1": 39,
+   "Rh1": 39
+  },
+  "remaining_longest_here": 39,
+  "daniel_move": "Rf1",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 | 2.Kb1",
+  "fen": "8/8/8/8/8/1k6/8/K4R2 w - - 2 2",
+  "push_before": "None (phase one)",
+  "label": "3 out of the corner",
+  "rule": "1.3b King off the edge (out of the corner)",
+  "permitted": [
+   "Kb1"
+  ],
+  "longest_after_each_permitted": {
+   "Kb1": 38
+  },
+  "remaining_longest_here": 38,
+  "daniel_move": "Kb1",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 | 3.Rf8",
+  "fen": "8/8/8/8/8/2k5/8/1K3R2 w - - 4 3",
+  "push_before": "None (phase one)",
+  "label": "3 rook far away",
+  "rule": "1.3d King off the edge (rook far from Black's king)",
+  "permitted": [
+   "Rf8"
+  ],
+  "longest_after_each_permitted": {
+   "Rf8": 37
+  },
+  "remaining_longest_here": 37,
+  "daniel_move": "Rf8",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 | 4.Ra8",
+  "fen": "5R2/8/8/8/8/1k6/8/1K6 w - - 6 4",
+  "push_before": "None (phase one)",
+  "label": "3 rook beside Black",
+  "rule": "1.3c King off the edge (rook beside Black's king)",
+  "permitted": [
+   "Ra8",
+   "Rc8"
+  ],
+  "longest_after_each_permitted": {
+   "Ra8": 36,
+   "Rc8": 23
+  },
+  "remaining_longest_here": 36,
+  "daniel_move": "Ra8",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 | 5.Rb8",
+  "fen": "R7/8/8/8/8/2k5/8/1K6 w - - 8 5",
+  "push_before": "None (phase one)",
+  "label": "3 rook beside Black",
+  "rule": "1.3c King off the edge (rook beside Black's king)",
+  "permitted": [
+   "Rb8"
+  ],
+  "longest_after_each_permitted": {
+   "Rb8": 35
+  },
+  "remaining_longest_here": 35,
+  "daniel_move": "Rb8",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 | 6.Kb2",
+  "fen": "1R6/8/8/8/3k4/8/8/1K6 w - - 10 6",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kc2",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kc2": 30,
+   "Kb2": 34
+  },
+  "remaining_longest_here": 34,
+  "daniel_move": "Kb2",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 | 7.Ra8",
+  "fen": "1R6/8/8/3k4/8/8/1K6/8 w - - 12 7",
+  "push_before": "None (phase one)",
+  "label": "6 line behind",
+  "rule": "1.6 Prepare the rook move",
+  "permitted": [
+   "Ra8"
+  ],
+  "longest_after_each_permitted": {
+   "Ra8": 33
+  },
+  "remaining_longest_here": 33,
+  "daniel_move": "Ra8",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 | 8.Ra1",
+  "fen": "R7/8/8/2k5/8/8/1K6/8 w - - 14 8",
+  "push_before": "None (phase one)",
+  "label": "5 rook behind",
+  "rule": "1.5 Rook behind the king",
+  "permitted": [
+   "Ra1"
+  ],
+  "longest_after_each_permitted": {
+   "Ra1": 32
+  },
+  "remaining_longest_here": 32,
+  "daniel_move": "Ra1",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 | 9.Ra2",
+  "fen": "8/8/8/8/1k6/8/1K6/R7 w - - 16 9",
+  "push_before": "None (phase one)",
+  "label": "2 already in opposition",
+  "rule": "1.2 Start the push (already in opposition), then 2.5 Wait",
+  "permitted": [
+   "Ra2"
+  ],
+  "longest_after_each_permitted": {
+   "Ra2": 31
+  },
+  "remaining_longest_here": 31,
+  "daniel_move": "Ra2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 | 10.Kc2",
+  "fen": "8/8/8/8/2k5/8/RK6/8 w - - 18 10",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kc2"
+  ],
+  "longest_after_each_permitted": {
+   "Kc2": 30
+  },
+  "remaining_longest_here": 30,
+  "daniel_move": "Kc2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 | 11.Ra1",
+  "fen": "8/8/8/8/1k6/8/R1K5/8 w - - 20 11",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Ra1"
+  ],
+  "longest_after_each_permitted": {
+   "Ra1": 29
+  },
+  "remaining_longest_here": 29,
+  "daniel_move": "Ra1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 | 12.Kb3",
+  "fen": "8/8/8/1k6/8/8/2K5/R7 w - - 22 12",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kb3"
+  ],
+  "longest_after_each_permitted": {
+   "Kb3": 28
+  },
+  "remaining_longest_here": 28,
+  "daniel_move": "Kb3",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 | 13.Kc3",
+  "fen": "8/8/8/2k5/8/1K6/8/R7 w - - 24 13",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kc3"
+  ],
+  "longest_after_each_permitted": {
+   "Kc3": 27
+  },
+  "remaining_longest_here": 27,
+  "daniel_move": "Kc3",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 | 14.Ra2",
+  "fen": "8/8/8/1k6/8/2K5/8/R7 w - - 26 14",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Ra2"
+  ],
+  "longest_after_each_permitted": {
+   "Ra2": 26
+  },
+  "remaining_longest_here": 26,
+  "daniel_move": "Ra2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 | 15.Kb4",
+  "fen": "8/8/1k6/8/8/2K5/R7/8 w - - 28 15",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kb4"
+  ],
+  "longest_after_each_permitted": {
+   "Kb4": 25
+  },
+  "remaining_longest_here": 25,
+  "daniel_move": "Kb4",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 | 16.Kc4",
+  "fen": "8/8/2k5/8/1K6/8/R7/8 w - - 30 16",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kc4"
+  ],
+  "longest_after_each_permitted": {
+   "Kc4": 24
+  },
+  "remaining_longest_here": 24,
+  "daniel_move": "Kc4",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 | 17.Ra1",
+  "fen": "8/8/1k6/8/2K5/8/R7/8 w - - 32 17",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Ra1",
+   "Ra3"
+  ],
+  "longest_after_each_permitted": {
+   "Ra1": 23,
+   "Ra3": 23
+  },
+  "remaining_longest_here": 23,
+  "daniel_move": "Ra1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 | 18.Kb5",
+  "fen": "8/1k6/8/8/2K5/8/8/R7 w - - 34 18",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kb5"
+  ],
+  "longest_after_each_permitted": {
+   "Kb5": 22
+  },
+  "remaining_longest_here": 22,
+  "daniel_move": "Kb5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 | 19.Kc5",
+  "fen": "8/2k5/8/1K6/8/8/8/R7 w - - 36 19",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kc5"
+  ],
+  "longest_after_each_permitted": {
+   "Kc5": 21
+  },
+  "remaining_longest_here": 21,
+  "daniel_move": "Kc5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 | 20.Ra2",
+  "fen": "8/1k6/8/2K5/8/8/8/R7 w - - 38 20",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Ra2"
+  ],
+  "longest_after_each_permitted": {
+   "Ra2": 20
+  },
+  "remaining_longest_here": 20,
+  "daniel_move": "Ra2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 | 21.Rb2",
+  "fen": "8/2k5/8/2K5/8/8/R7/8 w - - 40 21",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rb2"
+  ],
+  "longest_after_each_permitted": {
+   "Rb2": 19
+  },
+  "remaining_longest_here": 19,
+  "daniel_move": "Rb2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 | 22.Kd5",
+  "fen": "8/3k4/8/2K5/8/8/1R6/8 w - - 42 22",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kd5"
+  ],
+  "longest_after_each_permitted": {
+   "Kd5": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Kd5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 | 23.Rb1",
+  "fen": "8/2k5/8/3K4/8/8/1R6/8 w - - 44 23",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Rb1",
+   "Rb3"
+  ],
+  "longest_after_each_permitted": {
+   "Rb1": 17,
+   "Rb3": 17
+  },
+  "remaining_longest_here": 17,
+  "daniel_move": "Rb1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 | 24.Rc1",
+  "fen": "8/3k4/8/3K4/8/8/8/1R6 w - - 46 24",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rc1"
+  ],
+  "longest_after_each_permitted": {
+   "Rc1": 16
+  },
+  "remaining_longest_here": 16,
+  "daniel_move": "Rc1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 | 25.Ke5",
+  "fen": "8/4k3/8/3K4/8/8/8/2R5 w - - 48 25",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Ke5"
+  ],
+  "longest_after_each_permitted": {
+   "Ke5": 15
+  },
+  "remaining_longest_here": 15,
+  "daniel_move": "Ke5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 | 26.Rc2",
+  "fen": "8/3k4/8/4K3/8/8/8/2R5 w - - 50 26",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Rc2"
+  ],
+  "longest_after_each_permitted": {
+   "Rc2": 14
+  },
+  "remaining_longest_here": 14,
+  "daniel_move": "Rc2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 | 27.Rd2",
+  "fen": "8/4k3/8/4K3/8/8/2R5/8 w - - 52 27",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rd2"
+  ],
+  "longest_after_each_permitted": {
+   "Rd2": 13
+  },
+  "remaining_longest_here": 13,
+  "daniel_move": "Rd2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 | 28.Kf5",
+  "fen": "8/5k2/8/4K3/8/8/3R4/8 w - - 54 28",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kf5"
+  ],
+  "longest_after_each_permitted": {
+   "Kf5": 12
+  },
+  "remaining_longest_here": 12,
+  "daniel_move": "Kf5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 | 29.Rd1",
+  "fen": "8/4k3/8/5K2/8/8/3R4/8 w - - 56 29",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Rd1",
+   "Rd3"
+  ],
+  "longest_after_each_permitted": {
+   "Rd1": 11,
+   "Rd3": 11
+  },
+  "remaining_longest_here": 11,
+  "daniel_move": "Rd1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 | 30.Re1",
+  "fen": "8/5k2/8/5K2/8/8/8/3R4 w - - 58 30",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Re1"
+  ],
+  "longest_after_each_permitted": {
+   "Re1": 10
+  },
+  "remaining_longest_here": 10,
+  "daniel_move": "Re1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 | 31.Kg5",
+  "fen": "8/6k1/8/5K2/8/8/8/4R3 w - - 60 31",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kg5"
+  ],
+  "longest_after_each_permitted": {
+   "Kg5": 9
+  },
+  "remaining_longest_here": 9,
+  "daniel_move": "Kg5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 | 32.Re2",
+  "fen": "8/5k2/8/6K1/8/8/8/4R3 w - - 62 32",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Re2"
+  ],
+  "longest_after_each_permitted": {
+   "Re2": 8
+  },
+  "remaining_longest_here": 8,
+  "daniel_move": "Re2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 | 33.Rf2",
+  "fen": "8/6k1/8/6K1/8/8/4R3/8 w - - 64 33",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rf2"
+  ],
+  "longest_after_each_permitted": {
+   "Rf2": 7
+  },
+  "remaining_longest_here": 7,
+  "daniel_move": "Rf2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 | 34.Kh5",
+  "fen": "8/7k/8/6K1/8/8/5R2/8 w - - 66 34",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Kh5"
+  ],
+  "longest_after_each_permitted": {
+   "Kh5": 6
+  },
+  "remaining_longest_here": 6,
+  "daniel_move": "Kh5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 | 35.Rf1",
+  "fen": "8/6k1/8/7K/8/8/5R2/8 w - - 68 35",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.5 Wait",
+  "permitted": [
+   "Rf1",
+   "Rf3"
+  ],
+  "longest_after_each_permitted": {
+   "Rf1": 5,
+   "Rf3": 5
+  },
+  "remaining_longest_here": 5,
+  "daniel_move": "Rf1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 | 36.Rg1",
+  "fen": "8/7k/8/7K/8/8/8/5R2 w - - 70 36",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rg1"
+  ],
+  "longest_after_each_permitted": {
+   "Rg1": 4
+  },
+  "remaining_longest_here": 4,
+  "daniel_move": "Rg1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 | 37.Kg6",
+  "fen": "7k/8/8/7K/8/8/8/6R1 w - - 72 37",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: corner",
+  "rule": "2.2 Corner",
+  "permitted": [
+   "Kg6"
+  ],
+  "longest_after_each_permitted": {
+   "Kg6": 3
+  },
+  "remaining_longest_here": 3,
+  "daniel_move": "Kg6",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6 Kg8 | 38.Rf1",
+  "fen": "6k1/8/6K1/8/8/8/8/6R1 w - - 74 38",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rf1"
+  ],
+  "longest_after_each_permitted": {
+   "Rf1": 2
+  },
+  "remaining_longest_here": 2,
+  "daniel_move": "Rf1",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Ra8 Kc3 5.Rb8 Kd4 6.Kb2 Kd5 7.Ra8 Kc5 8.Ra1 Kb4 9.Ra2 Kc4 10.Kc2 Kb4 11.Ra1 Kb5 12.Kb3 Kc5 13.Kc3 Kb5 14.Ra2 Kb6 15.Kb4 Kc6 16.Kc4 Kb6 17.Ra1 Kb7 18.Kb5 Kc7 19.Kc5 Kb7 20.Ra2 Kc7 21.Rb2 Kd7 22.Kd5 Kc7 23.Rb1 Kd7 24.Rc1 Ke7 25.Ke5 Kd7 26.Rc2 Ke7 27.Rd2 Kf7 28.Kf5 Ke7 29.Rd1 Kf7 30.Re1 Kg7 31.Kg5 Kf7 32.Re2 Kg7 33.Rf2 Kh7 34.Kh5 Kg7 35.Rf1 Kh7 36.Rg1 Kh8 37.Kg6 Kg8 38.Rf1 Kh8 | 39.Rf8#",
+  "fen": "7k/8/6K1/8/8/8/8/5R2 w - - 76 39",
+  "push_before": "file push, push corner h8 (1, 1, 'file')",
+  "label": "mate",
+  "rule": "2.1 Mate",
+  "permitted": [
+   "Rf8#"
+  ],
+  "longest_after_each_permitted": {
+   "Rf8#": 1
+  },
+  "remaining_longest_here": 1,
+  "daniel_move": "Rf8#",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner h8 (1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 | 4.Rc8",
+  "fen": "5R2/8/8/8/8/1k6/8/1K6 w - - 6 4",
+  "push_before": "None (phase one)",
+  "label": "3 rook beside Black",
+  "rule": "1.3c King off the edge (rook beside Black's king)",
+  "permitted": [
+   "Ra8",
+   "Rc8"
+  ],
+  "longest_after_each_permitted": {
+   "Ra8": 36,
+   "Rc8": 23
+  },
+  "remaining_longest_here": 36,
+  "daniel_move": "Rc8",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 | 5.Rb8",
+  "fen": "2R5/8/8/8/8/k7/8/1K6 w - - 8 5",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kc2"
+  ],
+  "longest_after_each_permitted": {
+   "Kc2": 22
+  },
+  "remaining_longest_here": 22,
+  "daniel_move": "Rb8",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 | 6.Ka2",
+  "fen": "1R6/8/8/8/k7/8/8/1K6 w - - 10 6",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kc2",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kc2": 22,
+   "Kb2": 19
+  },
+  "remaining_longest_here": 22,
+  "daniel_move": "Ka2",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 | 7.Ka3",
+  "fen": "1R6/8/8/k7/8/8/K7/8 w - - 12 7",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb3",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb3": 16,
+   "Kb2": 19
+  },
+  "remaining_longest_here": 19,
+  "daniel_move": "Ka3",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 | 8.Ka4",
+  "fen": "1R6/8/k7/8/8/K7/8/8 w - - 14 8",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb4",
+   "Kb3",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb4": 13,
+   "Kb3": 16,
+   "Kb2": 19
+  },
+  "remaining_longest_here": 19,
+  "daniel_move": "Ka4",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 | 9.Rb1",
+  "fen": "1R6/k7/8/8/K7/8/8/8 w - - 16 9",
+  "push_before": "None (phase one)",
+  "label": "3 rook far away",
+  "rule": "1.3d King off the edge (rook far from Black's king)",
+  "permitted": [
+   "Rh8"
+  ],
+  "longest_after_each_permitted": {
+   "Rh8": 32
+  },
+  "remaining_longest_here": 32,
+  "daniel_move": "Rb1",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 | 10.Rb2",
+  "fen": "8/8/k7/8/K7/8/8/1R6 w - - 18 10",
+  "push_before": "None (phase one)",
+  "label": "2 already in opposition",
+  "rule": "1.2 Start the push (already in opposition), then 2.5 Wait",
+  "permitted": [
+   "Rb2"
+  ],
+  "longest_after_each_permitted": {
+   "Rb2": 5
+  },
+  "remaining_longest_here": 5,
+  "daniel_move": "Rb2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 | 11.Ka5",
+  "fen": "8/k7/8/8/K7/8/1R6/8 w - - 20 11",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Ka5"
+  ],
+  "longest_after_each_permitted": {
+   "Ka5": 4
+  },
+  "remaining_longest_here": 4,
+  "daniel_move": "Ka5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 | 12.Kb6",
+  "fen": "k7/8/8/K7/8/8/1R6/8 w - - 22 12",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "push: corner",
+  "rule": "2.2 Corner",
+  "permitted": [
+   "Kb6"
+  ],
+  "longest_after_each_permitted": {
+   "Kb6": 3
+  },
+  "remaining_longest_here": 3,
+  "daniel_move": "Kb6",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 | 13.Rc2",
+  "fen": "1k6/8/1K6/8/8/8/1R6/8 w - - 24 13",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rc2"
+  ],
+  "longest_after_each_permitted": {
+   "Rc2": 2
+  },
+  "remaining_longest_here": 2,
+  "daniel_move": "Rc2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Ka3 5.Rb8 Ka4 6.Ka2 Ka5 7.Ka3 Ka6 8.Ka4 Ka7 9.Rb1 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8 | 14.Rc8#",
+  "fen": "k7/8/1K6/8/8/8/2R5/8 w - - 26 14",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "mate",
+  "rule": "2.1 Mate",
+  "permitted": [
+   "Rc8#"
+  ],
+  "longest_after_each_permitted": {
+   "Rc8#": 1
+  },
+  "remaining_longest_here": 1,
+  "daniel_move": "Rc8#",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 | 5.Ka2",
+  "fen": "2R5/8/8/8/1k6/8/8/1K6 w - - 8 5",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kc2",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kc2": 22,
+   "Kb2": 18
+  },
+  "remaining_longest_here": 22,
+  "daniel_move": "Ka2",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Ka4 | 6.Rb8",
+  "fen": "2R5/8/8/8/k7/8/K7/8 w - - 10 6",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb2": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Rb8",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 | 6.Ka3",
+  "fen": "2R5/8/8/1k6/8/8/K7/8 w - - 10 6",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb3",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb3": 15,
+   "Kb2": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Ka3",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Ka5 | 7.Rb8",
+  "fen": "2R5/8/8/k7/8/K7/8/8 w - - 12 7",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb3",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb3": 15,
+   "Kb2": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Rb8",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 | 7.Ka4",
+  "fen": "2R5/8/1k6/8/8/K7/8/8 w - - 12 7",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb4",
+   "Kb3",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb4": 12,
+   "Kb3": 15,
+   "Kb2": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Ka4",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Ka6 | 8.Rb8",
+  "fen": "2R5/8/k7/8/K7/8/8/8 w - - 14 8",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb4",
+   "Kb3"
+  ],
+  "longest_after_each_permitted": {
+   "Kb4": 12,
+   "Kb3": 15
+  },
+  "remaining_longest_here": 15,
+  "daniel_move": "Rb8",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 | 8.Rc1",
+  "fen": "2R5/1k6/8/8/K7/8/8/8 w - - 14 8",
+  "push_before": "None (phase one)",
+  "label": "3 rook far away",
+  "rule": "1.3d King off the edge (rook far from Black's king)",
+  "permitted": [
+   "Rh8",
+   "Rc1"
+  ],
+  "longest_after_each_permitted": {
+   "Rh8": 32,
+   "Rc1": 15
+  },
+  "remaining_longest_here": 32,
+  "daniel_move": "Rc1",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 | 9.Rc2",
+  "fen": "8/8/1k6/8/K7/8/8/2R5 w - - 16 9",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb4",
+   "Kb3"
+  ],
+  "longest_after_each_permitted": {
+   "Kb4": 10,
+   "Kb3": 14
+  },
+  "remaining_longest_here": 14,
+  "daniel_move": "Rc2",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Kb7 | 10.Ka5",
+  "fen": "8/1k6/8/8/K7/8/2R5/8 w - - 18 10",
+  "push_before": "None (phase one)",
+  "label": "2 opposition",
+  "rule": "1.2 Start the push (first bullet)",
+  "permitted": [
+   "Kb5"
+  ],
+  "longest_after_each_permitted": {
+   "Kb5": 7
+  },
+  "remaining_longest_here": 7,
+  "daniel_move": "Ka5",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 | 10.Rb2",
+  "fen": "8/8/k7/8/K7/8/2R5/8 w - - 18 10",
+  "push_before": "None (phase one)",
+  "label": "2 already in opposition",
+  "rule": "1.2 Start the push (already in opposition), then 2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rb2"
+  ],
+  "longest_after_each_permitted": {
+   "Rb2": 5
+  },
+  "remaining_longest_here": 5,
+  "daniel_move": "Rb2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 | 11.Ka5",
+  "fen": "8/k7/8/8/K7/8/1R6/8 w - - 20 11",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Ka5"
+  ],
+  "longest_after_each_permitted": {
+   "Ka5": 4
+  },
+  "remaining_longest_here": 4,
+  "daniel_move": "Ka5",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 | 12.Kb6",
+  "fen": "k7/8/8/K7/8/8/1R6/8 w - - 22 12",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "push: corner",
+  "rule": "2.2 Corner",
+  "permitted": [
+   "Kb6"
+  ],
+  "longest_after_each_permitted": {
+   "Kb6": 3
+  },
+  "remaining_longest_here": 3,
+  "daniel_move": "Kb6",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 | 13.Rc2",
+  "fen": "1k6/8/1K6/8/8/8/1R6/8 w - - 24 13",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rc2"
+  ],
+  "longest_after_each_permitted": {
+   "Rc2": 2
+  },
+  "remaining_longest_here": 2,
+  "daniel_move": "Rc2",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rf1 Kb3 2.Kb1 Kc3 3.Rf8 Kb3 4.Rc8 Kb4 5.Ka2 Kb5 6.Ka3 Kb6 7.Ka4 Kb7 8.Rc1 Kb6 9.Rc2 Ka6 10.Rb2 Ka7 11.Ka5 Ka8 12.Kb6 Kb8 13.Rc2 Ka8 | 14.Rc8#",
+  "fen": "k7/8/1K6/8/8/8/2R5/8 w - - 26 14",
+  "push_before": "file push, push corner a8 (-1, 1, 'file')",
+  "label": "mate",
+  "rule": "2.1 Mate",
+  "permitted": [
+   "Rc8#"
+  ],
+  "longest_after_each_permitted": {
+   "Rc8#": 1
+  },
+  "remaining_longest_here": 1,
+  "daniel_move": "Rc8#",
+  "daniel_permitted": true,
+  "push_after": "file push, push corner a8 (-1, 1, 'file')"
+ },
+ {
+  "path": "1.Rh1",
+  "fen": "8/8/8/8/8/8/2k5/K2R4 w - - 0 1",
+  "push_before": "None (phase one)",
+  "label": "3 rook beside Black",
+  "rule": "1.3c King off the edge (rook beside Black's king)",
+  "permitted": [
+   "Rf1",
+   "Rg1",
+   "Rh1"
+  ],
+  "longest_after_each_permitted": {
+   "Rf1": 39,
+   "Rg1": 39,
+   "Rh1": 39
+  },
+  "remaining_longest_here": 39,
+  "daniel_move": "Rh1",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rh1 Kd3 | 2.Rh4",
+  "fen": "8/8/8/8/8/3k4/8/K6R w - - 2 2",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb2": 33
+  },
+  "remaining_longest_here": 33,
+  "daniel_move": "Rh4",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc3 | 3.Ka2",
+  "fen": "8/8/8/8/7R/2k5/8/K7 w - - 4 3",
+  "push_before": "None (phase one)",
+  "label": "3 out of the corner",
+  "rule": "1.3b King off the edge (out of the corner)",
+  "permitted": [
+   "Ka2",
+   "Kb1"
+  ],
+  "longest_after_each_permitted": {
+   "Ka2": 37,
+   "Kb1": 37
+  },
+  "remaining_longest_here": 37,
+  "daniel_move": "Ka2",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 | 4.Rh3",
+  "fen": "8/8/8/8/7R/8/K1k5/8 w - - 6 4",
+  "push_before": "None (phase one)",
+  "label": "3 rook beside Black",
+  "rule": "1.3c King off the edge (rook beside Black's king)",
+  "permitted": [
+   "Rh1",
+   "Rh3"
+  ],
+  "longest_after_each_permitted": {
+   "Rh1": 36,
+   "Rh3": 23
+  },
+  "remaining_longest_here": 36,
+  "daniel_move": "Rh3",
+  "daniel_permitted": true,
+  "push_after": "None (phase one)"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 | 5.Kb1",
+  "fen": "8/8/8/8/8/7R/K2k4/8 w - - 8 5",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb3",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb3": 22,
+   "Kb2": 18
+  },
+  "remaining_longest_here": 22,
+  "daniel_move": "Kb1",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Kd1 | 6.Rh2",
+  "fen": "8/8/8/8/8/7R/8/1K1k4 w - - 10 6",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb2": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Rh2",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc3 3.Ka2 Kc2 4.Rh3 Kd2 5.Kb1 Ke2 | 6.Kc1",
+  "fen": "8/8/8/8/8/7R/4k3/1K6 w - - 10 6",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kc2",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kc2": 15,
+   "Kb2": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Kc1",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 | 3.Rh3",
+  "fen": "8/8/8/8/7R/8/2k5/K7 w - - 4 3",
+  "push_before": "None (phase one)",
+  "label": "3 out of the corner",
+  "rule": "1.3b King off the edge (out of the corner)",
+  "permitted": [
+   "Ka2"
+  ],
+  "longest_after_each_permitted": {
+   "Ka2": 36
+  },
+  "remaining_longest_here": 36,
+  "daniel_move": "Rh3",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kd2 | 4.Kb1",
+  "fen": "8/8/8/8/8/7R/3k4/K7 w - - 6 4",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb2": 18
+  },
+  "remaining_longest_here": 18,
+  "daniel_move": "Kb1",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 | 4.Rh2",
+  "fen": "8/8/8/8/8/7R/8/K1k5 w - - 6 4",
+  "push_before": "None (phase one)",
+  "label": "3 out of the corner",
+  "rule": "1.3b King off the edge (out of the corner)",
+  "permitted": [
+   "Ka2"
+  ],
+  "longest_after_each_permitted": {
+   "Ka2": 37
+  },
+  "remaining_longest_here": 37,
+  "daniel_move": "Rh2",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 | 5.Kb1",
+  "fen": "8/8/8/8/8/8/7R/K2k4 w - - 8 5",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kb2": 19
+  },
+  "remaining_longest_here": 19,
+  "daniel_move": "Kb1",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 | 6.Kc1",
+  "fen": "8/8/8/8/8/8/7R/1K2k3 w - - 10 6",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kc2",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kc2": 16,
+   "Kb2": 19
+  },
+  "remaining_longest_here": 19,
+  "daniel_move": "Kc1",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 | 7.Kd1",
+  "fen": "8/8/8/8/8/8/7R/2K2k2 w - - 12 7",
+  "push_before": "None (phase one)",
+  "label": "3 king off the edge",
+  "rule": "1.3a King off the edge",
+  "permitted": [
+   "Kd2",
+   "Kc2",
+   "Kb2"
+  ],
+  "longest_after_each_permitted": {
+   "Kd2": 13,
+   "Kc2": 16,
+   "Kb2": 19
+  },
+  "remaining_longest_here": 19,
+  "daniel_move": "Kd1",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 | 8.Ra2",
+  "fen": "8/8/8/8/8/8/7R/3K2k1 w - - 14 8",
+  "push_before": "None (phase one)",
+  "label": "3 rook far away",
+  "rule": "1.3d King off the edge (rook far from Black's king)",
+  "permitted": [
+   "Rh8"
+  ],
+  "longest_after_each_permitted": {
+   "Rh8": 32
+  },
+  "remaining_longest_here": 32,
+  "daniel_move": "Ra2",
+  "daniel_permitted": false,
+  "push_after": "restart: phase one (push None) from the next White move",
+  "note": "not permitted; method state restarted in phase one"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 | 9.Rb2",
+  "fen": "8/8/8/8/8/8/R7/3K1k2 w - - 16 9",
+  "push_before": "None (phase one)",
+  "label": "2 already in opposition",
+  "rule": "1.2 Start the push (already in opposition), then 2.5 Wait",
+  "permitted": [
+   "Rb2"
+  ],
+  "longest_after_each_permitted": {
+   "Rb2": 5
+  },
+  "remaining_longest_here": 5,
+  "daniel_move": "Rb2",
+  "daniel_permitted": true,
+  "push_after": "rank push, push corner h1 (1, -1, 'rank')"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 | 10.Ke1",
+  "fen": "8/8/8/8/8/8/1R6/3K2k1 w - - 18 10",
+  "push_before": "rank push, push corner h1 (1, -1, 'rank')",
+  "label": "push: opposition",
+  "rule": "2.3 Opposition",
+  "permitted": [
+   "Ke1"
+  ],
+  "longest_after_each_permitted": {
+   "Ke1": 4
+  },
+  "remaining_longest_here": 4,
+  "daniel_move": "Ke1",
+  "daniel_permitted": true,
+  "push_after": "rank push, push corner h1 (1, -1, 'rank')"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 | 11.Kf2",
+  "fen": "8/8/8/8/8/8/1R6/4K2k w - - 20 11",
+  "push_before": "rank push, push corner h1 (1, -1, 'rank')",
+  "label": "push: corner",
+  "rule": "2.2 Corner",
+  "permitted": [
+   "Kf2"
+  ],
+  "longest_after_each_permitted": {
+   "Kf2": 3
+  },
+  "remaining_longest_here": 3,
+  "daniel_move": "Kf2",
+  "daniel_permitted": true,
+  "push_after": "rank push, push corner h1 (1, -1, 'rank')"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2 Kh2 | 12.Rb3",
+  "fen": "8/8/8/8/8/8/1R3K1k/8 w - - 22 12",
+  "push_before": "rank push, push corner h1 (1, -1, 'rank')",
+  "label": "push: rook",
+  "rule": "2.4 Rook to the line beside Black",
+  "permitted": [
+   "Rb3"
+  ],
+  "longest_after_each_permitted": {
+   "Rb3": 2
+  },
+  "remaining_longest_here": 2,
+  "daniel_move": "Rb3",
+  "daniel_permitted": true,
+  "push_after": "rank push, push corner h1 (1, -1, 'rank')"
+ },
+ {
+  "path": "1.Rh1 Kd3 2.Rh4 Kc2 3.Rh3 Kc1 4.Rh2 Kd1 5.Kb1 Ke1 6.Kc1 Kf1 7.Kd1 Kg1 8.Ra2 Kf1 9.Rb2 Kg1 10.Ke1 Kh1 11.Kf2 Kh2 12.Rb3 Kh1 | 13.Rh3#",
+  "fen": "8/8/8/8/8/1R6/5K2/7k w - - 24 13",
+  "push_before": "rank push, push corner h1 (1, -1, 'rank')",
+  "label": "mate",
+  "rule": "2.1 Mate",
+  "permitted": [
+   "Rh3#"
+  ],
+  "longest_after_each_permitted": {
+   "Rh3#": 1
+  },
+  "remaining_longest_here": 1,
+  "daniel_move": "Rh3#",
+  "daniel_permitted": true,
+  "push_after": "rank push, push corner h1 (1, -1, 'rank')"
+ }
+]

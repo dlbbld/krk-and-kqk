@@ -1,0 +1,22 @@
+m3n0strip (97s): 175,168 of 175,168 starts mate; longest 39, mean 24.4533; stuck 0, unsafe 0, states 188,432, unsolved states 0
+    1.E edge 4560
+    2 already in opposition 2480
+    2 opposition 11488
+    3 king off the edge 64764
+    3 out of the corner 816
+    3 rook beside Black 2340
+    3 rook far away 3616
+    4 walk 8452
+    5 rook behind 16712
+    6 line behind 58428
+    E corner 40
+    E mate 40
+    E opposition 192
+    E rook behind 168
+    E rook beside 40
+    E rook far 88
+    E walk 400
+    mate 2080
+    push: corner 416
+    push: opposition 8192
+    push: rook 3120

@@ -1,0 +1,12 @@
+loaded 8s; reachable from start: 113512 of 175168
+Black uniform among tablebase-best replies: start 27714933499.191151, max 27714933504.33, mean 27691936903.51  residual 2.7e-05 info 5000 (12116s)
+  worst-case iteration 1: start 1124273582194.443848 residual 7.2e-04
+  worst-case iteration 2: start 1339712306077.490234 residual 9.2e-04
+  worst-case iteration 3: start 1356065749336.191162 residual 8.9e-04
+  worst-case iteration 4: start 1356674934113.820557 residual 7.7e-04
+  worst-case iteration 5: start 1356677230024.009766 residual 8.4e-04
+  worst-case iteration 6: start 1356678104656.513916 residual 8.4e-04
+  worst-case iteration 7: start 1356667911778.749756 residual 7.5e-04
+  worst-case iteration 8: start 1356673520248.196777 residual 8.3e-04
+  worst-case iteration 9: start 1356674299378.108887 residual 7.8e-04
+  worst-case iteration 10: start 1356673075705.884277 residual 8.9e-04

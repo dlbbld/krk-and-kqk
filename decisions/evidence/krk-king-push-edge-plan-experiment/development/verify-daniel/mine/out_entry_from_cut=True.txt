@@ -1,0 +1,3 @@
+entry_from_cut=True: 175,168 of 175,168 starts mate; longest 33, mean 22.5408; stuck 0, unsafe 0, states 195,144, unsolved states 0
+mean exact 22.540829375228352
+replay ok ; my length for its start: 33

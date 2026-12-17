@@ -1,0 +1,42 @@
+strip15 (111s): 175,168 of 175,168 starts mate; longest 33, mean 20.4269; stuck 0, unsafe 0, states 198,360, unsolved states 0
+    1.1 mate 1512
+    1.E  29448
+    1.E begun/E2 corner, push begins 40
+    1.E begun/E2 push begun: push: corner 40
+    1.E begun/E2 push begun: push: rook 80
+    1.E begun/E2 start the push 80
+    1.E begun/E3 rook away 1776
+    1.E begun/E5 walk 2056
+    1.E begun/E6 rook down 352
+    1.E begun/E7 rook to the far end 24
+    1.E begun/E7 wait 224
+    1.E begun/E7 wait level 16
+    2.0 to edge/E5 walk 224
+    2.0 to edge/E6 rook down 8
+    2.0 to edge/E7 wait 72
+    2.0 to edge/E7 wait level 8
+    E1 mate 184
+    E2 corner, push begins 184
+    E2 push begun: push: rook 80
+    E2 start the push 80
+    E2b block 2872
+    E3 rook away 1432
+    E4 rook closer 2480
+    E5 walk 3320
+    E6 rook down 328
+    E7 rook to the far end 24
+    E7 wait 184
+    E7 wait level 16
+    adopted 2 already in opposition 640
+    adopted 2 opposition 7448
+    adopted 3 king off the edge 51932
+    adopted 3 out of the corner 384
+    adopted 3 rook beside Black 1540
+    adopted 3 rook far away 3032
+    adopted 4 walk 7252
+    adopted 5 rook behind 14496
+    adopted 6 line behind 52796
+    mate 576
+    push: corner 416
+    push: opposition 7832
+    push: rook 2872

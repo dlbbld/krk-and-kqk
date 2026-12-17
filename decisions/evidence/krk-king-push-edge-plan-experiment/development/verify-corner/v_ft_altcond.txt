@@ -1,0 +1,41 @@
+corner oneC_fallthrough=1 c2_alt_needs_condition=1: 132,092 of 175,168 starts mate; longest 31, mean 21.0602; stuck 0, unsafe 0, states 198,592, unsolved states 47,212
+    1.1 1512
+    1.2 2 already in opposition 1024
+    1.2 2 opposition 9120
+    1.3 king off the edge 55004
+    1.3 out of the corner 256
+    1.3 rook beside Black 1260
+    1.3 rook far away 2540
+    1.4 walk 8164
+    1.5 15360
+    1.6 55220
+    1.C begun/C1 464
+    1.C begun/C1 begun/push: corner 40
+    1.C begun/C1 begun/push: rook 208
+    1.C begun/C4 2488
+    1.C begun/C5 1480
+    1.C begun/C5+C5 12
+    1.C begun/C5+C7 4
+    1.C begun/C6 32
+    1.C begun/C7 104
+    1.C begun/C7+C5 4
+    1.C move 20872
+    C0 40
+    C1 1584
+    C1 begun/push: rook 352
+    C2 2112
+    C3 856
+    C4 4760
+    C5 1440
+    C6 32
+    C7 176
+    P2 mate 608
+    P2 push: corner 416
+    P2 push: opposition 8008
+    P2 push: rook 3040
+time 60s
+  unsolved start 8/8/8/8/8/8/2k5/KR6 w - - 0 1
+  unsolved start 8/8/8/8/8/8/3k4/KR6 w - - 0 1
+  unsolved start 8/8/8/8/8/8/4k3/KR6 w - - 0 1
+  unsolved start 8/8/8/8/8/8/5k2/KR6 w - - 0 1
+  unsolved start 8/8/8/8/8/2k5/8/KR6 w - - 0 1

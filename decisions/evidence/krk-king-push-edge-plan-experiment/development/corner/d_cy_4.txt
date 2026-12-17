@@ -1,0 +1,36 @@
+cy: 174,504 of 175,168 starts mate; longest 39, mean 24.4037; stuck 96, unsafe 0, states 188,368, unsolved states 760
+    1.C already cut 1040
+    1.C cut 5520
+    2 already in opposition 1920
+    2 opposition 10928
+    3 king off the edge 64068
+    3 out of the corner 776
+    3 rook beside Black 2284
+    3 rook far away 3528
+    4 walk 8452
+    5 rook behind 16712
+    6 line behind 58428
+    C none 96
+    C2 push has begun 80
+    C2 start the push 80
+    C4 walk 512
+    C5 rook behind 176
+    C6 wait 32
+    mate 2080
+    push: corner 416
+    push: opposition 8192
+    push: rook 3048
+  stuck 6RK/8/7k/8/8/8/8/8 w - - 0 1 ('C', ('file', 1))
+  stuck 7K/6R1/7k/8/8/8/8/8 w - - 0 1 ('C', ('file', 1))
+  stuck 5k1K/7R/8/8/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 5k1K/6R1/8/8/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 3k3K/4R3/8/8/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+start 8/7R/8/8/8/8/8/K4k2 w - - 0 1 None
+   8/7R/8/8/8/8/8/K4k2          None                         1.C cut                        Rh2 ... Kg1
+   8/8/8/8/8/8/7R/K5k1          ('C', ('rank', -1))          C none                         STUCK ... K
+start 7K/8/7k/8/1R6/8/8/8 w - - 0 1 None
+   7K/8/7k/8/1R6/8/8/8          None                         1.C cut                        Rg4 ... Kh5
+   7K/8/8/7k/6R1/8/8/8          ('C', ('file', 1))           C none                         STUCK ... K
+start 8/8/8/2R5/8/k7/8/K7 w - - 0 1 None
+   8/8/8/2R5/8/k7/8/K7          None                         1.C cut                        Rb5 ... Ka4
+   8/8/8/1R6/k7/8/8/K7          ('C', ('file', -1))          C none                         STUCK ... K

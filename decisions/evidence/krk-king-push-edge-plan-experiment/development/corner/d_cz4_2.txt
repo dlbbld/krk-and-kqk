@@ -1,0 +1,47 @@
+cz4: 161,592 of 175,168 starts mate; longest 31, mean 21.7825; stuck 0, unsafe 40, states 198,032, unsolved states 14,800
+    1.C already cut 4836
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2540
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C2 push has begun 448
+    C2 start the push 1632
+    C3 rook closer 1624
+    C4 rook behind 3168
+    C5 walk 3128
+    C6 wait 32
+    C7 rook away 424
+    mate 2152
+    push: corner 416
+    push: opposition 8248
+    push: rook 3104
+start 7R/3k4/8/8/8/8/8/4K3 w - - 0 1 None
+   7R/3k4/8/8/8/8/8/4K3         None                         3 king off the edge            Kf2 ... Ke6
+   7R/8/4k3/8/8/8/5K2/8         None                         6 line behind                  Rg8 ... Kf5
+   6R1/8/8/5k2/8/8/5K2/8        None                         1.C cut                        Re8 ... Kg4
+   4R3/8/8/8/6k1/8/5K2/8        ('C', ('file', 1))           C4 rook behind                 Re1 ... Kh3
+   8/8/8/8/8/7k/5K2/4R3         ('C', ('file', 1))           C5 walk                        Kg1 ... Kg3
+   8/8/8/8/8/6k1/8/4R1K1        ('C', ('file', 1))           C2 push has begun              Rf1 ... Kh3
+   8/8/8/8/8/7k/8/5RK1          (1, 1, 'file')               push: opposition               Kh1 ... Kg3
+   8/8/8/8/8/6k1/8/5R1K         (1, 1, 'file')               push: rook                     Rf2(UNSAFE) ... K
+start 2R5/K7/8/5k2/8/8/8/8 w - - 0 1 None
+   2R5/K7/8/5k2/8/8/8/8         None                         3 king off the edge            Kb6 ... Ke6
+   2R5/8/1K2k3/8/8/8/8/8        None                         1.C cut                        Rc5 ... Kd7
+   8/3k4/1K6/2R5/8/8/8/8        ('C', ('rank', 1))           C4 rook behind                 Ra5 ... Kc8
+   2k5/8/1K6/R7/8/8/8/8         ('C', ('rank', 1))           C5 walk                        Ka7 ... Kc7
+   8/K1k5/8/R7/8/8/8/8          ('C', ('rank', 1))           C2 push has begun              Ra6 ... Kc8
+   2k5/K7/R7/8/8/8/8/8          (1, 1, 'rank')               push: opposition               Ka8 ... Kc7
+   K7/2k5/R7/8/8/8/8/8          (1, 1, 'rank')               push: rook                     Rb6(UNSAFE) ... K
+start 6K1/8/4R3/5k2/8/8/8/8 w - - 0 1 None
+   6K1/8/4R3/5k2/8/8/8/8        None                         1.C already cut                Kf7 ... Kg5
+   8/5K2/4R3/6k1/8/8/8/8        ('C', ('file', 1))           C4 rook behind                 Re8 ... Kh6
+   4R3/5K2/7k/8/8/8/8/8         ('C', ('file', 1))           C5 walk                        Kg8 ... Kg6
+   4R1K1/8/6k1/8/8/8/8/8        ('C', ('file', 1))           C2 push has begun              Rf8 ... Kh6
+   5RK1/8/7k/8/8/8/8/8          (1, -1, 'file')              push: opposition               Kh8 ... Kg6
+   5R1K/8/6k1/8/8/8/8/8         (1, -1, 'file')              push: rook                     Rf7(UNSAFE) ... K

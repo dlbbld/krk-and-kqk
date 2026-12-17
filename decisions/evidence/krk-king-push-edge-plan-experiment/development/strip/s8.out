@@ -1,0 +1,49 @@
+strip8: 141,408 of 175,168 starts mate; longest 33, mean 20.2631; stuck 16, unsafe 0, states 194,952, unsolved states 34,672
+    1.1 mate 1512
+    1.E  21120
+    1.E begun/E2 corner, push begins 40
+    1.E begun/E2 push begun: push: corner 40
+    1.E begun/E2 push begun: push: rook 80
+    1.E begun/E2 start the push 80
+    1.E begun/E3 rook away 1776
+    1.E begun/E5 walk 2056
+    1.E begun/E6 rook down 352
+    1.E begun/E7 rook to the far end 24
+    1.E begun/E7 wait 224
+    E none 16
+    E1 mate 144
+    E2 corner, push begins 64
+    E2 push begun: push: rook 160
+    E2 start the push 400
+    E3 rook away 1432
+    E4 rook closer 1832
+    E5 walk 3160
+    E6 rook down 328
+    E7 rook to the far end 24
+    E7 wait 144
+    adopted 2 already in opposition 1280
+    adopted 2 opposition 8208
+    adopted 3 king off the edge 56420
+    adopted 3 out of the corner 456
+    adopted 3 rook beside Black 1724
+    adopted 3 rook far away 3064
+    adopted 4 walk 7812
+    adopted 5 rook behind 15064
+    adopted 6 line behind 53836
+    mate 616
+    push: corner 416
+    push: opposition 8008
+    push: rook 3040
+  stuck 6K1/4k3/7R/8/8/8/8/8 w - - 0 1 ('E', -1, 1, 'rank')
+  stuck 5R2/7K/8/6k1/8/8/8/8 w - - 0 1 ('E', 1, -1, 'file')
+  stuck 4R3/6K1/8/5k2/8/8/8/8 w - - 0 1 ('E', 1, -1, 'file')
+  stuck 2R5/K7/8/1k6/8/8/8/8 w - - 0 1 ('E', -1, -1, 'file')
+  stuck 3R4/1K6/8/2k5/8/8/8/8 w - - 0 1 ('E', -1, -1, 'file')
+Traceback (most recent call last):
+  File "/private/tmp/claude-506/s/995144866266/scratchpad/edge/strip/longest.py", line 37, in <module>
+    mx = max(L[s] for s in R["starts"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-506/s/995144866266/scratchpad/edge/strip/longest.py", line 37, in <genexpr>
+    mx = max(L[s] for s in R["starts"])
+             ~^^^
+KeyError: (0, 1, 10, None)

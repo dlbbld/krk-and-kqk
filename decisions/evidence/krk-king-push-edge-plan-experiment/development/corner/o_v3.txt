@@ -1,0 +1,14 @@
+v3 (97s): 175,168 of 175,168 starts mate; longest 39, mean 24.9106; stuck 0, unsafe 0, states 187,384, unsolved states 0
+    2 already in opposition 2480
+    2 opposition 11488
+    3 king off the edge 69036
+    3 out of the corner 1104
+    3 rook beside Black 2340
+    3 rook far away 3616
+    4 walk 8452
+    5 rook behind 16712
+    6 line behind 58428
+    mate 2080
+    push: corner 416
+    push: opposition 8192
+    push: rook 3040

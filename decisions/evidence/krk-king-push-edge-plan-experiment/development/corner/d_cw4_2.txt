@@ -1,0 +1,40 @@
+cw4: 171,544 of 175,168 starts mate; longest 31, mean 22.1114; stuck 0, unsafe 0, states 199,128, unsolved states 3,992
+    1.C already cut 4836
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2540
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C2 push has begun 376
+    C2 start the push 1512
+    C3 rook closer 2472
+    C3b rook along 240
+    C4 into the strip 1344
+    C5 rook behind 2512
+    C6 walk 2528
+    C7 wait 32
+    C8 rook away 816
+    mate 2176
+    push: corner 416
+    push: opposition 8008
+    push: rook 3040
+start 8/8/8/8/8/5k2/3R4/4K3 w - - 0 1 None
+   8/8/8/8/8/5k2/3R4/4K3        None                         1.C cut                        Rd4 ... Ke3
+   8/8/8/8/3R4/4k3/8/4K3        ('C', ('rank', -1))          C8 rook away                   Ra4 ... Kd3
+   8/8/8/8/R7/3k4/8/4K3         ('C', ('rank', -1))          C5 rook behind                 Rh4 ... Ke3
+   8/8/8/8/7R/4k3/8/4K3         ('C', ('rank', -1))          C8 rook away                   Ra4 ... Kd3
+start 8/8/7K/2k5/8/8/8/6R1 w - - 0 1 None
+   8/8/7K/2k5/8/8/8/6R1         None                         3 king off the edge            Kg6 ... Kd6
+   8/8/3k2K1/8/8/8/8/6R1        None                         1.C cut                        Rg5 ... Ke7
+   8/4k3/6K1/6R1/8/8/8/8        ('C', ('rank', 1))           C3b rook along                 Ra5 ... Kf8
+   5k2/8/6K1/R7/8/8/8/8         ('C', ('rank', 1))           C5 rook behind                 Rh5 ... Kg8
+   6k1/8/6K1/7R/8/8/8/8         ('C', ('rank', 1))           C8 rook away                   Ra5 ... Kf8
+start 6K1/8/5k2/8/8/7R/8/8 w - - 0 1 None
+   6K1/8/5k2/8/8/7R/8/8         None                         1.C cut                        Rh5 ... Kg6
+   6K1/8/6k1/7R/8/8/8/8         ('C', ('rank', 1))           C8 rook away                   Ra5 ... Kf6
+   6K1/8/5k2/R7/8/8/8/8         ('C', ('rank', 1))           C5 rook behind                 Rh5 ... Kg6

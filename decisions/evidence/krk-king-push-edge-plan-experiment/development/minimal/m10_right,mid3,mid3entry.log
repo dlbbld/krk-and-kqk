@@ -1,0 +1,22 @@
+m10_right,mid3,mid3entry (165s): 175,168 of 175,168 starts mate; longest 35, mean 22.4363; stuck 0, unsafe 0, states 195,728, unsolved states 0
+    1.E edge 21120
+    2 already in opposition 1480
+    2 opposition 8648
+    3 king off the edge 58332
+    3 out of the corner 584
+    3 rook beside Black 2028
+    3 rook far away 3424
+    4 walk 7892
+    5 rook behind 15672
+    6 line behind 54476
+    E1 mate 152
+    E2 push 1032
+    E3 rook beside 2000
+    E4 walk 3456
+    E5 rook behind 824
+    E6 wait 192
+    E7 rook far 496
+    mate 2120
+    push: corner 416
+    push: opposition 8008
+    push: rook 3376

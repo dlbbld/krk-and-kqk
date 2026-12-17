@@ -1,0 +1,27 @@
+m14_nofar (130s): 141,732 of 175,168 starts mate; longest 31, mean 20.4345; stuck 632, unsafe 0, states 199,872, unsolved states 36,620
+    1.E edge 34752
+    2 already in opposition 640
+    2 opposition 7448
+    3 king off the edge 52172
+    3 out of the corner 512
+    3 rook beside Black 1636
+    3 rook far away 3120
+    4 walk 7252
+    5 rook behind 14128
+    6 line behind 51996
+    E none 632
+    E1 mate 168
+    E2 push 1520
+    E3 rook beside 2856
+    E4 walk 5768
+    E5 rook behind 1064
+    E6 wait 192
+    mate 2120
+    push: corner 416
+    push: opposition 8008
+    push: rook 3472
+  stuck 5k1K/6R1/8/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 7K/5k2/6R1/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 8/5k1K/6R1/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 8/7K/5k2/6R1/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 5R1K/8/6k1/8/8/8/8/8 w - - 0 1 ('E', (1, -1, 'file'))

@@ -1,0 +1,11 @@
+[Event "corner_final longest 32"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/8/8/8/3k4/8/1R6/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Ka2 { 1.3 out of the corner } 1... Kc3 2. Rf2 { 1.3 rook beside Black } 2... Kd4 3. Kb2 { 1.3 king off the edge } 3... Ke3 4. Rf1 { 1.6 line behind } 4... Ke4 5. Ra1 { 1.5 rook behind } 5... Kd4 6. Kb3 { 1.4 walk } 6... Kd5 7. Kb4 { 1.4 walk } 7... Kd4 8. Ra3 { 1.2 start the push (1, 1, 'rank') } 8... Kd5 9. Kb5 { 2.3 opposition (1, 1, 'rank') } 9... Kd4 10. Rb3 { 2.4/2.5 rook (1, 1, 'rank') } 10... Ke4 11. Kc4 { 2.3 opposition (1, 1, 'rank') } 11... Ke5 12. Kc5 { 2.3 opposition (1, 1, 'rank') } 12... Ke4 13. Ra3 { 2.4/2.5 rook (1, 1, 'rank') } 13... Kf4 14. Kd4 { 2.3 opposition (1, 1, 'rank') } 14... Kf5 15. Kd5 { 2.3 opposition (1, 1, 'rank') } 15... Kf4 16. Rb3 { 2.4/2.5 rook (1, 1, 'rank') } 16... Kg4 17. Ke4 { 2.3 opposition (1, 1, 'rank') } 17... Kg5 18. Ke5 { 2.3 opposition (1, 1, 'rank') } 18... Kg4 19. Ra3 { 2.4/2.5 rook (1, 1, 'rank') } 19... Kg5 20. Ra4 { 2.4/2.5 rook (1, 1, 'rank') } 20... Kg6 21. Ke6 { 2.3 opposition (1, 1, 'rank') } 21... Kg5 22. Rb4 { 2.4/2.5 rook (1, 1, 'rank') } 22... Kg6 23. Rb5 { 2.4/2.5 rook (1, 1, 'rank') } 23... Kg7 24. Ke7 { 2.3 opposition (1, 1, 'rank') } 24... Kg6 25. Ra5 { 2.4/2.5 rook (1, 1, 'rank') } 25... Kg7 26. Ra6 { 2.4/2.5 rook (1, 1, 'rank') } 26... Kg8 27. Ke8 { 2.3 opposition (1, 1, 'rank') } 27... Kg7 28. Rb6 { 2.4/2.5 rook (1, 1, 'rank') } 28... Kg8 29. Rb7 { 2.4/2.5 rook (1, 1, 'rank') } 29... Kh8 30. Kf7 { 2.2 corner (1, 1, 'rank') } 30... Kh7 31. Rb6 { 2.4/2.5 rook (1, 1, 'rank') } 31... Kh8 32. Rh6# { mate (1, 1, 'rank') } 1-0

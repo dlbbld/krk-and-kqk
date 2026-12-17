@@ -1,0 +1,25 @@
+cw6: 175,168 of 175,168 starts mate; longest 32, mean 22.0188; stuck 0, unsafe 0, states 199,336, unsolved states 0
+    1.C already cut 4836
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2540
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C2 push has begun 352
+    C2 start the push 1504
+    C3 rook closer 2512
+    C3b rook along 240
+    C4 into the strip 1344
+    C5 rook behind 912
+    C6 walk 4328
+    C7 wait 32
+    C8 rook away 808
+    mate 2184
+    push: corner 416
+    push: opposition 8008
+    push: rook 3040

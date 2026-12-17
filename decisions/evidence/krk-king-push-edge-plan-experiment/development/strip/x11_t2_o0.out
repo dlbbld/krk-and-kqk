@@ -1,0 +1,65 @@
+x11: 107,040 of 175,168 starts mate; longest 29, mean 17.3652; stuck 96, unsafe 48, states 199,064, unsolved states 69,968
+    1.1 mate 1512
+    1.E  17360
+    1.E begun/E2 corner 80
+    1.E begun/E2 push begun 80
+    1.E begun/E2 start the push 80
+    1.E begun/E4 guard the strip 440
+    1.E begun/E5 rook away 840
+    1.E begun/E6 king to the walking file 600
+    1.E begun/E7 walk 1152
+    1.E begun/E8 rook down 360
+    1.E begun/E9 wait 216
+    1.E begun/E9 wait (far) 24
+    2.0 turn the push 312
+    E1 mate 88
+    E2 corner 40
+    E2 push begun: push: rook 80
+    E2 start the push 80
+    E3 rook closer 3184
+    E4 guard the strip 1104
+    E5 rook away 680
+    E5 rook away (far) 128
+    E6 king to the walking file 1720
+    E7 walk 1832
+    E8 rook down 280
+    E9 wait 288
+    E9 wait (far) 24
+    adopted 1.2 already in opposition 1024
+    adopted 1.2 opposition 9120
+    adopted 1.3 king off the edge 57628
+    adopted 1.3 out of the corner 440
+    adopted 1.3 rook beside Black 1572
+    adopted 1.3 rook far away 3096
+    adopted 1.4 walk 8164
+    adopted 1.5 rook behind 15584
+    adopted 1.6 line behind 55796
+    mate 592
+    push: corner 440
+    push: opposition 8480
+    push: rook 4544
+  stuck 5R2/5K2/8/8/8/8/8/6k1 w - - 0 1 (1, -1, 'file')
+  stuck 5R2/5K2/8/8/8/6k1/8/8 w - - 0 1 (1, -1, 'file')
+  stuck 8/4RK2/8/8/8/8/8/6k1 w - - 0 1 (1, -1, 'file')
+  stuck 8/4RK2/8/8/8/8/6k1/8 w - - 0 1 (1, -1, 'file')
+  stuck 8/4RK2/8/8/8/6k1/8/8 w - - 0 1 (1, -1, 'file')
+unsafe:
+Counter({'push: rook': 24, 'push: opposition': 24})
+  8/7k/6R1/5K2/8/8/8/8 w - - 0 1 (1, -1, 'file') [push: rook] [('f5', 'g7')]
+  6R1/7k/8/5K2/8/8/8/8 w - - 0 1 (1, -1, 'file') [push: rook] [('f5', 'g7')]
+  6R1/8/8/8/8/6K1/8/7k w - - 0 1 (1, -1, 'file') [push: opposition] [('h3', 'g8')]
+  8/6R1/8/8/8/6K1/8/7k w - - 0 1 (1, -1, 'file') [push: opposition] [('h3', 'g7')]
+  7k/6R1/5K2/8/8/8/8/8 w - - 0 1 (1, -1, 'file') [push: rook] [('f6', 'g8')]
+  8/8/6R1/8/8/6K1/8/7k w - - 0 1 (1, -1, 'file') [push: opposition] [('h3', 'g6')]
+stuck: Counter({'push: rook': 96})
+  5R2/5K2/8/8/8/8/8/6k1 w - - 0 1 (1, -1, 'file') [push: rook]
+  5R2/5K2/8/8/8/6k1/8/8 w - - 0 1 (1, -1, 'file') [push: rook]
+  8/4RK2/8/8/8/8/8/6k1 w - - 0 1 (1, -1, 'file') [push: rook]
+  8/4RK2/8/8/8/8/6k1/8 w - - 0 1 (1, -1, 'file') [push: rook]
+  8/4RK2/8/8/8/6k1/8/8 w - - 0 1 (1, -1, 'file') [push: rook]
+  5R2/5K2/8/8/8/8/6k1/8 w - - 0 1 (1, -1, 'file') [push: rook]
+unsolved (not stuck/unsafe): 69824 [('adopted 1.3 king off the edge', 44964), ('adopted 1.6 line behind', 15816), ('adopted 1.3 rook far away', 2980), ('adopted 1.5 rook behind', 2192), ('adopted 1.3 rook beside Black', 1252), ('push: rook', 1152), ('adopted 1.2 opposition', 496), ('push: opposition', 400), ('adopted 1.3 out of the corner', 348), ('2.0 turn the push', 144), ('adopted 1.4 walk', 80)]
+unsolved reaching bad: 69544  pure cycling: 280
+cycle:
+   8/8/8/8/8/6K1/7R/6k1 w - - 0 1 (-1, -1, 'rank') [push: rook]
+   8/8/8/8/8/6K1/6R1/7k w - - 0 1 (-1, -1, 'rank') [push: rook]

@@ -1,0 +1,33 @@
+ed (133s): 173,736 of 175,168 starts mate; longest 32, mean 21.8319; stuck 0, unsafe 0, states 198,296, unsolved states 2,104
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55820
+    3 out of the corner 256
+    3 rook beside Black 1436
+    3 rook far away 2884
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    E2 push has begun, push: rook 160
+    E2 start the push 600
+    E3 rook beside 2096
+    E4 rook behind 1160
+    E4 rook level 512
+    E5 walk 5664
+    E6 wait 304
+    E6 wait far 200
+    E6 wait level 56
+    enter E2 push has begun, push: corner 40
+    enter E2 push has begun, push: rook 560
+    enter E2 start the push 800
+    enter E3 rook beside 18656
+    enter E4 rook behind 1000
+    enter E4 rook level 516
+    enter E5 walk 2616
+    enter E6 wait 144
+    enter E6 wait far 24
+    enter E6 wait level 16
+    mate 2232
+    push: corner 416
+    push: opposition 8008
+    push: rook 3232

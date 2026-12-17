@@ -1,0 +1,28 @@
+m2n1strip (72s): 81,648 of 175,168 starts mate; longest 34, mean 18.1495; stuck 360, unsafe 0, states 194,176, unsolved states 95,464
+    1.E edge 13168
+    2 already in opposition 2480
+    2 opposition 11488
+    3 king off the edge 59468
+    3 out of the corner 584
+    3 rook beside Black 2180
+    3 rook far away 3496
+    4 walk 7972
+    5 rook behind 16312
+    6 line behind 56508
+    E corner 160
+    E mate 176
+    E none 360
+    E opposition 1968
+    E rook behind 576
+    E rook beside 1256
+    E wait 104
+    E walk 1832
+    mate 2080
+    push: corner 416
+    push: opposition 8192
+    push: rook 3400
+  stuck 7K/5k2/6R1/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 3k3K/4R3/8/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 7K/3k4/4R3/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 4k2K/3R4/8/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))
+  stuck 7K/4k3/3R4/8/8/8/8/8 w - - 0 1 ('E', (-1, 1, 'rank'))

@@ -1,0 +1,1 @@
+BEHIND_PHYSICAL=False: 175168 33 21.449625502374865 stuck 0 unsafe 0 unsolved 0

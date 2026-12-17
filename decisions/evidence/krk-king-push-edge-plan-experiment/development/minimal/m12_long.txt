@@ -1,0 +1,126 @@
+m12: 175,168 of 175,168 starts mate; longest 33, mean 21.6464; stuck 0, unsafe 0, states 199,880, unsolved states 0
+    1.E edge 28920
+    2 already in opposition 960
+    2 opposition 8008
+    3 king off the edge 54716
+    3 out of the corner 552
+    3 rook beside Black 1868
+    3 rook far away 3312
+    4 walk 7412
+    5 rook behind 15272
+    6 line behind 52636
+    E1 mate 168
+    E2 push 1520
+    E3 rook beside 2864
+    E4 walk 5776
+    E5 rook behind 1064
+    E6 wait 192
+    E7 rook far 632
+    mate 2120
+    push: corner 416
+    push: opposition 8008
+    push: rook 3464
+starts with longest 20
+[(1, 1512), (2, 1372), (3, 496), (4, 944), (5, 1760), (6, 2228), (7, 2008), (8, 2184), (9, 2848), (10, 2448), (11, 2048), (12, 3864), (13, 3272), (14, 3384), (15, 5776), (16, 5116), (17, 4660), (18, 8336), (19, 7588), (20, 5932), (21, 7224), (22, 8300), (23, 7500), (24, 7356), (25, 9388), (26, 7112), (27, 7976), (28, 10488), (29, 17836), (30, 21096), (31, 2792), (32, 304), (33, 20)]
+8/8/8/8/8/2k5/3R4/K7 w - - 0 1
+   1 Rf2    3 rook beside Black          None                         Kb3
+   2 Kb1    3 out of the corner          None                         Kc3
+   3 Rf8    3 rook far away              None                         Kd4
+   4 Kc2    3 king off the edge          None                         Ke5
+   5 Rb8    6 line behind                None                         Kd5
+   6 Rb1    5 rook behind                None                         Kd4
+   7 Kd2    2 opposition                 (1, 1, 'file')               Kc4
+   8 Rb2    push: rook                   (1, 1, 'file')               Kc5
+   9 Kc3    push: opposition             (1, 1, 'file')               Kd5
+  10 Kd3    push: opposition             (1, 1, 'file')               Kc5
+  11 Rb1    push: rook                   (1, 1, 'file')               Kc6
+  12 Kc4    push: opposition             (1, 1, 'file')               Kd6
+  13 Kd4    push: opposition             (1, 1, 'file')               Kc6
+  14 Rb2    push: rook                   (1, 1, 'file')               Kc7
+  15 Kc5    push: opposition             (1, 1, 'file')               Kd7
+  16 Kd5    push: opposition             (1, 1, 'file')               Kc7
+  17 Rb1    push: rook                   (1, 1, 'file')               Kd7
+  18 Rc1    push: rook                   (1, 1, 'file')               Ke7
+  19 Ke5    push: opposition             (1, 1, 'file')               Kd7
+  20 Rc2    push: rook                   (1, 1, 'file')               Ke7
+  21 Rd2    push: rook                   (1, 1, 'file')               Kf7
+  22 Kf5    push: opposition             (1, 1, 'file')               Ke7
+  23 Rd1    push: rook                   (1, 1, 'file')               Kf7
+  24 Re1    push: rook                   (1, 1, 'file')               Kg7
+  25 Kg5    push: opposition             (1, 1, 'file')               Kf7
+  26 Re2    push: rook                   (1, 1, 'file')               Kg7
+  27 Rf2    push: rook                   (1, 1, 'file')               Kh7
+  28 Kh5    push: opposition             (1, 1, 'file')               Kg7
+  29 Rf1    push: rook                   (1, 1, 'file')               Kh7
+  30 Rg1    push: rook                   (1, 1, 'file')               Kh8
+  31 Kg6    push: corner                 (1, 1, 'file')               Kg8
+  32 Rf1    push: rook                   (1, 1, 'file')               Kh8
+  33 Rf8#   mate                         (1, 1, 'file')               
+8/8/8/8/1R6/2k5/8/K7 w - - 0 1
+   1 Rb6    3 rook beside Black          None                         Kc2
+   2 Ka2    3 out of the corner          None                         Kc3
+   3 Rh6    3 rook far away              None                         Kd4
+   4 Kb3    3 king off the edge          None                         Ke5
+   5 Ra6    6 line behind                None                         Kd5
+   6 Ra2    5 rook behind                None                         Kd4
+   7 Kb4    2 opposition                 (1, 1, 'rank')               Kd3
+   8 Rb2    push: rook                   (1, 1, 'rank')               Kd4
+   9 Rb3    push: rook                   (1, 1, 'rank')               Kd5
+  10 Kb5    push: opposition             (1, 1, 'rank')               Kd4
+  11 Ra3    push: rook                   (1, 1, 'rank')               Kd5
+  12 Ra4    push: rook                   (1, 1, 'rank')               Kd6
+  13 Kb6    push: opposition             (1, 1, 'rank')               Kd5
+  14 Rb4    push: rook                   (1, 1, 'rank')               Kd6
+  15 Rb5    push: rook                   (1, 1, 'rank')               Kd7
+  16 Kb7    push: opposition             (1, 1, 'rank')               Kd6
+  17 Ra5    push: rook                   (1, 1, 'rank')               Kd7
+  18 Ra6    push: rook                   (1, 1, 'rank')               Kd8
+  19 Kb8    push: opposition             (1, 1, 'rank')               Kd7
+  20 Rb6    push: rook                   (1, 1, 'rank')               Ke7
+  21 Kc7    push: opposition             (1, 1, 'rank')               Ke8
+  22 Kc8    push: opposition             (1, 1, 'rank')               Ke7
+  23 Ra6    push: rook                   (1, 1, 'rank')               Kf7
+  24 Kd7    push: opposition             (1, 1, 'rank')               Kf8
+  25 Kd8    push: opposition             (1, 1, 'rank')               Kf7
+  26 Rb6    push: rook                   (1, 1, 'rank')               Kg7
+  27 Ke7    push: opposition             (1, 1, 'rank')               Kg8
+  28 Ke8    push: opposition             (1, 1, 'rank')               Kg7
+  29 Ra6    push: rook                   (1, 1, 'rank')               Kg8
+  30 Ra7    push: rook                   (1, 1, 'rank')               Kh8
+  31 Kf7    push: corner                 (1, 1, 'rank')               Kh7
+  32 Ra6    push: rook                   (1, 1, 'rank')               Kh8
+  33 Rh6#   mate                         (1, 1, 'rank')               
+8/8/8/8/3R4/8/8/K1k5 w - - 0 1
+   1 Ka2    3 out of the corner          None                         Kc2
+   2 Rd8    3 rook far away              None                         Kc3
+   3 Rh8    3 rook far away              None                         Kd4
+   4 Kb3    3 king off the edge          None                         Ke5
+   5 Ra8    6 line behind                None                         Kd5
+   6 Ra2    5 rook behind                None                         Kd4
+   7 Kb4    2 opposition                 (1, 1, 'rank')               Kd3
+   8 Rb2    push: rook                   (1, 1, 'rank')               Kd4
+   9 Rb3    push: rook                   (1, 1, 'rank')               Kd5
+  10 Kb5    push: opposition             (1, 1, 'rank')               Kd4
+  11 Ra3    push: rook                   (1, 1, 'rank')               Kd5
+  12 Ra4    push: rook                   (1, 1, 'rank')               Kd6
+  13 Kb6    push: opposition             (1, 1, 'rank')               Kd5
+  14 Rb4    push: rook                   (1, 1, 'rank')               Kd6
+  15 Rb5    push: rook                   (1, 1, 'rank')               Kd7
+  16 Kb7    push: opposition             (1, 1, 'rank')               Kd6
+  17 Ra5    push: rook                   (1, 1, 'rank')               Kd7
+  18 Ra6    push: rook                   (1, 1, 'rank')               Kd8
+  19 Kb8    push: opposition             (1, 1, 'rank')               Kd7
+  20 Rb6    push: rook                   (1, 1, 'rank')               Ke7
+  21 Kc7    push: opposition             (1, 1, 'rank')               Ke8
+  22 Kc8    push: opposition             (1, 1, 'rank')               Ke7
+  23 Ra6    push: rook                   (1, 1, 'rank')               Kf7
+  24 Kd7    push: opposition             (1, 1, 'rank')               Kf8
+  25 Kd8    push: opposition             (1, 1, 'rank')               Kf7
+  26 Rb6    push: rook                   (1, 1, 'rank')               Kg7
+  27 Ke7    push: opposition             (1, 1, 'rank')               Kg8
+  28 Ke8    push: opposition             (1, 1, 'rank')               Kg7
+  29 Ra6    push: rook                   (1, 1, 'rank')               Kg8
+  30 Ra7    push: rook                   (1, 1, 'rank')               Kh8
+  31 Kf7    push: corner                 (1, 1, 'rank')               Kh7
+  32 Ra6    push: rook                   (1, 1, 'rank')               Kh8
+  33 Rh6#   mate                         (1, 1, 'rank')               

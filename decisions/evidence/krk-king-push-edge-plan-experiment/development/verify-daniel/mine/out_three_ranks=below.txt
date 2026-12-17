@@ -1,0 +1,3 @@
+three_ranks=below: 175,168 of 175,168 starts mate; longest 35, mean 22.9246; stuck 0, unsafe 0, states 193,560, unsolved states 0
+mean exact 22.9246437705517
+replay ok ; my length for its start: 35

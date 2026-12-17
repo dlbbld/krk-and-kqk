@@ -1,0 +1,44 @@
+x9: 175,168 of 175,168 starts mate; longest 33, mean 21.8595; stuck 0, unsafe 0, states 196,680, unsolved states 0
+    1.1 mate 1512
+    1.E  17360
+    1.E begun/E2 corner 80
+    1.E begun/E2 push begun 80
+    1.E begun/E2 start the push 80
+    1.E begun/E3 rook away 840
+    1.E begun/E5 king to the middle 440
+    1.E begun/E5 king to the walking line 600
+    1.E begun/E6 walk 1152
+    1.E begun/E7 rook down 360
+    1.E begun/E8 wait 216
+    1.E begun/E8 wait far 24
+    E1 mate 88
+    E2 corner 40
+    E2 push begun: push: rook 80
+    E2 start the push 80
+    E3 rook away 680
+    E3 rook away far 128
+    E4 rook closer 3184
+    E5 king to the middle 1104
+    E5 king to the walking line 1720
+    E6 walk 1832
+    E7 rook down 280
+    E8 wait 288
+    E8 wait far 24
+    adopted 2 already in opposition 1024
+    adopted 2 opposition 9120
+    adopted 3 king off the edge 57628
+    adopted 3 out of the corner 440
+    adopted 3 rook beside Black 1572
+    adopted 3 rook far away 3096
+    adopted 4 walk 8164
+    adopted 5 rook behind 15584
+    adopted 6 line behind 55796
+    mate 568
+    push: corner 416
+    push: opposition 8008
+    push: rook 2992
+unsafe:
+Counter()
+stuck: Counter()
+unsolved (not stuck/unsafe): 0 []
+unsolved reaching bad: 0  pure cycling: 0

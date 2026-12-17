@@ -1,0 +1,43 @@
+cw5: 174,792 of 175,168 starts mate; longest 32, mean 22.0607; stuck 16, unsafe 0, states 199,336, unsolved states 416
+    1.C already cut 4828
+    1.C cut 20872
+    2 already in opposition 1024
+    2 opposition 9120
+    3 king off the edge 55004
+    3 out of the corner 256
+    3 rook beside Black 1260
+    3 rook far away 2548
+    4 walk 8164
+    5 rook behind 15360
+    6 line behind 55220
+    C none 16
+    C2 push has begun 352
+    C2 start the push 1504
+    C3 rook closer 2512
+    C3b rook along 240
+    C4 into the strip 1344
+    C5 rook behind 912
+    C6 walk 4328
+    C7 wait 32
+    C8 rook away 792
+    mate 2184
+    push: corner 416
+    push: opposition 8008
+    push: rook 3040
+  stuck 6K1/8/6k1/7R/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 5K2/8/5k2/7R/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 2K5/8/2k5/R7/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 1K6/8/1k6/R7/8/8/8/8 w - - 0 1 ('C', ('rank', 1))
+  stuck 4R3/5k1K/8/8/8/8/8/8 w - - 0 1 ('C', ('file', 1))
+start 8/8/5R2/8/8/3k4/8/5K2 w - - 0 1 None
+   8/8/5R2/8/8/3k4/8/5K2        None                         1.C cut                        Rf4 ... Ke3
+   8/8/8/8/5R2/4k3/8/5K2        ('C', ('rank', -1))          C5 rook behind                 Rh4 ... Kf3
+   8/8/8/8/7R/5k2/8/5K2         ('C', ('rank', -1))          C none                         STUCK ... K
+start 1K6/8/3k4/8/1R6/8/8/8 w - - 0 1 None
+   1K6/8/3k4/8/1R6/8/8/8        None                         1.C cut                        Rb5 ... Kc6
+   1K6/8/2k5/1R6/8/8/8/8        ('C', ('rank', 1))           C5 rook behind                 Ra5 ... Kb6
+   1K6/8/1k6/R7/8/8/8/8         ('C', ('rank', 1))           C none                         STUCK ... K
+start 8/8/8/8/R7/2k5/8/2K5 w - - 0 1 None
+   8/8/8/8/R7/2k5/8/2K5         None                         3 rook far away                Ra8 ... Kd3
+   R7/8/8/8/8/3k4/8/2K5         None                         1.C cut                        Ra4 ... Kc3
+   8/8/8/8/R7/2k5/8/2K5         ('C', ('rank', -1))          C none                         STUCK ... K
