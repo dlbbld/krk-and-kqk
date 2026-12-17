@@ -1,0 +1,23 @@
+[Event "EXPERIMENT strip: longest permitted game, 33 White moves"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "strip variant"]
+[Black "longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/2k5/3R4/K7 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf2 { adopted 1.3 rook beside Black } 1... Kb3 2. Kb1 { adopted 1.3 out of the corner } 2... Kc3 3. Rf8 { adopted 1.3 rook far away } 3... Kd4 4. Kc2 { adopted 1.3 king off the edge } 4... Ke5 5. Rb8 { adopted 1.6 line behind } 5... Kd5 6. Rb1 { adopted 1.5 rook behind } 6... Kd4 7. Kd2 { adopted 1.2 opposition } 7... Kc4 8. Rb2 { push: rook } 8... Kc5 9. Kc3 { push: opposition } 9... Kd5 10. Kd3 { push: opposition } 10... Kc5 11. Rb1 { push: rook } 11... Kc6 12. Kc4 { push: opposition } 12... Kd6 13. Kd4 { push: opposition } 13... Kc6 14. Rb2 { push: rook } 14... Kc7 15. Kc5 { push: opposition } 15... Kd7 16. Kd5 { push: opposition } 16... Kc7 17. Rb1 { push: rook } 17... Kd7 18. Rc1 { push: rook } 18... Ke7 19. Ke5 { push: opposition } 19... Kd7 20. Rc2 { push: rook } 20... Ke7 21. Rd2 { push: rook } 21... Kf7 22. Kf5 { push: opposition } 22... Ke7 23. Rd1 { push: rook } 23... Kf7 24. Re1 { push: rook } 24... Kg7 25. Kg5 { push: opposition } 25... Kf7 26. Re2 { push: rook } 26... Kg7 27. Rf2 { push: rook } 27... Kh7 28. Kh5 { push: opposition } 28... Kg7 29. Rf1 { push: rook } 29... Kh7 30. Rg1 { push: rook } 30... Kh8 31. Kg6 { push: corner } 31... Kg8 32. Rf1 { push: rook } 32... Kh8 33. Rf8# { mate } 1-0
+
+[Event "EXPERIMENT strip: longest permitted game, 32 White moves"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "strip variant"]
+[Black "longest defence"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/2k5/K2R4 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf1 { adopted 1.3 rook beside Black } 1... Kc3 2. Ka2 { adopted 1.3 out of the corner } 2... Kd4 3. Kb3 { adopted 1.3 king off the edge } 3... Ke5 4. Rf2 { adopted 1.6 line behind } 4... Kd5 5. Ra2 { adopted 1.5 rook behind } 5... Kd4 6. Kb4 { adopted 1.2 opposition } 6... Kd3 7. Rb2 { push: rook } 7... Kd4 8. Rb3 { push: rook } 8... Kd5 9. Kb5 { push: opposition } 9... Kd4 10. Ra3 { push: rook } 10... Kd5 11. Ra4 { push: rook } 11... Kd6 12. Kb6 { push: opposition } 12... Kd5 13. Rb4 { push: rook } 13... Kd6 14. Rb5 { push: rook } 14... Kd7 15. Kb7 { push: opposition } 15... Kd6 16. Ra5 { push: rook } 16... Kd7 17. Ra6 { push: rook } 17... Kd8 18. Kb8 { push: opposition } 18... Kd7 19. Rb6 { push: rook } 19... Ke7 20. Kc7 { push: opposition } 20... Ke8 21. Kc8 { push: opposition } 21... Ke7 22. Ra6 { push: rook } 22... Kf7 23. Kd7 { push: opposition } 23... Kf8 24. Kd8 { push: opposition } 24... Kf7 25. Rb6 { push: rook } 25... Kg7 26. Ke7 { push: opposition } 26... Kg8 27. Ke8 { push: opposition } 27... Kg7 28. Ra6 { push: rook } 28... Kg8 29. Ra7 { push: rook } 29... Kh8 30. Kf7 { push: corner } 30... Kh7 31. Ra6 { push: rook } 31... Kh8 32. Rh6# { mate } 1-0
