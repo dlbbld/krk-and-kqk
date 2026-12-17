@@ -40,9 +40,39 @@ The figures concern the five starting positions below. Maximizing
 perfect-play DTM and maximizing the random player's expected wait are
 different questions.
 
+[Checkmate positions](#reachable-checkmate-positions) ·
 [Exact bounds and counts](evidence/random-measure.txt) ·
 [Calculation](#the-calculation) · [Reproduction](#reproduce-the-results) ·
 [Independent verification](#independent-verification)
+
+## Reachable checkmate positions
+
+How many different final boards can occur from each [starting position](#play-from-the-five-positions)?
+Count a checkmate once, however many move sequences lead to it. A board
+qualifies if at least one sequence follows the study's rules throughout.
+The final boards can have very different probabilities.
+
+| Run | Distinct checkmate positions | Checkmate classes up to rotation and reflection |
+| --- | ---: | ---: |
+| KRRK, captures allowed | 48,944 | 6,118 |
+| KRRK-safe, keep both rooks | 48,728 | 6,091 |
+| KQK | 364 | 46 |
+| KRK | 88 | 11 |
+| KBBK, opposite colours | 568 | 71 |
+| KBNK | 40 | 10 |
+
+Both two-rook runs reach the same 48,728 mates with both rooks still on
+the board. Allowing a capture adds **216** one-rook mates (27 classes).
+Black can leave White many different KRK starting positions by taking a
+rook. From the single KRK start chosen for this study, only **88** of
+those 216 mates are reachable.
+
+The first count distinguishes different squares on the board. Swapping
+two identical pieces leaves the position unchanged. The checker traverses
+the game from the specified start twice, once on the full board and once
+grouping rotations and reflections. In KBNK the bishop starts on g5 and
+stays on that square colour. Only four orientations of each reachable
+mate class occur.
 
 ## Play from the five positions
 
@@ -205,6 +235,28 @@ The KRRK reachable counts include the one-rook continuations. Of its
 396,190 White classes, 21,717 have one rook. In KRRK-safe every reachable
 White class still has both rooks.
 
+### Checkmates by material
+
+For comparison, remove the restriction to a particular start. A **static
+checkmate** is a placement with Black in check and no legal reply. Some
+such placements have no possible last move in the endgame. The last
+column keeps only boards that White can reach in one legal move from
+some position with the same material. Both columns count distinct boards
+in all orientations, including both bishop colours in KBNK.
+
+| Material at mate | Static checkmates | Checkmates with a legal last move |
+| --- | ---: | ---: |
+| KRRK | 72,392 | 58,040 |
+| KQK | 364 | 364 |
+| KRK | 216 | 216 |
+| KBBK, opposite colours | 1,552 | 1,488 |
+| KBNK | 464 | 456 |
+
+For the [counts from the five starts](#reachable-checkmate-positions),
+the checker follows all eligible White moves and all tied longest Black
+replies. It counts each visited Black position at DTM zero once.
+[Full checkmate counts](evidence/random-measure-mates.txt)
+
 ### Why mate occurs with probability one
 
 Let $T$ count White moves to mate. For the original rule, take $D$ to be
@@ -365,6 +417,18 @@ python3 tools/checks/random_measure.py KRRK
 python3 tools/checks/random_measure.py KRRK-safe
 ```
 
+To count checkmates without running the score search, use
+
+```sh
+python3 tools/checks/random_measure.py --mates
+```
+
+The same optional endgame names work with `--mates`. Compare the output
+with [the checkmate record](evidence/random-measure-mates.txt). Each run
+prints symmetry classes first and distinct boards second. In both KRRK
+runs the one-rook table is available for comparison. KRRK-safe reaches
+none of its positions.
+
 Allow several minutes for the four-piece runs. The default is six OpenMP
 threads. Set `OMP_NUM_THREADS` to choose a different count. The score
 search uses 1,099 updates for each three-piece game, 4,749 for KBNK,
@@ -401,6 +465,16 @@ matched their Git blobs byte for byte. SHA-256 hashes of the LF bytes are
 6d40208607687daa167be05f5b8124eb05296f16587788fdc84290a5620a1012  tools/checks/random_measure.py
 ```
 
+The checkmate counts on 17 December 2026 used the checker at
+[commit `b01cd0d4`](https://github.com/dlbbld/krk-and-kqk/commit/b01cd0d42176140aca41d8b06c4a6f0b83b7e541)
+under Ubuntu on WSL with the same compiler and Python versions. The
+SHA-256 hashes of the LF bytes matched the committed sources.
+
+```text
+53e7107f783f6f6b3acea2c74b2f1efd38fb18adb29c10f169e127b284294380  tools/checks/random_measure.cpp
+becda520654f7dddda0dd00e850ef11757d5e621f325c2274809249bcdae77cc  tools/checks/random_measure.py
+```
+
 ## Independent verification
 
 A second check reached the same six means without the study's C++ or
@@ -410,8 +484,8 @@ Python files. It was written from this document alone. Its
 repository.
 
 **The same chain.** A separate program builds the five tablebases and the
-sampling graph from the move rules. It reproduces every count in the
-tables above and in the [study's output](evidence/random-measure.txt):
+sampling graph from the move rules. It reproduces the following counts in the
+[original study output](evidence/random-measure.txt):
 legal and won starts, maximum DTM, starts at the maximum, eligible first
 moves, reachable White and Black classes, single-rook classes, both edge
 counts and the start labels. The edge counts are the number of eligible
