@@ -162,7 +162,9 @@ struct Table {
     int first_start = 0;
     vector<int> weights;
 
-    explicit Table(const Study& study) {
+    const bool fold_symmetries;
+
+    explicit Table(const Study& study, bool fold = true) : fold_symmetries(fold) {
         // A KRRK capture changes the material. Include the complete KRK
         // graph first, so a capture points to its actual White position.
         vector<int> rook_index;
@@ -209,7 +211,7 @@ struct Table {
             if (study.name == "KBBK" && (file(s) + rank_of(s)) % 2 == (file(n) + rank_of(n)) % 2)
                 continue;
             int rep = id;
-            for (int m = 1; m < 8; ++m) {
+            for (int m = 1; fold_symmetries && m < 8; ++m) {
                 rep = min(rep, label({transform(k, m), transform(s, m),
                                       transform(n, m), transform(d, m)}));
             }
@@ -303,10 +305,8 @@ struct Table {
              << white.offset[start+1] - white.offset[start] << '\n';
     }
 
-    // Keep winning White moves and longest Black defences. Traverse from
-    // the specified start, then number the retained rows in label order.
-    void restrict_to_play() {
-        vector<int> w(white.size(), -1), b(black.size(), -1);
+    // Keep winning White moves and longest Black defences from this start.
+    void mark_reachable(vector<int>& w, vector<int>& b) const {
         vector<int> queue{start};
         w[start] = 0;
         for (size_t i = 0; i < queue.size(); ++i) {
@@ -324,6 +324,48 @@ struct Table {
                 }
             }
         }
+    }
+
+    void count_mates() const {
+        vector<int> w(white.size(), -1), b(black.size(), -1);
+        mark_reachable(w, b);
+        cout << "Reachable White / Black " << count(w.begin(), w.end(), 0)
+             << " / " << count(b.begin(), b.end(), 0) << '\n';
+        // A static mate diagram need not admit a legal last move. Mark
+        // targets of all legal White moves separately from this start.
+        vector<bool> has_previous(black.size());
+        for (int t : white.child) has_previous[t] = true;
+        struct Counts {
+            int diagrams = 0, possible = 0, reached = 0;
+
+            void print() const {
+                cout << "Checkmates (static / after a legal White move / reachable) "
+                     << diagrams << " / " << possible << " / " << reached << endl;
+            }
+        };
+        Counts initial, after_capture;
+        for (int t = 0; t < black.size(); ++t) {
+            if (black_dtm[t] != 0) continue;
+            Counts& mates = black.labels[t] >= single_rook_tag ? after_capture : initial;
+            ++mates.diagrams;
+            if (has_previous[t]) ++mates.possible;
+            if (b[t] == 0) {
+                assert(has_previous[t]);
+                ++mates.reached;
+            }
+        }
+        if (first_start) cout << "Two rooks: ";
+        initial.print();
+        if (first_start) {
+            cout << "One rook: ";
+            after_capture.print();
+            cout << "Total reachable checkmates " << initial.reached + after_capture.reached << endl;
+        }
+    }
+
+    void restrict_to_play() {
+        vector<int> w(white.size(), -1), b(black.size(), -1);
+        mark_reachable(w, b);
         int count = 0;
         for (int& index : w) if (index == 0) index = count++;
         count = 0;
@@ -435,7 +477,7 @@ void write_witness(const Table& table, int iterations, ostream& out) {
 
 int main(int argc, char** argv) {
     static_assert(sizeof(int) == 4 && sizeof(Value) == 32);
-    if (argc != 3) throw runtime_error("Usage: random-measure KQK|KRK|KBNK|KBBK|KRRK|KRRK-safe output.bin");
+    if (argc != 3) throw runtime_error("Usage: random-measure KQK|KRK|KBNK|KBBK|KRRK|KRRK-safe output.bin|--mates");
     // Square numbers start at a1 = 0. The slider is the queen, rook or bishop.
     const Study studies[] = {
         {"KQK", {0, 9, absent, 37}, 1099},
@@ -447,6 +489,14 @@ int main(int argc, char** argv) {
     };
     for (const auto& study : studies) {
         if (study.name != argv[1]) continue;
+        if (string(argv[2]) == "--mates") {
+            // A single start need not reach every orientation of a class.
+            for (bool fold : {true, false}) {
+                cout << study.name << (fold ? " symmetry classes" : " distinct boards") << endl;
+                Table(study, fold).count_mates();
+            }
+            return 0;
+        }
         cout << study.name << ", witness updates " << study.iterations << endl;
         Table table(study);
         table.restrict_to_play();

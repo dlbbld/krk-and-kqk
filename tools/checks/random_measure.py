@@ -98,6 +98,8 @@ def main():
     games = ("KQK", "KRK", "KBNK", "KBBK", "KRRK", "KRRK-safe")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", nargs="?", choices=games)
+    parser.add_argument("--mates", action="store_true",
+                        help="count checkmate positions and symmetry classes without scoring")
     args = parser.parse_args()
     if not __debug__ or array("i").itemsize != 4:
         sys.exit("Run with assertions enabled and 32-bit C int.")
@@ -110,8 +112,10 @@ def main():
         subprocess.run(["g++", "-std=c++17", "-O3", "-fopenmp", str(source), "-o", str(binary)],
                        check=True)
         for name in ([args.game] if args.game else games):
-            subprocess.run([str(binary), name, str(output)], check=True, env=env)
-            certify(output)
+            target = "--mates" if args.mates else str(output)
+            subprocess.run([str(binary), name, target], check=True, env=env)
+            if not args.mates:
+                certify(output)
 
 
 if __name__ == "__main__":
