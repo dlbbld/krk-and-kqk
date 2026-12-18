@@ -3945,3 +3945,13 @@ Daniel adopted 1.2 “Reach the edge”. When 1.1 cannot build the cage and the 
 Daniel decided that `main`, the GitHub default branch, published version tags and published
 releases are never part of a clean-up. Deleting or changing any of them needs his explicit,
 separate authorization. The rule is in [AGENTS.md](../../AGENTS.md).
+
+## Pushed version tags are permanent (2026-12-18)
+
+Daniel extended tag protection to the first push. Another machine can fetch a tag
+before the GitHub release is published. Recreating the draft tag for 1.0.0 left
+Windows with an older commit even though the four PDFs matched. The
+[release procedure](../../RELEASING.md#publish) therefore requires an annotated
+tag on the verified merge commit and forbids retagging. Keep minor name errors
+as Daniel determines. Substantive changes to tagged files or published assets
+use the next unused version. Both reviewers still check the tagged draft.

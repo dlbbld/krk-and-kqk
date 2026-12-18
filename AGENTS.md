@@ -108,7 +108,7 @@ Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.
 Do not claim that a rule is unique, simpler or safe without checking its scope.
 
-## `main`, published tags and published releases are permanent
+## Permanent release branch, pushed tags and published releases
 
 `main` is the branch every release is cut from and the GitHub default branch
 ([release procedure](RELEASING.md)). In `RELEASING.md`, "release branch" means the
@@ -118,11 +118,11 @@ development branch prepared for a release; this section is about `main`.
   change the GitHub default branch away from it. This holds even when every
   commit on `main` is contained in another branch. A request to clean up, or to
   keep only the active development branches, does not include `main`.
-- Never move, delete or recreate a published version tag, and never edit or
-  delete a published GitHub release or its files. Recreating an *unpublished*
-  tag during the draft check remains as `RELEASING.md` describes it.
-- An exception needs Daniel's explicit, separate authorization, naming this
-  repository and the operation. A general "clean up", an approval given for
+- Every version tag is permanent from its first push, even in draft. Never move,
+  delete, recreate or reuse it. Follow the [release checklist](RELEASING.md#publish)
+  for corrections. Never edit or delete a published GitHub release or its files.
+- A branch or default-branch exception needs Daniel's explicit, separate
+  authorization naming this repository and the operation. A general "clean up", an approval given for
   another repository, or a yes to a question that bundles several steps does
   not count. Ask about such a step on its own, never as the default answer.
 - Before proposing to delete any branch, list every branch with its full commit

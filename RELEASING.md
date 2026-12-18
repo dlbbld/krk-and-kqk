@@ -136,8 +136,15 @@ name in the changelog and release notes.
 
 ## Publish
 
-1. Create the annotated `VERSION` tag from the merge commit and push it.
-2. Create a **draft** GitHub release titled `VERSION` against that tag. Use the
+1. Verify the full merge commit SHA on `main`. Check the tag name is unused locally
+   and on GitHub. Create the annotated `VERSION` tag at that SHA and push only that tag.
+   A pushed tag is permanent, even during draft review. Never move, delete, recreate
+   or reuse it. Match the GitHub tag object and underlying commit to the local tag
+   and approved SHA. Check the checkout against that remote commit before any build
+   from the tag, including archive reproduction. Stop on any failed lookup, fetch or
+   mismatch, without overwriting tags.
+2. Create a **draft** GitHub release titled `VERSION` against that existing tag
+   (`gh release create VERSION --verify-tag --draft` with the prepared title and notes). Use the
    prepared release notes, add the full commit SHA from
    `git rev-parse "VERSION^{commit}"` (substitute the tag name), and attach the
    final release files.
@@ -150,9 +157,10 @@ name in the changelog and release notes.
    downloaded draft PDF assets byte for byte with the tagged files.
    Each reviewer gives Daniel a verdict naming the tag and full commit SHA.
    Keep the release in draft while either verdict is pending or a finding is open.
-   If a tagged file needs correction, merge the fix through another PR and
-   recreate the unpublished tag on the corrected merge commit. Update the draft
-   and have both reviewers recheck the affected items if the tag or draft changes.
+   Daniel decides whether a name error is minor. If so, keep the tagged name
+   everywhere. Correct other draft-only text or a wrong attachment before publishing
+   and have both reviewers recheck affected items. Publication locks the assets.
+   If a tagged file needs a substantive fix, follow the replacement steps below.
 4. Publish the checked draft after both reviewers clear it and Daniel has
    authorized publishing the GitHub release. For a separately authorized
    archive deposit, use the tagged `paper/paper.pdf` byte for byte and record
@@ -160,7 +168,21 @@ name in the changelog and release notes.
    sources and required build inputs from the same tag.
 5. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`. `main` itself is never one of them; see
-   [AGENTS.md](AGENTS.md#main-published-tags-and-published-releases-are-permanent).
+   [AGENTS.md](AGENTS.md#permanent-release-branch-pushed-tags-and-published-releases).
+
+### Replacing a candidate
+
+For an abandoned candidate, delete only its unpublished GitHub draft if present.
+Keep the pushed tag, record the version as unreleased and never publish, deploy
+or archive that candidate. Never edit or delete a published release or its assets.
+
+A substantive correction to tagged files or published assets requires the next
+unused version. Prepare a new PR. Update `Cargo.toml`, the changelog, README,
+all three book title pages, the paper and versioned links. Check the intended
+Zenodo record and its DOI reservation before deciding whether a new reservation
+is needed. Rebuild all four PDFs and repeat the applicable release checks,
+including both independent reviews of the new tagged draft. Publication and
+archival deposit still require their respective authorizations.
 
 ## After a readiness release: submit the paper to arXiv
 
