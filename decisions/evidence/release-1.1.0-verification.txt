@@ -1,0 +1,49 @@
+Release 1.1.0 verification, 18 December 2026
+Ubuntu on WSL, git archive with LF line endings
+Candidate f0f82c592cd34aa220b7263019df16568c136d08
+Python 3.14.4
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+OMP_NUM_THREADS=6
+53e7107f783f6f6b3acea2c74b2f1efd38fb18adb29c10f169e127b284294380  tools/checks/random_measure.cpp
+becda520654f7dddda0dd00e850ef11757d5e621f325c2274809249bcdae77cc  tools/checks/random_measure.py
+2026-12-18T18:27:01Z python3 tools/checks/random_measure.py
+2026-12-18T18:31:57Z PASS identical to decisions/evidence/random-measure.txt
+02d3917497846c1fe336065450189c9d85282c2a8a20af7b21a95d5cece87351  random-measure.txt
+2026-12-18T18:31:57Z python3 tools/checks/random_measure.py --mates
+2026-12-18T18:32:36Z PASS identical to decisions/evidence/random-measure-mates.txt
+02e98e63f733e7977177642250142dadfae54cb4f7ba1725e87e708518a744b4  random-measure-mates.txt
+
+Git tree, version and recorded evidence checks
+src 4fb729877361d82ea3d66bce681f22cb792b3ba6 15 tracked files match 1.0.0
+tests ae1d88a5cc075483e62ad1775a84175ae1880609 31 tracked files match 1.0.0
+proof 5a30ce324088891762faffdcb7a9a839830103b7 40 tracked files match 1.0.0
+docs/methods 5293a9f010423d2022ed4b35bf752a6423012456 120 tracked files match 1.0.0
+paper a28006145cea7363d80f19f21311c5ee21de0fd3 41 tracked files match 1.0.0
+Existing tools changed or removed: none
+Computed from 15 source blobs using src/lib.rs: dfb8de021c2f3b69
+Cargo.toml only the package version differs
+Cargo.lock only the package version differs
+KQK 714850.823417811795696553 reachable boards and classes: 364 46
+KRK 27714941952.368893290257099826 reachable boards and classes: 88 11
+KBNK 958305983265910998165319.628837309284179676 reachable boards and classes: 40 10
+KBBK 1610861095610.585150228334165630 reachable boards and classes: 568 71
+KRRK 27713591825.978272891998664411 reachable boards and classes: 48944 6118
+KRRK-safe 6107.788585943880058689 reachable boards and classes: 48728 6091
+All four recorded source hashes match. Candidate checker identical to b01cd0d4.
+10 distinct study and release heading targets passed
+KQK DTM 10 first moves 22/24 FEN matches C++ and tablebase record
+KRK DTM 16 first moves 12/18 FEN matches C++ and tablebase record
+KBNK DTM 33 first moves 1/16 FEN matches C++ and tablebase record
+KBBK DTM 19 first moves 7/19 FEN matches C++ and tablebase record
+KRRK DTM 7 first moves 21/21 FEN matches C++ and tablebase record
+KRRK-safe DTM 7 first moves 18/21 FEN matches C++ and tablebase record
+All five static and legal-last-move totals match the material table.
+1.0.0 tools preserved: 200
+
+Documentation checks
+python -B tools/doc_gates.py
+Local links in 816 governing documents resolve, and nothing depends on review-process/.
+python3 -B tests/test_doc_gates.py ExchangeDependencyGate ManifestPathNormalisation
+12 tests passed
+sh -n tools/checks/random_measure_independent/core/run.sh
+Passed
