@@ -173,8 +173,9 @@ name in the changelog and release notes.
 ### Replacing a candidate
 
 For an abandoned candidate, delete only its unpublished GitHub draft if present.
-Keep the pushed tag, record the version as unreleased and never publish, deploy
-or archive that candidate. Never edit or delete a published release or its assets.
+Keep the pushed tag and record the version as unreleased in [CHANGELOG.md](CHANGELOG.md).
+Never publish, deploy or archive that candidate. Never edit or delete a published
+release or its assets.
 
 A substantive correction to tagged files or published assets requires the next
 unused version. Prepare a new PR. Update `Cargo.toml`, the changelog, README,
