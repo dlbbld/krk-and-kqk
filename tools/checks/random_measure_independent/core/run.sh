@@ -3,7 +3,7 @@
 # Builds the tablebases and chains (tb), runs the extrapolated series in fixed point (pw),
 # and checks the resulting score exactly (certify.py). With --direct it also solves KQK and
 # KRK by direct state elimination in double precision (gth; about ten minutes each).
-# Needs a C++17 compiler, GMP, MPFR and Python 3.
+# Needs a C++20 compiler, GMP, MPFR and Python 3.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 CXX=${CXX:-c++}

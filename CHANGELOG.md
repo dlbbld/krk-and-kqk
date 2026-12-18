@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.1.0 — Random winning play in five chess endgames — 2026-12-18
+
+How long does mate take if White always keeps a forced win but chooses
+uniformly among the moves that do so? Black chooses uniformly among the
+longest defences against perfect play. Repetitions are allowed and move-count
+draws are ignored.
+
+The [study](decisions/random-measure.md) starts each endgame from a position
+where perfect play takes the most moves to mate. It covers a queen,
+a rook, bishop and knight, opposite-coloured bishops and two rooks. From
+the same mate-in-seven position with two rooks, allowing rook captures
+increases the mean from about 6,108 to 27.7 billion White moves.
+
+- Exact rational bounds certify the first 18 decimal places of all six
+  means. An independent implementation confirms them.
+- The [checkmate counts](decisions/random-measure.md#reachable-checkmate-positions)
+  distinguish individual final boards from classes under rotation and reflection.
+- The [reproduction instructions](decisions/random-measure.md#reproduce-the-results)
+  cover both the means and the checkmate counts.
+
+The three playing methods, their proofs, the paper and the illustrated
+method books remain unchanged from [1.0.0](https://github.com/dlbbld/krk-and-kqk/releases/tag/1.0.0).
+
 ## 1.0.0 — Human-readable mating procedures for KRK and KQK — 2026-12-08
 
 This version brings together three step-by-step procedures for king and rook

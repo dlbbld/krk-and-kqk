@@ -28,8 +28,9 @@ submission or readiness announcement requires an explicit request for that actio
 
 The publication gate in [publication-readiness.md](publication-readiness.md)
 applies to manuscripts, archival deposits, readiness announcements and releases
-presented as ready. Clearly labelled development releases follow
-[RELEASING.md](RELEASING.md) without it.
+presented as ready. Software and research releases that retain the
+published `1.0.0` editions and clearly labelled development releases follow
+[RELEASING.md](RELEASING.md#release-scope) without it.
 Current status: **RELEASE 1.0.0 READY FOR PUBLICATION** (candidate `4bb074e3`, Daniel's
 decision of 2026-12-08). Later versions are not certified.
 

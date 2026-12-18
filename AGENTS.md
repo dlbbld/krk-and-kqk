@@ -40,6 +40,13 @@ Carry out both steps without asking for another confirmation. A release,
 archival deposit, manuscript submission or readiness announcement requires an
 explicit request for that action and follows the applicable policy below.
 
+## Release scope
+
+Tag `1.0.0` identifies the scientific paper and its method books. Follow
+[RELEASING.md](RELEASING.md#release-scope) for ordinary software and
+research releases. Preserve unchanged editions at their original version.
+A repository version change alone does not reopen the publication gate.
+
 ## Publication gate
 
 The status is **RELEASE 1.0.0 READY FOR PUBLICATION**: Daniel's readiness decision of 2026-12-08

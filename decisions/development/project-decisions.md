@@ -3963,3 +3963,20 @@ added after publication. A rejected push never authorizes weakening protection.
 Changing branch protection or repository rulesets requires Daniel's explicit,
 separate authorization naming the repository and the intended change. See the
 [project instructions](../../AGENTS.md).
+
+## Software and research releases (2026-12-18)
+
+Daniel confirmed that `1.0.0` is the scientific paper’s tag. Further work,
+starting with the random-play study in `1.1.0`, can be released separately.
+The paper and books remain available in the repository at their published
+edition. Carrying them forward unchanged requires no new edition, publication
+decision or deposit. Check their identity against the original tag. Verify
+new work on its own merits and keep the PR, permanent annotated tag and
+independent draft checks in the [release procedure](../../RELEASING.md).
+The [publication gate](../../publication-readiness.md) continues to govern
+new manuscripts, archival deposits and scientific readiness claims.
+
+For `1.1.0`, Daniel chose to verify the study and documentation and compare
+the unchanged method files byte for byte with `1.0.0`. The published method
+checks stand for those same inputs. If the comparison fails, investigate
+the difference before relying on the earlier verification.
