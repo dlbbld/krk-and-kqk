@@ -3,11 +3,35 @@
 Use a development branch and a pull request for every release. Never commit or push
 release work directly to `main`.
 
-## Development release or readiness release
+## Release scope
 
 **Current status: RELEASE 1.0.0 READY FOR PUBLICATION** (candidate `4bb074e3`, Daniel's
 decision of 2026-12-08; later versions are not certified). Read
-[PROJECT_DNA.md](PROJECT_DNA.md) first. There are two kinds of release.
+[PROJECT_DNA.md](PROJECT_DNA.md) first.
+
+**Software and research releases.** Tag `1.0.0` identifies the published
+paper and its three method books. Later releases can add software, studies
+and evidence while keeping those editions exactly as published. A new
+repository version alone does not trigger a new paper, publication review,
+DOI, archive deposit or submission.
+
+For a release like `1.1.0`, describe the new work in the changelog and
+release notes. Link to the study and its evidence at the new tag. Identify
+the existing paper and book editions by their own tag. Leave their files,
+dates, links and citations unchanged and omit duplicate PDF attachments.
+
+For `1.1.0`, Daniel approved a [focused verification](decisions/development/project-decisions.md#software-and-research-releases-2026-12-18).
+Compare the method instructions, controllers, proofs, tests, existing checkers,
+books and paper with `1.0.0`. Confirm the Cargo changes only set the version.
+Reuse the published method verification if those checks pass. Reproduce the
+random-play results and check the documentation. Record the commit, source
+identity, comparisons and results under `decisions/` with the log under
+`decisions/evidence/`. Before tagging, repeat the documentation gate and
+compare the merge with the verified candidate. Recheck any affected results
+if the candidate changes.
+
+Use the normal PR, permanent tag and two-reviewer draft procedure below.
+Confirm automatic Zenodo archiving is off before publishing.
 
 **Development release.** Permitted since 2026-10-14 without the readiness
 evidence, prepared only when Daniel asks for one. It requires:
@@ -83,16 +107,16 @@ name in the changelog and release notes.
 1. Start from the released `main`, then make and verify the intended changes on a
    development branch. A branch that predates the last release merges the released `main`
    into itself and resolves the conflicts first.
-2. Set the software release version in `Cargo.toml`. The method-book title pages
-   are updated in step 4. `build_id()` identifies the source files and is never
-   edited by hand.
+2. Set the software version in `Cargo.toml` and update the package entry in
+   `Cargo.lock`. Never edit `build_id()` by hand.
 3. Add a changelog entry headed `VERSION — NAME — DATE` and link to it from
    `README.md`. Check that the link resolves. Create `CHANGELOG.md` for the first
    release under this procedure; earlier releases need not be backfilled.
    Draft the GitHub release notes before the PR merge. Start with the release
    name and the matching changelog entry. Add the full commit SHA after tagging.
-4. Build the PDFs of the release. During development the PDFs are not rebuilt after
-   every change, and a release must not go out with an older one (Daniel, 2026-12-02).
+4. **New editions only.** Skip this step for editions carried forward unchanged.
+   Build each new edition from its release sources. Never distribute an older
+   PDF as a new edition.
    - **Method books.** Immediately before the final Windows PDF build, set the
      title line in all three HTML books to the release version and actual release
      date. Update both the printed date and the `datetime` attribute and remove
@@ -123,8 +147,8 @@ name in the changelog and release notes.
 
    Put each final A4 PDF in `docs/methods/book/` beside its HTML edition.
    Commit every changed file under `docs/methods/book/` and `paper/`.
-5. Verify the branch with the commands `README.md` documents. They are not repeated here,
-   so the two cannot drift apart.
+5. Run the verification commands in `README.md` unless the [release scope](#release-scope)
+   specifies a different check for this version.
 6. Commit and push the release branch.
 
 ## Open the PR and merge to main
@@ -136,30 +160,56 @@ name in the changelog and release notes.
 
 ## Publish
 
-1. Create the annotated `VERSION` tag from the merge commit and push it.
-2. Create a **draft** GitHub release titled `VERSION` against that tag. Use the
+1. Verify the full merge commit SHA on `main`. Check the tag name is unused locally
+   and on GitHub. Create the annotated `VERSION` tag at that SHA and push only that tag.
+   A pushed tag is permanent, even during draft review. Never move, delete, recreate
+   or reuse it. Match the GitHub tag object and underlying commit to the local tag
+   and approved SHA. Check the checkout against that remote commit before any build
+   from the tag, including archive reproduction. Stop on any failed lookup, fetch or
+   mismatch, without overwriting tags.
+2. Create a **draft** GitHub release titled `VERSION` against that existing tag
+   (`gh release create VERSION --verify-tag --draft` with the prepared title and notes). Use the
    prepared release notes, add the full commit SHA from
    `git rev-parse "VERSION^{commit}"` (substitute the tag name), and attach the
    final release files.
 3. **Codex and Claude Code each check the tagged release before publication.**
    Verify that the GitHub tag points to the verified merge commit, that its full
    SHA matches the release notes, that release immutability is enabled, and that
-   the checks for this release type passed. Open the repository links in the
-   tagged paper PDF and the three Windows-built method-book PDFs. Check the
-   versioned destinations at the live tag and the books' edition dates. Compare
-   downloaded draft PDF assets byte for byte with the tagged files.
+   the checks for this release type passed. Check the release notes and links
+   at the live tag, including any new study and its evidence. For retained
+   editions, verify unchanged files against their original tag. For new PDFs,
+   open their links, check the destinations and edition dates. Compare each
+   downloaded draft attachment byte for byte with its tagged file.
    Each reviewer gives Daniel a verdict naming the tag and full commit SHA.
    Keep the release in draft while either verdict is pending or a finding is open.
-   If a tagged file needs correction, merge the fix through another PR and
-   recreate the unpublished tag on the corrected merge commit. Update the draft
-   and have both reviewers recheck the affected items if the tag or draft changes.
+   Daniel decides whether a name error is minor. If so, keep the tagged name
+   everywhere. Correct other draft-only text or a wrong attachment before publishing
+   and have both reviewers recheck affected items. Publication locks the assets.
+   If a tagged file needs a substantive fix, follow the replacement steps below.
 4. Publish the checked draft after both reviewers clear it and Daniel has
    authorized publishing the GitHub release. For a separately authorized
    archive deposit, use the tagged `paper/paper.pdf` byte for byte and record
    the full commit SHA in the archive metadata. For arXiv, use the manuscript
    sources and required build inputs from the same tag.
 5. Delete obsolete remote development branches, and start the next branch from the newly
-   released `main`.
+   released `main`. `main` itself is never one of them; see
+   [AGENTS.md](AGENTS.md#permanent-release-branch-pushed-tags-and-published-releases).
+
+### Replacing a candidate
+
+For an abandoned candidate, delete only its unpublished GitHub draft if present.
+Keep the pushed tag and record the version as unreleased in [CHANGELOG.md](CHANGELOG.md).
+Never publish, deploy or archive that candidate. Never edit or delete a published
+release or its assets.
+
+A substantive correction to tagged files or published assets requires the next
+unused version. Prepare a new PR. Update the Cargo version and lockfile,
+changelog, README and links for that release. For new editions, update their
+version references, dates and title pages, and rebuild their PDFs. If an archive
+is planned, check its Zenodo record and DOI reservation before deciding whether
+a new reservation is needed. Repeat the applicable release checks, including
+both independent reviews of the new tagged draft. Publication and
+archival deposit still require their respective authorizations.
 
 ## After a readiness release: submit the paper to arXiv
 

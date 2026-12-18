@@ -3939,3 +3939,44 @@ obtain a date before the publication gate is satisfied.
 ## 2026-11-28 — KRK half-board reaches the edge
 
 Daniel adopted 1.2 “Reach the edge”. When 1.1 cannot build the cage and the rook is off the edge, move it to any edge square that Black's king does not attack. After Black's reply, resume at 1.1. See the [full-game comparison and adoption record](../krk-half-reach-edge-2026-11-28.md).
+
+## 2026-12-18 — `main` is permanent
+
+Daniel decided that `main`, the GitHub default branch, published version tags and published
+releases are never part of a clean-up. Deleting or changing any of them needs his explicit,
+separate authorization. The rule is in [AGENTS.md](../../AGENTS.md).
+
+## Pushed version tags are permanent (2026-12-18)
+
+Daniel extended tag protection to the first push. Another machine can fetch a tag
+before the GitHub release is published. Recreating the draft tag for 1.0.0 left
+Windows with an older commit even though the four PDFs matched. The
+[release procedure](../../RELEASING.md#publish) therefore requires an annotated
+tag on the verified merge commit and forbids retagging. Keep minor name errors
+as Daniel determines. Substantive changes to tagged files or published assets
+use the next unused version. Both reviewers still check the tagged draft.
+
+## Branch protection (2026-12-18)
+
+Daniel requires a pull request for every change to `main`, including Zenodo records
+added after publication. A rejected push never authorizes weakening protection.
+Changing branch protection or repository rulesets requires Daniel's explicit,
+separate authorization naming the repository and the intended change. See the
+[project instructions](../../AGENTS.md).
+
+## Software and research releases (2026-12-18)
+
+Daniel confirmed that `1.0.0` is the scientific paper’s tag. Further work,
+starting with the random-play study in `1.1.0`, can be released separately.
+The paper and books remain available in the repository at their published
+edition. Carrying them forward unchanged requires no new edition, publication
+decision or deposit. Check their identity against the original tag. Verify
+new work on its own merits and keep the PR, permanent annotated tag and
+independent draft checks in the [release procedure](../../RELEASING.md).
+The [publication gate](../../publication-readiness.md) continues to govern
+new manuscripts, archival deposits and scientific readiness claims.
+
+For `1.1.0`, Daniel chose to verify the study and documentation and compare
+the unchanged method files byte for byte with `1.0.0`. The published method
+checks stand for those same inputs. If the comparison fails, investigate
+the difference before relying on the earlier verification.

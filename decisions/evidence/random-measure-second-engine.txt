@@ -1,0 +1,136 @@
+==================== KQK ====================
+  legal White-to-move positions: 144508
+  won for White:                 144508
+  max DTM: 10   positions at max DTM: 8
+  table built in 1.3s
+  start KQK: DTM 10
+  first moves: legal 24
+    Kb1   -> mate in 10 (counting first move)
+    Ka2   -> mate in 10 (counting first move)
+    Qc2   -> mate in 10 (counting first move)
+    Qd2   -> mate in 10 (counting first move)
+    Qe2   -> mate in 10 (counting first move)
+    Qf2   -> mate in 10 (counting first move)
+    Qg2   -> mate in 10 (counting first move)
+    Qh2   -> mate in 10 (counting first move)
+    Qa2   -> mate in 10 (counting first move)
+    Qb3   -> mate in 10 (counting first move)
+    Qb4   -> mate in 10 (counting first move)
+    Qb5   -> mate in 10 (counting first move)
+    Qb6   -> mate in 10 (counting first move)
+    Qb7   -> mate in 10 (counting first move)
+    Qb8   -> mate in 10 (counting first move)
+    Qb1   -> mate in 10 (counting first move)
+    Qc3   -> mate in 10 (counting first move)
+    Qd4   -> mate in 10 (counting first move)
+    Qe5   -> draw (capture)
+    Qf6   -> draw (capture)
+    Qg7   -> mate in 10 (counting first move)
+    Qh8   -> mate in 10 (counting first move)
+    Qc1   -> mate in 10 (counting first move)
+    Qa3   -> mate in 10 (counting first move)
+  eligible first moves: 22 / 24
+  raw reachable White positions: 104892 (built 3.7s)
+  reachable White classes (mod 8 symmetries): 13124
+  reachable Black classes (incl. mates):      25143   (raw Black positions: 200760)
+    of which mates: 46
+  White edges: sum of eligible moves over White classes = 333534; distinct (W class, B class) pairs = 332011
+  Black edges: sum of longest replies over non-mate Black classes = 50975; distinct (B class, W class) pairs = 50856; all legal replies = 105705
+  raw chain: White move edges 2665784
+  over reachable White positions: max DTM 10, max legal White moves 35
+  quotient chain (used only as a solver/preconditioner): 13124 states
+    dense GTH: pivot 2000/13124 34.1s
+    dense GTH: pivot 4000/13124 74.7s
+    dense GTH: pivot 6000/13124 106.2s
+    dense GTH: pivot 8000/13124 128.8s
+    dense GTH: pivot 10000/13124 143.0s
+    dense GTH: pivot 12000/13124 149.1s
+  dense GTH factorization: 150.4s
+  E(start), f64 GTH        = 7.1485082341781131e5
+     digits agreeing with document: 11
+  refinement 0: max |residual| on raw chain = 8.083e-9  (max spread of residual within a symmetry class = 0.0e0)
+  refinement 1: max |residual| on raw chain = 1.069e-22  (max spread of residual within a symmetry class = 8.1e-26)
+  refinement 2: max |residual| on raw chain = 7.755e-26  (max spread of residual within a symmetry class = 9.0e-26)
+  refinement 3: max |residual| on raw chain = 8.724e-26  (max spread of residual within a symmetry class = 7.8e-26)
+  refinement 4: max |residual| on raw chain = 8.724e-26  (max spread of residual within a symmetry class = 8.4e-26)
+  refinement 5: max |residual| on raw chain = 9.047e-26  (max spread of residual within a symmetry class = 7.8e-26)
+  E(start), refined (DD)   = 714850.8234178117956965530045
+     digits agreeing with document: 24
+  256-bit refinement 0: max |1 - d(s)| over raw chain = 5.340e-26
+  256-bit refinement 1: max |1 - d(s)| over raw chain = 1.445e-36
+  256-bit refinement 2: max |1 - d(s)| over raw chain = 1.895e-39
+  exact certificate on raw chain (104892 states), score V = Vi/2^128:
+     V(start)*2^128 = 243251130187994823306259396013755202570582224
+     L = 6574255328912531114112397415581761845317460 / (19320 * 2^128)
+     U = 6288418140698942804803162745339076547718080 / (18480 * 2^128)
+     lower bound E >= 714850.8234178117956965530044192676889005302389
+     upper bound E <= 714850.8234178117956965530044192676889031582619
+     certified (truncated) prefix: 714850.82341781179569655300441926768890
+     document value:               714850.823417811795696553
+     document consistent with certified prefix: true; certified sig. digits shared with document: 24
+  Monte Carlo (10000 games): mean 717029.2, s.e. 7169.0, z vs exact = 0.30 (187.6s)
+==================== KRK ====================
+  legal White-to-move positions: 175168
+  won for White:                 175168
+  max DTM: 16   positions at max DTM: 916
+  table built in 0.7s
+  start KRK: DTM 16
+  first moves: legal 18
+    Kc1   -> mate in 16 (counting first move)
+    Ka1   -> draw (capture)
+    Kb2   -> mate in 16 (counting first move)
+    Ka2   -> draw (capture)
+    Rd2   -> draw (capture)
+    Re2   -> draw (capture)
+    Rf2   -> mate in 17 (counting first move)
+    Rg2   -> mate in 16 (counting first move)
+    Rh2   -> mate in 16 (counting first move)
+    Rb2   -> mate in 16 (counting first move)
+    Ra2   -> mate in 16 (counting first move)
+    Rc3   -> draw (capture)
+    Rc4   -> draw (capture)
+    Rc5   -> mate in 16 (counting first move)
+    Rc6   -> mate in 17 (counting first move)
+    Rc7   -> mate in 16 (counting first move)
+    Rc8   -> mate in 16 (counting first move)
+    Rc1   -> mate in 16 (counting first move)
+  eligible first moves: 12 / 18
+  raw reachable White positions: 113512 (built 1.1s)
+  reachable White classes (mod 8 symmetries): 14235
+  reachable Black classes (incl. mates):      24418   (raw Black positions: 195024)
+    of which mates: 11
+  White edges: sum of eligible moves over White classes = 246343; distinct (W class, B class) pairs = 245599
+  Black edges: sum of longest replies over non-mate Black classes = 45392; distinct (B class, W class) pairs = 45328; all legal replies = 123185
+  raw chain: White move edges 1964520
+  over reachable White positions: max DTM 16, max legal White moves 22
+  quotient chain (used only as a solver/preconditioner): 14235 states
+    dense GTH: pivot 2000/14235 33.9s
+    dense GTH: pivot 4000/14235 71.6s
+    dense GTH: pivot 6000/14235 100.2s
+    dense GTH: pivot 8000/14235 120.0s
+    dense GTH: pivot 10000/14235 131.6s
+    dense GTH: pivot 12000/14235 136.6s
+    dense GTH: pivot 14000/14235 137.6s
+  dense GTH factorization: 137.7s
+  E(start), f64 GTH        = 2.7714941952368988e10
+     digits agreeing with document: 14
+  refinement 0: max |residual| on raw chain = 2.497e-4  (max spread of residual within a symmetry class = 0.0e0)
+  refinement 1: max |residual| on raw chain = 4.384e-18  (max spread of residual within a symmetry class = 3.2e-21)
+  refinement 2: max |residual| on raw chain = 2.753e-21  (max spread of residual within a symmetry class = 3.0e-21)
+  refinement 3: max |residual| on raw chain = 2.753e-21  (max spread of residual within a symmetry class = 3.0e-21)
+  refinement 4: max |residual| on raw chain = 3.176e-21  (max spread of residual within a symmetry class = 3.0e-21)
+  refinement 5: max |residual| on raw chain = 2.965e-21  (max spread of residual within a symmetry class = 2.6e-21)
+  E(start), refined (DD)   = 27714941952.3688932902566284159988
+     digits agreeing with document: 22
+  256-bit refinement 0: max |1 - d(s)| over raw chain = 1.630e-21
+  256-bit refinement 1: max |1 - d(s)| over raw chain = 5.055e-27
+  256-bit refinement 2: max |1 - d(s)| over raw chain = 2.004e-39
+  exact certificate on raw chain (113512 states), score V = Vi/2^128:
+     V(start)*2^128 = 9430906046628502370201438820250665219956604979569
+     L = 3144209070349471402401581372669538273847140 / (9240 * 2^128)
+     U = 5430906576058177876875458734611020654848260 / (15960 * 2^128)
+     lower bound E >= 27714941952.3688932902570998267277219586958512142230
+     upper bound E <= 27714941952.3688932902570998267277219588049666706290
+     certified (truncated) prefix: 27714941952.368893290257099826727721958
+     document value:               27714941952.368893290257099826
+     document consistent with certified prefix: true; certified sig. digits shared with document: 29

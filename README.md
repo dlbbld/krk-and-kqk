@@ -10,7 +10,11 @@ The [reader documentation](docs/README.md) brings together the playing instructi
 
 The software is licensed under GPL-3.0-only and the written material under CC BY 4.0. See the [licence notice](LICENSE).
 
-See the [1.0.0 changelog](CHANGELOG.md#100--human-readable-mating-procedures-for-krk-and-kqk--2026-12-08) for the release contents. Release 1.0.0 passed the [publication gate](publication-readiness.md) on 8 December 2026.
+[Release 1.1.0](CHANGELOG.md#110--random-winning-play-in-five-chess-endgames--2026-12-18) adds the study below. The paper and three method books retain their [1.0.0 edition](https://github.com/dlbbld/krk-and-kqk/releases/tag/1.0.0), which passed the [publication gate](publication-readiness.md) on 8 December 2026.
+
+## Random winning play
+
+[How long does random winning play take to give mate?](decisions/random-measure.md) compares five endgames including two bishops on opposite colours and two rooks. From the same mate-in-seven position with two rooks, the expected wait is about 6,108 White moves if White keeps both rooks and 27.7 billion if White allows a rook capture. The study gives the starting positions, [reachable checkmates](decisions/random-measure.md#reachable-checkmate-positions), certified bounds and [reproduction commands](decisions/random-measure.md#reproduce-the-results).
 
 ## Verify the methods
 
