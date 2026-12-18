@@ -118,6 +118,11 @@ development branch prepared for a release; this section is about `main`.
   change the GitHub default branch away from it. This holds even when every
   commit on `main` is contained in another branch. A request to clean up, or to
   keep only the active development branches, does not include `main`.
+- Never disable, weaken, remove or otherwise change branch protection or repository
+  rulesets without Daniel's explicit, separate authorization naming the repository and
+  intended change. A rejected push never authorizes changing these protections. Use
+  the normal development branch and pull request workflow.
+  All changes to `main`, including post-release Zenodo records, go through a PR.
 - Every version tag is permanent from its first push, even in draft. Never move,
   delete, recreate or reuse it. Follow the [release checklist](RELEASING.md#publish)
   for corrections. Never edit or delete a published GitHub release or its files.

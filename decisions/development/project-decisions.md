@@ -3955,3 +3955,11 @@ Windows with an older commit even though the four PDFs matched. The
 tag on the verified merge commit and forbids retagging. Keep minor name errors
 as Daniel determines. Substantive changes to tagged files or published assets
 use the next unused version. Both reviewers still check the tagged draft.
+
+## Branch protection (2026-12-18)
+
+Daniel requires a pull request for every change to `main`, including Zenodo records
+added after publication. A rejected push never authorizes weakening protection.
+Changing branch protection or repository rulesets requires Daniel's explicit,
+separate authorization naming the repository and the intended change. See the
+[project instructions](../../AGENTS.md).
