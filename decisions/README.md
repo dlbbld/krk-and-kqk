@@ -2,6 +2,12 @@
 
 For the current instructions and results, start with the [three article methods](../README.md). The records in this directory identify the exact instructions or implementation measured in each study. Use the commit and runtime source identity in the record when reproducing a result.
 
+## Random winning play
+
+[Expected time to mate in KQK, KRK, KBNK, KBBK and KRRK](random-measure.md) compares random winning moves against longest tablebase defence, including two policies for keeping the rooks.
+
+The [1.1.0 verification record](release-1.1.0-verification.md) compares all six means and the reachable checkmate counts with the stored results.
+
 ## Evidence used in the paper
 
 | Question | Where to look |

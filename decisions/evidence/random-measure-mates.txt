@@ -1,0 +1,68 @@
+KQK symmetry classes
+Legal White starts 144508, wins 144508, maximum DTM 10, starts at maximum 8
+Start label 613, legal first moves 24
+Reachable White / Black 13124 / 25143
+Checkmates (static / after a legal White move / reachable) 46 / 46 / 46
+KQK distinct boards
+Legal White starts 144508, wins 144508, maximum DTM 10, starts at maximum 8
+Start label 613, legal first moves 24
+Reachable White / Black 104892 / 200760
+Checkmates (static / after a legal White move / reachable) 364 / 364 / 364
+KRK symmetry classes
+Legal White starts 175168, wins 175168, maximum DTM 16, starts at maximum 916
+Start label 4755, legal first moves 18
+Reachable White / Black 14235 / 24418
+Checkmates (static / after a legal White move / reachable) 27 / 27 / 11
+KRK distinct boards
+Legal White starts 175168, wins 175168, maximum DTM 16, starts at maximum 916
+Start label 4755, legal first moves 18
+Reachable White / Black 113512 / 195024
+Checkmates (static / after a legal White move / reachable) 216 / 216 / 88
+KBNK symmetry classes
+Legal White starts 10875504, wins 10822184, maximum DTM 33, starts at maximum 1104
+Start label 418261, legal first moves 16
+Reachable White / Black 943929 / 1325649
+Checkmates (static / after a legal White move / reachable) 58 / 57 / 10
+KBNK distinct boards
+Legal White starts 10875504, wins 10822184, maximum DTM 33, starts at maximum 1104
+Start label 418261, legal first moves 16
+Reachable White / Black 3775460 / 5301962
+Checkmates (static / after a legal White move / reachable) 464 / 456 / 40
+KBBK symmetry classes
+Legal White starts 2504128, wins 2503608, maximum DTM 19, starts at maximum 120
+Start label 13914, legal first moves 19
+Reachable White / Black 217794 / 335122
+Checkmates (static / after a legal White move / reachable) 194 / 186 / 71
+KBBK distinct boards
+Legal White starts 2504128, wins 2503608, maximum DTM 19, starts at maximum 120
+Start label 13914, legal first moves 19
+Reachable White / Black 1742352 / 2680976
+Checkmates (static / after a legal White move / reachable) 1552 / 1488 / 568
+KRRK symmetry classes
+Legal White starts 4162592, wins 4162592, maximum DTM 7, starts at maximum 11428
+Start label 4251, legal first moves 21
+Reachable White / Black 396190 / 815768
+Two rooks: Checkmates (static / after a legal White move / reachable) 9052 / 7255 / 6091
+One rook: Checkmates (static / after a legal White move / reachable) 27 / 27 / 27
+Total reachable checkmates 6118
+KRRK distinct boards
+Legal White starts 4162592, wins 4162592, maximum DTM 7, starts at maximum 11428
+Start label 4251, legal first moves 21
+Reachable White / Black 3166676 / 6523004
+Two rooks: Checkmates (static / after a legal White move / reachable) 72392 / 58040 / 48728
+One rook: Checkmates (static / after a legal White move / reachable) 216 / 216 / 216
+Total reachable checkmates 48944
+KRRK-safe symmetry classes
+Legal White starts 4162592, wins 4162592, maximum DTM 7, starts at maximum 11428
+Start label 4251, legal first moves 21
+Reachable White / Black 374006 / 670302
+Two rooks: Checkmates (static / after a legal White move / reachable) 9052 / 7255 / 6091
+One rook: Checkmates (static / after a legal White move / reachable) 27 / 27 / 0
+Total reachable checkmates 6091
+KRRK-safe distinct boards
+Legal White starts 4162592, wins 4162592, maximum DTM 7, starts at maximum 11428
+Start label 4251, legal first moves 21
+Reachable White / Black 2989688 / 5360276
+Two rooks: Checkmates (static / after a legal White move / reachable) 72392 / 58040 / 48728
+One rook: Checkmates (static / after a legal White move / reachable) 216 / 216 / 0
+Total reachable checkmates 48728

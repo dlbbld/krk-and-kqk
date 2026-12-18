@@ -3,7 +3,9 @@
 **Status: RELEASE 1.0.0 READY FOR PUBLICATION.** Daniel's readiness decision of
 2026-12-08 covers candidate `4bb074e3` only, as the
 [completed report](decisions/readiness-1.0.0-2026-12-06.md) records. Later
-versions are not certified and need their own report.
+scientific publication candidates need their own report. Ordinary
+[software and research releases](RELEASING.md#release-scope) may carry
+the published paper and books forward unchanged without a new certification.
 
 Policy established by Daniel on 2026-10-07. The 1.0.0 candidate is the first
 certified under this policy. Release 0.2.0 verification remains historical technical
