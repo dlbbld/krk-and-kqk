@@ -159,7 +159,8 @@ name in the changelog and release notes.
    the full commit SHA in the archive metadata. For arXiv, use the manuscript
    sources and required build inputs from the same tag.
 5. Delete obsolete remote development branches, and start the next branch from the newly
-   released `main`.
+   released `main`. `main` itself is never one of them; see
+   [AGENTS.md](AGENTS.md#main-published-tags-and-published-releases-are-permanent).
 
 ## After a readiness release: submit the paper to arXiv
 

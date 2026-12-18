@@ -108,6 +108,34 @@ Preserve the distinction between the written playing instructions, their example
 implementation, experimental alternatives and evidence about human usability.
 Do not claim that a rule is unique, simpler or safe without checking its scope.
 
+## `main`, published tags and published releases are permanent
+
+`main` is the branch every release is cut from and the GitHub default branch
+([release procedure](RELEASING.md)). In `RELEASING.md`, "release branch" means the
+development branch prepared for a release; this section is about `main`.
+
+- Never delete `main`, locally or on GitHub, never force-push to it, and never
+  change the GitHub default branch away from it. This holds even when every
+  commit on `main` is contained in another branch. A request to clean up, or to
+  keep only the active development branches, does not include `main`.
+- Never move, delete or recreate a published version tag, and never edit or
+  delete a published GitHub release or its files. Recreating an *unpublished*
+  tag during the draft check remains as `RELEASING.md` describes it.
+- An exception needs Daniel's explicit, separate authorization, naming this
+  repository and the operation. A general "clean up", an approval given for
+  another repository, or a yes to a question that bundles several steps does
+  not count. Ask about such a step on its own, never as the default answer.
+- Before proposing to delete any branch, list every branch with its full commit
+  ID and what it is for. `main` is never on that list.
+- If `main`, the default branch or a version tag is found missing or changed,
+  stop, change nothing and report it. The restore point is the commit that
+  GitHub's branch activity log records before the deletion, never a local
+  branch, which may be stale.
+
+Reason: on 17 December 2026 an assistant deleted this branch during a clean-up
+and switched the default branch; it was restored on 18 December 2026 at the
+exact commit.
+
 ## Where things live
 
 | folder | holds | lifetime |
