@@ -50,6 +50,8 @@
 
 ## Deferred questions
 
+- [ ] Rename the KRK method now drafted as **King Push** once Daniel chooses the final name. **King Pursuit** is his leading candidate because our king repeatedly seeks opposition to close off escape squares while the rook cuts off space from the side. Keep the draft name until that decision.
+
 - Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
 
 - Before making a stronger recovery guarantee, check both-turn repetition over every compliant prefix, one cage-preserving king-approach error and its complete permitted suffix. Cage loss, repeated errors, a nonzero clock and axis switching are separate cases.
