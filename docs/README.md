@@ -12,4 +12,4 @@ Download an HTML book and open it in a browser for diagrams and practice exercis
 
 ## Method in development
 
-[KRK King-push](methods/krk-king-push-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The branch contains the playable study, experimental rules and verification commands.
+[KRK King-Pursuit](methods/krk-king-pursuit-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The branch contains the playable study, experimental rules and verification commands.

@@ -1,6 +1,6 @@
 # Checkmating a lone king
 
-This branch develops [KRK King-push](docs/methods/krk-king-push-method.md), a rook-and-king study based on a worked example by Jesús de la Villa.
+This branch develops [KRK King-Pursuit](docs/methods/krk-king-pursuit-method.md), a rook-and-king study based on a worked example by Jesús de la Villa.
 
 This repository gives three step-by-step methods for two familiar chess endgames. Two use a king and rook against a lone king (KRK), and one uses a king and queen (KQK). Exhaustive computer checks and [formal proofs in Lean](proof/README.md) establish that, from the stated starting positions, every choice the instructions allow leads to mate against every legal defence.
 

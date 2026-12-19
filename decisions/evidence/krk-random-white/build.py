@@ -2,7 +2,7 @@
 import sys, pickle, time
 sys.path.insert(0, "/Users/claudecode/krk-and-kqk/tools/checks")
 import chess
-import krk_king_push_all_starts as k
+import krk_king_pursuit_all_starts as k
 t = time.time()
 states = []
 for K in chess.SQUARES:

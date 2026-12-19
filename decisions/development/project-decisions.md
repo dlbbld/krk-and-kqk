@@ -3980,3 +3980,15 @@ For `1.1.0`, Daniel chose to verify the study and documentation and compare
 the unchanged method files byte for byte with `1.0.0`. The published method
 checks stand for those same inputs. If the comparison fails, investigate
 the difference before relying on the earlier verification.
+
+## KRK King-Pursuit (2026-12-19)
+
+Daniel chose **King-Pursuit** for the [KRK method in development](../../docs/methods/krk-king-pursuit-method.md).
+The name describes how our king repeatedly seeks opposition while the rook
+cuts off space from the side. The development branch is `king-pursuit`.
+The playing instructions are unchanged.
+
+The current evidence uses the new name in paths, imports, game headers,
+agent reports and a traceback. For the exact files before the rename, see
+[commit 12232fe6](https://github.com/dlbbld/krk-and-kqk/tree/12232fe6619a63cd385d4ca3f04abdc970cd1df9).
+The original research commits cited in the records still identify the runs.
