@@ -3992,3 +3992,117 @@ The current evidence uses the new name in paths, imports, game headers,
 agent reports and a traceback. For the exact files before the rename, see
 [commit 12232fe6](https://github.com/dlbbld/krk-and-kqk/tree/12232fe6619a63cd385d4ca3f04abdc970cd1df9).
 The original research commits cited in the records still identify the runs.
+
+## King-Pursuit early rook cut (2026-12-19)
+
+Daniel approved cutting on our king's line before the king walks when the
+rook can close the edge from beyond Black. In the [Rh1 example](../drafts/krk-king-pursuit-rh1-experiment.md),
+after 5.Kb2 Kd2 6.Rh3 Kd1, play 7.Rh2 while our king is still on b2.
+The king covers c2 and the rook covers d2 through g2. The rook must land
+at least two files beyond Black in the pursuit direction. This priority
+applies at the edge plan's E.6 king walk, including rotations and reflections.
+It does not approve other proposed entries or replace the released methods.
+
+## King-Pursuit general cut restrictions (2026-12-20)
+
+Daniel approved both restrictions on the [general cut](../drafts/krk-king-pursuit-general-experiment.md#general-cut).
+Apply them before comparing the widths of the available strips, including
+when reconsidering the cut after taking opposition.
+
+1. When Black's king stands on an edge, consider only an edge he occupies.
+   At a corner either adjoining edge qualifies.
+2. Skip a proposed cut if the rook already stands on that line behind
+   Black's king in the chosen picture. There is no need to slide the rook
+   along that line to establish the cut again.
+
+These restrictions govern the choice of a new cut. They leave ordinary
+play and subsequent rook moves in pursuit unchanged.
+
+## King-Pursuit fourth rank and direction after opposition (2026-12-20)
+
+Daniel approved the [two example corrections](../drafts/krk-king-pursuit-general-experiment.md#two-opening-corrections)
+and both additional continuations.
+
+- With Ka1 and Rd1 against Ke2, close the fourth rank with 1.Rd4.
+  Keep the rank closed with 1...Ke3 2.Ra4, then tighten after 2...Kd2
+  with 3.Ra3. Return the rook behind our king on the second rank only
+  once our king has left the corner. In the line with 4...Kc1 5.Rh2 Kd1
+  play 6.Kb1 to avoid repeating.
+- With Kb1 and Ra1 against Kc4, play 1.Kc2. Answer both 1...Kb4 and
+  1...Kb5 with 2.Rd1. The rook cuts on the far side of both kings, and
+  White pursues towards the a-file side of the board.
+
+The wider geometries in the development checker are experimental.
+
+## King-Pursuit nearest safe cage (2026-12-20)
+
+Daniel approved the [nearest safe cage](../drafts/krk-king-pursuit-general-experiment.md#nearest-safe-cage)
+for the developing rook-cut method. At the rook escape in 1.3d, use
+the fourth rank when the nearer cut is attacked and both kings fit
+inside as described there. With Ka1 and Rg1 against Kf2 play 1.Rg4.
+With Kc1 and Ra4 against Kb5 the same idea gives 1.Rd4.
+
+The cut completes set-up. In the fourth-rank plan, take mate first,
+then tighten as far as permitted before entering the push. Keep the
+cut when the rook must escape. Aim our king at rank two with the rook
+on rank four, and rank one with the rook on rank three. In Daniel's
+example, 8.Ra2 tightens the cage and 9.Rb2 begins the push.
+
+## King-Pursuit parallel pursuit (2026-12-20)
+
+Daniel asked to [keep our king two ranks from the rook](../drafts/krk-king-pursuit-general-experiment.md#parallel-pursuit)
+when advancing into opposition would put him on the adjacent rank.
+After 7...Ke2 in the Rg4 example, play 8.Kc1. Follow Black along rank
+two with our king on rank one. If Black steps onto rank one, the rook
+can shrink the cage. At the end of the board, use the finish in Daniel's
+variations with 10...Kh2 or 10...Kh1 and 11.Kf2.
+
+Apply the same choice in the four-rank cage with our king aiming for
+rank two. The same position can arise during the push or before it.
+In either case the king move keeps the cage and its direction.
+
+## King-Pursuit cut before opposition on the same edge (2026-12-20)
+
+**Withdrawn later the same day.** Daniel initially approved the same-edge cut.
+When both kings stand on the same edge and our king would move into
+opposition, first close the adjacent line if that narrows the cage and
+the move is permitted. Resume cage play in the same direction.
+
+In the Rg4 line this gives 10.Rb2. Answer 10...Ke1 with 11.Ra2 and
+10...Kg1 with 11.Kd1. Continuing the push without returning to cage
+play would allow 10...Kg1 11.Ra2 Kh1 12.Rb2 Kg1, repeating the position.
+The same priority gives 1.Rc1 Ka4 2.Rb1. When only Black is on the
+edge, the existing opposition rule remains in force.
+
+Daniel then withdrew this exception and restored opposition priority
+during the push. Play 10.Kd1 in the Rg4 line and 1.Rc1 Ka4 2.Ka2 in
+the other example. The [nearest safe cage](../drafts/krk-king-pursuit-general-experiment.md#nearest-safe-cage)
+and [parallel pursuit](../drafts/krk-king-pursuit-general-experiment.md#parallel-pursuit)
+remain in force.
+
+## King-Pursuit escape along an existing cut (2026-12-20)
+
+Daniel approved [preserving an existing cut](../drafts/krk-king-pursuit-general-experiment.md#escape-along-an-existing-cut)
+during set-up. After checking for mate, if both kings are on the same
+edge and the rook already closes the adjacent line, escape an attack
+on the unprotected rook along that line to our king's end. Continue
+with edge play. With Ka1 and Rd2 against Ke1 this gives 1.Ra2. Answer
+both 1...Kd1 and 1...Kf1 with 2.Kb1.
+
+The rook stays on its cut. The earlier decision to take opposition
+during the push still applies.
+
+## King-Pursuit five-file cage and wider parallel pursuit (2026-12-20)
+
+Daniel approved the [five-file cage](../drafts/krk-king-pursuit-general-experiment.md#keep-the-five-file-cage)
+at the ordinary rook escape in 1.3d. With our king on b1 or c1, Black
+on d4 through d6 and our rook attacked on the e-file one rank below
+Black, preserve the cut with Re8. This entry includes rotations and
+reflections. After 1.Re8 Kd3 in Daniel's example, 2.Kc1 denies Black
+the second rank.
+
+Extend [parallel pursuit](../drafts/krk-king-pursuit-general-experiment.md#parallel-pursuit)
+to the five-file cage. In four- and five-file cages continue it even
+when Black reaches the far edge. The rook's file counts towards cage
+width. Daniel's 8.Kc5 and 10.Kb6 both keep our king two files from
+the rook. The three-file cage keeps its existing corner finish.
