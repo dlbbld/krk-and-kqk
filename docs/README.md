@@ -15,7 +15,7 @@ Download an HTML book and open it in a browser for diagrams and practice exercis
 [KRK King-Pursuit](methods/krk-king-pursuit-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The branch contains the playable study, experimental rules and verification commands.
 
 [KBBK Central Pair](methods/kbbk-central-pair-method.md) brings two bishops
-on opposite colours together and advances them towards the edge. Start with
-the [corner game](methods/examples/kbbk/corner.pgn), browse the
+on opposite colours together. Both bishops use the same direction rule on
+the way to the sixth rank. Start with the [corner game](methods/examples/kbbk/corner.pgn), browse the
 [five annotated games](methods/examples/README.md#kbbk-central-pair-development)
 or [play against the training engine](../kbbk/README.md#practise-in-a-chess-gui).

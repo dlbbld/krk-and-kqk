@@ -24,10 +24,13 @@ follow on the board and that mates within 50 White moves. Give it its own
 code, controller and instructions. He expects the method to change and
 forbids work on a KBBK method book until he explicitly gives the go-ahead.
 
-[Central Pair](../../docs/methods/kbbk-central-pair-method.md) is a proposed
-first procedure and working name. Its [development measurement](../kbbk-central-pair-2026-12-21.md)
-stands separately from the three article methods. The release scope is
-unchanged.
+Daniel adopted the simplified [Central Pair procedure](../../docs/methods/kbbk-central-pair-method.md)
+after checking a separate experiment. The king changes sides once for either
+corner start. Both bishops use one direction rule on the advance. The slide
+continues until the king reaches b6, then both bishops give check. The simpler
+setup and finish increase the maximum from [47](../kbbk-central-pair-2026-12-21.md)
+to [50 White moves](../kbbk-single-step-2026-12-21.md). KBBK remains separate
+from the three article methods. The release scope is unchanged.
 
 ## Remove the unadopted experiments from the controller, 2026-12-07
 

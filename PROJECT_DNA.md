@@ -23,7 +23,7 @@ See the [editorial decision](decisions/development/project-decisions.md#reader-f
 
 ## Standing decisions
 
-- Develop [KBBK Central Pair](docs/methods/kbbk-central-pair-method.md) separately from the three article methods. Keep its instructions, controller and checks in development. Daniel requires an explicit go-ahead before any KBBK method book work. [KBBK scope](decisions/development/project-decisions.md#two-bishops-against-a-lone-king-2026-12-21)
+- Develop [KBBK Central Pair](docs/methods/kbbk-central-pair-method.md) separately from the three article methods. Use the [adopted single-step advance](decisions/kbbk-single-step-2026-12-21.md). Keep its instructions, controller and checks in development. Daniel requires an explicit go-ahead before any KBBK method book work. [KBBK scope](decisions/development/project-decisions.md#two-bishops-against-a-lone-king-2026-12-21)
 
 - Present the methods in the order **KRK half-board, KRK quarter-board, KQK Knight Follow**, including in Related work, tables, figures and appendices. The bibliography follows the selected citation style. [Method order](decisions/development/project-decisions.md#order-of-the-methods-in-the-paper-2026-12-06)
 - Start the reader documentation at [docs/README.md](docs/README.md). Link the instructions, HTML and PDF method books, and replayable examples together there. Keep the [book maintenance guide, requirements and review notes](decisions/development/method-books/README.md) with the development records.

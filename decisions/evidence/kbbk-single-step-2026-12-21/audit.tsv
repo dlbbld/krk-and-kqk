@@ -1,0 +1,33 @@
+base	9e3d9f741358e716ecd0681ed8251b469f1b6277
+patch_sha256_lf	e9c4cea484a517543a80e1c12cb357cfbdf6a569d4ff0fc222415ec6140be92b
+source	2d7e7edde429ae3b
+starts	2503608
+draws	520
+maximum	50
+mean	37.345556
+at_limit	128
+sum	93498632
+white_edges	3631960
+black_edges	16057904
+finish_states	2168
+longest	8/8/8/8/8/8/8/K1k1B2B w - - 0 1
+rule	1.1	455384	Leave a corner
+rule	1.2	2575496	Approach the centre
+rule	1.3	14352	Clear a square beside our king
+rule	1.4	111088	Cover the square across the middle
+rule	1.5	137408	Move a bishop away
+rule	2.1	177912	Put a bishop in place
+rule	2.2	154536	Line up a bishop
+rule	2.3	816	Change sides
+rule	2.4	2528	Find another route
+rule	3.1	16	Change sides if Black is next to a1
+rule	3.2	136	Turn the pair
+rule	3.3	152	Open the diagonal
+rule	4.1	320	Step forward
+rule	4.2	32	Step forward again
+rule	4.3	392	Advance the first bishop
+rule	4.4	496	Advance the other bishop
+rule	4.5	384	Rejoin the pair
+rule	5.1	240	Start a slide
+rule	5.2	240	Complete the slide
+rule	5.3	32	Give two checks

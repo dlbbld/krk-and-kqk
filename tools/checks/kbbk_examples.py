@@ -18,14 +18,14 @@ EXAMPLES = METHOD.parent / 'examples/kbbk'
 # the complete graph so it remains an actual maximum after a rule change.
 GAMES = [
     ('corner', '8/7k/8/4BK2/4B3/8/8/8 w - - 0 1'),
-    ('setup', '8/8/5B1k/8/7K/8/2B5/8 w - - 0 1'),
-    ('switch', '8/8/8/8/8/3K4/8/B4B1k w - - 0 1'),
+    ('setup', '8/8/8/8/3k4/8/8/2K1B2B w - - 0 1'),
+    ('switch', '8/8/8/4BK2/4B3/8/k7/8 w - - 0 1'),
     ('b1', '8/8/8/3B4/2KB4/8/8/1k6 w - - 0 1'),
     ('longest', None),
 ]
 
 
-def score(game, slug, labels):
+def score(game, slug, labels, mating_orders):
     board = game.board()
     rows = [f'`{board.fen()}`', '', '| Move | White | Rule | Black |',
             '| --- | --- | --- | --- |']
@@ -39,6 +39,10 @@ def score(game, slug, labels):
             raise ValueError(f'missing move label in {slug}, move {number}')
         rule, name = tag.groups()
         labels.add((rule, name))
+        # Both orders have the same rule labels. Black receives the
+        # first check in the corner or one square along the edge.
+        if rule == '5.3(1)':
+            mating_orders.add(board.king(chess.BLACK) in chess.SquareSet(chess.BB_CORNERS))
         reply = next(nodes, None)
         black = ''
         if reply:
@@ -84,13 +88,17 @@ def main():
     inventory = {(number, name) for _, number, count, name in
                  (row.split('\t') for row in audit if row.startswith('rule\t'))
                  if int(count) > 0}
+    maximum = int(next(row.split('\t')[1] for row in audit if row.startswith('maximum\t')))
     doc = METHOD.read_text(encoding='utf-8')
     labels = set()
+    mating_orders = set()
     updates = {}
     positions = []
     for slug, fen in GAMES:
         game = replay.validate(binary, fen)
         positions.append((slug, game.board(), int(game.headers['WhiteMoveCount'])))
+        if slug == 'longest' and int(game.headers['WhiteMoveCount']) != maximum:
+            raise ValueError('the longest game does not reach the audited maximum')
         # The portable examples identify their source. Binary hashes depend
         # on the platform and belong in the development run record.
         del game.headers['BinarySHA256']
@@ -104,8 +112,11 @@ def main():
             raise ValueError(f'missing or duplicate score markers for {slug}')
         before, rest = doc.split(begin)
         _, after = rest.split(end)
-        doc = before + begin + '\n\n' + score(game, slug, labels) + '\n\n' + end + after
+        table = score(game, slug, labels, mating_orders)
+        doc = before + begin + '\n\n' + table + '\n\n' + end + after
 
+    if len(mating_orders) != 2:
+        raise ValueError('the examples must show both orders of the final checks')
     formal = doc.split('## Playing instructions\n')[1].split('## Explanations\n')[0]
     headings = set(re.findall(r'\*\*(\d+\.\d+) ([^*]+?)\.\*\*', formal))
     if inventory != headings:

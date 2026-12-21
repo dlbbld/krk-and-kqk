@@ -30,7 +30,7 @@ Measured data, frozen inputs and transcripts live in [evidence](evidence/). Reco
 
 ## Development history and working material
 
-- [KBBK Central Pair development measurement](kbbk-central-pair-2026-12-21.md) covers the separate two-bishop controller, its starting domain and a longest defence.
+- [KBBK Central Pair with single-step advances](kbbk-single-step-2026-12-21.md) records the adopted procedure, the 50-move bound and the comparison with the tested experiment. The [first development measurement](kbbk-central-pair-2026-12-21.md) covers the earlier 47-move procedure.
 
 - [How many games reach each method’s maximum?](longest-games-up-to-symmetry-2026-12-03.md) counts starting positions and complete games up to rotation and reflection.
 - [Full project decision log](development/project-decisions.md), [publication review history](development/publication-review-history.md) and [implementation verification history](development/implementation-verification-history.md)

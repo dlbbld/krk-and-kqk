@@ -13,12 +13,13 @@ Use Rust with edition 2024 support. The Rust program has no third-party dependen
 ```sh
 cargo build --release --locked --manifest-path kbbk/Cargo.toml
 kbbk/target/release/kbbk_daniel choose "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1"
-kbbk/target/release/kbbk_daniel play "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1" c4b4 a2b1
+kbbk/target/release/kbbk_daniel play "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1" c4c5 a2b1
 kbbk/target/release/kbbk_daniel line "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1"
 ```
 
-The first move is Kb4. After ...Kb1, the next move is Ka4, step 2 of
-rule 3.1. Give `play` the original FEN and the moves so far in UCI notation.
+The first move is Kc5. Swap top and bottom. After ...Kb1, rule 3.3 gives
+Be4 in the new picture, Be5 on the actual board. Give `play` the original
+FEN and the moves so far in UCI notation.
 This preserves the board picture and unfinished manoeuvres. Using `choose`
 on a new starting position begins the procedure again.
 
@@ -54,8 +55,8 @@ the engine. Open a linked score to compare your play.
 | Exercise | Starting FEN |
 | --- | --- |
 | [Two checks in the corner](../docs/methods/examples/kbbk/corner.pgn) | `8/7k/8/4BK2/4B3/8/8/8 w - - 0 1` |
-| [Build the pair](../docs/methods/examples/kbbk/setup.pgn) | `8/8/5B1k/8/7K/8/2B5/8 w - - 0 1` |
-| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/1B6/8/8/8/8/8/K2kB3 w - - 0 1` |
+| [Build the pair](../docs/methods/examples/kbbk/setup.pgn) | `8/8/8/8/3k4/8/8/2K1B2B w - - 0 1` |
+| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/8/8/8/K1k1B2B w - - 0 1` |
 
 The lone king takes an exposed bishop, seeks a draw when possible and
 otherwise delays mate. With the bishops the engine chooses a longest
@@ -67,7 +68,7 @@ Use a GUI that sends the initial FEN and the moves played. A new bare FEN
 resets the procedure. After a legal move outside the method the engine
 starts the procedure again after the defender replies. A bishop capture
 ends the exercise. Training scores ignore earlier clock and repetition
-history. The 47-move result applies to uninterrupted method play from a
+history. The 50-move result applies to uninterrupted method play from a
 fresh winning start.
 
 ## Verify and replay
@@ -80,7 +81,7 @@ kbbk/target/release/kbbk_daniel audit
 ```
 
 The two exhaustive tests are marked ignored in quick builds. The command
-above includes both. The [development record](../decisions/kbbk-central-pair-2026-12-21.md)
+above includes both. The [development record](../decisions/kbbk-single-step-2026-12-21.md)
 gives the source snapshot and measured results.
 
 With Python 3.10 or later and python-chess installed, check the longest line,

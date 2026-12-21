@@ -44,13 +44,13 @@ Open a PGN in a chess program to replay it from its starting position. The rule 
 
 [Instructions and scores](../kbbk-central-pair-method.md) · [Play another defence](../../../kbbk/README.md#try-a-game)
 
-Each move uses the real board. Squares in rule names use the board picture
-in the instructions. The first game uses the real board from move 6 to mate.
+Each move uses the actual squares. Rule names use the current board
+picture. In the first game the two match from move 3 to mate.
 
 | What to follow | Annotated game |
 | --- | --- |
-| The advance, the slide and the two checks | [Corner game, 25 moves](kbbk/corner.pgn) |
-| The choices during setup | [Eighteen rules, 42 moves](kbbk/setup.pgn) |
-| Changing sides with the king | [The switch, 30 moves](kbbk/switch.pgn) |
-| Black starts on b1 | [Shorter corner manoeuvre, 23 moves](kbbk/b1.pgn) |
-| How long the procedure can take | [Longest defence, 47 moves](kbbk/longest.pgn) |
+| The advance, the slide and the two checks | [Corner game, 32 moves](kbbk/corner.pgn) |
+| Every rule in the first two phases | [Seventeen rules, 48 moves](kbbk/setup.pgn) |
+| When to lead twice with the king | [Turning the pair, 25 moves](kbbk/switch.pgn) |
+| The other order for the checks | [Black starts on b1, 32 moves](kbbk/b1.pgn) |
+| How long the procedure can take | [Longest defence, 50 moves](kbbk/longest.pgn) |
