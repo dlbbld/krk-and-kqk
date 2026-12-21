@@ -157,6 +157,7 @@ fn run() -> Result<(), &'static str> {
             println!("draws\t{}", report.draws);
             println!("maximum\t{}", report.maximum);
             println!("mean\t{:.6}", report.sum as f64 / report.starts as f64);
+            println!("at_limit\t{}", report.at_limit);
             println!("sum\t{}", report.sum);
             println!("white_edges\t{}", report.white_edges);
             println!("black_edges\t{}", report.black_edges);

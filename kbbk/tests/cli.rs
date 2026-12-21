@@ -157,11 +157,43 @@ fn play_accepts_ties_and_all_black_replies_with_the_correct_clocks() {
 }
 
 #[test]
+fn advance_uses_the_current_black_square_and_remembers_the_unplayed_bishop() {
+    const PAIR: &str = "8/4k3/8/4B3/4BK2/8/8/8 w - - 0 1";
+    // 1.Bd4 puts the king on f4 with our bishops on d4 and e4.
+    for (replies, expected, rule) in [
+        ("e7d7", "f4f5", "4.1"),
+        ("e7d7 f4f5 d7d6", "f5f6", "4.2"),
+        ("e7d7 f4f5 d7d6 f5f6 d6c7", "d4c5", "4.3"),
+        (
+            "e7d7 f4f5 d7d6 f5f6 d6c7 d4c5 c7d7 e4d5 d7c7",
+            "f6e5",
+            "4.5",
+        ),
+        // Black on f7 means the right bishop starts. Our king can block f5.
+        ("e7f7", "e4f5", "4.3"),
+        ("e7e8 f4f5 e8f7", "e4d5", "4.3"),
+        // With f5 guarded, skip the king. After ...Ke7 even the original
+        // board has returned, but the other bishop must still advance.
+        ("e7e6", "d4e5", "4.3"),
+        ("e7e6 d4e5 e6e7", "e4d5", "4.4"),
+        ("e7e6 d4e5 e6f7", "e4f5", "4.4"),
+    ] {
+        let mut args = vec!["play", PAIR, "e5d4"];
+        args.extend(replies.split_whitespace());
+        let output = run(&args, true);
+        let mut rows = output.lines().skip(1);
+        let row = rows.next().unwrap();
+        assert!(row.contains(&format!("\t{expected}\t{rule}\t")), "{row}");
+        assert!(rows.next().is_none());
+    }
+}
+
+#[test]
 fn play_keeps_the_final_manoeuvre_and_stops_at_mate() {
     let game = run(&["line", START], true);
     let mut moves: Vec<_> = game.lines().skip(1).collect();
     let last = moves.pop().unwrap();
-    assert!(last.contains("\t5.4(5)\t"));
+    assert!(last.contains("\t5.3(2)\t"));
     let mut args = vec!["play", START];
     args.extend(moves.iter().map(|row| row.split('\t').nth(1).unwrap()));
     assert_eq!(run(&args, true).lines().collect::<Vec<_>>(), [HEADER, last]);

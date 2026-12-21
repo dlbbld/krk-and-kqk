@@ -10,6 +10,7 @@ const VISITING: u8 = u8::MAX;
 pub struct Report {
     pub starts: usize,
     pub draws: usize,
+    pub at_limit: usize,
     pub longest: Position,
     pub maximum: u8,
     pub sum: u64,
@@ -111,6 +112,7 @@ impl Audit {
         let mut maximum = 0;
         let mut longest = Position::from_index(0);
         let mut sum = 0;
+        let mut at_limit = 0;
         for i in 0..NPOS {
             let p = Position::from_index(i);
             if !p.valid(Turn::White) {
@@ -124,6 +126,7 @@ impl Audit {
             starts += 1;
             let d = self.depth(p, State::default());
             sum += u64::from(d);
+            at_limit += usize::from(d == 50);
             if d > maximum {
                 maximum = d;
                 longest = p;
@@ -134,6 +137,7 @@ impl Audit {
         Report {
             starts,
             draws,
+            at_limit,
             maximum,
             longest,
             sum,
@@ -144,12 +148,11 @@ impl Audit {
         }
     }
 
-    /// The setup is memoryless. Repeating a White or Black board there
-    /// would give a cycle (the same replies are always available). For the
-    /// rest, check every finish state for a recurrence of its board, and
-    /// of its following Black board, anywhere below it. Include the first
-    /// scripted White move in that check. Thus each side sees any one
-    /// placement at most once per part, at most twice in the whole game.
+    /// Setup is memoryless, hence acyclicity excludes repeats there. In
+    /// the finish, forbid every Black-to-move repeat. A White board may
+    /// recur once only if the pair is complete for phase three on that
+    /// board. Then it could never have occurred in phases one or two.
+    /// Count visits along each path separately, including the entry.
     fn history(&self) {
         for (p, t) in self
             .finish
@@ -158,23 +161,32 @@ impl Audit {
             .chain(self.entries.iter().map(|&p| (p, State::default())))
         {
             let mut seen = std::collections::HashSet::new();
-            let mut stack = vec![(p, t)];
+            let mut stack = vec![(p, t, 0u8)];
             let mut first = None;
-            while let Some((q, state)) = stack.pop() {
-                if !seen.insert((q, state)) {
+            while let Some((q, state, count)) = stack.pop() {
+                if !seen.insert((q, state, count)) {
                     continue;
+                }
+                let visits = count + u8::from(q == p);
+                assert!(visits <= 2, "third White occurrence in finish");
+                if q == p && visits == 2 {
+                    assert!(
+                        choices(p, State::default())
+                            .iter()
+                            .all(|c| c.next != State::default()),
+                        "also possible in setup"
+                    );
                 }
                 let choices = choices(q, state);
                 assert_eq!(choices.len(), 1);
                 let c = choices[0];
                 if let Some(black) = first {
-                    assert_ne!(q, p, "repeated White board in finish");
                     assert_ne!(c.after, black, "repeated Black board in finish");
                 } else {
                     first = Some(c.after);
                 }
                 assert_ne!(c.next, State::default());
-                stack.extend(c.after.black_moves().map(|r| (r, c.next)));
+                stack.extend(c.after.black_moves().map(|r| (r, c.next, visits)));
             }
         }
     }

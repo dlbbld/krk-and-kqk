@@ -1,6 +1,6 @@
-//! The central pair development method. Nothing here consults the graph
-//! checker, an engine or an endgame table. Coordinates in the finish are
-//! relative to the player's current view of the board.
+//! Central Pair with single-step bishop advances. Coordinates in the finish
+//! are relative to the player's current view of the board. The controller
+//! never consults the graph checker, an engine or an endgame table.
 
 use crate::position::{Position, Turn as Side, bishop_attacks, bit, king_attacks};
 
@@ -17,29 +17,26 @@ macro_rules! rules {
 }
 
 rules! {
-    Walk => "1.1", "Approach the centre";
-    Clear => "1.2", "Clear a square beside a king";
-    Cover => "1.3", "Cover the square across the middle";
-    Inside => "1.4", "Bring a bishop inside";
+    Uncorner => "1.1", "Leave a corner";
+    Walk => "1.2", "Approach the centre";
+    Clear => "1.3", "Clear a square beside our king";
+    Cover => "1.4", "Cover the square across the middle";
     Free => "1.5", "Move a bishop away";
     Place => "2.1", "Put a bishop in place";
-    Escape => "2.2", "Move an attacked bishop away";
-    Prepare => "2.3", "Line up a bishop";
-    Switch => "2.4", "Change sides";
-    Reroute => "2.5", "Find another route";
-    Corner => "3.1", "Black on a2";
-    Beside => "3.2", "Black on b1";
-    Turn => "3.3", "Turn the pair";
-    Straight => "3.4", "Open the diagonal";
-    Shift => "4.1", "Shift towards Black";
-    Lead => "4.2", "Lead with the king";
-    Wait => "4.3", "Wait with the right bishop";
-    Raise => "4.4", "Advance the pair";
+    Prepare => "2.2", "Line up a bishop";
+    Switch => "2.3", "Change sides";
+    Reroute => "2.4", "Find another route";
+    Corner => "3.1", "Change sides if Black is next to a1";
+    Turn => "3.2", "Turn the pair";
+    Straight => "3.3", "Open the diagonal";
+    Lead => "4.1", "Step forward";
+    Again => "4.2", "Step forward again";
+    First => "4.3", "Advance the first bishop";
+    Second => "4.4", "Advance the other bishop";
     Join => "4.5", "Rejoin the pair";
-    Slide => "5.1", "Slide left";
-    Approach => "5.2", "Walk to b5";
-    Tempo => "5.3", "Wait on a5";
-    Mate => "5.4", "Mate in the corner";
+    Slide => "5.1", "Start a slide";
+    Complete => "5.2", "Complete the slide";
+    Mate => "5.3", "Give two checks";
 }
 use Rule::*;
 
@@ -54,30 +51,9 @@ pub struct Choice {
 impl Rule {
     pub fn steps(self) -> &'static [&'static str] {
         match self {
-            Corner => &[
-                "King to b4",
-                "King to a4",
-                "Bishop to e4",
-                "Back to b4",
-                "King to c4",
-            ],
-            Beside => &["King to b4", "Bishop to e4", "King to c4"],
-            Shift => &["Outside bishop", "Second bishop"],
-            Raise => &["First destination", "Second destination"],
-            Slide => &[
-                "Bishop down and right",
-                "King one file left",
-                "Bishop down and left",
-                "Bishop two squares up and left",
-            ],
-            Approach => &["King to c5", "King to b5"],
-            Mate => &[
-                "King to a6",
-                "Bishop to d7",
-                "Bishop to c5",
-                "Check on d6",
-                "Mate on c6",
-            ],
+            Slide => &["Bishop down and right", "King one file left"],
+            Complete => &["Bishop down and left", "Bishop two squares up and left"],
+            Mate => &["Check", "Mate"],
             _ => &[],
         }
     }
@@ -173,13 +149,12 @@ fn walk(p: Position, q: Position) -> Option<(Rule, u8)> {
     }
     // Only an adjacent mirror image across d/e or 4/5 qualifies.
     let across = (bit(p.bk ^ 7) | bit(p.bk ^ 56)) & king_attacks(p.bk);
-    let (x, y) = centre(to);
-    let rule = if distance(from, p.wk) == 1 || distance(from, p.bk) == 1 {
+    let rule = if centre(from) == (3, 3) {
+        Uncorner
+    } else if distance(from, p.wk) == 1 {
         Clear
     } else if bishop_attacks(to, q.occupied()) & across != 0 {
         Cover
-    } else if x <= 1 && y <= 1 {
-        Inside
     } else {
         Free
     };
@@ -195,15 +170,14 @@ fn assemble(p: Position, q: Position, view: Frame) -> Option<(Rule, u8)> {
     if bit(from) & targets != 0 {
         return None;
     }
-    let far = files_ranks(to, p.bk);
+    // Prefer the lowest destination rank across both bishops in this view.
+    let low = 7 - view.local(to) / 8;
     Some(if bit(to) & targets != 0 {
-        (Place, 0)
-    } else if distance(from, p.bk) == 1 {
-        (Escape, far)
+        (Place, low)
     } else if bishop_attacks(to, q.occupied()) & targets != 0 {
-        (Prepare, 0)
+        (Prepare, low)
     } else {
-        (Reroute, far)
+        (Reroute, low)
     })
 }
 
@@ -213,14 +187,18 @@ fn setup(p: Position, view: Option<Frame>) -> Vec<Choice> {
     let mut best = None;
     let mut result = Vec::new();
     for q in p.white_moves() {
-        let Some((rule, far)) = (match view {
+        let Some((rule, score)) = (match view {
             None => walk(p, q),
             Some(v) => assemble(p, q, v),
         }) else {
             continue;
         };
-        let key = (rule, std::cmp::Reverse(far));
-        if best.is_some_and(|old| key > old) || q.can_capture() || q.stalemate() || q.trap() {
+        let key = (rule, std::cmp::Reverse(score));
+        if best.is_some_and(|old| key > old)
+            || q.can_capture()
+            || q.stalemate()
+            || (p.wk == q.wk && centre(moved(p, q).1) == (3, 3))
+        {
             continue;
         }
         if best != Some(key) {
@@ -245,13 +223,12 @@ enum Task {
     Orient,
     Mirror,
     Push,
-    TestWait(u8),
-    Advance(u8),
-    Reflect,
+    LeadAgain,
+    FirstBishop,
+    SecondBishop,
     Regroup,
     Finish,
-    TestTempo,
-    Deliver,
+    AfterKing,
     End,
 }
 
@@ -262,27 +239,24 @@ enum Play {
 }
 use Play::*;
 
-/// A fixed continuation contains at most four further White moves. A new
-/// game starts with no continuation. Black never cancels a pending move.
+/// Only the two-move manoeuvres of phase five have a fixed continuation.
+/// During the advance each bishop responds to Black's latest square.
 #[derive(Debug, Copy, Clone, Default, Eq, PartialEq, Hash)]
 pub struct State {
     view: Frame,
     task: Task,
-    pending: Option<(Rule, [Option<Play>; 4])>,
+    pending: Option<(Rule, Play)>,
 }
 
 impl State {
     fn sequence(self, p: Position, rule: Rule, moves: &[Play], then: Task) -> Choice {
-        let mut next = Self {
+        assert_eq!(moves.len(), rule.steps().len().max(1));
+        assert!(moves.len() <= 2);
+        let next = Self {
             task: then,
-            pending: None,
+            pending: moves.get(1).map(|&second| (rule, second)),
             ..self
         };
-        assert_eq!(moves.len(), rule.steps().len().max(1));
-        if moves.len() > 1 {
-            assert!(moves.len() <= 5);
-            next.pending = Some((rule, std::array::from_fn(|i| moves.get(i + 1).copied())));
-        }
         self.play(p, rule, moves[0], next)
     }
 
@@ -296,12 +270,11 @@ impl State {
             .white_moves()
             .find(|&q| (p.wk != q.wk) == king && moved(p, q).1 == to)
             .unwrap_or_else(|| panic!("illegal {rule:?} {m:?} in {} {self:?}", p.fen(Side::White)));
-        let remaining = next.pending.map_or(0, |(_, q)| q.iter().flatten().count());
         Choice {
             after,
             rule,
             next,
-            step: rule.steps().len() - remaining,
+            step: rule.steps().len() - usize::from(next.pending.is_some()),
         }
     }
 }
@@ -326,10 +299,8 @@ pub fn choices(p: Position, mut state: State) -> Vec<Choice> {
 
 fn finish(p: Position, mut state: State) -> Choice {
     use Task::*;
-    if let Some((rule, [Some(first), a, b, c])) = state.pending {
-        let mut next = state;
-        next.pending = a.map(|_| (rule, [a, b, c, None]));
-        return state.play(p, rule, first, next);
+    if let Some((rule, second)) = state.pending.take() {
+        return state.play(p, rule, second, state);
     }
     loop {
         let v = state.view;
@@ -337,32 +308,19 @@ fn finish(p: Position, mut state: State) -> Choice {
         let k = v.local(p.bk);
         let file = k % 8;
         let rank = k / 8;
-        // The left bishop fixes the moving reference point for a pair.
-        // Keep it explicitly through a waiting move that breaks the pair.
+        // Between bishop steps the lower index belongs to the unplayed bishop.
         let left = v.local(p.dark).min(v.local(p.light));
         let x = left % 8;
         let y = left / 8;
         let seq = |rule, moves: &[Play], then| state.sequence(p, rule, moves, then);
         match state.task {
             Align => {
-                let corner = [
-                    K(square(b"b4")),
-                    K(square(b"a4")),
-                    B(square(b"e4")),
-                    K(square(b"b4")),
-                    K(square(b"c4")),
-                ];
-                if k == square(b"a2") {
-                    return seq(Corner, &corner, Orient);
+                if k == square(b"a2") || k == square(b"b1") {
+                    // Play Kc5 in this view. The next view has that king on c4.
+                    let mut c = seq(Corner, &[K(square(b"c5"))], Align);
+                    c.next.view.reflect(56);
+                    return c;
                 }
-                if k == square(b"b1") {
-                    return seq(
-                        Beside,
-                        &[K(square(b"b4")), B(square(b"e4")), K(square(b"c4"))],
-                        Orient,
-                    );
-                }
-                // Black is nearer a side file than either end rank.
                 if file.min(7 - file) < rank.min(7 - rank) {
                     return seq(Turn, &[K(square(b"d3"))], Mirror);
                 }
@@ -380,77 +338,55 @@ fn finish(p: Position, mut state: State) -> Choice {
                 state.task = Push;
             }
             Push => {
-                // In this view the pair advances up the board. The next
-                // rank starts eight squares above the present one.
-                if file < x {
-                    return seq(Shift, &[B(left + 7), B(left + 8)], Regroup);
+                if file <= x + 1 && distance(k, w + 8) > 1 {
+                    return seq(Lead, &[K(w + 8)], LeadAgain);
                 }
-                if file > x + 1 {
-                    return seq(Shift, &[B(left + 10), B(left + 9)], Reflect);
-                }
-                if distance(k, left + 10) == 1 {
-                    return seq(Lead, &[K(left + 11)], Push);
-                }
-                return seq(Lead, &[K(left + 10)], TestWait(left));
+                state.task = FirstBishop;
             }
-            TestWait(base) => {
-                if k == base + 16 {
-                    return seq(Wait, &[B(base - 6)], Advance(base));
+            LeadAgain => {
+                if rank == w / 8 + 1 {
+                    return seq(Again, &[K(w + 8)], FirstBishop);
                 }
-                state.task = Advance(base);
+                state.task = FirstBishop;
             }
-            Advance(base) => {
-                let moves = if file <= base % 8 {
-                    [B(base + 7), B(base + 8)]
-                } else if file == base % 8 + 1 {
-                    [B(base + 9), B(base + 8)]
+            FirstBishop | SecondBishop => {
+                let first = state.task == FirstBishop;
+                let b = if first && file > x + 1 {
+                    left + 1
                 } else {
-                    [B(base + 8), B(base + 9)]
+                    left
                 };
-                return seq(Raise, &moves, Regroup);
-            }
-            Reflect => {
-                state.view.reflect(7);
-                state.task = Regroup;
+                let dest = if file > b % 8 && p.occupied() & bit(v.actual(b + 9)) == 0 {
+                    b + 9
+                } else {
+                    b + 7
+                };
+                if first {
+                    return seq(First, &[B(dest)], SecondBishop);
+                }
+                return seq(Second, &[B(dest)], Regroup);
             }
             Regroup => {
-                if w % 8 < x + 1 {
-                    return seq(Join, &[K((y - 1) * 8 + w % 8 + 1)], Regroup);
-                }
-                if w != left + 2 {
-                    return seq(Join, &[K(left + 2)], Regroup);
-                }
+                assert_eq!(v.local(p.dark).max(v.local(p.light)), left + 1);
+                assert!(matches!(y, 4 | 5));
                 state.task = if y == 4 { Push } else { Finish };
+                if w != left + 2 {
+                    return state.sequence(p, Join, &[K(left + 2)], state.task);
+                }
             }
             Finish => {
-                if x > 1 {
-                    // For Bd6 Be6 Kf6 this is Bf5 Ke6 Be4 Bc6.
-                    return seq(
-                        Slide,
-                        &[B(left - 6), K(left + 1), B(left - 15), B(left - 1)],
-                        Finish,
-                    );
-                }
-                return seq(Approach, &[K(square(b"c5")), K(square(b"b5"))], TestTempo);
+                assert_eq!(w, left + 2);
+                return seq(Slide, &[B(left - 6), K(left + 1)], AfterKing);
             }
-            TestTempo => {
-                if k == square(b"b8") {
-                    return seq(Tempo, &[K(square(b"a5"))], Deliver);
+            AfterKing => {
+                if w != square(b"b6") {
+                    return seq(Complete, &[B(w - 16), B(w - 2)], Finish);
                 }
-                state.task = Deliver;
-            }
-            Deliver => {
-                return seq(
-                    Mate,
-                    &[
-                        K(square(b"a6")),
-                        B(square(b"d7")),
-                        B(square(b"c5")),
-                        B(square(b"d6")),
-                        B(square(b"c6")),
-                    ],
-                    End,
-                );
+                assert!(k == square(b"a8") || k == square(b"b8"));
+                let b = B(square(b"b7"));
+                let d = B(square(b"d6"));
+                let checks = if k == square(b"a8") { [b, d] } else { [d, b] };
+                return seq(Mate, &checks, End);
             }
             End | Setup => unreachable!("unexpected continuation {state:?}"),
         }
