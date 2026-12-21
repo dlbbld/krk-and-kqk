@@ -31,14 +31,15 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 # The documents that govern the project. Both gates apply to all of them.
-GOVERNING = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'PROJECT_DNA.md', 'TASKS.md',
+GOVERNING = ['README.md', 'kbbk/README.md', 'uci/README.md', 'AGENTS.md', 'CLAUDE.md', 'PROJECT_DNA.md', 'TASKS.md',
              'RELEASING.md', 'CHANGELOG.md', 'publication-readiness.md']
 # Trees whose Markdown is also governed, when they exist.
 GOVERNED_TREES = ['docs', 'decisions']
 # Trees searched for dependencies on the exchange folder, Markdown or not.
-CODE_TREES = ['tools', 'tests', 'src', 'kbbk/src', 'kbbk/tests']
+CODE_TREES = ['tools', 'tests', 'src', 'kbbk/src', 'kbbk/tests', 'uci/kbbk/src', 'uci/kbbk/tests']
 # Build and project configuration at the root, searched for the same reason.
-CODE_FILES = ['Cargo.toml', 'Cargo.lock', 'kbbk/Cargo.toml', 'kbbk/Cargo.lock']
+CODE_FILES = ['Cargo.toml', 'Cargo.lock', 'kbbk/Cargo.toml', 'kbbk/Cargo.lock',
+              'uci/kbbk/Cargo.toml', 'uci/kbbk/Cargo.lock']
 
 # The exchange folder, and the only references to it that are not dependencies.
 EXCHANGE = 'review-process'

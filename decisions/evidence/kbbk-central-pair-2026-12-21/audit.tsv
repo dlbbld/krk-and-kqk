@@ -1,0 +1,33 @@
+source	5c4cba06f75a6e9e
+starts	2503608
+draws	520
+maximum	47
+mean	34.091299
+sum	85351248
+white_edges	3813192
+black_edges	16867104
+finish_states	2040
+longest	8/1B6/8/8/8/8/8/K2kB3 w - - 0 1
+rule	1.1	2951240	Approach the centre
+rule	1.2	268600	Clear a square beside a king
+rule	1.3	17880	Cover the square across the middle
+rule	1.4	1320	Bring a bishop inside
+rule	1.5	256	Move a bishop away
+rule	2.1	213904	Put a bishop in place
+rule	2.2	23936	Move an attacked bishop away
+rule	2.3	332840	Line up a bishop
+rule	2.4	816	Change sides
+rule	2.5	88	Find another route
+rule	3.1	96	Black on a2
+rule	3.2	48	Black on b1
+rule	3.3	128	Turn the pair
+rule	3.4	128	Open the diagonal
+rule	4.1	344	Shift towards Black
+rule	4.2	296	Lead with the king
+rule	4.3	24	Wait with the right bishop
+rule	4.4	552	Advance the pair
+rule	4.5	416	Rejoin the pair
+rule	5.1	176	Slide left
+rule	5.2	48	Walk to b5
+rule	5.3	8	Wait on a5
+rule	5.4	48	Mate in the corner

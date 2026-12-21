@@ -16,6 +16,19 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## Two bishops against a lone king, 2026-12-21
+
+Daniel requested standalone development of KBBK, a king and two bishops on
+opposite colours against a lone king. Aim for a procedure that a player can
+follow on the board and that mates within 50 White moves. Give it its own
+code, controller and instructions. He expects the method to change and
+forbids work on a KBBK method book until he explicitly gives the go-ahead.
+
+[Central Pair](../../docs/methods/kbbk-central-pair-method.md) is a proposed
+first procedure and working name. Its [development measurement](../kbbk-central-pair-2026-12-21.md)
+stands separately from the three article methods. The release scope is
+unchanged.
+
 ## Remove the unadopted experiments from the controller, 2026-12-07
 
 Daniel decided to remove the unadopted experiments from the controller

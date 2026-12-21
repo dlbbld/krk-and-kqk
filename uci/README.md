@@ -2,6 +2,8 @@
 
 These UCI engines train the published KRK half-board, KRK quarter-board and KQK Knight Follow methods. Build them with the commands below.
 
+For two bishops, see the separate [KBBK Central Pair development engine](../kbbk/README.md#practise-in-a-chess-gui).
+
 1. In your chess GUI, add the matching executable as a UCI engine.
 2. Open the exercise PGN, choose a game and start playing from its displayed position. You can also paste any position from the [FEN list](training/training-positions.txt) into the GUI.
 3. Play White and assign the engine to Black.
