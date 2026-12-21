@@ -26,11 +26,16 @@ forbids work on a KBBK method book until he explicitly gives the go-ahead.
 
 Daniel adopted the simplified [Central Pair procedure](../../docs/methods/kbbk-central-pair-method.md)
 after checking a separate experiment. The king changes sides once for either
-corner start. Both bishops use one direction rule on the advance. The slide
-continues until the king reaches b6, then both bishops give check. The simpler
-setup and finish increase the maximum from [47](../kbbk-central-pair-2026-12-21.md)
-to [50 White moves](../kbbk-single-step-2026-12-21.md). KBBK remains separate
-from the three article methods. The release scope is unchanged.
+corner start. Both bishops use one direction rule on the advance. This first
+simplification changed the maximum from [47](../kbbk-central-pair-2026-12-21.md)
+to [50 White moves](../kbbk-single-step-2026-12-21.md).
+
+Daniel then found 28.Bd7 in the 50-move game, forcing mate on move 31.
+He approved replacing phase five with the [direct corner finish](../kbbk-direct-finish-2026-12-21.md)
+and retaining phases one to four. Play towards the nearer corner, choosing
+the king's side for a central pair. The new maximum is 38 White moves.
+KBBK remains separate from the three article methods. The release scope
+is unchanged.
 
 ## Remove the unadopted experiments from the controller, 2026-12-07
 

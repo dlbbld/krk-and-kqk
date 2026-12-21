@@ -1,7 +1,7 @@
 # KBBK Central Pair development controller
 
 Read the [playing instructions](../docs/methods/kbbk-central-pair-method.md)
-or replay the [five annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
+or replay the [six annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
 This crate has its own manifest, board, controller, executable, verification
 and tests. Run the commands below from the repository root. On Windows the
 executable ends in `.exe`.
@@ -54,9 +54,13 @@ the engine. Open a linked score to compare your play.
 
 | Exercise | Starting FEN |
 | --- | --- |
-| [Two checks in the corner](../docs/methods/examples/kbbk/corner.pgn) | `8/7k/8/4BK2/4B3/8/8/8 w - - 0 1` |
+| [The direct corner finish](../docs/methods/examples/kbbk/corner.pgn) | `8/7k/8/4BK2/4B3/8/8/8 w - - 0 1` |
 | [Build the pair](../docs/methods/examples/kbbk/setup.pgn) | `8/8/8/8/3k4/8/8/2K1B2B w - - 0 1` |
 | [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/8/8/8/K1k1B2B w - - 0 1` |
+
+The [31-move game](../docs/methods/examples/kbbk/direct.pgn) and the longest
+defence share a start. In the 31-move game, Black plays 17...Ka6. In the
+38-move game Black plays 17...Ka7 instead.
 
 The lone king takes an exposed bishop, seeks a draw when possible and
 otherwise delays mate. With the bishops the engine chooses a longest
@@ -68,7 +72,7 @@ Use a GUI that sends the initial FEN and the moves played. A new bare FEN
 resets the procedure. After a legal move outside the method the engine
 starts the procedure again after the defender replies. A bishop capture
 ends the exercise. Training scores ignore earlier clock and repetition
-history. The 50-move result applies to uninterrupted method play from a
+history. The 38-move result applies to uninterrupted method play from a
 fresh winning start.
 
 ## Verify and replay
@@ -81,11 +85,11 @@ kbbk/target/release/kbbk_daniel audit
 ```
 
 The two exhaustive tests are marked ignored in quick builds. The command
-above includes both. The [development record](../decisions/kbbk-single-step-2026-12-21.md)
+above includes both. The [development record](../decisions/kbbk-direct-finish-2026-12-21.md)
 gives the source snapshot and measured results.
 
 With Python 3.10 or later and python-chess installed, check the longest line,
-export a game from a chosen start or compare all five example
+export a game from a chosen start or compare all six example
 scores and rule labels with a fresh replay.
 
 ```sh
@@ -98,7 +102,7 @@ python -m unittest discover -s tests -p test_kbbk_validate.py
 
 After an instruction change, rebuild the release binary and run the tests
 and audit. Use `python tools/checks/kbbk_examples.py --write` to regenerate
-the five PGNs and the marked score tables. Check the surrounding prose by
+the six PGNs and the marked score tables. Check the surrounding prose by
 hand. The script rejects incomplete rule coverage. The optional engine
 check plays each example start through to mate with both orientations.
 

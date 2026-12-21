@@ -1,0 +1,43 @@
+[Event "KBBK Central Pair development (direct)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/8/8/K1k1B2B w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "31"]
+[Source "9eb5f7e0756213e7"]
+
+1. Bb7 { [%rule 1.1] Leave a corner. } 1... Kd1 2. Bh4
+{ [%rule 1.4] Cover the square across the middle. } 2... Kc2 3. Ka2
+{ [%rule 1.2] Approach the centre. } 3... Kc3 4. Ka3
+{ [%rule 1.2] Approach the centre. } 4... Kc4 5. Ka4
+{ [%rule 1.2] Approach the centre. } 5... Kc5 6. Ba6
+{ [%rule 1.4] Cover the square across the middle. } 6... Kb6 7. Bf1
+{ [%rule 1.5] Move a bishop away. } 7... Kc5 8. Be2
+{ [%rule 1.4] Cover the square across the middle. } 8... Kd4 9. Kb4
+{ [%rule 1.2] Approach the centre. } 9... Ke3 10. Ba6
+{ [%rule 1.4] Cover the square across the middle. } 10... Ke4 11. Kc4
+{ [%rule 1.2] Approach the centre. } 11... Ke5 12. Bf2
+{ [%rule 2.2] Line up a bishop. } 12... Kd6 13. Bd4
+{ [%rule 2.1] Put a bishop in place. } 13... Kc6 14. Bb5+
+{ [%rule 2.4] Find another route. } 14... Kd6 15. Ba4
+{ [%rule 2.4] Find another route. } 15... Kc7 16. Kc5
+{ [%rule 2.3] Change sides. } 16... Kb7 17. Bc6+
+{ [%rule 2.2] Line up a bishop. } 17... Ka6 18. Bd5
+{ [%rule 2.1] Put a bishop in place. } 18... Ka7 19. Kc4+
+{ [%rule 3.1] Change sides if Black is next to a1. } 19... Kb8 20. Be4
+{ [%rule 3.3] Open the diagonal. } 20... Kc7 21. Bc5
+{ [%rule 4.3] Advance the first bishop. } 21... Kd7 22. Bd5
+{ [%rule 4.4] Advance the other bishop. } 22... Kc7 23. Kb5
+{ [%rule 4.5] Rejoin the pair. } 23... Kb8 24. Bb6
+{ [%rule 4.3] Advance the first bishop. } 24... Kc8 25. Bc6
+{ [%rule 4.4] Advance the other bishop. } 25... Kb8 26. Ka6
+{ [%rule 4.5] Rejoin the pair. } 26... Kc8 27. Ba5
+{ [%rule 5.2] Clear the way. } 27... Kb8 28. Bd7
+{ [%rule 5.3] Raise the right bishop. } 28... Ka8 29. Bb4
+{ [%rule 5.4] Move the left bishop. } 29... Kb8 30. Bd6+
+{ [%rule 5.6(1)] Three files to the right. } 30... Ka8 31. Bc6#
+{ [%rule 5.6(2)] Two files to the right. } 1-0

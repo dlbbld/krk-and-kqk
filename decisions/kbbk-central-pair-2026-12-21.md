@@ -1,5 +1,7 @@
 # KBBK Central Pair development measurement, 21 December 2026
 
+**Earlier version.** For the current method see the [direct corner finish](kbbk-direct-finish-2026-12-21.md).
+
 Daniel requested a standalone method for a king and two bishops on opposite
 colours against a lone king. Central Pair is a first development proposal.
 Its [instructions and games](https://github.com/dlbbld/krk-and-kqk/blob/9e3d9f741358e716ecd0681ed8251b469f1b6277/docs/methods/kbbk-central-pair-method.md)

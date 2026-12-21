@@ -1,6 +1,8 @@
 # KBBK Central Pair with single-step advances, 21 December 2026
 
-Daniel adopted the simplified [playing instructions](../docs/methods/kbbk-central-pair-method.md)
+**Earlier version.** The [direct corner finish](kbbk-direct-finish-2026-12-21.md) supersedes the slide described here.
+
+Daniel adopted the simplified [playing instructions](https://github.com/dlbbld/krk-and-kqk/blob/a6ae0ecec36bd6b42ac79fe68dc4781ec1707eb4/docs/methods/kbbk-central-pair-method.md)
 for development. The two bishops use the same direction rule on each advance.
 The king changes sides once for either corner start in phase three. The
 slide stops when our king reaches b6 and the two checks follow immediately.
@@ -14,7 +16,7 @@ slide stops when our king reaches b6 and the two checks follow immediately.
 | Starts with a 50-move line | 0 | 128 |
 | Mean of the per-start maxima | 34.091299 | 37.345556 |
 
-The [longest example](../docs/methods/examples/kbbk/longest.pgn) starts at
+The [longest example](https://github.com/dlbbld/krk-and-kqk/blob/a6ae0ecec36bd6b42ac79fe68dc4781ec1707eb4/docs/methods/examples/kbbk/longest.pgn) starts at
 `8/8/8/8/8/8/8/K1k1B2B w - - 0 1` and ends on ply 99. Both sides prolong
 the game within the procedure. The maximum counts every permitted White
 choice, including ties, and every legal Black reply. A faster mate may
@@ -26,7 +28,7 @@ The [board test](../kbbk/tests/domain.rs) computes unrestricted winning
 distances backwards from checkmates. It verifies the legal moves, 520
 drawn starting positions and 2,503,608 winning starts. Each labelled board
 counts once, so rotations and reflections are included. There is no table
-input to the [controller](../kbbk/src/controller.rs).
+input to the [controller](https://github.com/dlbbld/krk-and-kqk/blob/a6ae0ecec36bd6b42ac79fe68dc4781ec1707eb4/kbbk/src/controller.rs).
 
 The [exhaustive audit](../kbbk/src/audit.rs) checks the same winning
 domain. It rejects missing moves, illegal moves, captures of a bishop,
@@ -72,8 +74,9 @@ the same audit as the adopted commit. The [Python replay](../tools/kbbk_validate
 independently computed each source identity and checked a longest game for
 each build.
 
-From the repository root with the two commits available, Git, Rust, Python
-and python-chess installed, run the following commands.
+Run the following commands from a checkout of
+`a6ae0ecec36bd6b42ac79fe68dc4781ec1707eb4` with the two earlier commits
+available and Git, Rust, Python and python-chess installed.
 
 ```sh
 python tools/checks/kbbk_single_step.py

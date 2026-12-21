@@ -45,12 +45,14 @@ Open a PGN in a chess program to replay it from its starting position. The rule 
 [Instructions and scores](../kbbk-central-pair-method.md) · [Play another defence](../../../kbbk/README.md#try-a-game)
 
 Each move uses the actual squares. Rule names use the current board
-picture. In the first game the two match from move 3 to mate.
+picture. In the first game the two match from move 3 through move 10.
+The last two games show different defences from the same start.
 
 | What to follow | Annotated game |
 | --- | --- |
-| The advance, the slide and the two checks | [Corner game, 32 moves](kbbk/corner.pgn) |
-| Every rule in the first two phases | [Seventeen rules, 48 moves](kbbk/setup.pgn) |
-| When to lead twice with the king | [Turning the pair, 25 moves](kbbk/switch.pgn) |
-| The other order for the checks | [Black starts on b1, 32 moves](kbbk/b1.pgn) |
-| How long the procedure can take | [Longest defence, 50 moves](kbbk/longest.pgn) |
+| When the pair reaches d6 and e6 | [Corner game, 17 moves](kbbk/corner.pgn) |
+| Every rule in the first two phases | [Twenty-one rules, 36 moves](kbbk/setup.pgn) |
+| When to lead twice with the king | [Turning the pair, 19 moves](kbbk/switch.pgn) |
+| Walking behind the pair | [Black starts on b1, 20 moves](kbbk/b1.pgn) |
+| The finish with 28.Bd7 | [Direct mate, 31 moves](kbbk/direct.pgn) |
+| How long the procedure can take | [Longest defence, 38 moves](kbbk/longest.pgn) |

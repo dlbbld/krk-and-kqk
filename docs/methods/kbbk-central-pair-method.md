@@ -6,8 +6,8 @@
 colours against Black's lone king. White moves first. Start with a fresh
 halfmove clock and no previous occurrences of the position.
 
-The [development check](../../decisions/kbbk-single-step-2026-12-21.md)
-found a maximum of **50 White moves** for the controller, counting every
+The [development check](../../decisions/kbbk-direct-finish-2026-12-21.md)
+found a maximum of **38 White moves** for the controller, counting every
 permitted White choice and every legal Black reply. The two drawn patterns
 below explain why the starting domain matters.
 
@@ -17,10 +17,7 @@ below explain why the starting domain matters.
 2. Bring the two bishops together under his protection.
 3. Turn the formation so that Black's king is ahead of the bishops.
 4. Move the bishops forward as a pair until they reach the sixth rank.
-5. Slide the formation along that rank to the corner and give two checks.
-
-The same advance works on the fourth and fifth ranks. The same four moves
-slide the formation one file at a time.
+5. Put our king on the side of the nearer corner and mate there.
 
 ## Definitions
 
@@ -132,8 +129,8 @@ Our pieces are on c4, d4 and d5. Check 3.1 once, then choose between
 
 After Black replies to Kd3 or Be4, turn or reflect the picture until
 the bishops stand side by side on a rank, our king immediately to their
-right on the same rank and Black above them. **Keep this picture to the
-end of the game.**
+right on the same rank and Black above them. **Keep this picture throughout
+phase four.**
 
 ### Phase four. Advance the pair
 
@@ -159,30 +156,41 @@ when Black is on that bishop's file.
   the square immediately to the right of the new pair on its rank.
   With the bishops on rank 5, repeat from 4.1. On rank 6, go to 5.1.
 
-### Phase five. Slide to the corner and mate
+### Phase five. Mate in the nearer corner
 
-- **5.1 Start a slide.**
-  1. **5.1(1) Bishop down and right.** Move the right bishop one
-     diagonal step down-right.
-  2. **5.1(2) King one file left.** Move our king onto the square the
-     bishop vacated.
+At the end of phase four our king stands immediately to the right of the
+bishops. We want him on the **corner side** of the pair. In the picture
+we use for the finish, the mating corner is a8.
 
-  If our king has reached **b6**, go straight to 5.3. Otherwise use 5.2.
+- **5.1 Walk behind the bishops.** If both bishops are in the left half
+  of the board (files a to d), walk our king around them in three moves.
+  Step down-left, then left along rank 5, then up-left onto rank 6.
+  Otherwise **swap left and right** in the picture without playing a move.
+  This includes the central pair d6 and e6.
 
-- **5.2 Complete the slide.** Move the same bishop twice.
-  1. **5.2(1) Bishop down and left.** Take one diagonal step down-left.
-  2. **5.2(2) Bishop two squares up and left.** Go two diagonal steps
-     up-left in a single move.
+  Our king is now immediately to the left of the pair on a6, b6 or c6.
+  Keep this picture until mate.
 
-  That bishop is now the left bishop. Repeat from 5.1 with the new right bishop.
+- **5.2 Clear the way.** If Black is on the right bishop's file, move
+  the left bishop one diagonal step down-left. Otherwise go straight to 5.3.
+- **5.3 Raise the right bishop.** Move the right bishop one diagonal
+  step up-right.
+- **5.4 Move the left bishop.** If our king is on a6, take the left
+  bishop one step down-right and skip to 5.6. If our king is on b6 or c6,
+  move the left bishop up-right to rank 7 in one move. It lands beside
+  the other bishop. Continue with 5.5.
+- **5.5 Step left.** Move our king one square left.
+- **5.6 Bring the bishops to the sixth rank.** Count from our king's
+  **current** square. Both destinations are on his rank.
+  1. **5.6(1) Three files to the right.** Move a bishop to the square
+     three files to the right of our king.
+  2. **5.6(2) Two files to the right.** Move the other bishop to the
+     square two files to his right.
 
-- **5.3 Give two checks.** Our bishops are on a6 and c5. Both take
-  one diagonal step **up-right**.
-  1. **5.3(1) Check.** Start with the bishop that gives check.
-  2. **5.3(2) Mate.** Move the other bishop to give mate.
+  With our king on a6, the second move gives mate. With our king on b6,
+  continue with 5.7.
 
-  Against Ka8 play **Bb7+** then **Bd6#**. Against Kb8 play **Bd6+**
-  then **Bb7#**.
+- **5.7 Mate on d5.** Play Bd5#.
 
 ## Explanations
 
@@ -206,24 +214,33 @@ the right bishop's file, so start with the left bishop and play Be5.
 After ...Kd7 or ...Ke7 play Bd5. After ...Kf7 play Bf5 instead. The
 second bishop responds to Black's new file.
 
-**Sliding.** With bishops on d6 and e6 and our king on f6, play Bf5,
-Ke6, Be4, Bc6. The other bishop stays on d6. Now the d6 bishop takes
-the same route one file farther left. On the final slide, stop as soon
-as our king reaches b6 and give the two checks.
+**Timing the finish.** With our king on a6, the bishops on b6 and c6
+and Black on c8, the immediate Bd7+ would lose a bishop to ...Kxd7.
+Rule 5.2 gives Ba5, forcing ...Kb8. Now Bd7 forces ...Ka8. After
+Bb4 and ...Kb8, count three files from a6 to d6 and two files to c6.
+The finish is Bd6+ Ka8 Bc6#.
+
+**Counting from the king.** If our king starts the finish on c6, he
+steps to b6 in 5.5. The two destinations in 5.6 are now e6 and d6.
+The bishop on e6 gives mate on d5.
 
 ### Reading the game scores
 
 The moves use the actual squares. Directions in the rule names use the
-current board picture. Each game follows one of the longest permitted
-lines from its starting position. Both sides prolong the game whenever
-they have a choice.
+current board picture. In five games both sides prolong the game whenever
+they have a choice. The 31-move game shows a particular defence and can
+be compared with the longest defence from the same position.
 
-### The corner and the two checks
+### The two central files
 
 Turn the board halfway around to see Black on a2. We change sides with
-Kf4+ and open the diagonal with Bd4. From move 3 the picture matches
-the actual board. Black is on f7, to the right of the pair, so our right
-bishop leads with Bf5. After 30...Kb8, Bd6 gives the first check.
+Kf4+ and open the diagonal with Bd4. From moves 3 to 10 the picture
+matches the actual board. Black is on f7, to the right of the pair,
+so our right bishop leads with Bf5.
+
+After 10...Kd8 our bishops stand on d6 and e6. We choose the corner
+on our king's side, h8, and swap left and right. Our king is now on c6
+in the picture. Rule 5.7 gives mate on d5, which is e5 on the actual board.
 
 <!-- kbbk corner -->
 
@@ -235,45 +252,30 @@ bishop leads with Bf5. After 30...Kb8, Bd6 gives the first check.
 | 2 | Bd4 | 3.3 Open the diagonal | Kf7 |
 | 3 | Bf5 | 4.3 Advance the first bishop | Ke7 |
 | 4 | Be5 | 4.4 Advance the other bishop | Kf7 |
-| 5 | Kg5 | 4.5 Rejoin the pair | Kg8 |
-| 6 | Bg6 | 4.3 Advance the first bishop | Kf8 |
-| 7 | Bf6 | 4.4 Advance the other bishop | Kg8 |
-| 8 | Kh6 | 4.5 Rejoin the pair | Kf8 |
-| 9 | Bh5 | 5.1(1) Bishop down and right | Kg8 |
-| 10 | Kg6 | 5.1(2) King one file left | Kf8 |
-| 11 | Bg4 | 5.2(1) Bishop down and left | Ke8 |
-| 12 | Be6 | 5.2(2) Bishop two squares up and left | Kf8 |
-| 13 | Bg5 | 5.1(1) Bishop down and right | Ke8 |
-| 14 | Kf6 | 5.1(2) King one file left | Kd8 |
-| 15 | Bf4 | 5.2(1) Bishop down and left | Ke8 |
-| 16 | Bd6 | 5.2(2) Bishop two squares up and left | Kd8 |
-| 17 | Bf5 | 5.1(1) Bishop down and right | Ke8 |
-| 18 | Ke6 | 5.1(2) King one file left | Kd8 |
-| 19 | Be4 | 5.2(1) Bishop down and left | Kc8 |
-| 20 | Bc6 | 5.2(2) Bishop two squares up and left | Kd8 |
-| 21 | Be5 | 5.1(1) Bishop down and right | Kc8 |
-| 22 | Kd6 | 5.1(2) King one file left | Kb8 |
-| 23 | Bd4 | 5.2(1) Bishop down and left | Kc8 |
-| 24 | Bb6 | 5.2(2) Bishop two squares up and left | Kb8 |
-| 25 | Bd5 | 5.1(1) Bishop down and right | Kc8 |
-| 26 | Kc6 | 5.1(2) King one file left | Kb8 |
-| 27 | Bc4 | 5.2(1) Bishop down and left | Ka8 |
-| 28 | Ba6 | 5.2(2) Bishop two squares up and left | Kb8 |
-| 29 | Bc5 | 5.1(1) Bishop down and right | Ka8 |
-| 30 | Kb6 | 5.1(2) King one file left | Kb8 |
-| 31 | Bd6+ | 5.3(1) Check | Ka8 |
-| 32 | Bb7# | 5.3(2) Mate |  |
+| 5 | Kg5 | 4.5 Rejoin the pair | Ke8 |
+| 6 | Kg6 | 4.1 Step forward | Ke7 |
+| 7 | Kg7 | 4.2 Step forward again | Ke8 |
+| 8 | Bd6 | 4.3 Advance the first bishop | Kd8 |
+| 9 | Be6 | 4.4 Advance the other bishop | Ke8 |
+| 10 | Kf6 | 4.5 Rejoin the pair | Kd8 |
+| 11 | Bf5 | 5.2 Clear the way | Ke8 |
+| 12 | Bc7 | 5.3 Raise the right bishop | Kf8 |
+| 13 | Bd7 | 5.4 Move the left bishop | Kg8 |
+| 14 | Kg6 | 5.5 Step left | Kf8 |
+| 15 | Bd6+ | 5.6(1) Three files to the right | Kg8 |
+| 16 | Be6+ | 5.6(2) Two files to the right | Kh8 |
+| 17 | Be5# | 5.7 Mate on d5 |  |
 
 [Annotated PGN](examples/kbbk/corner.pgn)
 
 <!-- /kbbk corner -->
 
-### A game with seventeen rules
+### A game with twenty-one rules
 
 This game uses every rule in phases one and two. On move 3, Bh4 clears
 e1 beside our king. On move 4, Bf1 covers d3 across the middle from
 Black's king on e3. Watch the two changes of sides. Ke3 on move 14
-helps us assemble the pair. Kd3+ on move 17 responds to Black's approach
+helps us assemble the pair. Kd3 on move 17 responds to Black's approach
 to the corner.
 
 <!-- kbbk setup -->
@@ -296,40 +298,28 @@ to the corner.
 | 12 | Bd4 | 2.1 Put a bishop in place | Kf4 |
 | 13 | Bd1 | 2.4 Find another route | Kg3 |
 | 14 | Ke3 | 2.3 Change sides | Kg2 |
-| 15 | Bf3+ | 2.2 Line up a bishop | Kf1 |
-| 16 | Be4 | 2.1 Put a bishop in place | Kg1 |
-| 17 | Kd3+ | 3.1 Change sides if Black is next to a1 | Kh2 |
-| 18 | Bd5 | 3.3 Open the diagonal | Kg3 |
-| 19 | Be3 | 4.3 Advance the first bishop | Kh2 |
-| 20 | Be4 | 4.4 Advance the other bishop | Kg3 |
-| 21 | Ke2 | 4.5 Rejoin the pair | Kh2 |
-| 22 | Bf2 | 4.3 Advance the first bishop | Kh3 |
-| 23 | Bf3 | 4.4 Advance the other bishop | Kh2 |
-| 24 | Kf1 | 4.5 Rejoin the pair | Kh3 |
-| 25 | Be1 | 5.1(1) Bishop down and right | Kh2 |
-| 26 | Kf2 | 5.1(2) King one file left | Kh3 |
-| 27 | Bd2 | 5.2(1) Bishop down and left | Kh2 |
-| 28 | Bf4+ | 5.2(2) Bishop two squares up and left | Kh3 |
-| 29 | Be2 | 5.1(1) Bishop down and right | Kh4 |
-| 30 | Kf3 | 5.1(2) King one file left | Kh3 |
-| 31 | Bd3 | 5.2(1) Bishop down and left | Kh4 |
-| 32 | Bf5 | 5.2(2) Bishop two squares up and left | Kh5 |
-| 33 | Be3 | 5.1(1) Bishop down and right | Kh4 |
-| 34 | Kf4 | 5.1(2) King one file left | Kh5 |
-| 35 | Bd4 | 5.2(1) Bishop down and left | Kh4 |
-| 36 | Bf6+ | 5.2(2) Bishop two squares up and left | Kh5 |
-| 37 | Be4 | 5.1(1) Bishop down and right | Kh6 |
-| 38 | Kf5 | 5.1(2) King one file left | Kh5 |
-| 39 | Bd5 | 5.2(1) Bishop down and left | Kh6 |
-| 40 | Bf7 | 5.2(2) Bishop two squares up and left | Kh7 |
-| 41 | Be5 | 5.1(1) Bishop down and right | Kh6 |
-| 42 | Kf6 | 5.1(2) King one file left | Kh7 |
-| 43 | Bd6 | 5.2(1) Bishop down and left | Kh6 |
-| 44 | Bf8+ | 5.2(2) Bishop two squares up and left | Kh7 |
-| 45 | Be6 | 5.1(1) Bishop down and right | Kh8 |
-| 46 | Kf7 | 5.1(2) King one file left | Kh7 |
-| 47 | Bf5+ | 5.3(1) Check | Kh8 |
-| 48 | Bg7# | 5.3(2) Mate |  |
+| 15 | Bf3+ | 2.2 Line up a bishop | Kg1 |
+| 16 | Be4 | 2.1 Put a bishop in place | Kh2 |
+| 17 | Kd3 | 3.1 Change sides if Black is next to a1 | Kg3 |
+| 18 | Bd5 | 3.3 Open the diagonal | Kg4 |
+| 19 | Ke3 | 4.1 Step forward | Kf5 |
+| 20 | Kf3 | 4.2 Step forward again | Kg5 |
+| 21 | Be6 | 4.3 Advance the first bishop | Kh4 |
+| 22 | Be5 | 4.4 Advance the other bishop | Kg5 |
+| 23 | Ke4 | 4.5 Rejoin the pair | Kh5 |
+| 24 | Kf4 | 4.1 Step forward | Kg6 |
+| 25 | Kg4 | 4.2 Step forward again | Kh6 |
+| 26 | Bf7 | 4.3 Advance the first bishop | Kh7 |
+| 27 | Bf6 | 4.4 Advance the other bishop | Kh6 |
+| 28 | Kf5 | 4.5 Rejoin the pair | Kh7 |
+| 29 | Ke6 | 5.1 Walk behind the bishops | Kh6 |
+| 30 | Ke7 | 5.1 Walk behind the bishops | Kh7 |
+| 31 | Kf8 | 5.1 Walk behind the bishops | Kh6 |
+| 32 | Be8 | 5.2 Clear the way | Kh7 |
+| 33 | Bg5 | 5.3 Raise the right bishop | Kh8 |
+| 34 | Bd7 | 5.4 Move the left bishop | Kh7 |
+| 35 | Bf5+ | 5.6(1) Three files to the right | Kh8 |
+| 36 | Bf6# | 5.6(2) Two files to the right |  |
 
 [Annotated PGN](examples/kbbk/setup.pgn)
 
@@ -354,26 +344,20 @@ the lone king to d6, just one rank ahead.
 | 3 | Kc6 | 4.2 Step forward again | Kb3 |
 | 4 | Bd3 | 4.3 Advance the first bishop | Ka2 |
 | 5 | Bd4 | 4.4 Advance the other bishop | Ka3 |
-| 6 | Kd5 | 4.5 Rejoin the pair | Kb4 |
-| 7 | Bc4 | 4.3 Advance the first bishop | Ka5 |
-| 8 | Bc5 | 4.4 Advance the other bishop | Ka4 |
-| 9 | Kc6 | 4.5 Rejoin the pair | Ka5 |
-| 10 | Bd6 | 5.1(1) Bishop down and right | Ka4 |
-| 11 | Kc5 | 5.1(2) King one file left | Ka3 |
-| 12 | Be5 | 5.2(1) Bishop down and left | Ka4 |
-| 13 | Bc3 | 5.2(2) Bishop two squares up and left | Ka3 |
-| 14 | Bd5 | 5.1(1) Bishop down and right | Ka4 |
-| 15 | Kc4 | 5.1(2) King one file left | Ka3 |
-| 16 | Be4 | 5.2(1) Bishop down and left | Ka2 |
-| 17 | Bc2 | 5.2(2) Bishop two squares up and left | Ka3 |
-| 18 | Bd4 | 5.1(1) Bishop down and right | Ka2 |
-| 19 | Kc3 | 5.1(2) King one file left | Ka1 |
-| 20 | Be3 | 5.2(1) Bishop down and left | Ka2 |
-| 21 | Bc1 | 5.2(2) Bishop two squares up and left | Ka1 |
-| 22 | Bd3 | 5.1(1) Bishop down and right | Ka2 |
-| 23 | Kc2 | 5.1(2) King one file left | Ka1 |
-| 24 | Bb2+ | 5.3(1) Check | Ka2 |
-| 25 | Bc4# | 5.3(2) Mate |  |
+| 6 | Kd5 | 4.5 Rejoin the pair | Ka2 |
+| 7 | Kc5 | 4.1 Step forward | Kb3 |
+| 8 | Kb5 | 4.2 Step forward again | Ka3 |
+| 9 | Bc2 | 4.3 Advance the first bishop | Ka2 |
+| 10 | Bc3 | 4.4 Advance the other bishop | Ka3 |
+| 11 | Kc4 | 4.5 Rejoin the pair | Ka2 |
+| 12 | Kd3 | 5.1 Walk behind the bishops | Ka3 |
+| 13 | Kd2 | 5.1 Walk behind the bishops | Ka2 |
+| 14 | Kc1 | 5.1 Walk behind the bishops | Ka3 |
+| 15 | Bd1 | 5.2 Clear the way | Ka2 |
+| 16 | Bb4 | 5.3 Raise the right bishop | Ka1 |
+| 17 | Be2 | 5.4 Move the left bishop | Ka2 |
+| 18 | Bc4+ | 5.6(1) Three files to the right | Ka1 |
+| 19 | Bc3# | 5.6(2) Two files to the right |  |
 
 [Annotated PGN](examples/kbbk/switch.pgn)
 
@@ -383,8 +367,9 @@ the lone king to d6, just one rank ahead.
 
 Play Kc5 and swap top and bottom. After 1...Kc1, Black is on c8 in the
 picture. Open the diagonal with Be5 on the actual board. From move 3,
-look at the board turned halfway around. At the end, 30...Kh1 puts
-Black on a8 in this picture. The check on b7 comes first this time.
+look at the board turned halfway around. After 12...Kg1 the bishops
+are on b6 and c6 in that picture. Our king walks behind them from d6
+via c5 and b5 to a6.
 
 <!-- kbbk b1 -->
 
@@ -393,52 +378,39 @@ Black on a8 in this picture. The check on b7 comes first this time.
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
 | 1 | Kc5 | 3.1 Change sides if Black is next to a1 | Kc1 |
-| 2 | Be5 | 3.3 Open the diagonal | Kb1 |
-| 3 | Bc4 | 4.3 Advance the first bishop | Kc1 |
-| 4 | Bd4 | 4.4 Advance the other bishop | Kb1 |
-| 5 | Kb4 | 4.5 Rejoin the pair | Kc2 |
-| 6 | Bc3 | 4.3 Advance the first bishop | Kb1 |
-| 7 | Bb3 | 4.4 Advance the other bishop | Kc1 |
-| 8 | Ka3 | 4.5 Rejoin the pair | Kb1 |
-| 9 | Ba4 | 5.1(1) Bishop down and right | Kc1 |
-| 10 | Kb3 | 5.1(2) King one file left | Kb1 |
-| 11 | Bb5 | 5.2(1) Bishop down and left | Kc1 |
-| 12 | Bd3 | 5.2(2) Bishop two squares up and left | Kd1 |
-| 13 | Bb4 | 5.1(1) Bishop down and right | Kc1 |
-| 14 | Kc3 | 5.1(2) King one file left | Kd1 |
-| 15 | Bc5 | 5.2(1) Bishop down and left | Kc1 |
-| 16 | Be3+ | 5.2(2) Bishop two squares up and left | Kd1 |
-| 17 | Bc4 | 5.1(1) Bishop down and right | Ke1 |
-| 18 | Kd3 | 5.1(2) King one file left | Kd1 |
-| 19 | Bd5 | 5.2(1) Bishop down and left | Ke1 |
-| 20 | Bf3 | 5.2(2) Bishop two squares up and left | Kf1 |
-| 21 | Bd4 | 5.1(1) Bishop down and right | Ke1 |
-| 22 | Ke3 | 5.1(2) King one file left | Kf1 |
-| 23 | Be5 | 5.2(1) Bishop down and left | Ke1 |
-| 24 | Bg3+ | 5.2(2) Bishop two squares up and left | Kf1 |
-| 25 | Be4 | 5.1(1) Bishop down and right | Kg1 |
-| 26 | Kf3 | 5.1(2) King one file left | Kf1 |
-| 27 | Bf5 | 5.2(1) Bishop down and left | Kg1 |
-| 28 | Bh3 | 5.2(2) Bishop two squares up and left | Kh1 |
-| 29 | Bf4 | 5.1(1) Bishop down and right | Kg1 |
-| 30 | Kg3 | 5.1(2) King one file left | Kh1 |
-| 31 | Bg2+ | 5.3(1) Check | Kg1 |
-| 32 | Be3# | 5.3(2) Mate |  |
+| 2 | Be5 | 3.3 Open the diagonal | Kd2 |
+| 3 | Kc4 | 4.1 Step forward | Ke3 |
+| 4 | Kc3 | 4.2 Step forward again | Ke2 |
+| 5 | Bf4 | 4.3 Advance the first bishop | Kd1 |
+| 6 | Be4 | 4.4 Advance the other bishop | Ke1 |
+| 7 | Kd4 | 4.5 Rejoin the pair | Kf1 |
+| 8 | Kd3 | 4.1 Step forward | Kf2 |
+| 9 | Kd2 | 4.2 Step forward again | Kf1 |
+| 10 | Bg3 | 4.3 Advance the first bishop | Kg1 |
+| 11 | Bf3 | 4.4 Advance the other bishop | Kf1 |
+| 12 | Ke3 | 4.5 Rejoin the pair | Kg1 |
+| 13 | Kf4 | 5.1 Walk behind the bishops | Kf1 |
+| 14 | Kg4 | 5.1 Walk behind the bishops | Kg1 |
+| 15 | Kh3 | 5.1 Walk behind the bishops | Kf1 |
+| 16 | Bh4 | 5.2 Clear the way | Kg1 |
+| 17 | Be2 | 5.3 Raise the right bishop | Kh1 |
+| 18 | Bg5 | 5.4 Move the left bishop | Kg1 |
+| 19 | Be3+ | 5.6(1) Three files to the right | Kh1 |
+| 20 | Bf3# | 5.6(2) Two files to the right |  |
 
 [Annotated PGN](examples/kbbk/b1.pgn)
 
 <!-- /kbbk b1 -->
 
-### A longest defence
+### The direct finish in 31 moves
 
-The bishop leaves h1 for b7. After 1...Kd1, Bh4 covers e1 across the
-middle. On move 16 we change sides to finish assembling the pair. On
-move 19 we change sides again because Black's king is next to a1 in
-the new picture. The pair reaches the sixth rank on move 25. From
-move 27, count five full slides and the start of a sixth before the
-two checks.
+After 26...Kc8 our king stands on a6 with the bishops on b6 and c6.
+Use the actual board for the finish. Black is directly above the right
+bishop, so 27.Ba5 forces 27...Kb8. Our king stays on a6. The bishops
+finish the game with **28.Bd7 Ka8 29.Bb4 Kb8 30.Bd6+ Ka8 31.Bc6#**.
+Every Black reply from 27.Ba5 is forced.
 
-<!-- kbbk longest -->
+<!-- kbbk direct -->
 
 `8/8/8/8/8/8/8/K1k1B2B w - - 0 1`
 
@@ -470,30 +442,68 @@ two checks.
 | 24 | Bb6 | 4.3 Advance the first bishop | Kc8 |
 | 25 | Bc6 | 4.4 Advance the other bishop | Kb8 |
 | 26 | Ka6 | 4.5 Rejoin the pair | Kc8 |
-| 27 | Ba5 | 5.1(1) Bishop down and right | Kb8 |
-| 28 | Kb6 | 5.1(2) King one file left | Kc8 |
-| 29 | Bb4 | 5.2(1) Bishop down and left | Kb8 |
-| 30 | Bd6+ | 5.2(2) Bishop two squares up and left | Kc8 |
-| 31 | Bb5 | 5.1(1) Bishop down and right | Kd8 |
-| 32 | Kc6 | 5.1(2) King one file left | Kc8 |
-| 33 | Bc4 | 5.2(1) Bishop down and left | Kd8 |
-| 34 | Be6 | 5.2(2) Bishop two squares up and left | Ke8 |
-| 35 | Bc5 | 5.1(1) Bishop down and right | Kd8 |
-| 36 | Kd6 | 5.1(2) King one file left | Ke8 |
-| 37 | Bd4 | 5.2(1) Bishop down and left | Kd8 |
-| 38 | Bf6+ | 5.2(2) Bishop two squares up and left | Ke8 |
-| 39 | Bd5 | 5.1(1) Bishop down and right | Kf8 |
-| 40 | Ke6 | 5.1(2) King one file left | Ke8 |
-| 41 | Be4 | 5.2(1) Bishop down and left | Kf8 |
-| 42 | Bg6 | 5.2(2) Bishop two squares up and left | Kg8 |
-| 43 | Be5 | 5.1(1) Bishop down and right | Kf8 |
-| 44 | Kf6 | 5.1(2) King one file left | Kg8 |
-| 45 | Bf4 | 5.2(1) Bishop down and left | Kf8 |
-| 46 | Bh6+ | 5.2(2) Bishop two squares up and left | Kg8 |
-| 47 | Bf5 | 5.1(1) Bishop down and right | Kh8 |
-| 48 | Kg6 | 5.1(2) King one file left | Kg8 |
-| 49 | Be6+ | 5.3(1) Check | Kh8 |
-| 50 | Bg7# | 5.3(2) Mate |  |
+| 27 | Ba5 | 5.2 Clear the way | Kb8 |
+| 28 | Bd7 | 5.3 Raise the right bishop | Ka8 |
+| 29 | Bb4 | 5.4 Move the left bishop | Kb8 |
+| 30 | Bd6+ | 5.6(1) Three files to the right | Ka8 |
+| 31 | Bc6# | 5.6(2) Two files to the right |  |
+
+[Annotated PGN](examples/kbbk/direct.pgn)
+
+<!-- /kbbk direct -->
+
+### A longest defence
+
+Compare the preceding game up to 17.Bc6+. Black now chooses 17...Ka7
+and we eventually mate in the other corner. After 30...Kg8 our king on
+e6 must pass behind the bishops on f6 and g6. Follow the king's path
+through f5 and g5 to h6. The final five White moves are the mirror
+image of moves 27 to 31 in the preceding game.
+
+<!-- kbbk longest -->
+
+`8/8/8/8/8/8/8/K1k1B2B w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Bb7 | 1.1 Leave a corner | Kd1 |
+| 2 | Bh4 | 1.4 Cover the square across the middle | Kc2 |
+| 3 | Ka2 | 1.2 Approach the centre | Kc3 |
+| 4 | Ka3 | 1.2 Approach the centre | Kc4 |
+| 5 | Ka4 | 1.2 Approach the centre | Kc5 |
+| 6 | Ba6 | 1.4 Cover the square across the middle | Kb6 |
+| 7 | Bf1 | 1.5 Move a bishop away | Kc5 |
+| 8 | Be2 | 1.4 Cover the square across the middle | Kd4 |
+| 9 | Kb4 | 1.2 Approach the centre | Ke3 |
+| 10 | Ba6 | 1.4 Cover the square across the middle | Ke4 |
+| 11 | Kc4 | 1.2 Approach the centre | Ke5 |
+| 12 | Bf2 | 2.2 Line up a bishop | Kd6 |
+| 13 | Bd4 | 2.1 Put a bishop in place | Kc6 |
+| 14 | Bb5+ | 2.4 Find another route | Kd6 |
+| 15 | Ba4 | 2.4 Find another route | Kc7 |
+| 16 | Kc5 | 2.3 Change sides | Kb7 |
+| 17 | Bc6+ | 2.2 Line up a bishop | Ka7 |
+| 18 | Bd5 | 2.1 Put a bishop in place | Kb8 |
+| 19 | Kc4 | 3.1 Change sides if Black is next to a1 | Kc7 |
+| 20 | Be4 | 3.3 Open the diagonal | Kd7 |
+| 21 | Kc5 | 4.1 Step forward | Ke6 |
+| 22 | Kc6 | 4.2 Step forward again | Ke7 |
+| 23 | Bf5 | 4.3 Advance the first bishop | Kf7 |
+| 24 | Be5 | 4.4 Advance the other bishop | Ke7 |
+| 25 | Kd5 | 4.5 Rejoin the pair | Ke8 |
+| 26 | Kd6 | 4.1 Step forward | Kf7 |
+| 27 | Kd7 | 4.2 Step forward again | Kf8 |
+| 28 | Bg6 | 4.3 Advance the first bishop | Kg8 |
+| 29 | Bf6 | 4.4 Advance the other bishop | Kf8 |
+| 30 | Ke6 | 4.5 Rejoin the pair | Kg8 |
+| 31 | Kf5 | 5.1 Walk behind the bishops | Kf8 |
+| 32 | Kg5 | 5.1 Walk behind the bishops | Kg8 |
+| 33 | Kh6 | 5.1 Walk behind the bishops | Kf8 |
+| 34 | Bh5 | 5.2 Clear the way | Kg8 |
+| 35 | Be7 | 5.3 Raise the right bishop | Kh8 |
+| 36 | Bg4 | 5.4 Move the left bishop | Kg8 |
+| 37 | Be6+ | 5.6(1) Three files to the right | Kh8 |
+| 38 | Bf6# | 5.6(2) Two files to the right |  |
 
 [Annotated PGN](examples/kbbk/longest.pgn)
 
@@ -507,7 +517,7 @@ over White's permitted choices and over Black's legal replies. A separate
 [retrograde test](../../kbbk/tests/domain.rs) works backwards from checkmate
 with unrestricted legal play to check which starts are winning.
 
-See the [development measurement](../../decisions/kbbk-single-step-2026-12-21.md)
+See the [development measurement](../../decisions/kbbk-direct-finish-2026-12-21.md)
 for the scope, source identity and result, and the [running instructions](../../kbbk/README.md)
 to check a line or play a different defence.
 

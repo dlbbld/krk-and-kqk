@@ -7,8 +7,8 @@
 [Result "1-0"]
 [FEN "8/8/8/8/8/8/8/K1k1B2B w - - 0 1"]
 [SetUp "1"]
-[WhiteMoveCount "50"]
-[Source "cf3aa160c00cebc3"]
+[WhiteMoveCount "38"]
+[Source "9eb5f7e0756213e7"]
 
 1. Bb7 { [%rule 1.1] Leave a corner. } 1... Kd1 2. Bh4
 { [%rule 1.4] Cover the square across the middle. } 2... Kc2 3. Ka2
@@ -26,36 +26,25 @@
 { [%rule 2.4] Find another route. } 14... Kd6 15. Ba4
 { [%rule 2.4] Find another route. } 15... Kc7 16. Kc5
 { [%rule 2.3] Change sides. } 16... Kb7 17. Bc6+
-{ [%rule 2.2] Line up a bishop. } 17... Ka6 18. Bd5
-{ [%rule 2.1] Put a bishop in place. } 18... Ka7 19. Kc4+
-{ [%rule 3.1] Change sides if Black is next to a1. } 19... Kb8 20. Be4
-{ [%rule 3.3] Open the diagonal. } 20... Kc7 21. Bc5
-{ [%rule 4.3] Advance the first bishop. } 21... Kd7 22. Bd5
-{ [%rule 4.4] Advance the other bishop. } 22... Kc7 23. Kb5
-{ [%rule 4.5] Rejoin the pair. } 23... Kb8 24. Bb6
-{ [%rule 4.3] Advance the first bishop. } 24... Kc8 25. Bc6
-{ [%rule 4.4] Advance the other bishop. } 25... Kb8 26. Ka6
-{ [%rule 4.5] Rejoin the pair. } 26... Kc8 27. Ba5
-{ [%rule 5.1(1)] Bishop down and right. } 27... Kb8 28. Kb6
-{ [%rule 5.1(2)] King one file left. } 28... Kc8 29. Bb4
-{ [%rule 5.2(1)] Bishop down and left. } 29... Kb8 30. Bd6+
-{ [%rule 5.2(2)] Bishop two squares up and left. } 30... Kc8 31. Bb5
-{ [%rule 5.1(1)] Bishop down and right. } 31... Kd8 32. Kc6
-{ [%rule 5.1(2)] King one file left. } 32... Kc8 33. Bc4
-{ [%rule 5.2(1)] Bishop down and left. } 33... Kd8 34. Be6
-{ [%rule 5.2(2)] Bishop two squares up and left. } 34... Ke8 35. Bc5
-{ [%rule 5.1(1)] Bishop down and right. } 35... Kd8 36. Kd6
-{ [%rule 5.1(2)] King one file left. } 36... Ke8 37. Bd4
-{ [%rule 5.2(1)] Bishop down and left. } 37... Kd8 38. Bf6+
-{ [%rule 5.2(2)] Bishop two squares up and left. } 38... Ke8 39. Bd5
-{ [%rule 5.1(1)] Bishop down and right. } 39... Kf8 40. Ke6
-{ [%rule 5.1(2)] King one file left. } 40... Ke8 41. Be4
-{ [%rule 5.2(1)] Bishop down and left. } 41... Kf8 42. Bg6
-{ [%rule 5.2(2)] Bishop two squares up and left. } 42... Kg8 43. Be5
-{ [%rule 5.1(1)] Bishop down and right. } 43... Kf8 44. Kf6
-{ [%rule 5.1(2)] King one file left. } 44... Kg8 45. Bf4
-{ [%rule 5.2(1)] Bishop down and left. } 45... Kf8 46. Bh6+
-{ [%rule 5.2(2)] Bishop two squares up and left. } 46... Kg8 47. Bf5
-{ [%rule 5.1(1)] Bishop down and right. } 47... Kh8 48. Kg6
-{ [%rule 5.1(2)] King one file left. } 48... Kg8 49. Be6+
-{ [%rule 5.3(1)] Check. } 49... Kh8 50. Bg7# { [%rule 5.3(2)] Mate. } 1-0
+{ [%rule 2.2] Line up a bishop. } 17... Ka7 18. Bd5
+{ [%rule 2.1] Put a bishop in place. } 18... Kb8 19. Kc4
+{ [%rule 3.1] Change sides if Black is next to a1. } 19... Kc7 20. Be4
+{ [%rule 3.3] Open the diagonal. } 20... Kd7 21. Kc5
+{ [%rule 4.1] Step forward. } 21... Ke6 22. Kc6
+{ [%rule 4.2] Step forward again. } 22... Ke7 23. Bf5
+{ [%rule 4.3] Advance the first bishop. } 23... Kf7 24. Be5
+{ [%rule 4.4] Advance the other bishop. } 24... Ke7 25. Kd5
+{ [%rule 4.5] Rejoin the pair. } 25... Ke8 26. Kd6
+{ [%rule 4.1] Step forward. } 26... Kf7 27. Kd7
+{ [%rule 4.2] Step forward again. } 27... Kf8 28. Bg6
+{ [%rule 4.3] Advance the first bishop. } 28... Kg8 29. Bf6
+{ [%rule 4.4] Advance the other bishop. } 29... Kf8 30. Ke6
+{ [%rule 4.5] Rejoin the pair. } 30... Kg8 31. Kf5
+{ [%rule 5.1] Walk behind the bishops. } 31... Kf8 32. Kg5
+{ [%rule 5.1] Walk behind the bishops. } 32... Kg8 33. Kh6
+{ [%rule 5.1] Walk behind the bishops. } 33... Kf8 34. Bh5
+{ [%rule 5.2] Clear the way. } 34... Kg8 35. Be7
+{ [%rule 5.3] Raise the right bishop. } 35... Kh8 36. Bg4
+{ [%rule 5.4] Move the left bishop. } 36... Kg8 37. Be6+
+{ [%rule 5.6(1)] Three files to the right. } 37... Kh8 38. Bf6#
+{ [%rule 5.6(2)] Two files to the right. } 1-0
