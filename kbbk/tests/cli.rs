@@ -1,0 +1,172 @@
+use kbbk::controller::{State, choices};
+use kbbk::position::{Position, Turn};
+use std::process::Command;
+
+const START: &str = "8/8/8/8/8/8/2KBB3/k7 w - - 0 37";
+const TIE: &str = "7k/8/8/8/8/8/3K4/1BB5 w - - 0 1";
+const HEADER: &str = "fen\tmove\trule\tname";
+
+fn run(args: &[&str], success: bool) -> String {
+    let output = Command::new(env!("CARGO_BIN_EXE_kbbk_daniel"))
+        .args(args)
+        .output()
+        .unwrap();
+    assert_eq!(output.status.success(), success, "{args:?} {output:?}");
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let stderr = String::from_utf8(output.stderr).unwrap();
+    if success {
+        assert!(stderr.is_empty());
+        stdout
+    } else {
+        assert!(stdout.is_empty());
+        assert!(!stderr.is_empty());
+        stderr
+    }
+}
+
+fn movement(before: Position, after: Position) -> String {
+    let changes = [
+        (before.wk, after.wk),
+        (before.dark, after.dark),
+        (before.light, after.light),
+        (before.bk, after.bk),
+    ];
+    let square = |s: u8| format!("{}{}", char::from(b'a' + s % 8), s / 8 + 1);
+    let (from, to) = changes.into_iter().find(|(a, b)| a != b).unwrap();
+    square(from) + &square(to)
+}
+
+#[test]
+fn help_identity_and_argument_checks() {
+    assert!(run(&["--help"], true).contains("kbbk_daniel"));
+    assert_eq!(run(&["build-id"], true).trim(), kbbk::build_id());
+    for cmd in ["choose", "play", "line", "unknown"] {
+        run(&[cmd], false);
+    }
+    for cmd in ["build-id", "longest", "audit", "unknown"] {
+        run(&[cmd, START], false);
+    }
+}
+
+#[test]
+fn refuse_noncanonical_and_drawn_starts_without_printing_a_game() {
+    for cmd in ["choose", "play", "line"] {
+        for fen in [
+            START.replace(" w ", " b "),
+            START.replace("0 37", "1 37"),
+            START.replace("0 37", "0 037"),
+            START.replace(" w ", "  w "),
+            START.replace("2KBB3", "2KB1B2"),
+        ] {
+            run(&[cmd, &fen], false);
+        }
+        for drawn in [
+            "8/8/8/8/8/8/B7/k1K1B3 w - - 0 1",
+            "8/8/8/8/8/1BK5/8/Bk6 w - - 0 1",
+        ] {
+            assert!(run(&[cmd, drawn], false).contains("drawn"));
+        }
+    }
+}
+
+#[test]
+fn choose_lists_each_opening_alternative_with_its_label() {
+    let mut saw_tie = false;
+    for input in [START, TIE] {
+        let p = Position::parse(input).unwrap().0;
+        let mut expected = vec![HEADER.to_string()];
+        for choice in choices(p, State::default()) {
+            let (rule, name) = choice.label();
+            expected.push(format!(
+                "{input}\t{}\t{rule}\t{name}",
+                movement(p, choice.after)
+            ));
+        }
+        assert!(expected.len() > 1);
+        saw_tie |= expected.len() > 2;
+        assert_eq!(
+            run(&["choose", input], true).lines().collect::<Vec<_>>(),
+            expected
+        );
+    }
+    assert!(saw_tie);
+}
+
+#[test]
+fn line_replays_to_mate_with_counters_and_black_rows() {
+    let output = run(&["line", START], true);
+    let mut rows = output.lines();
+    assert_eq!(rows.next(), Some(HEADER));
+    let mut p = Position::parse(START).unwrap().0;
+    let mut state = State::default();
+    let mut plies = 0;
+    for (ply, row) in rows.enumerate() {
+        let fields: Vec<_> = row.split('\t').collect();
+        assert_eq!(fields.len(), 4);
+        let white = ply % 2 == 0;
+        let turn = if white { Turn::White } else { Turn::Black };
+        assert_eq!(Position::parse(fields[0]), Some((p, turn)));
+        assert!(fields[0].ends_with(&format!(" - - {ply} {}", 37 + ply / 2)));
+        let played = |next: &Position| movement(p, *next) == fields[1];
+        p = if white {
+            let after = p.white_moves().find(played).unwrap();
+            let choice = choices(p, state)
+                .into_iter()
+                .find(|c| c.after == after)
+                .unwrap();
+            let (rule, name) = choice.label();
+            assert_eq!(&fields[2..], [rule.as_str(), name]);
+            state = choice.next;
+            after
+        } else {
+            assert_eq!(&fields[2..], ["-", "-"]);
+            assert!(!p.can_capture());
+            p.black_moves().find(played).unwrap()
+        };
+        plies += 1;
+    }
+    assert!((3..=99).contains(&plies) && plies % 2 == 1);
+    assert!(p.mate());
+}
+
+#[test]
+fn play_accepts_ties_and_all_black_replies_with_the_correct_clocks() {
+    assert_eq!(run(&["play", START], true), run(&["choose", START], true));
+    for first in ["d2d3", "d2e3"] {
+        assert!(run(&["play", TIE, first], true).lines().count() > 1);
+    }
+    let black = run(&["play", START, "c2d3"], true);
+    let before = "8/8/8/8/8/3K4/3BB3/k7 b - - 1 37";
+    assert_eq!(
+        black.lines().collect::<Vec<_>>(),
+        [
+            HEADER,
+            &format!("{before}\ta1b1\t-\t-"),
+            &format!("{before}\ta1a2\t-\t-"),
+            &format!("{before}\ta1b2\t-\t-")
+        ]
+    );
+    for reply in ["a1b1", "a1a2", "a1b2"] {
+        let white = run(&["play", START, "c2d3", reply], true);
+        assert!(white.lines().nth(1).unwrap().contains(" w - - 2 38\t"));
+    }
+    // Bd2-e3 is legal chess but does not follow the first applicable rule.
+    assert!(run(&["play", START, "d2e3"], false).contains("White"));
+    assert!(run(&["play", START, "c2d3", "a1c2"], false).contains("Black"));
+    run(&["play", START, "Kc3"], false);
+}
+
+#[test]
+fn play_keeps_the_final_manoeuvre_and_stops_at_mate() {
+    let game = run(&["line", START], true);
+    let mut moves: Vec<_> = game.lines().skip(1).collect();
+    let last = moves.pop().unwrap();
+    assert!(last.contains("\t5.4(5)\t"));
+    let mut args = vec!["play", START];
+    args.extend(moves.iter().map(|row| row.split('\t').nth(1).unwrap()));
+    assert_eq!(run(&args, true).lines().collect::<Vec<_>>(), [HEADER, last]);
+    args.push(last.split('\t').nth(1).unwrap());
+    assert_eq!(run(&args, true).trim(), HEADER);
+    args.push("a1a2");
+    assert!(run(&args, false).contains("after checkmate"));
+}

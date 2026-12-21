@@ -36,9 +36,9 @@ GOVERNING = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'PROJECT_DNA.md', 'TASKS.md'
 # Trees whose Markdown is also governed, when they exist.
 GOVERNED_TREES = ['docs', 'decisions']
 # Trees searched for dependencies on the exchange folder, Markdown or not.
-CODE_TREES = ['tools', 'tests', 'src']
+CODE_TREES = ['tools', 'tests', 'src', 'kbbk/src', 'kbbk/tests']
 # Build and project configuration at the root, searched for the same reason.
-CODE_FILES = ['Cargo.toml', 'Cargo.lock']
+CODE_FILES = ['Cargo.toml', 'Cargo.lock', 'kbbk/Cargo.toml', 'kbbk/Cargo.lock']
 
 # The exchange folder, and the only references to it that are not dependencies.
 EXCHANGE = 'review-process'
