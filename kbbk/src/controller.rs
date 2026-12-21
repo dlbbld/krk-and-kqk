@@ -1,4 +1,4 @@
-//! Central Pair with single-step bishop advances. Coordinates in the finish
+//! Central Pair with a direct corner finish. Coordinates in the finish
 //! are relative to the player's current view of the board. The controller
 //! never consults the graph checker, an engine or an endgame table.
 
@@ -34,9 +34,13 @@ rules! {
     First => "4.3", "Advance the first bishop";
     Second => "4.4", "Advance the other bishop";
     Join => "4.5", "Rejoin the pair";
-    Slide => "5.1", "Start a slide";
-    Complete => "5.2", "Complete the slide";
-    Mate => "5.3", "Give two checks";
+    Around => "5.1", "Walk behind the bishops";
+    Lower => "5.2", "Clear the way";
+    Raise => "5.3", "Raise the right bishop";
+    Other => "5.4", "Move the left bishop";
+    StepLeft => "5.5", "Step left";
+    Return => "5.6", "Bring the bishops to the sixth rank";
+    Mate => "5.7", "Mate on d5";
 }
 use Rule::*;
 
@@ -51,9 +55,7 @@ pub struct Choice {
 impl Rule {
     pub fn steps(self) -> &'static [&'static str] {
         match self {
-            Slide => &["Bishop down and right", "King one file left"],
-            Complete => &["Bishop down and left", "Bishop two squares up and left"],
-            Mate => &["Check", "Mate"],
+            Return => &["Three files to the right", "Two files to the right"],
             _ => &[],
         }
     }
@@ -228,7 +230,13 @@ enum Task {
     SecondBishop,
     Regroup,
     Finish,
-    AfterKing,
+    Cross,
+    CheckFile,
+    RaiseRight,
+    PlaceLeft,
+    ShiftKing,
+    Sixth,
+    Last,
     End,
 }
 
@@ -239,7 +247,7 @@ enum Play {
 }
 use Play::*;
 
-/// Only the two-move manoeuvres of phase five have a fixed continuation.
+/// Only the final pair of moves onto the sixth rank has a fixed continuation.
 /// During the advance each bishop responds to Black's latest square.
 #[derive(Debug, Copy, Clone, Default, Eq, PartialEq, Hash)]
 pub struct State {
@@ -376,18 +384,45 @@ fn finish(p: Position, mut state: State) -> Choice {
             }
             Finish => {
                 assert_eq!(w, left + 2);
-                return seq(Slide, &[B(left - 6), K(left + 1)], AfterKing);
-            }
-            AfterKing => {
-                if w != square(b"b6") {
-                    return seq(Complete, &[B(w - 16), B(w - 2)], Finish);
+                if x >= 3 {
+                    // For a central pair we choose the corner on our king's side.
+                    state.view.reflect(7);
+                    state.task = CheckFile;
+                } else {
+                    state.task = Cross;
                 }
-                assert!(k == square(b"a8") || k == square(b"b8"));
-                let b = B(square(b"b7"));
-                let d = B(square(b"d6"));
-                let checks = if k == square(b"a8") { [b, d] } else { [d, b] };
-                return seq(Mate, &checks, End);
             }
+            Cross => {
+                // From the right end, pass behind both bishops on rank five.
+                if w % 8 > x {
+                    return seq(Around, &[K(32 + w % 8 - 1)], Cross);
+                }
+                return seq(Around, &[K(left - 1)], CheckFile);
+            }
+            CheckFile => {
+                assert_eq!(w + 1, left);
+                assert!(matches!(w, 40..=42));
+                if file == x + 1 {
+                    return seq(Lower, &[B(left - 9)], RaiseRight);
+                }
+                state.task = RaiseRight;
+            }
+            RaiseRight => {
+                return seq(Raise, &[B(w + 11)], PlaceLeft);
+            }
+            PlaceLeft => {
+                // The lower bishop is the one that has yet to take its turn.
+                if w == square(b"a6") {
+                    return seq(Other, &[B(left - 7)], Sixth);
+                }
+                return seq(Other, &[B(w + 10)], ShiftKing);
+            }
+            ShiftKing => return seq(StepLeft, &[K(w - 1)], Sixth),
+            Sixth => {
+                let then = if w == square(b"a6") { End } else { Last };
+                return seq(Return, &[B(w + 3), B(w + 2)], then);
+            }
+            Last => return seq(Mate, &[B(square(b"d5"))], End),
             End | Setup => unreachable!("unexpected continuation {state:?}"),
         }
     }

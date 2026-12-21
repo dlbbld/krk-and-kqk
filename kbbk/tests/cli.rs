@@ -125,7 +125,7 @@ fn line_replays_to_mate_with_counters_and_black_rows() {
         };
         plies += 1;
     }
-    assert!((3..=99).contains(&plies) && plies % 2 == 1);
+    assert!((3..=75).contains(&plies) && plies % 2 == 1);
     assert!(p.mate());
 }
 
@@ -189,16 +189,55 @@ fn advance_uses_the_current_black_square_and_remembers_the_unplayed_bishop() {
 }
 
 #[test]
-fn play_keeps_the_final_manoeuvre_and_stops_at_mate() {
-    let game = run(&["line", START], true);
-    let mut moves: Vec<_> = game.lines().skip(1).collect();
-    let last = moves.pop().unwrap();
-    assert!(last.contains("\t5.3(2)\t"));
-    let mut args = vec!["play", START];
-    args.extend(moves.iter().map(|row| row.split('\t').nth(1).unwrap()));
-    assert_eq!(run(&args, true).lines().collect::<Vec<_>>(), [HEADER, last]);
-    args.push(last.split('\t').nth(1).unwrap());
+fn direct_corner_line_mates_on_move_31() {
+    // Replay to 27...Kb8 to keep the board view and the pending phase.
+    let mut args = vec!["play", "8/8/8/8/8/8/8/K1k1B2B w - - 0 1"];
+    args.extend(
+        "h1b7 c1d1 e1h4 d1c2 a1a2 c2c3 a2a3 c3c4 a3a4 c4c5 b7a6 c5b6
+         a6f1 b6c5 f1e2 c5d4 a4b4 d4e3 e2a6 e3e4 b4c4 e4e5 h4f2 e5d6
+         f2d4 d6c6 a6b5 c6d6 b5a4 d6c7 c4c5 c7b7 a4c6 b7a6 c6d5 a6a7
+         c5c4 a7b8 d5e4 b8c7 d4c5 c7d7 e4d5 d7c7 c4b5 c7b8 c5b6 b8c8
+         d5c6 c8b8 b5a6 b8c8 b6a5 c8b8"
+            .split_whitespace(),
+    );
+    // All three Black replies are forced.
+    for (movement, rule) in [
+        ("c6d7", "5.3"),
+        ("b8a8", "-"),
+        ("a5b4", "5.4"),
+        ("a8b8", "-"),
+        ("b4d6", "5.6(1)"),
+        ("b8a8", "-"),
+        ("d7c6", "5.6(2)"),
+    ] {
+        let output = run(&args, true);
+        let rows: Vec<_> = output.lines().skip(1).collect();
+        assert_eq!(rows.len(), 1);
+        assert!(rows[0].contains(&format!("\t{movement}\t{rule}\t")));
+        if movement == "d7c6" {
+            assert!(rows[0].contains(" w - - 60 31\t"));
+        }
+        args.push(movement);
+    }
     assert_eq!(run(&args, true).trim(), HEADER);
-    args.push("a1a2");
-    assert!(run(&args, false).contains("after checkmate"));
+}
+
+#[test]
+fn play_keeps_the_final_manoeuvre_and_stops_at_mate() {
+    for (input, rule) in [
+        (START, "5.6(2)"),
+        ("6k1/8/8/4B3/4BK2/8/8/8 w - - 0 1", "5.7"),
+    ] {
+        let game = run(&["line", input], true);
+        let mut moves: Vec<_> = game.lines().skip(1).collect();
+        let last = moves.pop().unwrap();
+        assert_eq!(last.split('\t').nth(2), Some(rule));
+        let mut args = vec!["play", input];
+        args.extend(moves.iter().map(|row| row.split('\t').nth(1).unwrap()));
+        assert_eq!(run(&args, true).lines().collect::<Vec<_>>(), [HEADER, last]);
+        args.push(last.split('\t').nth(1).unwrap());
+        assert_eq!(run(&args, true).trim(), HEADER);
+        args.push("a1a2");
+        assert!(run(&args, false).contains("after checkmate"));
+    }
 }

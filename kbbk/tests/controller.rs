@@ -66,35 +66,64 @@ fn either_corner_neighbour_calls_for_one_switch_then_a_fresh_edge_test() {
     }
 }
 
-#[test]
-fn last_half_slide_leads_directly_to_either_check_order() {
-    // Both openings lead to the unreflected view with the king on the right.
-    let mut audit = Audit::default();
-    let mut orders = std::collections::HashSet::new();
-    for board in ["8/4k3/8/4B3/4BK2/8/8/8", "8/8/4k3/4B3/4BK2/8/8/8"] {
-        let line = audit.line(start(board));
-        let [
-            ..,
-            (slide, _),
-            (king, Some(p)),
-            (check, Some(q)),
-            (mate, None),
-        ] = line[..]
-        else {
-            panic!("missing two checks");
-        };
-        assert_eq!(slide.label().0, "5.1(1)");
-        assert_eq!(king.label().0, "5.1(2)");
-        assert_eq!(p.wk, 41); // b6
-        assert_eq!(check.label().0, "5.3(1)");
-        assert!(check.after.check());
-        assert_eq!(mate.label().0, "5.3(2)");
-        assert!(mate.after.mate());
-        orders.insert((p.bk, moved(p, check.after), moved(q, mate.after)));
+fn name(s: u8) -> String {
+    format!("{}{}", char::from(b'a' + s % 8), s / 8 + 1)
+}
+
+fn check_finish(p: Position, state: State, destinations: &str) {
+    let [c] = choices(p, state)[..] else {
+        panic!("expected one scripted move");
+    };
+    let (next, rest) = destinations.split_once(' ').unwrap_or((destinations, ""));
+    assert_eq!(name(moved(p, c.after).1), next, "{}", p.fen(Turn::White));
+    assert_eq!(c.after.mate(), rest.is_empty());
+    // The final two White moves give check, including on the 5.7 path.
+    if !rest.contains(' ') {
+        assert!(c.after.check());
     }
-    // With Black on a8 start Bb7+, and on b8 start Bd6+.
-    assert!(orders.contains(&(56, (40, 49), (34, 43))));
-    assert!(orders.contains(&(57, (34, 43), (40, 49))));
+    for reply in c.after.black_moves() {
+        check_finish(reply, c.next, rest);
+    }
+}
+
+#[test]
+fn all_ten_sixth_rank_entries_finish_in_the_nearer_corner() {
+    // 1.Bd4 leaves the phase-four view unreflected. Follow every defence
+    // to the first phase-five move, then check the actual White destinations.
+    let p = start("8/4k3/8/4B3/4BK2/8/8/8");
+    let mut stack = vec![(p, State::default())];
+    let mut seen = std::collections::HashSet::new();
+    let mut entries = std::collections::HashSet::new();
+    while let Some((p, state)) = stack.pop() {
+        if !seen.insert((p, state)) {
+            continue;
+        }
+        let [c] = choices(p, state)[..] else {
+            panic!("expected one scripted move");
+        };
+        if !c.rule.number().starts_with("5.") {
+            stack.extend(c.after.black_moves().map(|q| (q, c.next)));
+            continue;
+        }
+        let destinations = match (name(p.wk).as_str(), name(p.bk).as_str()) {
+            // Walk behind the pair. The three steps change which file Black occupies.
+            ("d6", "b8") => "c5 b5 a6 a5 d7 b4 d6 c6",
+            ("d6", "c8") => "c5 b5 a6 d7 c5 d6 c6",
+            ("e6", "c8") => "d5 c5 b6 b5 e7 d7 a6 d6 c6",
+            ("e6", "d8") => "d5 c5 b6 e7 d7 a6 d6 c6",
+            // The central pair chooses the king's side. Both lines need 5.7.
+            ("f6", "d8") => "f5 c7 d7 g6 d6 e6 e5",
+            ("f6", "e8") => "c7 d7 g6 d6 e6 e5",
+            ("g6", "e8") => "g5 d7 e7 h6 e6 f6",
+            ("g6", "f8") => "d7 e7 h6 e6 f6",
+            ("h6", "f8") => "h5 e7 g4 e6 f6",
+            ("h6", "g8") => "e7 f5 e6 f6",
+            _ => panic!("unexpected entry {}", p.fen(Turn::White)),
+        };
+        check_finish(p, state, destinations);
+        entries.insert((p.wk, p.bk));
+    }
+    assert_eq!(entries.len(), 10);
 }
 
 #[test]
@@ -123,7 +152,10 @@ fn every_central_pair_entry_reaches_mate_in_all_eight_views() {
                 count += 1;
                 let line = audit.line(p);
                 assert!(line.last().unwrap().0.after.mate());
-                assert_eq!(line.last().unwrap().0.label().0, "5.3(2)");
+                assert!(matches!(
+                    line.last().unwrap().0.label().0.as_str(),
+                    "5.6(2)" | "5.7"
+                ));
             }
         }
     }
@@ -136,8 +168,8 @@ fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (50, 128, 93_498_632));
-    assert_eq!((r.white_edges, r.black_edges), (3_631_960, 16_057_904));
+    assert_eq!((r.maximum, r.at_limit, r.sum), (38, 0, 63_386_736));
+    assert_eq!((r.white_edges, r.black_edges), (3_631_824, 16_057_696));
     assert!(r.by_rule.iter().all(|&n| n > 0));
     assert_eq!(r.by_rule.iter().sum::<usize>(), r.white_edges);
     assert_eq!(audit.line(r.longest).len(), usize::from(r.maximum));
