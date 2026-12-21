@@ -1,0 +1,116 @@
+# KBBK Central Pair development controller
+
+Read the [playing instructions](../docs/methods/kbbk-central-pair-method.md)
+or replay the [five annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
+This crate has its own manifest, board, controller, executable, verification
+and tests. Run the commands below from the repository root. On Windows the
+executable ends in `.exe`.
+
+## Try a game
+
+Use Rust with edition 2024 support. The Rust program has no third-party dependencies.
+
+```sh
+cargo build --release --locked --manifest-path kbbk/Cargo.toml
+kbbk/target/release/kbbk_daniel choose "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1"
+kbbk/target/release/kbbk_daniel play "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1" c4b4 a2b1
+kbbk/target/release/kbbk_daniel line "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1"
+```
+
+The first move is Kb4. After ...Kb1, the next move is Ka4, step 2 of
+rule 3.1. Give `play` the original FEN and the moves so far in UCI notation.
+This preserves the board picture and unfinished manoeuvres. Using `choose`
+on a new starting position begins the procedure again.
+
+| Command | Result |
+| --- | --- |
+| `choose "FEN"` | Every permitted first move, including ties |
+| `play "FEN" [move ...]` | Every next choice for the side to move, or just the header at mate |
+| `line "FEN"` | A longest permitted line from that start |
+| `longest` | A longest permitted line over all starts |
+| `audit` | All-start results, counts by rule and a starting FEN attaining the maximum |
+| `build-id` | Runtime source identity of this KBBK build |
+
+Enter a canonical six-field FEN with White to move, opposite-colour White
+bishops, no castling or en passant rights and halfmove clock zero.
+The program rejects the two families of drawn starts. The move commands
+print tab-separated rows with the actual FEN before the move, the actual
+move in UCI notation and the number and name of White's rule or step.
+A square in a rule name always refers to the current board picture.
+
+## Practise in a chess GUI
+
+Build the separate [training engine](../uci/kbbk/src/main.rs).
+
+```sh
+cargo build --locked --release --manifest-path uci/kbbk/Cargo.toml
+cargo test --locked --release --manifest-path uci/kbbk/Cargo.toml
+```
+
+Install `uci/kbbk/target/release/kbbk_uci` as a UCI engine in your chess
+program. Set up one of these positions, play White and give Black to
+the engine. Open a linked score to compare your play.
+
+| Exercise | Starting FEN |
+| --- | --- |
+| [Two checks in the corner](../docs/methods/examples/kbbk/corner.pgn) | `8/7k/8/4BK2/4B3/8/8/8 w - - 0 1` |
+| [Build the pair](../docs/methods/examples/kbbk/setup.pgn) | `8/8/5B1k/8/7K/8/2B5/8 w - - 0 1` |
+| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/1B6/8/8/8/8/8/K2kB3 w - - 0 1` |
+
+The lone king takes an exposed bishop, seeks a draw when possible and
+otherwise delays mate. With the bishops the engine chooses a longest
+permitted continuation. Its mate score counts remaining attacking moves
+under that policy. Either colour can have the bishops. The adapter mirrors
+the ranks for a Black attacker.
+
+Use a GUI that sends the initial FEN and the moves played. A new bare FEN
+resets the procedure. After a legal move outside the method the engine
+starts the procedure again after the defender replies. A bishop capture
+ends the exercise. Training scores ignore earlier clock and repetition
+history. The 47-move result applies to uninterrupted method play from a
+fresh winning start.
+
+## Verify and replay
+
+```sh
+cargo fmt --manifest-path kbbk/Cargo.toml -- --check
+cargo clippy --manifest-path kbbk/Cargo.toml --all-targets -- -D warnings
+cargo test --release --locked --manifest-path kbbk/Cargo.toml -- --include-ignored
+kbbk/target/release/kbbk_daniel audit
+```
+
+The two exhaustive tests are marked ignored in quick builds. The command
+above includes both. The [development record](../decisions/kbbk-central-pair-2026-12-21.md)
+gives the source snapshot and measured results.
+
+With Python 3.10 or later and python-chess installed, check the longest line,
+export a game from a chosen start or compare all five example
+scores and rule labels with a fresh replay.
+
+```sh
+python tools/kbbk_validate.py
+python tools/kbbk_validate.py --fen "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1" --pgn kbbk/target/example.pgn
+python tools/checks/kbbk_examples.py
+python tools/checks/kbbk_examples.py --engine uci/kbbk/target/release/kbbk_uci
+python -m unittest discover -s tests -p test_kbbk_validate.py
+```
+
+After an instruction change, rebuild the release binary and run the tests
+and audit. Use `python tools/checks/kbbk_examples.py --write` to regenerate
+the five PGNs and the marked score tables. Check the surrounding prose by
+hand. The script rejects incomplete rule coverage. The optional engine
+check plays each example start through to mate with both orientations.
+
+## Implementation
+
+- [position.rs](src/position.rs) represents the bishops by square colour.
+  A Black capture exits the material class and counts as failure.
+- [controller.rs](src/controller.rs) returns the full set of choices for a
+  White turn. Begin with `State::default()`, call `choices(position, state)`
+  and retain the chosen `next` while Black replies to `after`.
+- [audit.rs](src/audit.rs) visits the permitted graph, checks repetition
+  and extracts a longest line. The controller never calls this module.
+- [domain.rs](tests/domain.rs) checks the legal moves and solves unrestricted
+  KBBK by working backwards from mates. Its solution is used only in tests.
+- [kbbk_validate.py](../tools/kbbk_validate.py) verifies the source identity
+  and replays a line with python-chess. The Rust program supplies rule labels.

@@ -10,6 +10,12 @@ Choose a method to learn how to checkmate a lone king with a rook or queen.
 
 Download an HTML book and open it in a browser for diagrams and practice exercises. To replay a game from its starting position, download its PGN and open it in a chess program.
 
-## Method in development
+## Methods in development
 
 [KRK King-Pursuit](methods/krk-king-pursuit-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The branch contains the playable study, experimental rules and verification commands.
+
+[KBBK Central Pair](methods/kbbk-central-pair-method.md) brings two bishops
+on opposite colours together and advances them towards the edge. Start with
+the [corner game](methods/examples/kbbk/corner.pgn), browse the
+[five annotated games](methods/examples/README.md#kbbk-central-pair-development)
+or [play against the training engine](../kbbk/README.md#practise-in-a-chess-gui).

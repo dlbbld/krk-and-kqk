@@ -2,6 +2,14 @@
 
 This branch develops [KRK King-Pursuit](docs/methods/krk-king-pursuit-method.md), a rook-and-king study based on a worked example by Jesús de la Villa.
 
+It also develops [KBBK Central Pair](docs/methods/kbbk-central-pair-method.md)
+for a king and two bishops on opposite colours. Its [standalone program](kbbk/README.md)
+checks every winning White start and lets you try different defences.
+The [development run](decisions/kbbk-central-pair-2026-12-21.md) found a
+maximum of 47 White moves.
+
+## The three article methods
+
 This repository gives three step-by-step methods for two familiar chess endgames. Two use a king and rook against a lone king (KRK), and one uses a king and queen (KQK). Exhaustive computer checks and [formal proofs in Lean](proof/README.md) establish that, from the stated starting positions, every choice the instructions allow leads to mate against every legal defence.
 
 Gemini and Grok independently reviewed the written instructions for playability and consistency. Each derived all three methods from the instructions alone. In every position the methods could reach, both reviewers' implementations agreed with the reference on which moves were allowed and how to continue after Black's reply.

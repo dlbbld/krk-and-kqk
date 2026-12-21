@@ -39,3 +39,18 @@ Open a PGN in a chess program to replay it from its starting position. The rule 
 | Reach knight distance | [two suitable squares](kqk-knight-follow-illustrated-two-squares.pgn) · [choose the neighbouring rank or file](kqk-knight-follow-illustrated-adjacent-line.pgn) · [move along the neighbouring file](kqk-knight-follow-illustrated-along-neighbouring-file.pgn) · [Black’s reply establishes knight distance](kqk-knight-follow-illustrated-reply-knight-distance.pgn) |
 | Follow and invert | [reach the target cage](kqk-knight-follow-illustrated-follow.pgn) · [invert from a rank](kqk-knight-follow-illustrated-edge-rank.pgn) · [invert from a file](kqk-knight-follow-illustrated-edge-file.pgn) · [restore knight distance and follow](kqk-knight-follow-illustrated-edge-file-follow.pgn) · [a following move enlarges the cage](kqk-knight-follow-illustrated-follow-enlarges.pgn) |
 | Bring up the king and mate | [corner finish to avoid stalemate](kqk-knight-follow-illustrated-corner-finish.pgn) · [walk around the queen](kqk-knight-follow-illustrated-king-detour.pgn) · [diagonal approach and two straight steps](kqk-knight-follow-illustrated-diagonal-straight.pgn) · [interior queen and waiting move](kqk-knight-follow-illustrated-interior.pgn) |
+
+## KBBK Central Pair development
+
+[Instructions and scores](../kbbk-central-pair-method.md) · [Play another defence](../../../kbbk/README.md#try-a-game)
+
+Each move uses the real board. Squares in rule names use the board picture
+in the instructions. The first game uses the real board from move 6 to mate.
+
+| What to follow | Annotated game |
+| --- | --- |
+| The advance, the slide and the two checks | [Corner game, 25 moves](kbbk/corner.pgn) |
+| The choices during setup | [Eighteen rules, 42 moves](kbbk/setup.pgn) |
+| Changing sides with the king | [The switch, 30 moves](kbbk/switch.pgn) |
+| Black starts on b1 | [Shorter corner manoeuvre, 23 moves](kbbk/b1.pgn) |
+| How long the procedure can take | [Longest defence, 47 moves](kbbk/longest.pgn) |
