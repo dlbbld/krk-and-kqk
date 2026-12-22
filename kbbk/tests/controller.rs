@@ -1,7 +1,7 @@
 use kbbk::audit::Audit;
 use kbbk::controller::{Rule, State, choices, moved};
-use kbbk::position::{Position, Turn};
-use std::collections::HashSet;
+use kbbk::position::{NPOS, Position, Turn};
+use std::collections::{HashMap, HashSet};
 
 fn start(board: &str) -> Position {
     Position::parse(&format!("{board} w - - 0 1")).unwrap().0
@@ -162,7 +162,7 @@ fn setup_priorities_and_ties() {
     check(JERRY, Rule::Enter, "c1b2 f1g2");
     // Moving the bishop next to Black can include either corner.
     check("8/5K2/8/4B3/4k3/8/8/3B4", Rule::Save, "e5a1 e5h8");
-    check("6B1/8/1B6/8/4k3/8/8/K7", Rule::Walk, "a1a2 a1b1");
+    check("6B1/8/1B6/8/4k3/8/8/K7", Rule::CornerEntry, "b6c5");
     check("2k5/B7/8/2K5/4B3/8/8/8", Rule::Switch, "c5c4");
     check(
         "6B1/8/1B6/8/4k3/8/4K3/8",
@@ -208,8 +208,8 @@ fn blocked_or_attacked_bishops_and_alternate_entry_squares() {
     // Be3 would aim at d4, occupied by our king. Bh2 aims at e5.
     check("8/8/8/8/3K4/8/8/5kBB", Rule::Prepare, "g1h2");
     // Black has the centre but neither bishop is on its long diagonal.
-    // Aiming at a guarded central square is not available yet.
-    check("8/8/8/3k4/8/8/8/KB4B1", Rule::Walk, "a1a2");
+    // Rule 1.7a gives Be3, the rotated Bd6.
+    check("8/8/8/3k4/8/8/8/KB4B1", Rule::CornerEntry, "g1e3");
     // The other bishop on h8 allows aiming at a guarded central square.
     // Black occupies one entry square and cannot deny the other next turn.
     for (board, first, line) in [
@@ -291,7 +291,7 @@ fn bc5_keeps_the_king_still_in_all_eight_views() {
         ("K7/2B5/8/8/3k4/8/B7/8", "a2e6"),
         ("7K/5B2/8/8/4k3/8/7B/8", "h2d6"),
     ] {
-        check(board, Rule::Bc5, expected);
+        check(board, Rule::CornerEntry, expected);
         assert_eq!(
             setup_paths(board),
             [0, 0, 0, 133, 155, 1_750, 1_315, 10_328],
@@ -301,41 +301,66 @@ fn bc5_keeps_the_king_still_in_all_eight_views() {
     }
     // After 1.Bc5 Ke5, the ordinary entry rules give Daniel's 2.Ba3.
     check("8/8/8/2B1k3/8/1B6/8/K7", Rule::Prepare, "c5a3");
-    // Moving either king one square in the starting picture removes 1.7a.
-    for board in ["8/8/8/4k3/8/1B6/8/K5B1", "8/8/8/8/4k3/1B6/8/1K4B1"] {
-        let moves = choices(start(board), State::default());
-        assert!(!moves.is_empty() && moves.iter().all(|c| c.rule != Rule::Bc5));
-    }
 }
 
-// Count complete paths, including different ways to reach the same board.
+#[test]
+fn corner_entry_uses_the_available_square_after_earlier_rules() {
+    // The bishop on f7 stays put. The other one can reach only one target.
+    check("8/5B2/8/8/4k3/8/8/K5B1", Rule::CornerEntry, "g1c5");
+    check("8/5B2/8/8/4k3/8/7B/K7", Rule::CornerEntry, "h2d6");
+    // Reflecting Black's square moves the targets to c4 and d3.
+    check("8/8/8/4k3/8/1B6/8/K5B1", Rule::CornerEntry, "b3c4");
+    // Bg2 takes a long diagonal immediately, ahead of the available Bc5.
+    check("8/8/8/8/4k3/8/8/K4BB1", Rule::Enter, "f1g2");
+    // Our king is outside the corner. The draft still uses 1.8 here.
+    check("8/8/8/8/4k3/1B6/8/1K4B1", Rule::Walk, "b1c2");
+}
+
+// Check the pair after Black's reply, independently of the controller.
+fn paired(p: Position) -> bool {
+    let (x, y) = (p.bk % 8, p.bk / 8);
+    x != y
+        && x + y != 7
+        && p.dark == square(if x + y < 7 { "e5" } else { "d4" })
+        && p.light == square(if x < y { "e4" } else { "d5" })
+}
+
 fn setup_paths<const N: usize>(board: &str) -> [usize; N] {
+    paths_to_pair(start(board), &mut HashMap::new())
+}
+
+// Count each move order, sharing the continuations of identical boards.
+fn paths_to_pair<const N: usize>(
+    p: Position,
+    cache: &mut HashMap<Position, [usize; N]>,
+) -> [usize; N] {
+    if let Some(&paths) = cache.get(&p) {
+        assert_ne!(paths, [0; N], "cycle at {p:?}");
+        return paths;
+    }
     let mut paths = [0; N];
-    let initial = start(board);
-    let mut stack = vec![(initial, 0)];
-    while let Some((p, step)) = stack.pop() {
-        assert_eq!(p.wk, initial.wk);
-        let options = choices(p, State::default());
-        assert!(!options.is_empty());
-        // Check the pair after Black's reply, independently of the rule.
-        let (x, y) = (p.bk % 8, p.bk / 8);
-        let paired = x != y
-            && x + y != 7
-            && p.dark == square(if x + y < 7 { "e5" } else { "d4" })
-            && p.light == square(if x < y { "e4" } else { "d5" });
-        assert_eq!(options[0].rule == Rule::Approach, paired, "{p:?}");
-        if paired {
-            paths[step] += 1;
-            continue;
-        }
-        assert!(step + 1 < N);
+    cache.insert(p, paths);
+    let options = choices(p, State::default());
+    assert!(!options.is_empty());
+    assert_eq!(options[0].rule == Rule::Approach, paired(p), "{p:?}");
+    if paired(p) {
+        paths[0] = 1;
+    } else {
         for c in options {
             assert_eq!(c.next, State::default());
+            assert_eq!(c.after.wk, p.wk, "{p:?}");
             assert!(p.white_moves().any(|q| q == c.after));
             assert!(!c.after.can_capture() && !c.after.stalemate() && !c.after.mate());
-            stack.extend(c.after.black_moves().map(|q| (q, step + 1)));
+            for reply in c.after.black_moves() {
+                let child = paths_to_pair(reply, cache);
+                assert_eq!(child[N - 1], 0, "pair too late at {p:?}");
+                for (count, more) in paths[1..].iter_mut().zip(child) {
+                    *count += more;
+                }
+            }
         }
     }
+    cache.insert(p, paths);
     paths
 }
 
@@ -557,13 +582,80 @@ fn every_legal_twelve_square_entry_in_all_orientations() {
 }
 
 #[test]
+fn every_corner_start_uses_only_bishops_before_the_pair() {
+    let mut audit = Audit::default();
+    let mut cache = HashMap::new();
+    let mut starts = 0;
+    let mut entries = [0; 2];
+    for i in 0..NPOS {
+        let p = Position::from_index(i);
+        if !matches!(p.wk, 0 | 7 | 56 | 63) || !p.valid(Turn::White) || p.drawn() || paired(p) {
+            continue;
+        }
+        // Every phase-one reply is itself a start with the same corner
+        // king. This includes 1.1. A king move giving mate would also fail.
+        starts += 1;
+        let moves = choices(p, State::default());
+        assert!(moves.iter().all(|c| c.after.wk == p.wk), "{p:?}");
+        if moves[0].rule != Rule::CornerEntry {
+            continue;
+        }
+        let [entry] = moves[..] else {
+            panic!("expected exactly one corner entry at {p:?}");
+        };
+        let targets = match name(p.bk).as_str() {
+            "e4" => ["c5", "d6"],
+            "d4" => ["f5", "e6"],
+            "e5" => ["c4", "d3"],
+            "d5" => ["f4", "e3"],
+            _ => panic!("Black outside the centre at {p:?}"),
+        }
+        .map(square);
+        let mut available = p.white_moves().filter(|&q| {
+            q.wk == p.wk && targets.contains(&moved(p, q).1) && !q.can_capture() && !q.stalemate()
+        });
+        assert_eq!(available.next(), Some(entry.after), "{p:?}");
+        assert!(available.next().is_none(), "{p:?}");
+        let paths = paths_to_pair::<8>(p, &mut cache);
+        assert!(paths[7] > 0, "{p:?}");
+        assert_eq!(audit.line(p).len(), 30, "{p:?}");
+        entries[usize::from(moved(p, entry.after).1 == targets[1])] += 1;
+    }
+    assert_eq!(starts, 164_328);
+    assert_eq!(entries, [384, 384]);
+}
+
+// Diagnostic only. The 32-move game starts outside the scope of 1.7a.
+// Use unrestricted legal bishop moves here, independently of the selector,
+// to distinguish a missed solution from an impossible fixed-king setup.
+#[test]
+fn unrestricted_bishops_can_reach_the_pair_from_the_b2_example() {
+    let initial = start("8/8/8/8/6k1/8/1K5B/1B6");
+    let mut paths = vec![initial];
+    for to in ["e4", "e5", "d4", "d5"].map(square) {
+        let mut replies = Vec::new();
+        for p in paths {
+            let q = p
+                .white_moves()
+                .find(|&q| q.wk == initial.wk && moved(p, q).1 == to)
+                .unwrap();
+            assert!(!q.can_capture() && !q.stalemate() && !q.mate());
+            replies.extend(q.black_moves());
+        }
+        paths = replies;
+    }
+    assert_eq!(paths.len(), 343);
+    assert!(paths.into_iter().all(paired));
+}
+
+#[test]
 #[ignore = "full method and board-history audit, run in release mode"]
 fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_824_368));
-    assert_eq!((r.white_edges, r.black_edges), (4_043_704, 17_489_824));
+    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_824_272));
+    assert_eq!((r.white_edges, r.black_edges), (4_043_104, 17_486_824));
     assert_eq!(r.finish_states, 1_280);
     // Different starts can reach the same continuation before the checks.
     assert_eq!(
@@ -572,7 +664,7 @@ fn all_starts_all_choices_and_all_replies() {
     );
     assert_eq!(r.by_rule[Rule::Save as usize], 52_976);
     assert_eq!(r.by_rule[Rule::CentralCheck as usize], 176);
-    assert_eq!(r.by_rule[Rule::Bc5 as usize], 8);
+    assert_eq!(r.by_rule[Rule::CornerEntry as usize], 768);
     assert!(r.by_rule.iter().all(|&n| n > 0));
     assert_eq!(r.by_rule.iter().sum::<usize>(), r.white_edges);
     assert_eq!(audit.line(r.longest).len(), usize::from(r.maximum));
