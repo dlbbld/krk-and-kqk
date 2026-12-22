@@ -1,0 +1,37 @@
+[Event "KBBK Central Pair development (defended)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/4B3/2K5/kB6/8 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "24"]
+[Source "dccd411b5deb5b2e"]
+
+1. Bc1
+{ [%csl Ra3][%cal Gc3b2] [%rule 1.5] Move the bishop next to Black. The king on c3 protects b2 but cannot protect a3. }
+1... Ka1 2. Kd3
+{ [%cal Ga1h8] [%rule 1.2] Clear a long diagonal. The king can now leave the long diagonal safely. }
+2... Kb1 3. Bf4
+{ [%cal Gf4e5] [%rule 1.6] Line up a bishop. Aim for e5 to return to the long diagonal. }
+3... Ka1 4. Be5+ { [%rule 1.4] Take a long diagonal. } 4... Kb1 5. Bd5
+{ [%rule 1.3] Occupy the centre. } 5... Kc1 6. Kc4
+{ [%rule 2.1] Approach c5 or f5. } 6... Kb1 7. Kb4 { [%rule 2.3] Step to g5. }
+7... Kc1 8. Be4 { [%rule 2.5(1)] Cross with the first bishop. } 8... Kd1 9. Bd4
+{ [%rule 2.5(2)] Complete the central pair on rank five. } 9... Kd2 10. Kc4
+{ [%rule 3.1] Wait beside the pair. } 10... Kd1 11. Kc3
+{ [%rule 3.2] Take the lead. } 11... Ke2 12. Kc2
+{ [%rule 3.3] Step to the seventh rank. } 12... Ke1 13. Bf3
+{ [%rule 3.4(1)] Raise the first bishop. } 13... Kf1 14. Be3
+{ [%rule 3.4(2)] Complete the pair on rank six. } 14... Ke1 15. Kd3
+{ [%rule 4.3] Walk behind the bishops. } 15... Kf1 16. Ke4
+{ [%rule 4.3] Walk behind the bishops. } 16... Ke1 17. Kf4
+{ [%rule 4.3] Walk behind the bishops. } 17... Kf1 18. Kg4
+{ [%rule 4.4] Wait on the fifth rank. } 18... Ke1 19. Kg3
+{ [%rule 4.5] Step alongside the pair. } 19... Kf1 20. Bd2
+{ [%rule 4.7(1)] Move to e7. } 20... Kg1 21. Be2 { [%rule 4.7(2)] Move to d7. }
+21... Kh1 22. Kh3 { [%rule 4.7(3)] Move to a6. } 22... Kg1 23. Be3+
+{ [%rule 4.7(4)] Check on d6. } 23... Kh1 24. Bf3#
+{ [%rule 4.7(5)] Mate on c6. } 1-0

@@ -8,7 +8,7 @@
 [FEN "8/8/8/8/8/4k3/2B4B/K7 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "28"]
-[Source "671c690e29676f06"]
+[Source "dccd411b5deb5b2e"]
 
 1. Be5
 { [%cal Ga1h8,Gc2e4] [%rule 1.4] Take a long diagonal. The king on a1 blocks no route to the centre. }

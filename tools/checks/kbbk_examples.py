@@ -15,6 +15,15 @@ import kbbk_validate as replay
 METHOD = ROOT / 'docs/methods/kbbk-central-pair-method.md'
 EXAMPLES = METHOD.parent / 'examples/kbbk'
 
+# In the c2 start both replies to 3.Bd5+ are possible. The move
+# 4.Kb3 is the same, but the order of the two checks changes.
+C2 = '8/8/8/8/K7/8/kBB5/8 w - - 0 1'
+PHASE_ZERO = {
+    'save': 'Ba3 Ka1 Bd5 Kb1 Kb3 Ka1 Bb2+ Kb1 Be4#',
+    'c2-b1': 'Ba3 Ka1 Be4 Ka2 Bd5+ Kb1 Kb3 Ka1 Bb2+ Kb1 Be4#',
+    'c2-a1': 'Ba3 Ka1 Be4 Ka2 Bd5+ Ka1 Kb3 Kb1 Be4+ Ka1 Bb2#',
+}
+
 # All three mates in the supplied game follow Jerry's line through 15.Bb6+.
 JERRY = '8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1'
 SHARED = ('Bg2+ Ke5 Bb2+ Kf5 Bd4 Ke6 Be4 Ke7 Kf2 Ke6 Kf3 Kd6 Kf4 Ke6 '
@@ -24,9 +33,10 @@ LINES = {
     'corner': SHARED + ' Kc8 Bc6 Kb8 Kd6 Kc8 Kc5 Kb8 Kb5 Kc8 Ka6 Kb8 Bd7 Ka8 Bc5 Kb8 Bd6+ Ka8 Bc6#',
     'f8': ESCAPE + ' Kf8 Bc5+ Kg8 Bd5+ Kh8 Bd4#',
     'h8': ESCAPE + ' Kh8 Bc5 Kg8 Bd5+ Kh8 Bd4#',
+    **PHASE_ZERO,
 }
 
-# After Jerry's lines, both sides prolong the game at every choice.
+# Outside the six fixed lines, both sides prolong play at every choice.
 # Obtain the final start from the complete graph.
 GAMES = [
     ('corner', JERRY, 24),
@@ -34,7 +44,10 @@ GAMES = [
     ('h8', JERRY, 21),
     ('mate', '8/8/8/8/8/k7/8/K2B2B1 w - - 0 1', 1),
     ('diagonals', '8/8/8/8/8/4k3/2B4B/K7 w - - 0 1', 28),
-    ('save', '8/8/8/8/K3B3/8/kB6/8 w - - 0 1', 26),
+    ('save', '8/8/8/8/K3B3/8/kB6/8 w - - 0 1', 5),
+    ('c2-b1', C2, 6),
+    ('c2-a1', C2, 6),
+    ('defended', '8/8/8/8/4B3/2K5/kB6/8 w - - 0 1', 24),
     ('check', '1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1', 23),
     ('switch', 'B4Bk1/8/5K2/8/8/8/8/8 w - - 0 1', 27),
     ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1', 26),
@@ -43,6 +56,12 @@ GAMES = [
 
 # Each key is a ply, counting from the start of the example. Check the
 # move as well so regenerating a different line cannot silently reuse a note.
+C2_NOTES = {
+    1: ('Ba3', 'The bishop on c2 must leave b3 free for our king.', 'Gb3'),
+    3: ('Be4', 'Keep b1 covered and prepare to step to d5.', 'Ge4b1 Be4d5'),
+    5: ('Bd5+', 'Black can go to a1 or b1. Play Kb3 against either reply.',
+        'Ra1 Rb1 Ba4b3'),
+}
 OPENINGS = {
     'diagonals': {
         1: ('Be5', 'The king on a1 blocks no route to the centre.', 'Ga1h8 Gc2e4'),
@@ -55,11 +74,23 @@ OPENINGS = {
         9: ('Be5', 'Black is below the centre. The bishops take the fifth rank.', 'Gd5 Ge5'),
     },
     'save': {
-        1: ('Bc1', 'Ba1 loses a bishop. Sliding towards h8 stalemates. Leave the diagonal.',
-            'Gc1f4'),
-        3: ('Bf4', 'Aim at e5.', 'Gf4e5'),
-        5: ('Bh2', 'Be5 would stalemate. Keep aiming at e5 from farther away.', 'Gh2e5'),
-        7: ('Be5+', 'Now the bishop can return to the long diagonal with check.', 'Ge5b2'),
+        1: ('Ba3', 'Our king protects a3. The bishop still covers b2.', 'Ga4a3 Ga3b2'),
+        3: ('Bd5', 'Cover a2 and let Black go to b1.', 'Gd5a2 Gb1'),
+        5: ('Kb3', 'Our king takes over a2 and c2.', 'Gb3a2 Gb3c2'),
+        9: ('Be4#', 'Both bishops are back on their starting squares.', 'Gb2 Ge4'),
+    },
+    'c2-b1': {
+        **C2_NOTES,
+        8: ('Ka1', 'Check on b2 first, then mate on e4.', 'Ba3b2 Bd5e4'),
+    },
+    'c2-a1': {
+        **C2_NOTES,
+        8: ('Kb1', 'Check on e4 first, then mate on b2.', 'Bd5e4 Ba3b2'),
+    },
+    'defended': {
+        1: ('Bc1', 'The king on c3 protects b2 but cannot protect a3.', 'Gc3b2 Ra3'),
+        3: ('Kd3', 'The king can now leave the long diagonal safely.', 'Ga1h8'),
+        5: ('Bf4', 'Aim for e5 to return to the long diagonal.', 'Gf4e5'),
     },
     'check': {
         1: ('Be5+', 'Be4 would stalemate. Check from the other long diagonal.', 'Ge5b8'),
@@ -103,8 +134,16 @@ def supplied_game(binary, fen, slug):
     rows = ['fen\tmove\trule\tname']
     board = replay.position(fen)
     history = []
-    for ply, san in enumerate(LINES[slug].split(), 1):
+    moves = LINES[slug].split()
+    for ply, san in enumerate(moves, 1):
         move = board.parse_san(san)
+        if slug in PHASE_ZERO and board.turn == chess.BLACK:
+            replies = {'Ka1', 'Kb1'} if fen == C2 and ply == 6 else {san}
+            if {board.san(reply) for reply in board.legal_moves} != replies:
+                raise ValueError(f'unexpected defence in {slug} at ply {ply}')
+        elif slug in PHASE_ZERO and ply >= len(moves) - 2:
+            if [m for m in board.legal_moves if board.gives_check(m)] != [move]:
+                raise ValueError(f'expected a unique check in {slug} at ply {ply}')
         choices = replay.run(binary, 'play', fen, *history).splitlines()[1:]
         matches = [row for row in choices if row.split('\t')[1] == move.uci()]
         if len(matches) != 1 or board.san(move) != san:
@@ -176,8 +215,8 @@ def check_trainer(executable, positions):
                     # move. An attacker must play a permitted continuation.
                     if board.is_game_over(claim_draw=board.turn != attacker) or board.is_repetition(3):
                         raise ValueError(f'premature end in {slug} at {board.fen()}')
-                    # Follow each supplied game by limiting the search
-                    # to its next move. A later defence may still last longer.
+                    # Follow each fixed line by limiting the search to its
+                    # next move. Only Jerry's lines can end ahead of the score.
                     roots = None
                     if slug in LINES:
                         if not attacker:
@@ -189,7 +228,7 @@ def check_trainer(executable, positions):
                     remaining = length - (ply + 1) // 2
                     mate = result.info['score'].pov(attacker).mate()
                     if (result.move not in board.legal_moves or mate is None or mate < remaining
-                            or (roots is None and mate != remaining)
+                            or ((roots is None or slug in PHASE_ZERO) and mate != remaining)
                             or (roots is not None and result.move not in roots)):
                         raise ValueError(f'bad UCI move or score in {slug} at {board.fen()}')
                     board.push(result.move)
@@ -231,7 +270,7 @@ def main():
         game.headers.pop('BinarySHA256', None)
         game.headers['Event'] = f'KBBK Central Pair development ({slug})'
         table = score(game, slug, labels, mating_rules)
-        if slug in LINES:
+        if fen == JERRY:
             mark_cages(game, slug)
         else:
             mark_opening(game, slug)
@@ -246,8 +285,8 @@ def main():
         _, after = rest.split(end)
         doc = before + begin + '\n\n' + table + '\n\n' + end + after
 
-    if mating_rules != {'1.1', '4.2(3)', '4.6(4)', '4.7(5)'}:
-        raise ValueError('show mate at once and each of the three corner finishes')
+    if mating_rules != {'0.6', '1.1', '4.2(3)', '4.6(4)', '4.7(5)'}:
+        raise ValueError('show phase zero, mate at once and each of the three corner finishes')
     formal = doc.split('## Playing instructions\n')[1].split('## Explanations\n')[0]
     headings = set(re.findall(r'\*\*(\d+\.\d+) ([^*]+?)\.\*\*', formal))
     if inventory != headings:

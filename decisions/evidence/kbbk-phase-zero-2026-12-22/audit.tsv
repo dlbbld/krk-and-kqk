@@ -1,0 +1,43 @@
+source	dccd411b5deb5b2e
+starts	2503608
+draws	520
+maximum	32
+mean	24.722762
+at_limit	0
+sum	61896104
+white_edges	4047704
+black_edges	17509832
+finish_states	1280
+longest	8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1
+rule	0.1	96	Play Ba3
+rule	0.2	16	Clear b3 with Be4
+rule	0.3	96	Step towards a8
+rule	0.4	96	Play Kb3
+rule	0.5	48	Give the first check
+rule	0.6	48	Give the second check
+rule	1.1	6392	Mate at once
+rule	1.2	1018016	Clear a long diagonal
+rule	1.3	199448	Occupy the centre
+rule	1.4	2602000	Take a long diagonal
+rule	1.5	52976	Move the bishop next to Black
+rule	1.6	147000	Line up a bishop
+rule	1.7	176	Check from the centre
+rule	1.8	12336	Approach the centre
+rule	1.9	1488	Change squares beside the centre
+rule	1.10	3840	Find another route
+rule	2.1	2544	Approach c5 or f5
+rule	2.2	8	Step to f6
+rule	2.3	8	Step to g5
+rule	2.4	152	Shift to c5 and d5
+rule	2.5	184	Cross to d5 and e5
+rule	3.1	32	Wait beside the pair
+rule	3.2	184	Take the lead
+rule	3.3	16	Step to the seventh rank
+rule	3.4	192	Shift to the sixth rank
+rule	4.1	24	Follow Black to g6
+rule	4.2	40	Mate on h8
+rule	4.3	128	Walk behind the bishops
+rule	4.4	16	Wait on the fifth rank
+rule	4.5	32	Step alongside the pair
+rule	4.6	32	Mate from a6
+rule	4.7	40	Mate from b6

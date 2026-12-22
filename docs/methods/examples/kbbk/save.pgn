@@ -7,33 +7,15 @@
 [Result "1-0"]
 [FEN "8/8/8/8/K3B3/8/kB6/8 w - - 0 1"]
 [SetUp "1"]
-[WhiteMoveCount "26"]
-[Source "671c690e29676f06"]
+[WhiteMoveCount "5"]
+[Source "dccd411b5deb5b2e"]
 
-1. Bc1
-{ [%cal Gc1f4] [%rule 1.5] Move the bishop next to Black. Ba1 loses a bishop. Sliding towards h8 stalemates. Leave the diagonal. }
-1... Ka1 2. Bf4 { [%cal Gf4e5] [%rule 1.6] Line up a bishop. Aim at e5. } 2...
-Ka2 3. Bh2
-{ [%cal Gh2e5] [%rule 1.6] Line up a bishop. Be5 would stalemate. Keep aiming at e5 from farther away. }
-3... Kb2 4. Be5+
-{ [%cal Ge5b2] [%rule 1.4] Take a long diagonal. Now the bishop can return to the long diagonal with check. }
-4... Kc1 5. Bd5 { [%rule 1.3] Occupy the centre. } 5... Kc2 6. Kb4
-{ [%rule 2.1] Approach c5 or f5. } 6... Kd3 7. Kc5
-{ [%rule 2.1] Approach c5 or f5. } 7... Kc2 8. Kc4
-{ [%rule 2.1] Approach c5 or f5. } 8... Kb1 9. Kb4 { [%rule 2.3] Step to g5. }
-9... Kc1 10. Be4 { [%rule 2.5(1)] Cross with the first bishop. } 10... Kd1 11.
-Bd4 { [%rule 2.5(2)] Complete the central pair on rank five. } 11... Kd2 12.
-Kc4 { [%rule 3.1] Wait beside the pair. } 12... Kd1 13. Kc3
-{ [%rule 3.2] Take the lead. } 13... Ke2 14. Kc2
-{ [%rule 3.3] Step to the seventh rank. } 14... Ke1 15. Bf3
-{ [%rule 3.4(1)] Raise the first bishop. } 15... Kf1 16. Be3
-{ [%rule 3.4(2)] Complete the pair on rank six. } 16... Ke1 17. Kd3
-{ [%rule 4.3] Walk behind the bishops. } 17... Kf1 18. Ke4
-{ [%rule 4.3] Walk behind the bishops. } 18... Ke1 19. Kf4
-{ [%rule 4.3] Walk behind the bishops. } 19... Kf1 20. Kg4
-{ [%rule 4.4] Wait on the fifth rank. } 20... Ke1 21. Kg3
-{ [%rule 4.5] Step alongside the pair. } 21... Kf1 22. Bd2
-{ [%rule 4.7(1)] Move to e7. } 22... Kg1 23. Be2 { [%rule 4.7(2)] Move to d7. }
-23... Kh1 24. Kh3 { [%rule 4.7(3)] Move to a6. } 24... Kg1 25. Be3+
-{ [%rule 4.7(4)] Check on d6. } 25... Kh1 26. Bf3#
-{ [%rule 4.7(5)] Mate on c6. } 1-0
+1. Ba3
+{ [%cal Ga4a3,Ga3b2] [%rule 0.1] Play Ba3. Our king protects a3. The bishop still covers b2. }
+1... Ka1 2. Bd5
+{ [%csl Gb1][%cal Gd5a2] [%rule 0.3] Step towards a8. Cover a2 and let Black go to b1. }
+2... Kb1 3. Kb3
+{ [%cal Gb3a2,Gb3c2] [%rule 0.4] Play Kb3. Our king takes over a2 and c2. }
+3... Ka1 4. Bb2+ { [%rule 0.5] Give the first check. } 4... Kb1 5. Be4#
+{ [%csl Gb2,Ge4] [%rule 0.6] Give the second check. Both bishops are back on their starting squares. }
+1-0

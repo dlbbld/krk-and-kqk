@@ -1,0 +1,22 @@
+[Event "KBBK Central Pair development (c2-b1)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/K7/8/kBB5/8 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "6"]
+[Source "dccd411b5deb5b2e"]
+
+1. Ba3
+{ [%csl Gb3] [%rule 0.1] Play Ba3. The bishop on c2 must leave b3 free for our king. }
+1... Ka1 2. Be4
+{ [%cal Ge4b1,Be4d5] [%rule 0.2] Clear b3 with Be4. Keep b1 covered and prepare to step to d5. }
+2... Ka2 3. Bd5+
+{ [%csl Ra1,Rb1][%cal Ba4b3] [%rule 0.3] Step towards a8. Black can go to a1 or b1. Play Kb3 against either reply. }
+3... Kb1 4. Kb3 { [%rule 0.4] Play Kb3. } 4... Ka1
+{ [%cal Ba3b2,Bd5e4] Check on b2 first, then mate on e4. } 5. Bb2+
+{ [%rule 0.5] Give the first check. } 5... Kb1 6. Be4#
+{ [%rule 0.6] Give the second check. } 1-0

@@ -6,11 +6,14 @@
 colours against Black's lone king. White moves first. Start with a fresh
 halfmove clock and no previous occurrences of the position.
 
-The [development check](../../decisions/kbbk-long-diagonals-2026-12-22.md) found a
+The [development check](../../decisions/kbbk-phase-zero-2026-12-22.md) found a
 maximum of **32 White moves** over all winning starts, all permitted
 White choices and every legal Black reply.
 
 ## Plan of play
+
+First look for the [short corner finish](#phase-zero-a-short-corner-finish).
+If it applies, mate takes five or six moves. Otherwise follow the plan below.
 
 **Take the long diagonals, occupy the centre, then bring up the king.**
 Each bishop has two central squares on its long diagonal. If Black
@@ -77,10 +80,48 @@ it covering a2 while our king covers b1 and b2.
 
 ## Playing instructions
 
-Start in phase one. Use the first applicable rule. Play only legal moves.
-Let Black reply after **each** White move, including between numbered
-steps. Stop immediately on checkmate. If moves remain tied, choose any
-of them.
+Check phase zero once at the start. Use the first applicable rule.
+Play only legal moves. Let Black reply after **each** White move,
+including between numbered steps. Stop immediately on checkmate.
+If moves remain tied, choose any of them.
+
+### Phase zero. A short corner finish
+
+Look for a black king one square from a corner along an edge. Turn or
+reflect the board to put that corner on a1 and Black on a2.
+
+| Piece | Required square |
+| --- | --- |
+| Black king | a2 |
+| Our king | a4 or b4 |
+| One bishop | b2 |
+| Other bishop | c2, d3, e4, f5, g6 or h7 |
+
+If the whole picture does not match, go to phase one. In particular,
+a king on c3 belongs in phase one. If it matches, **keep this view**
+and play the following moves in order.
+
+- **0.1 Play Ba3.** Move the bishop from b2 to a3. Black must play Ka1.
+- **0.2 Clear b3 with Be4.** Only if the other bishop is on c2, play
+  Be4. Black must play Ka2. Otherwise skip this step.
+- **0.3 Step towards a8.** Move the other bishop one square diagonally
+  up and left, for example from e4 to d5.
+- **0.4 Play Kb3.** Do this after either reply to the bishop move.
+- **0.5 Give the first check.** Play the only legal check.
+- **0.6 Give the second check.** Again play the only legal check. It is mate.
+
+In the [five-move game](examples/kbbk/save.pgn) the bishops start on
+b2 and e4. Play **1.Ba3 Ka1 2.Bd5 Kb1 3.Kb3 Ka1 4.Bb2+ Kb1 5.Be4#**.
+Both bishops return to their starting squares.
+
+From c2 the diagonal step would put the bishop on b3, where our king
+needs to go. Insert **Be4** first. After **1.Ba3 Ka1 2.Be4 Ka2 3.Bd5+**
+Black decides the order of the checks.
+
+| Black's reply | Finish |
+| --- | --- |
+| [3...Kb1](examples/kbbk/c2-b1.pgn) | 4.Kb3 Ka1 5.Bb2+ Kb1 6.Be4# |
+| [3...Ka1](examples/kbbk/c2-a1.pgn) | 4.Kb3 Kb1 5.Be4+ Ka1 6.Bb2# |
 
 ### Phase one. Control and occupy the centre
 
@@ -321,7 +362,9 @@ the three mating lines in Daniel's reconstruction of Jerry's example.
 In a viewer that supports PGN arrows and square marks, pause after
 4.Be4 and 12.Bd5 to see the twelve and the six. After 16.Bc6 in the
 first game, look for the two remaining squares and the king's goal, a6.
-In the other seven games both sides prolong play at every choice.
+The three phase-zero games show Daniel's five-move finish and both
+defences in the six-move finish. In the other seven games both sides
+prolong play at every choice.
 
 ### Black stays on the left
 
@@ -503,13 +546,13 @@ until the pair is in place.
 
 <!-- /kbbk diagonals -->
 
-### Leave the long diagonal to save the bishop
+### Daniel's five-move finish
 
-Black threatens the bishop on b2. **1.Ba1** loses it to **1...Kxa1**.
-Every move from b2 towards h8 would stalemate. Both **Bc1** and **Ba3**
-save the bishop. Rule 1.5 chooses **1.Bc1**, farther from Black.
-After **2.Bf4 Ka2**, the immediate **3.Be5** would also stalemate.
-**3.Bh2** keeps e5 in sight until the bishop can return with check.
+Black threatens the bishop on b2. Our king on a4 protects a3, so
+**1.Ba3** saves the bishop and forces **1...Ka1**. With **2.Bd5**
+the other bishop gives up b1 and covers a2. After **3.Kb3**, our king
+covers a2 and c2. The bishops return to their starting squares with
+check and mate.
 
 <!-- kbbk save -->
 
@@ -517,36 +560,104 @@ After **2.Bf4 Ka2**, the immediate **3.Be5** would also stalemate.
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Bc1 | 1.5 Move the bishop next to Black | Ka1 |
-| 2 | Bf4 | 1.6 Line up a bishop | Ka2 |
-| 3 | Bh2 | 1.6 Line up a bishop | Kb2 |
-| 4 | Be5+ | 1.4 Take a long diagonal | Kc1 |
-| 5 | Bd5 | 1.3 Occupy the centre | Kc2 |
-| 6 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
-| 7 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
-| 8 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
-| 9 | Kb4 | 2.3 Step to g5 | Kc1 |
-| 10 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
-| 11 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
-| 12 | Kc4 | 3.1 Wait beside the pair | Kd1 |
-| 13 | Kc3 | 3.2 Take the lead | Ke2 |
-| 14 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
-| 15 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
-| 16 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
-| 17 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
-| 18 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
-| 19 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
-| 20 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
-| 21 | Kg3 | 4.5 Step alongside the pair | Kf1 |
-| 22 | Bd2 | 4.7(1) Move to e7 | Kg1 |
-| 23 | Be2 | 4.7(2) Move to d7 | Kh1 |
-| 24 | Kh3 | 4.7(3) Move to a6 | Kg1 |
-| 25 | Be3+ | 4.7(4) Check on d6 | Kh1 |
-| 26 | Bf3# | 4.7(5) Mate on c6 |  |
+| 1 | Ba3 | 0.1 Play Ba3 | Ka1 |
+| 2 | Bd5 | 0.3 Step towards a8 | Kb1 |
+| 3 | Kb3 | 0.4 Play Kb3 | Ka1 |
+| 4 | Bb2+ | 0.5 Give the first check | Kb1 |
+| 5 | Be4# | 0.6 Give the second check |  |
 
 [Annotated PGN](examples/kbbk/save.pgn)
 
 <!-- /kbbk save -->
+
+### A bishop starts on c2 and Black chooses b1
+
+From c2, one step towards a8 would put the bishop on b3. We need
+that square for our king. Insert **2.Be4** before **3.Bd5+**.
+After **3...Kb1 4.Kb3 Ka1**, the checks come in the same order as
+in the five-move game.
+
+<!-- kbbk c2-b1 -->
+
+`8/8/8/8/K7/8/kBB5/8 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Ba3 | 0.1 Play Ba3 | Ka1 |
+| 2 | Be4 | 0.2 Clear b3 with Be4 | Ka2 |
+| 3 | Bd5+ | 0.3 Step towards a8 | Kb1 |
+| 4 | Kb3 | 0.4 Play Kb3 | Ka1 |
+| 5 | Bb2+ | 0.5 Give the first check | Kb1 |
+| 6 | Be4# | 0.6 Give the second check |  |
+
+[Annotated PGN](examples/kbbk/c2-b1.pgn)
+
+<!-- /kbbk c2-b1 -->
+
+### Black chooses a1 instead
+
+Against **3...Ka1**, play **4.Kb3** again. This time Black must go
+to b1. The checks change order, **5.Be4+ Ka1 6.Bb2#**.
+
+<!-- kbbk c2-a1 -->
+
+`8/8/8/8/K7/8/kBB5/8 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Ba3 | 0.1 Play Ba3 | Ka1 |
+| 2 | Be4 | 0.2 Clear b3 with Be4 | Ka2 |
+| 3 | Bd5+ | 0.3 Step towards a8 | Ka1 |
+| 4 | Kb3 | 0.4 Play Kb3 | Kb1 |
+| 5 | Be4+ | 0.5 Give the first check | Ka1 |
+| 6 | Bb2# | 0.6 Give the second check |  |
+
+[Annotated PGN](examples/kbbk/c2-a1.pgn)
+
+<!-- /kbbk c2-a1 -->
+
+### Our king protects b2 from c3
+
+In this version of Daniel's five-move position our king starts on c3.
+Now **1.Ba3** loses a bishop to **1...Kxa3**. Use phase one. The king
+blocks the long diagonal, but **1.Kc2** would stalemate and every other
+king move would leave b2 undefended. Rule 1.5 gives **1.Bc1**. After
+**1...Ka1** our king can step off the diagonal with **2.Kd3**.
+
+<!-- kbbk defended -->
+
+`8/8/8/8/4B3/2K5/kB6/8 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Bc1 | 1.5 Move the bishop next to Black | Ka1 |
+| 2 | Kd3 | 1.2 Clear a long diagonal | Kb1 |
+| 3 | Bf4 | 1.6 Line up a bishop | Ka1 |
+| 4 | Be5+ | 1.4 Take a long diagonal | Kb1 |
+| 5 | Bd5 | 1.3 Occupy the centre | Kc1 |
+| 6 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
+| 7 | Kb4 | 2.3 Step to g5 | Kc1 |
+| 8 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
+| 9 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
+| 10 | Kc4 | 3.1 Wait beside the pair | Kd1 |
+| 11 | Kc3 | 3.2 Take the lead | Ke2 |
+| 12 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
+| 13 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
+| 14 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
+| 15 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
+| 16 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
+| 17 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
+| 18 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
+| 19 | Kg3 | 4.5 Step alongside the pair | Kf1 |
+| 20 | Bd2 | 4.7(1) Move to e7 | Kg1 |
+| 21 | Be2 | 4.7(2) Move to d7 | Kh1 |
+| 22 | Kh3 | 4.7(3) Move to a6 | Kg1 |
+| 23 | Be3+ | 4.7(4) Check on d6 | Kh1 |
+| 24 | Bf3# | 4.7(5) Mate on c6 |  |
+
+[Annotated PGN](examples/kbbk/defended.pgn)
+
+<!-- /kbbk defended -->
 
 ### Check from the centre to avoid stalemate
 
@@ -744,7 +855,7 @@ over White's permitted choices and over Black's legal replies. A separate
 [retrograde test](../../kbbk/tests/domain.rs) works backwards from checkmate
 with unrestricted legal play to check which starts are winning.
 
-See the [development measurement](../../decisions/kbbk-long-diagonals-2026-12-22.md)
+See the [development measurement](../../decisions/kbbk-phase-zero-2026-12-22.md)
 for the scope, source identity and result, and the [running instructions](../../kbbk/README.md)
 to check a line or play a different defence.
 

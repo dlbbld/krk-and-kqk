@@ -16,6 +16,17 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## KBBK phase zero, 2026-12-22
+
+Daniel supplied a five-move finish starting with Ba3 and approved
+[phase zero](../kbbk-phase-zero-2026-12-22.md) for the 96 starts in
+which every winning first move takes a bishop off its long diagonal.
+Check the picture at the start. Insert Be4 when the second bishop is
+on c2, leaving b3 for the king. Then step towards a8, play Kb3 and give
+the two checks in the order Black allows. The positions with our king
+on c3 remain in phase one. Keep the other four phases and leave KBBK
+method book work on hold.
+
 ## KBBK long diagonals, 2026-12-22
 
 Daniel adopted the [32-move opening](../kbbk-long-diagonals-2026-12-22.md)

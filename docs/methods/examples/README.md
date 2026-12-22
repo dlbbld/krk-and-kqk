@@ -55,7 +55,10 @@ refer to the board as seen by the player after turning or reflecting it.
 | Black goes straight to h8 | [Bc5 waits, 21 moves](kbbk/h8.pgn) |
 | Take mate before building the cage | [Mate in one](kbbk/mate.pgn) |
 | Aim at d5 when Black guards e4 | [Daniel’s position, 28 moves](kbbk/diagonals.pgn) |
-| Save a bishop by leaving its long diagonal | [1.Bc1, 26 moves](kbbk/save.pgn) |
+| Recognize phase zero with the bishop on e4 | [Daniel’s five-move finish](kbbk/save.pgn) |
+| Start with the bishop on c2 and check on b2 first | [3...Kb1, 6 moves](kbbk/c2-b1.pgn) |
+| Reverse the checks after Black’s other reply | [3...Ka1, 6 moves](kbbk/c2-a1.pgn) |
+| Use phase one when our king protects b2 from c3 | [1.Bc1, 24 moves](kbbk/defended.pgn) |
 | Check from the centre to avoid stalemate | [1.Be5+, 23 moves](kbbk/check.pgn) |
 | Make way for a bishop and finish from b6 | [Change squares, 27 moves](kbbk/switch.pgn) |
 | The position that once took 50 moves | [Longest defence from that start, 26 moves](kbbk/direct.pgn) |

@@ -8,7 +8,7 @@
 [FEN "8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "32"]
-[Source "671c690e29676f06"]
+[Source "dccd411b5deb5b2e"]
 
 1. Bc4
 { [%cal Gc4d5] [%rule 1.6] Line up a bishop. Aim at d5, two king steps from e3. }
