@@ -1,14 +1,17 @@
 # KBBK Central Pair development controller
 
 Read the [playing instructions](../docs/methods/kbbk-central-pair-method.md)
-or replay the [fifteen annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
+or replay the [sixteen annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
 This crate has its own manifest, board, controller, executable, verification
 and tests. Run the commands below from the repository root. On Windows the
 executable ends in `.exe`.
 
 **Open problem.** The [bishop-only check](#check-the-bishop-only-objective)
 fails for this draft. The 32-move mating bound includes king moves
-before the pair is ready. The separate phase-zero finish is unchanged.
+before the pair is ready. When White's king starts in a corner, it stays
+there until the pair is ready or a bishop gives mate. In all 768 starts
+where [rule 1.7a applies](../decisions/kbbk-corner-entry-2026-12-22.md),
+White forms the pair within seven moves and mates within thirty.
 
 ## Try a game
 
@@ -65,7 +68,8 @@ the engine. Open a linked score to compare your play.
 | Phase zero in six moves after [3...Kb1](../docs/methods/examples/kbbk/c2-b1.pgn) or [3...Ka1](../docs/methods/examples/kbbk/c2-a1.pgn) | `8/8/8/8/K7/8/kBB5/8 w - - 0 1` |
 | [Take the long diagonals through b7 and f6](../docs/methods/examples/kbbk/ba6.pgn) | `8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1` |
 | [Keep our king on a1 with Bc5](../docs/methods/examples/kbbk/bc5.pgn) | `8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1` |
-| [Unresolved setup in a longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/5B2/8/8/4k3/8/8/K5B1 w - - 0 1` |
+| [Keep our king on h1 with Bd6](../docs/methods/examples/kbbk/bd6.pgn) | `8/8/8/8/4k3/1B6/7B/7K w - - 0 1` |
+| [Unresolved setup in a longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1` |
 
 In the first exercise the demonstration reaches mate in 24 moves after
 15...Kc8. Try 15...Ke8 instead. After 18.Kg6 both [18...Kf8](../docs/methods/examples/kbbk/f8.pgn)
@@ -115,7 +119,9 @@ The `unrestricted` column allows any legal bishop move. The second
 row of results also counts earlier bishop mates. The checker reports
 king moves by rule and gives example positions. **FAIL** with exit
 status 1 signals an unresolved objective. Report the failures alongside
-the mate bound. See the [results](../decisions/kbbk-bishop-only-2026-12-22.md).
+the mate bound. In the longest game above, 1.Kc2 under rule 1.2 and
+3.Kd2 under rule 1.8 both move the king too soon.
+See the [results](../decisions/kbbk-corner-entry-2026-12-22.md).
 
 ## Verify and replay
 
@@ -127,11 +133,11 @@ kbbk/target/release/kbbk_daniel audit
 ```
 
 The two exhaustive tests are marked ignored in quick builds. The command
-above includes both. The [development record](../decisions/kbbk-bishop-only-2026-12-22.md)
+above includes both. The [development record](../decisions/kbbk-corner-entry-2026-12-22.md)
 gives the source snapshot and measured results.
 
 With Python 3.10 or later and python-chess installed, check the longest line,
-export a game from a chosen start or compare all fifteen example
+export a game from a chosen start or compare all sixteen example
 scores and rule labels with a fresh replay.
 
 ```sh
@@ -144,11 +150,12 @@ python -m unittest discover -s tests -p test_kbbk_validate.py
 
 After an instruction change, rebuild the release binary and run the tests
 and audit. Use `python tools/checks/kbbk_examples.py --write` to regenerate
-the fifteen PGNs and the marked score tables. Check the surrounding prose by
-hand. The script rejects incomplete rule coverage. The optional engine
-check replays both colours. It follows the three phase-zero lines and
-Jerry's three demonstrations, then lets the engine choose the longest
-continuations in the other nine games. The checker also flags king
+the sixteen PGNs and the marked score tables. Check the surrounding prose by
+hand. The examples cover 33 rules and 45 move labels. The optional engine
+check replays each game in both colours for 32 UCI replays. It follows
+the six fixed lines (three phase-zero finishes and Jerry's three
+demonstrations) and lets the engine choose the longest continuations
+in the other ten games. The checker also flags king
 moves in phase one and reports early bishop mates separately.
 
 ## Implementation

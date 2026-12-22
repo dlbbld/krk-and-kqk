@@ -4,14 +4,22 @@
 
 - [ ] Find a human-playable way to reach the correct central pair with
   bishops alone, leaving the king fixed throughout phase one. Phase zero
-  stays separate. The draft still allows king moves in 1.1, 1.2, 1.8 and
-  1.9. Daniel's **1.Bc5** now solves the position with Ka1, Bb3, Bg1
-  against Ke4. See the [remaining cases](decisions/kbbk-bishop-only-2026-12-22.md).
-  Check all choices and defences, keep early bishop mates separate,
-  and show Daniel any
-  positions where the goal cannot be forced. Obtain explicit agreement
-  before adopting any new playing rule or exception. Follow the
+  stays separate. With [Bc5 or Bd6 under rule 1.7a](decisions/kbbk-corner-entry-2026-12-22.md),
+  our king now stays in its corner until the pair is ready or a bishop
+  gives mate. Outside the corners, rules 1.1, 1.2, 1.8 and 1.9 still
+  allow premature king moves. Check all choices and defences,
+  keep early bishop mates separate,
+  and show Daniel any positions where the goal cannot be forced.
+  Obtain explicit agreement before adopting any new playing rule or
+  exception. Follow the
   [bishop-only instructions](AGENTS.md#kbbk-phase-one-must-use-bishops-only).
+- [ ] Investigate Daniel's observation in the [32-move game](docs/methods/examples/kbbk/longest.pgn)
+  from `8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1`. The draft plays
+  1.Kc2 under rule 1.2 and 3.Kd2 under rule 1.8. After **1.Be4 Kh5
+  2.Be5 Kh6**, the bishops already confine Black to six squares.
+  The [same two bishop moves](decisions/kbbk-corner-entry-2026-12-22.md#the-longest-game)
+  work against every reply. Decide how to recognize this cage and
+  approach with the king without first enlarging the cage.
 
 ## Article candidate
 

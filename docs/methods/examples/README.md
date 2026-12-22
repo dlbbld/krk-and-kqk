@@ -64,4 +64,5 @@ refer to the board as seen by the player after turning or reflecting it.
 | The position that once took 50 moves | [Longest defence from that start, 26 moves](kbbk/direct.pgn) |
 | Take the long diagonals through b7 and f6 | [1.Ba6, 29 moves](kbbk/ba6.pgn) |
 | Keep the king on a1 until the pair is ready | [Daniel's 1.Bc5, 30 moves](kbbk/bc5.pgn) |
-| A longest defence with unresolved phase-one king moves | [32 moves](kbbk/longest.pgn) |
+| Keep the king on h1 while the bishop takes the other route | [1.Bd6, 30 moves](kbbk/bd6.pgn) |
+| A longest defence with premature king moves 1.Kc2 and 3.Kd2 | [32 moves](kbbk/longest.pgn) |

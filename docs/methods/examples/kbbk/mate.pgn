@@ -8,6 +8,6 @@
 [FEN "8/8/8/8/8/k7/8/K2B2B1 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "1"]
-[Source "3820228a9468c1f6"]
+[Source "ab1f9dc83b3bb41c"]
 
 1. Bc5# { [%rule 1.1] Mate at once. } 1-0

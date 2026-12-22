@@ -53,6 +53,7 @@ GAMES = [
     ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1', 26),
     ('ba6', '8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1', 29),
     ('bc5', '8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1', 30),
+    ('bd6', '8/8/8/8/4k3/1B6/7B/7K w - - 0 1', 30),
     ('longest', None, 32),
 ]
 
@@ -124,15 +125,25 @@ OPENINGS = {
         9: ('Bf3', 'Both bishops can reach the fifth rank.', 'Gb2e5 Gf3d5'),
         13: ('Bd5', 'The pair is in place. The king can start its walk.', 'Gd5 Ge5'),
     },
+    'bd6': {
+        1: ('Bd6', 'From h2 the bishop can reach d6. Our king stays on h1.', 'Gd6 Gh1'),
+        3: ('Bf8', 'Aim at g7, three king steps from d4.', 'Gf8g7'),
+        5: ('Bd5', 'Black has left d4. The bishop on b3 can now take d5.', 'Gd5'),
+        7: ('Ba8', 'Save the attacked bishop and keep control of d5.', 'Ga8d5'),
+        9: ('Bg7+', 'Both bishops can now reach the fifth rank.', 'Gg7e5 Ga8d5'),
+        13: ('Bd5', 'Black is below the pair. Our king can leave h1.', 'Gd5 Ge5'),
+    },
     'longest': {
-        1: ('Kb1', 'Black guards both entry squares, d4 and d5.', 'Re4d4 Re4d5'),
-        9: ('Bh5', 'Aim at f3, three king steps from d6.', 'Gh5f3'),
-        13: ('Bh2', 'Aim at e5.', 'Gh2e5'),
-        15: ('Kd3', 'Black guards e5. Clear e3 for the route from g1 to d4.', 'Re5 Ge3 Bg1d4'),
-        17: ('Bg1', 'Now the bishop has a clear path to d4.', 'Gg1d4'),
-        19: ('Ba8', 'Save the bishop on f3 and keep control of e4.', 'Ga8e4'),
-        21: ('Bd4+', 'Our king protects the bishop on d4.', 'Gd3d4'),
-        23: ('Be4', 'The bishops now confine Black to the upper triangle.', 'Gd4 Ge4'),
+        1: ('Kc2', 'Clear b2 on the long diagonal.', 'Ga1h8'),
+        3: ('Ba2', 'Aim at d5, two king steps from f5.', 'Ga2d5'),
+        5: ('Kd2', 'Black guards both d5 and e5. Our king approaches the centre.', 'Re4d5 Re4e5'),
+        7: ('Bf4', 'The bishop from h2 tries another route.', 'Gf4'),
+        9: ('Bh6', 'Aim at g7, three king steps from e4.', 'Gh6g7'),
+        13: ('Bh1', 'Save the bishop on d5 and keep control of e4.', 'Gh1e4'),
+        15: ('Be3', 'Black guards g7. Aim at d4 instead.', 'Rf6g7 Ge3d4'),
+        17: ('Bg1', 'Stay on the diagonal to d4 while Black guards it.', 'Re5d4 Gg1d4'),
+        19: ('Bd4', 'Black has moved away from d4.', 'Gd4'),
+        21: ('Be4', 'The bishops now confine Black to the upper triangle.', 'Gd4 Ge4'),
     },
 }
 

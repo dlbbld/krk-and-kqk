@@ -1,0 +1,27 @@
+source	ab1f9dc83b3bb41c
+excluded_phase_zero	96
+starts	2503512
+permitted_bishop_mate_in_one	6032
+king	1.1	starts 280	moves 280	8/8/8/8/3B4/2K5/8/kB6 w - - 0 1	c3c2
+king	1.2	starts 419976	moves 1018016	8/8/8/8/8/8/1K6/BB1k4 w - - 0 1	b2b3
+king	1.8	starts 8368	moves 10960	8/8/8/2k5/8/8/B7/BK6 w - - 0 1	b1c2
+king	1.9	starts 1488	moves 1488	8/8/8/8/8/k2K4/8/BB6 w - - 0 1	d3e3
+already_paired	2616
+corner_king_starts	164512
+pair	unrestricted 2357456	maximum 9	some 1996288	all 1974416
+pair	corner_king_failures 512
+pair	impossible 146056	missed 361168	unsafe_ties 21872	total_failures 529096
+pair	impossible_centre	139928	8/8/8/8/3K4/8/8/BBk5 w - - 0 1	1.4 b1e4
+pair	impossible_pair_but_bishop_mate_in_one	192	8/8/8/8/8/8/2K5/kBB5 w - - 0 1	1.1 c1b2
+pair	impossible_trapped_corner_bishop	5936	8/8/8/8/8/8/1K6/BB1k4 w - - 0 1	1.2 b2b3
+pair	missed	361168	8/8/8/8/8/k7/8/K2B2B1 w - - 0 1	1.1 g1c5	bishop solution starts g1h2
+pair	tie	21872	8/8/8/8/1k6/8/8/K2B2B1 w - - 0 1	1.4 g1d4, 1.4 d1f3
+pair_or_bishop_mate	unrestricted 2357648	maximum 9	some 2008472	all 1996840
+pair_or_bishop_mate	corner_king_failures 0
+pair_or_bishop_mate	impossible 145864	missed 349176	unsafe_ties 11632	total_failures 506672
+pair_or_bishop_mate	impossible_centre	139928	8/8/8/8/3K4/8/8/BBk5 w - - 0 1	1.4 b1e4
+pair_or_bishop_mate	impossible_trapped_corner_bishop	5936	8/8/8/8/8/8/1K6/BB1k4 w - - 0 1	1.2 b2b3
+pair_or_bishop_mate	missed	349176	8/8/8/2k5/8/8/B7/BK6 w - - 0 1	1.8 b1c2	bishop solution starts a2b3
+pair_or_bishop_mate	tie	11632	8/8/8/8/1k6/8/B7/1KB5 w - - 0 1	1.4 c1b2, 1.4 a2d5
+additional_starts_with_early_mate	unrestricted 192	some 12184	all 22424
+FAIL

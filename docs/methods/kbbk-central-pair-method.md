@@ -9,13 +9,17 @@ halfmove clock and no previous occurrences of the position.
 **Open phase-one problem.** Our goal is to set up the central pair
 using only bishop moves. The current draft still allows king moves in
 rules 1.2, 1.8 and 1.9, and sometimes a king move gives mate under 1.1.
-These are unresolved cases. Phase zero is a separate finish.
-See the [bishop-only check](../../decisions/kbbk-bishop-only-2026-12-22.md).
+These are unresolved cases. With our king in a corner, every line
+now reaches the pair or an earlier bishop mate before our king moves.
+Phase zero is a separate finish.
+See the [bishop-only check](../../decisions/kbbk-corner-entry-2026-12-22.md).
 
-The [development check](../../decisions/kbbk-bishop-only-2026-12-22.md) found a
+The [development check](../../decisions/kbbk-corner-entry-2026-12-22.md) found a
 maximum of **32 White moves** over all winning starts, all permitted
 White choices and every legal Black reply. That result includes the
-draft's phase-one king moves.
+draft's phase-one king moves. Among lines reaching the central pair
+with bishops alone, the [longest games](examples/kbbk/bd6.pgn) take
+**30 White moves**.
 
 ## Plan of play
 
@@ -188,10 +192,10 @@ Play one move, then repeat this phase.
   plus ranks.
 - **1.7 Check from the centre.** With both bishops on their long
   diagonals, give a bishop check from a central square.
-- **1.7a Play Bc5.** Turn or reflect the board to put our king on a1
-  and Black on e4. If our bishops are on b3 and g1 in this picture,
-  move the bishop from g1 to c5. After Black replies, start phase one
-  again from the new position.
+- **1.7a Play Bc5 or Bd6.** If our king is in any corner and Black
+  is in the centre, turn the board to put Black on e4. Play the only
+  available bishop move to c5 or d6. After Black replies, start
+  phase one again from the new position.
 - **1.8 Approach the centre.** Move our king closer to the eight squares.
 - **1.9 Change squares beside the centre.** From one of the eight, move
   our king to the other square on the same side, for example c4 to c5.
@@ -345,6 +349,14 @@ a4 and d1 would let Black shuttle between d5 and e4.
 
 ### Why the order matters
 
+**When Black guards both entries.** Rule 1.7a applies only after
+the earlier rules have run out of moves. With our king in a corner
+and Black on e4, look along the diagonal a3–f8. From g1 the bishop
+can reach [c5](examples/kbbk/bc5.pgn). From h2 it can reach
+[d6](examples/kbbk/bd6.pgn). Both routes let the bishop aim at b2
+from a3 or at g7 from f8. Look again after each Black reply. If a
+long diagonal is available immediately, rule 1.4 comes first.
+
 **Control before occupation.** In the [video position](examples/kbbk/corner.pgn)
 the moves 1.Bg2+ Ke5 2.Bb2+ cover the four central squares. After
 2...Kf5 3.Bd4, look at Black's reply. Against 3...Kf4 play 4.Bd5,
@@ -387,13 +399,13 @@ In a viewer that supports PGN arrows and square marks, pause after
 4.Be4 and 12.Bd5 to see the twelve and the six. After 16.Bc6 in the
 first game, look for the two remaining squares and the king's goal, a6.
 The three phase-zero games show Daniel's five-move finish and both
-defences in the six-move finish. In the other nine games both sides
+defences in the six-move finish. In the other ten games both sides
 prolong play at every choice.
 
 Three scores show **unresolved phase-one king moves** in the current
 draft. They occur on move 2 in the [defended b2 game](examples/kbbk/defended.pgn),
 moves 1, 2 and 4 in the [change of squares](examples/kbbk/switch.pgn),
-and moves 1–4 and 8 in the [longest game](examples/kbbk/longest.pgn).
+and moves 1 and 3 in the [longest game](examples/kbbk/longest.pgn).
 
 ### Black stays on the left
 
@@ -887,7 +899,7 @@ Only then does our king leave a1.
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Bc5 | 1.7a Play Bc5 | Ke5 |
+| 1 | Bc5 | 1.7a Play Bc5 or Bd6 | Ke5 |
 | 2 | Ba3 | 1.6 Line up a bishop | Kd4 |
 | 3 | Bb2+ | 1.4 Take a long diagonal | Kc5 |
 | 4 | Bd1 | 1.6 Line up a bishop | Kb4 |
@@ -922,32 +934,82 @@ Only then does our king leave a1.
 
 <!-- /kbbk bc5 -->
 
-### A longest game with an unresolved setup
+### The other route through d6
 
-The light-squared bishop starts on f7 instead of b3. The picture in
-1.7a no longer matches. The current controller moves the king four
-times before **5.Bh5** aims at f3, then again on move eight. This
-score measures the draft's mating bound. It fails the bishop-only
-objective even though a bishop-only setup is possible.
+Our king is on h1 and Black is on e4. Play **1.Bd6** from h2.
+After **1...Kd4 2.Bf8** we are ready to enter on g7. Black's
+**2...Kc3** also opens d5. Here **3.Bd5 Kd4 4.Ba8** saves that
+bishop on its long diagonal. The other one enters with **5.Bg7+**.
+After **7...Kf1** our king can move for the first time.
 
-<!-- kbbk longest -->
+<!-- kbbk bd6 -->
 
-`8/5B2/8/8/4k3/8/8/K5B1 w - - 0 1`
+`8/8/8/8/4k3/1B6/7B/7K w - - 0 1`
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Kb1 | 1.8 Approach the centre | Ke5 |
-| 2 | Kc2 | 1.8 Approach the centre | Ke4 |
-| 3 | Kd2 | 1.8 Approach the centre | Ke5 |
-| 4 | Ke3 | 1.8 Approach the centre | Kd6 |
-| 5 | Bh5 | 1.6 Line up a bishop | Kc6 |
-| 6 | Bf3+ | 1.4 Take a long diagonal | Kd7 |
-| 7 | Bh2 | 1.6 Line up a bishop | Ke6 |
-| 8 | Kd3 | 1.9 Change squares beside the centre | Kf5 |
-| 9 | Bg1 | 1.6 Line up a bishop | Kf4 |
-| 10 | Ba8 | 1.5 Move the bishop next to Black | Ke5 |
-| 11 | Bd4+ | 1.4 Take a long diagonal | Kd6 |
-| 12 | Be4 | 1.3 Occupy the centre | Ke6 |
+| 1 | Bd6 | 1.7a Play Bc5 or Bd6 | Kd4 |
+| 2 | Bf8 | 1.6 Line up a bishop | Kc3 |
+| 3 | Bd5 | 1.4 Take a long diagonal | Kd4 |
+| 4 | Ba8 | 1.5 Move the bishop next to Black | Kc3 |
+| 5 | Bg7+ | 1.4 Take a long diagonal | Kd2 |
+| 6 | Be5 | 1.3 Occupy the centre | Ke1 |
+| 7 | Bd5 | 1.3 Occupy the centre | Kf1 |
+| 8 | Kh2 | 2.1 Approach c5 or f5 | Kf2 |
+| 9 | Kh3 | 2.1 Approach c5 or f5 | Ke2 |
+| 10 | Kg4 | 2.1 Approach c5 or f5 | Ke3 |
+| 11 | Kf5 | 2.1 Approach c5 or f5 | Kf2 |
+| 12 | Kf4 | 2.1 Approach c5 or f5 | Kg1 |
+| 13 | Kg4 | 2.3 Step to g5 | Kf1 |
+| 14 | Bd4 | 2.5(1) Cross with the first bishop | Ke1 |
+| 15 | Be4 | 2.5(2) Complete the central pair on rank five | Ke2 |
+| 16 | Kf4 | 3.1 Wait beside the pair | Kd1 |
+| 17 | Kf3 | 3.2 Take the lead | Kd2 |
+| 18 | Kf2 | 3.3 Step to the seventh rank | Kd1 |
+| 19 | Bc3 | 3.4(1) Raise the first bishop | Kc1 |
+| 20 | Bd3 | 3.4(2) Complete the pair on rank six | Kd1 |
+| 21 | Ke3 | 4.3 Walk behind the bishops | Kc1 |
+| 22 | Kd4 | 4.3 Walk behind the bishops | Kd1 |
+| 23 | Kc4 | 4.3 Walk behind the bishops | Kc1 |
+| 24 | Kb4 | 4.4 Wait on the fifth rank | Kd1 |
+| 25 | Kb3 | 4.5 Step alongside the pair | Kc1 |
+| 26 | Be2 | 4.7(1) Move to e7 | Kb1 |
+| 27 | Bd2 | 4.7(2) Move to d7 | Ka1 |
+| 28 | Ka3 | 4.7(3) Move to a6 | Kb1 |
+| 29 | Bd3+ | 4.7(4) Check on d6 | Ka1 |
+| 30 | Bc3# | 4.7(5) Mate on c6 |  |
+
+[Annotated PGN](examples/kbbk/bd6.pgn)
+
+<!-- /kbbk bd6 -->
+
+### A longest game with an unresolved setup
+
+Our king starts on b2, outside the corner. The draft gives **1.Kc2**
+under rule 1.2 and **3.Kd2** under rule 1.8. The pair is complete
+after **11...Kd6**. This game illustrates the draft's mating bound.
+It fails the bishop-only objective. Daniel pointed out that
+[1.Be4 Kh5 2.Be5 Kh6](../../decisions/kbbk-corner-entry-2026-12-22.md#the-longest-game)
+already confines Black to six squares. The draft misses this cage.
+
+<!-- kbbk longest -->
+
+`8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Kc2 | 1.2 Clear a long diagonal | Kf5 |
+| 2 | Ba2 | 1.6 Line up a bishop | Ke4 |
+| 3 | Kd2 | 1.8 Approach the centre | Kd4 |
+| 4 | Bf4 | 1.10 Find another route | Ke4 |
+| 5 | Bh6 | 1.6 Line up a bishop | Kf5 |
+| 6 | Bd5 | 1.4 Take a long diagonal | Ke5 |
+| 7 | Bh1 | 1.5 Move the bishop next to Black | Kf6 |
+| 8 | Be3 | 1.6 Line up a bishop | Ke5 |
+| 9 | Bg1 | 1.6 Line up a bishop | Kf5 |
+| 10 | Bd4 | 1.4 Take a long diagonal | Ke6 |
+| 11 | Be4 | 1.3 Occupy the centre | Kd6 |
+| 12 | Kc3 | 2.1 Approach c5 or f5 | Ke6 |
 | 13 | Kc4 | 2.1 Approach c5 or f5 | Kd6 |
 | 14 | Kb5 | 2.1 Approach c5 or f5 | Ke6 |
 | 15 | Kc5 | 2.1 Approach c5 or f5 | Kd7 |
@@ -981,7 +1043,7 @@ over White's permitted choices and over Black's legal replies. A separate
 [retrograde test](../../kbbk/tests/domain.rs) works backwards from checkmate
 with unrestricted legal play to check which starts are winning.
 
-See the [development measurement](../../decisions/kbbk-bishop-only-2026-12-22.md)
+See the [development measurement](../../decisions/kbbk-corner-entry-2026-12-22.md)
 for the scope, source identity and result, and the [running instructions](../../kbbk/README.md)
 to check a line or play a different defence.
 

@@ -33,9 +33,16 @@ agreement. See the [standing instructions](../../AGENTS.md#kbbk-phase-one-must-u
 
 Daniel approved [1.Bc5 before 1.8](../kbbk-bishop-only-2026-12-22.md)
 with Ka1, Bb3, Bg1 against Ke4, including rotations and reflections.
-The other rules still permit king moves under 1.2, 1.8 and 1.9,
-and a king can deliver mate under 1.1. The 32-move result leaves
-this [work open](../../TASKS.md#kbbk-bishop-only-setup).
+He then extended [rule 1.7a to Bc5 or Bd6](../kbbk-corner-entry-2026-12-22.md).
+If no earlier rule applies, our king is in a corner and Black is in
+the centre, turn the board to put Black on e4. Only one bishop move
+to c5 or d6 is available. In all 768 such starts the bishops form the
+pair within seven moves and White mates within thirty.
+
+Whenever our king starts in a corner, it stays there until the pair
+is ready or a bishop gives mate. Elsewhere the draft still permits
+king moves under 1.2, 1.8 and 1.9, and a king can deliver mate under
+1.1. The 32-move result leaves this [work open](../../TASKS.md#kbbk-bishop-only-setup).
 
 ## KBBK entry squares, 2026-12-22
 

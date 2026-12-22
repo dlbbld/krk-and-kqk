@@ -2,7 +2,7 @@
 
 **The bishop-only check fails.** The [standing objective](development/project-decisions.md#kbbk-bishop-only-setup-2026-12-22)
 is to force the central pair while our king stays put. The current
-[development method](../docs/methods/kbbk-central-pair-method.md) still
+[development method](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/docs/methods/kbbk-central-pair-method.md) still
 allows king moves in phase one. Its [32-move mating bound](evidence/kbbk-bishop-only-2026-12-22/audit.tsv)
 includes those moves. The 96 [phase-zero finishes](kbbk-phase-zero-2026-12-22.md)
 avoid stalemate and mate separately.
@@ -15,13 +15,13 @@ only 1.Ka2 and 1.Kb1. The score began with four king moves and took
 twelve moves to reach the pair. Daniel showed **1.Bc5** and approved
 this move before 1.8, including rotations and reflections.
 
-In the [corrected game](../docs/methods/examples/kbbk/bc5.pgn),
+In the [corrected game](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/docs/methods/examples/kbbk/bc5.pgn),
 **1.Bc5 Ke5 2.Ba3** prepares b2 immediately. All replies allow **3.Bb2**.
 Against **2...Kd4 3.Bb2+ Kc5** play **4.Bd1** to aim at f3.
 After **4...Kb4 5.Bf3 Kb3 6.Be5 Kc2 7.Bd5**, Black replies and the
 king can begin phase two. The longest defence ends in **30.Bf3#**.
 
-The [tests](../kbbk/tests/controller.rs) check all eight orientations.
+The [tests](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/kbbk/tests/controller.rs) check all eight orientations.
 Per orientation 133, 155, 1,750, 1,315 and 10,328 paths reach the
 pair on moves three through seven, respectively. These 13,681 paths
 include every permitted White choice and every legal Black reply.
@@ -49,12 +49,12 @@ work with suitable choices but admit a failing choice. A further 361,928
 need a different rule. The unrestricted search establishes that every
 forceable pair takes at most nine White moves with best bishop play.
 That is an existence result. A practical procedure covering those
-positions is still [open work](../TASKS.md#kbbk-bishop-only-setup).
+positions is still [open work](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/TASKS.md#kbbk-bishop-only-setup).
 
 The current controller allows an immediate king move in 280 starts
 under 1.1, 419,976 under 1.2, 9,128 under 1.8 and 1,488 under 1.9.
 A move later in the setup can also cause a failure. In the
-[current longest game](../docs/methods/examples/kbbk/longest.pgn) the
+[current longest game](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/docs/methods/examples/kbbk/longest.pgn) the
 bishop starts on f7 instead of b3. The controller again selects king
 moves under 1.8. This is a missed bishop solution.
 
@@ -75,7 +75,7 @@ insert a king move or exclude another group of starts.
 
 ## How to check
 
-The [checker](../tools/checks/kbbk_bishops_only.rs) works backwards
+The [checker](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/tools/checks/kbbk_bishops_only.rs) works backwards
 from the goal. Mark a Black turn only after every legal reply reaches
 a marked White turn. A bishop capture always prevents that. Stalemate
 does not mark a position. At White turns consider only bishop moves.
@@ -91,7 +91,7 @@ The source commit is `4b08a267ea860af4d2a037e8cc84652e8eb30d82`,
 runtime identity `3820228a9468c1f6`. The working build and an archive of
 the commit produced identical rows in both checks. The archive passed
 33 KBBK tests including both exhaustive tests, seven trainer tests and
-eight Python tests. The [example checker](../tools/checks/kbbk_examples.py)
+eight Python tests. The [example checker](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/tools/checks/kbbk_examples.py)
 replayed fifteen games in both colours. It flags the nine conflicting
 king moves in three games. The checks used Rust and Cargo 1.97.1,
 Python 3.12.14 and chess 1.11.2.
@@ -122,5 +122,5 @@ rustc -O --edition 2024 --extern kbbk=kbbk/target/release/libkbbk.rlib tools/che
 kbbk/target/bishops_only
 ```
 
-Repeat the [example checks](../kbbk/README.md#verify-and-replay) from
+Repeat the [example checks](https://github.com/dlbbld/krk-and-kqk/blob/e0e3d58e59a067a1c4bd9654e663d7e933a60228/kbbk/README.md#verify-and-replay) from
 the checkout containing the revised playing instructions and scores.
