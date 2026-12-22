@@ -1,7 +1,7 @@
 # KBBK Central Pair development controller
 
 Read the [playing instructions](../docs/methods/kbbk-central-pair-method.md)
-or replay the [six annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
+or replay the [eight annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
 This crate has its own manifest, board, controller, executable, verification
 and tests. Run the commands below from the repository root. On Windows the
 executable ends in `.exe`.
@@ -12,13 +12,13 @@ Use Rust with edition 2024 support. The Rust program has no third-party dependen
 
 ```sh
 cargo build --release --locked --manifest-path kbbk/Cargo.toml
-kbbk/target/release/kbbk_daniel choose "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1"
-kbbk/target/release/kbbk_daniel play "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1" c4c5 a2b1
-kbbk/target/release/kbbk_daniel line "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1"
+kbbk/target/release/kbbk_daniel choose "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1"
+kbbk/target/release/kbbk_daniel play "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1" f1g2 e4e5
+kbbk/target/release/kbbk_daniel line "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1"
 ```
 
-The first move is Kc5. Swap top and bottom. After ...Kb1, rule 3.3 gives
-Be4 in the new picture, Be5 on the actual board. Give `play` the original
+In Jerry's example the first move is Bg2+. After ...Ke5 play Bb2+ to
+control all four central squares. Give `play` the original
 FEN and the moves so far in UCI notation.
 This preserves the board picture and unfinished manoeuvres. Using `choose`
 on a new starting position begins the procedure again.
@@ -54,13 +54,14 @@ the engine. Open a linked score to compare your play.
 
 | Exercise | Starting FEN |
 | --- | --- |
-| [The direct corner finish](../docs/methods/examples/kbbk/corner.pgn) | `8/7k/8/4BK2/4B3/8/8/8 w - - 0 1` |
-| [Build the pair](../docs/methods/examples/kbbk/setup.pgn) | `8/8/8/8/3k4/8/8/2K1B2B w - - 0 1` |
-| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/8/8/8/K1k1B2B w - - 0 1` |
+| [Jerry's corner game](../docs/methods/examples/kbbk/corner.pgn) | `8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1` |
+| [Two waiting moves](../docs/methods/examples/kbbk/wait.pgn) | `1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1` |
+| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/8/4k3/2B4B/K7 w - - 0 1` |
 
-The [31-move game](../docs/methods/examples/kbbk/direct.pgn) and the longest
-defence share a start. In the 31-move game, Black plays 17...Ka6. In the
-38-move game Black plays 17...Ka7 instead.
+In the first exercise the demonstration reaches mate in 24 moves after
+15...Kc8. Try 15...Ke8 instead. After 18.Kg6 both [18...Kf8](../docs/methods/examples/kbbk/f8.pgn)
+and [18...Kh8](../docs/methods/examples/kbbk/h8.pgn) meet the same three
+bishop moves. Other defences can last up to 26 moves from that start.
 
 The lone king takes an exposed bishop, seeks a draw when possible and
 otherwise delays mate. With the bishops the engine chooses a longest
@@ -72,7 +73,7 @@ Use a GUI that sends the initial FEN and the moves played. A new bare FEN
 resets the procedure. After a legal move outside the method the engine
 starts the procedure again after the defender replies. A bishop capture
 ends the exercise. Training scores ignore earlier clock and repetition
-history. The 38-move result applies to uninterrupted method play from a
+history. The 33-move result applies to uninterrupted method play from a
 fresh winning start.
 
 ## Verify and replay
@@ -85,16 +86,16 @@ kbbk/target/release/kbbk_daniel audit
 ```
 
 The two exhaustive tests are marked ignored in quick builds. The command
-above includes both. The [development record](../decisions/kbbk-direct-finish-2026-12-21.md)
+above includes both. The [development record](../decisions/kbbk-cages-2026-12-22.md)
 gives the source snapshot and measured results.
 
 With Python 3.10 or later and python-chess installed, check the longest line,
-export a game from a chosen start or compare all six example
+export a game from a chosen start or compare all eight example
 scores and rule labels with a fresh replay.
 
 ```sh
 python tools/kbbk_validate.py
-python tools/kbbk_validate.py --fen "8/8/8/3B4/2KB4/8/k7/8 w - - 0 1" --pgn kbbk/target/example.pgn
+python tools/kbbk_validate.py --fen "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1" --pgn kbbk/target/example.pgn
 python tools/checks/kbbk_examples.py
 python tools/checks/kbbk_examples.py --engine uci/kbbk/target/release/kbbk_uci
 python -m unittest discover -s tests -p test_kbbk_validate.py
@@ -102,9 +103,10 @@ python -m unittest discover -s tests -p test_kbbk_validate.py
 
 After an instruction change, rebuild the release binary and run the tests
 and audit. Use `python tools/checks/kbbk_examples.py --write` to regenerate
-the six PGNs and the marked score tables. Check the surrounding prose by
+the eight PGNs and the marked score tables. Check the surrounding prose by
 hand. The script rejects incomplete rule coverage. The optional engine
-check plays each example start through to mate with both orientations.
+check replays both colours. It specifies the moves in the three demonstration
+lines and lets the engine choose the longest continuations in the other five.
 
 ## Implementation
 

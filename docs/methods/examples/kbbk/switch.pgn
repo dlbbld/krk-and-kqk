@@ -5,26 +5,28 @@
 [White "King and two bishops"]
 [Black "Lone king"]
 [Result "1-0"]
-[FEN "8/8/8/4BK2/4B3/8/k7/8 w - - 0 1"]
+[FEN "5k2/7B/8/5K2/3B4/8/8/8 w - - 0 1"]
 [SetUp "1"]
-[WhiteMoveCount "19"]
-[Source "9eb5f7e0756213e7"]
+[WhiteMoveCount "21"]
+[Source "655360b7c5252277"]
 
-1. Ke6 { [%rule 3.2] Turn the pair. } 1... Kb3 2. Kd6
-{ [%rule 4.1] Step forward. } 2... Kc4 3. Kc6
-{ [%rule 4.2] Step forward again. } 3... Kb3 4. Bd3
-{ [%rule 4.3] Advance the first bishop. } 4... Ka2 5. Bd4
-{ [%rule 4.4] Advance the other bishop. } 5... Ka3 6. Kd5
-{ [%rule 4.5] Rejoin the pair. } 6... Ka2 7. Kc5 { [%rule 4.1] Step forward. }
-7... Kb3 8. Kb5 { [%rule 4.2] Step forward again. } 8... Ka3 9. Bc2
-{ [%rule 4.3] Advance the first bishop. } 9... Ka2 10. Bc3
-{ [%rule 4.4] Advance the other bishop. } 10... Ka3 11. Kc4
-{ [%rule 4.5] Rejoin the pair. } 11... Ka2 12. Kd3
-{ [%rule 5.1] Walk behind the bishops. } 12... Ka3 13. Kd2
-{ [%rule 5.1] Walk behind the bishops. } 13... Ka2 14. Kc1
-{ [%rule 5.1] Walk behind the bishops. } 14... Ka3 15. Bd1
-{ [%rule 5.2] Clear the way. } 15... Ka2 16. Bb4
-{ [%rule 5.3] Raise the right bishop. } 16... Ka1 17. Be2
-{ [%rule 5.4] Move the left bishop. } 17... Ka2 18. Bc4+
-{ [%rule 5.6(1)] Three files to the right. } 18... Ka1 19. Bc3#
-{ [%rule 5.6(2)] Two files to the right. } 1-0
+1. Kf4 { [%rule 1.9] Change squares beside the centre. } 1... Ke7 2. Be4
+{ [%rule 1.4] Take a long diagonal. } 2... Ke6 3. Kg5
+{ [%rule 2.1] Approach c5 or f5. } 3... Kd6 4. Kf5
+{ [%rule 2.1] Approach c5 or f5. } 4... Ke7 5. Be5
+{ [%rule 2.5(1)] Cross with the first bishop. } 5... Kd7 6. Bd5
+{ [%rule 2.5(2)] Complete the central pair on rank five. } 6... Ke7 7. Kg5
+{ [%rule 3.1] Wait beside the pair. } 7... Kd8 8. Kf6
+{ [%rule 3.2] Take the lead. } 8... Kd7 9. Kf7
+{ [%rule 3.3] Step to the seventh rank. } 9... Kd8 10. Bc6
+{ [%rule 3.4(1)] Raise the first bishop. } 10... Kc8 11. Bd6
+{ [%rule 3.4(2)] Complete the pair on rank six. } 11... Kd8 12. Ke6
+{ [%rule 4.3] Walk behind the bishops. } 12... Kc8 13. Kd5
+{ [%rule 4.3] Walk behind the bishops. } 13... Kd8 14. Kc5
+{ [%rule 4.3] Walk behind the bishops. } 14... Kc8 15. Kb5
+{ [%rule 4.4] Wait on the fifth rank. } 15... Kd8 16. Kb6
+{ [%rule 4.5] Step alongside the pair. } 16... Kc8 17. Be7
+{ [%rule 4.7(1)] Move to e7. } 17... Kb8 18. Bd7 { [%rule 4.7(2)] Move to d7. }
+18... Ka8 19. Ka6 { [%rule 4.7(3)] Move to a6. } 19... Kb8 20. Bd6+
+{ [%rule 4.7(4)] Check on d6. } 20... Ka8 21. Bc6#
+{ [%rule 4.7(5)] Mate on c6. } 1-0

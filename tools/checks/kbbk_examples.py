@@ -6,6 +6,7 @@ import sys
 
 import chess.engine
 import chess.pgn
+import chess.svg
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -14,42 +15,70 @@ import kbbk_validate as replay
 METHOD = ROOT / 'docs/methods/kbbk-central-pair-method.md'
 EXAMPLES = METHOD.parent / 'examples/kbbk'
 
-# Use a fixed position for each lesson. The final game is computed from
-# the complete graph so it remains an actual maximum after a rule change.
+# All three mates in the supplied game follow Jerry's line through 15.Bb6+.
+JERRY = '8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1'
+SHARED = ('Bg2+ Ke5 Bb2+ Kf5 Bd4 Ke6 Be4 Ke7 Kf2 Ke6 Kf3 Kd6 Kf4 Ke6 '
+          'Kg5 Ke7 Kf5 Kd6 Kf6 Kd7 Bc5 Kd8 Bd5 Kd7 Ke5 Ke8 Ke6 Kd8 Bb6+')
+ESCAPE = SHARED + ' Ke8 Bc6+ Kf8 Kf6 Kg8 Kg6'
+LINES = {
+    'corner': SHARED + ' Kc8 Bc6 Kb8 Kd6 Kc8 Kc5 Kb8 Kb5 Kc8 Ka6 Kb8 Bd7 Ka8 Bc5 Kb8 Bd6+ Ka8 Bc6#',
+    'f8': ESCAPE + ' Kf8 Bc5+ Kg8 Bd5+ Kh8 Bd4#',
+    'h8': ESCAPE + ' Kh8 Bc5 Kg8 Bd5+ Kh8 Bd4#',
+}
+
+# After Jerry's lines, both sides prolong the game at every choice.
+# Obtain the final start from the complete graph.
 GAMES = [
-    ('corner', '8/7k/8/4BK2/4B3/8/8/8 w - - 0 1'),
-    ('setup', '8/8/8/8/3k4/8/8/2K1B2B w - - 0 1'),
-    ('switch', '8/8/8/4BK2/4B3/8/k7/8 w - - 0 1'),
-    ('b1', '8/8/8/3B4/2KB4/8/8/1k6 w - - 0 1'),
-    ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1'),
-    ('longest', None),
+    ('corner', JERRY, 24),
+    ('f8', JERRY, 21),
+    ('h8', JERRY, 21),
+    ('mate', '8/8/8/8/8/k7/8/K2B2B1 w - - 0 1', 1),
+    ('wait', '1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1', 21),
+    ('switch', '5k2/7B/8/5K2/3B4/8/8/8 w - - 0 1', 21),
+    ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1', 27),
+    ('longest', None, 33),
 ]
 
-# Preserve the specific defence leading to 28.Bd7. With both sides
-# prolonging the game the same starting position gives a different line.
-DIRECT = """
-h1b7 c1d1 e1h4 d1c2 a1a2 c2c3 a2a3 c3c4 a3a4 c4c5
-b7a6 c5b6 a6f1 b6c5 f1e2 c5d4 a4b4 d4e3 e2a6 e3e4
-b4c4 e4e5 h4f2 e5d6 f2d4 d6c6 a6b5 c6d6 b5a4 d6c7
-c4c5 c7b7 a4c6 b7a6 c6d5 a6a7 c5c4 a7b8 d5e4 b8c7
-d4c5 c7d7 e4d5 d7c7 c4b5 c7b8 c5b6 b8c8 d5c6 c8b8
-b5a6 b8c8 b6a5 c8b8 c6d7 b8a8 a5b4 a8b8 b4d6 b8a8
-d7c6
-""".split()
 
-
-def direct_game(binary, fen):
+def supplied_game(binary, fen, slug):
     """Check every ply against the controller and extract its labels."""
     rows = ['fen\tmove\trule\tname']
-    for ply, token in enumerate(DIRECT):
-        choices = replay.run(binary, 'play', fen, *DIRECT[:ply]).splitlines()[1:]
-        matches = [row for row in choices if row.split('\t')[1] == token]
-        if len(matches) != 1:
-            raise ValueError(f'direct game diverges at ply {ply + 1}: {token}')
+    board = replay.position(fen)
+    history = []
+    for ply, san in enumerate(LINES[slug].split(), 1):
+        move = board.parse_san(san)
+        choices = replay.run(binary, 'play', fen, *history).splitlines()[1:]
+        matches = [row for row in choices if row.split('\t')[1] == move.uci()]
+        if len(matches) != 1 or board.san(move) != san:
+            raise ValueError(f'{slug} diverges at ply {ply}: {san}')
         rows.append(matches[0])
+        history.append(move.uci())
+        board.push(move)
     game = replay.build_game('\n'.join(rows), fen)
     game.headers['Source'] = replay.source_digest()
     return game
+
+
+def mark_cages(game, slug):
+    """Reconstruct selected visual cues from Jerry's demonstration."""
+    game.headers['Site'] = 'https://youtu.be/uimbIq9h_7A'
+    # Keys count plies from the supplied starting position. Keep the
+    # chosen direction in the game, leaving alternative plans to the text.
+    cues = {
+        3: 'Rd4 Re4 Rd5 Re5',
+        7: 'Rd6 Re6 Rc7 Rd7 Re7 Rf7 Rb8 Rc8 Rd8 Re8 Rf8 Rg8 Bd4a7 Bd4h8 Be4a8 Be4h7',
+        8: 'Rf5 Bd4c5 Be4d5',
+        23: 'Rc7 Rd7 Rb8 Rc8 Rd8 Re8 Bc5a7 Bc5f8 Bd5a8 Bd5g8',
+        24: 'Re6 Bc5b6 Bd5c6',
+        29: 'Ra8 Rh8 Bd8a8 Bd8h8',
+    }
+    if slug == 'corner':
+        cues.update({31: 'Rb8 Rc8 Ga6 Bb6a7 Bb6d8 Bc6a8 Bc6e8', 41: 'Rc8 Bd7c8', 43: 'Gb8'})
+    else:
+        cues[35] = 'Rf8 Rh8 Bg8f8 Bg8h8'
+    for node in game.mainline():
+        if node.ply() in cues:
+            node.set_arrows(chess.svg.Arrow.from_pgn(a) for a in cues[node.ply()].split())
 
 
 def score(game, slug, labels, mating_rules):
@@ -81,19 +110,18 @@ def score(game, slug, labels, mating_rules):
 def check_trainer(executable, positions):
     """Check the UCI process as a GUI would, retaining the complete move list."""
     with chess.engine.SimpleEngine.popen_uci(str(executable.resolve())) as engine:
-        for slug, start, length in positions:
+        for slug, game, length in positions:
             for attacker in [chess.WHITE, chess.BLACK]:
-                board = start.copy() if attacker else start.mirror()
-                for ply in range(2 * length - 1):
+                board = game.board() if attacker else game.board().mirror()
+                for ply, move in enumerate(game.mainline_moves()):
                     # Only the defender can claim with an arbitrary intended
                     # move. An attacker must play a permitted continuation.
                     if board.is_game_over(claim_draw=board.turn != attacker) or board.is_repetition(3):
                         raise ValueError(f'premature end in {slug} at {board.fen()}')
-                    # Follow the specified direct game by limiting the search
+                    # Follow each supplied game by limiting the search
                     # to its next move. A later defence may still last longer.
                     roots = None
-                    if slug == 'direct':
-                        move = chess.Move.from_uci(DIRECT[ply])
+                    if slug in LINES:
                         if not attacker:
                             move = chess.Move(chess.square_mirror(move.from_square),
                                               chess.square_mirror(move.to_square))
@@ -131,18 +159,22 @@ def main():
     mating_rules = set()
     updates = {}
     positions = []
-    for slug, fen in GAMES:
-        game = direct_game(binary, fen) if slug == 'direct' else replay.validate(binary, fen)
+    for slug, fen, expected in GAMES:
+        game = (supplied_game(binary, fen, slug) if slug in LINES
+                else replay.validate(binary, fen))
         length = int(game.headers['WhiteMoveCount'])
-        positions.append((slug, game.board(), length))
-        if slug == 'direct' and length != 31:
-            raise ValueError('the direct game must mate on move 31')
+        positions.append((slug, game, length))
+        if length != expected:
+            raise ValueError(f'{slug} must mate on move {expected}')
         if slug == 'longest' and length != maximum:
             raise ValueError('the longest game does not reach the audited maximum')
         # The portable examples identify their source. Binary hashes depend
         # on the platform and belong in the development run record.
         game.headers.pop('BinarySHA256', None)
         game.headers['Event'] = f'KBBK Central Pair development ({slug})'
+        table = score(game, slug, labels, mating_rules)
+        if slug in LINES:
+            mark_cages(game, slug)
         output = game.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True))
         path = EXAMPLES / f'{slug}.pgn'
         updates[path] = output + '\n'
@@ -152,11 +184,10 @@ def main():
             raise ValueError(f'missing or duplicate score markers for {slug}')
         before, rest = doc.split(begin)
         _, after = rest.split(end)
-        table = score(game, slug, labels, mating_rules)
         doc = before + begin + '\n\n' + table + '\n\n' + end + after
 
-    if mating_rules != {'5.6(2)', '5.7'}:
-        raise ValueError('the examples must show mate in both 5.6 and 5.7')
+    if mating_rules != {'1.1', '4.2(3)', '4.6(4)', '4.7(5)'}:
+        raise ValueError('show mate at once and each of the three corner finishes')
     formal = doc.split('## Playing instructions\n')[1].split('## Explanations\n')[0]
     headings = set(re.findall(r'\*\*(\d+\.\d+) ([^*]+?)\.\*\*', formal))
     if inventory != headings:

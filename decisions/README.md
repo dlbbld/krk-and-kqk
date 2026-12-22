@@ -30,7 +30,7 @@ Measured data, frozen inputs and transcripts live in [evidence](evidence/). Reco
 
 ## Development history and working material
 
-- [KBBK Central Pair with the direct corner finish](kbbk-direct-finish-2026-12-21.md) records the 38-move maximum and the change to phase five. Earlier checks cover the [single-step advance with a slide](kbbk-single-step-2026-12-21.md) and the [initial procedure](kbbk-central-pair-2026-12-21.md).
+- [KBBK Central Pair with cages](kbbk-cages-2026-12-22.md) records the 33-move maximum and the lines from Jerry's demonstration. Earlier checks cover the [direct corner finish](kbbk-direct-finish-2026-12-21.md), the [single-step advance with a slide](kbbk-single-step-2026-12-21.md) and the [initial procedure](kbbk-central-pair-2026-12-21.md).
 
 - [How many games reach each method’s maximum?](longest-games-up-to-symmetry-2026-12-03.md) counts starting positions and complete games up to rotation and reflection.
 - [Full project decision log](development/project-decisions.md), [publication review history](development/publication-review-history.md) and [implementation verification history](development/implementation-verification-history.md)

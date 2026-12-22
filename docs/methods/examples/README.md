@@ -44,15 +44,17 @@ Open a PGN in a chess program to replay it from its starting position. The rule 
 
 [Instructions and scores](../kbbk-central-pair-method.md) · [Play another defence](../../../kbbk/README.md#try-a-game)
 
-Each move uses the actual squares. Rule names use the current board
-picture. In the first game the two match from move 3 through move 10.
-The last two games show different defences from the same start.
+The first three games follow Jerry's [Checkmate with Two Bishops](https://youtu.be/uimbIq9h_7A)
+through both choices of corner. Move scores use actual squares. Rule names
+refer to the board as seen by the player after turning or reflecting it.
 
 | What to follow | Annotated game |
 | --- | --- |
-| When the pair reaches d6 and e6 | [Corner game, 17 moves](kbbk/corner.pgn) |
-| Every rule in the first two phases | [Twenty-one rules, 36 moves](kbbk/setup.pgn) |
-| When to lead twice with the king | [Turning the pair, 19 moves](kbbk/switch.pgn) |
-| Walking behind the pair | [Black starts on b1, 20 moves](kbbk/b1.pgn) |
-| The finish with 28.Bd7 | [Direct mate, 31 moves](kbbk/direct.pgn) |
-| How long the procedure can take | [Longest defence, 38 moves](kbbk/longest.pgn) |
+| Black stays inside the two-square cage | [Mate on a8, 24 moves](kbbk/corner.pgn) |
+| Black runs past our king and returns to f8 | [Bc5 gives check, 21 moves](kbbk/f8.pgn) |
+| Black goes straight to h8 | [Bc5 waits, 21 moves](kbbk/h8.pgn) |
+| Take mate before building the cage | [Mate in one](kbbk/mate.pgn) |
+| A king wait at each end of the game | [Two waits, 21 moves](kbbk/wait.pgn) |
+| Make way for the bishop and finish from b6 | [Change squares, 21 moves](kbbk/switch.pgn) |
+| The position that once took 50 moves | [Longest defence from that start, 27 moves](kbbk/direct.pgn) |
+| How long the procedure can take | [Longest defence, 33 moves](kbbk/longest.pgn) |

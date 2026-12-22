@@ -16,6 +16,20 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## KBBK Central Pair with cages, 2026-12-22
+
+Daniel requested the plan in Jerry's [Checkmate with Two Bishops](https://youtu.be/uimbIq9h_7A)
+and supplied a transcript and game tree. He approved the [33-move version](../kbbk-cages-2026-12-22.md)
+after an isolated experiment. Occupy the centre, bring the king up and
+reduce the cage from twelve squares to six. If Black escapes on the second
+shift, follow towards the corner. Otherwise walk the king around the pair
+while Black alternates between two squares.
+
+Approval includes the priorities for blocked starts, the crossing to d5
+and e5 against an early escape, the king waits, the bishop order and the
+finish from b6. Retain all three demonstrated mating lines. The development
+scope and the instruction to leave method book work alone remain in force.
+
 ## Two bishops against a lone king, 2026-12-21
 
 Daniel requested standalone development of KBBK, a king and two bishops on
@@ -33,7 +47,7 @@ to [50 White moves](../kbbk-single-step-2026-12-21.md).
 Daniel then found 28.Bd7 in the 50-move game, forcing mate on move 31.
 He approved replacing phase five with the [direct corner finish](../kbbk-direct-finish-2026-12-21.md)
 and retaining phases one to four. Play towards the nearer corner, choosing
-the king's side for a central pair. The new maximum is 38 White moves.
+the king's side for a central pair. That version had a maximum of 38 White moves.
 KBBK remains separate from the three article methods. The release scope
 is unchanged.
 
