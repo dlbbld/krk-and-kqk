@@ -1,0 +1,47 @@
+source	9536ac47f55cef86
+starts	2503608
+draws	520
+maximum	32
+mean	24.272471
+at_limit	0
+sum	60768752
+white_edges	4001008
+black_edges	17183800
+finish_states	1280
+longest	8/8/4k3/8/8/8/1K5B/1B6 w - - 0 1
+rule	0.1	96	Play Ba3
+rule	0.2	16	Clear b3 with Be4
+rule	0.3	96	Step towards a8
+rule	0.4	96	Play Kb3
+rule	0.5	48	Give the first check
+rule	0.6	48	Give the second check
+rule	1.1	6392	Mate at once
+rule	1.1a	29928	Complete the six-square cage
+rule	1.1b	158168	Prepare the six-square cage
+rule	1.1c	1368	Turn the central pair
+rule	1.2	970912	Clear a long diagonal
+rule	1.3	119640	Occupy the centre
+rule	1.4	2496032	Take a long diagonal
+rule	1.5	52976	Move the bishop next to Black
+rule	1.6	143008	Line up a bishop
+rule	1.7	176	Check from the centre
+rule	1.7a	768	Play Bc5 or Bd6
+rule	1.8	10960	Approach the centre
+rule	1.9	1488	Change squares beside the centre
+rule	1.10	3840	Find another route
+rule	2.1	3808	Approach c5 or f5
+rule	2.2	8	Step to f6
+rule	2.3	8	Step to g5
+rule	2.4	152	Shift to c5 and d5
+rule	2.5	184	Cross to d5 and e5
+rule	3.1	40	Wait beside the pair
+rule	3.2	232	Take the lead
+rule	3.3	16	Step to the seventh rank
+rule	3.4	192	Shift to the sixth rank
+rule	4.1	24	Follow Black to g6
+rule	4.2	40	Mate on h8
+rule	4.3	128	Walk behind the bishops
+rule	4.4	16	Wait on the fifth rank
+rule	4.5	32	Step alongside the pair
+rule	4.6	32	Mate from a6
+rule	4.7	40	Mate from b6

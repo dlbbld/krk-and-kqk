@@ -16,6 +16,23 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## KBBK direct six and turning the pair, 2026-12-22
+
+Daniel pointed out that **1.Be4 Kh5 2.Be5 Kh6** already holds Black
+in six squares. Playing Bd4 and Bd5 would give Black twelve. He approved
+[the direct six](../kbbk-six-square-entry-2026-12-22.md) in all views.
+Recognize the pair after Black replies, even with our king in the cage.
+Prefer completing the six with one bishop move, then preparing it if
+every reply stays in those six and allows completion next move. After
+the king approach in 2.1 go straight to phase three.
+
+Daniel then approved turning two central bishops to hold twelve with
+one safe move before clearing a diagonal with the king. With Kb2,
+Be4 and Be5 against a king leaving e7, play Bd5 against Kd7 and Bd4
+against Ke6 or Kf7. Both priorities precede 1.2. The 768 corner entries
+now take up to eight bishop moves to form the pair and still mate by
+move thirty. The bishop-only requirement remains open outside corners.
+
 ## KBBK bishop-only setup, 2026-12-22
 
 Daniel clarified the objective after seeing the 32-move game beginning
@@ -36,8 +53,8 @@ with Ka1, Bb3, Bg1 against Ke4, including rotations and reflections.
 He then extended [rule 1.7a to Bc5 or Bd6](../kbbk-corner-entry-2026-12-22.md).
 If no earlier rule applies, our king is in a corner and Black is in
 the centre, turn the board to put Black on e4. Only one bishop move
-to c5 or d6 is available. In all 768 such starts the bishops form the
-pair within seven moves and White mates within thirty.
+to c5 or d6 is available. In that version the bishops formed the pair
+within seven moves in all 768 such starts and White mated within thirty.
 
 Whenever our king starts in a corner, it stays there until the pair
 is ready or a bishop gives mate. Elsewhere the draft still permits

@@ -12,8 +12,11 @@ Daniel's standing instruction applies to every KBBK investigation, change
 and report. Phase zero is the separate approved finish to avoid stalemate
 and give mate. In phase one **keep our king on its starting square**.
 Use only the bishops to force the correct central pair for Black's triangle.
-Check the pair after Black's reply. Count an earlier bishop mate separately.
-The king's walk in phase two begins only after the pair is in place.
+Check the pair after Black's reply. Recognize the
+[direct six as well as the twelve](decisions/kbbk-six-square-entry-2026-12-22.md).
+Never expand a completed six to twelve to satisfy a setup test. Our king
+may be inside the cage. Count an earlier bishop mate separately. Start
+the king walk only after the pair is in place.
 
 1. Check the written rules and controller against every legal defence,
    including every permitted White choice. Flag **any** king move before

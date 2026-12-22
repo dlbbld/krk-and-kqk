@@ -5,10 +5,10 @@
 [White "King and two bishops"]
 [Black "Lone king"]
 [Result "1-0"]
-[FEN "8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1"]
+[FEN "8/8/4k3/8/8/8/1K5B/1B6 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "32"]
-[Source "ab1f9dc83b3bb41c"]
+[Source "9536ac47f55cef86"]
 
 1. Kc2
 { [%cal Ga1h8] [%rule 1.2] Clear a long diagonal. This king move conflicts with the bishop-only setup objective. Clear b2 on the long diagonal. }

@@ -1,0 +1,35 @@
+[Event "KBBK Central Pair development (six)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "20"]
+[Source "9536ac47f55cef86"]
+
+1. Be4
+{ [%cal Ge4f3,Bh2e5] [%rule 1.1b] Prepare the six-square cage. Cover f3 first. Reversing the order allows 1.Be5 Kf3 2.Be4 Kxe4. }
+1... Kh3 2. Be5
+{ [%csl Ge4,Ge5,Rg4,Rg5,Rh3,Rh4,Rh5,Rh6] [%rule 1.1a] Complete the six-square cage. The bishops confine Black to six squares. Our king is still on b2. }
+2... Kg4 3. Kc3
+{ [%cal Gc3e3] [%rule 2.1] Approach c5 or f5. Walk towards e3. The bishops stay on e4 and e5. }
+3... Kh3 4. Kd3 { [%rule 2.1] Approach c5 or f5. } 4... Kh4 5. Ke3
+{ [%rule 2.1] Approach c5 or f5. } 5... Kg4
+{ [%cal Rg4f3,Be3e2] Black guards f3. Wait on e2 before taking the lead. } 6.
+Ke2 { [%rule 3.1] Wait beside the pair. } 6... Kh4 7. Kf3
+{ [%rule 3.2] Take the lead. } 7... Kg5 8. Kg3
+{ [%cal Gg3h4,Be5f6,Be4f5] [%rule 3.3] Step to the seventh rank. Our king now covers h4. The bishops can advance to f6 and f5. }
+8... Kh5 9. Bf6 { [%rule 3.4(1)] Raise the first bishop. } 9... Kh6 10. Bf5
+{ [%csl Rh5,Rh6] [%rule 3.4(2)] Complete the pair on rank six. Black has only h5 and h6 left. }
+10... Kh5 11. Kf4 { [%rule 4.3] Walk behind the bishops. } 11... Kh6 12. Ke5
+{ [%rule 4.3] Walk behind the bishops. } 12... Kh5 13. Ke6
+{ [%rule 4.3] Walk behind the bishops. } 13... Kh6 14. Ke7
+{ [%rule 4.4] Wait on the fifth rank. } 14... Kh5 15. Kf7
+{ [%rule 4.5] Step alongside the pair. } 15... Kh6 16. Bg4
+{ [%rule 4.7(1)] Move to e7. } 16... Kh7 17. Bg5 { [%rule 4.7(2)] Move to d7. }
+17... Kh8 18. Kf8 { [%rule 4.7(3)] Move to a6. } 18... Kh7 19. Bf5+
+{ [%rule 4.7(4)] Check on d6. } 19... Kh8 20. Bf6#
+{ [%rule 4.7(5)] Mate on c6. } 1-0

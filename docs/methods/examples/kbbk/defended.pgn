@@ -8,7 +8,7 @@
 [FEN "8/8/8/8/4B3/2K5/kB6/8 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "24"]
-[Source "ab1f9dc83b3bb41c"]
+[Source "9536ac47f55cef86"]
 
 1. Bc1
 { [%csl Ra3][%cal Gc3b2] [%rule 1.5] Move the bishop next to Black. The king on c3 protects b2 but cannot protect a3. }
@@ -17,7 +17,7 @@
 2... Kb1 3. Bf4
 { [%cal Gf4e5] [%rule 1.6] Line up a bishop. Aim for e5 to return to the long diagonal. }
 3... Ka1 4. Be5+ { [%rule 1.4] Take a long diagonal. } 4... Kb1 5. Bd5
-{ [%rule 1.3] Occupy the centre. } 5... Kc1 6. Kc4
+{ [%rule 1.1c] Turn the central pair. } 5... Kc1 6. Kc4
 { [%rule 2.1] Approach c5 or f5. } 6... Kb1 7. Kb4 { [%rule 2.3] Step to g5. }
 7... Kc1 8. Be4 { [%rule 2.5(1)] Cross with the first bishop. } 8... Kd1 9. Bd4
 { [%rule 2.5(2)] Complete the central pair on rank five. } 9... Kd2 10. Kc4

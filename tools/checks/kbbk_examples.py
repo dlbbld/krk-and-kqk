@@ -54,6 +54,8 @@ GAMES = [
     ('ba6', '8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1', 29),
     ('bc5', '8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1', 30),
     ('bd6', '8/8/8/8/4k3/1B6/7B/7K w - - 0 1', 30),
+    ('six', '8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1', 20),
+    ('turn', '8/5k2/8/4B3/4B3/8/1K6/8 w - - 0 1', 22),
     ('longest', None, 32),
 ]
 
@@ -104,7 +106,7 @@ OPENINGS = {
         5: ('Be7', 'Black guards g7. Approach the centre by another route.', 'Rg7 Be7f6'),
         7: ('Ke6', 'From e6 our king will protect the bishop on f6.', 'Ge6f6'),
         9: ('Bf6', 'Both long diagonals are covered.', 'Ga1h8 Ga8h1'),
-        14: ('Kg8', 'Black changed triangles. The pair belongs on d4 and e4.', 'Gd4 Ge4'),
+        12: ('Kg8', 'Black changed triangles. The pair belongs on d4 and e4.', 'Gd4 Ge4'),
     },
     'direct': {
         1: ('Bc3', 'The bishop on h1 already controls its long diagonal.', 'Ga1h8 Ga8h1'),
@@ -132,6 +134,21 @@ OPENINGS = {
         7: ('Ba8', 'Save the attacked bishop and keep control of d5.', 'Ga8d5'),
         9: ('Bg7+', 'Both bishops can now reach the fifth rank.', 'Gg7e5 Ga8d5'),
         13: ('Bd5', 'Black is below the pair. Our king can leave h1.', 'Gd5 Ge5'),
+    },
+    'six': {
+        1: ('Be4', 'Cover f3 first. Reversing the order allows 1.Be5 Kf3 2.Be4 Kxe4.',
+            'Ge4f3 Bh2e5'),
+        3: ('Be5', 'The bishops confine Black to six squares. Our king is still on b2.',
+            'Ge4 Ge5 Rg4 Rg5 Rh3 Rh4 Rh5 Rh6'),
+        5: ('Kc3', 'Walk towards e3. The bishops stay on e4 and e5.', 'Gc3e3'),
+        10: ('Kg4', 'Black guards f3. Wait on e2 before taking the lead.', 'Rg4f3 Be3e2'),
+        15: ('Kg3', 'Our king now covers h4. The bishops can advance to f6 and f5.',
+             'Gg3h4 Be5f6 Be4f5'),
+        19: ('Bf5', 'Black has only h5 and h6 left.', 'Rh5 Rh6'),
+    },
+    'turn': {
+        1: ('Bd4', 'Close the twelve before moving our king. Bd5+ would let Black escape with Kg6.',
+            'Ge5d4 Gd4 Ge4 Rf7g6'),
     },
     'longest': {
         1: ('Kc2', 'Clear b2 on the long diagonal.', 'Ga1h8'),
@@ -319,7 +336,7 @@ def main():
     if mating_rules != {'0.6', '1.1', '4.2(3)', '4.6(4)', '4.7(5)'}:
         raise ValueError('show phase zero, mate at once and each of the three corner finishes')
     formal = doc.split('## Playing instructions\n')[1].split('## Explanations\n')[0]
-    headings = set(re.findall(r'\*\*(1\.7a|\d+\.\d+) ([^*]+?)\.\*\*', formal))
+    headings = set(re.findall(r'\*\*(1\.1[abc]|1\.7a|\d+\.\d+) ([^*]+?)\.\*\*', formal))
     if inventory != headings:
         raise ValueError(f'controller and rule headings differ: {inventory ^ headings}')
     if {number for number, _ in headings} != {rule.split('(')[0] for rule, _ in labels}:

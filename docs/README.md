@@ -19,11 +19,12 @@ bishops. First check for the short corner finish in
 [five moves](methods/examples/kbbk/save.pgn) or
 [six](methods/examples/kbbk/c2-b1.pgn). Otherwise bring the bishops
 [along the long diagonals](methods/examples/kbbk/diagonals.pgn) to the
-centre. They confine the king to twelve squares, then six. If the king
+centre. They can [hold six at once](methods/examples/kbbk/six.pgn) or
+[turn to hold twelve](methods/examples/kbbk/turn.pgn) first. If the king
 stays inside, only two squares remain after the next shift. Follow the
 [corner game](methods/examples/kbbk/corner.pgn) and the
 [escape towards h8](methods/examples/kbbk/h8.pgn), browse the
-[sixteen annotated games](methods/examples/README.md#kbbk-central-pair-development)
+[eighteen annotated games](methods/examples/README.md#kbbk-central-pair-development)
 or [play against the training engine](../kbbk/README.md#practise-in-a-chess-gui).
 Compare [1.Bc5](methods/examples/kbbk/bc5.pgn) with [1.Bd6](methods/examples/kbbk/bd6.pgn).
 In both games White's king stays in its corner until the pair is ready.

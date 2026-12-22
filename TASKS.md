@@ -13,13 +13,12 @@
   Obtain explicit agreement before adopting any new playing rule or
   exception. Follow the
   [bishop-only instructions](AGENTS.md#kbbk-phase-one-must-use-bishops-only).
-- [ ] Investigate Daniel's observation in the [32-move game](docs/methods/examples/kbbk/longest.pgn)
-  from `8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1`. The draft plays
-  1.Kc2 under rule 1.2 and 3.Kd2 under rule 1.8. After **1.Be4 Kh5
-  2.Be5 Kh6**, the bishops already confine Black to six squares.
-  The [same two bishop moves](decisions/kbbk-corner-entry-2026-12-22.md#the-longest-game)
-  work against every reply. Decide how to recognize this cage and
-  approach with the king without first enlarging the cage.
+- [ ] With Black on g4 the [direct six](docs/methods/examples/kbbk/six.pgn)
+  now works. With Black on e6 instead the [32-move game](docs/methods/examples/kbbk/longest.pgn)
+  from `8/8/4k3/8/8/8/1K5B/1B6 w - - 0 1` still plays
+  1.Kc2 under rule 1.2 and 3.Kd2 under rule 1.8. Investigate how to
+  find the bishop route starting with 1.Be4 and 2.Bg1 using a general
+  playing instruction. This is an analysis line only.
 
 ## Article candidate
 

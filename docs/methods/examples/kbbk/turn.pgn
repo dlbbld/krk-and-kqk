@@ -1,0 +1,33 @@
+[Event "KBBK Central Pair development (turn)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/5k2/8/4B3/4B3/8/1K6/8 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "22"]
+[Source "9536ac47f55cef86"]
+
+1. Bd4
+{ [%csl Gd4,Ge4][%cal Ge5d4,Rf7g6] [%rule 1.1c] Turn the central pair. Close the twelve before moving our king. Bd5+ would let Black escape with Kg6. }
+1... Ke6 2. Kc3 { [%rule 2.1] Approach c5 or f5. } 2... Kd6 3. Kc4
+{ [%rule 2.1] Approach c5 or f5. } 3... Kc7 4. Kc5
+{ [%rule 2.1] Approach c5 or f5. } 4... Kb8 5. Kb5 { [%rule 2.3] Step to g5. }
+5... Kc7 6. Be5+ { [%rule 2.5(1)] Cross with the first bishop. } 6... Kc8 7.
+Bd5 { [%rule 2.5(2)] Complete the central pair on rank five. } 7... Kd7 8. Kc5
+{ [%rule 3.1] Wait beside the pair. } 8... Kd8 9. Kc6
+{ [%rule 3.2] Take the lead. } 9... Ke7 10. Kc7
+{ [%rule 3.3] Step to the seventh rank. } 10... Ke8 11. Bf6
+{ [%rule 3.4(1)] Raise the first bishop. } 11... Kf8 12. Be6
+{ [%rule 3.4(2)] Complete the pair on rank six. } 12... Ke8 13. Kd6
+{ [%rule 4.3] Walk behind the bishops. } 13... Kf8 14. Ke5
+{ [%rule 4.3] Walk behind the bishops. } 14... Ke8 15. Kf5
+{ [%rule 4.3] Walk behind the bishops. } 15... Kf8 16. Kg5
+{ [%rule 4.4] Wait on the fifth rank. } 16... Ke8 17. Kg6
+{ [%rule 4.5] Step alongside the pair. } 17... Kf8 18. Bd7
+{ [%rule 4.7(1)] Move to e7. } 18... Kg8 19. Be7 { [%rule 4.7(2)] Move to d7. }
+19... Kh8 20. Kh6 { [%rule 4.7(3)] Move to a6. } 20... Kg8 21. Be6+
+{ [%rule 4.7(4)] Check on d6. } 21... Kh8 22. Bf6#
+{ [%rule 4.7(5)] Mate on c6. } 1-0
