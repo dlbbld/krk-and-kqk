@@ -148,11 +148,11 @@ impl Audit {
         }
     }
 
-    /// Setup is memoryless, hence acyclicity excludes repeats there. In
-    /// the finish, forbid every Black-to-move repeat. A White board may
-    /// recur once only if the pair is complete for phase three on that
-    /// board. Then it could never have occurred in phases one or two.
-    /// Count visits along each path separately, including the entry.
+    /// Setup and the walk towards c5/f5 are memoryless. Acyclicity rules
+    /// out repeats there. After the first scripted move, forbid every
+    /// Black-to-move repeat. A White board may occur twice in the script
+    /// only if the same board would start a script on a fresh start, so
+    /// it cannot also occur earlier. Count the entry on every path.
     fn history(&self) {
         for (p, t) in self
             .finish

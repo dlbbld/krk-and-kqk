@@ -17,27 +17,34 @@ START = '8/8/8/8/8/8/2KBB3/k7 w - - 0 1'
 MATE = 'e2a6 a1a2 a6c4 a2a1 d2c3'
 
 
-def line(moves=MATE, start=START):
+def line(moves=MATE, start=START, white_labels=()):
     board = chess.Board(start)
     rows = ['fen\tmove\trule\tname']
+    labels = iter(white_labels)
     for token in moves.split():
-        label = '1.1\tMove the bishop' if board.turn else '-\t-'
+        label = next(labels, '1.1\tMove the bishop') if board.turn else '-\t-'
         rows.append(f'{board.fen()}\t{token}\t{label}')
         board.push_uci(token)
     return '\n'.join(rows) + '\n'
 
 
 class KbbkReplay(unittest.TestCase):
-    def test_pgn_round_trip(self):
-        game = replay.build_game(line(), START)
+    def test_pgn_round_trip_preserves_all_five_steps_of_mate_from_b6(self):
+        start = '2k5/8/1KBB4/8/8/8/8/8 w - - 0 1'
+        moves = 'd6e7 c8b8 c6d7 b8a8 b6a6 a8b8 e7d6 b8a8 d7c6'
+        names = ['Move to e7', 'Move to d7', 'Move to a6', 'Check on d6', 'Mate on c6']
+        labels = [f'4.7({i})\t{name}' for i, name in enumerate(names, 1)]
+        game = replay.build_game(line(moves, start, labels), start)
         parsed = chess.pgn.read_game(io.StringIO(str(game)))
         self.assertFalse(parsed.errors)
-        self.assertEqual(parsed.headers['FEN'], START)
+        self.assertEqual(parsed.headers['FEN'], start)
         self.assertEqual(parsed.headers['Result'], '1-0')
-        self.assertEqual([m.uci() for m in parsed.mainline_moves()], MATE.split())
-        self.assertEqual(parsed.headers['WhiteMoveCount'], '3')
-        label = '[%rule 1.1] Move the bishop.'
-        self.assertEqual([n.comment for n in parsed.mainline()], [label, '', label, '', label])
+        self.assertEqual([m.uci() for m in parsed.mainline_moves()], moves.split())
+        self.assertEqual(parsed.headers['WhiteMoveCount'], '5')
+        comments = [n.comment for n in parsed.mainline()]
+        self.assertEqual(comments[::2], [f'[%rule 4.7({i})] {name}.'
+                                         for i, name in enumerate(names, 1)])
+        self.assertEqual(comments[1::2], [''] * 4)
         self.assertTrue(parsed.end().board().is_checkmate())
 
     def test_reject_wrong_material_turn_and_history(self):

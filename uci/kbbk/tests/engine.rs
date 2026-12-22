@@ -24,28 +24,15 @@ fn answers(output: &str) -> Vec<&str> {
 
 #[test]
 fn both_sides_maximise_the_delay_unless_searchmoves_restricts_them() {
-    let start = "8/8/8/8/8/8/8/K1k1B2B w - - 0 1";
-    let after_corner = format!("position fen {start} moves h1b7 c1d1");
+    let start = "8/8/8/8/8/4k3/2B4B/K7 w - - 0 1";
     let output = session(&format!(
-        "uci\nisready\nucinewgame\nposition fen {start}\ngo\n\
-         position fen {start} moves h1b7\ngo\n\
-         {after_corner}\ngo\ngo searchmoves e1a5\n\
-         {after_corner} e1h4\ngo\ngo searchmoves d1d2"
+        "uci\nisready\nucinewgame\nposition fen {start}\ngo\ngo searchmoves a1b1\n\
+         position fen {start} moves a1a2\ngo\ngo searchmoves e3d2"
     ));
     assert!(output.lines().any(|line| line == "uciok"));
     assert!(output.lines().any(|line| line == "readyok"));
-    assert_eq!(
-        answers(&output),
-        ["h1b7", "c1d1", "e1h4", "e1a5", "d1c2", "d1d2"]
-    );
-    for score in [
-        "38 pv h1b7",
-        "-37 pv c1d1",
-        "37 pv e1h4",
-        "29 pv e1a5",
-        "-36 pv d1c2",
-        "-27 pv d1d2",
-    ] {
+    assert_eq!(answers(&output), ["a1a2", "a1b1", "e3d4", "e3d2"]);
+    for score in ["33 pv a1a2", "32 pv a1b1", "-32 pv e3d4", "-26 pv e3d2"] {
         assert!(
             output.contains(&format!("info score mate {score}")),
             "{output}"
@@ -55,46 +42,41 @@ fn both_sides_maximise_the_delay_unless_searchmoves_restricts_them() {
 
 #[test]
 fn black_bishops_reflect_ranks_and_infinite_search_waits_for_stop() {
-    let start = "k2Kb3/8/8/8/8/8/1b6/8 b - - 0 1";
+    let start = "2b1kb2/8/8/4K3/8/8/8/8 b - - 0 1";
     let output = session(&format!(
         "position fen {start}\ngo infinite\nisready\nstop\nstop\n\
-         position fen {start} moves e8h5\ngo"
+         position fen {start} moves f8g7\ngo"
     ));
-    assert_eq!(answers(&output), ["e8h5", "d8c7"]);
+    assert_eq!(answers(&output), ["f8g7", "e5d5"]);
     assert!(output.find("readyok").unwrap() < output.find("bestmove").unwrap());
 }
 
 #[test]
-fn both_colours_remember_the_second_bishop_move_only_with_the_played_history() {
-    // The first check forces the king back to the corner. With the move
-    // list we finish rule 5.6. A bare FEN of the same board starts phase one.
-    let white = "8/8/8/3B4/2KB4/8/8/2k5 w - - 0 1 moves \
-                 d5e4 c1d2 e4d3 d2c1 d4c3 c1d1 c4b3 d1c1 \
-                 d3e2 c1b1 c3d2 b1a1 b3a3 a1b1 e2d3 b1a1";
-    let black = "2K5/8/8/2kb4/3b4/8/8/8 b - - 0 1 moves \
-                 d4e5 c8d7 e5d6 d7c8 d5c6 c8d8 c5b6 d8c8 \
-                 d6e7 c8b8 c6d7 b8a8 b6a6 a8b8 e7d6 b8a8";
+fn both_colours_finish_the_shift_only_with_the_played_history() {
+    // After Kf6 Kd7 Bc5 Kd8, finish the shift with Bd5 (rule 2.4).
+    // A bare FEN of the same board starts again by clearing a long diagonal.
+    let white = "8/8/3k4/5K2/3BB3/8/8/8 w - - 0 1 moves f5f6 d6d7 d4c5 d7d8";
+    let black = "8/8/8/3bb3/5k2/3K4/8/8 b - - 0 1 moves f4f3 d3d2 d5c4 d2d1";
     let output = session(&format!(
         "position fen {white}\ngo\n\
-         position fen 8/8/8/8/8/K2B4/3B4/k7 w - - 16 9\ngo\n\
+         position fen 3k4/8/5K2/2B5/4B3/8/8/8 w - - 4 3\ngo\n\
          position fen {black}\ngo\n\
-         position fen K7/3b4/k2b4/8/8/8/8/8 b - - 16 9\ngo"
+         position fen 8/8/8/4b3/2b5/5k2/8/3K4 b - - 4 3\ngo"
     ));
-    assert_eq!(answers(&output), ["d2c3", "a3b4", "d7c6", "a6b5"]);
-    assert!(output.contains("info score mate 1 pv d2c3"));
-    assert!(output.contains("info score mate 1 pv d7c6"));
+    assert_eq!(answers(&output), ["e4d5", "f6e6", "e5d4", "f3e3"]);
+    assert!(output.contains("info score mate 15 pv e4d5"));
+    assert!(output.contains("info score mate 15 pv e5d4"));
     assert!(!output.contains("Off-method move."));
 }
 
 #[test]
 fn an_off_method_move_restarts_play_after_the_reply() {
-    let prefix = "position fen 8/8/8/3B4/2KB4/8/8/2k5 w - - 0 1 moves \
-                  d5e4 c1d2 e4d3 d2c1 d4c3 c1d1 c4b3 d1c1";
-    // Playing Bb4 instead of Be2 sends us back to phase one after ...Kd1.
+    let prefix = "position fen 8/8/3k4/5K2/3BB3/8/8/8 w - - 0 1 moves f5f6 d6d7";
+    // Kf5 instead of Bc5 cancels the shift. After ...Kd6 we must step up again.
     let output = session(&format!(
-        "{prefix}\ngo\n{prefix} c3b4\ngo\n{prefix} c3b4 c1d1\ngo"
+        "{prefix}\ngo\n{prefix} f6f5\ngo\n{prefix} f6f5 d7d6\ngo"
     ));
-    assert_eq!(answers(&output), ["d3e2", "c1d1", "b3c4"]);
+    assert_eq!(answers(&output), ["d4c5", "d7d6", "f5f6"]);
     assert_eq!(output.matches("Off-method move.").count(), 2);
 }
 

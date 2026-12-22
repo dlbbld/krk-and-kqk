@@ -1,8 +1,8 @@
-//! Central Pair with a direct corner finish. Coordinates in the finish
+//! Central Pair with twelve-, six- and two-square cages. Coordinates in the finish
 //! are relative to the player's current view of the board. The controller
 //! never consults the graph checker, an engine or an endgame table.
 
-use crate::position::{Position, Turn as Side, bishop_attacks, bit, king_attacks};
+use crate::position::{Position, Turn as Side, bishop_attacks, bit};
 
 macro_rules! rules {
     ($($id:ident => $number:literal, $name:literal;)*) => {
@@ -17,30 +17,32 @@ macro_rules! rules {
 }
 
 rules! {
-    Uncorner => "1.1", "Leave a corner";
-    Walk => "1.2", "Approach the centre";
-    Clear => "1.3", "Clear a square beside our king";
-    Cover => "1.4", "Cover the square across the middle";
-    Free => "1.5", "Move a bishop away";
-    Place => "2.1", "Put a bishop in place";
-    Prepare => "2.2", "Line up a bishop";
-    Switch => "2.3", "Change sides";
-    Reroute => "2.4", "Find another route";
-    Corner => "3.1", "Change sides if Black is next to a1";
-    Turn => "3.2", "Turn the pair";
-    Straight => "3.3", "Open the diagonal";
-    Lead => "4.1", "Step forward";
-    Again => "4.2", "Step forward again";
-    First => "4.3", "Advance the first bishop";
-    Second => "4.4", "Advance the other bishop";
-    Join => "4.5", "Rejoin the pair";
-    Around => "5.1", "Walk behind the bishops";
-    Lower => "5.2", "Clear the way";
-    Raise => "5.3", "Raise the right bishop";
-    Other => "5.4", "Move the left bishop";
-    StepLeft => "5.5", "Step left";
-    Return => "5.6", "Bring the bishops to the sixth rank";
-    Mate => "5.7", "Mate on d5";
+    Mate => "1.1", "Mate at once";
+    Clear => "1.2", "Clear a long diagonal";
+    Place => "1.3", "Occupy the centre";
+    Enter => "1.4", "Take a long diagonal";
+    Save => "1.5", "Move the bishop next to Black";
+    Prepare => "1.6", "Line up a bishop";
+    Wait => "1.7", "Wait off the diagonals";
+    Walk => "1.8", "Approach the centre";
+    Switch => "1.9", "Change squares beside the centre";
+    Reroute => "1.10", "Find another route";
+    Approach => "2.1", "Approach c5 or f5";
+    Forward => "2.2", "Step to f6";
+    Wide => "2.3", "Step to g5";
+    Shift => "2.4", "Shift to c5 and d5";
+    Cross => "2.5", "Cross to d5 and e5";
+    KingWait => "3.1", "Wait beside the pair";
+    Lead => "3.2", "Take the lead";
+    Extra => "3.3", "Step to the seventh rank";
+    Lift => "3.4", "Shift to the sixth rank";
+    Escape => "4.1", "Follow Black to g6";
+    RightMate => "4.2", "Mate on h8";
+    Around => "4.3", "Walk behind the bishops";
+    Tempo => "4.4", "Wait on the fifth rank";
+    Turn => "4.5", "Step alongside the pair";
+    LeftMate => "4.6", "Mate from a6";
+    OffsetMate => "4.7", "Mate from b6";
 }
 use Rule::*;
 
@@ -55,7 +57,26 @@ pub struct Choice {
 impl Rule {
     pub fn steps(self) -> &'static [&'static str] {
         match self {
-            Return => &["Three files to the right", "Two files to the right"],
+            Shift => &["Move to c5", "Move to d5"],
+            Cross => &[
+                "Cross with the first bishop",
+                "Complete the central pair on rank five",
+            ],
+            Lift => &["Raise the first bishop", "Complete the pair on rank six"],
+            RightMate => &["Move to c5", "Check on d5", "Mate on d4"],
+            LeftMate => &[
+                "Cover c8 from d7",
+                "Wait on c5",
+                "Check on d6",
+                "Mate on c6",
+            ],
+            OffsetMate => &[
+                "Move to e7",
+                "Move to d7",
+                "Move to a6",
+                "Check on d6",
+                "Mate on c6",
+            ],
             _ => &[],
         }
     }
@@ -105,14 +126,18 @@ impl Frame {
     fn reflect(&mut self, mask: u8) {
         self.origin = self.actual(mask);
     }
-    fn for_king(wk: u8) -> Self {
-        let transpose = matches!(wk % 8, 3 | 4);
+    /// Put the pair on d4/e4, Black above it and our king in the right half.
+    fn for_cage(p: Position) -> Self {
         let mut view = Self {
             origin: 0,
-            transpose,
+            transpose: p.dark % 8 == p.light % 8,
         };
-        view.origin = wk ^ view.actual(square(b"c4"));
-        debug_assert!(matches!(view.origin, 0 | 7 | 56 | 63));
+        if view.local(p.bk) / 8 < 4 {
+            view.reflect(56);
+        }
+        if view.local(p.wk) % 8 < 4 {
+            view.reflect(7);
+        }
         view
     }
 }
@@ -143,64 +168,110 @@ pub fn moved(before: Position, after: Position) -> (u8, u8) {
     }
 }
 
-fn walk(p: Position, q: Position) -> Option<(Rule, u8)> {
-    let (from, to) = moved(p, q);
-    // Higher tie-break scores win. Five is the maximum approach distance.
-    if from == p.wk {
-        return (approach(to) < approach(from)).then_some((Walk, 5 - approach(to)));
-    }
-    // Only an adjacent mirror image across d/e or 4/5 qualifies.
-    let across = (bit(p.bk ^ 7) | bit(p.bk ^ 56)) & king_attacks(p.bk);
-    let rule = if centre(from) == (3, 3) {
-        Uncorner
-    } else if distance(from, p.wk) == 1 {
-        Clear
-    } else if bishop_attacks(to, q.occupied()) & across != 0 {
-        Cover
-    } else {
-        Free
-    };
-    Some((rule, files_ranks(to, p.bk)))
+// Each bishop belongs to one of these two corner-to-corner diagonals.
+const LONG: u64 = 0x8142_2418_1824_4281;
+
+fn on_long(s: u8) -> bool {
+    LONG & bit(s) != 0
 }
 
-fn assemble(p: Position, q: Position, view: Frame) -> Option<(Rule, u8)> {
-    let (from, to) = moved(p, q);
-    if from == p.wk {
-        return (view.local(to) == square(b"c5")).then_some((Switch, 0));
-    }
-    let targets = bit(view.actual(square(b"d4"))) | bit(view.actual(square(b"d5")));
-    if bit(from) & targets != 0 {
-        return None;
-    }
-    // Prefer the lowest destination rank across both bishops in this view.
-    let low = 7 - view.local(to) / 8;
-    Some(if bit(to) & targets != 0 {
-        (Place, low)
-    } else if bishop_attacks(to, q.occupied()) & targets != 0 {
-        (Prepare, low)
+/// The far side of the central four as seen from Black's triangle.
+/// There is no triangle while Black is on a long diagonal.
+fn targets(bk: u8) -> u64 {
+    let (x, y) = (bk % 8, bk / 8);
+    if x == y || x + y == 7 {
+        0
+    } else if x < y && x + y > 7 {
+        bit(square(b"d4")) | bit(square(b"e4"))
+    } else if x > y && x + y < 7 {
+        bit(square(b"d5")) | bit(square(b"e5"))
+    } else if x < y {
+        bit(square(b"e4")) | bit(square(b"e5"))
     } else {
-        (Reroute, low)
-    })
+        bit(square(b"d4")) | bit(square(b"d5"))
+    }
 }
 
-/// First applicable rule, then all its ties. Safety is a stated test in
-/// the two setup phases only. In the finish the script itself must work.
-fn setup(p: Position, view: Option<Frame>) -> Vec<Choice> {
+fn in_cage(p: Position) -> bool {
+    p.bishops() == targets(p.bk)
+}
+
+/// Lower rule number wins, then higher preference and destination scores.
+/// A non-diagonal bishop sees at most one point on its long diagonal.
+/// The first blocker counts as visible, including a king on that point.
+fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
+    if q.mate() {
+        return Some((Mate, 0, 0));
+    }
+    let (from, to) = moved(p, q);
+    let both = p.bishops() & !LONG == 0;
+    if from == p.wk {
+        if on_long(to) {
+            return None;
+        }
+        let left = approach(to);
+        let rule = if on_long(from) {
+            Clear
+        } else if both {
+            Wait
+        } else if left < approach(from) {
+            Walk
+        } else if left == 0 && approach(from) == 0 && files_ranks(from, to) == 1 {
+            Switch
+        } else {
+            return None;
+        };
+        return Some((rule, 0, 5 - left));
+    }
+
+    let far = files_ranks(to, p.bk);
+    if both && targets(p.bk) & bit(to) != 0 {
+        return Some((Place, 0, far));
+    }
+    if on_long(from) {
+        return (distance(from, p.bk) == 1).then_some((
+            Save,
+            u8::from(on_long(to) && distance(to, p.bk) >= 3),
+            far,
+        ));
+    }
+    if on_long(to) {
+        return Some((Enter, u8::from(q.check()), far));
+    }
+    let visible = bishop_attacks(to, q.occupied()) & LONG;
+    if visible != 0 {
+        let point = visible.trailing_zeros() as u8;
+        if distance(p.wk, point) == 1 || distance(p.bk, point) >= 3 {
+            return Some((Prepare, 0, far));
+        }
+    }
+    let (x, y) = centre(to);
+    Some((Reroute, u8::from(visible != 0), 6 - x - y))
+}
+
+/// Until the first shift all decisions are made from the current board.
+/// During the walk the bishops stay put, so a reply outside this triangle
+/// is exactly a reply for which the existing pair no longer fits.
+fn select(p: Position, cage: Option<Frame>) -> Vec<Choice> {
     let mut best = None;
     let mut result = Vec::new();
     for q in p.white_moves() {
-        let Some((rule, score)) = (match view {
-            None => walk(p, q),
-            Some(v) => assemble(p, q, v),
-        }) else {
-            continue;
+        let (rule, preference, score) = if let Some(v) = cage {
+            if q.wk == p.wk || q.stalemate() || q.black_moves().any(|r| !in_cage(r)) {
+                continue;
+            }
+            let s = v.local(q.wk);
+            let d = files_ranks(s, square(b"c5")).min(files_ranks(s, square(b"f5")));
+            (Approach, 0, 14 - d)
+        } else {
+            if q.can_capture() || q.stalemate() {
+                continue;
+            }
+            let Some(key) = priority(p, q) else { continue };
+            key
         };
-        let key = (rule, std::cmp::Reverse(score));
-        if best.is_some_and(|old| key > old)
-            || q.can_capture()
-            || q.stalemate()
-            || (p.wk == q.wk && centre(moved(p, q).1) == (3, 3))
-        {
+        let key = (rule, std::cmp::Reverse((preference, score)));
+        if best.is_some_and(|old| key > old) {
             continue;
         }
         if best != Some(key) {
@@ -221,22 +292,12 @@ fn setup(p: Position, view: Option<Frame>) -> Vec<Choice> {
 enum Task {
     #[default]
     Setup,
-    Align,
-    Orient,
-    Mirror,
-    Push,
-    LeadAgain,
-    FirstBishop,
-    SecondBishop,
-    Regroup,
-    Finish,
-    Cross,
-    CheckFile,
-    RaiseRight,
-    PlaceLeft,
-    ShiftKing,
-    Sixth,
-    Last,
+    Twelve,
+    Six,
+    Raise,
+    Exit,
+    Across,
+    Left,
     End,
 }
 
@@ -247,28 +308,33 @@ enum Play {
 }
 use Play::*;
 
-/// Only the final pair of moves onto the sixth rank has a fixed continuation.
-/// During the advance each bishop responds to Black's latest square.
+// A fixed sequence still returns just one White move at a time. Black gets
+// every legal reply before the next call, including between bishop moves.
 #[derive(Debug, Copy, Clone, Default, Eq, PartialEq, Hash)]
 pub struct State {
     view: Frame,
     task: Task,
-    pending: Option<(Rule, Play)>,
+    pending: Option<(Rule, &'static [Play])>,
 }
 
 impl State {
-    fn sequence(self, p: Position, rule: Rule, moves: &[Play], then: Task) -> Choice {
-        assert_eq!(moves.len(), rule.steps().len().max(1));
-        assert!(moves.len() <= 2);
+    fn sequence(self, p: Position, rule: Rule, moves: &'static [Play], then: Task) -> Choice {
+        let (&first, rest) = moves.split_first().unwrap();
+        let step = rule.steps().len() - rest.len();
+        let pending = (!rest.is_empty()).then_some((rule, rest));
         let next = Self {
             task: then,
-            pending: moves.get(1).map(|&second| (rule, second)),
+            pending,
             ..self
         };
-        self.play(p, rule, moves[0], next)
+        self.play(p, rule, first, next, step)
     }
 
-    fn play(self, p: Position, rule: Rule, m: Play, next: State) -> Choice {
+    fn king(self, p: Position, rule: Rule, to: u8, then: Task) -> Choice {
+        self.play(p, rule, K(to), Self { task: then, ..self }, 0)
+    }
+
+    fn play(self, p: Position, rule: Rule, m: Play, next: State, step: usize) -> Choice {
         let (king, s) = match m {
             K(s) => (true, s),
             B(s) => (false, s),
@@ -282,148 +348,127 @@ impl State {
             after,
             rule,
             next,
-            step: rule.steps().len() - usize::from(next.pending.is_some()),
+            step,
         }
     }
 }
 
-/// Return all permitted White choices. Call with a legal White position
-/// and either the initial state or the state returned before Black's reply.
-/// A drawn start has no method move.
+/// Return all permitted White choices. Carry the state across the Black
+/// reply. Starting over in the middle of a line would lose its board view.
 pub fn choices(p: Position, mut state: State) -> Vec<Choice> {
     if state.task == Task::Setup {
-        if approach(p.wk) != 0 {
-            return setup(p, None);
+        if !in_cage(p) {
+            return select(p, None);
         }
-        let view = Frame::for_king(p.wk);
-        if p.bishops() != (bit(view.actual(square(b"d4"))) | bit(view.actual(square(b"d5")))) {
-            return setup(p, Some(view));
+        let v = Frame::for_cage(p);
+        let w = v.local(p.wk);
+        let wide = w == square(b"g5") && v.local(p.bk) % 8 >= 5;
+        if w != square(b"f5") && !wide {
+            return select(p, Some(v));
         }
-        state.view = view;
-        state.task = Task::Align;
+        state.view = v;
+        state.task = Task::Twelve;
     }
     vec![finish(p, state)]
 }
 
 fn finish(p: Position, mut state: State) -> Choice {
     use Task::*;
-    if let Some((rule, second)) = state.pending.take() {
-        return state.play(p, rule, second, state);
+    if let Some((rule, moves)) = state.pending.take() {
+        return state.sequence(p, rule, moves, state.task);
     }
-    loop {
-        let v = state.view;
-        let w = v.local(p.wk);
-        let k = v.local(p.bk);
-        let file = k % 8;
-        let rank = k / 8;
-        // Between bishop steps the lower index belongs to the unplayed bishop.
-        let left = v.local(p.dark).min(v.local(p.light));
-        let x = left % 8;
-        let y = left / 8;
-        let seq = |rule, moves: &[Play], then| state.sequence(p, rule, moves, then);
-        match state.task {
-            Align => {
-                if k == square(b"a2") || k == square(b"b1") {
-                    // Play Kc5 in this view. The next view has that king on c4.
-                    let mut c = seq(Corner, &[K(square(b"c5"))], Align);
-                    c.next.view.reflect(56);
-                    return c;
-                }
-                if file.min(7 - file) < rank.min(7 - rank) {
-                    return seq(Turn, &[K(square(b"d3"))], Mirror);
-                }
-                return seq(Straight, &[B(square(b"e4"))], Orient);
+    let v = state.view;
+    let w = v.local(p.wk);
+    let k = v.local(p.bk);
+    // Between fixed sequences the two bishops are adjacent on a rank.
+    let left = v.local(p.dark).min(v.local(p.light));
+    debug_assert_eq!(v.local(p.dark).max(v.local(p.light)), left + 1);
+    let king = |rule, to, then| state.king(p, rule, to, then);
+    let seq = |rule, moves, then| state.sequence(p, rule, moves, then);
+    match state.task {
+        Twelve => {
+            if w == square(b"f5") && k == square(b"d6") {
+                return king(Forward, square(b"f6"), Twelve);
             }
-            Mirror => {
-                state.view.transpose = !v.transpose;
-                state.task = Orient;
+            if w == square(b"f5") && k == square(b"g8") {
+                return king(Wide, square(b"g5"), Twelve);
             }
-            Orient => {
-                state.view.reflect(7);
-                if rank < 3 {
-                    state.view.reflect(56);
-                }
-                state.task = Push;
+            // After Kf6 only c7/d7 are possible. After Kg5 against
+            // Kg8 only f7/f8 are possible. The same file rule applies.
+            const CD: &[Play] = &[B(square(b"c5")), B(square(b"d5"))];
+            const DE: &[Play] = &[B(square(b"d5")), B(square(b"e5"))];
+            const ED: &[Play] = &[B(square(b"e5")), B(square(b"d5"))];
+            match k % 8 {
+                1..=3 => seq(Shift, CD, Six),
+                5 => seq(Cross, DE, Six),
+                4 | 6 => seq(Cross, ED, Six),
+                _ => unreachable!("outside the twelve"),
             }
-            Push => {
-                if file <= x + 1 && distance(k, w + 8) > 1 {
-                    return seq(Lead, &[K(w + 8)], LeadAgain);
-                }
-                state.task = FirstBishop;
-            }
-            LeadAgain => {
-                if rank == w / 8 + 1 {
-                    return seq(Again, &[K(w + 8)], FirstBishop);
-                }
-                state.task = FirstBishop;
-            }
-            FirstBishop | SecondBishop => {
-                let first = state.task == FirstBishop;
-                let b = if first && file > x + 1 {
-                    left + 1
-                } else {
-                    left
-                };
-                let dest = if file > b % 8 && p.occupied() & bit(v.actual(b + 9)) == 0 {
-                    b + 9
-                } else {
-                    b + 7
-                };
-                if first {
-                    return seq(First, &[B(dest)], SecondBishop);
-                }
-                return seq(Second, &[B(dest)], Regroup);
-            }
-            Regroup => {
-                assert_eq!(v.local(p.dark).max(v.local(p.light)), left + 1);
-                assert!(matches!(y, 4 | 5));
-                state.task = if y == 4 { Push } else { Finish };
-                if w != left + 2 {
-                    return state.sequence(p, Join, &[K(left + 2)], state.task);
-                }
-            }
-            Finish => {
-                assert_eq!(w, left + 2);
-                if x >= 3 {
-                    // For a central pair we choose the corner on our king's side.
-                    state.view.reflect(7);
-                    state.task = CheckFile;
-                } else {
-                    state.task = Cross;
-                }
-            }
-            Cross => {
-                // From the right end, pass behind both bishops on rank five.
-                if w % 8 > x {
-                    return seq(Around, &[K(32 + w % 8 - 1)], Cross);
-                }
-                return seq(Around, &[K(left - 1)], CheckFile);
-            }
-            CheckFile => {
-                assert_eq!(w + 1, left);
-                assert!(matches!(w, 40..=42));
-                if file == x + 1 {
-                    return seq(Lower, &[B(left - 9)], RaiseRight);
-                }
-                state.task = RaiseRight;
-            }
-            RaiseRight => {
-                return seq(Raise, &[B(w + 11)], PlaceLeft);
-            }
-            PlaceLeft => {
-                // The lower bishop is the one that has yet to take its turn.
-                if w == square(b"a6") {
-                    return seq(Other, &[B(left - 7)], Sixth);
-                }
-                return seq(Other, &[B(w + 10)], ShiftKing);
-            }
-            ShiftKing => return seq(StepLeft, &[K(w - 1)], Sixth),
-            Sixth => {
-                let then = if w == square(b"a6") { End } else { Last };
-                return seq(Return, &[B(w + 3), B(w + 2)], then);
-            }
-            Last => return seq(Mate, &[B(square(b"d5"))], End),
-            End | Setup => unreachable!("unexpected continuation {state:?}"),
         }
+        Six => {
+            // c5/d5 aims at e6. For d5/e5 shift all squares one file.
+            if k == left + 17 {
+                let wait = if w == left + 2 { left + 3 } else { left + 2 };
+                return king(KingWait, wait, Six);
+            }
+            king(Lead, left + 10, Raise)
+        }
+        Raise => {
+            if k == left + 16 {
+                return king(Extra, left + 18, Raise);
+            }
+            const BC: &[Play] = &[B(square(b"b6")), B(square(b"c6"))];
+            const CB: &[Play] = &[B(square(b"c6")), B(square(b"b6"))];
+            const CD: &[Play] = &[B(square(b"c6")), B(square(b"d6"))];
+            const DC: &[Play] = &[B(square(b"d6")), B(square(b"c6"))];
+            let moves = match (left == square(b"c5"), k == left + 26) {
+                (true, false) => BC,
+                (true, true) => CB,
+                (false, false) => CD,
+                (false, true) => DC,
+            };
+            seq(Lift, moves, Exit)
+        }
+        Exit => {
+            // Black escaped to the right or is alternating above the pair.
+            if k % 8 > left % 8 + 1 {
+                if w != square(b"g6") {
+                    return king(Escape, w + 1, Exit);
+                }
+                const RIGHT: &[Play] = &[B(square(b"c5")), B(square(b"d5")), B(square(b"d4"))];
+                return seq(RightMate, RIGHT, End);
+            }
+            king(Around, left + 2, Across)
+        }
+        Across => {
+            if w % 8 > left % 8 {
+                return king(Around, 32 + w % 8 - 1, Across);
+            }
+            if w == left - 8 && k == left + 16 {
+                return king(Tempo, left - 9, Across);
+            }
+            king(Turn, left - 1, Left)
+        }
+        Left => {
+            const FROM_A: &[Play] = &[
+                B(square(b"d7")),
+                B(square(b"c5")),
+                B(square(b"d6")),
+                B(square(b"c6")),
+            ];
+            const FROM_B: &[Play] = &[
+                B(square(b"e7")),
+                B(square(b"d7")),
+                K(square(b"a6")),
+                B(square(b"d6")),
+                B(square(b"c6")),
+            ];
+            if w == square(b"a6") {
+                seq(LeftMate, FROM_A, End)
+            } else {
+                seq(OffsetMate, FROM_B, End)
+            }
+        }
+        End | Setup => unreachable!("unexpected continuation {state:?}"),
     }
 }

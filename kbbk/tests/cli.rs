@@ -2,8 +2,8 @@ use kbbk::controller::{State, choices};
 use kbbk::position::{Position, Turn};
 use std::process::Command;
 
-const START: &str = "8/8/8/8/8/8/2KBB3/k7 w - - 0 37";
-const TIE: &str = "7k/8/8/8/8/8/3K4/1BB5 w - - 0 1";
+const START: &str = "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 37";
+const TIE: &str = "8/8/8/4B3/8/8/8/1k1K3B w - - 0 1";
 const HEADER: &str = "fen\tmove\trule\tname";
 
 fn run(args: &[&str], success: bool) -> String {
@@ -56,7 +56,7 @@ fn refuse_noncanonical_and_drawn_starts_without_printing_a_game() {
             START.replace("0 37", "1 37"),
             START.replace("0 37", "0 037"),
             START.replace(" w ", "  w "),
-            START.replace("2KBB3", "2KB1B2"),
+            START.replace("2B1KB2", "2B1K1B1"),
         ] {
             run(&[cmd, &fen], false);
         }
@@ -125,61 +125,56 @@ fn line_replays_to_mate_with_counters_and_black_rows() {
         };
         plies += 1;
     }
-    assert!((3..=75).contains(&plies) && plies % 2 == 1);
+    // The longest permitted game from this start takes 26 White moves.
+    assert_eq!(plies, 2 * 26 - 1);
     assert!(p.mate());
 }
 
 #[test]
 fn play_accepts_ties_and_all_black_replies_with_the_correct_clocks() {
     assert_eq!(run(&["play", START], true), run(&["choose", START], true));
-    for first in ["d2d3", "d2e3"] {
+    for first in ["d1d2", "d1e2"] {
         assert!(run(&["play", TIE, first], true).lines().count() > 1);
     }
-    let black = run(&["play", START, "c2d3"], true);
-    let before = "8/8/8/8/8/3K4/3BB3/k7 b - - 1 37";
+    let black = run(&["play", START, "f1g2"], true);
+    let before = "8/8/8/8/4k3/8/6B1/2B1K3 b - - 1 37";
     assert_eq!(
         black.lines().collect::<Vec<_>>(),
         [
             HEADER,
-            &format!("{before}\ta1b1\t-\t-"),
-            &format!("{before}\ta1a2\t-\t-"),
-            &format!("{before}\ta1b2\t-\t-")
+            &format!("{before}\te4d3\t-\t-"),
+            &format!("{before}\te4d4\t-\t-"),
+            &format!("{before}\te4e5\t-\t-"),
+            &format!("{before}\te4f5\t-\t-")
         ]
     );
-    for reply in ["a1b1", "a1a2", "a1b2"] {
-        let white = run(&["play", START, "c2d3", reply], true);
+    for reply in ["e4d3", "e4d4", "e4e5", "e4f5"] {
+        let white = run(&["play", START, "f1g2", reply], true);
         assert!(white.lines().nth(1).unwrap().contains(" w - - 2 38\t"));
     }
-    // Bd2-e3 is legal chess but does not follow the first applicable rule.
-    assert!(run(&["play", START, "d2e3"], false).contains("White"));
-    assert!(run(&["play", START, "c2d3", "a1c2"], false).contains("Black"));
-    run(&["play", START, "Kc3"], false);
+    // Bb2 reaches a long diagonal, but Bg2+ takes precedence.
+    assert!(run(&["play", START, "c1b2"], false).contains("White"));
+    assert!(run(&["play", START, "f1g2", "e4f3"], false).contains("Black"));
+    run(&["play", START, "Bg2+"], false);
 }
 
 #[test]
-fn advance_uses_the_current_black_square_and_remembers_the_unplayed_bishop() {
-    const PAIR: &str = "8/4k3/8/4B3/4BK2/8/8/8 w - - 0 1";
-    // 1.Bd4 puts the king on f4 with our bishops on d4 and e4.
-    for (replies, expected, rule) in [
-        ("e7d7", "f4f5", "4.1"),
-        ("e7d7 f4f5 d7d6", "f5f6", "4.2"),
-        ("e7d7 f4f5 d7d6 f5f6 d6c7", "d4c5", "4.3"),
-        (
-            "e7d7 f4f5 d7d6 f5f6 d6c7 d4c5 c7d7 e4d5 d7c7",
-            "f6e5",
-            "4.5",
-        ),
-        // Black on f7 means the right bishop starts. Our king can block f5.
-        ("e7f7", "e4f5", "4.3"),
-        ("e7e8 f4f5 e8f7", "e4d5", "4.3"),
-        // With f5 guarded, skip the king. After ...Ke7 even the original
-        // board has returned, but the other bishop must still advance.
-        ("e7e6", "d4e5", "4.3"),
-        ("e7e6 d4e5 e6e7", "e4d5", "4.4"),
-        ("e7e6 d4e5 e6f7", "e4f5", "4.4"),
+fn play_keeps_the_bishop_order_after_each_black_reply() {
+    const PAIR: &str = "8/4k3/8/8/3BBK2/8/8/8 w - - 0 1";
+    // The same central pair shifts left or crosses on d5 and e5.
+    for (prefix, expected, rule) in [
+        ("", "f4f5", "2.1"),
+        ("f4f5 e7d6", "f5f6", "2.2"),
+        ("f4f5 e7d6 f5f6 d6d7", "d4c5", "2.4(1)"),
+        ("f4f5 e7d6 f5f6 d6d7 d4c5 d7d8", "e4d5", "2.4(2)"),
+        ("f4f5 e7d6 f5f6 d6d7 d4c5 d7d8 e4d5 d8d7", "f6e5", "3.1"),
+        ("f4f5 e7f7", "e4d5", "2.5(1)"),
+        ("f4f5 e7f7 e4d5 f7e8", "d4e5", "2.5(2)"),
+        ("f4f5 e7e8", "d4e5", "2.5(1)"),
+        ("f4f5 e7e8 d4e5 e8f7", "e4d5", "2.5(2)"),
     ] {
-        let mut args = vec!["play", PAIR, "e5d4"];
-        args.extend(replies.split_whitespace());
+        let mut args = vec!["play", PAIR];
+        args.extend(prefix.split_whitespace());
         let output = run(&args, true);
         let mut rows = output.lines().skip(1);
         let row = rows.next().unwrap();
@@ -189,44 +184,40 @@ fn advance_uses_the_current_black_square_and_remembers_the_unplayed_bishop() {
 }
 
 #[test]
-fn direct_corner_line_mates_on_move_31() {
-    // Replay to 27...Kb8 to keep the board view and the pending phase.
-    let mut args = vec!["play", "8/8/8/8/8/8/8/K1k1B2B w - - 0 1"];
+fn play_rejects_the_two_bishop_losses_and_the_stalemate_in_the_example() {
+    let mut args = vec!["play", START];
+    // After 10...Kd7, starting with Bd5 would allow ...Kd6.
     args.extend(
-        "h1b7 c1d1 e1h4 d1c2 a1a2 c2c3 a2a3 c3c4 a3a4 c4c5 b7a6 c5b6
-         a6f1 b6c5 f1e2 c5d4 a4b4 d4e3 e2a6 e3e4 b4c4 e4e5 h4f2 e5d6
-         f2d4 d6c6 a6b5 c6d6 b5a4 d6c7 c4c5 c7b7 a4c6 b7a6 c6d5 a6a7
-         c5c4 a7b8 d5e4 b8c7 d4c5 c7d7 e4d5 d7c7 c4b5 c7b8 c5b6 b8c8
-         d5c6 c8b8 b5a6 b8c8 b6a5 c8b8"
+        "f1g2 e4e5 c1b2 e5f5 b2d4 f5e6 g2e4 e6e7 e1f2 e7e6 f2f3 e6d6 f3f4 d6e6
+         f4g5 e6e7 g5f5 e7d6 f5f6 d6d7"
             .split_whitespace(),
     );
-    // All three Black replies are forced.
-    for (movement, rule) in [
-        ("c6d7", "5.3"),
-        ("b8a8", "-"),
-        ("a5b4", "5.4"),
-        ("a8b8", "-"),
-        ("b4d6", "5.6(1)"),
-        ("b8a8", "-"),
-        ("d7c6", "5.6(2)"),
+    for (wrong, continuation) in [
+        ("e4d5", "d4c5 d7d8 e4d5 d8d7 f6e5 d7e8 e5e6 e8d8"),
+        // With Black on d8, Bc6 would allow ...Kc7.
+        (
+            "d5c6",
+            "c5b6 d8c8 d5c6 c8b8 e6d6 b8c8 d6c5 c8b8 c5b5 b8c8 b5a6 c8b8 c6d7 b8a8",
+        ),
+        // Bc7 would stalemate. Bc5 leaves b8 open.
+        ("b6c7", "b6c5 a8b8 c5d6 b8a8"),
     ] {
-        let output = run(&args, true);
-        let rows: Vec<_> = output.lines().skip(1).collect();
-        assert_eq!(rows.len(), 1);
-        assert!(rows[0].contains(&format!("\t{movement}\t{rule}\t")));
-        if movement == "d7c6" {
-            assert!(rows[0].contains(" w - - 60 31\t"));
-        }
-        args.push(movement);
+        args.push(wrong);
+        assert!(run(&args, false).contains("White"));
+        args.pop();
+        args.extend(continuation.split_whitespace());
     }
+    // White began on move 37 and now makes the 24th move.
+    assert!(run(&args, true).contains(" w - - 46 60\td7c6\t4.6(4)\t"));
+    args.push("d7c6");
     assert_eq!(run(&args, true).trim(), HEADER);
 }
 
 #[test]
 fn play_keeps_the_final_manoeuvre_and_stops_at_mate() {
     for (input, rule) in [
-        (START, "5.6(2)"),
-        ("6k1/8/8/4B3/4BK2/8/8/8 w - - 0 1", "5.7"),
+        (START, "4.7(5)"),
+        ("8/8/8/8/8/1B5k/5B2/7K w - - 0 1", "1.1"),
     ] {
         let game = run(&["line", input], true);
         let mut moves: Vec<_> = game.lines().skip(1).collect();
