@@ -3,7 +3,7 @@ use kbbk::position::{Position, Turn};
 use std::process::Command;
 
 const START: &str = "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 37";
-const TIE: &str = "8/8/8/4B3/8/8/8/1k1K3B w - - 0 1";
+const TIE: &str = "8/6B1/8/8/2K5/6k1/8/7B w - - 0 1";
 const HEADER: &str = "fen\tmove\trule\tname";
 
 fn run(args: &[&str], success: bool) -> String {
@@ -133,7 +133,7 @@ fn line_replays_to_mate_with_counters_and_black_rows() {
 #[test]
 fn play_accepts_ties_and_all_black_replies_with_the_correct_clocks() {
     assert_eq!(run(&["play", START], true), run(&["choose", START], true));
-    for first in ["d1d2", "d1e2"] {
+    for first in ["g7d4", "h1d5"] {
         assert!(run(&["play", TIE, first], true).lines().count() > 1);
     }
     let black = run(&["play", START, "f1g2"], true);
@@ -152,10 +152,24 @@ fn play_accepts_ties_and_all_black_replies_with_the_correct_clocks() {
         let white = run(&["play", START, "f1g2", reply], true);
         assert!(white.lines().nth(1).unwrap().contains(" w - - 2 38\t"));
     }
-    // Bb2 reaches a long diagonal, but Bg2+ takes precedence.
-    assert!(run(&["play", START, "c1b2"], false).contains("White"));
+    // Bb2 is as good an entry as Bg2+. Ba3 misses the long diagonal.
+    assert!(run(&["play", START, "c1b2"], true).lines().count() > 1);
+    assert!(run(&["play", START, "c1a3"], false).contains("White"));
     assert!(run(&["play", START, "f1g2", "e4f3"], false).contains("Black"));
     run(&["play", START, "Bg2+"], false);
+}
+
+#[test]
+fn central_check_label_and_forced_reply() {
+    const CHECK: &str = "1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1";
+    assert_eq!(
+        run(&["choose", CHECK], true).trim(),
+        format!("{HEADER}\n{CHECK}\td4e5\t1.7\tCheck from the centre")
+    );
+    assert!(run(&["play", CHECK, "c6e4"], false).contains("White"));
+    let reply = run(&["play", CHECK, "d4e5"], true);
+    assert_eq!(reply.lines().count(), 2);
+    assert!(reply.trim_end().ends_with("\tb8a7\t-\t-"));
 }
 
 #[test]

@@ -35,25 +35,96 @@ fn check(board: &str, rule: Rule, expected: &str) {
 
 #[test]
 fn setup_priorities_and_ties() {
-    // A mate outranks clearing h1. Otherwise step off a long diagonal first.
+    // Mate comes first. A king on a corner need not clear its diagonal.
     check("8/8/8/8/8/1B5k/5B2/7K", Rule::Mate, "b3e6");
     check("7k/8/8/3K4/8/B7/8/1B6", Rule::Clear, "d5c4 d5c5 d5d6 d5e6");
-    // Both bishops can occupy their targets. d5 is farther from g3 than d4.
-    check("8/6B1/8/8/2K5/6k1/8/7B", Rule::Place, "h1d5");
-    // Bg2+ gives check. Bb2 reaches its diagonal farther from Black.
-    check("8/8/8/8/4k3/8/8/2B1KB2", Rule::Enter, "f1g2");
+    // Both placements qualify even though d5 is farther from g3.
+    check("8/6B1/8/8/2K5/6k1/8/7B", Rule::Place, "g7d4 h1d5");
+    // Either entry is allowed, including the one without check.
+    check(JERRY, Rule::Enter, "c1b2 f1g2");
     // Moving the bishop next to Black can include either corner.
     check("8/5K2/8/4B3/4k3/8/8/3B4", Rule::Save, "e5a1 e5h8");
-    check("8/8/8/7B/3B2K1/8/2k5/8", Rule::Prepare, "h5e8 h5f7");
-    // Bd5 would stalemate. Both king moves tie.
-    check("8/8/8/4B3/8/8/8/1k1K3B", Rule::Wait, "d1d2 d1e2");
-    check("8/8/8/3B2K1/8/3k4/8/4B3", Rule::Walk, "g5f4 g5f5");
+    // Bf7 and Bg6 aim at d5 and e4. Both outrank Be8 aiming at c6.
+    check("8/8/8/7B/3B2K1/8/2k5/8", Rule::Prepare, "h5f7 h5g6");
+    check("6B1/8/1B6/8/4k3/8/8/K7", Rule::Walk, "a1a2 a1b1");
     check("2k5/B7/8/2K5/4B3/8/8/8", Rule::Switch, "c5c4");
     check(
         "6B1/8/1B6/8/4k3/8/4K3/8",
         Rule::Reroute,
         "b6c5 b6e3 g8c4 g8e6",
     );
+}
+
+#[test]
+fn central_check_avoids_stalemate_and_changes_the_target_pair() {
+    let board = "1k1K4/8/2B5/8/3B4/8/8/8";
+    let p = start(board);
+    let be4 = p.white_moves().find(|q| q.light == square("e4")).unwrap();
+    assert!(be4.stalemate());
+    check(board, Rule::CentralCheck, "d4e5");
+    let after = choices(p, State::default())[0].after;
+    assert!(after.check());
+    let replies: Vec<_> = after.black_moves().collect();
+    assert_eq!(replies, [start("3K4/k7/2B5/4B3/8/8/8/8")]);
+    check("3K4/k7/2B5/4B3/8/8/8/8", Rule::Place, "c6e4");
+}
+
+#[test]
+fn blocked_or_attacked_bishops_and_alternate_entry_squares() {
+    // Black attacks b2. Ba1 hangs and every slide towards h8 stalemates.
+    check("8/8/8/8/K3B3/8/kB6/8", Rule::Save, "b2c1");
+    // Our own king blocks Ba1, so step off the diagonal first.
+    check("8/8/8/8/8/8/1K6/B2k3B", Rule::Clear, "b2b3");
+    // Be3 would aim at d4, occupied by our king. Bh2 aims at e5.
+    check("8/8/8/8/3K4/8/8/5kBB", Rule::Prepare, "g1h2");
+    // Black has the centre but neither bishop is on its long diagonal.
+    // Aiming at a guarded central square is not available yet.
+    check("8/8/8/3k4/8/8/8/KB4B1", Rule::Walk, "a1a2");
+    // The other bishop on h8 allows aiming at a guarded central square.
+    // Black occupies one entry square and cannot deny the other next turn.
+    for (board, first, line) in [
+        ("7B/8/8/3k4/B7/8/8/K7", "a4c2", "Bc2 Be4"),
+        ("7B/8/8/8/4k3/8/8/K2B4", "d1b3", "Bb3 Bd5"),
+    ] {
+        check(board, Rule::Prepare, first);
+        assert!(!follow(start(board), State::default(), line).is_empty());
+    }
+}
+
+const DANIEL: &str = "8/8/8/8/8/4k3/2B4B/K7";
+
+#[test]
+fn daniels_corner_king_stays_put_until_the_first_cage() {
+    check(DANIEL, Rule::Enter, "h2e5");
+    check("8/8/8/4B3/8/5k2/2B5/K7", Rule::Prepare, "c2b3");
+    let attacked = "8/8/8/4B3/4k3/1B6/8/K7";
+    check(attacked, Rule::Save, "e5h8");
+    // All five replies to 3.Bh8 allow 4.Bd5.
+    let replies = follow(start(attacked), State::default(), "Bh8");
+    assert_eq!(replies.len(), 5);
+    for (p, state) in replies {
+        assert!(!follow(p, state, "Bd5").is_empty());
+    }
+    // Count complete paths, including different ways to reach the same board.
+    let mut paths = [0; 6];
+    let mut stack = vec![(start(DANIEL), 0)];
+    while let Some((p, step)) = stack.pop() {
+        assert_eq!(p.wk, square("a1"));
+        let options = choices(p, State::default());
+        assert!(!options.is_empty());
+        if options[0].rule == Rule::Approach {
+            paths[step] += 1;
+            continue;
+        }
+        assert!(step < 5);
+        for c in options {
+            assert_eq!(c.next, State::default());
+            assert!(!c.after.can_capture() && !c.after.stalemate() && !c.after.mate());
+            stack.extend(c.after.black_moves().map(|q| (q, step + 1)));
+        }
+    }
+    assert_eq!(paths, [0, 0, 0, 95, 29, 131]);
+    assert_eq!(Audit::default().line(start(DANIEL)).len(), 28);
 }
 
 #[test]
@@ -78,10 +149,14 @@ fn replay(sequence: &str) -> (Position, State) {
     for (ply, uci) in sequence.split_whitespace().enumerate() {
         let expected = (square(&uci[..2]), square(&uci[2..]));
         if ply % 2 == 0 {
-            let [c] = choices(p, state)[..] else {
-                panic!("expected only {uci} at {}", p.fen(Turn::White))
-            };
-            assert_eq!(moved(p, c.after), expected, "{}", p.fen(Turn::White));
+            let options = choices(p, state);
+            if ply >= 8 {
+                assert_eq!(options.len(), 1, "{}", p.fen(Turn::White));
+            }
+            let c = options
+                .into_iter()
+                .find(|c| moved(p, c.after) == expected)
+                .unwrap_or_else(|| panic!("expected {uci} at {}", p.fen(Turn::White)));
             assert!(p.white_moves().any(|q| q == c.after));
             assert!(!c.after.can_capture() && !c.after.stalemate());
             p = c.after;
@@ -275,9 +350,10 @@ fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (33, 0, 61_863_432));
-    assert_eq!((r.white_edges, r.black_edges), (3_258_152, 14_069_736));
+    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_898_008));
+    assert_eq!((r.white_edges, r.black_edges), (4_047_400, 17_509_560));
     assert_eq!(r.finish_states, 976);
+    assert_eq!(r.by_rule[Rule::CentralCheck as usize], 176);
     assert!(r.by_rule.iter().all(|&n| n > 0));
     assert_eq!(r.by_rule.iter().sum::<usize>(), r.white_edges);
     assert_eq!(audit.line(r.longest).len(), usize::from(r.maximum));

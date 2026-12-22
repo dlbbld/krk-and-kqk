@@ -68,6 +68,10 @@ class KbbkReplay(unittest.TestCase):
     def test_reject_stalemate_and_even_an_unplayed_bishop_capture(self):
         with self.assertRaisesRegex(ValueError, 'stalemate'):
             replay.build_game(line('e2c4'))
+        # In the rule 1.7 exercise, immediate Be4 stalemates. Be5+ forces Ka7.
+        start = '1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1'
+        with self.assertRaisesRegex(ValueError, 'stalemate after ply 1'):
+            replay.build_game(line('c6e4', start, ['1.3\tOccupy the centre']))
         with self.assertRaisesRegex(ValueError, 'can capture'):
             replay.build_game(line('c1b2 a1a2', '8/8/8/8/8/8/4BK2/k1B5 w - - 0 1'))
 

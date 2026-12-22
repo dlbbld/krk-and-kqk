@@ -24,15 +24,17 @@ fn answers(output: &str) -> Vec<&str> {
 
 #[test]
 fn both_sides_maximise_the_delay_unless_searchmoves_restricts_them() {
-    let start = "8/8/8/8/8/4k3/2B4B/K7 w - - 0 1";
+    // Both entries on the long diagonals are permitted. Bb2 takes one
+    // move longer than Bg2, and Black can shorten play by choosing Kg4.
+    let start = "8/8/8/5k2/8/8/8/K1B2B2 w - - 0 1";
     let output = session(&format!(
-        "uci\nisready\nucinewgame\nposition fen {start}\ngo\ngo searchmoves a1b1\n\
-         position fen {start} moves a1a2\ngo\ngo searchmoves e3d2"
+        "uci\nisready\nucinewgame\nposition fen {start}\ngo\ngo searchmoves f1g2\n\
+         position fen {start} moves c1b2\ngo\ngo searchmoves f5g4"
     ));
     assert!(output.lines().any(|line| line == "uciok"));
     assert!(output.lines().any(|line| line == "readyok"));
-    assert_eq!(answers(&output), ["a1a2", "a1b1", "e3d4", "e3d2"]);
-    for score in ["33 pv a1a2", "32 pv a1b1", "-32 pv e3d4", "-26 pv e3d2"] {
+    assert_eq!(answers(&output), ["c1b2", "f1g2", "f5e4", "f5g4"]);
+    for score in ["27 pv c1b2", "26 pv f1g2", "-26 pv f5e4", "-25 pv f5g4"] {
         assert!(
             output.contains(&format!("info score mate {score}")),
             "{output}"
@@ -47,7 +49,8 @@ fn black_bishops_reflect_ranks_and_infinite_search_waits_for_stop() {
         "position fen {start}\ngo infinite\nisready\nstop\nstop\n\
          position fen {start} moves f8g7\ngo"
     ));
-    assert_eq!(answers(&output), ["f8g7", "e5d5"]);
+    assert_eq!(answers(&output), ["c8b7", "e5d5"]);
+    assert!(!output.contains("Off-method move."));
     assert!(output.find("readyok").unwrap() < output.find("bestmove").unwrap());
 }
 

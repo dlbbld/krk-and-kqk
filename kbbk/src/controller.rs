@@ -23,7 +23,7 @@ rules! {
     Enter => "1.4", "Take a long diagonal";
     Save => "1.5", "Move the bishop next to Black";
     Prepare => "1.6", "Line up a bishop";
-    Wait => "1.7", "Wait off the diagonals";
+    CentralCheck => "1.7", "Check from the centre";
     Walk => "1.8", "Approach the centre";
     Switch => "1.9", "Change squares beside the centre";
     Reroute => "1.10", "Find another route";
@@ -197,8 +197,7 @@ fn in_cage(p: Position) -> bool {
 }
 
 /// Lower rule number wins, then higher preference and destination scores.
-/// A non-diagonal bishop sees at most one point on its long diagonal.
-/// The first blocker counts as visible, including a king on that point.
+/// Only moves that avoid stalemate and immediate capture reach this function.
 fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
     if q.mate() {
         return Some((Mate, 0, 0));
@@ -210,10 +209,11 @@ fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
             return None;
         }
         let left = approach(to);
-        let rule = if on_long(from) {
+        // A king in a corner cannot stand between a bishop and the centre.
+        let rule = if on_long(from) && centre(from) != (3, 3) {
             Clear
         } else if both {
-            Wait
+            return None;
         } else if left < approach(from) {
             Walk
         } else if left == 0 && approach(from) == 0 && files_ranks(from, to) == 1 {
@@ -226,27 +226,36 @@ fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
 
     let far = files_ranks(to, p.bk);
     if both && targets(p.bk) & bit(to) != 0 {
-        return Some((Place, 0, far));
+        return Some((Place, 0, 0));
     }
     if on_long(from) {
-        return (distance(from, p.bk) == 1).then_some((
-            Save,
-            u8::from(on_long(to) && distance(to, p.bk) >= 3),
-            far,
-        ));
+        if distance(from, p.bk) == 1 {
+            return Some((Save, u8::from(on_long(to)), far));
+        }
+        return (both && centre(to) == (0, 0) && q.check()).then_some((CentralCheck, 0, 0));
     }
     if on_long(to) {
-        return Some((Enter, u8::from(q.check()), far));
+        return Some((Enter, 0, 0));
     }
-    let visible = bishop_attacks(to, q.occupied()) & LONG;
-    if visible != 0 {
-        let point = visible.trailing_zeros() as u8;
-        if distance(p.wk, point) == 1 || distance(p.bk, point) >= 3 {
-            return Some((Prepare, 0, far));
+
+    // Off its long diagonal a bishop sees at most one entry square.
+    // Test that square for access, but compare the bishop landings by distance.
+    let entry = bishop_attacks(to, q.occupied()) & LONG & !q.occupied();
+    if entry != 0 {
+        let point = entry.trailing_zeros() as u8;
+        let central = centre(point) == (0, 0);
+        let can_aim = if central {
+            let other_aligned = p.bishops() & LONG != 0;
+            distance(p.bk, point) >= 2 || (other_aligned && centre(p.bk) == (0, 0))
+        } else {
+            distance(p.bk, point) >= 3
+        };
+        if can_aim {
+            return Some((Prepare, u8::from(central), far));
         }
     }
     let (x, y) = centre(to);
-    Some((Reroute, u8::from(visible != 0), 6 - x - y))
+    Some((Reroute, 0, 6 - x - y))
 }
 
 /// Until the first shift all decisions are made from the current board.
