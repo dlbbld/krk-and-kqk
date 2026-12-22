@@ -78,7 +78,7 @@ def build_game(output, expected_fen=None):
             raise ValueError(f'illegal move {token!r} at ply {ply}')
         node = node.add_variation(move)
         if board.turn == chess.WHITE:
-            if (not re.fullmatch(r'1\.(?:1[ab]|7a)|\d+\.[A-Z]?\d+(?:\(\d+\))?', rule)
+            if (not re.fullmatch(r'1\.(?:1[abc]|7a)|\d+\.[A-Z]?\d+(?:\(\d+\))?', rule)
                     or not name.strip() or name == '-' or '{' in name or '}' in name):
                 raise ValueError(f'invalid White rule or name at ply {ply}')
             node.comment = f'[%rule {rule}] {name}.'

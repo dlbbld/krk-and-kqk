@@ -26,6 +26,7 @@ rules! {
     Mate => "1.1", "Mate at once";
     CloseNow => "1.1a", "Complete the six-square cage";
     CloseNext => "1.1b", "Prepare the six-square cage";
+    TurnPair => "1.1c", "Turn the central pair";
     Clear => "1.2", "Clear a long diagonal";
     Place => "1.3", "Occupy the centre";
     Enter => "1.4", "Take a long diagonal";
@@ -280,6 +281,11 @@ fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
         }
     }
 
+    // With both bishops central, finish the far pair before clearing
+    // a diagonal with the king. The nearer cage has priority above.
+    if centre(p.dark) == (0, 0) && centre(p.light) == (0, 0) && targets(p.bk) == q.bishops() {
+        return Some((TurnPair, 0, 0));
+    }
     let far = files_ranks(to, p.bk);
     if both && targets(p.bk) & bit(to) != 0 {
         return Some((Place, 0, 0));

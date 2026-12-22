@@ -700,9 +700,27 @@ fn every_corner_start_uses_only_bishops_before_the_pair() {
 fn six_square_priority_depends_on_black_and_the_order_of_the_bishops() {
     assert_eq!(Rule::CloseNow.number(), "1.1a");
     assert_eq!(Rule::CloseNext.number(), "1.1b");
-    // Against Kd7 complete the nearer pair. Ke6 is outside the six squares.
-    check("8/3k4/8/4B3/4B3/8/1K6/8", Rule::CloseNow, "e4d5");
-    check("8/8/4k3/4B3/4B3/8/1K6/8", Rule::Place, "e5d4");
+    assert_eq!(Rule::TurnPair.number(), "1.1c");
+    // After ...Ke6 both bishops would hang on Bd5+. After ...Kf7 Bd5+
+    // allows ...Kg6. All four other replies to the e7 position allow Bd5.
+    let p = start("8/4k3/8/4B3/4B3/8/1K6/8");
+    let mut count = 0;
+    let mut audit = Audit::default();
+    for q in p.black_moves() {
+        let (rule, from, to, length) = match name(q.bk).as_str() {
+            "d7" | "d8" | "e8" | "f8" => (Rule::CloseNow, "e4", "d5", 19),
+            "e6" | "f7" => (Rule::TurnPair, "e5", "d4", 22),
+            _ => panic!("unexpected Black reply at {q:?}"),
+        };
+        let [c] = choices(q, State::default())[..] else {
+            panic!("expected a single move")
+        };
+        assert_eq!(c.rule, rule);
+        assert_eq!(moved(q, c.after), (square(from), square(to)));
+        assert_eq!(audit.line(q).len(), length);
+        count += 1;
+    }
+    assert_eq!(count, 6);
     // Here either order keeps Black in the same six squares.
     check("8/8/8/8/8/8/8/KBk3B1", Rule::CloseNext, "b1e4 g1d4");
 }
@@ -761,8 +779,8 @@ fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 60_768_944));
-    assert_eq!((r.white_edges, r.black_edges), (4_001_264, 17_184_560));
+    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 60_768_752));
+    assert_eq!((r.white_edges, r.black_edges), (4_001_008, 17_183_800));
     assert_eq!(r.finish_states, 1_280);
     // Different starts can reach the same continuation before the checks.
     assert_eq!(
@@ -771,6 +789,7 @@ fn all_starts_all_choices_and_all_replies() {
     );
     assert_eq!(r.by_rule[Rule::CloseNow as usize], 29_928);
     assert_eq!(r.by_rule[Rule::CloseNext as usize], 158_168);
+    assert_eq!(r.by_rule[Rule::TurnPair as usize], 1_368);
     assert_eq!(r.by_rule[Rule::Save as usize], 52_976);
     assert_eq!(r.by_rule[Rule::CentralCheck as usize], 176);
     assert_eq!(r.by_rule[Rule::CornerEntry as usize], 768);
