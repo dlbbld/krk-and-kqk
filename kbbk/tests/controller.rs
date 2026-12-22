@@ -162,8 +162,6 @@ fn setup_priorities_and_ties() {
     check(JERRY, Rule::Enter, "c1b2 f1g2");
     // Moving the bishop next to Black can include either corner.
     check("8/5K2/8/4B3/4k3/8/8/3B4", Rule::Save, "e5a1 e5h8");
-    // Bf7 and Bg6 aim at d5 and e4. Both outrank Be8 aiming at c6.
-    check("8/8/8/7B/3B2K1/8/2k5/8", Rule::Prepare, "h5f7 h5g6");
     check("6B1/8/1B6/8/4k3/8/8/K7", Rule::Walk, "a1a2 a1b1");
     check("2k5/B7/8/2K5/4B3/8/8/8", Rule::Switch, "c5c4");
     check(
@@ -171,6 +169,20 @@ fn setup_priorities_and_ties() {
         Rule::Reroute,
         "b6c5 b6e3 g8c4 g8e6",
     );
+}
+
+#[test]
+fn line_up_compares_entry_squares_before_bishop_landings() {
+    // Bf7, Be8 and Bg6 land equally far from Black. Their entries d5, c6
+    // and e4 are three, four and two king steps away. Prefer d5 over c6
+    // within the group at least three steps away.
+    check("7B/8/8/7B/6K1/8/2k5/8", Rule::Prepare, "h5f7");
+    // With a bishop already on d4 the two central entries tie again.
+    check("8/8/8/7B/3B2K1/8/2k5/8", Rule::Prepare, "h5f7 h5g6");
+    // Ba4 aims at c6, three steps from f3. Without that option, fall
+    // back to a central entry two steps away (Ba2 aiming at d5).
+    check("7B/8/8/8/8/5k2/2B5/K7", Rule::Prepare, "c2a4");
+    check("7B/8/8/8/8/5k2/8/KB6", Rule::Prepare, "b1a2");
 }
 
 #[test]
@@ -214,6 +226,8 @@ const DANIEL: &str = "8/8/8/8/8/4k3/2B4B/K7";
 #[test]
 fn daniels_corner_king_stays_put_until_the_first_cage() {
     check(DANIEL, Rule::Enter, "h2e5");
+    // After 1.Be5 Kf3 the central bishop gives Bb3 (aiming at d5)
+    // priority over Ba4, even though c6 is three steps away.
     check("8/8/8/4B3/8/5k2/2B5/K7", Rule::Prepare, "c2b3");
     let attacked = "8/8/8/4B3/4k3/1B6/8/K7";
     check(attacked, Rule::Save, "e5h8");
@@ -223,9 +237,51 @@ fn daniels_corner_king_stays_put_until_the_first_cage() {
     for (p, state) in replies {
         assert!(!follow(p, state, "Bd5").is_empty());
     }
-    // Count complete paths, including different ways to reach the same board.
-    let mut paths = [0; 6];
-    let mut stack = vec![(start(DANIEL), 0)];
+    assert_eq!(setup_paths(DANIEL), [0, 0, 0, 95, 29, 131]);
+    assert_eq!(Audit::default().line(start(DANIEL)).len(), 28);
+}
+
+#[test]
+fn ba6_reaches_the_first_cage_in_at_most_six_moves() {
+    let board = "8/8/8/8/8/4k3/4B3/K3B3";
+    // Ba6 aims at b7. Bc4 aims at d5, only two steps from e3.
+    check(board, Rule::Prepare, "e2a6");
+    let replies = follow(start(board), State::default(), "Ba6");
+    assert_eq!(replies.len(), 4);
+    for (p, state) in replies {
+        let moves = choices(p, state);
+        assert!(moves.iter().all(|c| c.rule == Rule::Enter));
+        let mut entries: Vec<_> = moves.iter().map(|c| name(moved(p, c.after).1)).collect();
+        entries.sort_unstable();
+        if p.bk == square("d4") {
+            assert_eq!(entries, ["b7"]);
+        } else {
+            assert_eq!(entries, ["b7", "c3"]);
+        }
+    }
+    // After 1...Kd4 2.Bb7, Black can guard c3 or allow immediate entry.
+    // From d3 or c4, f6 is exactly three steps away and e5 only two.
+    for board in ["8/1B6/8/8/8/3k4/8/K3B3", "8/1B6/8/8/2k5/8/8/K3B3"] {
+        check(board, Rule::Prepare, "e1h4");
+        assert!(!follow(start(board), State::default(), "Bh4 Bf6").is_empty());
+    }
+    check("8/1B6/8/4k3/8/8/8/K3B3", Rule::Enter, "e1c3");
+    // After 1...Ke4 2.Bb7+ Kd4, f6 is only two steps away.
+    // Black is central, so the guarded central entry e5 qualifies.
+    check("8/1B6/8/8/3k4/8/8/K3B3", Rule::Prepare, "e1g3");
+    // Finish the main line after 3.Bh4 Kc2 4.Bf6 Kc1.
+    // Either placement works. After 5.Be5 Kd1 6.Bd5 Kc1 the king moves.
+    check("8/1B6/5B2/8/8/8/8/K1k5", Rule::Place, "b7d5 f6e5");
+    check("8/1B6/8/4B3/8/8/8/K2k4", Rule::Place, "b7d5");
+    check("8/8/8/3BB3/8/8/8/K1k5", Rule::Approach, "a1a2");
+    assert_eq!(setup_paths(board), [0, 0, 0, 0, 0, 8_834, 5_867]);
+    assert_eq!(Audit::default().line(start(board)).len(), 29);
+}
+
+// Count complete paths, including different ways to reach the same board.
+fn setup_paths<const N: usize>(board: &str) -> [usize; N] {
+    let mut paths = [0; N];
+    let mut stack = vec![(start(board), 0)];
     while let Some((p, step)) = stack.pop() {
         assert_eq!(p.wk, square("a1"));
         let options = choices(p, State::default());
@@ -234,15 +290,14 @@ fn daniels_corner_king_stays_put_until_the_first_cage() {
             paths[step] += 1;
             continue;
         }
-        assert!(step < 5);
+        assert!(step + 1 < N);
         for c in options {
             assert_eq!(c.next, State::default());
             assert!(!c.after.can_capture() && !c.after.stalemate() && !c.after.mate());
             stack.extend(c.after.black_moves().map(|q| (q, step + 1)));
         }
     }
-    assert_eq!(paths, [0, 0, 0, 95, 29, 131]);
-    assert_eq!(Audit::default().line(start(DANIEL)).len(), 28);
+    paths
 }
 
 #[test]
@@ -468,8 +523,8 @@ fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_896_104));
-    assert_eq!((r.white_edges, r.black_edges), (4_047_704, 17_509_832));
+    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_824_384));
+    assert_eq!((r.white_edges, r.black_edges), (4_043_712, 17_489_864));
     assert_eq!(r.finish_states, 1_280);
     // Different starts can reach the same continuation before the checks.
     assert_eq!(

@@ -250,14 +250,19 @@ fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
     if entry != 0 {
         let point = entry.trailing_zeros() as u8;
         let central = centre(point) == (0, 0);
+        let steps = distance(p.bk, point);
         let can_aim = if central {
             let other_aligned = p.bishops() & LONG != 0;
-            distance(p.bk, point) >= 2 || (other_aligned && centre(p.bk) == (0, 0))
+            steps >= 2 || (other_aligned && centre(p.bk) == (0, 0))
         } else {
-            distance(p.bk, point) >= 3
+            steps >= 3
         };
         if can_aim {
-            return Some((Prepare, u8::from(central), far));
+            // Until a bishop reaches the centre, prefer entries Black cannot
+            // guard in one step. Within each group prefer a central entry.
+            let neither_central = centre(p.dark) != (0, 0) && centre(p.light) != (0, 0);
+            let preference = 2 * u8::from(neither_central && steps >= 3) + u8::from(central);
+            return Some((Prepare, preference, far));
         }
     }
     let (x, y) = centre(to);

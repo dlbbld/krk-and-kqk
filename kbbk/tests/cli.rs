@@ -125,8 +125,8 @@ fn line_replays_to_mate_with_counters_and_black_rows() {
         };
         plies += 1;
     }
-    // The longest permitted game from this start takes 26 White moves.
-    assert_eq!(plies, 2 * 26 - 1);
+    // The longest defence includes 1.Bb2 Kf3 2.Ba6, aiming at b7.
+    assert_eq!(plies, 2 * 27 - 1);
     assert!(p.mate());
 }
 
