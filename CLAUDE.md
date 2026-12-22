@@ -2,6 +2,13 @@
 
 Read and follow [AGENTS.md](AGENTS.md) and [PROJECT_DNA.md](PROJECT_DNA.md).
 
+**KBBK phase one is bishops only.** Follow the
+[standing check](AGENTS.md#kbbk-phase-one-must-use-bishops-only).
+Phase zero is the separate stalemate-avoidance finish. Keep our king
+fixed until the central pair is established. Report any conflict and
+check whether a different bishop-only strategy works before claiming
+impossibility. Never silently substitute a king move.
+
 **Take initiative; get agreement before adopting additional method changes
 (clarified 2026-10-15).**
 Implement explicitly requested method changes with ordinary progress updates;

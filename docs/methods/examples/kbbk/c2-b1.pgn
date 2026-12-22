@@ -8,7 +8,7 @@
 [FEN "8/8/8/8/K7/8/kBB5/8 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "6"]
-[Source "e7f6535cfce25cd9"]
+[Source "3820228a9468c1f6"]
 
 1. Ba3
 { [%csl Gb3] [%rule 0.1] Play Ba3. The bishop on c2 must leave b3 free for our king. }

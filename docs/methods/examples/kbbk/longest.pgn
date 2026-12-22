@@ -5,20 +5,24 @@
 [White "King and two bishops"]
 [Black "Lone king"]
 [Result "1-0"]
-[FEN "8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1"]
+[FEN "8/5B2/8/8/4k3/8/8/K5B1 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "32"]
-[Source "e7f6535cfce25cd9"]
+[Source "3820228a9468c1f6"]
 
 1. Kb1
-{ [%cal Re4d4,Re4d5] [%rule 1.8] Approach the centre. Black guards both entry squares, d4 and d5. }
-1... Ke5 2. Kc2 { [%rule 1.8] Approach the centre. } 2... Ke4 3. Kd2
-{ [%rule 1.8] Approach the centre. } 3... Ke5 4. Ke3
-{ [%rule 1.8] Approach the centre. } 4... Kd6 5. Bd1
-{ [%cal Gd1f3] [%rule 1.6] Line up a bishop. Aim at f3, three king steps from d6. }
+{ [%cal Re4d4,Re4d5] [%rule 1.8] Approach the centre. This king move conflicts with the bishop-only setup objective. Black guards both entry squares, d4 and d5. }
+1... Ke5 2. Kc2
+{ [%rule 1.8] Approach the centre. This king move conflicts with the bishop-only setup objective. }
+2... Ke4 3. Kd2
+{ [%rule 1.8] Approach the centre. This king move conflicts with the bishop-only setup objective. }
+3... Ke5 4. Ke3
+{ [%rule 1.8] Approach the centre. This king move conflicts with the bishop-only setup objective. }
+4... Kd6 5. Bh5
+{ [%cal Gh5f3] [%rule 1.6] Line up a bishop. Aim at f3, three king steps from d6. }
 5... Kc6 6. Bf3+ { [%rule 1.4] Take a long diagonal. } 6... Kd7 7. Bh2
 { [%cal Gh2e5] [%rule 1.6] Line up a bishop. Aim at e5. } 7... Ke6 8. Kd3
-{ [%csl Re5,Ge3][%cal Bg1d4] [%rule 1.9] Change squares beside the centre. Black guards e5. Clear e3 for the route from g1 to d4. }
+{ [%csl Re5,Ge3][%cal Bg1d4] [%rule 1.9] Change squares beside the centre. This king move conflicts with the bishop-only setup objective. Black guards e5. Clear e3 for the route from g1 to d4. }
 8... Kf5 9. Bg1
 { [%cal Gg1d4] [%rule 1.6] Line up a bishop. Now the bishop has a clear path to d4. }
 9... Kf4 10. Ba8

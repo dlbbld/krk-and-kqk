@@ -8,7 +8,7 @@
 [FEN "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "21"]
-[Source "e7f6535cfce25cd9"]
+[Source "3820228a9468c1f6"]
 
 1. Bg2+ { [%rule 1.4] Take a long diagonal. } 1... Ke5 2. Bb2+
 { [%csl Rd4,Re4,Rd5,Re5] [%rule 1.4] Take a long diagonal. } 2... Kf5 3. Bd4

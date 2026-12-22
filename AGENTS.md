@@ -6,6 +6,33 @@ and publication. The dated decisions themselves are in the
 [project decision log](decisions/development/project-decisions.md); consult
 the entries for the area you work in.
 
+## KBBK phase one must use bishops only
+
+Daniel's standing instruction applies to every KBBK investigation, change
+and report. Phase zero is the separate approved finish to avoid stalemate
+and give mate. In phase one **keep our king on its starting square**.
+Use only the bishops to force the correct central pair for Black's triangle.
+Check the pair after Black's reply. Count an earlier bishop mate separately.
+The king's walk in phase two begins only after the pair is in place.
+
+1. Check the written rules and controller against every legal defence,
+   including every permitted White choice. Flag **any** king move before
+   the pair, including a clearance, approach, wait or king move giving mate.
+   An existing rule, a shorter game or a passing mate audit cannot waive this.
+2. Wherever the current rules fall short, test **all legal bishop moves**
+   with our king fixed. Distinguish a missed solution, a proved impossibility
+   and an incomplete search. A failed line or a search cutoff proves nothing
+   about impossibility. Report a FEN, moves and the affected rules to Daniel.
+3. Run the [bishop-only check](kbbk/README.md#check-the-bishop-only-objective)
+   before recommending or publishing a KBBK method change. Report its result
+   separately from the mate bound. Keep unresolved cases visible. Never fill
+   a gap with a king move, an exclusion or a hidden fallback. Obtain Daniel's
+   explicit agreement to any proposed exception or new playing rule first.
+
+The [current conflict](decisions/development/project-decisions.md#kbbk-bishop-only-setup-2026-12-22)
+is open. Keep this check in place across future revisions unless Daniel
+explicitly changes the objective.
+
 ## Take initiative; get agreement before adopting additional method changes
 
 Daniel clarified this on 2026-10-15 for both Codex and Claude Code: carry out

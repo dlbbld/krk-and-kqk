@@ -52,6 +52,7 @@ GAMES = [
     ('switch', 'B4Bk1/8/5K2/8/8/8/8/8 w - - 0 1', 27),
     ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1', 26),
     ('ba6', '8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1', 29),
+    ('bc5', '8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1', 30),
     ('longest', None, 32),
 ]
 
@@ -115,9 +116,17 @@ OPENINGS = {
         7: ('Bf6', 'Both bishops can now reach the fifth rank.', 'Gb7d5 Gf6e5'),
         11: ('Bd5', 'The central pair is ready. Our king can leave a1.', 'Gd5 Ge5'),
     },
+    'bc5': {
+        1: ('Bc5', 'Play the bishop from g1. Our king stays on a1.', 'Gc5 Ga1'),
+        3: ('Ba3', 'Black guards d5. Aim at b2, three king steps from e5.', 'Rd5 Ga3b2'),
+        5: ('Bb2+', 'The first bishop takes the a1-h8 diagonal.', 'Gb2h8'),
+        7: ('Bd1', 'Black still guards d5. The other bishop can enter on f3.', 'Rd5 Gd1f3'),
+        9: ('Bf3', 'Both bishops can reach the fifth rank.', 'Gb2e5 Gf3d5'),
+        13: ('Bd5', 'The pair is in place. The king can start its walk.', 'Gd5 Ge5'),
+    },
     'longest': {
         1: ('Kb1', 'Black guards both entry squares, d4 and d5.', 'Re4d4 Re4d5'),
-        9: ('Bd1', 'Aim at f3, three king steps from d6.', 'Gd1f3'),
+        9: ('Bh5', 'Aim at f3, three king steps from d6.', 'Gh5f3'),
         13: ('Bh2', 'Aim at e5.', 'Gh2e5'),
         15: ('Kd3', 'Black guards e5. Clear e3 for the route from g1 to d4.', 'Re5 Ge3 Bg1d4'),
         17: ('Bg1', 'Now the bishop has a clear path to d4.', 'Gg1d4'),
@@ -280,6 +289,7 @@ def main():
         game.headers.pop('BinarySHA256', None)
         game.headers['Event'] = f'KBBK Central Pair development ({slug})'
         table = score(game, slug, labels, mating_rules)
+        replay.flag_setup(game, slug)
         if fen == JERRY:
             mark_cages(game, slug)
         else:
@@ -298,7 +308,7 @@ def main():
     if mating_rules != {'0.6', '1.1', '4.2(3)', '4.6(4)', '4.7(5)'}:
         raise ValueError('show phase zero, mate at once and each of the three corner finishes')
     formal = doc.split('## Playing instructions\n')[1].split('## Explanations\n')[0]
-    headings = set(re.findall(r'\*\*(\d+\.\d+) ([^*]+?)\.\*\*', formal))
+    headings = set(re.findall(r'\*\*(1\.7a|\d+\.\d+) ([^*]+?)\.\*\*', formal))
     if inventory != headings:
         raise ValueError(f'controller and rule headings differ: {inventory ^ headings}')
     if {number for number, _ in headings} != {rule.split('(')[0] for rule, _ in labels}:

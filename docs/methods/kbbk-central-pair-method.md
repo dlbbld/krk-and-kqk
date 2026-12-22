@@ -6,9 +6,16 @@
 colours against Black's lone king. White moves first. Start with a fresh
 halfmove clock and no previous occurrences of the position.
 
-The [development check](../../decisions/kbbk-entry-squares-2026-12-22.md) found a
+**Open phase-one problem.** Our goal is to set up the central pair
+using only bishop moves. The current draft still allows king moves in
+rules 1.2, 1.8 and 1.9, and sometimes a king move gives mate under 1.1.
+These are unresolved cases. Phase zero is a separate finish.
+See the [bishop-only check](../../decisions/kbbk-bishop-only-2026-12-22.md).
+
+The [development check](../../decisions/kbbk-bishop-only-2026-12-22.md) found a
 maximum of **32 White moves** over all winning starts, all permitted
-White choices and every legal Black reply.
+White choices and every legal Black reply. That result includes the
+draft's phase-one king moves.
 
 ## Plan of play
 
@@ -181,6 +188,10 @@ Play one move, then repeat this phase.
   plus ranks.
 - **1.7 Check from the centre.** With both bishops on their long
   diagonals, give a bishop check from a central square.
+- **1.7a Play Bc5.** Turn or reflect the board to put our king on a1
+  and Black on e4. If our bishops are on b3 and g1 in this picture,
+  move the bishop from g1 to c5. After Black replies, start phase one
+  again from the new position.
 - **1.8 Approach the centre.** Move our king closer to the eight squares.
 - **1.9 Change squares beside the centre.** From one of the eight, move
   our king to the other square on the same side, for example c4 to c5.
@@ -376,8 +387,13 @@ In a viewer that supports PGN arrows and square marks, pause after
 4.Be4 and 12.Bd5 to see the twelve and the six. After 16.Bc6 in the
 first game, look for the two remaining squares and the king's goal, a6.
 The three phase-zero games show Daniel's five-move finish and both
-defences in the six-move finish. In the other eight games both sides
+defences in the six-move finish. In the other nine games both sides
 prolong play at every choice.
+
+Three scores show **unresolved phase-one king moves** in the current
+draft. They occur on move 2 in the [defended b2 game](examples/kbbk/defended.pgn),
+moves 1, 2 and 4 in the [change of squares](examples/kbbk/switch.pgn),
+and moves 1–4 and 8 in the [longest game](examples/kbbk/longest.pgn).
 
 ### Black stays on the left
 
@@ -857,17 +873,66 @@ the same squares and the rest of the moves are identical.
 
 <!-- /kbbk ba6 -->
 
-### A longest game
+### Daniel's 1.Bc5 keeps the king on a1
 
-Black guards d5 and d4 from e4. Neither bishop can take its long
-diagonal safely, so our king approaches. After **4...Kd6**, **5.Bd1**
-aims at f3. Later **9...Kf4** attacks the bishop on f3. Save it with
-**10.Ba8**. After **10...Ke5** the other bishop can enter on d4,
-and **12.Be4** completes the pair.
+Black guards both d4 and d5. **1.Bc5** puts the dark-squared bishop
+on the a3–f8 diagonal. After **1...Ke5** play **2.Ba3** directly.
+Every reply allows **3.Bb2**. In this game **3...Kc5** guards d5,
+so **4.Bd1** aims at f3. The central pair is in place on move seven.
+Only then does our king leave a1.
+
+<!-- kbbk bc5 -->
+
+`8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Bc5 | 1.7a Play Bc5 | Ke5 |
+| 2 | Ba3 | 1.6 Line up a bishop | Kd4 |
+| 3 | Bb2+ | 1.4 Take a long diagonal | Kc5 |
+| 4 | Bd1 | 1.6 Line up a bishop | Kb4 |
+| 5 | Bf3 | 1.4 Take a long diagonal | Kb3 |
+| 6 | Be5 | 1.3 Occupy the centre | Kc2 |
+| 7 | Bd5 | 1.3 Occupy the centre | Kc1 |
+| 8 | Ka2 | 2.1 Approach c5 or f5 | Kc2 |
+| 9 | Ka3 | 2.1 Approach c5 or f5 | Kd2 |
+| 10 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
+| 11 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
+| 12 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
+| 13 | Kb4 | 2.3 Step to g5 | Kc1 |
+| 14 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
+| 15 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
+| 16 | Kc4 | 3.1 Wait beside the pair | Kd1 |
+| 17 | Kc3 | 3.2 Take the lead | Ke2 |
+| 18 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
+| 19 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
+| 20 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
+| 21 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
+| 22 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
+| 23 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
+| 24 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
+| 25 | Kg3 | 4.5 Step alongside the pair | Kf1 |
+| 26 | Bd2 | 4.7(1) Move to e7 | Kg1 |
+| 27 | Be2 | 4.7(2) Move to d7 | Kh1 |
+| 28 | Kh3 | 4.7(3) Move to a6 | Kg1 |
+| 29 | Be3+ | 4.7(4) Check on d6 | Kh1 |
+| 30 | Bf3# | 4.7(5) Mate on c6 |  |
+
+[Annotated PGN](examples/kbbk/bc5.pgn)
+
+<!-- /kbbk bc5 -->
+
+### A longest game with an unresolved setup
+
+The light-squared bishop starts on f7 instead of b3. The picture in
+1.7a no longer matches. The current controller moves the king four
+times before **5.Bh5** aims at f3, then again on move eight. This
+score measures the draft's mating bound. It fails the bishop-only
+objective even though a bishop-only setup is possible.
 
 <!-- kbbk longest -->
 
-`8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1`
+`8/5B2/8/8/4k3/8/8/K5B1 w - - 0 1`
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
@@ -875,7 +940,7 @@ and **12.Be4** completes the pair.
 | 2 | Kc2 | 1.8 Approach the centre | Ke4 |
 | 3 | Kd2 | 1.8 Approach the centre | Ke5 |
 | 4 | Ke3 | 1.8 Approach the centre | Kd6 |
-| 5 | Bd1 | 1.6 Line up a bishop | Kc6 |
+| 5 | Bh5 | 1.6 Line up a bishop | Kc6 |
 | 6 | Bf3+ | 1.4 Take a long diagonal | Kd7 |
 | 7 | Bh2 | 1.6 Line up a bishop | Ke6 |
 | 8 | Kd3 | 1.9 Change squares beside the centre | Kf5 |
@@ -916,7 +981,7 @@ over White's permitted choices and over Black's legal replies. A separate
 [retrograde test](../../kbbk/tests/domain.rs) works backwards from checkmate
 with unrestricted legal play to check which starts are winning.
 
-See the [development measurement](../../decisions/kbbk-entry-squares-2026-12-22.md)
+See the [development measurement](../../decisions/kbbk-bishop-only-2026-12-22.md)
 for the scope, source identity and result, and the [running instructions](../../kbbk/README.md)
 to check a line or play a different defence.
 

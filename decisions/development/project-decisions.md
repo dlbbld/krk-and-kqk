@@ -16,6 +16,27 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## KBBK bishop-only setup, 2026-12-22
+
+Daniel clarified the objective after seeing the 32-move game beginning
+1.Kb1. Phase zero is a separate short finish to avoid stalemate and mate.
+During phase one White must use the bishops alone to establish the
+central pair. Our king stays where it started until the pair is in place.
+Black is free to make any legal reply.
+
+Test the method first. If it fails, determine whether *any* bishop-only
+strategy works and tell Daniel. Show the position, the conflict and the
+best available evidence. Distinguish inability to find a practical rule
+from proof that White cannot force the pair. Record early bishop mates
+separately. Never introduce a king move to close a gap without his explicit
+agreement. See the [standing instructions](../../AGENTS.md#kbbk-phase-one-must-use-bishops-only).
+
+Daniel approved [1.Bc5 before 1.8](../kbbk-bishop-only-2026-12-22.md)
+with Ka1, Bb3, Bg1 against Ke4, including rotations and reflections.
+The other rules still permit king moves under 1.2, 1.8 and 1.9,
+and a king can deliver mate under 1.1. The 32-move result leaves
+this [work open](../../TASKS.md#kbbk-bishop-only-setup).
+
 ## KBBK entry squares, 2026-12-22
 
 Daniel proposed securing a long diagonal before trying to occupy

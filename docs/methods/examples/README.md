@@ -58,9 +58,10 @@ refer to the board as seen by the player after turning or reflecting it.
 | Recognize phase zero with the bishop on e4 | [Daniel’s five-move finish](kbbk/save.pgn) |
 | Start with the bishop on c2 and check on b2 first | [3...Kb1, 6 moves](kbbk/c2-b1.pgn) |
 | Reverse the checks after Black’s other reply | [3...Ka1, 6 moves](kbbk/c2-a1.pgn) |
-| Use phase one when our king protects b2 from c3 | [1.Bc1, 24 moves](kbbk/defended.pgn) |
+| Unresolved phase-one king move with b2 defended | [1.Bc1, 24 moves](kbbk/defended.pgn) |
 | Check from the centre to avoid stalemate | [1.Be5+, 23 moves](kbbk/check.pgn) |
-| Make way for a bishop and finish from b6 | [Change squares, 27 moves](kbbk/switch.pgn) |
+| Unresolved phase-one king moves before the finish from b6 | [Change squares, 27 moves](kbbk/switch.pgn) |
 | The position that once took 50 moves | [Longest defence from that start, 26 moves](kbbk/direct.pgn) |
 | Take the long diagonals through b7 and f6 | [1.Ba6, 29 moves](kbbk/ba6.pgn) |
-| How long the procedure can take | [Longest defence, 32 moves](kbbk/longest.pgn) |
+| Keep the king on a1 until the pair is ready | [Daniel's 1.Bc5, 30 moves](kbbk/bc5.pgn) |
+| A longest defence with unresolved phase-one king moves | [32 moves](kbbk/longest.pgn) |

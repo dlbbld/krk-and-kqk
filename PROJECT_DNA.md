@@ -23,6 +23,8 @@ See the [editorial decision](decisions/development/project-decisions.md#reader-f
 
 ## Standing decisions
 
+- **KBBK phase one uses bishops only.** This [design requirement](decisions/development/project-decisions.md#kbbk-bishop-only-setup-2026-12-22) remains open in the controller. Phase zero avoids stalemate and mates separately. Keep our king fixed until the correct central pair is in place. Report every conflict and [check unrestricted bishop play](AGENTS.md#kbbk-phase-one-must-use-bishops-only) wherever the current rules fail. The mating guarantee alone cannot establish compliance.
+
 - Develop [KBBK Central Pair](docs/methods/kbbk-central-pair-method.md) separately from the three article methods. First check [phase zero](decisions/kbbk-phase-zero-2026-12-22.md) for the 96 compulsory departures. Otherwise use the [long-diagonal opening](decisions/kbbk-long-diagonals-2026-12-22.md) with the [three-step preference in rule 1.6](decisions/kbbk-entry-squares-2026-12-22.md), then the [cages and both corner finishes](decisions/kbbk-cages-2026-12-22.md). Keep its instructions, controller and checks in development. Daniel requires an explicit go-ahead before any KBBK method book work. [KBBK scope](decisions/development/project-decisions.md#two-bishops-against-a-lone-king-2026-12-21)
 
 - Present the methods in the order **KRK half-board, KRK quarter-board, KQK Knight Follow**, including in Related work, tables, figures and appendices. The bibliography follows the selected citation style. [Method order](decisions/development/project-decisions.md#order-of-the-methods-in-the-paper-2026-12-06)

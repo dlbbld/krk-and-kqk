@@ -8,7 +8,7 @@
 [FEN "1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "23"]
-[Source "e7f6535cfce25cd9"]
+[Source "3820228a9468c1f6"]
 
 1. Be5+
 { [%cal Ge5b8] [%rule 1.7] Check from the centre. Be4 would stalemate. Check from the other long diagonal. }

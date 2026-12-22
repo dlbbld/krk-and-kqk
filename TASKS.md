@@ -1,5 +1,18 @@
 # Remaining work
 
+## KBBK bishop-only setup
+
+- [ ] Find a human-playable way to reach the correct central pair with
+  bishops alone, leaving the king fixed throughout phase one. Phase zero
+  stays separate. The draft still allows king moves in 1.1, 1.2, 1.8 and
+  1.9. Daniel's **1.Bc5** now solves the position with Ka1, Bb3, Bg1
+  against Ke4. See the [remaining cases](decisions/kbbk-bishop-only-2026-12-22.md).
+  Check all choices and defences, keep early bishop mates separate,
+  and show Daniel any
+  positions where the goal cannot be forced. Obtain explicit agreement
+  before adopting any new playing rule or exception. Follow the
+  [bishop-only instructions](AGENTS.md#kbbk-phase-one-must-use-bishops-only).
+
 ## Article candidate
 
 - [ ] After cutting the checked release, verify that Logic in Computer Science (`cs.LO`) is selected as the primary category in the submission form, complete endorsement if requested, and inspect the submission preview. See the [submission steps](RELEASING.md#after-a-readiness-release-submit-the-paper-to-arxiv).

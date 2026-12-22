@@ -5,8 +5,10 @@ This branch develops [KRK King-Pursuit](docs/methods/krk-king-pursuit-method.md)
 It also develops [KBBK Central Pair](docs/methods/kbbk-central-pair-method.md)
 for a king and two bishops on opposite colours. Its [standalone program](kbbk/README.md)
 checks every winning White start and lets you try different defences.
-The [development run](decisions/kbbk-entry-squares-2026-12-22.md) found a
+The [development run](decisions/kbbk-bishop-only-2026-12-22.md) found a
 maximum of [32 White moves](docs/methods/examples/kbbk/longest.pgn).
+That result includes phase-one king moves. The current draft still
+fails the [bishop-only setup check](kbbk/README.md#check-the-bishop-only-objective).
 
 ## The three article methods
 

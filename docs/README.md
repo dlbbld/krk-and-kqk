@@ -23,5 +23,8 @@ centre. They confine the king to twelve squares, then six. If the king
 stays inside, only two squares remain after the next shift. Follow the
 [corner game](methods/examples/kbbk/corner.pgn) and the
 [escape towards h8](methods/examples/kbbk/h8.pgn), browse the
-[fourteen annotated games](methods/examples/README.md#kbbk-central-pair-development)
+[fifteen annotated games](methods/examples/README.md#kbbk-central-pair-development)
 or [play against the training engine](../kbbk/README.md#practise-in-a-chess-gui).
+In [Daniel's 1.Bc5 game](methods/examples/kbbk/bc5.pgn) the king stays
+on a1 until the pair is ready. The [bishop-only objective](../kbbk/README.md#check-the-bishop-only-objective)
+remains open for other starts.

@@ -1,0 +1,46 @@
+[Event "KBBK Central Pair development (bc5)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1"]
+[SetUp "1"]
+[WhiteMoveCount "30"]
+[Source "3820228a9468c1f6"]
+
+1. Bc5
+{ [%csl Gc5,Ga1] [%rule 1.7a] Play Bc5. Play the bishop from g1. Our king stays on a1. }
+1... Ke5 2. Ba3
+{ [%csl Rd5][%cal Ga3b2] [%rule 1.6] Line up a bishop. Black guards d5. Aim at b2, three king steps from e5. }
+2... Kd4 3. Bb2+
+{ [%cal Gb2h8] [%rule 1.4] Take a long diagonal. The first bishop takes the a1-h8 diagonal. }
+3... Kc5 4. Bd1
+{ [%csl Rd5][%cal Gd1f3] [%rule 1.6] Line up a bishop. Black still guards d5. The other bishop can enter on f3. }
+4... Kb4 5. Bf3
+{ [%cal Gb2e5,Gf3d5] [%rule 1.4] Take a long diagonal. Both bishops can reach the fifth rank. }
+5... Kb3 6. Be5 { [%rule 1.3] Occupy the centre. } 6... Kc2 7. Bd5
+{ [%csl Gd5,Ge5] [%rule 1.3] Occupy the centre. The pair is in place. The king can start its walk. }
+7... Kc1 8. Ka2 { [%rule 2.1] Approach c5 or f5. } 8... Kc2 9. Ka3
+{ [%rule 2.1] Approach c5 or f5. } 9... Kd2 10. Kb4
+{ [%rule 2.1] Approach c5 or f5. } 10... Kd3 11. Kc5
+{ [%rule 2.1] Approach c5 or f5. } 11... Kc2 12. Kc4
+{ [%rule 2.1] Approach c5 or f5. } 12... Kb1 13. Kb4
+{ [%rule 2.3] Step to g5. } 13... Kc1 14. Be4
+{ [%rule 2.5(1)] Cross with the first bishop. } 14... Kd1 15. Bd4
+{ [%rule 2.5(2)] Complete the central pair on rank five. } 15... Kd2 16. Kc4
+{ [%rule 3.1] Wait beside the pair. } 16... Kd1 17. Kc3
+{ [%rule 3.2] Take the lead. } 17... Ke2 18. Kc2
+{ [%rule 3.3] Step to the seventh rank. } 18... Ke1 19. Bf3
+{ [%rule 3.4(1)] Raise the first bishop. } 19... Kf1 20. Be3
+{ [%rule 3.4(2)] Complete the pair on rank six. } 20... Ke1 21. Kd3
+{ [%rule 4.3] Walk behind the bishops. } 21... Kf1 22. Ke4
+{ [%rule 4.3] Walk behind the bishops. } 22... Ke1 23. Kf4
+{ [%rule 4.3] Walk behind the bishops. } 23... Kf1 24. Kg4
+{ [%rule 4.4] Wait on the fifth rank. } 24... Ke1 25. Kg3
+{ [%rule 4.5] Step alongside the pair. } 25... Kf1 26. Bd2
+{ [%rule 4.7(1)] Move to e7. } 26... Kg1 27. Be2 { [%rule 4.7(2)] Move to d7. }
+27... Kh1 28. Kh3 { [%rule 4.7(3)] Move to a6. } 28... Kg1 29. Be3+
+{ [%rule 4.7(4)] Check on d6. } 29... Kh1 30. Bf3#
+{ [%rule 4.7(5)] Mate on c6. } 1-0
