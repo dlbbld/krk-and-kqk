@@ -62,4 +62,5 @@ refer to the board as seen by the player after turning or reflecting it.
 | Check from the centre to avoid stalemate | [1.Be5+, 23 moves](kbbk/check.pgn) |
 | Make way for a bishop and finish from b6 | [Change squares, 27 moves](kbbk/switch.pgn) |
 | The position that once took 50 moves | [Longest defence from that start, 26 moves](kbbk/direct.pgn) |
+| Take the long diagonals through b7 and f6 | [1.Ba6, 29 moves](kbbk/ba6.pgn) |
 | How long the procedure can take | [Longest defence, 32 moves](kbbk/longest.pgn) |

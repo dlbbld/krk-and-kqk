@@ -8,7 +8,7 @@
 [FEN "8/8/8/8/4B3/2K5/kB6/8 w - - 0 1"]
 [SetUp "1"]
 [WhiteMoveCount "24"]
-[Source "dccd411b5deb5b2e"]
+[Source "e7f6535cfce25cd9"]
 
 1. Bc1
 { [%csl Ra3][%cal Gc3b2] [%rule 1.5] Move the bishop next to Black. The king on c3 protects b2 but cannot protect a3. }

@@ -51,6 +51,7 @@ GAMES = [
     ('check', '1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1', 23),
     ('switch', 'B4Bk1/8/5K2/8/8/8/8/8 w - - 0 1', 27),
     ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1', 26),
+    ('ba6', '8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1', 29),
     ('longest', None, 32),
 ]
 
@@ -106,14 +107,23 @@ OPENINGS = {
     'direct': {
         1: ('Bc3', 'The bishop on h1 already controls its long diagonal.', 'Ga1h8 Ga8h1'),
     },
+    'ba6': {
+        1: ('Ba6', 'The entry square b7 is four king steps from e3. Every reply allows Bb7.',
+            'Ga6b7 Gb7d5'),
+        4: ('Kd3', 'Black guards c3, the direct entry for our other bishop.', 'Rd3c3'),
+        5: ('Bh4', 'Aim at f6, three king steps from d3. Every reply allows Bf6.', 'Gh4f6'),
+        7: ('Bf6', 'Both bishops can now reach the fifth rank.', 'Gb7d5 Gf6e5'),
+        11: ('Bd5', 'The central pair is ready. Our king can leave a1.', 'Gd5 Ge5'),
+    },
     'longest': {
-        1: ('Bc4', 'Aim at d5, two king steps from e3.', 'Gc4d5'),
-        3: ('Bf1', 'Black guards d5. Aim farther out at g2.', 'Rd5 Gf1g2'),
-        9: ('Ba2', 'Black occupies e4. Keep aiming at d5 even though Black guards it.',
-            'Re4 Ga2d5'),
-        11: ('Bh8', 'Save the bishop on c3 along its long diagonal.', 'Gh8d4'),
-        13: ('Bg8', 'Aim at d5 from the other side.', 'Gg8d5'),
-        17: ('Be5', 'The same cage as in the 28-move game, four moves later.', 'Gd5 Ge5'),
+        1: ('Kb1', 'Black guards both entry squares, d4 and d5.', 'Re4d4 Re4d5'),
+        9: ('Bd1', 'Aim at f3, three king steps from d6.', 'Gd1f3'),
+        13: ('Bh2', 'Aim at e5.', 'Gh2e5'),
+        15: ('Kd3', 'Black guards e5. Clear e3 for the route from g1 to d4.', 'Re5 Ge3 Bg1d4'),
+        17: ('Bg1', 'Now the bishop has a clear path to d4.', 'Gg1d4'),
+        19: ('Ba8', 'Save the bishop on f3 and keep control of e4.', 'Ga8e4'),
+        21: ('Bd4+', 'Our king protects the bishop on d4.', 'Gd3d4'),
+        23: ('Be4', 'The bishops now confine Black to the upper triangle.', 'Gd4 Ge4'),
     },
 }
 

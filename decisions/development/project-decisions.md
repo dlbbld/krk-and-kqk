@@ -16,6 +16,17 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## KBBK entry squares, 2026-12-22
+
+Daniel proposed securing a long diagonal before trying to occupy
+the centre. He approved the [change to rule 1.6](../kbbk-entry-squares-2026-12-22.md)
+after testing 1.Ba6 in the previous longest game. If neither bishop
+occupies a central square, prefer an entry at least three king steps
+from Black, favouring a central entry within that group. With a bishop
+already central or no such entry available, keep the earlier priorities.
+Rule 1.4 still takes a safe immediate entry before 1.6. The rest of
+phase one, phase zero and phases two to four stay as approved.
+
 ## KBBK phase zero, 2026-12-22
 
 Daniel supplied a five-move finish starting with Ba3 and approved

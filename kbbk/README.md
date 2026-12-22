@@ -1,7 +1,7 @@
 # KBBK Central Pair development controller
 
 Read the [playing instructions](../docs/methods/kbbk-central-pair-method.md)
-or replay the [thirteen annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
+or replay the [fourteen annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
 This crate has its own manifest, board, controller, executable, verification
 and tests. Run the commands below from the repository root. On Windows the
 executable ends in `.exe`.
@@ -59,12 +59,14 @@ the engine. Open a linked score to compare your play.
 | [Check from the centre](../docs/methods/examples/kbbk/check.pgn) | `1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1` |
 | [Phase zero in five moves](../docs/methods/examples/kbbk/save.pgn) | `8/8/8/8/K3B3/8/kB6/8 w - - 0 1` |
 | Phase zero in six moves after [3...Kb1](../docs/methods/examples/kbbk/c2-b1.pgn) or [3...Ka1](../docs/methods/examples/kbbk/c2-a1.pgn) | `8/8/8/8/K7/8/kBB5/8 w - - 0 1` |
-| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1` |
+| [Take the long diagonals through b7 and f6](../docs/methods/examples/kbbk/ba6.pgn) | `8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1` |
+| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1` |
 
 In the first exercise the demonstration reaches mate in 24 moves after
 15...Kc8. Try 15...Ke8 instead. After 18.Kg6 both [18...Kf8](../docs/methods/examples/kbbk/f8.pgn)
 and [18...Kh8](../docs/methods/examples/kbbk/h8.pgn) meet the same three
-bishop moves. Other defences can last up to 26 moves from that start.
+bishop moves. With **1.Bb2 Kf3 2.Ba6** the game can last 27 moves
+from that start.
 
 In the second exercise, try **1.Be5 Kf3 2.Bb3**. After **2...Ke4**,
 save the attacked bishop with **3.Bh8**. Whatever Black plays, the
@@ -99,11 +101,11 @@ kbbk/target/release/kbbk_daniel audit
 ```
 
 The two exhaustive tests are marked ignored in quick builds. The command
-above includes both. The [development record](../decisions/kbbk-phase-zero-2026-12-22.md)
+above includes both. The [development record](../decisions/kbbk-entry-squares-2026-12-22.md)
 gives the source snapshot and measured results.
 
 With Python 3.10 or later and python-chess installed, check the longest line,
-export a game from a chosen start or compare all thirteen example
+export a game from a chosen start or compare all fourteen example
 scores and rule labels with a fresh replay.
 
 ```sh
@@ -116,11 +118,11 @@ python -m unittest discover -s tests -p test_kbbk_validate.py
 
 After an instruction change, rebuild the release binary and run the tests
 and audit. Use `python tools/checks/kbbk_examples.py --write` to regenerate
-the thirteen PGNs and the marked score tables. Check the surrounding prose by
+the fourteen PGNs and the marked score tables. Check the surrounding prose by
 hand. The script rejects incomplete rule coverage. The optional engine
 check replays both colours. It follows the three phase-zero lines and
 Jerry's three demonstrations, then lets the engine choose the longest
-continuations in the other seven games.
+continuations in the other eight games.
 
 ## Implementation
 

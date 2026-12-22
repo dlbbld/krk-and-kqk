@@ -1,8 +1,8 @@
 # KBBK phase zero, 22 December 2026
 
-Daniel proposed [1.Ba3 and mate in five](../docs/methods/examples/kbbk/save.pgn)
+Daniel proposed [1.Ba3 and mate in five](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/docs/methods/examples/kbbk/save.pgn)
 from `8/8/8/8/K3B3/8/kB6/8 w - - 0 1`. He adopted the
-[short corner finish](../docs/methods/kbbk-central-pair-method.md#phase-zero-a-short-corner-finish)
+[short corner finish](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/docs/methods/kbbk-central-pair-method.md#phase-zero-a-short-corner-finish)
 for every winning start in which White must immediately leave a long
 diagonal. The [previous opening](kbbk-long-diagonals-2026-12-22.md)
 still applies to every other start. KBBK remains a development method.
@@ -21,21 +21,21 @@ From a4 the previous procedure took up to 26 moves, and from b4 up to 24.
 | c2 | 16 | 6 | 32 |
 
 With the bishop on c2 the immediate step towards a8 would occupy b3.
-Play Be4 first. After 3.Bd5+ Black can play [3...Kb1](../docs/methods/examples/kbbk/c2-b1.pgn)
-or [3...Ka1](../docs/methods/examples/kbbk/c2-a1.pgn). Both allow Kb3.
+Play Be4 first. After 3.Bd5+ Black can play [3...Kb1](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/docs/methods/examples/kbbk/c2-b1.pgn)
+or [3...Ka1](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/docs/methods/examples/kbbk/c2-a1.pgn). Both allow Kb3.
 The checks come in opposite orders. With our king on c3,
-[the bishop on b2 is defended](../docs/methods/examples/kbbk/defended.pgn)
+[the bishop on b2 is defended](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/docs/methods/examples/kbbk/defended.pgn)
 and Ba3 loses to Kxa3. Those positions keep rule 1.5.
 
 ## Checks
 
-The [domain test](../kbbk/tests/domain.rs) solves all legal positions
+The [domain test](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/kbbk/tests/domain.rs) solves all legal positions
 backwards from checkmate under unrestricted play. Among winning White
 starts it identifies positions where every winning move reduces the
 number of bishops on their long diagonals. This gives the 96 boards
 independently of the recognition rule. It checks that each starts
 with rule 0.1 and that the longest permitted continuation equals the
-shortest forced mate. The [controller tests](../kbbk/tests/controller.rs)
+shortest forced mate. The [controller tests](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/kbbk/tests/controller.rs)
 replay all 112 lines, including both checking orders, and verify the
 boundary with the 96 defended positions.
 
@@ -43,7 +43,7 @@ The controller recognises the picture from the current board. Black
 could only arrive on a2 from a1 or b1, where the bishop on b2 could
 already be captured. The domain test checks all possible predecessor
 squares. Thus the picture can arise only at the start of method play.
-The [graph audit](../kbbk/src/audit.rs) counts 96 entries under rule 0.1
+The [graph audit](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/kbbk/src/audit.rs) counts 96 entries under rule 0.1
 and 16 uses of 0.2. Different paths can reach the same board and
 continuation, so each of the two checking rules has 48 distinct states.
 
@@ -62,14 +62,14 @@ Each White move costs one. The mean weights all winning starts equally.
 | Sum of per-start maxima | 61,898,008 | 61,896,104 |
 
 The 96 finishes account for the entire reduction of 1,904 White moves.
-The [longest game](../docs/methods/examples/kbbk/longest.pgn) still
+The [longest game](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/docs/methods/examples/kbbk/longest.pgn) still
 ends with 32.Bf3#. The graph check covered 4,047,704 White moves,
 17,509,832 Black replies and 1,280 continuation states. It rejects
 illegal moves, possible bishop captures, stalemates, drawn traps, cycles
 and third occurrences, and requires checkmate at every terminal.
 
-The [example checker](../tools/checks/kbbk_examples.py) checks all 32
-rules and 44 move labels in [thirteen games](../docs/methods/examples/README.md#kbbk-central-pair-development).
+The [example checker](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/tools/checks/kbbk_examples.py) checks all 32
+rules and 44 move labels in [thirteen games](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/docs/methods/examples/README.md#kbbk-central-pair-development).
 The trainer replays both colours. Six lines specify the moves, three
 from Jerry's demonstration and three from phase zero. The remaining
 seven follow longest continuations.
@@ -105,5 +105,5 @@ kbbk/target/release/kbbk_daniel audit
 python tools/kbbk_validate.py
 ```
 
-Run the [example and trainer checks](../kbbk/README.md#verify-and-replay)
+Run the [example and trainer checks](https://github.com/dlbbld/krk-and-kqk/blob/02827c5c188c0dcccbfb34831ea0c5c19637bdf7/kbbk/README.md#verify-and-replay)
 from the checkout with the updated instructions and thirteen scores.

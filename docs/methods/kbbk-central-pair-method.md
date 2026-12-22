@@ -6,7 +6,7 @@
 colours against Black's lone king. White moves first. Start with a fresh
 halfmove clock and no previous occurrences of the position.
 
-The [development check](../../decisions/kbbk-phase-zero-2026-12-22.md) found a
+The [development check](../../decisions/kbbk-entry-squares-2026-12-22.md) found a
 maximum of **32 White moves** over all winning starts, all permitted
 White choices and every legal Black reply.
 
@@ -164,17 +164,21 @@ Play one move, then repeat this phase.
 - **1.6 Line up a bishop.** Move a bishop that is off its long diagonal
   so that it aims at an empty square on that diagonal. Try these
   entry squares in order.
-  1. **Aim at the centre.** Choose a central entry square at least
+  1. **If neither bishop is in the centre**, look for an entry square
+     at least three king steps from Black. Among these squares, prefer
+     one in the centre.
+  2. **Aim at the centre.** Choose a central entry square at least
      two king steps from Black. If our other bishop is already on its
      long diagonal and Black occupies a central square, we may also
      aim at the other central square on the missing diagonal, even
      though Black guards it.
-  2. **Aim farther out.** Choose an entry square at least three king
+  3. **Aim farther out.** Choose an entry square at least three king
      steps from Black.
 
-  Count the king steps to the **entry square**. Within the first group
-  that works, choose the **bishop's landing square** farthest from
-  Black by files plus ranks.
+  Count the king steps to the **entry square**. Stop at the first
+  group that works. After applying any preference for a central entry,
+  choose the **bishop's landing square** farthest from Black by files
+  plus ranks.
 - **1.7 Check from the centre.** With both bishops on their long
   diagonals, give a bishop check from a central square.
 - **1.8 Approach the centre.** Move our king closer to the eight squares.
@@ -296,9 +300,16 @@ From a6 play 4.6. From b6 play 4.7.
 
 ### How to find the entry square
 
-In the [long-diagonal game](examples/kbbk/diagonals.pgn) our king on a1
-cannot block the way to the centre. Play **1.Be5**. Against 1...Kd2,
-1...Ke2 or 1...Kf2, play **2.Be4** and then **3.Bd5**.
+**Neither bishop in the centre.** In the [Ba6 game](examples/kbbk/ba6.pgn)
+Black stands on e3. From c4 our bishop would aim at d5, but Black
+could guard it immediately with Kd4. From a6 the bishop aims at b7,
+four king steps from e3. After **1.Ba6** every reply allows **2.Bb7**.
+In general, the three steps keep Black from guarding the entry on
+the next turn. Still check whether the other bishop is safe.
+
+**One bishop in the centre.** In the [long-diagonal game](examples/kbbk/diagonals.pgn)
+our king on a1 cannot block the way to the centre. Play **1.Be5**.
+Against 1...Kd2, 1...Ke2 or 1...Kf2, play **2.Be4** and then **3.Bd5**.
 
 After **1...Kf3**, Black guards e4. Look at the other central square on
 a8–h1. **2.Bb3** aims at d5, two king steps from f3. Play **3.Bd5**
@@ -359,11 +370,13 @@ move **Bc5** leaves b8 open. Black returns there and the two checks finish.
 The move columns give the actual squares. The rule names use the board
 as we see it after turning or reflecting it. The first three games follow
 the three mating lines in Daniel's reconstruction of Jerry's example.
+From the same start, **1.Bb2 Kf3 2.Ba6** can lead to a longer game
+of 27 moves.
 In a viewer that supports PGN arrows and square marks, pause after
 4.Be4 and 12.Bd5 to see the twelve and the six. After 16.Bc6 in the
 first game, look for the two remaining squares and the king's goal, a6.
 The three phase-zero games show Daniel's five-move finish and both
-defences in the six-move finish. In the other seven games both sides
+defences in the six-move finish. In the other eight games both sides
 prolong play at every choice.
 
 ### Black stays on the left
@@ -793,55 +806,103 @@ game from this start takes **26 moves**.
 
 <!-- /kbbk direct -->
 
-### A longest game
+### Take the long diagonals through b7 and f6
 
-**1.Bc4** aims at d5. Black immediately guards it with **1...Kd4**,
-so **2.Bf1** aims farther out at g2. After **4...Ke4** our bishop
-on c3 already covers one long diagonal and Black occupies e4 on
-the other. This time **5.Ba2** can aim at d5 even though Black guards it.
+After **1.Ba6 Kd4 2.Bb7 Kd3** Black guards c3. Look along the other
+end of a1–h8. The square f6 is three king steps from d3. Play **3.Bh4**.
+Whatever Black plays, the bishop can enter on f6 next move. The pair
+reaches e5 and d5 on moves five and six in this game.
 
-Compare **9...Kc1** with **5...Kc1** in Daniel's game.
-All four pieces are on the same squares and the rest of the moves
-are identical.
+Compare **6...Kc1** here with **5...Kc1** in the
+[long-diagonal game](examples/kbbk/diagonals.pgn). The pieces are on
+the same squares and the rest of the moves are identical.
 
-<!-- kbbk longest -->
+<!-- kbbk ba6 -->
 
 `8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1`
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Bc4 | 1.6 Line up a bishop | Kd4 |
-| 2 | Bf1 | 1.6 Line up a bishop | Ke3 |
-| 3 | Bc3 | 1.4 Take a long diagonal | Kf3 |
-| 4 | Bc4 | 1.6 Line up a bishop | Ke4 |
-| 5 | Ba2 | 1.6 Line up a bishop | Kd3 |
-| 6 | Bh8 | 1.5 Move the bishop next to Black | Ke4 |
-| 7 | Bg8 | 1.6 Line up a bishop | Kd3 |
-| 8 | Bd5 | 1.4 Take a long diagonal | Kc2 |
-| 9 | Be5 | 1.3 Occupy the centre | Kc1 |
-| 10 | Ka2 | 2.1 Approach c5 or f5 | Kc2 |
-| 11 | Ka3 | 2.1 Approach c5 or f5 | Kd2 |
-| 12 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
-| 13 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
-| 14 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
-| 15 | Kb4 | 2.3 Step to g5 | Kc1 |
-| 16 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
-| 17 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
-| 18 | Kc4 | 3.1 Wait beside the pair | Kd1 |
-| 19 | Kc3 | 3.2 Take the lead | Ke2 |
-| 20 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
-| 21 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
-| 22 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
-| 23 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
-| 24 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
-| 25 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
-| 26 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
-| 27 | Kg3 | 4.5 Step alongside the pair | Kf1 |
-| 28 | Bd2 | 4.7(1) Move to e7 | Kg1 |
-| 29 | Be2 | 4.7(2) Move to d7 | Kh1 |
-| 30 | Kh3 | 4.7(3) Move to a6 | Kg1 |
-| 31 | Be3+ | 4.7(4) Check on d6 | Kh1 |
-| 32 | Bf3# | 4.7(5) Mate on c6 |  |
+| 1 | Ba6 | 1.6 Line up a bishop | Kd4 |
+| 2 | Bb7 | 1.4 Take a long diagonal | Kd3 |
+| 3 | Bh4 | 1.6 Line up a bishop | Kc2 |
+| 4 | Bf6 | 1.4 Take a long diagonal | Kc1 |
+| 5 | Be5 | 1.3 Occupy the centre | Kd1 |
+| 6 | Bd5 | 1.3 Occupy the centre | Kc1 |
+| 7 | Ka2 | 2.1 Approach c5 or f5 | Kc2 |
+| 8 | Ka3 | 2.1 Approach c5 or f5 | Kd2 |
+| 9 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
+| 10 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
+| 11 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
+| 12 | Kb4 | 2.3 Step to g5 | Kc1 |
+| 13 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
+| 14 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
+| 15 | Kc4 | 3.1 Wait beside the pair | Kd1 |
+| 16 | Kc3 | 3.2 Take the lead | Ke2 |
+| 17 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
+| 18 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
+| 19 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
+| 20 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
+| 21 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
+| 22 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
+| 23 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
+| 24 | Kg3 | 4.5 Step alongside the pair | Kf1 |
+| 25 | Bd2 | 4.7(1) Move to e7 | Kg1 |
+| 26 | Be2 | 4.7(2) Move to d7 | Kh1 |
+| 27 | Kh3 | 4.7(3) Move to a6 | Kg1 |
+| 28 | Be3+ | 4.7(4) Check on d6 | Kh1 |
+| 29 | Bf3# | 4.7(5) Mate on c6 |  |
+
+[Annotated PGN](examples/kbbk/ba6.pgn)
+
+<!-- /kbbk ba6 -->
+
+### A longest game
+
+Black guards d5 and d4 from e4. Neither bishop can take its long
+diagonal safely, so our king approaches. After **4...Kd6**, **5.Bd1**
+aims at f3. Later **9...Kf4** attacks the bishop on f3. Save it with
+**10.Ba8**. After **10...Ke5** the other bishop can enter on d4,
+and **12.Be4** completes the pair.
+
+<!-- kbbk longest -->
+
+`8/8/8/8/4k3/1B6/8/K5B1 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Kb1 | 1.8 Approach the centre | Ke5 |
+| 2 | Kc2 | 1.8 Approach the centre | Ke4 |
+| 3 | Kd2 | 1.8 Approach the centre | Ke5 |
+| 4 | Ke3 | 1.8 Approach the centre | Kd6 |
+| 5 | Bd1 | 1.6 Line up a bishop | Kc6 |
+| 6 | Bf3+ | 1.4 Take a long diagonal | Kd7 |
+| 7 | Bh2 | 1.6 Line up a bishop | Ke6 |
+| 8 | Kd3 | 1.9 Change squares beside the centre | Kf5 |
+| 9 | Bg1 | 1.6 Line up a bishop | Kf4 |
+| 10 | Ba8 | 1.5 Move the bishop next to Black | Ke5 |
+| 11 | Bd4+ | 1.4 Take a long diagonal | Kd6 |
+| 12 | Be4 | 1.3 Occupy the centre | Ke6 |
+| 13 | Kc4 | 2.1 Approach c5 or f5 | Kd6 |
+| 14 | Kb5 | 2.1 Approach c5 or f5 | Ke6 |
+| 15 | Kc5 | 2.1 Approach c5 or f5 | Kd7 |
+| 16 | Bd5 | 2.5(1) Cross with the first bishop | Kc7 |
+| 17 | Be5+ | 2.5(2) Complete the central pair on rank five | Kd7 |
+| 18 | Kb5 | 3.1 Wait beside the pair | Kd8 |
+| 19 | Kc6 | 3.2 Take the lead | Ke7 |
+| 20 | Kc7 | 3.3 Step to the seventh rank | Ke8 |
+| 21 | Bf6 | 3.4(1) Raise the first bishop | Kf8 |
+| 22 | Be6 | 3.4(2) Complete the pair on rank six | Ke8 |
+| 23 | Kd6 | 4.3 Walk behind the bishops | Kf8 |
+| 24 | Ke5 | 4.3 Walk behind the bishops | Ke8 |
+| 25 | Kf5 | 4.3 Walk behind the bishops | Kf8 |
+| 26 | Kg5 | 4.4 Wait on the fifth rank | Ke8 |
+| 27 | Kg6 | 4.5 Step alongside the pair | Kf8 |
+| 28 | Bd7 | 4.7(1) Move to e7 | Kg8 |
+| 29 | Be7 | 4.7(2) Move to d7 | Kh8 |
+| 30 | Kh6 | 4.7(3) Move to a6 | Kg8 |
+| 31 | Be6+ | 4.7(4) Check on d6 | Kh8 |
+| 32 | Bf6# | 4.7(5) Mate on c6 |  |
 
 [Annotated PGN](examples/kbbk/longest.pgn)
 
@@ -855,7 +916,7 @@ over White's permitted choices and over Black's legal replies. A separate
 [retrograde test](../../kbbk/tests/domain.rs) works backwards from checkmate
 with unrestricted legal play to check which starts are winning.
 
-See the [development measurement](../../decisions/kbbk-phase-zero-2026-12-22.md)
+See the [development measurement](../../decisions/kbbk-entry-squares-2026-12-22.md)
 for the scope, source identity and result, and the [running instructions](../../kbbk/README.md)
 to check a line or play a different defence.
 
