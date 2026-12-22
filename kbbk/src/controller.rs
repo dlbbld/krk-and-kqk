@@ -17,6 +17,12 @@ macro_rules! rules {
 }
 
 rules! {
+    Ba3 => "0.1", "Play Ba3";
+    ClearB3 => "0.2", "Clear b3 with Be4";
+    Northwest => "0.3", "Step towards a8";
+    Kb3 => "0.4", "Play Kb3";
+    FirstCheck => "0.5", "Give the first check";
+    SecondCheck => "0.6", "Give the second check";
     Mate => "1.1", "Mate at once";
     Clear => "1.2", "Clear a long diagonal";
     Place => "1.3", "Occupy the centre";
@@ -301,6 +307,7 @@ fn select(p: Position, cage: Option<Frame>) -> Vec<Choice> {
 enum Task {
     #[default]
     Setup,
+    Corner(CornerStep),
     Twelve,
     Six,
     Raise,
@@ -308,6 +315,14 @@ enum Task {
     Across,
     Left,
     End,
+}
+
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
+enum CornerStep {
+    Bishop(u8),
+    King,
+    Check,
+    Mate,
 }
 
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
@@ -362,10 +377,94 @@ impl State {
     }
 }
 
+/// Orient the threatened bishop on b2 and Black on a2. In this picture
+/// Black could only have arrived from a1 or b1, both of which offered
+/// ...Kxb2. No safe setup move can lead here, so only a start can match.
+fn phase_zero(p: Position) -> Option<Choice> {
+    let origin = (if p.bk % 8 >= 4 { 7 } else { 0 }) | (if p.bk / 8 >= 4 { 56 } else { 0 });
+    let view = Frame {
+        origin,
+        transpose: p.bk ^ origin == square(b"b1"),
+    };
+    if view.local(p.bk) != square(b"a2")
+        || ![square(b"a4"), square(b"b4")].contains(&view.local(p.wk))
+    {
+        return None;
+    }
+    let b2 = bit(view.actual(square(b"b2")));
+    if p.bishops() & b2 == 0 {
+        return None;
+    }
+    let other = view.local((p.bishops() & !b2).trailing_zeros() as u8);
+    if ![b"c2", b"d3", b"e4", b"f5", b"g6", b"h7"]
+        .map(square)
+        .contains(&other)
+    {
+        return None;
+    }
+    let state = State {
+        view,
+        ..State::default()
+    };
+    let next = State {
+        task: Task::Corner(CornerStep::Bishop(other)),
+        ..state
+    };
+    Some(state.play(p, Ba3, B(square(b"a3")), next, 0))
+}
+
+fn finish_corner(p: Position, state: State, step: CornerStep) -> Choice {
+    use Task::Corner;
+    match step {
+        CornerStep::Bishop(from) => {
+            // From c2 the diagonal step would occupy b3, our king's square.
+            let (rule, to, then) = if from == square(b"c2") {
+                (ClearB3, square(b"e4"), CornerStep::Bishop(square(b"e4")))
+            } else {
+                (Northwest, from + 7, CornerStep::King)
+            };
+            state.play(
+                p,
+                rule,
+                B(to),
+                State {
+                    task: Corner(then),
+                    ..state
+                },
+                0,
+            )
+        }
+        CornerStep::King => state.king(p, Kb3, square(b"b3"), Corner(CornerStep::Check)),
+        CornerStep::Check | CornerStep::Mate => {
+            // The two replies to Bd5+ in the c2 line reverse the checks.
+            let (rule, task) = if step == CornerStep::Check {
+                (FirstCheck, Corner(CornerStep::Mate))
+            } else {
+                (SecondCheck, Task::End)
+            };
+            let mut checks = p.white_moves().filter(|q| q.check());
+            let after = checks.next().expect("phase zero requires a check");
+            assert!(checks.next().is_none(), "ambiguous phase-zero check");
+            Choice {
+                after,
+                rule,
+                next: State { task, ..state },
+                step: 0,
+            }
+        }
+    }
+}
+
 /// Return all permitted White choices. Carry the state across the Black
 /// reply. Starting over in the middle of a line would lose its board view.
 pub fn choices(p: Position, mut state: State) -> Vec<Choice> {
+    if let Task::Corner(step) = state.task {
+        return vec![finish_corner(p, state, step)];
+    }
     if state.task == Task::Setup {
+        if let Some(first) = phase_zero(p) {
+            return vec![first];
+        }
         if !in_cage(p) {
             return select(p, None);
         }
@@ -478,6 +577,6 @@ fn finish(p: Position, mut state: State) -> Choice {
                 seq(OffsetMate, FROM_B, End)
             }
         }
-        End | Setup => unreachable!("unexpected continuation {state:?}"),
+        End | Setup | Corner(_) => unreachable!("unexpected continuation {state:?}"),
     }
 }

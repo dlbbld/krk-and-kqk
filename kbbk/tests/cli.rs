@@ -173,6 +173,63 @@ fn central_check_label_and_forced_reply() {
 }
 
 #[test]
+fn phase_zero_line_returns_both_bishops_to_their_squares() {
+    const CORNER: &str = "8/8/8/8/K3B3/8/kB6/8 w - - 0 1";
+    assert!(run(&["play", CORNER, "b2c1"], false).contains("White"));
+    let line = run(&["line", CORNER], true);
+    let rows: Vec<_> = line
+        .lines()
+        .skip(1)
+        .map(|row| row.split_once('\t').unwrap().1)
+        .collect();
+    assert_eq!(
+        rows,
+        [
+            "b2a3\t0.1\tPlay Ba3",
+            "a2a1\t-\t-",
+            "e4d5\t0.3\tStep towards a8",
+            "a1b1\t-\t-",
+            "a4b3\t0.4\tPlay Kb3",
+            "b1a1\t-\t-",
+            "a3b2\t0.5\tGive the first check",
+            "a1b1\t-\t-",
+            "d5e4\t0.6\tGive the second check",
+        ]
+    );
+}
+
+#[test]
+fn phase_zero_play_keeps_both_replies_after_clearing_b3() {
+    const C2: &str = "8/8/8/8/K7/8/kBB5/8 w - - 0 1";
+    let mut prefix = vec!["play", C2, "b2a3", "a2a1"];
+    assert!(
+        run(&prefix, true)
+            .trim_end()
+            .ends_with("\tc2e4\t0.2\tClear b3 with Be4")
+    );
+    prefix.extend(["c2e4", "a1a2", "e4d5"]);
+    let replies = run(&prefix, true);
+    let moves: Vec<_> = replies
+        .lines()
+        .skip(1)
+        .map(|r| r.split('\t').nth(1).unwrap())
+        .collect();
+    assert_eq!(moves, ["a2a1", "a2b1"]);
+    for (reply, king, first, last) in [
+        ("a2a1", "a1b1", "d5e4", "a3b2"),
+        ("a2b1", "b1a1", "a3b2", "d5e4"),
+    ] {
+        let mut args = prefix.clone();
+        args.extend([reply, "a4b3", king]);
+        assert!(run(&args, true).contains(&format!("\t{first}\t0.5\t")));
+        args.extend([first, if king == "a1b1" { "b1a1" } else { "a1b1" }]);
+        assert!(run(&args, true).contains(&format!(" w - - 10 6\t{last}\t0.6\t")));
+        args.push(last);
+        assert_eq!(run(&args, true).trim(), HEADER);
+    }
+}
+
+#[test]
 fn play_keeps_the_bishop_order_after_each_black_reply() {
     const PAIR: &str = "8/4k3/8/8/3BBK2/8/8/8 w - - 0 1";
     // The same central pair shifts left or crosses on d5 and e5.

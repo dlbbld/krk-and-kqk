@@ -33,6 +33,124 @@ fn check(board: &str, rule: Rule, expected: &str) {
     assert_eq!(pairs.join(" "), expected, "{board}");
 }
 
+fn corner_position(view: impl Fn(&str) -> u8, king: &str, bishop: &str) -> Position {
+    let (a, b) = (view("b2"), view(bishop));
+    let (dark, light) = if (a % 8 + a / 8) % 2 == 0 {
+        (a, b)
+    } else {
+        (b, a)
+    };
+    let p = Position {
+        wk: view(king),
+        dark,
+        light,
+        bk: view("a2"),
+    };
+    assert!(p.valid(Turn::White) && !p.drawn());
+    p
+}
+
+fn phase_zero_line(
+    mut p: Position,
+    view: impl Fn(&str) -> u8,
+    other: &str,
+    step: &str,
+    reverse: bool,
+) {
+    let mut line = vec![(Rule::Ba3, "a3", "a1")];
+    let home = if other == "c2" {
+        line.push((Rule::ClearB3, "e4", "a2"));
+        "e4"
+    } else {
+        other
+    };
+    // After 3.Bd5+ in the c2 case Black can choose the checking order.
+    let (first, last, after_shift, after_king) = if reverse {
+        (home, "b2", "a1", "b1")
+    } else {
+        ("b2", home, "b1", "a1")
+    };
+    line.extend([
+        (Rule::Northwest, step, after_shift),
+        (Rule::Kb3, "b3", after_king),
+        (Rule::FirstCheck, first, after_shift),
+        (Rule::SecondCheck, last, ""),
+    ]);
+    let mut state = State::default();
+    for (rule, to, reply) in line {
+        let [c] = choices(p, state)[..] else {
+            panic!("expected only {rule:?} at {}", p.fen(Turn::White))
+        };
+        assert_eq!(c.rule, rule);
+        assert_eq!(moved(p, c.after).1, view(to));
+        assert_eq!(c.after.wk != p.wk, rule == Rule::Kb3);
+        assert!(p.white_moves().any(|q| q == c.after));
+        assert!(!c.after.can_capture() && !c.after.stalemate());
+        let two_replies = other == "c2" && rule == Rule::Northwest;
+        let checking = matches!(rule, Rule::FirstCheck | Rule::SecondCheck);
+        assert_eq!(c.after.check(), two_replies || checking);
+        if checking {
+            let checks: Vec<_> = p
+                .white_moves()
+                .filter(|q| q.wk == p.wk && q.check())
+                .collect();
+            assert_eq!(checks, [c.after]);
+        }
+        assert_eq!(c.after.mate(), rule == Rule::SecondCheck);
+        if !reply.is_empty() {
+            assert_eq!(
+                c.after.black_moves().count(),
+                if two_replies { 2 } else { 1 }
+            );
+            p = c.after.black_moves().find(|q| q.bk == view(reply)).unwrap();
+            state = c.next;
+        }
+    }
+}
+
+#[test]
+fn phase_zero_checks_both_orders_in_all_eight_views() {
+    let mut starts = HashSet::new();
+    let mut paths = 0;
+    for transpose in [false, true] {
+        for origin in [0, 7, 56, 63] {
+            let view = |s: &str| {
+                let s = square(s);
+                origin ^ if transpose { s % 8 * 8 + s / 8 } else { s }
+            };
+            for king in ["a4", "b4"] {
+                for (other, step) in [
+                    ("c2", "d5"),
+                    ("d3", "c4"),
+                    ("e4", "d5"),
+                    ("f5", "e6"),
+                    ("g6", "f7"),
+                    ("h7", "g8"),
+                ] {
+                    let p = corner_position(view, king, other);
+                    assert!(starts.insert(p));
+                    phase_zero_line(p, view, other, step, false);
+                    paths += 1;
+                    if other == "c2" {
+                        phase_zero_line(p, view, other, step, true);
+                        paths += 1;
+                    }
+                }
+            }
+            // With Kc3, b2 is protected and Ba3 would hang. Keep rule 1.5.
+            for other in "c2 d3 e4 f5 g6 h7 h1 g2 f3 c6 b7 a8".split_whitespace() {
+                let p = corner_position(view, "c3", other);
+                let [c] = choices(p, State::default())[..] else {
+                    panic!("expected Bc1")
+                };
+                assert_eq!(c.rule, Rule::Save);
+                assert_eq!(moved(p, c.after), (view("b2"), view("c1")));
+            }
+        }
+    }
+    assert_eq!((starts.len(), paths), (96, 112));
+}
+
 #[test]
 fn setup_priorities_and_ties() {
     // Mate comes first. A king on a corner need not clear its diagonal.
@@ -71,8 +189,8 @@ fn central_check_avoids_stalemate_and_changes_the_target_pair() {
 
 #[test]
 fn blocked_or_attacked_bishops_and_alternate_entry_squares() {
-    // Black attacks b2. Ba1 hangs and every slide towards h8 stalemates.
-    check("8/8/8/8/K3B3/8/kB6/8", Rule::Save, "b2c1");
+    // Ba3 takes priority in Daniel's original position.
+    check("8/8/8/8/K3B3/8/kB6/8", Rule::Ba3, "b2a3");
     // Our own king blocks Ba1, so step off the diagonal first.
     check("8/8/8/8/8/8/1K6/B2k3B", Rule::Clear, "b2b3");
     // Be3 would aim at d4, occupied by our king. Bh2 aims at e5.
@@ -350,9 +468,15 @@ fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_898_008));
-    assert_eq!((r.white_edges, r.black_edges), (4_047_400, 17_509_560));
-    assert_eq!(r.finish_states, 976);
+    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_896_104));
+    assert_eq!((r.white_edges, r.black_edges), (4_047_704, 17_509_832));
+    assert_eq!(r.finish_states, 1_280);
+    // Different starts can reach the same continuation before the checks.
+    assert_eq!(
+        &r.by_rule[Rule::Ba3 as usize..=Rule::SecondCheck as usize],
+        &[96, 16, 96, 96, 48, 48]
+    );
+    assert_eq!(r.by_rule[Rule::Save as usize], 52_976);
     assert_eq!(r.by_rule[Rule::CentralCheck as usize], 176);
     assert!(r.by_rule.iter().all(|&n| n > 0));
     assert_eq!(r.by_rule.iter().sum::<usize>(), r.white_edges);

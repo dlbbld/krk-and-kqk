@@ -55,6 +55,57 @@ fn black_bishops_reflect_ranks_and_infinite_search_waits_for_stop() {
 }
 
 #[test]
+fn phase_zero_uses_the_start_and_played_moves_to_find_mate_in_five() {
+    let start = "position fen 8/8/8/8/K3B3/8/kB6/8 w - - 0 1";
+    let mirrored = "position fen 8/Kb6/8/k3b3/8/8/8/8 b - - 0 1";
+    // After Ba3 Ka1 the history calls for Bd5. A bare FEN of the same
+    // board starts a fresh game. With Kc3 defending b2 we start in phase one.
+    let output = session(&format!(
+        "{start}\ngo\n\
+         {start} moves b2a3 a2a1\ngo\n\
+         position fen 8/8/8/8/K3B3/B7/8/k7 w - - 2 2\ngo\n\
+         {mirrored}\ngo\n\
+         {mirrored} moves b7a6 a7a8\ngo\n\
+         position fen 8/8/8/8/4B3/2K5/kB6/8 w - - 0 1\ngo"
+    ));
+    assert_eq!(
+        answers(&output),
+        ["b2a3", "e4d5", "a3d6", "b7a6", "e5d4", "b2c1"]
+    );
+    for score in ["5 pv b2a3", "4 pv e4d5", "5 pv b7a6", "4 pv e5d4"] {
+        assert!(
+            output.contains(&format!("info score mate {score}")),
+            "{output}"
+        );
+    }
+    assert!(!output.contains("Off-method move."));
+}
+
+#[test]
+fn phase_zero_frees_b3_and_reverses_the_two_checks_after_ka1() {
+    let start = "position fen 8/8/8/8/K7/8/kBB5/8 w - - 0 1";
+    let after_check = format!("{start} moves b2a3 a2a1 c2e4 a1a2 e4d5");
+    let kb1 = format!("{after_check} a2b1 a4b3 b1a1");
+    let ka1 = format!("{after_check} a2a1 a4b3 a1b1");
+    let output = session(&format!(
+        "{start}\ngo\n{start} moves b2a3 a2a1\ngo\n\
+         {after_check}\ngo searchmoves a2b1\ngo searchmoves a2a1\n\
+         {kb1}\ngo\n{kb1} a3b2 a1b1\ngo\n\
+         {ka1}\ngo\n{ka1} d5e4 b1a1\ngo"
+    ));
+    assert_eq!(
+        answers(&output),
+        [
+            "b2a3", "c2e4", "a2b1", "a2a1", "a3b2", "d5e4", "d5e4", "a3b2"
+        ]
+    );
+    assert!(output.contains("info score mate 6 pv b2a3"));
+    assert!(output.contains("info score mate 1 pv d5e4"));
+    assert!(output.contains("info score mate 1 pv a3b2"));
+    assert!(!output.contains("Off-method move."));
+}
+
+#[test]
 fn both_colours_finish_the_shift_only_with_the_played_history() {
     // After Kf6 Kd7 Bc5 Kd8, finish the shift with Bd5 (rule 2.4).
     // A bare FEN of the same board starts again by clearing a long diagonal.

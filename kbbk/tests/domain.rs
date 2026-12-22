@@ -1,4 +1,4 @@
-//! Domain audit, independent of the playing method. Run the full test with
+//! Solve the domain independently, then compare phase zero with optimal play.
 //! cargo test --release --manifest-path kbbk/Cargo.toml --test domain -- --ignored
 
 use kbbk::position::{NPOS, Position, Turn, bit, king_attacks};
@@ -165,11 +165,24 @@ fn audit_white(p: Position, mut remaining: [u64; 3], black: &[u8], distance: u8)
     }
 }
 
+// Count a departure only if every winning first move reduces the number of
+// bishops on the two long diagonals. This uses no corner pattern or rule.
+fn must_leave(p: Position, black: &[u8]) -> bool {
+    let aligned =
+        |q: Position| u8::from(q.dark % 8 == q.dark / 8) + u8::from(q.light % 8 + q.light / 8 == 7);
+    let before = aligned(p);
+    before != 0
+        && p.white_moves()
+            .all(|q| black[q.index()] == DRAW || aligned(q) < before)
+}
+
 #[test]
 #[ignore = "exhaustive KBBK retrograde and legal move audit, run in release mode"]
 fn every_legal_position_and_every_successor() {
     let (white, black) = solve();
     let around = neighbours();
+    let mut method = kbbk::audit::Audit::default();
+    let mut departures = [0; 7];
     let mut starts = 0;
     let mut draws = 0;
     let mut traps = 0;
@@ -208,6 +221,20 @@ fn every_legal_position_and_every_successor() {
                 draws += 1;
             } else {
                 longest = longest.max(white[i]);
+                if must_leave(p, &black) {
+                    // A safe move cannot leave Black on a neighbouring square
+                    // from which this picture can arise on the next turn.
+                    for source in 0..64 {
+                        let prev = Position { bk: source, ..p };
+                        if prev.valid(Turn::Black) && prev.black_moves().any(|q| q == p) {
+                            assert!(prev.can_capture());
+                        }
+                    }
+                    let line = method.line(p);
+                    assert_eq!(line[0].0.rule, kbbk::controller::Rule::Ba3);
+                    assert_eq!(line.len(), usize::from(white[i]));
+                    departures[line.len()] += 1;
+                }
             }
         }
     }
@@ -215,4 +242,5 @@ fn every_legal_position_and_every_successor() {
     assert_eq!(draws, 520);
     assert_eq!(traps, 48);
     assert_eq!(longest, 19);
+    assert_eq!(departures, [0, 0, 0, 0, 0, 80, 16]);
 }
