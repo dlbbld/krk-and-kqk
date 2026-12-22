@@ -1,6 +1,6 @@
 # KBBK Central Pair with cages, 22 December 2026
 
-Daniel adopted the [cage procedure](../docs/methods/kbbk-central-pair-method.md)
+Daniel adopted the [cage procedure](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/docs/methods/kbbk-central-pair-method.md)
 after trying a separate version. Its plan comes from Jerry's ChessNetwork
 video [Checkmate with Two Bishops](https://youtu.be/uimbIq9h_7A). The video
 illustrates one starting position. The project supplies explicit choices
@@ -30,11 +30,11 @@ Crossing with **10.Bd5+** followed by **11.Be5** keeps the enclosure.
 Daniel approved the crossing, the setup priorities, the king waits,
 the order of the bishops and the corresponding finish from b6.
 
-The [corner game](../docs/methods/examples/kbbk/corner.pgn) ends on move
-24. The two escapes, [18...Kf8](../docs/methods/examples/kbbk/f8.pgn)
-and [18...Kh8](../docs/methods/examples/kbbk/h8.pgn), both end on move 21.
+The [corner game](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/docs/methods/examples/kbbk/corner.pgn) ends on move
+24. The two escapes, [18...Kf8](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/docs/methods/examples/kbbk/f8.pgn)
+and [18...Kh8](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/docs/methods/examples/kbbk/h8.pgn), both end on move 21.
 The longest permitted game from their starting position lasts 26 moves.
-From the [position that once took 50 moves](../docs/methods/examples/kbbk/direct.pgn)
+From the [position that once took 50 moves](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/docs/methods/examples/kbbk/direct.pgn)
 the new maximum is 27.
 
 ## Measurement
@@ -53,14 +53,14 @@ The mean gives each winning start the same weight.
 | Mean of per-start maxima | 25.318155 | 24.709712 |
 | Sum of per-start maxima | 63,386,736 | 61,863,432 |
 
-The [longest game](../docs/methods/examples/kbbk/longest.pgn) starts at
+The [longest game](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/docs/methods/examples/kbbk/longest.pgn) starts at
 `8/8/8/8/8/4k3/2B4B/K7 w - - 0 1`. The bound belongs to the complete
 procedure. Individual examples can be shorter, and the comparison of
 maxima does not imply an improvement at every starting position.
 
-The [domain test](../kbbk/tests/domain.rs) checks successor generation
+The [domain test](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/kbbk/tests/domain.rs) checks successor generation
 and independently works back from mate with unrestricted choices.
-The [graph check](../kbbk/src/audit.rs) examined 3,258,152 allowed White
+The [graph check](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/kbbk/src/audit.rs) examined 3,258,152 allowed White
 moves and 14,069,736 legal Black replies, counting edges from distinct
 states. It checks the existence and legality of moves, rejects captures,
 stalemate, corner traps and cycles, and requires every terminal to be mate.
@@ -75,11 +75,11 @@ that part. A twice-visited White board there must itself start a fixed
 continuation on a fresh start, so it could not also occur earlier. Together
 these checks exclude a third occurrence for either side.
 
-The [controller tests](../kbbk/tests/controller.rs) include all 654 legal
+The [controller tests](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/kbbk/tests/controller.rs) include all 654 legal
 placements of the kings in the twelve-square picture and all four
-orientations. The [command tests](../kbbk/tests/cli.rs) also reject the
+orientations. The [command tests](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/kbbk/tests/cli.rs) also reject the
 two wrong bishop orders and the stalemate shown in the supplied game.
-The [example checker](../tools/checks/kbbk_examples.py) verifies eight
+The [example checker](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/tools/checks/kbbk_examples.py) verifies eight
 games covering 26 rules and 38 move labels. It plays each through the
 trainer with both colours, specifying the demonstration moves for the
 three supplied lines and checking maximum lengths for the other five.
@@ -113,5 +113,5 @@ kbbk/target/release/kbbk_daniel audit
 python tools/kbbk_validate.py
 ```
 
-Run the [example and trainer checks](../kbbk/README.md#verify-and-replay)
+Run the [example and trainer checks](https://github.com/dlbbld/krk-and-kqk/blob/bf928265643a64046dea3d885ffc5fd8fc5f1db5/kbbk/README.md#verify-and-replay)
 from the checkout with the updated instructions and eight scores.

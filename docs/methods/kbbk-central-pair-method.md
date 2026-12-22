@@ -6,14 +6,16 @@
 colours against Black's lone king. White moves first. Start with a fresh
 halfmove clock and no previous occurrences of the position.
 
-The [development check](../../decisions/kbbk-cages-2026-12-22.md) found a
-maximum of **33 White moves** over all winning starts, all permitted
+The [development check](../../decisions/kbbk-long-diagonals-2026-12-22.md) found a
+maximum of **32 White moves** over all winning starts, all permitted
 White choices and every legal Black reply.
 
 ## Plan of play
 
-**Control the centre, occupy it, then bring up the king.** The two bishops
-enclose Black in one of four triangles. The king helps them advance twice.
+**Take the long diagonals, occupy the centre, then bring up the king.**
+Each bishop has two central squares on its long diagonal. If Black
+denies one, look for a route to the other. The central pair encloses
+Black in one of four triangles. The king helps the bishops advance twice.
 Remember the sizes of the cages, **12 → 6 → 2**.
 
 - If Black runs past our king towards the other corner, follow and mate.
@@ -36,9 +38,10 @@ away more squares. Black still moves only one step at a time.
 
 ## Definitions
 
-**Long diagonals.** The diagonals a1–h8 and a8–h1. Each bishop can reach
-only the one of its own colour. The diagonals divide the remaining
-squares into four triangles, one opening towards each edge.
+**Long diagonals.** The dark-squared bishop uses a1–h8, through d4 and
+e5. The light-squared bishop uses a8–h1, through d5 and e4. The diagonals
+divide the remaining squares into four triangles, one opening towards
+each edge.
 
 **Centre.** The four squares d4, e4, d5, e5. The eight squares beside
 the centre are c4, c5, d3, d6, e3, e6, f4, f5. Each shares a side with it.
@@ -49,9 +52,9 @@ the centre are c4, c5, d3, d6, e3, e6, f4, f5. Each shares a side with it.
 steps. Ignore other pieces when measuring. **Next to** means one king
 step away.
 
-**Clear line.** No piece stands strictly between the bishop and the
-specified square. A piece on the square itself does not interrupt
-the line to it.
+**Entry square.** A bishop outside its long diagonal can aim at one
+square on it at a time. In rule 1.6 the entry square must be empty,
+with no piece between it and the bishop after our move.
 
 **Board picture.** Turn or reflect the board in your mind to see the
 pieces in the places described. Up means towards rank 8, right means
@@ -100,32 +103,44 @@ If Black stands on a long diagonal, there are no targets this turn.
 - After rule 1.1, all king moves in this phase must land off both long
   diagonals. Prefer the destination closest to the eight squares beside
   the centre.
-- In 1.3–1.6 compare both bishops together. After any preference in the
-  rule, choose the destination farthest from Black's king.
+- Compare both bishops together. In 1.3 and 1.4 any qualifying move
+  will do. In 1.5 and 1.6 apply the preference in the rule first,
+  then choose the bishop destination farthest from Black by files
+  plus ranks.
 
 Play one move, then repeat this phase.
 
 - **1.1 Mate at once.** Play any mate in one.
-- **1.2 Clear a long diagonal.** If our king is on a long diagonal, step off.
+- **1.2 Clear a long diagonal.** If our king is on a long diagonal,
+  step off it unless our king is in a corner.
 - **1.3 Occupy the centre.** If both bishops are on their long diagonals,
   put one on its target.
 - **1.4 Take a long diagonal.** Bring a bishop onto its long diagonal
-  from outside it. Prefer check.
+  from outside it.
 - **1.5 Move the bishop next to Black.** Move a bishop that stands on
-  its long diagonal next to Black's king, even if defended. Prefer a move
-  that both keeps it on that diagonal and puts it at least three king
-  steps from Black.
+  its long diagonal next to Black's king, even if defended. Keep it
+  on that diagonal if possible. Otherwise let it leave.
 - **1.6 Line up a bishop.** Move a bishop that is off its long diagonal
-  so that it has a clear line to a square on that diagonal which our
-  king guards or which is at least three king steps from Black.
-- **1.7 Wait off the diagonals.** If both bishops are on their long
-  diagonals, make a king move.
+  so that it aims at an empty square on that diagonal. Try these
+  entry squares in order.
+  1. **Aim at the centre.** Choose a central entry square at least
+     two king steps from Black. If our other bishop is already on its
+     long diagonal and Black occupies a central square, we may also
+     aim at the other central square on the missing diagonal, even
+     though Black guards it.
+  2. **Aim farther out.** Choose an entry square at least three king
+     steps from Black.
+
+  Count the king steps to the **entry square**. Within the first group
+  that works, choose the **bishop's landing square** farthest from
+  Black by files plus ranks.
+- **1.7 Check from the centre.** With both bishops on their long
+  diagonals, give a bishop check from a central square.
 - **1.8 Approach the centre.** Move our king closer to the eight squares.
 - **1.9 Change squares beside the centre.** From one of the eight, move
   our king to the other square on the same side, for example c4 to c5.
-- **1.10 Find another route.** Move a bishop that is off its long diagonal.
-  Prefer a move giving a clear line to that diagonal. Then choose the
-  destination closest to the central four, comparing both bishops.
+- **1.10 Find another route.** Move a bishop that is off its long
+  diagonal as close as possible to the central four. Compare both bishops.
 
 ### Phase two. Shrink twelve squares to six
 
@@ -238,6 +253,33 @@ From a6 play 4.6. From b6 play 4.7.
 
 ## Explanations
 
+### How to find the entry square
+
+In the [long-diagonal game](examples/kbbk/diagonals.pgn) our king on a1
+cannot block the way to the centre. Play **1.Be5**. Against 1...Kd2,
+1...Ke2 or 1...Kf2, play **2.Be4** and then **3.Bd5**.
+
+After **1...Kf3**, Black guards e4. Look at the other central square on
+a8–h1. **2.Bb3** aims at d5, two king steps from f3. Play **3.Bd5**
+unless Black answers **2...Ke4**. In that case retreat with **3.Bh8**.
+The bishop on h8 covers d4 and e5, and the bishop on b3 covers d5.
+Black must leave e4 and can no longer guard d5. Play **4.Bd5**. After
+Black replies, play **Be5** if Black is below the centre or **Bd4** if
+Black is on the right.
+
+**When Black occupies the centre**, rule 1.6 can let us aim at a
+guarded square. Compare these two reflected positions with our king
+on a1 and the dark-squared bishop on h8.
+
+| Light-squared bishop | Black king | A check loses the bishop | Line up | Enter after any reply |
+| --- | --- | --- | --- | --- |
+| a4 | d5 | Bc6+ Kxc6 | Bc2 | Be4 |
+| d1 | e4 | Bf3+ Kxf3 | Bb3 | Bd5 |
+
+In each case Black occupies one of the central squares on a8–h1 and
+guards the other. Aim at the empty one. Moving back and forth between
+a4 and d1 would let Black shuttle between d5 and e4.
+
 ### Why the order matters
 
 **Control before occupation.** In the [video position](examples/kbbk/corner.pgn)
@@ -279,7 +321,7 @@ the three mating lines in Daniel's reconstruction of Jerry's example.
 In a viewer that supports PGN arrows and square marks, pause after
 4.Be4 and 12.Bd5 to see the twelve and the six. After 16.Bc6 in the
 first game, look for the two remaining squares and the king's goal, a6.
-In the other five games both sides prolong play at every choice.
+In the other seven games both sides prolong play at every choice.
 
 ### Black stays on the left
 
@@ -400,7 +442,7 @@ giving check. Black still has to go to g8.
 
 ### Mate before setting up
 
-Our king is on a long diagonal, but **1.Bc5#** ends the game at once.
+The bishop on d1 covers a4. **1.Bc5#** ends the game at once.
 
 <!-- kbbk mate -->
 
@@ -414,78 +456,183 @@ Our king is on a long diagonal, but **1.Bc5#** ends the game at once.
 
 <!-- /kbbk mate -->
 
-### Wait twice
+### Daniel's position. Aim at the other central square
 
-Both bishops are already on long diagonals. **1.Be4** would stalemate,
-so play **1.Ke7** first. Later, after **15...Kb8**, insert **16.Ka5**.
-Now **17.Ka6** will leave Black on b8 for the four-move finish.
+After **1.Be5** any reply on rank 2 allows **2.Be4** and **3.Bd5**.
+In the game **1...Kf3** guards e4. Watch how **2.Bb3** and **3.Bh8**
+make d5 available instead. After **4.Bd5** the reply decides the other
+bishop's square. Here **4...Kc2** calls for **5.Be5**. The king on a1 waits
+until the pair is in place.
 
-<!-- kbbk wait -->
+<!-- kbbk diagonals -->
+
+`8/8/8/8/8/4k3/2B4B/K7 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Be5 | 1.4 Take a long diagonal | Kf3 |
+| 2 | Bb3 | 1.6 Line up a bishop | Ke4 |
+| 3 | Bh8 | 1.5 Move the bishop next to Black | Kd3 |
+| 4 | Bd5 | 1.4 Take a long diagonal | Kc2 |
+| 5 | Be5 | 1.3 Occupy the centre | Kc1 |
+| 6 | Ka2 | 2.1 Approach c5 or f5 | Kc2 |
+| 7 | Ka3 | 2.1 Approach c5 or f5 | Kd2 |
+| 8 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
+| 9 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
+| 10 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
+| 11 | Kb4 | 2.3 Step to g5 | Kc1 |
+| 12 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
+| 13 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
+| 14 | Kc4 | 3.1 Wait beside the pair | Kd1 |
+| 15 | Kc3 | 3.2 Take the lead | Ke2 |
+| 16 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
+| 17 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
+| 18 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
+| 19 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
+| 20 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
+| 21 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
+| 22 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
+| 23 | Kg3 | 4.5 Step alongside the pair | Kf1 |
+| 24 | Bd2 | 4.7(1) Move to e7 | Kg1 |
+| 25 | Be2 | 4.7(2) Move to d7 | Kh1 |
+| 26 | Kh3 | 4.7(3) Move to a6 | Kg1 |
+| 27 | Be3+ | 4.7(4) Check on d6 | Kh1 |
+| 28 | Bf3# | 4.7(5) Mate on c6 |  |
+
+[Annotated PGN](examples/kbbk/diagonals.pgn)
+
+<!-- /kbbk diagonals -->
+
+### Leave the long diagonal to save the bishop
+
+Black threatens the bishop on b2. **1.Ba1** loses it to **1...Kxa1**.
+Every move from b2 towards h8 would stalemate. Both **Bc1** and **Ba3**
+save the bishop. Rule 1.5 chooses **1.Bc1**, farther from Black.
+After **2.Bf4 Ka2**, the immediate **3.Be5** would also stalemate.
+**3.Bh2** keeps e5 in sight until the bishop can return with check.
+
+<!-- kbbk save -->
+
+`8/8/8/8/K3B3/8/kB6/8 w - - 0 1`
+
+| Move | White | Rule | Black |
+| --- | --- | --- | --- |
+| 1 | Bc1 | 1.5 Move the bishop next to Black | Ka1 |
+| 2 | Bf4 | 1.6 Line up a bishop | Ka2 |
+| 3 | Bh2 | 1.6 Line up a bishop | Kb2 |
+| 4 | Be5+ | 1.4 Take a long diagonal | Kc1 |
+| 5 | Bd5 | 1.3 Occupy the centre | Kc2 |
+| 6 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
+| 7 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
+| 8 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
+| 9 | Kb4 | 2.3 Step to g5 | Kc1 |
+| 10 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
+| 11 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
+| 12 | Kc4 | 3.1 Wait beside the pair | Kd1 |
+| 13 | Kc3 | 3.2 Take the lead | Ke2 |
+| 14 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
+| 15 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
+| 16 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
+| 17 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
+| 18 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
+| 19 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
+| 20 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
+| 21 | Kg3 | 4.5 Step alongside the pair | Kf1 |
+| 22 | Bd2 | 4.7(1) Move to e7 | Kg1 |
+| 23 | Be2 | 4.7(2) Move to d7 | Kh1 |
+| 24 | Kh3 | 4.7(3) Move to a6 | Kg1 |
+| 25 | Be3+ | 4.7(4) Check on d6 | Kh1 |
+| 26 | Bf3# | 4.7(5) Mate on c6 |  |
+
+[Annotated PGN](examples/kbbk/save.pgn)
+
+<!-- /kbbk save -->
+
+### Check from the centre to avoid stalemate
+
+Both bishops are on their long diagonals. **1.Be4** would stalemate,
+so use rule 1.7. The other bishop gives check with **1.Be5+**.
+After **1...Ka7** the targets change to e4 and e5. Now **2.Be4**
+completes the pair.
+
+<!-- kbbk check -->
 
 `1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1`
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Ke7 | 1.7 Wait off the diagonals | Kc7 |
-| 2 | Be4 | 1.3 Occupy the centre | Kb8 |
-| 3 | Kf6 | 2.1 Approach c5 or f5 | Kc7 |
-| 4 | Kf5 | 2.1 Approach c5 or f5 | Kd6 |
-| 5 | Kf6 | 2.2 Step to f6 | Kc7 |
-| 6 | Bc5 | 2.4(1) Move to c5 | Kc8 |
-| 7 | Bd5 | 2.4(2) Move to d5 | Kd7 |
-| 8 | Ke5 | 3.1 Wait beside the pair | Kc8 |
-| 9 | Ke6 | 3.2 Take the lead | Kc7 |
-| 10 | Ke7 | 3.3 Step to the seventh rank | Kc8 |
-| 11 | Bb6 | 3.4(1) Raise the first bishop | Kb8 |
-| 12 | Bc6 | 3.4(2) Complete the pair on rank six | Kc8 |
-| 13 | Kd6 | 4.3 Walk behind the bishops | Kb8 |
-| 14 | Kc5 | 4.3 Walk behind the bishops | Kc8 |
-| 15 | Kb5 | 4.3 Walk behind the bishops | Kb8 |
-| 16 | Ka5 | 4.4 Wait on the fifth rank | Kc8 |
-| 17 | Ka6 | 4.5 Step alongside the pair | Kb8 |
-| 18 | Bd7 | 4.6(1) Cover c8 from d7 | Ka8 |
-| 19 | Bc5 | 4.6(2) Wait on c5 | Kb8 |
-| 20 | Bd6+ | 4.6(3) Check on d6 | Ka8 |
-| 21 | Bc6# | 4.6(4) Mate on c6 |  |
+| 1 | Be5+ | 1.7 Check from the centre | Ka7 |
+| 2 | Be4 | 1.3 Occupy the centre | Kb6 |
+| 3 | Kd7 | 2.1 Approach c5 or f5 | Kc5 |
+| 4 | Ke6 | 2.1 Approach c5 or f5 | Kb6 |
+| 5 | Kd6 | 2.1 Approach c5 or f5 | Ka7 |
+| 6 | Kd7 | 2.3 Step to g5 | Ka6 |
+| 7 | Bd4 | 2.5(1) Cross with the first bishop | Ka5 |
+| 8 | Bd5 | 2.5(2) Complete the central pair on rank five | Kb5 |
+| 9 | Kd6 | 3.1 Wait beside the pair | Ka4 |
+| 10 | Kc6 | 3.2 Take the lead | Kb4 |
+| 11 | Kb6 | 3.3 Step to the seventh rank | Ka4 |
+| 12 | Bc3 | 3.4(1) Raise the first bishop | Ka3 |
+| 13 | Bc4 | 3.4(2) Complete the pair on rank six | Ka4 |
+| 14 | Kc5 | 4.3 Walk behind the bishops | Ka3 |
+| 15 | Kd4 | 4.3 Walk behind the bishops | Ka4 |
+| 16 | Kd3 | 4.3 Walk behind the bishops | Ka3 |
+| 17 | Kd2 | 4.4 Wait on the fifth rank | Ka4 |
+| 18 | Kc2 | 4.5 Step alongside the pair | Ka3 |
+| 19 | Bb5 | 4.7(1) Move to e7 | Ka2 |
+| 20 | Bb4 | 4.7(2) Move to d7 | Ka1 |
+| 21 | Kc1 | 4.7(3) Move to a6 | Ka2 |
+| 22 | Bc4+ | 4.7(4) Check on d6 | Ka1 |
+| 23 | Bc3# | 4.7(5) Mate on c6 |  |
 
-[Annotated PGN](examples/kbbk/wait.pgn)
+[Annotated PGN](examples/kbbk/check.pgn)
 
-<!-- /kbbk wait -->
+<!-- /kbbk check -->
 
-### Make way for the bishop and finish from b6
+### Make way for a bishop and finish from b6
 
-Our king blocks the path from h7 to e4. **1.Kf4** clears it.
-After **6.Bd5** the bishops stand on d5 and e5. They will go to
-c6 and d6, so our king walks to b6. Watch how **17.Be7** and
-**18.Bd7** give our king time for **19.Ka6**.
+**1.Ke7** clears the long diagonal and protects the bishop on f8.
+After **2.Kd6 Kg8**, Black guards g7. The bishop tries another route
+with **3.Be7**. After **3...Kg7**, the move **4.Ke6** lets our king
+protect the bishop when it enters on f6.
+
+With Black on h7, **7.Bd5** puts the bishops on the d-file.
+Black changes triangles with **7...Kg8**, so play **8.Be4** before
+walking the king. The last five moves show the finish from b6.
 
 <!-- kbbk switch -->
 
-`5k2/7B/8/5K2/3B4/8/8/8 w - - 0 1`
+`B4Bk1/8/5K2/8/8/8/8/8 w - - 0 1`
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Kf4 | 1.9 Change squares beside the centre | Ke7 |
-| 2 | Be4 | 1.4 Take a long diagonal | Ke6 |
-| 3 | Kg5 | 2.1 Approach c5 or f5 | Kd6 |
-| 4 | Kf5 | 2.1 Approach c5 or f5 | Ke7 |
-| 5 | Be5 | 2.5(1) Cross with the first bishop | Kd7 |
-| 6 | Bd5 | 2.5(2) Complete the central pair on rank five | Ke7 |
-| 7 | Kg5 | 3.1 Wait beside the pair | Kd8 |
-| 8 | Kf6 | 3.2 Take the lead | Kd7 |
-| 9 | Kf7 | 3.3 Step to the seventh rank | Kd8 |
-| 10 | Bc6 | 3.4(1) Raise the first bishop | Kc8 |
-| 11 | Bd6 | 3.4(2) Complete the pair on rank six | Kd8 |
-| 12 | Ke6 | 4.3 Walk behind the bishops | Kc8 |
-| 13 | Kd5 | 4.3 Walk behind the bishops | Kd8 |
-| 14 | Kc5 | 4.3 Walk behind the bishops | Kc8 |
-| 15 | Kb5 | 4.4 Wait on the fifth rank | Kd8 |
-| 16 | Kb6 | 4.5 Step alongside the pair | Kc8 |
-| 17 | Be7 | 4.7(1) Move to e7 | Kb8 |
-| 18 | Bd7 | 4.7(2) Move to d7 | Ka8 |
-| 19 | Ka6 | 4.7(3) Move to a6 | Kb8 |
-| 20 | Bd6+ | 4.7(4) Check on d6 | Ka8 |
-| 21 | Bc6# | 4.7(5) Mate on c6 |  |
+| 1 | Ke7 | 1.2 Clear a long diagonal | Kh7 |
+| 2 | Kd6 | 1.8 Approach the centre | Kg8 |
+| 3 | Be7 | 1.10 Find another route | Kg7 |
+| 4 | Ke6 | 1.9 Change squares beside the centre | Kg6 |
+| 5 | Bf6 | 1.4 Take a long diagonal | Kh6 |
+| 6 | Bd4 | 1.3 Occupy the centre | Kh7 |
+| 7 | Bd5 | 1.3 Occupy the centre | Kg8 |
+| 8 | Be4 | 1.3 Occupy the centre | Kf8 |
+| 9 | Kf5 | 2.1 Approach c5 or f5 | Kg8 |
+| 10 | Kg5 | 2.3 Step to g5 | Kf7 |
+| 11 | Bd5+ | 2.5(1) Cross with the first bishop | Ke8 |
+| 12 | Be5 | 2.5(2) Complete the central pair on rank five | Ke7 |
+| 13 | Kf5 | 3.1 Wait beside the pair | Kd8 |
+| 14 | Kf6 | 3.2 Take the lead | Kd7 |
+| 15 | Kf7 | 3.3 Step to the seventh rank | Kd8 |
+| 16 | Bc6 | 3.4(1) Raise the first bishop | Kc8 |
+| 17 | Bd6 | 3.4(2) Complete the pair on rank six | Kd8 |
+| 18 | Ke6 | 4.3 Walk behind the bishops | Kc8 |
+| 19 | Kd5 | 4.3 Walk behind the bishops | Kd8 |
+| 20 | Kc5 | 4.3 Walk behind the bishops | Kc8 |
+| 21 | Kb5 | 4.4 Wait on the fifth rank | Kd8 |
+| 22 | Kb6 | 4.5 Step alongside the pair | Kc8 |
+| 23 | Be7 | 4.7(1) Move to e7 | Kb8 |
+| 24 | Bd7 | 4.7(2) Move to d7 | Ka8 |
+| 25 | Ka6 | 4.7(3) Move to a6 | Kb8 |
+| 26 | Bd6+ | 4.7(4) Check on d6 | Ka8 |
+| 27 | Bc6# | 4.7(5) Mate on c6 |  |
 
 [Annotated PGN](examples/kbbk/switch.pgn)
 
@@ -493,10 +640,10 @@ c6 and d6, so our king walks to b6. Watch how **17.Be7** and
 
 ### The position that once took 50 moves
 
-From this start the longest game now takes **27 moves**. After
-**5...Kc2**, turn the board halfway round. The bishops are on d4 and
-e4 in our picture. The finish from b6 starts with **23.Bd2**, which
-is Be7 in that picture.
+The bishop on h1 already controls its long diagonal. **1.Bc3** takes
+the other one. After **3...Kc1**, turn the board halfway round.
+Our bishops appear on d4 and e4, with Black above them. The longest
+game from this start takes **26 moves**.
 
 <!-- kbbk direct -->
 
@@ -504,33 +651,32 @@ is Be7 in that picture.
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Ka2 | 1.2 Clear a long diagonal | Kc2 |
-| 2 | Bh4 | 1.6 Line up a bishop | Kc1 |
-| 3 | Bf6 | 1.4 Take a long diagonal | Kd1 |
-| 4 | Be5 | 1.3 Occupy the centre | Kc1 |
-| 5 | Bd5 | 1.3 Occupy the centre | Kc2 |
-| 6 | Ka3 | 2.1 Approach c5 or f5 | Kd2 |
-| 7 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
-| 8 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
-| 9 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
-| 10 | Kb4 | 2.3 Step to g5 | Kc1 |
-| 11 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
-| 12 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
-| 13 | Kc4 | 3.1 Wait beside the pair | Kd1 |
-| 14 | Kc3 | 3.2 Take the lead | Ke2 |
-| 15 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
-| 16 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
-| 17 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
-| 18 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
-| 19 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
-| 20 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
-| 21 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
-| 22 | Kg3 | 4.5 Step alongside the pair | Kf1 |
-| 23 | Bd2 | 4.7(1) Move to e7 | Kg1 |
-| 24 | Be2 | 4.7(2) Move to d7 | Kh1 |
-| 25 | Kh3 | 4.7(3) Move to a6 | Kg1 |
-| 26 | Be3+ | 4.7(4) Check on d6 | Kh1 |
-| 27 | Bf3# | 4.7(5) Mate on c6 |  |
+| 1 | Bc3 | 1.4 Take a long diagonal | Kd1 |
+| 2 | Be5 | 1.3 Occupy the centre | Kc2 |
+| 3 | Bd5 | 1.3 Occupy the centre | Kc1 |
+| 4 | Ka2 | 2.1 Approach c5 or f5 | Kc2 |
+| 5 | Ka3 | 2.1 Approach c5 or f5 | Kd2 |
+| 6 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
+| 7 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
+| 8 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
+| 9 | Kb4 | 2.3 Step to g5 | Kc1 |
+| 10 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
+| 11 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
+| 12 | Kc4 | 3.1 Wait beside the pair | Kd1 |
+| 13 | Kc3 | 3.2 Take the lead | Ke2 |
+| 14 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
+| 15 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
+| 16 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
+| 17 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
+| 18 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
+| 19 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
+| 20 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
+| 21 | Kg3 | 4.5 Step alongside the pair | Kf1 |
+| 22 | Bd2 | 4.7(1) Move to e7 | Kg1 |
+| 23 | Be2 | 4.7(2) Move to d7 | Kh1 |
+| 24 | Kh3 | 4.7(3) Move to a6 | Kg1 |
+| 25 | Be3+ | 4.7(4) Check on d6 | Kh1 |
+| 26 | Bf3# | 4.7(5) Mate on c6 |  |
 
 [Annotated PGN](examples/kbbk/direct.pgn)
 
@@ -538,50 +684,53 @@ is Be7 in that picture.
 
 ### A longest game
 
-The first twelve moves show seven different setup rules. Twice the
-bishops need another route, **4.Bd6** and **8.Bb5**. After **12...Kf4**,
-turn the board so that the h-file is at the top and h8 is on the left.
-The final **33.Bf6#** is mate on c6 in that picture.
+**1.Bc4** aims at d5. Black immediately guards it with **1...Kd4**,
+so **2.Bf1** aims farther out at g2. After **4...Ke4** our bishop
+on c3 already covers one long diagonal and Black occupies e4 on
+the other. This time **5.Ba2** can aim at d5 even though Black guards it.
+
+Compare **9...Kc1** with **5...Kc1** in Daniel's game.
+All four pieces are on the same squares and the rest of the moves
+are identical.
 
 <!-- kbbk longest -->
 
-`8/8/8/8/8/4k3/2B4B/K7 w - - 0 1`
+`8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1`
 
 | Move | White | Rule | Black |
 | --- | --- | --- | --- |
-| 1 | Ka2 | 1.2 Clear a long diagonal | Kd4 |
-| 2 | Kb3 | 1.8 Approach the centre | Kd5 |
-| 3 | Kb4 | 1.8 Approach the centre | Kd4 |
-| 4 | Bd6 | 1.10 Find another route | Ke3 |
-| 5 | Be5 | 1.4 Take a long diagonal | Kf3 |
-| 6 | Ba4 | 1.6 Line up a bishop | Ke4 |
-| 7 | Ba1 | 1.5 Move the bishop next to Black | Kd5 |
-| 8 | Bb5 | 1.10 Find another route | Kd6 |
-| 9 | Bf1 | 1.6 Line up a bishop | Kd5 |
-| 10 | Bg2+ | 1.4 Take a long diagonal | Ke6 |
-| 11 | Bd4 | 1.3 Occupy the centre | Kf5 |
-| 12 | Bd5 | 1.3 Occupy the centre | Kf4 |
-| 13 | Kc3 | 2.1 Approach c5 or f5 | Kg3 |
-| 14 | Kd3 | 2.1 Approach c5 or f5 | Kh3 |
-| 15 | Ke3 | 2.1 Approach c5 or f5 | Kh2 |
-| 16 | Ke2 | 2.3 Step to g5 | Kg3 |
-| 17 | Be5+ | 2.5(1) Cross with the first bishop | Kh3 |
-| 18 | Be4 | 2.5(2) Complete the central pair on rank five | Kg4 |
-| 19 | Ke3 | 3.1 Wait beside the pair | Kh4 |
-| 20 | Kf3 | 3.2 Take the lead | Kg5 |
-| 21 | Kg3 | 3.3 Step to the seventh rank | Kh5 |
-| 22 | Bf6 | 3.4(1) Raise the first bishop | Kh6 |
-| 23 | Bf5 | 3.4(2) Complete the pair on rank six | Kh5 |
-| 24 | Kf4 | 4.3 Walk behind the bishops | Kh6 |
-| 25 | Ke5 | 4.3 Walk behind the bishops | Kh5 |
-| 26 | Ke6 | 4.3 Walk behind the bishops | Kh6 |
-| 27 | Ke7 | 4.4 Wait on the fifth rank | Kh5 |
-| 28 | Kf7 | 4.5 Step alongside the pair | Kh6 |
-| 29 | Bg4 | 4.7(1) Move to e7 | Kh7 |
-| 30 | Bg5 | 4.7(2) Move to d7 | Kh8 |
-| 31 | Kf8 | 4.7(3) Move to a6 | Kh7 |
-| 32 | Bf5+ | 4.7(4) Check on d6 | Kh8 |
-| 33 | Bf6# | 4.7(5) Mate on c6 |  |
+| 1 | Bc4 | 1.6 Line up a bishop | Kd4 |
+| 2 | Bf1 | 1.6 Line up a bishop | Ke3 |
+| 3 | Bc3 | 1.4 Take a long diagonal | Kf3 |
+| 4 | Bc4 | 1.6 Line up a bishop | Ke4 |
+| 5 | Ba2 | 1.6 Line up a bishop | Kd3 |
+| 6 | Bh8 | 1.5 Move the bishop next to Black | Ke4 |
+| 7 | Bg8 | 1.6 Line up a bishop | Kd3 |
+| 8 | Bd5 | 1.4 Take a long diagonal | Kc2 |
+| 9 | Be5 | 1.3 Occupy the centre | Kc1 |
+| 10 | Ka2 | 2.1 Approach c5 or f5 | Kc2 |
+| 11 | Ka3 | 2.1 Approach c5 or f5 | Kd2 |
+| 12 | Kb4 | 2.1 Approach c5 or f5 | Kd3 |
+| 13 | Kc5 | 2.1 Approach c5 or f5 | Kc2 |
+| 14 | Kc4 | 2.1 Approach c5 or f5 | Kb1 |
+| 15 | Kb4 | 2.3 Step to g5 | Kc1 |
+| 16 | Be4 | 2.5(1) Cross with the first bishop | Kd1 |
+| 17 | Bd4 | 2.5(2) Complete the central pair on rank five | Kd2 |
+| 18 | Kc4 | 3.1 Wait beside the pair | Kd1 |
+| 19 | Kc3 | 3.2 Take the lead | Ke2 |
+| 20 | Kc2 | 3.3 Step to the seventh rank | Ke1 |
+| 21 | Bf3 | 3.4(1) Raise the first bishop | Kf1 |
+| 22 | Be3 | 3.4(2) Complete the pair on rank six | Ke1 |
+| 23 | Kd3 | 4.3 Walk behind the bishops | Kf1 |
+| 24 | Ke4 | 4.3 Walk behind the bishops | Ke1 |
+| 25 | Kf4 | 4.3 Walk behind the bishops | Kf1 |
+| 26 | Kg4 | 4.4 Wait on the fifth rank | Ke1 |
+| 27 | Kg3 | 4.5 Step alongside the pair | Kf1 |
+| 28 | Bd2 | 4.7(1) Move to e7 | Kg1 |
+| 29 | Be2 | 4.7(2) Move to d7 | Kh1 |
+| 30 | Kh3 | 4.7(3) Move to a6 | Kg1 |
+| 31 | Be3+ | 4.7(4) Check on d6 | Kh1 |
+| 32 | Bf3# | 4.7(5) Mate on c6 |  |
 
 [Annotated PGN](examples/kbbk/longest.pgn)
 
@@ -595,7 +744,7 @@ over White's permitted choices and over Black's legal replies. A separate
 [retrograde test](../../kbbk/tests/domain.rs) works backwards from checkmate
 with unrestricted legal play to check which starts are winning.
 
-See the [development measurement](../../decisions/kbbk-cages-2026-12-22.md)
+See the [development measurement](../../decisions/kbbk-long-diagonals-2026-12-22.md)
 for the scope, source identity and result, and the [running instructions](../../kbbk/README.md)
 to check a line or play a different defence.
 

@@ -1,7 +1,7 @@
 # KBBK Central Pair development controller
 
 Read the [playing instructions](../docs/methods/kbbk-central-pair-method.md)
-or replay the [eight annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
+or replay the [ten annotated games](../docs/methods/examples/README.md#kbbk-central-pair-development).
 This crate has its own manifest, board, controller, executable, verification
 and tests. Run the commands below from the repository root. On Windows the
 executable ends in `.exe`.
@@ -17,9 +17,9 @@ kbbk/target/release/kbbk_daniel play "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1" f1g2 e4e
 kbbk/target/release/kbbk_daniel line "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1"
 ```
 
-In Jerry's example the first move is Bg2+. After ...Ke5 play Bb2+ to
-control all four central squares. Give `play` the original
-FEN and the moves so far in UCI notation.
+The first position allows **1.Bb2** and **1.Bg2+**. Jerry plays **1.Bg2+**.
+After **1...Ke5**, play **2.Bb2+** to control all four central squares.
+Give `play` the original FEN and the moves so far in UCI notation.
 This preserves the board picture and unfinished manoeuvres. Using `choose`
 on a new starting position begins the procedure again.
 
@@ -55,13 +55,18 @@ the engine. Open a linked score to compare your play.
 | Exercise | Starting FEN |
 | --- | --- |
 | [Jerry's corner game](../docs/methods/examples/kbbk/corner.pgn) | `8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1` |
-| [Two waiting moves](../docs/methods/examples/kbbk/wait.pgn) | `1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1` |
-| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/8/4k3/2B4B/K7 w - - 0 1` |
+| [Line up the second bishop](../docs/methods/examples/kbbk/diagonals.pgn) | `8/8/8/8/8/4k3/2B4B/K7 w - - 0 1` |
+| [Check from the centre](../docs/methods/examples/kbbk/check.pgn) | `1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1` |
+| [Longest defence](../docs/methods/examples/kbbk/longest.pgn) | `8/8/8/8/8/4k3/4B3/K3B3 w - - 0 1` |
 
 In the first exercise the demonstration reaches mate in 24 moves after
 15...Kc8. Try 15...Ke8 instead. After 18.Kg6 both [18...Kf8](../docs/methods/examples/kbbk/f8.pgn)
 and [18...Kh8](../docs/methods/examples/kbbk/h8.pgn) meet the same three
 bishop moves. Other defences can last up to 26 moves from that start.
+
+In the second exercise, try **1.Be5 Kf3 2.Bb3**. After **2...Ke4**,
+save the attacked bishop with **3.Bh8**. Whatever Black plays, the
+bishop on b3 can now reach d5.
 
 The lone king takes an exposed bishop, seeks a draw when possible and
 otherwise delays mate. With the bishops the engine chooses a longest
@@ -73,7 +78,7 @@ Use a GUI that sends the initial FEN and the moves played. A new bare FEN
 resets the procedure. After a legal move outside the method the engine
 starts the procedure again after the defender replies. A bishop capture
 ends the exercise. Training scores ignore earlier clock and repetition
-history. The 33-move result applies to uninterrupted method play from a
+history. The 32-move result applies to uninterrupted method play from a
 fresh winning start.
 
 ## Verify and replay
@@ -86,11 +91,11 @@ kbbk/target/release/kbbk_daniel audit
 ```
 
 The two exhaustive tests are marked ignored in quick builds. The command
-above includes both. The [development record](../decisions/kbbk-cages-2026-12-22.md)
+above includes both. The [development record](../decisions/kbbk-long-diagonals-2026-12-22.md)
 gives the source snapshot and measured results.
 
 With Python 3.10 or later and python-chess installed, check the longest line,
-export a game from a chosen start or compare all eight example
+export a game from a chosen start or compare all ten example
 scores and rule labels with a fresh replay.
 
 ```sh
@@ -103,10 +108,10 @@ python -m unittest discover -s tests -p test_kbbk_validate.py
 
 After an instruction change, rebuild the release binary and run the tests
 and audit. Use `python tools/checks/kbbk_examples.py --write` to regenerate
-the eight PGNs and the marked score tables. Check the surrounding prose by
+the ten PGNs and the marked score tables. Check the surrounding prose by
 hand. The script rejects incomplete rule coverage. The optional engine
 check replays both colours. It specifies the moves in the three demonstration
-lines and lets the engine choose the longest continuations in the other five.
+lines and lets the engine choose the longest continuations in the other seven.
 
 ## Implementation
 

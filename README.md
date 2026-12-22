@@ -5,8 +5,8 @@ This branch develops [KRK King-Pursuit](docs/methods/krk-king-pursuit-method.md)
 It also develops [KBBK Central Pair](docs/methods/kbbk-central-pair-method.md)
 for a king and two bishops on opposite colours. Its [standalone program](kbbk/README.md)
 checks every winning White start and lets you try different defences.
-The [development run](decisions/kbbk-cages-2026-12-22.md) found a
-maximum of [33 White moves](docs/methods/examples/kbbk/longest.pgn).
+The [development run](decisions/kbbk-long-diagonals-2026-12-22.md) found a
+maximum of [32 White moves](docs/methods/examples/kbbk/longest.pgn).
 
 ## The three article methods
 

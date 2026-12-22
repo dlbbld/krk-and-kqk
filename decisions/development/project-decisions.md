@@ -16,6 +16,18 @@ were removed on 2026-12-04. Entries that cite them name the file without a
 link; the [removal record](../superseded-review-rounds-removed-2026-12-04.md)
 says where each one can still be read.
 
+## KBBK long diagonals, 2026-12-22
+
+Daniel adopted the [32-move opening](../kbbk-long-diagonals-2026-12-22.md)
+after examining the earlier longest game. Use the long diagonals to
+reach the centre. A king in a corner may stay there. Allow either safe
+entry or target placement, prefer a retreat on the same diagonal, and
+aim at a central entry before looking farther out. When both bishops are
+on the long diagonals and their targets are unavailable, try the bishop
+rescue before the central check. Retain phases two to four and Jerry's
+three demonstrations unchanged. KBBK remains in development. Daniel
+reaffirmed that method book work must wait for his explicit approval.
+
 ## KBBK Central Pair with cages, 2026-12-22
 
 Daniel requested the plan in Jerry's [Checkmate with Two Bishops](https://youtu.be/uimbIq9h_7A)

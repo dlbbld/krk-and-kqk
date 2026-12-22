@@ -54,7 +54,9 @@ refer to the board as seen by the player after turning or reflecting it.
 | Black runs past our king and returns to f8 | [Bc5 gives check, 21 moves](kbbk/f8.pgn) |
 | Black goes straight to h8 | [Bc5 waits, 21 moves](kbbk/h8.pgn) |
 | Take mate before building the cage | [Mate in one](kbbk/mate.pgn) |
-| A king wait at each end of the game | [Two waits, 21 moves](kbbk/wait.pgn) |
-| Make way for the bishop and finish from b6 | [Change squares, 21 moves](kbbk/switch.pgn) |
-| The position that once took 50 moves | [Longest defence from that start, 27 moves](kbbk/direct.pgn) |
-| How long the procedure can take | [Longest defence, 33 moves](kbbk/longest.pgn) |
+| Aim at d5 when Black guards e4 | [Daniel’s position, 28 moves](kbbk/diagonals.pgn) |
+| Save a bishop by leaving its long diagonal | [1.Bc1, 26 moves](kbbk/save.pgn) |
+| Check from the centre to avoid stalemate | [1.Be5+, 23 moves](kbbk/check.pgn) |
+| Make way for a bishop and finish from b6 | [Change squares, 27 moves](kbbk/switch.pgn) |
+| The position that once took 50 moves | [Longest defence from that start, 26 moves](kbbk/direct.pgn) |
+| How long the procedure can take | [Longest defence, 32 moves](kbbk/longest.pgn) |

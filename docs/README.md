@@ -14,10 +14,11 @@ Download an HTML book and open it in a browser for diagrams and practice exercis
 
 [KRK King-Pursuit](methods/krk-king-pursuit-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The branch contains the playable study, experimental rules and verification commands.
 
-[KBBK Central Pair](methods/kbbk-central-pair-method.md) uses opposite-coloured
-bishops to confine the king to twelve squares, then six. If the king
+[KBBK Central Pair](methods/kbbk-central-pair-method.md) brings opposite-coloured
+bishops [along the long diagonals](methods/examples/kbbk/diagonals.pgn) to
+the centre. They confine the king to twelve squares, then six. If the king
 stays inside, only two squares remain after the next shift. Follow the
 [corner game](methods/examples/kbbk/corner.pgn) and the
 [escape towards h8](methods/examples/kbbk/h8.pgn), browse the
-[eight annotated games](methods/examples/README.md#kbbk-central-pair-development)
+[ten annotated games](methods/examples/README.md#kbbk-central-pair-development)
 or [play against the training engine](../kbbk/README.md#practise-in-a-chess-gui).

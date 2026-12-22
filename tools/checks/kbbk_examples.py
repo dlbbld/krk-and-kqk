@@ -33,11 +33,69 @@ GAMES = [
     ('f8', JERRY, 21),
     ('h8', JERRY, 21),
     ('mate', '8/8/8/8/8/k7/8/K2B2B1 w - - 0 1', 1),
-    ('wait', '1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1', 21),
-    ('switch', '5k2/7B/8/5K2/3B4/8/8/8 w - - 0 1', 21),
-    ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1', 27),
-    ('longest', None, 33),
+    ('diagonals', '8/8/8/8/8/4k3/2B4B/K7 w - - 0 1', 28),
+    ('save', '8/8/8/8/K3B3/8/kB6/8 w - - 0 1', 26),
+    ('check', '1k1K4/8/2B5/8/3B4/8/8/8 w - - 0 1', 23),
+    ('switch', 'B4Bk1/8/5K2/8/8/8/8/8 w - - 0 1', 27),
+    ('direct', '8/8/8/8/8/8/8/K1k1B2B w - - 0 1', 26),
+    ('longest', None, 32),
 ]
+
+# Each key is a ply, counting from the start of the example. Check the
+# move as well so regenerating a different line cannot silently reuse a note.
+OPENINGS = {
+    'diagonals': {
+        1: ('Be5', 'The king on a1 blocks no route to the centre.', 'Ga1h8 Gc2e4'),
+        2: ('Kf3', 'Black guards e4. Aim for d5 on the same long diagonal.', 'Re4 Gd5 Ba8h1'),
+        3: ('Bb3', 'From b3 the bishop already controls d5.', 'Gb3d5'),
+        4: ('Ke4', 'Black guards d5 and attacks the bishop on e5.', 'Re4e5 Re4d5'),
+        5: ('Bh8', 'The bishops cover d4, d5 and e5. Every reply allows Bd5.',
+            'Gh8d4 Gb3d5 Gd4 Gd5 Ge5'),
+        7: ('Bd5', "Black's next move decides where the dark bishop belongs.", 'Bd4 Be5'),
+        9: ('Be5', 'Black is below the centre. The bishops take the fifth rank.', 'Gd5 Ge5'),
+    },
+    'save': {
+        1: ('Bc1', 'Ba1 loses a bishop. Sliding towards h8 stalemates. Leave the diagonal.',
+            'Gc1f4'),
+        3: ('Bf4', 'Aim at e5.', 'Gf4e5'),
+        5: ('Bh2', 'Be5 would stalemate. Keep aiming at e5 from farther away.', 'Gh2e5'),
+        7: ('Be5+', 'Now the bishop can return to the long diagonal with check.', 'Ge5b2'),
+    },
+    'check': {
+        1: ('Be5+', 'Be4 would stalemate. Check from the other long diagonal.', 'Ge5b8'),
+        3: ('Be4', 'Black is now on the left. The targets are e4 and e5.', 'Ge4 Ge5'),
+    },
+    'switch': {
+        1: ('Ke7', 'Clear f6 on the long diagonal.', 'Gf6'),
+        5: ('Be7', 'Black guards g7. Approach the centre by another route.', 'Rg7 Be7f6'),
+        7: ('Ke6', 'From e6 our king will protect the bishop on f6.', 'Ge6f6'),
+        9: ('Bf6', 'Both long diagonals are covered.', 'Ga1h8 Ga8h1'),
+        14: ('Kg8', 'Black changed triangles. The pair belongs on d4 and e4.', 'Gd4 Ge4'),
+    },
+    'direct': {
+        1: ('Bc3', 'The bishop on h1 already controls its long diagonal.', 'Ga1h8 Ga8h1'),
+    },
+    'longest': {
+        1: ('Bc4', 'Aim at d5, two king steps from e3.', 'Gc4d5'),
+        3: ('Bf1', 'Black guards d5. Aim farther out at g2.', 'Rd5 Gf1g2'),
+        9: ('Ba2', 'Black occupies e4. Keep aiming at d5 even though Black guards it.',
+            'Re4 Ga2d5'),
+        11: ('Bh8', 'Save the bishop on c3 along its long diagonal.', 'Gh8d4'),
+        13: ('Bg8', 'Aim at d5 from the other side.', 'Gg8d5'),
+        17: ('Be5', 'The same cage as in the 28-move game, four moves later.', 'Gd5 Ge5'),
+    },
+}
+
+
+def mark_opening(game, slug):
+    notes = OPENINGS.get(slug, {})
+    nodes = list(game.mainline())
+    for ply, (san, note, cues) in notes.items():
+        if ply > len(nodes) or nodes[ply - 1].san() != san:
+            raise ValueError(f'check the note for {slug}, ply {ply} ({san})')
+        node = nodes[ply - 1]
+        node.comment = f'{node.comment} {note}'.strip()
+        node.set_arrows(chess.svg.Arrow.from_pgn(a) for a in cues.split())
 
 
 def supplied_game(binary, fen, slug):
@@ -175,6 +233,8 @@ def main():
         table = score(game, slug, labels, mating_rules)
         if slug in LINES:
             mark_cages(game, slug)
+        else:
+            mark_opening(game, slug)
         output = game.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True))
         path = EXAMPLES / f'{slug}.pgn'
         updates[path] = output + '\n'
