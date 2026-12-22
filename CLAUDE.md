@@ -2,12 +2,13 @@
 
 Read and follow [AGENTS.md](AGENTS.md) and [PROJECT_DNA.md](PROJECT_DNA.md).
 
-**KBBK phase one is bishops only.** Follow the
-[standing check](AGENTS.md#kbbk-phase-one-must-use-bishops-only).
-Phase zero is the separate stalemate-avoidance finish. Keep our king
-fixed until the central pair is established. Report any conflict and
-check whether a different bishop-only strategy works before claiming
-impossibility. Never silently substitute a king move.
+**KBBK phase one currently uses bishops only.** Follow the
+[development constraint](AGENTS.md#kbbk-phase-one-must-use-bishops-only).
+Phase zero remains a separate approved finish. Keep our king fixed until
+the central pair is established. A premature king move invalidates the
+line. At a gap report **METHOD INCOMPLETE** and investigate all legal
+bishop moves. If none can force the pair, show Daniel the position and
+explain why. Even clearing d4 needs his explicit approval first.
 
 **Take initiative; get agreement before adopting additional method changes
 (clarified 2026-10-15).**

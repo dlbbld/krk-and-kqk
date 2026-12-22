@@ -41,6 +41,16 @@ During phase one White must use the bishops alone to establish the
 central pair. Our king stays where it started until the pair is in place.
 Black is free to make any legal reply.
 
+Daniel clarified that this constraint applies to the current stage of
+development. First establish how far the bishops can get alone. A line
+that uses a phase-one king move is invalid even if the controller offers
+it and the line ends in mate. When the rules cannot continue with bishops
+alone, stop the line and report **METHOD INCOMPLETE**. This also applies
+when selecting a longest game. If a bishop-only solution is impossible,
+show Daniel the position and explain why. He may approve a king move
+later for specific circumstances. Even a king on d4 blocking a central
+square gives no automatic permission to move it.
+
 Test the method first. If it fails, determine whether *any* bishop-only
 strategy works and tell Daniel. Show the position, the conflict and the
 best available evidence. Distinguish inability to find a practical rule

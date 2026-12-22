@@ -8,9 +8,13 @@ the entries for the area you work in.
 
 ## KBBK phase one must use bishops only
 
-Daniel's standing instruction applies to every KBBK investigation, change
-and report. Phase zero is the separate approved finish to avoid stalemate
-and give mate. In phase one **keep our king on its starting square**.
+**Current development constraint.** Find out how far we can get using
+the bishops alone. In phase one **keep our king on its starting square**.
+Never introduce a phase-one king move without Daniel's explicit approval,
+even to clear a central square such as d4. Daniel may later approve a
+king move for specific circumstances. Phase zero remains the separate
+approved finish to avoid stalemate and give mate.
+
 Use only the bishops to force the correct central pair for Black's triangle.
 Check the pair after Black's reply. Recognize the
 [direct six as well as the twelve](decisions/kbbk-six-square-entry-2026-12-22.md).
@@ -19,13 +23,17 @@ may be inside the cage. Count an earlier bishop mate separately. Start
 the king walk only after the pair is in place.
 
 1. Check the written rules and controller against every legal defence,
-   including every permitted White choice. Flag **any** king move before
-   the pair, including a clearance, approach, wait or king move giving mate.
-   An existing rule, a shorter game or a passing mate audit cannot waive this.
-2. Wherever the current rules fall short, test **all legal bishop moves**
+   including every permitted White choice. **Any phase-one king move
+   invalidates the line**, including a clearance, approach, wait or king
+   move giving mate. Never present that line as a valid method game or
+   longest PGN, even with a warning or a passing mate audit.
+2. If the method cannot continue with bishops alone, stop the line and
+   report **METHOD INCOMPLETE**. Give Daniel the FEN, the moves and the
+   affected rules. Continue the investigation by testing **all legal bishop moves**
    with our king fixed. Distinguish a missed solution, a proved impossibility
    and an incomplete search. A failed line or a search cutoff proves nothing
-   about impossibility. Report a FEN, moves and the affected rules to Daniel.
+   about impossibility. If no bishop-only solution exists, show the position
+   and explain why. Daniel decides whether and when to allow a king move.
 3. Run the [bishop-only check](kbbk/README.md#check-the-bishop-only-objective)
    before recommending or publishing a KBBK method change. Report its result
    separately from the mate bound. Keep unresolved cases visible. Never fill
