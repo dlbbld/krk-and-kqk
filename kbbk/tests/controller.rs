@@ -237,12 +237,18 @@ fn daniels_corner_king_stays_put_until_the_first_cage() {
     for (p, state) in replies {
         assert!(!follow(p, state, "Bd5").is_empty());
     }
-    assert_eq!(setup_paths(DANIEL), [0, 0, 0, 95, 29, 131]);
+    assert_eq!(
+        setup_paths(DANIEL),
+        Paths {
+            twelve: [0, 0, 0, 38, 4, 131],
+            six: [0, 0, 0, 38, 16, 0],
+        }
+    );
     assert_eq!(Audit::default().line(start(DANIEL)).len(), 28);
 }
 
 #[test]
-fn ba6_reaches_the_first_cage_in_at_most_six_moves() {
+fn ba6_reaches_the_first_cage_in_at_most_seven_moves() {
     let board = "8/8/8/8/8/4k3/4B3/K3B3";
     // Ba6 aims at b7. Bc4 aims at d5, only two steps from e3.
     check(board, Rule::Prepare, "e2a6");
@@ -269,12 +275,20 @@ fn ba6_reaches_the_first_cage_in_at_most_six_moves() {
     // After 1...Ke4 2.Bb7+ Kd4, f6 is only two steps away.
     // Black is central, so the guarded central entry e5 qualifies.
     check("8/1B6/8/8/3k4/8/8/K3B3", Rule::Prepare, "e1g3");
-    // Finish the main line after 3.Bh4 Kc2 4.Bf6 Kc1.
-    // Either placement works. After 5.Be5 Kd1 6.Bd5 Kc1 the king moves.
-    check("8/1B6/5B2/8/8/8/8/K1k5", Rule::Place, "b7d5 f6e5");
-    check("8/1B6/8/4B3/8/8/8/K2k4", Rule::Place, "b7d5");
+    // After 3.Bh4 Kc2 4.Bf6 Kc1, the nearer pair takes priority.
+    check("8/1B6/5B2/8/8/8/8/K1k5", Rule::CloseNext, "b7e4");
+    check("8/8/5B2/8/4B3/8/8/K2k4", Rule::CloseNow, "f6d4");
+    // Against 4...Kd2 the twelve-square cage still allows either order.
+    check("8/1B6/5B2/8/8/8/3k4/K7", Rule::Place, "b7d5 f6e5");
+    check("8/1B6/8/4B3/8/8/2k5/K7", Rule::Place, "b7d5");
     check("8/8/8/3BB3/8/8/8/K1k5", Rule::Approach, "a1a2");
-    assert_eq!(setup_paths(board), [0, 0, 0, 0, 0, 8_834, 5_867]);
+    assert_eq!(
+        setup_paths(board),
+        Paths {
+            twelve: [0, 0, 0, 0, 0, 6_055, 3_769, 0],
+            six: [0, 0, 0, 0, 0, 298, 3_952, 2_768],
+        }
+    );
     assert_eq!(Audit::default().line(start(board)).len(), 29);
 }
 
@@ -294,7 +308,10 @@ fn bc5_keeps_the_king_still_in_all_eight_views() {
         check(board, Rule::CornerEntry, expected);
         assert_eq!(
             setup_paths(board),
-            [0, 0, 0, 133, 155, 1_750, 1_315, 10_328],
+            Paths {
+                twelve: [0, 0, 0, 133, 31, 1_552, 996, 7_736, 0],
+                six: [0, 0, 0, 0, 76, 20, 500, 82, 5_700],
+            },
             "{board}"
         );
         assert_eq!(audit.line(start(board)).len(), 30, "{board}");
@@ -317,7 +334,7 @@ fn corner_entry_uses_the_available_square_after_earlier_rules() {
 }
 
 // Check the pair after Black's reply, independently of the controller.
-fn paired(p: Position) -> bool {
+fn twelve_square_cage(p: Position) -> bool {
     let (x, y) = (p.bk % 8, p.bk / 8);
     x != y
         && x + y != 7
@@ -325,26 +342,51 @@ fn paired(p: Position) -> bool {
         && p.light == square(if x < y { "e4" } else { "d5" })
 }
 
-fn setup_paths<const N: usize>(board: &str) -> [usize; N] {
+fn six_square_cage(p: Position) -> bool {
+    let bishops = match (p.bk % 8, p.bk / 8) {
+        (2..=5, 0) | (3..=4, 1) => ["d4", "e4"],
+        (2..=5, 7) | (3..=4, 6) => ["e5", "d5"],
+        (0, 2..=5) | (1, 3..=4) => ["d4", "d5"],
+        (7, 2..=5) | (6, 3..=4) => ["e5", "e4"],
+        _ => return false,
+    };
+    [p.dark, p.light] == bishops.map(square)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Paths<const N: usize> {
+    twelve: [usize; N],
+    six: [usize; N],
+}
+
+impl<const N: usize> Paths<N> {
+    const EMPTY: Self = Self {
+        twelve: [0; N],
+        six: [0; N],
+    };
+}
+
+fn setup_paths<const N: usize>(board: &str) -> Paths<N> {
     paths_to_pair(start(board), &mut HashMap::new())
 }
 
 // Count each move order, sharing the continuations of identical boards.
-fn paths_to_pair<const N: usize>(
-    p: Position,
-    cache: &mut HashMap<Position, [usize; N]>,
-) -> [usize; N] {
+fn paths_to_pair<const N: usize>(p: Position, cache: &mut HashMap<Position, Paths<N>>) -> Paths<N> {
     if let Some(&paths) = cache.get(&p) {
-        assert_ne!(paths, [0; N], "cycle at {p:?}");
+        assert_ne!(paths, Paths::EMPTY, "cycle at {p:?}");
         return paths;
     }
-    let mut paths = [0; N];
+    let mut paths = Paths::EMPTY;
     cache.insert(p, paths);
     let options = choices(p, State::default());
     assert!(!options.is_empty());
-    assert_eq!(options[0].rule == Rule::Approach, paired(p), "{p:?}");
-    if paired(p) {
-        paths[0] = 1;
+    let twelve = twelve_square_cage(p);
+    let six = six_square_cage(p);
+    assert_eq!(options[0].rule == Rule::Approach, twelve || six, "{p:?}");
+    if twelve {
+        paths.twelve[0] = 1;
+    } else if six {
+        paths.six[0] = 1;
     } else {
         for c in options {
             assert_eq!(c.next, State::default());
@@ -353,9 +395,14 @@ fn paths_to_pair<const N: usize>(
             assert!(!c.after.can_capture() && !c.after.stalemate() && !c.after.mate());
             for reply in c.after.black_moves() {
                 let child = paths_to_pair(reply, cache);
-                assert_eq!(child[N - 1], 0, "pair too late at {p:?}");
-                for (count, more) in paths[1..].iter_mut().zip(child) {
-                    *count += more;
+                for (total, branch) in [
+                    (&mut paths.twelve, child.twelve),
+                    (&mut paths.six, child.six),
+                ] {
+                    assert_eq!(branch[N - 1], 0, "pair too late at {p:?}");
+                    for (count, more) in total[1..].iter_mut().zip(branch) {
+                        *count += more;
+                    }
                 }
             }
         }
@@ -539,7 +586,12 @@ fn all_first_shifts_six_square_exits_and_finishes() {
 }
 
 #[test]
-fn every_legal_twelve_square_entry_in_all_orientations() {
+fn every_legal_cage_entry_in_all_orientations() {
+    check_cage_entries(["d4", "e4"], "d6 e6 c7 d7 e7 f7 b8 c8 d8 e8 f8 g8", 654, 23);
+    check_cage_entries(["d5", "e5"], "d7 e7 c8 d8 e8 f8", 330, 19);
+}
+
+fn check_cage_entries(bishops: [&str; 2], black: &str, expected: usize, limit: usize) {
     let mut audit = Audit::default();
     let mut count = 0;
     // All king squares include the horizontal reflections. Varying the
@@ -553,14 +605,14 @@ fn every_legal_twelve_square_entry_in_all_orientations() {
                     s ^ origin
                 }
             };
-            let (a, b) = (map(square("d4")), map(square("e4")));
+            let [a, b] = bishops.map(square).map(map);
             let (dark, light) = if (a % 8 + a / 8) % 2 == 0 {
                 (a, b)
             } else {
                 (b, a)
             };
             for wk in 0..64 {
-                for bk in "d6 e6 c7 d7 e7 f7 b8 c8 d8 e8 f8 g8".split_whitespace() {
+                for bk in black.split_whitespace() {
                     let p = Position {
                         wk: map(wk),
                         dark,
@@ -573,12 +625,12 @@ fn every_legal_twelve_square_entry_in_all_orientations() {
                     count += 1;
                     let line = audit.line(p);
                     assert!(line.last().unwrap().0.after.mate());
-                    assert!(line.len() <= 23, "{}", p.fen(Turn::White));
+                    assert!(line.len() <= limit, "{}", p.fen(Turn::White));
                 }
             }
         }
     }
-    assert_eq!(count, 4 * 654);
+    assert_eq!(count, 4 * expected);
 }
 
 #[test]
@@ -587,9 +639,15 @@ fn every_corner_start_uses_only_bishops_before_the_pair() {
     let mut cache = HashMap::new();
     let mut starts = 0;
     let mut entries = [0; 2];
+    let mut totals = Paths::<9>::EMPTY;
     for i in 0..NPOS {
         let p = Position::from_index(i);
-        if !matches!(p.wk, 0 | 7 | 56 | 63) || !p.valid(Turn::White) || p.drawn() || paired(p) {
+        if !matches!(p.wk, 0 | 7 | 56 | 63)
+            || !p.valid(Turn::White)
+            || p.drawn()
+            || twelve_square_cage(p)
+            || six_square_cage(p)
+        {
             continue;
         }
         // Every phase-one reply is itself a start with the same corner
@@ -616,36 +674,85 @@ fn every_corner_start_uses_only_bishops_before_the_pair() {
         });
         assert_eq!(available.next(), Some(entry.after), "{p:?}");
         assert!(available.next().is_none(), "{p:?}");
-        let paths = paths_to_pair::<8>(p, &mut cache);
-        assert!(paths[7] > 0, "{p:?}");
+        let paths = paths_to_pair::<9>(p, &mut cache);
+        assert_eq!(paths.twelve[8], 0);
+        assert!(paths.six[8] > 0, "{p:?}");
+        for n in 0..9 {
+            totals.twelve[n] += paths.twelve[n];
+            totals.six[n] += paths.six[n];
+        }
         assert_eq!(audit.line(p).len(), 30, "{p:?}");
         entries[usize::from(moved(p, entry.after).1 == targets[1])] += 1;
     }
-    assert_eq!(starts, 164_328);
+    assert_eq!(starts, 164_232);
     assert_eq!(entries, [384, 384]);
+    assert_eq!(
+        totals.twelve,
+        [0, 0, 0, 66_336, 95_136, 894_496, 5_875_392, 10_293_824, 0]
+    );
+    assert_eq!(
+        totals.six,
+        [0, 0, 0, 0, 41_824, 35_712, 579_264, 3_549_184, 7_393_920]
+    );
 }
 
-// Diagnostic only. The 32-move game starts outside the scope of 1.7a.
-// Use unrestricted legal bishop moves here, independently of the selector,
-// to distinguish a missed solution from an impossible fixed-king setup.
 #[test]
-fn unrestricted_bishops_can_reach_the_pair_from_the_b2_example() {
+fn six_square_priority_depends_on_black_and_the_order_of_the_bishops() {
+    assert_eq!(Rule::CloseNow.number(), "1.1a");
+    assert_eq!(Rule::CloseNext.number(), "1.1b");
+    // Against Kd7 complete the nearer pair. Ke6 is outside the six squares.
+    check("8/3k4/8/4B3/4B3/8/1K6/8", Rule::CloseNow, "e4d5");
+    check("8/8/4k3/4B3/4B3/8/1K6/8", Rule::Place, "e5d4");
+    // Here either order keeps Black in the same six squares.
+    check("8/8/8/8/8/8/8/KBk3B1", Rule::CloseNext, "b1e4 g1d4");
+}
+
+#[test]
+fn be4_and_be5_reach_six_in_two_and_mate_by_twenty() {
     let initial = start("8/8/8/8/6k1/8/1K5B/1B6");
-    let mut paths = vec![initial];
-    for to in ["e4", "e5", "d4", "d5"].map(square) {
-        let mut replies = Vec::new();
-        for p in paths {
-            let q = p
-                .white_moves()
-                .find(|&q| q.wk == initial.wk && moved(p, q).1 == to)
-                .unwrap();
-            assert!(!q.can_capture() && !q.stalemate() && !q.mate());
-            replies.extend(q.black_moves());
+    // Reversing the bishops would let Black out with 1...Kf3.
+    let be5 = initial
+        .white_moves()
+        .find(|q| q.dark == square("e5"))
+        .unwrap();
+    assert!(be5.black_moves().any(|r| r.bk == square("f3")));
+    let mut stack = vec![(initial, State::default(), 0)];
+    let mut visits = [0; 3];
+    let mut mates = [0; 21];
+    while let Some((p, state, step)) = stack.pop() {
+        assert!(step < 20);
+        let [c] = choices(p, state)[..] else {
+            panic!("expected one continuation at {p:?}");
+        };
+        assert!(p.white_moves().any(|q| q == c.after));
+        assert!(!c.after.can_capture() && !c.after.stalemate());
+        if step <= 2 {
+            visits[step] += 1;
+            assert_eq!(p.wk, initial.wk);
         }
-        paths = replies;
+        if step <= 5 {
+            assert_eq!(six_square_cage(p), step >= 2);
+            let (rule, to) = match step {
+                0 => (Rule::CloseNext, "e4"),
+                1 => (Rule::CloseNow, "e5"),
+                2 => (Rule::Approach, "c3"),
+                3 => (Rule::Approach, "d3"),
+                4 => (Rule::Approach, "e3"),
+                _ if p.bk == square("g4") => (Rule::KingWait, "e2"),
+                _ => (Rule::Lead, "f3"),
+            };
+            assert_eq!(c.rule, rule);
+            assert_eq!(moved(p, c.after).1, square(to));
+        }
+        if c.after.mate() {
+            mates[step + 1] += 1;
+        } else {
+            stack.extend(c.after.black_moves().map(|q| (q, c.next, step + 1)));
+        }
     }
-    assert_eq!(paths.len(), 343);
-    assert!(paths.into_iter().all(paired));
+    assert_eq!(visits, [1, 4, 14]);
+    assert!(mates[..12].iter().all(|&n| n == 0));
+    assert_eq!(mates[12..], [333, 354, 0, 0, 0, 591, 1_333, 902, 236]);
 }
 
 #[test]
@@ -654,14 +761,16 @@ fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_824_272));
-    assert_eq!((r.white_edges, r.black_edges), (4_043_104, 17_486_824));
+    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 60_768_944));
+    assert_eq!((r.white_edges, r.black_edges), (4_001_264, 17_184_560));
     assert_eq!(r.finish_states, 1_280);
     // Different starts can reach the same continuation before the checks.
     assert_eq!(
         &r.by_rule[Rule::Ba3 as usize..=Rule::SecondCheck as usize],
         &[96, 16, 96, 96, 48, 48]
     );
+    assert_eq!(r.by_rule[Rule::CloseNow as usize], 29_928);
+    assert_eq!(r.by_rule[Rule::CloseNext as usize], 158_168);
     assert_eq!(r.by_rule[Rule::Save as usize], 52_976);
     assert_eq!(r.by_rule[Rule::CentralCheck as usize], 176);
     assert_eq!(r.by_rule[Rule::CornerEntry as usize], 768);

@@ -8,8 +8,27 @@ use kbbk::position::{NPOS, Position, Turn};
 struct Lengths {
     setup: u8,
     game: u8,
-    // Zero means no line reaches phase two with White's king still.
+    // Zero means no line forms either pair with White's king still.
     fixed_king_game: u8,
+}
+
+// Rotate Black's triangle to the top, independently of the controller.
+// The position of White's king does not affect either entry condition.
+fn formed_pair(p: Position) -> bool {
+    let rotate = |s: u8| 8 * (s % 8) + (7 - s / 8);
+    let (mut k, mut a, mut b) = (p.bk, p.dark, p.light);
+    for _ in 0..4 {
+        let (x, y) = (k % 8, k / 8);
+        if y > x && x + y > 7 {
+            return match (a.min(b), a.max(b)) {
+                (27, 28) => true,                                      // d4 e4
+                (35, 36) => matches!((x, y), (3..=4, 6) | (2..=5, 7)), // d5 e5
+                _ => false,
+            };
+        }
+        (k, a, b) = (rotate(k), rotate(a), rotate(b));
+    }
+    false
 }
 
 // The full audit runs first and checks acyclicity. Phase one has no history.
@@ -20,8 +39,17 @@ fn lengths(p: Position, cache: &mut [Lengths], audit: &mut Audit) -> Lengths {
         return cache[i];
     }
     let moves = choices(p, State::default());
+    let rule = moves[0].rule.number();
+    let paired = formed_pair(p);
+    // When the king is already in place, a six-square cage skips phase two.
+    assert_eq!(
+        paired,
+        rule.starts_with("2.") || matches!(rule, "3.1" | "3.2"),
+        "unexpected entry under rule {rule} at {}",
+        p.fen(Turn::White)
+    );
     let mut longest = Lengths::default();
-    if moves[0].rule.number().starts_with("1.") {
+    if rule.starts_with("1.") {
         for c in moves {
             assert_eq!(c.next, State::default());
             for reply in c.after.black_moves() {
@@ -40,7 +68,7 @@ fn lengths(p: Position, cache: &mut [Lengths], audit: &mut Audit) -> Lengths {
         longest.game = audit.line(p).len().try_into().unwrap();
         // Once the pair is ready the normal king walk is allowed.
         // Phase zero and mates before the pair do not qualify.
-        if moves[0].rule.number().starts_with("2.") {
+        if paired {
             longest.fixed_king_game = longest.game;
         }
     }

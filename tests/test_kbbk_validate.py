@@ -29,6 +29,25 @@ def line(moves=MATE, start=START, white_labels=()):
 
 
 class KbbkReplay(unittest.TestCase):
+    def test_six_after_black_reply_and_king_inside(self):
+        start = '8/8/8/8/6k1/8/1K5B/1B6 w - - 0 1'
+        moves = ('b1e4 g4h5 h2e5 h5h6 b2c3 h6h5 c3d3 h5h6 d3e3 h6h5 e3f3 '
+                 'h5h4 e5f6 h4h3 e4f5 h3h2 f3f2 h2h1 f5e6 h1h2 f6e5 h2h1 e6d5')
+        game = replay.build_game(line(moves, start, ['1.1b\tPrepare', '1.1a\tComplete']))
+        with patch('builtins.print') as output:
+            replay.flag_setup(game, 'test')
+        output.assert_not_called()
+        for fen, expected in [
+            ('8/8/7k/4B3/4B1K1/8/8/8 w - - 0 1', True),
+            ('8/3k4/8/4B3/4B3/8/1K6/8 w - - 0 1', False),
+            ('8/3k4/8/3BB3/8/8/1K6/8 w - - 0 1', True),
+            ('8/8/4k3/4B3/4B3/8/1K6/8 w - - 0 1', False),
+        ]:
+            board = chess.Board(fen)
+            for _ in range(4):
+                self.assertEqual(replay.central_pair(board), expected)
+                board = board.transform(chess.flip_diagonal).transform(chess.flip_vertical)
+
     def test_setup_warning_is_independent_of_mate_and_rule_label(self):
         fen = '8/8/8/8/3B4/2K5/8/kB6 w - - 0 1'
         game = replay.build_game(line('c3c2', fen, ['2.1\tApproach']))

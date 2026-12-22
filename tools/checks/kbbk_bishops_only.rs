@@ -8,21 +8,23 @@ use kbbk::position::{NPOS, Position, Turn, bit, king_attacks};
 use std::collections::{BTreeMap, VecDeque};
 use std::process::ExitCode;
 
-// Test only at the start of a White turn, using Black's current triangle.
+// Test at the start of a White turn. The far pair fits the whole triangle.
+// The near pair fits only its outer six squares. White's king may be inside.
 fn pair(p: Position) -> bool {
     let (x, y) = (p.bk % 8, p.bk / 8);
-    let (a, b) = if x == y || x + y == 7 {
+    let (a, b, six) = if x == y || x + y == 7 {
         return false;
     } else if y > x && x + y > 7 {
-        (27, 28) // d4 e4
+        (27, 28, matches!(p.bk, 51 | 52 | 58..=61)) // d4 e4, d7 e7 c8-f8
     } else if y > x {
-        (28, 36) // e4 e5
+        (28, 36, matches!(p.bk, 16 | 24 | 32 | 40 | 25 | 33)) // e4 e5, a3-a6 b4 b5
     } else if x + y < 7 {
-        (35, 36) // d5 e5
+        (35, 36, matches!(p.bk, 2..=5 | 11 | 12)) // d5 e5, c1-f1 d2 e2
     } else {
-        (27, 35) // d4 d5
+        (27, 35, matches!(p.bk, 23 | 31 | 39 | 47 | 30 | 38)) // d4 d5, h3-h6 g4 g5
     };
-    p.bishops() == bit(a) | bit(b)
+    // A half-turn exchanges the far and near pairs.
+    p.bishops() == bit(a) | bit(b) || (six && p.bishops() == bit(63 - a) | bit(63 - b))
 }
 
 const NEVER: u32 = u32::MAX;

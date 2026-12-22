@@ -24,6 +24,8 @@ rules! {
     FirstCheck => "0.5", "Give the first check";
     SecondCheck => "0.6", "Give the second check";
     Mate => "1.1", "Mate at once";
+    CloseNow => "1.1a", "Complete the six-square cage";
+    CloseNext => "1.1b", "Prepare the six-square cage";
     Clear => "1.2", "Clear a long diagonal";
     Place => "1.3", "Occupy the centre";
     Enter => "1.4", "Take a long diagonal";
@@ -133,7 +135,7 @@ impl Frame {
     fn reflect(&mut self, mask: u8) {
         self.origin = self.actual(mask);
     }
-    /// Put the pair on d4/e4, Black above it and our king in the right half.
+    /// Put the pair on d4/e4 or d5/e5, Black above and our king on the right.
     fn for_cage(p: Position) -> Self {
         let mut view = Self {
             origin: 0,
@@ -199,8 +201,34 @@ fn targets(bk: u8) -> u64 {
     }
 }
 
-fn in_cage(p: Position) -> bool {
-    p.bishops() == targets(p.bk)
+/// With Black above, only d7, e7 and c8-f8 fit the closer pair.
+/// In any view these squares are at least two files or ranks beyond
+/// the long diagonal. A half-turn exchanges the two central pairs.
+fn near_targets(bk: u8) -> u64 {
+    let (x, y) = centre(bk);
+    if x.abs_diff(y) >= 2 {
+        targets(bk ^ 63)
+    } else {
+        0
+    }
+}
+
+fn in_six(p: Position) -> bool {
+    p.bishops() == near_targets(p.bk)
+}
+
+/// After the first bishop lands, every reply must stay in the same six
+/// and leave the other bishop a safe move to the missing central square.
+fn can_complete(p: Position, pair: u64) -> bool {
+    near_targets(p.bk) == pair
+        && p.white_moves().any(|q| {
+            q.wk == p.wk
+                && q.bishops() == pair
+                && !q.can_capture()
+                && !q.stalemate()
+                && !q.mate()
+                && q.black_moves().all(in_six)
+        })
 }
 
 // Reflect files and ranks as needed to put Black on e4. The other
@@ -239,6 +267,17 @@ fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
             return None;
         };
         return Some((rule, 0, 5 - left));
+    }
+
+    let near = near_targets(p.bk);
+    if bit(to) & near != 0 {
+        if q.bishops() == near {
+            if q.black_moves().all(in_six) {
+                return Some((CloseNow, 0, 0));
+            }
+        } else if q.black_moves().all(|r| can_complete(r, near)) {
+            return Some((CloseNext, 0, 0));
+        }
     }
 
     let far = files_ranks(to, p.bk);
@@ -291,7 +330,9 @@ fn select(p: Position, cage: Option<Frame>) -> Vec<Choice> {
     let mut result = Vec::new();
     for q in p.white_moves() {
         let (rule, preference, score) = if let Some(v) = cage {
-            if q.wk == p.wk || q.stalemate() || q.black_moves().any(|r| !in_cage(r)) {
+            let inside = if in_six(p) { near_targets } else { targets };
+            if q.wk == p.wk || q.stalemate() || q.black_moves().any(|r| inside(r.bk) != p.bishops())
+            {
                 continue;
             }
             let s = v.local(q.wk);
@@ -484,7 +525,8 @@ pub fn choices(p: Position, mut state: State) -> Vec<Choice> {
         if let Some(first) = phase_zero(p) {
             return vec![first];
         }
-        if !in_cage(p) {
+        let six = in_six(p);
+        if !six && p.bishops() != targets(p.bk) {
             return select(p, None);
         }
         let v = Frame::for_cage(p);
@@ -494,7 +536,7 @@ pub fn choices(p: Position, mut state: State) -> Vec<Choice> {
             return select(p, Some(v));
         }
         state.view = v;
-        state.task = Task::Twelve;
+        state.task = if six { Task::Six } else { Task::Twelve };
     }
     vec![finish(p, state)]
 }

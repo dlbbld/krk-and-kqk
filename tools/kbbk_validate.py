@@ -78,7 +78,7 @@ def build_game(output, expected_fen=None):
             raise ValueError(f'illegal move {token!r} at ply {ply}')
         node = node.add_variation(move)
         if board.turn == chess.WHITE:
-            if (not re.fullmatch(r'1\.7a|\d+\.[A-Z]?\d+(?:\(\d+\))?', rule)
+            if (not re.fullmatch(r'1\.(?:1[ab]|7a)|\d+\.[A-Z]?\d+(?:\(\d+\))?', rule)
                     or not name.strip() or name == '-' or '{' in name or '}' in name):
                 raise ValueError(f'invalid White rule or name at ply {ply}')
             node.comment = f'[%rule {rule}] {name}.'
@@ -113,6 +113,25 @@ def validate(binary, fen=None):
     return game
 
 
+def central_pair(board):
+    """Read each edge as the top. White's king may be inside the cage."""
+    king = board.king(chess.BLACK)
+    bishops = set(board.pieces(chess.BISHOP, chess.WHITE))
+
+    def turn(square):
+        return chess.square(7 - chess.square_rank(square), chess.square_file(square))
+
+    for _ in range(4):
+        x, y = chess.square_file(king), chess.square_rank(king)
+        if y > x and x + y > 7:
+            return (bishops == {chess.D4, chess.E4} or
+                    (bishops == {chess.D5, chess.E5} and
+                     king in (chess.D7, chess.E7, chess.C8, chess.D8, chess.E8, chess.F8)))
+        king = turn(king)
+        bishops = {turn(s) for s in bishops}
+    return False
+
+
 def flag_setup(game, label):
     """Warn in the replay and the exported score, even if the game mates."""
     board = game.board()
@@ -122,13 +141,8 @@ def flag_setup(game, label):
                 return
             # Check the board after Black's reply. A newly chosen rule
             # number alone cannot signal that the central pair is ready.
-            king = board.king(chess.BLACK)
-            x, y = chess.square_file(king), chess.square_rank(king)
-            if x != y and x + y != 7:
-                targets = {chess.D4 if x + y > 7 else chess.E5,
-                           chess.E4 if x < y else chess.D5}
-                if set(board.pieces(chess.BISHOP, chess.WHITE)) == targets:
-                    return
+            if central_pair(board):
+                return
             move = f'{board.fullmove_number}.{board.san(node.move)}'
             if board.piece_type_at(node.move.from_square) == chess.KING:
                 node.comment += ' This king move conflicts with the bishop-only setup objective.'
