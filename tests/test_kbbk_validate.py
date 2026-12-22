@@ -29,6 +29,31 @@ def line(moves=MATE, start=START, white_labels=()):
 
 
 class KbbkReplay(unittest.TestCase):
+    def test_setup_warning_is_independent_of_mate_and_rule_label(self):
+        fen = '8/8/8/8/3B4/2K5/8/kB6 w - - 0 1'
+        game = replay.build_game(line('c3c2', fen, ['2.1\tApproach']))
+        with patch('builtins.print') as output:
+            replay.flag_setup(game, 'test')
+        output.assert_called_once_with('test 1.Kc2# moves the king before the pair')
+        self.assertIn('bishop-only', game.end().comment)
+
+    def test_setup_warning_stops_at_pair_and_skips_phase_zero(self):
+        for fen, move, rule in [
+            ('8/8/8/3BB3/8/8/8/K1k5 w - - 0 1', 'a1a2', '2.1'),
+            ('8/8/8/8/K3B3/8/kB6/8 w - - 0 1', 'b2a3', '0.1'),
+        ]:
+            board = chess.Board(fen)
+            game = chess.pgn.Game()
+            game.setup(board)
+            node = game.add_variation(board.push_uci(move))
+            node.comment = f'[%rule {rule}]'
+            if rule == '0.1':
+                for token in ['a2a1', 'e4d5', 'a1b1', 'a4b3']:
+                    node = node.add_variation(board.push_uci(token))
+            with patch('builtins.print') as output:
+                replay.flag_setup(game, 'test')
+            output.assert_not_called()
+
     def test_pgn_round_trip_preserves_all_five_steps_of_mate_from_b6(self):
         start = '2k5/8/1KBB4/8/8/8/8/8 w - - 0 1'
         moves = 'd6e7 c8b8 c6d7 b8a8 b6a6 a8b8 e7d6 b8a8 d7c6'

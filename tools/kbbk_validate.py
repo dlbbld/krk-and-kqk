@@ -78,7 +78,7 @@ def build_game(output, expected_fen=None):
             raise ValueError(f'illegal move {token!r} at ply {ply}')
         node = node.add_variation(move)
         if board.turn == chess.WHITE:
-            if (not re.fullmatch(r'\d+\.[A-Z]?\d+(?:\(\d+\))?', rule)
+            if (not re.fullmatch(r'1\.7a|\d+\.[A-Z]?\d+(?:\(\d+\))?', rule)
                     or not name.strip() or name == '-' or '{' in name or '}' in name):
                 raise ValueError(f'invalid White rule or name at ply {ply}')
             node.comment = f'[%rule {rule}] {name}.'
@@ -113,6 +113,31 @@ def validate(binary, fen=None):
     return game
 
 
+def flag_setup(game, label):
+    """Warn in the replay and the exported score, even if the game mates."""
+    board = game.board()
+    for node in game.mainline():
+        if board.turn == chess.WHITE:
+            if node.comment.startswith('[%rule 0.1]'):
+                return
+            # Check the board after Black's reply. A newly chosen rule
+            # number alone cannot signal that the central pair is ready.
+            king = board.king(chess.BLACK)
+            x, y = chess.square_file(king), chess.square_rank(king)
+            if x != y and x + y != 7:
+                targets = {chess.D4 if x + y > 7 else chess.E5,
+                           chess.E4 if x < y else chess.D5}
+                if set(board.pieces(chess.BISHOP, chess.WHITE)) == targets:
+                    return
+            move = f'{board.fullmove_number}.{board.san(node.move)}'
+            if board.piece_type_at(node.move.from_square) == chess.KING:
+                node.comment += ' This king move conflicts with the bishop-only setup objective.'
+                print(f'{label} {move} moves the king before the pair')
+            elif move.endswith('#'):
+                print(f'{label} {move} is an early bishop mate')
+        board.push(node.move)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--fen', help='start with White to move and clock zero (default: longest line)')
@@ -120,6 +145,7 @@ def main():
     parser.add_argument('--pgn', type=Path, help='save the checked line with White rule comments')
     args = parser.parse_args()
     game = validate(args.binary.resolve(), args.fen)
+    flag_setup(game, 'KBBK')
     if args.pgn:
         exporter = chess.pgn.StringExporter(headers=True, variations=False, comments=True)
         args.pgn.write_text(game.accept(exporter) + '\n', encoding='utf-8')

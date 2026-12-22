@@ -30,6 +30,7 @@ rules! {
     Save => "1.5", "Move the bishop next to Black";
     Prepare => "1.6", "Line up a bishop";
     CentralCheck => "1.7", "Check from the centre";
+    Bc5 => "1.7a", "Play Bc5";
     Walk => "1.8", "Approach the centre";
     Switch => "1.9", "Change squares beside the centre";
     Reroute => "1.10", "Find another route";
@@ -202,6 +203,22 @@ fn in_cage(p: Position) -> bool {
     p.bishops() == targets(p.bk)
 }
 
+// Turn the king's corner to a1, then put Black on e4. Only this
+// arrangement of the two bishops has the approved c5 manoeuvre.
+fn play_bc5(p: Position, from: u8, to: u8) -> bool {
+    if !matches!(p.wk, 0 | 7 | 56 | 63) {
+        return false;
+    }
+    let view = Frame {
+        origin: p.wk,
+        transpose: p.bk ^ p.wk == square(b"d5"),
+    };
+    view.local(p.bk) == square(b"e4")
+        && view.local(from) == square(b"g1")
+        && view.local(to) == square(b"c5")
+        && p.bishops() & bit(view.actual(square(b"b3"))) != 0
+}
+
 /// Lower rule number wins, then higher preference and destination scores.
 /// Only moves that avoid stalemate and immediate capture reach this function.
 fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
@@ -264,6 +281,9 @@ fn priority(p: Position, q: Position) -> Option<(Rule, u8, u8)> {
             let preference = 2 * u8::from(neither_central && steps >= 3) + u8::from(central);
             return Some((Prepare, preference, far));
         }
+    }
+    if play_bc5(p, from, to) {
+        return Some((Bc5, 0, 0));
     }
     let (x, y) = centre(to);
     Some((Reroute, 0, 6 - x - y))

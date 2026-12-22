@@ -278,21 +278,60 @@ fn ba6_reaches_the_first_cage_in_at_most_six_moves() {
     assert_eq!(Audit::default().line(start(board)).len(), 29);
 }
 
+#[test]
+fn bc5_keeps_the_king_still_in_all_eight_views() {
+    let mut audit = Audit::default();
+    for (board, expected) in [
+        ("8/8/8/8/4k3/1B6/8/K5B1", "g1c5"),
+        ("8/8/8/8/3k4/6B1/8/1B5K", "b1f5"),
+        ("K5B1/8/1B6/4k3/8/8/8/8", "g8c4"),
+        ("1B5K/8/6B1/3k4/8/8/8/8", "b8f4"),
+        ("8/B7/8/3k4/8/8/2B5/K7", "a7e3"),
+        ("8/7B/8/4k3/8/8/5B2/7K", "h7d3"),
+        ("K7/2B5/8/8/3k4/8/B7/8", "a2e6"),
+        ("7K/5B2/8/8/4k3/8/7B/8", "h2d6"),
+    ] {
+        check(board, Rule::Bc5, expected);
+        assert_eq!(
+            setup_paths(board),
+            [0, 0, 0, 133, 155, 1_750, 1_315, 10_328],
+            "{board}"
+        );
+        assert_eq!(audit.line(start(board)).len(), 30, "{board}");
+    }
+    // After 1.Bc5 Ke5, the ordinary entry rules give Daniel's 2.Ba3.
+    check("8/8/8/2B1k3/8/1B6/8/K7", Rule::Prepare, "c5a3");
+    // Moving either king one square in the starting picture removes 1.7a.
+    for board in ["8/8/8/4k3/8/1B6/8/K5B1", "8/8/8/8/4k3/1B6/8/1K4B1"] {
+        let moves = choices(start(board), State::default());
+        assert!(!moves.is_empty() && moves.iter().all(|c| c.rule != Rule::Bc5));
+    }
+}
+
 // Count complete paths, including different ways to reach the same board.
 fn setup_paths<const N: usize>(board: &str) -> [usize; N] {
     let mut paths = [0; N];
-    let mut stack = vec![(start(board), 0)];
+    let initial = start(board);
+    let mut stack = vec![(initial, 0)];
     while let Some((p, step)) = stack.pop() {
-        assert_eq!(p.wk, square("a1"));
+        assert_eq!(p.wk, initial.wk);
         let options = choices(p, State::default());
         assert!(!options.is_empty());
-        if options[0].rule == Rule::Approach {
+        // Check the pair after Black's reply, independently of the rule.
+        let (x, y) = (p.bk % 8, p.bk / 8);
+        let paired = x != y
+            && x + y != 7
+            && p.dark == square(if x + y < 7 { "e5" } else { "d4" })
+            && p.light == square(if x < y { "e4" } else { "d5" });
+        assert_eq!(options[0].rule == Rule::Approach, paired, "{p:?}");
+        if paired {
             paths[step] += 1;
             continue;
         }
         assert!(step + 1 < N);
         for c in options {
             assert_eq!(c.next, State::default());
+            assert!(p.white_moves().any(|q| q == c.after));
             assert!(!c.after.can_capture() && !c.after.stalemate() && !c.after.mate());
             stack.extend(c.after.black_moves().map(|q| (q, step + 1)));
         }
@@ -523,8 +562,8 @@ fn all_starts_all_choices_and_all_replies() {
     let mut audit = Audit::default();
     let r = audit.run();
     assert_eq!((r.starts, r.draws), (2_503_608, 520));
-    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_824_384));
-    assert_eq!((r.white_edges, r.black_edges), (4_043_712, 17_489_864));
+    assert_eq!((r.maximum, r.at_limit, r.sum), (32, 0, 61_824_368));
+    assert_eq!((r.white_edges, r.black_edges), (4_043_704, 17_489_824));
     assert_eq!(r.finish_states, 1_280);
     // Different starts can reach the same continuation before the checks.
     assert_eq!(
@@ -533,6 +572,7 @@ fn all_starts_all_choices_and_all_replies() {
     );
     assert_eq!(r.by_rule[Rule::Save as usize], 52_976);
     assert_eq!(r.by_rule[Rule::CentralCheck as usize], 176);
+    assert_eq!(r.by_rule[Rule::Bc5 as usize], 8);
     assert!(r.by_rule.iter().all(|&n| n > 0));
     assert_eq!(r.by_rule.iter().sum::<usize>(), r.white_edges);
     assert_eq!(audit.line(r.longest).len(), usize::from(r.maximum));
