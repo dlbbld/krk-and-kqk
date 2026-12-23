@@ -290,10 +290,6 @@ development branch prepared for a release; this section is about `main`.
   GitHub's branch activity log records before the deletion, never a local
   branch, which may be stale.
 
-Reason: on 17 December 2026 an assistant deleted this branch during a clean-up
-and switched the default branch; it was restored on 18 December 2026 at the
-exact commit.
-
 ## Writing the paper and the method books
 
 [PROJECT_DNA.md](PROJECT_DNA.md#primary-editorial-objective) gives the editorial
