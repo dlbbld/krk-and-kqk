@@ -69,35 +69,30 @@
 
 ## Method independence
 
-Found on 2026-12-23 by a read-only check: no method should use code of another
-method, apart from genuinely shared code such as the chess rules. Daniel asked
-to record these findings and not to fix them yet. No fix changes a playing rule.
-Fixes in `src/` or `proof/` change the source identity, so the example games
-need re-pinning afterwards.
+Completed in `3854f7faf5e0337a4cf1402f6a5c7ff9dcedb433` under the
+[method independence rule](AGENTS.md#one-definition-for-one-thing). No playing rule changed.
 
-- [ ] Lean proofs: the KRK Quarter-board proof imports the half-board files
-  (`proof/QuarterMethod.lean` imports `Game.lean`, which imports the half-board
-  `Method.lean`) and uses `corner`, `opposition` and `smallest` from
-  `Method.lean`. The KQK Knight Follow proof imports the half-board `Table.lean`
-  (`proof/KnightFollowGame.lean`) and uses `boards`, `unknown` and `dead`. Move
-  these six generic definitions into a shared file, so that neither proof loads
-  the half-board method.
-- [ ] KRK King-Pursuit has a second, outdated implementation:
-  `tools/krk_king_pursuit.py` ("Explore the KRK King-Pursuit study") plays the
-  prototype of 8 December in `tools/checks/active_krk_probe.py` (audited by
-  `tools/checks/krk_dec1_audit.py`), not the adopted rules checked by
-  `tools/checks/krk_king_pursuit_all_starts.py`. Nothing refers to it. Decide
-  whether to remove it or rename it as the prototype.
-- [ ] Move `half_board_cage` (with `Axis`) from the shared `src/board.rs` into
-  `src/krk/half.rs`; only the half-board method uses it.
-- [ ] Remove `corner_opposition` and `empty_edge_line` from `src/board.rs`; no
-  current method uses them (left over from the removed queen methods).
-- [ ] `tools/checks/knight_follow_inversion_paths.py` imports `graph_data` from
-  the half-board experiment `krk_half_edge_push_experiment.py` but defines its
-  own `graph_data`, so the import is unused. Remove the import.
+- [x] The three Lean proofs use [Shared.lean](proof/Shared.lean) for geometry,
+  placement numbering and table checks. Quarter-board implements its own
+  rare corner waiting step. Neither Quarter-board nor Knight Follow loads
+  the Half-board method.
+- [x] Kept the 8 December King-Pursuit explorer as
+  [a prototype](tools/krk_king_pursuit_prototype.py). The
+  [adopted rules checker](tools/checks/krk_king_pursuit_all_starts.py) is unchanged.
+- [x] Moved `Axis` and the cage calculation into [Half-board](src/krk/half.rs)
+  behind its existing `cage` function.
+- [x] Removed the unused `corner_opposition` and `empty_edge_line` helpers
+  from the board library.
+- [x] The Knight Follow inversion checker uses the imported `graph_data`.
+  It has no local copy. Moved the reader to [method_graph.py](tools/method_graph.py)
+  so the inversion, preparation and UCI checks can run without the Half-board
+  experiment.
 
-The check scanned the checkers under `tools/` for imports between methods by
-file name and did not read each one in full.
+[Regression tests](tests/test_method_independence.py) check the Lean imports,
+compile each Rust controller in isolation, check the board library and load
+the three Python clients with the experiment unavailable. The 59 illustrated
+games now reference the source commit above and runtime identity
+`2b2bd6b323ab1fee`. Only their two source headers changed.
 
 ## Deferred questions
 
