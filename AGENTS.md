@@ -99,6 +99,9 @@ continue with other work.
   The one exception: each method document also carries its own complete
   definitions, so its review packet stays self-contained; the glossary gate
   checks those copies against the master.
+- A method defines only the words its rules use, so it stays lean for the human
+  reader. It takes each shared term from the glossary; the glossary is not a
+  block to copy into every method.
 - Terms are added or renamed only by Daniel. When a new term is needed,
   suggestions are welcome, but Daniel must approve the term before it is used.
   A term holds throughout the branch, has one definition and is unambiguous.
