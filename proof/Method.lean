@@ -1,4 +1,4 @@
-import Chess
+import Shared
 
 /-! The KRK half-board method, written from
 `docs/methods/krk-half-board-method.md`, rules 0.1 to 2.F7 and the trap mate.
@@ -48,7 +48,6 @@ structure Mv where
 
 /-! ### Exchanging files and ranks -/
 
-def tsq (s : Nat) : Nat := sq (rankOf s) (fileOf s)
 def tpos (p : Pos) : Pos := ⟨tsq p.wk, tsq p.bk, tsq p.r⟩
 
 def flipMode : Mode → Mode
@@ -78,18 +77,6 @@ def rankDepth (p : Pos) : Nat :=
 def fileDepth (p : Pos) : Nat :=
   if fileOf p.r < fileOf p.bk then 8 - fileOf p.r else fileOf p.r + 1
 
-def corner (s : Nat) : Bool :=
-  (fileOf s == 0 || fileOf s == 7) && (rankOf s == 0 || rankOf s == 7)
-
-/-- The kings share a file with one square between them. -/
-def oppositionOnFile (p : Pos) : Bool :=
-  fileOf p.wk == fileOf p.bk && dist (rankOf p.wk) (rankOf p.bk) == 2
-
-def oppositionOnRank (p : Pos) : Bool :=
-  rankOf p.wk == rankOf p.bk && dist (fileOf p.wk) (fileOf p.bk) == 2
-
-def opposition (p : Pos) : Bool := oppositionOnFile p || oppositionOnRank p
-
 /-- The outer ranks and files, including their corners. -/
 def isBoardEdge (s : Nat) : Bool :=
   rankOf s == 0 || rankOf s == 7 || fileOf s == 0 || fileOf s == 7
@@ -107,10 +94,6 @@ def rookToFile (p : Pos) (f : Nat) (mode : Mode) (mustMate : Bool := false) : Li
 /-- "Move the rook onto rank `r`": every legal rook move ending on that rank. -/
 def rookToRank (p : Pos) (r : Nat) (mode : Mode) (mustMate : Bool := false) : List Mv :=
   ((rookTargets p).filter fun t => rankOf t == r).map fun t => rookTo p t mode mustMate
-
-/-- Keep the elements of `l` with the smallest value of `f`. -/
-def smallest (f : Nat → Nat) (l : List Nat) : List Nat :=
-  l.filter fun x => l.all fun y => f x ≤ f y
 
 /-! ### Phase zero -/
 

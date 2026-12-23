@@ -1,4 +1,7 @@
-"""Explore the KRK King-Pursuit study from its recorded starting position."""
+"""Explore the 8 December King-Pursuit prototype from its recorded start.
+
+For the adopted rules see checks/krk_king_pursuit_all_starts.py.
+"""
 
 import argparse
 from pathlib import Path
@@ -25,7 +28,7 @@ def choices(board, phase):
 def advance(board, phase, move):
     allowed = choices(board, phase)
     if move not in allowed:
-        raise ValueError(f"{board.san(move)} is outside King-Pursuit at {board.fen()}")
+        raise ValueError(f"{board.san(move)} is outside the King-Pursuit prototype at {board.fen()}")
     next_phase, _ = allowed[move]
     board.push(move)
     return next_phase

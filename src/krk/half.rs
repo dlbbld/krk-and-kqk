@@ -12,10 +12,16 @@ use crate::core::{
     on_board, rank_of, rook_safe, square_at, white_moves,
 };
 
+use crate::board::is_corner;
+
 pub type Move = (u8, u8);
 
-pub use crate::board::Axis;
-use crate::board::is_corner;
+/// A geometric half-board direction, without method state or rule priority.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum Axis {
+    Rank,
+    File,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
@@ -213,7 +219,16 @@ impl Play {
 /// The written KRK half-board depth includes the rook line and is this value + 1.
 /// Keep this shared representation for callers, including experimental variants.
 pub fn cage(king: u8, rook: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
-    crate::board::half_board_cage(king, rook, black, axis)
+    let orientations = match axis {
+        Axis::Rank => [0, 1],
+        Axis::File => [2, 3],
+    };
+    orientations.into_iter().find_map(|orientation| {
+        let k = rank_of(north_frame(orientation, king));
+        let p = rank_of(north_frame(orientation, rook));
+        let b = rank_of(north_frame(orientation, black));
+        (k < p && p < b).then_some((7 - p, orientation))
+    })
 }
 
 fn sole_axis(king: u8, rook: u8, black: u8) -> Option<Axis> {

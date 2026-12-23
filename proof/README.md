@@ -326,6 +326,7 @@ With the mating move taken along the other line, all 16 fail.
 | file | holds |
 | --- | --- |
 | [Chess.lean](Chess.lean) | the chess rules for king and rook against king: legal positions, White's and Black's moves, check, capture of the rook, checkmate |
+| [Shared.lean](Shared.lean) | geometry, placement numbering and table checks used across the three proofs |
 | [Method.lean](Method.lean) | the method, rules 0.1 to 2.F7 and the trap mate, as the list of permitted moves in each state |
 | [Game.lean](Game.lean) | `wins`, the numbering of states, and the theorem `sound` |
 | [Table.lean](Table.lean) | the computation of a move count for every state, and the check `certified` |

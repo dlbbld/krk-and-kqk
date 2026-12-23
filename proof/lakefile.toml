@@ -14,7 +14,7 @@ name = "Kernel"
 
 [[lean_lib]]
 name = "Krk"
-roots = ["Chess", "Method", "Game", "Table", "History", "QuarterFinish", "QuarterMethod", "QuarterGraph", "KqkChess", "KnightFollow", "KnightFollowGame", "KnightFollowHistory"]
+roots = ["Chess", "Shared", "Method", "Game", "Table", "History", "QuarterFinish", "QuarterMethod", "QuarterGraph", "KqkChess", "KnightFollow", "KnightFollowGame", "KnightFollowHistory"]
 precompileModules = true
 
 [[lean_lib]]

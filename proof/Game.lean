@@ -37,9 +37,6 @@ def Mode.ofCode : Nat → Mode
   | 9 => .rankPending | 10 => .filePending | 11 => .rankMate | 12 => .fileMate
   | _ => .start
 
-/-- Number of placements of three pieces on 64 squares. -/
-def boards : Nat := 262144
-
 /-- Number of state numbers: 13 memories for each placement. -/
 def stateCount : Nat := 13 * boards
 
@@ -47,17 +44,13 @@ def enc (s : St) : Nat :=
   s.pos.wk + 64 * s.pos.bk + 4096 * s.pos.r + boards * s.mode.code
 
 def dec (i : Nat) : St :=
-  ⟨⟨i % 64, i / 64 % 64, i / 4096 % 64⟩, Mode.ofCode (i / boards)⟩
+  ⟨decodePlacement i, Mode.ofCode (i / boards)⟩
 
 /-- The starting-board enumeration represents every in-bounds placement. -/
 theorem start_index (wk bk r : Nat) (hw : wk < 64) (hb : bk < 64) (hr : r < 64) :
     ∃ i, i < boards ∧ dec i = ⟨⟨wk,bk,r⟩, .start⟩ := by
-  let i := wk + 64*bk + 4096*r
-  have hi : i < boards := by dsimp [i, boards]; omega
-  have h₁ : i % 64 = wk := by dsimp [i]; omega
-  have h₂ : i / 64 % 64 = bk := by dsimp [i]; omega
-  have h₃ : i / 4096 % 64 = r := by dsimp [i]; omega
-  exact ⟨i, hi, by simp only [dec, h₁, h₂, h₃, Nat.div_eq_of_lt hi, Mode.ofCode]⟩
+  obtain ⟨i, hi, hp⟩ := placement_index wk bk r hw hb hr
+  exact ⟨i, hi, by simp only [dec, hp, Nat.div_eq_of_lt hi, Mode.ofCode]⟩
 
 /-! ### The local condition on a table of move counts
 

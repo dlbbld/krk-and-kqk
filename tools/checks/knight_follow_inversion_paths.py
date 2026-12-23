@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from method_tools import source_digest
-from krk_half_edge_push_experiment import graph_data
+from method_graph import graph_data
 
 
 def main():

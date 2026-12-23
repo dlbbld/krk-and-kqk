@@ -10,7 +10,7 @@ import chess.pgn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from method_tools import checked_graph_source
-from checks.krk_half_edge_push_experiment import graph_data
+from method_graph import graph_data
 
 
 def score_moves(edges, values):

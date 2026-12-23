@@ -1,5 +1,5 @@
 import KnightFollow
-import Table
+import Shared
 
 /-! The game between the Knight Follow method and Black,
 and the argument that a table of move counts proves the

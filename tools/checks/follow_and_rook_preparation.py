@@ -11,7 +11,7 @@ import chess
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from method_tools import checked_graph_source, source_digest
-from krk_half_edge_push_experiment import graph_data
+from method_graph import graph_data
 
 
 def read_graph(path, method):

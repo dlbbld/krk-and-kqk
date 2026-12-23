@@ -1,5 +1,4 @@
 import QuarterMethod
-import Table
 
 namespace Quarter
 
@@ -18,12 +17,11 @@ def place (p : Pos) := p.wk + 64*p.bk + 4096*p.r
 def index (s : State) := place s.pos + boards * memories.idxOf s.mem
 def capacity := boards * memories.length
 def decode (i : Nat) : State :=
-  ⟨(dec i).pos, memories[i / boards]?.getD .start⟩
+  ⟨decodePlacement i, memories[i / boards]?.getD .start⟩
 
 theorem initial_index (wk bk r : Nat) (hw : wk < 64) (hb : bk < 64) (hr : r < 64) :
     ∃ i, i < boards ∧ decode i = ⟨⟨wk,bk,r⟩, .start⟩ := by
-  obtain ⟨i, hi, h⟩ := start_index wk bk r hw hb hr
-  have hp := congrArg St.pos h
+  obtain ⟨i, hi, hp⟩ := placement_index wk bk r hw hb hr
   exact ⟨i, hi, by simp [decode, hp, Nat.div_eq_of_lt hi, memories]⟩
 
 inductive Side where | white | black

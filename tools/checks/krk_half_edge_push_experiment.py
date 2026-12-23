@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 import method_tools as mt
 import method_graph
+from method_graph import graph_data  # Also used by the original experiment callers.
 import live_checks
 import chess
 
@@ -224,23 +225,6 @@ def user_example_probe():
     assert len(patterns) == 2
     return {'all_supplied_variation_plies_legally_replayed':plies,
             'mainline_white_moves':47,'mainline_ends_in_mate':True,'patterns':patterns}
-
-
-def graph_data(path):
-    roots, values, positions, memories, edges = {}, [], [], [], []
-    labels = Counter()
-    with path.open() as stream:
-        for line in stream:
-            row = line.rstrip('\n').split('\t')
-            if row[0] == 'node':
-                assert int(row[1]) == len(values)
-                values.append(None if row[4] == '-' else int(row[4]))
-                positions.append(row[5]); memories.append(row[6]); edges.append([])
-                if row[2] == '1': roots[row[5]] = int(row[1])
-            elif row[0] == 'edge':
-                edges[int(row[1])].append((row[3], row[4], None if row[5] == '-' else int(row[5]), row[6]))
-                labels[row[6]] += 1
-    return roots, values, positions, memories, edges, labels
 
 
 def replay_line(data, root):

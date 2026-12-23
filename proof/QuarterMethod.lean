@@ -1,5 +1,5 @@
 import QuarterFinish
-import Game
+import Shared
 
 /-! The KRK quarter-board procedure, written from
 `docs/methods/krk-quarter-board-method.md`. Direct continuations are distinct
@@ -64,12 +64,16 @@ def cornerTask (p : Pos) : List Move :=
     ts.map fun t => rook p t (.cornerWait ax)
   else mate p ax
 
+/-- Rare corner start mate, step 2. Transpose B to the file shared in A. -/
 def cornerWait (p : Pos) (ax : Axis) : List Move :=
-  -- The same waiting step as half-board 0.1(2), transposed for shared ranks.
-  let ms := match ax with
-    | .rank => zeroA2 p
-    | .file => onFiles zeroA2 p
-  ms.map fun m => ⟨m.pos, .lastMate ax, false⟩
+  let orient := fun t => if ax == .rank then t else tsq t
+  let r := orient p.r
+  let rr := rankOf r
+  let br := rankOf (orient p.bk)
+  if rr == br then [] else
+    let away := if br < rr then (if rr < 7 then rr + 1 else rr - 1)
+                else (if 0 < rr then rr - 1 else rr + 1)
+    [rook p (orient (sq (fileOf r) away)) (.lastMate ax)]
 
 def guardedBuild (p : Pos) : List Nat :=
   (rookTargets p).filter fun t => adjacent p.wk t && (cageCorner {p with r := t}).isSome

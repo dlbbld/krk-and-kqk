@@ -42,13 +42,6 @@ pub fn knight_distance(a: u8, b: u8) -> bool {
     )
 }
 
-/// A cornered king and the other king on the same edge, one square between.
-pub fn corner_opposition(king: u8, black: u8) -> bool {
-    is_corner(black)
-        && ((file_of(king) == file_of(black) && (rank_of(king) - rank_of(black)).abs() == 2)
-            || (rank_of(king) == rank_of(black) && (file_of(king) - file_of(black)).abs() == 2))
-}
-
 pub fn fen_three(king: u8, piece_square: u8, piece: u8, black: u8, white_to_move: bool) -> String {
     let mut b = [b'.'; 64];
     b[king as usize] = b'K';
@@ -171,36 +164,7 @@ pub fn from_north_frame(orientation: usize, square: u8) -> u8 {
     }
 }
 
-/// A geometric half-board direction, without method state or rule priority.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum Axis {
-    Rank,
-    File,
-}
-
-/// Depth and north-facing frame when the piece line strictly separates kings.
-pub fn half_board_cage(king: u8, piece: u8, black: u8, axis: Axis) -> Option<(i32, usize)> {
-    let orientations = match axis {
-        Axis::Rank => [0, 1],
-        Axis::File => [2, 3],
-    };
-    orientations.into_iter().find_map(|orientation| {
-        let k = rank_of(north_frame(orientation, king));
-        let p = rank_of(north_frame(orientation, piece));
-        let b = rank_of(north_frame(orientation, black));
-        (k < p && p < b).then_some((7 - p, orientation))
-    })
-}
-
 /// Whether a square is one of the four corners.
 pub fn is_corner(square: u8) -> bool {
     matches!(file_of(square), 0 | 7) && matches!(rank_of(square), 0 | 7)
-}
-
-/// Whether a square lies on a board-edge line occupied by neither king.
-pub fn empty_edge_line(square: u8, king: u8, black: u8) -> bool {
-    [0, 7].into_iter().any(|edge| {
-        (file_of(square) == edge && file_of(king) != edge && file_of(black) != edge)
-            || (rank_of(square) == edge && rank_of(king) != edge && rank_of(black) != edge)
-    })
 }
