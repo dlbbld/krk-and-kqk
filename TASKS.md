@@ -68,6 +68,38 @@
 - [ ] In KQK Knight Follow, the introduction says the instructions include “the mating manoeuvres”, and the explanations say “Where the rule is a manoeuvre”, although the method has no manoeuvre in the sense of the paper's Section 3. Knight Follow is frozen; change it only if Daniel names it (M1 of the release-day paper review of 7 December).
 - [ ] Simplify step 2 of the KRK Half-board [king approach square definition](docs/methods/krk-half-board-method.md#king-approach). Proposed wording for rank play is “From that square, step one square along the rank towards the farther edge of the board.” Use “along the file” in file play.
 
+## Method independence
+
+Found on 2026-12-23 by a read-only check: no method should use code of another
+method, apart from genuinely shared code such as the chess rules. Daniel asked
+to record these findings and not to fix them yet. No fix changes a playing rule.
+Fixes in `src/` or `proof/` change the source identity, so the example games
+need re-pinning afterwards.
+
+- [ ] Lean proofs: the KRK Quarter-board proof imports the half-board files
+  (`proof/QuarterMethod.lean` imports `Game.lean`, which imports the half-board
+  `Method.lean`) and uses `corner`, `opposition` and `smallest` from
+  `Method.lean`. The KQK Knight Follow proof imports the half-board `Table.lean`
+  (`proof/KnightFollowGame.lean`) and uses `boards`, `unknown` and `dead`. Move
+  these six generic definitions into a shared file, so that neither proof loads
+  the half-board method.
+- [ ] KRK King-Pursuit has a second, outdated implementation:
+  `tools/krk_king_pursuit.py` ("Explore the KRK King-Pursuit study") plays the
+  prototype of 8 December in `tools/checks/active_krk_probe.py` (audited by
+  `tools/checks/krk_dec1_audit.py`), not the adopted rules checked by
+  `tools/checks/krk_king_pursuit_all_starts.py`. Nothing refers to it. Decide
+  whether to remove it or rename it as the prototype.
+- [ ] Move `half_board_cage` (with `Axis`) from the shared `src/board.rs` into
+  `src/krk/half.rs`; only the half-board method uses it.
+- [ ] Remove `corner_opposition` and `empty_edge_line` from `src/board.rs`; no
+  current method uses them (left over from the removed queen methods).
+- [ ] `tools/checks/knight_follow_inversion_paths.py` imports `graph_data` from
+  the half-board experiment `krk_half_edge_push_experiment.py` but defines its
+  own `graph_data`, so the import is unused. Remove the import.
+
+The check scanned the checkers under `tools/` for imports between methods by
+file name and did not read each one in full.
+
 ## Deferred questions
 
 - Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)
