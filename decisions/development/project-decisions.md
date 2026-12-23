@@ -56,7 +56,7 @@ strategy works and tell Daniel. Show the position, the conflict and the
 best available evidence. Distinguish inability to find a practical rule
 from proof that White cannot force the pair. Record early bishop mates
 separately. Never introduce a king move to close a gap without his explicit
-agreement. See the [standing instructions](../../AGENTS.md#kbbk-phase-one-must-use-bishops-only).
+agreement.
 
 Daniel approved [1.Bc5 before 1.8](../kbbk-bishop-only-2026-12-22.md)
 with Ka1, Bb3, Bg1 against Ke4, including rotations and reflections.

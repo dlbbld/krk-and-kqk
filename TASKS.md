@@ -11,8 +11,7 @@
   keep early bishop mates separate,
   and show Daniel any positions where the goal cannot be forced.
   Obtain explicit agreement before adopting any new playing rule or
-  exception. Follow the
-  [bishop-only instructions](AGENTS.md#kbbk-phase-one-must-use-bishops-only).
+  exception.
 - [ ] With Black on g4 the [direct six](docs/methods/examples/kbbk/six.pgn)
   now works. With Black on e6 instead the [32-move game](docs/methods/examples/kbbk/longest.pgn)
   from `8/8/4k3/8/8/8/1K5B/1B6 w - - 0 1` still plays

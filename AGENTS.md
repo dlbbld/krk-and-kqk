@@ -1,50 +1,126 @@
 # Project instructions for AI assistants
 
-Read [PROJECT_DNA.md](PROJECT_DNA.md) before working on this project. It
-summarises Daniel's standing decisions about the methods, their presentation
-and publication. The dated decisions themselves are in the
+**This file holds every instruction for this project, for Codex and Claude Code
+alike.** `CLAUDE.md` only imports this file. Add or change rules here and nowhere
+else. A rule that exists only in one assistant's memory or in a second
+instruction file is not a project rule. Keep this file under 32 KiB: Codex
+silently truncates project instructions beyond that size.
+
+**First read [PROJECT_DNA.md](PROJECT_DNA.md) in full.** It summarises Daniel's
+standing decisions about the methods, their presentation and publication. The
+dated decisions themselves are in the
 [project decision log](decisions/development/project-decisions.md); consult
 the entries for the area you work in.
 
-## KBBK phase one must use bishops only
+@PROJECT_DNA.md
 
-**Current development constraint.** Find out how far we can get using
-the bishops alone. In phase one **keep our king on its starting square**.
-Never introduce a phase-one king move without Daniel's explicit approval,
-even to clear a central square such as d4. Daniel may later approve a
-king move for specific circumstances. Phase zero remains the separate
-approved finish to avoid stalemate and give mate.
+## Working with Daniel
 
-Use only the bishops to force the correct central pair for Black's triangle.
-Check the pair after Black's reply. Recognize the
-[direct six as well as the twelve](decisions/kbbk-six-square-entry-2026-12-22.md).
-Never expand a completed six to twelve to satisfy a setup test. Our king
-may be inside the cage. Count an earlier bishop mate separately. Start
-the king walk only after the pair is in place.
+Work step by step with Daniel unless he has explicitly started an autonomous
+run (next section).
 
-1. Check the written rules and controller against every legal defence,
-   including every permitted White choice. **Any phase-one king move
-   invalidates the line**, including a clearance, approach, wait or king
-   move giving mate. Never present that line as a valid method game or
-   longest PGN, even with a warning or a passing mate audit.
-2. If the method cannot continue with bishops alone, stop the line and
-   report **METHOD INCOMPLETE**. Give Daniel the FEN, the moves and the
-   affected rules. Continue the investigation by testing **all legal bishop moves**
-   with our king fixed. Distinguish a missed solution, a proved impossibility
-   and an incomplete search. A failed line or a search cutoff proves nothing
-   about impossibility. If no bishop-only solution exists, show the position
-   and explain why. Daniel decides whether and when to allow a king move.
-3. Run the [bishop-only check](kbbk/README.md#check-the-bishop-only-objective)
-   before recommending or publishing a KBBK method change. Report its result
-   separately from the mate bound. Keep unresolved cases visible. Never fill
-   a gap with a king move, an exclusion or a hidden fallback. Obtain Daniel's
-   explicit agreement to any proposed exception or new playing rule first.
+- Do what was asked, and nothing more. A question gets an answer and no action.
+  Feedback or a correction gets a reply, not a change in the repository.
+- Before any work, restate the task and its deliverable in one sentence. If that
+  is not what Daniel asked, ask.
+- If an instruction is open or ambiguous, ask before acting. Do not pick an
+  interpretation and run with it. Before building one of Daniel's spoken rule
+  ideas, state the exact reading in one line and ask when anything is ambiguous.
+- Do not choose goals, change a definition or reimplement something the project
+  already has unless Daniel asks for it.
+- Small, clearly labelled experiments need no prior agreement, also when they
+  optimise, as long as they leave the adopted method, its definitions and the
+  project's goals unchanged; see
+  [Take initiative](#take-initiative-get-agreement-before-adopting-additional-method-changes).
+- Make only the changes Daniel requested. Applying a change to other methods for
+  consistency, rewording a phrase while editing, adding definitions or copying
+  shared text must be proposed first. An approved list of corrections is exactly
+  that list. Name further alignment findings and wait for his word. In the
+  closing message, name every change made.
+- Install a tool the work needs directly (Homebrew, pip into the project
+  `.venv`, cargo, npm) and say what was installed. This does not cover account
+  sign-ins or anything needing Daniel's password.
+- "Stop", "don't continue" or "don't schedule" for a reviewer, method or run
+  means stop every process for it at once, then confirm what was stopped. Never
+  start, resume or complete a stopped reviewer or method unless Daniel names it.
+  When an instruction could mean "now" or "after it finishes", ask before
+  spending his quota.
+- Daniel's personal remarks in chat are context only. Never put them into any
+  committed or published file. When recording something he dictated, record the
+  substance and leave personal asides out.
+- Do not link to changed files or send them as file cards in chat; name them in
+  plain text (Daniel, 2026-10-27, until he says otherwise).
 
-The [current conflict](decisions/development/project-decisions.md#kbbk-bishop-only-setup-2026-12-22)
-is open. Keep this check in place across future revisions unless Daniel
-explicitly changes the objective.
+### Chess positions and examples in chat
+
+- Give every position as FEN, unprompted, never only as prose such as "king a1,
+  queen b1". When there are moves, give them as PGN.
+- Say whether an example is rank play or file play.
+
+## Autonomous runs (only when Daniel starts one)
+
+The rules of this section apply **only to an autonomous run**: one Daniel has
+explicitly started, for example with "run autonomously" or "go on for a few hours".
+In such a run, keep going without asking, and confirm your own course:
+
+- before each new direction, restate the run's goal and check that the step
+  serves it;
+- do not change the goal itself, for example from writing a method down to
+  optimising it; record such a change as an open question for Daniel instead;
+- reuse the project's existing definitions and tools;
+- state with every figure whose rules it measures.
+
+**Keep working until Daniel says stop**, or until the run's goal is reached.
+
+- Never end a turn with "want me to run that?" or "say go and I'll...". Run it.
+- A failed hypothesis is not a stopping point. Record it, form the next
+  hypothesis from what it taught, and continue immediately. A solved problem is
+  not a stopping point either: if an improvement is found, keep working on it.
+- If a direction is genuinely ambiguous, choose the most promising option, state
+  the choice in one line and proceed. Daniel redirects later.
+- Use background tasks for long runs and chain the next experiment immediately.
+
+**Reporting is not stopping.** Report findings as a side effect of working, never
+as a substitute for it. A finished milestone, a clean commit or a written report
+is no reason to hand back. Writing "next up is X" means start X now. Stop only
+when Daniel says so or there is genuinely no way forward: a hard external blocker
+(a permission or paid resource only Daniel can give) or a change of the
+project's direction.
+
+The rules on method changes, publishing, releases and `main` still apply in an
+autonomous run. Record a decision that is Daniel's as an open question and
+continue with other work.
+
+## One definition for one thing
+
+- Every concept has exactly one definition, in one appropriate place. Every other
+  document refers to that definition instead of restating it. The shared terms of
+  the methods are defined in the [glossary](docs/glossary.md), the master copy.
+  The one exception: each method document also carries its own complete
+  definitions, so its review packet stays self-contained; the glossary gate
+  checks those copies against the master.
+- Terms are added or renamed only by Daniel. When a new term is needed,
+  suggestions are welcome, but Daniel must approve the term before it is used.
+  A term holds throughout the branch, has one definition and is unambiguous.
+- Before writing a definition, a test or a tool, search the repository for the
+  existing one and reuse it. If it seems to need changing, ask Daniel first. Never
+  redefine silently in a new document. If several definitions of one concept are
+  found, stop and report it as a defect.
+- Methods are separate and independent. No method uses code of another method;
+  only genuinely independent code (the rules of chess, the shared checker,
+  definitions kept in one place) is shared.
+- A general check, proof step, test or table row that one method has, all
+  methods get, unless it is specific to one method's geometry. Otherwise say
+  plainly which method lacks it and why. In a review, flag a lone "no" or a
+  missing counterpart even when the statement is true.
+- State with every figure whose rules and configuration it measures: a method as
+  written, a draft, an experiment or exact computer play. A figure measured in
+  another configuration is stale; re-derive it before quoting it. Never present a
+  measurement of one's own rules as a property of a named method.
 
 ## Take initiative; get agreement before adopting additional method changes
+
+Daniel authors every method rule. Flag a gap in a method; never fill it in.
 
 Daniel clarified this on 2026-10-15 for both Codex and Claude Code: carry out
 method changes he explicitly requests with ordinary progress updates. Those
@@ -70,6 +146,12 @@ an unrequested method correction to be helpful, or disclose it only afterwards.
 Fixing code to match already approved written instructions is ordinary
 implementation work; changing those playing instructions requires approval.
 
+After Daniel adopts a change to an article method, follow the
+[checklist after an adopted method change](decisions/development/method-change-checklist.md).
+
+KQK Knight Follow is frozen: do not propose, measure or implement changes to its
+instructions, wording included, unless Daniel names them himself.
+
 ## Meaning of "publish" in chat
 
 Daniel defined this on 2026-10-14: in project chats, **"publish" means commit
@@ -78,12 +160,19 @@ Carry out both steps without asking for another confirmation. A release,
 archival deposit, manuscript submission or readiness announcement requires an
 explicit request for that action and follows the applicable policy below.
 
+Push every commit in the same turn, without asking (Daniel, 2026-10-26): fetch
+first, rebase only your own unpushed commits, push, and say in one line what was
+pushed. The other assistant works from the pushed branch.
+
 ## Release scope
 
 Tag `1.0.0` identifies the scientific paper and its method books. Follow
 [RELEASING.md](RELEASING.md#release-scope) for ordinary software and
 research releases. Preserve unchanged editions at their original version.
 A repository version change alone does not reopen the publication gate.
+Software and research releases that retain the published `1.0.0` editions, and
+clearly labelled development releases, follow [RELEASING.md](RELEASING.md#release-scope)
+without the gate.
 
 ## Publication gate
 
@@ -111,8 +200,8 @@ feedback is welcome and may inform future revisions. Review concrete readability
 ambiguity, calculations, memory and other player obligations; support claims
 with the appropriate evidence.
 
-Keep the other gate requirements and the exact-candidate decision; this framing
-does not itself certify publication readiness.
+Keep both qualifying independent AI reviews, the other gate requirements and the
+exact-candidate decision; this framing does not itself certify publication readiness.
 
 Check the gate against the exact methods and documents being published. Existing
 code audits, an old release, a passing test suite or a generic request to publish
@@ -186,17 +275,64 @@ Reason: on 17 December 2026 an assistant deleted this branch during a clean-up
 and switched the default branch; it was restored on 18 December 2026 at the
 exact commit.
 
+## Writing the paper and the method books
+
+[PROJECT_DNA.md](PROJECT_DNA.md#primary-editorial-objective) gives the editorial
+objective. In addition:
+
+- Word claims so that they are true, modest and still strong. Describe the
+  independent AI reviews as a cross-check: who implemented the methods from the
+  text, that the selector was fixed before comparison, who ran the comparison
+  and what agreed. Do not present them as a formal protocol or a list of stages.
+- In the paper's procedure sections, state what a rule or manoeuvre achieves in
+  the instructions' own vocabulary. Do not restate its mechanics, and never
+  introduce words the instructions do not use.
+- Do not assume that the paper's reader knows chess. Explain each board marking
+  and chess notion in one plain sentence, in the paper's own terms (attacked,
+  guarded, in check). Check the page flow after any addition.
+- The method books are for anyone who wants to learn the methods, mainly
+  beginners. This is an aim of the books, not a claim of the paper.
+- The annotated games with diagrams and rule numbers are the **method examples**;
+  the HTML book (with its PDF at release) is the **method book**. Use only these
+  two names. When someone says "companion", ask which is meant.
+
 ## Where things live
 
 | folder | holds | lifetime |
 | --- | --- | --- |
-| `docs/methods/` | the three instruction documents and their example games | permanent |
+| `docs/methods/` | the instruction documents and their example games | permanent |
 | `docs/` | the implementation guide and the publication plan | permanent |
 | `decisions/` | adoption and research records, with their evidence under `decisions/evidence/` | permanent |
 | `tools/checks/` | the checkers those records tell you to run | permanent |
 | `review-process/` | the current review and the current reply | throwaway |
 
+Several assistant sessions share one checkout. Keep it on the active development
+branch and never switch its branch; use `git worktree add` for a side branch.
+Stage named paths, never `git add -A`.
+
+When Daniel announces a series of small changes, run the quick checks (document
+gates, pytest, any check that reads the edited rule) after each one and the full
+`tools/live_checks.py` once, when he says the series is complete. For a small
+document change, run only the checks that read the changed files.
+
 ## The review exchange
+
+Only one kind of independent AI review exists, called the **independent AI
+review**; do not call it high-level or low-level. Start it only when Daniel asks.
+Once a review runs, start each next stage, and then the next method in the fixed
+order, without asking. Still ask before a method correction, a change to the
+review templates or a reviewer that keeps failing. Include the optional fourth
+stage on explanations and method book only when Daniel asks, and say before a
+launch whether it is included.
+
+When launching Codex as a reviewer, name the model Daniel chose explicitly
+(currently `gpt-6.2-sol` at effort high) and check the model recorded after
+launch. Never use a GPT Astra model, not even as a fallback; if the chosen model
+is unavailable, ask Daniel.
+
+In a paper review, the fresh reader only reads and asks concrete questions; the
+coordinator checks them against the existing evidence. Do not let it implement the
+procedures or run over the starting domain without Daniel's agreement.
 
 For Gemini independent reviews, actively supervise and keep Gemini progressing
 through all requested stages until the review is completed, committed and
@@ -217,6 +353,10 @@ Daniel's standing instruction, adopted on 2026-10-14: always commit and push
 completed reviews and review follow-ups to the active development branch in
 `review-process/review/`. Do not wait for a separate request to publish them.
 Include only the review and any authorized standing-policy updates in the commit.
+
+Review findings Daniel wants kept open go into the open-findings list in
+`review-process/review/`, a working document, not into `TASKS.md` or
+`decisions/`. Remove an entry when it is settled.
 
 **Each side clears only its own folder**, and only once the other side has been
 processed and anything lasting has been extracted. Do not clear the other
