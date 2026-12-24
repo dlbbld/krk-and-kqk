@@ -186,14 +186,13 @@ name in the changelog and release notes.
    everywhere. Correct other draft-only text or a wrong attachment before publishing
    and have both reviewers recheck affected items. Publication locks the assets.
    If a tagged file needs a substantive fix, follow the replacement steps below.
-4. Publish the checked draft after both reviewers clear it and Daniel has
-   authorized publishing the GitHub release. For a separately authorized
+4. Publish the checked draft after both reviewers clear it. For a separately authorized
    archive deposit, use the tagged `paper/paper.pdf` byte for byte and record
    the full commit SHA in the archive metadata. For arXiv, use the manuscript
    sources and required build inputs from the same tag.
 5. Delete obsolete remote development branches, and start the next branch from the newly
    released `main`. `main` itself is never one of them; see
-   [AGENTS.md](AGENTS.md#permanent-release-branch-pushed-tags-and-published-releases).
+   [AGENTS.md](AGENTS.md#main-version-tags-and-releases).
 
 ### Replacing a candidate
 
@@ -208,8 +207,8 @@ changelog, README and links for that release. For new editions, update their
 version references, dates and title pages, and rebuild their PDFs. If an archive
 is planned, check its Zenodo record and DOI reservation before deciding whether
 a new reservation is needed. Repeat the applicable release checks, including
-both independent reviews of the new tagged draft. Publication and
-archival deposit still require their respective authorizations.
+both independent reviews of the new tagged draft. An archival deposit still
+requires its own authorization.
 
 ## After a readiness release: submit the paper to arXiv
 

@@ -243,7 +243,7 @@ identified candidate; do not infer it from an earlier release or a generic reque
 to publish with missing checks.
 
 When all requirements are satisfied, link the completed report here and update
-the status consistently in this file, PROJECT_DNA.md, AGENTS.md, CLAUDE.md,
+the status consistently in this file, PROJECT_DNA.md, docs/publication-gate.md,
 README.md, paper/README.md and RELEASING.md. This certifies only that candidate, not future
 versions.
 
