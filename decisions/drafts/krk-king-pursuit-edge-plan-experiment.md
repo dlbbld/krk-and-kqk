@@ -1,9 +1,10 @@
 # King-Pursuit edge plan: an experiment
 
-**EXPERIMENT, not adopted.** The adopted King-Pursuit rules ([record](krk-king-pursuit-all-starts.md),
-[playing instructions](../../docs/methods/krk-king-pursuit-method.md)) are unchanged. This page
+**Edge play of the [daniel](#daniel) design adopted on 2026-12-25** as part of [King-Pursuit with
+rook cuts](../krk-king-pursuit-rook-cuts-2026-12-25.md). The other designs were not adopted. This page
 records four experimental rule sets built on 2026-12-17 from Daniel's edge plan, and what they
-achieve. Nothing here is a proposal to adopt; that is Daniel's decision.
+achieve. "Adopted" below means the rules of 15 December ([record](krk-king-pursuit-all-starts.md),
+[playing instructions](https://github.com/dlbbld/krk-and-kqk/blob/7925983f260cb198996e0d5a4248144e971393a1/docs/methods/krk-king-pursuit-method.md)).
 
 ## The question
 

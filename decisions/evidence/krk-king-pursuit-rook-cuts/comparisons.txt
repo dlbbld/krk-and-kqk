@@ -1,0 +1,18 @@
+Measured on commit e1183929c49aadaeb8eb98aea9ee00c6e209fa7a
+
+python compare_with_earlier_rules.py
+
+Rules of 15 December: 175,168 starts mate, longest 39, mean 24.991939, within 25 moves 77,896 (44.5%), longest game from 120 starts
+Rook cuts: 175,168 starts mate, longest 30, mean 19.031718, within 25 moves 142,880 (81.6%), longest game from 320 starts
+With rook cuts 152,412 starts are shorter, 22,468 the same, 288 longer (by at most 1)
+The longest games start from 41 positions up to rotation and reflection.
+In them the set-up always ends with rule 1.4 and phase 3, Black's king on a centre square (8 replies)
+
+python compare_with_experiment.py
+
+Same White moves in all 226,248 positions with White to move (226,744 pairs).
+
+python compare_readings.py reading-one.py reading-two.py
+
+reading-one.py: 0 differences in 226,248 positions with White to move.
+reading-two.py: 0 differences in 226,248 positions with White to move.

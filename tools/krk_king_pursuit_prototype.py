@@ -1,6 +1,6 @@
 """Explore the 8 December King-Pursuit prototype from its recorded start.
 
-For the adopted rules see checks/krk_king_pursuit_all_starts.py.
+For the adopted rules see checks/krk_king_pursuit_method.py.
 """
 
 import argparse

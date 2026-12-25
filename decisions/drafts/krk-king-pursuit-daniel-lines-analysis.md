@@ -2,7 +2,7 @@
 
 **Working analysis of 2026-12-17.** It compares Daniel's two shorter lines from the longest
 King-Pursuit start with the adopted rules ([record](krk-king-pursuit-all-starts.md),
-[playing instructions](../../docs/methods/krk-king-pursuit-method.md)) and with a KRK tablebase. It
+[playing instructions](https://github.com/dlbbld/krk-and-kqk/blob/7925983f260cb198996e0d5a4248144e971393a1/docs/methods/krk-king-pursuit-method.md)) and with a KRK tablebase. It
 led to the [edge-plan experiment](krk-king-pursuit-edge-plan-experiment.md). The data and programs are
 in the [evidence folder](../evidence/krk-king-pursuit-daniel-lines/).
 

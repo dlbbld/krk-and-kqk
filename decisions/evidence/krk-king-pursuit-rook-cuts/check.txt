@@ -1,0 +1,4 @@
+All 175,168 starts mate. Longest game 30 White moves, mean 19.031718122.
+Set-up at most 14 moves. After the move that begins phase two, three or four: at most 21, 27 or 16 more.
+226,248 positions with White to move, counted once for each phase and picture. No game reaches a position three times.
+The 15 saved games follow the instructions.

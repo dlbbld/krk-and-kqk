@@ -78,7 +78,7 @@ Completed in `3854f7faf5e0337a4cf1402f6a5c7ff9dcedb433` under the
   the Half-board method.
 - [x] Kept the 8 December King-Pursuit explorer as
   [a prototype](tools/krk_king_pursuit_prototype.py). The
-  [adopted rules checker](tools/checks/krk_king_pursuit_all_starts.py) is unchanged.
+  [checker of the 15 December rules](tools/checks/krk_king_pursuit_all_starts.py) is unchanged.
 - [x] Moved `Axis` and the cage calculation into [Half-board](src/krk/half.rs)
   behind its existing `cage` function.
 - [x] Removed the unused `corner_opposition` and `empty_edge_line` helpers
@@ -96,8 +96,6 @@ games now reference the source commit above and runtime identity
 
 ## Deferred questions
 
-- Decide how the [reader documentation](docs/README.md) describes KRK King-Pursuit. Its section "Method in development" still says the branch contains "the playable study, experimental rules and verification commands", although Daniel has adopted the King-Pursuit rules for every starting position ([record](decisions/drafts/krk-king-pursuit-all-starts.md)).
-- Decide whether to adopt any rules of the King-Pursuit edge-plan experiment: the rook cuts towards the edge nearest Black's king and our king walks along that edge. Four designs mated from every start, with a longest game of 32 to 33 White moves rather than the expected 25, because Black escapes towards the centre. Nothing is adopted. See the [experiment record](decisions/drafts/krk-king-pursuit-edge-plan-experiment.md).
 - Decide whether AGENTS.md should only link to [RELEASING.md](RELEASING.md#publish) for the rule that a pushed version tag is permanent. Both state it today in almost the same words, against the rule of one definition in one place.
 
 - Decide which remaining wording proposals from Claude's 5 December half-board review to adopt. They include clarifying legal candidates and the 0.2 and 1.1 conditions, and illustrating the approach and trap. Check the optional merger of the tightening-square and rook-evasion rules separately if pursued. [Review and proposals](decisions/claude-krk-half-shared-2026-12-05.md#proposals-for-daniels-decision)

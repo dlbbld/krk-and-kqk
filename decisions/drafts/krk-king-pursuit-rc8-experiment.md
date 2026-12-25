@@ -1,8 +1,10 @@
 # King-Pursuit with 4.Rc8
 
-**Experiment only.** The [adopted instructions](../../docs/methods/krk-king-pursuit-method.md)
-remain unchanged. This test adds one way to play from opposition with the
-rook still in front. It uses no opening table.
+**Adopted on 2026-12-25** as phase four of [King-Pursuit with rook
+cuts](../krk-king-pursuit-rook-cuts-2026-12-25.md). This test adds one way to
+play from opposition with the rook still in front to the
+[instructions of 15 December](https://github.com/dlbbld/krk-and-kqk/blob/7925983f260cb198996e0d5a4248144e971393a1/docs/methods/krk-king-pursuit-method.md).
+It uses no opening table.
 
 ## Daniel's position
 

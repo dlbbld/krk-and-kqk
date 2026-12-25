@@ -1,6 +1,11 @@
 # King-Pursuit from a rook cut
 
-**Experimental extension.** Use the [adopted instructions](../../docs/methods/krk-king-pursuit-method.md)
+**Adopted on 2026-12-25**, with the parts that were still proposals. See the
+[record](../krk-king-pursuit-rook-cuts-2026-12-25.md) and the
+[playing instructions](../../docs/methods/krk-king-pursuit-method.md). This page
+keeps the experiment as measured on 20 December.
+
+Use the [instructions of 15 December](https://github.com/dlbbld/krk-and-kqk/blob/7925983f260cb198996e0d5a4248144e971393a1/docs/methods/krk-king-pursuit-method.md)
 for the definitions, permitted moves and ordinary play. The cut on our
 king's line at E.6 has Daniel's [approval](../development/project-decisions.md#king-pursuit-early-rook-cut-2026-12-19).
 The [two restrictions on choosing a cut](../development/project-decisions.md#king-pursuit-general-cut-restrictions-2026-12-20)
@@ -9,7 +14,7 @@ as are the [nearest safe cage](#nearest-safe-cage),
 [parallel pursuit](#parallel-pursuit), the
 [escape along an existing cut](#escape-along-an-existing-cut) and the
 [five-file cage](#keep-the-five-file-cage).
-The remaining entry rules and priorities are proposals.
+The remaining entry rules and priorities were proposals.
 
 ## What to look for
 

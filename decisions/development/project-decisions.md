@@ -4230,3 +4230,17 @@ to the five-file cage. In four- and five-file cages continue it even
 when Black reaches the far edge. The rook's file counts towards cage
 width. Daniel's 8.Kc5 and 10.Kb6 both keep our king two files from
 the rook. The three-file cage keeps its existing corner finish.
+
+## King-Pursuit with rook cuts adopted (2026-12-25)
+
+Daniel adopted the complete rook-cut version of King-Pursuit, together with
+the rules that were still proposals: the general cut, the look for a new cut
+after opposition, Choose the side, the edge play with its four-file form,
+the pursuit with the rook in front, and the nearest or farthest square in
+rules 1.5a to 1.5c. The approvals of 19 and 20 December are part of it.
+
+The [playing instructions](../../docs/methods/krk-king-pursuit-method.md)
+replace the rules of 15 December. They have four phases and one board picture
+for all directions. The longest game falls from 39 to 30 White moves. The
+[adoption record](../krk-king-pursuit-rook-cuts-2026-12-25.md) lists the
+source of every rule, the old and new rule numbers and the checks.

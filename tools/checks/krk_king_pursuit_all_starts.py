@@ -1,6 +1,7 @@
-"""Check the adopted King-Pursuit rules from every KRK position with White to move.
+"""Check the King-Pursuit rules of 15 December 2026 from every KRK position with White to move.
 
-The rules are stated in decisions/drafts/krk-king-pursuit-all-starts.md. The check follows every White
+The rules are stated in decisions/drafts/krk-king-pursuit-all-starts.md. krk_king_pursuit_method.py checks
+the rules that replaced them on 25 December. The experiments still use this file. The check follows every White
 move they permit and every legal Black reply, from all 175,168 legal starts. It fails on a position
 without a rule move, a lost rook, a stalemate or a repetition. It also replays the saved games and
 checks that every White move in them is permitted. It takes about a minute.

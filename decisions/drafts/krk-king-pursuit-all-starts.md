@@ -1,6 +1,8 @@
 # King-Pursuit from every starting position
 
-**Working draft. Adopted by Daniel on 2026-12-15** as the King-Pursuit method for all starting positions. It extends the [basic method](krk-king-pursuit-basic-method.md) he adopted on 2026-12-14, which covered one starting position. Where the two differ, this page applies. The method starts from the idea in Jesús de la Villa's Ending 6. The [playing instructions](../../docs/methods/krk-king-pursuit-method.md) state these rules in the form of the released methods.
+**Replaced on 2026-12-25** by the [rules with rook cuts](../krk-king-pursuit-rook-cuts-2026-12-25.md).
+
+**Working draft. Adopted by Daniel on 2026-12-15** as the King-Pursuit method for all starting positions. It extends the [basic method](krk-king-pursuit-basic-method.md) he adopted on 2026-12-14, which covered one starting position. Where the two differ, this page applies. The method starts from the idea in Jesús de la Villa's Ending 6. The [playing instructions](https://github.com/dlbbld/krk-and-kqk/blob/7925983f260cb198996e0d5a4248144e971393a1/docs/methods/krk-king-pursuit-method.md) state these rules in the form of the released methods.
 
 White has a king and a rook, Black has only a king, and White moves first. The rules mate from all 175,168 such positions, within 39 White moves.
 

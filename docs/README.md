@@ -12,7 +12,7 @@ Download an HTML book and open it in a browser for diagrams and practice exercis
 
 ## Methods in development
 
-[KRK King-Pursuit](methods/krk-king-pursuit-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The branch contains the playable study, experimental rules and verification commands.
+[KRK King-Pursuit](methods/krk-king-pursuit-method.md) starts from a worked rook ending in Jesús de la Villa’s book. The rook cuts Black’s king off along an edge, and our king pursues it until mate. The instructions give an example for every rule and the command that checks every start. Replay [fifteen annotated games](../decisions/evidence/krk-king-pursuit-rook-cuts/games.pgn).
 
 [KBBK Central Pair](methods/kbbk-central-pair-method.md) uses opposite-coloured
 bishops. First check for the short corner finish in

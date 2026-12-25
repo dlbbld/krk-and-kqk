@@ -1,9 +1,10 @@
 # King-Pursuit with 1.Rh1
 
-**Experiment only.** This opening applies at the original start. The
-[4.Rc8 trial](krk-king-pursuit-rc8-experiment.md) applies at a different
-position, White Kb1 and Rf8 against Black Kb3. The new trial keeps that
-choice there. Neither trial changes the adopted instructions.
+**Adopted on 2026-12-25** in a general form, as part of [King-Pursuit with
+rook cuts](../krk-king-pursuit-rook-cuts-2026-12-25.md). This opening applies
+at the original start. The [4.Rc8 trial](krk-king-pursuit-rc8-experiment.md)
+applies at a different position, White Kb1 and Rf8 against Black Kb3. The new
+trial keeps that choice there.
 
 ## Daniel's example
 
