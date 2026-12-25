@@ -231,8 +231,9 @@ the entries for the area you work in.
 
 ### Working branch
 
-The working branch is `king-pursuit`. In this repository's documents, "active
-development branch" means the working branch.
+The working branch is `king-pursuit`. Work on KBBK Central Pair has its own
+working branch, `kbbk`. In this repository's documents, "active development
+branch" means the working branch.
 
 ### Chess examples in chat
 
