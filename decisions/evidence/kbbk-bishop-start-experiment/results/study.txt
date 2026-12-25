@@ -1,0 +1,17 @@
+source	9536ac47f55cef86
+our king	starts	pair possible	both bishops in place possible
+a1	164512	164512	164512
+b1	317424	317424	317424
+c1	317752	317752	317752
+d1	317840	317840	317840
+b2	151248	145312	145312
+c2	303808	303808	303808
+d2	304416	304416	304416
+c3	155264	155264	155264
+d3	312128	312128	312128
+d4	159120	90216	159120
+all	2503512	2428672	2497576
+fewest bishop moves to the pair, 0 to 15	[3936, 96072, 524912, 884112, 584720, 225784, 80032, 18040, 4632, 1120, 968, 896, 1640, 1208, 600, 0]
+fewest bishop moves to both in place, 0 to 15	[139784, 736496, 986480, 412528, 185296, 30592, 6192, 208, 0, 0, 0, 0, 0, 0, 0, 0]
+both in place, no pair yet: starts 133960	a safe central square 133960	the farthest by eye is always a best move 117376
+not both in place: starts 2290776	a safe step into place 2065280	one such step is a best move 1949376	all are 1707024	all keep the pair in reach 2044952

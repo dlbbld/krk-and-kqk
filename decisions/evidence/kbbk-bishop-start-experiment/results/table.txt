@@ -1,0 +1,17 @@
+source	9536ac47f55cef86
+start	rules	always succeeds	% of all starts	only by the right choice	of the first: only by an early mate	most moves	missed, king on the two outer rings	missed, king on the third ring	missed, king in the centre
+present phase one	14	2020488	80.71	11344	22240	9	160320	161960	85904
+present phase one, no king rules	11	2310792	92.30	10704	37304	11	1400	49432	67048
+corner	2	2273680	90.82	36480	3232	15	0	79008	75984
+corner-in-order	4	2283960	91.23	19896	2632	12	0	68848	75864
+corner-king	4	2344048	93.63	1200	2632	11	0	9736	74888
+corner-king-free	5	2353784	94.02	1200	2640	11	0	0	74888
+line-up	4	2301336	91.92	16592	2544	13	0	52304	75032
+line-up-king	4	2353960	94.03	6224	2544	15	0	88	74624
+points	1	2278088	91.00	25552	2592	10	52136	35568	62880
+points-helped	3	2327056	92.95	7408	2592	11	24680	14776	62160
+most-centre	2	2300776	91.90	15512	2672	9	34528	26248	67120
+our king on the two outer rings	starts 1877000	possible with bishops alone 1871064
+our king on the third ring	starts 467392	possible with bishops alone 467392
+our king in the centre	starts 159120	possible with bishops alone 90216
+starts in which the present phase one permits a king move	408368

@@ -1,0 +1,3 @@
+source	9536ac47f55cef86
+present phase one with its king moves	starts 2503512	always succeeds 2503512	most White moves 12	mean 4.47	8/8/8/4k3/8/1B6/8/1K4B1 w - - 0 1
+whole games of the present method, phase zero included	starts 2503608	longest game 32	sum of the longest games 60768752	mean 24.272	8/8/4k3/8/8/8/1K5B/1B6 w - - 0 1

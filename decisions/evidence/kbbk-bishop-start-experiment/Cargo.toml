@@ -1,0 +1,13 @@
+[package]
+name = "kbbk_bishop_start_experiment"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+description = "EXPERIMENT: bishop-only starts for KBBK Central Pair. Not part of the method."
+
+[dependencies]
+kbbk = { path = "../../../kbbk" }
+
+# Not a member of the repository's workspace.
+[workspace]

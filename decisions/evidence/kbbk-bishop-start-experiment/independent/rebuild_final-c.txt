@@ -1,0 +1,33 @@
+a1    any bishop move: starts 41128  drawn left out 0  finish left out 0  already paired 70  can 41128  longest 7
+a1    two rules : every choice 41128  without early mate 41128  some choice 41128  most moves 10  no rule 0  missed 0
+a1    five rules: every choice 41128  without early mate 41128  some choice 41128  most moves 9  no rule 0  missed 0
+b1    any bishop move: starts 39678  drawn left out 0  finish left out 0  already paired 67  can 39678  longest 7
+b1    two rules : every choice 39678  without early mate 39678  some choice 39678  most moves 10  no rule 0  missed 0
+b1    five rules: every choice 39678  without early mate 39678  some choice 39678  most moves 9  no rule 0  missed 0
+c1    any bishop move: starts 39719  drawn left out 23  finish left out 0  already paired 64  can 39719  longest 7
+c1    two rules : every choice 39719  without early mate 39558  some choice 39719  most moves 12  no rule 0  missed 0
+c1    five rules: every choice 39719  without early mate 39558  some choice 39719  most moves 10  no rule 0  missed 0
+d1    any bishop move: starts 39730  drawn left out 6  finish left out 6  already paired 61  can 39730  longest 7
+d1    two rules : every choice 39730  without early mate 39730  some choice 39730  most moves 10  no rule 0  missed 0
+d1    five rules: every choice 39730  without early mate 39730  some choice 39730  most moves 9  no rule 0  missed 0
+b2    any bishop move: starts 37812  drawn left out 0  finish left out 0  already paired 64  can 36328  longest 7
+b2    two rules : every choice 36328  without early mate 36328  some choice 36328  most moves 14  no rule 20  missed 0
+b2    five rules: every choice 36328  without early mate 36328  some choice 36328  most moves 10  no rule 20  missed 0
+c2    any bishop move: starts 37976  drawn left out 24  finish left out 0  already paired 62  can 37976  longest 8
+c2    two rules : every choice 37976  without early mate 37763  some choice 37976  most moves 11  no rule 0  missed 0
+c2    five rules: every choice 37976  without early mate 37808  some choice 37976  most moves 11  no rule 0  missed 0
+d2    any bishop move: starts 38052  drawn left out 6  finish left out 6  already paired 59  can 38052  longest 7
+d2    two rules : every choice 38052  without early mate 38052  some choice 38052  most moves 15  no rule 0  missed 0
+d2    five rules: every choice 38052  without early mate 38052  some choice 38052  most moves 10  no rule 0  missed 0
+c3    any bishop move: starts 38816  drawn left out 12  finish left out 0  already paired 64  can 38816  longest 8
+c3    two rules : every choice 25480  without early mate 25448  some choice 28450  most moves 9  no rule 24  missed 13336
+c3    five rules: every choice 38816  without early mate 38814  some choice 38816  most moves 10  no rule 0  missed 0
+d3    any bishop move: starts 39016  drawn left out 0  finish left out 0  already paired 64  can 39016  longest 7
+d3    two rules : every choice 35808  without early mate 35794  some choice 38713  most moves 12  no rule 0  missed 3208
+d3    five rules: every choice 39016  without early mate 39016  some choice 39016  most moves 11  no rule 0  missed 0
+d4    any bishop move: starts 39780  drawn left out 0  finish left out 0  already paired 32  can 22554  longest 14
+d4    two rules : every choice 3558  without early mate 3558  some choice 3898  most moves 5  no rule 0  missed 18996
+d4    five rules: every choice 3832  without early mate 3832  some choice 4132  most moves 5  no rule 0  missed 18722
+total any bishop move: starts 2503512  drawn left out 520  finish left out 96  already paired 3936  can 2428672  longest 14
+total two rules : every choice 2273680  without early mate 2270448  some choice 2310160  most moves 15  no rule 176  missed 154992
+total five rules: every choice 2353784  without early mate 2351144  some choice 2354984  most moves 11  no rule 80  missed 74888

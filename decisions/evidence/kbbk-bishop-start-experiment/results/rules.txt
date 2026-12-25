@@ -1,0 +1,38 @@
+corner: two rules, our king never mentioned, either bishop may go first
+  1. Go to the far corner. Take a bishop that is off its long diagonal, or next to Black; if both are, either one. Move it as near to its far corner as possible: on its long diagonal if it can get there, otherwise on a diagonal beside it, otherwise anywhere.
+  2. Occupy the centre. Move a bishop to a central square: of all the central squares the two bishops can get to, the one farthest from Black.
+corner-in-order: the corner start as four rules in order
+  1. Long diagonal. Move a bishop that is off its long diagonal, or next to Black, to its long diagonal, as near to its far corner as possible.
+  2. Beside it. Move such a bishop to a diagonal beside its long diagonal, as near to its far corner as possible.
+  3. Anywhere. Move such a bishop as near to its far corner as possible.
+  4. Occupy the centre. Move a bishop to a central square: of all the central squares the two bishops can get to, the one farthest from Black.
+corner-king: the same with three phrases about our king
+  1. Long diagonal. Move a bishop that is not in place, or next to Black, into place on its long diagonal, as near to its far corner as possible.
+  2. Beside it. Move such a bishop to a diagonal beside its long diagonal, if our king does not stand on that diagonal and the bishop could go on from there into place; as near to its far corner as possible.
+  3. Anywhere. Move such a bishop as near to its far corner as possible.
+  4. Occupy the centre. Move a bishop to a central square: of all the central squares the two bishops can get to, the one farthest from Black.
+corner-king-free: with two phrases about our king, and a bishop our king shuts in is freed first
+  1. Free a shut-in bishop. Move a bishop that our king shuts in as near to the centre as possible.
+  2. Long diagonal. Move a bishop that is off its long diagonal, or next to Black, to its long diagonal, where our king does not shut it in, as near to its far corner as possible.
+  3. Beside it. Move such a bishop to a diagonal beside its long diagonal, if our king does not stand on that diagonal and the bishop could go on from there to its long diagonal without being shut in; as near to its far corner as possible.
+  4. Anywhere. Move such a bishop as near to its far corner as possible.
+  5. Occupy the centre. Move a bishop to a central square: of all the central squares the two bishops can get to, the one farthest from Black.
+line-up: four rules, our king never mentioned
+  1. Take the long diagonal. Move a bishop that is off its long diagonal, or next to Black, to a square of its long diagonal, as far from Black as possible.
+  2. Line up. Move a bishop that is off its long diagonal so that it aims at an empty square of that diagonal which is at least three king steps from Black.
+  3. Come closer. Move a bishop that is off its long diagonal as near to the centre as possible.
+  4. Occupy the centre. Move a bishop to a central square: of all the central squares the two bishops can get to, the one farthest from Black.
+line-up-king: the same with three phrases about our king
+  1. Take the long diagonal. Move a bishop that is not in place, or next to Black, into place on its long diagonal, as far from Black as possible.
+  2. Line up. Move a bishop that is not in place so that it aims at an entry square which is at least three king steps from Black or next to our king.
+  3. Come closer. Move a bishop that is not in place as near to the centre as possible, if possible so that it looks at a central square.
+  4. Occupy the centre. Move a bishop to a central square: of all the central squares the two bishops can get to, the one farthest from Black.
+points: one rule, most points
+  1. Play the move that leaves the bishops with the most points. If several do, land as far from Black as possible.
+points-helped: most points with one helper
+  1. If a move raises the points, play the one with the most points, landing as far from Black as possible.
+  2. Line up. Move a bishop that is not in place so that it aims at an entry square which is at least three king steps from Black or next to our king.
+  3. Play the move that leaves the bishops with the most points. If several do, land as far from Black as possible.
+most-centre: two rules, most central squares looked at
+  1. If both bishops are on their long diagonals, move one to a central square, as far from Black as possible.
+  2. Move a bishop that is off its long diagonal, or next to Black, so that the bishops look at (or stand on) as many central squares as possible. Of several moves take the one nearest to that bishop's far corner.

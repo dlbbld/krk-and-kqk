@@ -1,0 +1,36 @@
+source	9536ac47f55cef86
+project's search on 64 king squares: corner
+starts 2503512	possible 2428672	every 2273680	without early mates 2270448	some 2310160	most moves 15
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: corner-in-order
+starts 2503512	possible 2428672	every 2283960	without early mates 2281328	some 2303856	most moves 12
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: corner-king
+starts 2503512	possible 2428672	every 2344048	without early mates 2341416	some 2345248	most moves 11
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: corner-king-free
+starts 2503512	possible 2428672	every 2353784	without early mates 2351144	some 2354984	most moves 11
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: line-up
+starts 2503512	possible 2428672	every 2301336	without early mates 2298792	some 2317928	most moves 13
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: line-up-king
+starts 2503512	possible 2428672	every 2353960	without early mates 2351416	some 2360184	most moves 15
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: points
+starts 2503512	possible 2428672	every 2278088	without early mates 2275496	some 2303640	most moves 10
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: points-helped
+starts 2503512	possible 2428672	every 2327056	without early mates 2324464	some 2334464	most moves 11
+SAME AS THE TEN-SQUARE COUNT
+source	9536ac47f55cef86
+project's search on 64 king squares: most-centre
+starts 2503512	possible 2428672	every 2300776	without early mates 2298104	some 2316288	most moves 9
+SAME AS THE TEN-SQUARE COUNT

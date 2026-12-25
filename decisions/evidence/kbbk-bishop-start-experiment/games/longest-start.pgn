@@ -1,0 +1,37 @@
+[Event "KBBK bishop-only start (experiment)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/5k2/3K4/1B2B3 w - - 0 1"]
+[SetUp "1"]
+
+1. Bh4 { Start 1 Go to the far corner, anywhere } 1... Kf4 2. Bd3
+{ Start 1 Go to the far corner, to a diagonal beside it } 2... Ke5 3. Bg5
+{ Start 1 Go to the far corner, to a diagonal beside it } 3... Ke6 4. Be3
+{ Start 1 Go to the far corner, to a diagonal beside it } 4... Kd5 5. Bh6
+{ Start 1 Go to the far corner, to a diagonal beside it } 5... Ke5 6. Bf1
+{ Start 1 Go to the far corner, to a diagonal beside it } 6... Kf6 7. Be3
+{ Start 1 Go to the far corner, to a diagonal beside it } 7... Ke5 8. Bc5
+{ Start 1 Go to the far corner, to a diagonal beside it } 8... Ke4 9. Bf8
+{ Start 1 Go to the far corner, to a diagonal beside it } 9... Kf3 10. Ba6
+{ Start 1 Go to the far corner, to a diagonal beside it } 10... Ke4 11. Bg7
+{ Start 1 Go to the far corner, to its long diagonal } 11... Kf5 12. Bb7
+{ Start 1 Go to the far corner, to its long diagonal } 12... Kg6 13. Ba1
+{ Start 1 Go to the far corner, to its long diagonal } 13... Kf5 14. Bd4
+{ Start 2 Occupy the centre } 14... Ke6 15. Be4 { Start 2 Occupy the centre } 15... Kd6
+16. Kc3 { 2.1 Approach c5 or f5 } 16... Ke6 17. Kc4 { 2.1 Approach c5 or f5 } 17... Kd6
+18. Kb5 { 2.1 Approach c5 or f5 } 18... Ke6 19. Kc5 { 2.1 Approach c5 or f5 } 19... Kd7
+20. Bd5 { 2.5(1) Cross with the first bishop } 20... Kc7 21. Be5+
+{ 2.5(2) Complete the central pair on rank five } 21... Kd7 22. Kb5
+{ 3.1 Wait beside the pair } 22... Kd8 23. Kc6 { 3.2 Take the lead } 23... Ke7 24. Kc7
+{ 3.3 Step to the seventh rank } 24... Ke8 25. Bf6 { 3.4(1) Raise the first bishop }
+25... Kf8 26. Be6 { 3.4(2) Complete the pair on rank six } 26... Ke8 27. Kd6
+{ 4.3 Walk behind the bishops } 27... Kf8 28. Ke5 { 4.3 Walk behind the bishops } 28...
+Ke8 29. Kf5 { 4.3 Walk behind the bishops } 29... Kf8 30. Kg5
+{ 4.4 Wait on the fifth rank } 30... Ke8 31. Kg6 { 4.5 Step alongside the pair } 31...
+Kf8 32. Bd7 { 4.7(1) Move to e7 } 32... Kg8 33. Be7 { 4.7(2) Move to d7 } 33... Kh8 34.
+Kh6 { 4.7(3) Move to a6 } 34... Kg8 35. Be6+ { 4.7(4) Check on d6 } 35... Kh8 36. Bf6#
+{ 4.7(5) Mate on c6 } 1-0

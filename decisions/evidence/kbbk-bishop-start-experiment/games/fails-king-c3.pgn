@@ -1,0 +1,12 @@
+[Event "KBBK bishop-only start (experiment), a start that fails"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "*"]
+[FEN "8/8/8/8/4B3/2K5/1B6/3k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Bd5 { Start 2 Occupy the centre } 1... Ke1 2. Be4 { Start 2 Occupy the centre } 2...
+Kd1 { The starting position is back } *

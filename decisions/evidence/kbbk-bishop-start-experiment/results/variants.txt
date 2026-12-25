@@ -1,0 +1,48 @@
+source	9536ac47f55cef86
+change to the corner start	rules	always succeeds	% of all starts	only by the right choice	of the first: only by an early mate	most moves	missed, king on the two outer rings	missed, king on the third ring	missed, king in the centre	other moves permitted
+none	2	2273680	90.82	36480	3232	15	0	79008	75984	0
+the bishop that can reach its long diagonal goes first	4	2283960	91.23	19896	2632	12	0	68848	75864	245736
+both bishops are compared, the best move of all	2	2286768	91.34	8016	2544	11	0	66280	75624	1054656
+the bishop next to Black goes first	3	2273864	90.83	36224	2448	15	0	78824	75984	8360
+next to Black is not mentioned	2	1898584	75.84	277312	3184	11	372808	81752	75528	64128
+next to Black, but not from a central square	2	1979856	79.08	229224	3216	12	291728	81104	75984	16336
+nothing about the diagonal beside it	2	2151896	85.96	124448	3232	14	144920	55896	75960	117952
+beside it, but nowhere else	2	2227320	88.97	36992	3048	14	28352	97016	75984	44648
+only the corner, no diagonals	2	971696	38.81	523504	2328	10	1090160	282152	84664	1605968
+both corners equally far: the player may choose one freely	2	2253080	90.00	57088	3232	14	12200	87408	75984	5184
+as far from Black as possible instead of the corner	2	2217928	88.59	91496	3232	12	44992	89768	75984	24272
+any square of the diagonal, no corner	2	1049192	41.91	1285496	2088	7	1050888	251808	76784	297024
+as near to the centre as possible instead of the corner	2	1637064	65.39	633936	3048	9	580400	137160	74048	284712
+rule 2: any central square	2	183264	7.32	2133456	888	5	1730456	433280	81672	118368
+rule 2: files plus ranks	2	546536	21.83	1763928	1400	8	1493336	311784	77016	14920
+rule 2: a square of the far pair first, then files plus ranks	2	2273680	90.82	36480	3232	15	0	79008	75984	0
+rule 1: files plus ranks	2	2273680	90.82	36480	3232	15	0	79008	75984	672
+rule 1: files plus ranks, rule 2: a square of the far pair first, then files plus ranks	2	2273680	90.82	36480	3232	15	0	79008	75984	672
+rule 1: king steps	2	2272784	90.78	37376	3232	15	0	79904	75984	4312
+rule 2: king steps	2	2170688	86.71	139472	3232	15	99480	79008	79496	85760
+both rules: king steps	2	2169792	86.67	140368	3232	15	99480	79904	79496	90072
+rule 2: each bishop its own farther central square	2	184656	7.38	2127808	888	5	1730376	433000	80640	112672
+rule 2 first	2	542792	21.68	4824	1416	6	1441672	367768	76440	1517440
+change to the line-up start	rules	always succeeds	% of all starts	only by the right choice	of the first: only by an early mate	most moves	missed, king on the two outer rings	missed, king on the third ring	missed, king in the centre	other moves permitted
+none	4	2301336	91.92	16592	2544	13	0	52304	75032	0
+without rule 1	3	158352	6.33	2376	688	4	1743608	438408	88304	2167480
+without rule 2	3	1822136	72.78	469400	2544	9	420360	112760	73416	136872
+without rule 3	3	2056576	82.15	19096	2544	11	223064	74000	75032	34512
+without rule 4	3	138584	5.54	7248	2544	3	1761056	442200	86832	125600
+rule 2 first	4	160072	6.39	2320	688	5	1742376	437824	88400	2090216
+rule 4 first	4	544800	21.76	21168	2216	6	1439872	367656	76344	1068176
+rule 3 before rule 2	4	1822136	72.78	469400	2544	9	420360	112760	73416	136872
+rule 4 before rule 2	4	1919136	76.66	33848	2584	15	299544	134544	75448	79944
+rule 4 before rule 3	4	2259120	90.24	16512	2544	14	23328	71192	75032	14000
+rule 1: any square of the diagonal	4	1099536	43.92	1224256	2592	8	1015216	237800	76120	1077496
+rule 1: as near to the centre as possible	4	1915560	76.51	308264	2544	10	353448	84472	75192	924632
+rule 1: only a bishop off its long diagonal	4	2048368	81.82	67128	2664	12	252904	52848	74552	64640
+rule 1: files plus ranks	4	2301336	91.92	16592	2544	13	0	52304	75032	66016
+rule 2: any empty square of the diagonal	4	1700408	67.92	634840	2624	9	520600	132616	75048	158528
+rule 2: at least two king steps (not next to Black)	4	1823056	72.82	446384	2544	11	450352	80224	75040	149000
+rule 2: at least four king steps	4	2250296	89.89	27944	2544	12	33688	69272	75416	130504
+rule 2: of several squares the nearest to the centre	4	2312704	92.38	4952	2544	12	0	43408	72560	90528
+rule 3: any move of that bishop	4	2064552	82.47	265032	2544	10	216408	72680	75032	32528
+rule 3: where the bishop attacks the most squares	4	2308936	92.23	17008	2544	13	0	44704	75032	7616
+rule 4: any central square	4	187576	7.49	2136648	2544	5	1727760	432200	81136	118368
+rule 4: files plus ranks	4	540304	21.58	1778072	2544	8	1486296	325576	76496	14920

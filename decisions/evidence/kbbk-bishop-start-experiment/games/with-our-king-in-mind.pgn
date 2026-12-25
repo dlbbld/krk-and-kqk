@@ -1,0 +1,28 @@
+[Event "KBBK bishop-only start (experiment)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "King and two bishops"]
+[Black "Lone king"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/2K5/8/BB1k4 w - - 0 1"]
+[SetUp "1"]
+
+1. Bb2 { Start 1 Free a shut-in bishop } 1... Ke2 2. Ba3
+{ Start 1 Free a shut-in bishop } 2... Ke3 3. Bd3 { Start 3 Beside it } 3... Kf4 4. Bc5
+{ Start 3 Beside it } 4... Kf3 5. Bd4 { Start 2 Long diagonal } 5... Kf4 6. Ba6
+{ Start 3 Beside it } 6... Ke4 7. Bh8 { Start 2 Long diagonal } 7... Ke3 8. Bb7
+{ Start 2 Long diagonal } 8... Kf2 9. Bd5 { Start 5 Occupy the centre } 9... Kg3 10.
+Bd4 { Start 5 Occupy the centre } 10... Kh2 11. Kd3 { 2.1 Approach c5 or f5 } 11... Kg3
+12. Ke3 { 2.1 Approach c5 or f5 } 12... Kh2 13. Ke2 { 2.3 Step to g5 } 13... Kg3 14.
+Be5+ { 2.5(1) Cross with the first bishop } 14... Kh3 15. Be4
+{ 2.5(2) Complete the central pair on rank five } 15... Kg4 16. Ke3
+{ 3.1 Wait beside the pair } 16... Kh4 17. Kf3 { 3.2 Take the lead } 17... Kg5 18. Kg3
+{ 3.3 Step to the seventh rank } 18... Kh5 19. Bf6 { 3.4(1) Raise the first bishop }
+19... Kh6 20. Bf5 { 3.4(2) Complete the pair on rank six } 20... Kh5 21. Kf4
+{ 4.3 Walk behind the bishops } 21... Kh6 22. Ke5 { 4.3 Walk behind the bishops } 22...
+Kh5 23. Ke6 { 4.3 Walk behind the bishops } 23... Kh6 24. Ke7
+{ 4.4 Wait on the fifth rank } 24... Kh5 25. Kf7 { 4.5 Step alongside the pair } 25...
+Kh6 26. Bg4 { 4.7(1) Move to e7 } 26... Kh7 27. Bg5 { 4.7(2) Move to d7 } 27... Kh8 28.
+Kf8 { 4.7(3) Move to a6 } 28... Kh7 29. Bf5+ { 4.7(4) Check on d6 } 29... Kh8 30. Bf6#
+{ 4.7(5) Mate on c6 } 1-0

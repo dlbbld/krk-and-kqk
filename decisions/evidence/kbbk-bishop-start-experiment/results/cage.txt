@@ -1,0 +1,17 @@
+source	9536ac47f55cef86
+side experiment, another first target: Black shut in front of two bishops side by side
+at most 64 squares, best bishop play	starts 2497576	our king on the two outer rings: 1871064, on the third ring: 467392, in the centre: 159120	most moves 4	mean 1.51
+at most 64 squares, the start corner	starts 2287632	our king on the two outer rings: 1871064, on the third ring: 395184, in the centre: 21384	most moves 15	mean 4.05
+at most 64 squares, the start corner-in-order	starts 2299424	our king on the two outer rings: 1871064, on the third ring: 404624, in the centre: 23736	most moves 12	mean 3.91
+at most 64 squares, the start corner-king	starts 2355752	our king on the two outer rings: 1871064, on the third ring: 457808, in the centre: 26880	most moves 11	mean 3.93
+at most 64 squares, the start corner-king-free	starts 2365920	our king on the two outer rings: 1871064, on the third ring: 467392, in the centre: 27464	most moves 11	mean 3.95
+at most 20 squares, best bishop play	starts 2497576	our king on the two outer rings: 1871064, on the third ring: 467392, in the centre: 159120	most moves 5	mean 1.85
+at most 20 squares, the start corner	starts 2279688	our king on the two outer rings: 1871064, on the third ring: 391384, in the centre: 17240	most moves 15	mean 4.20
+at most 20 squares, the start corner-in-order	starts 2293064	our king on the two outer rings: 1871064, on the third ring: 402216, in the centre: 19784	most moves 12	mean 4.04
+at most 20 squares, the start corner-king	starts 2351728	our king on the two outer rings: 1871064, on the third ring: 457656, in the centre: 23008	most moves 11	mean 4.07
+at most 20 squares, the start corner-king-free	starts 2362032	our king on the two outer rings: 1871064, on the third ring: 467392, in the centre: 23576	most moves 11	mean 4.08
+at most 12 squares, best bishop play	starts 2497576	our king on the two outer rings: 1871064, on the third ring: 467392, in the centre: 159120	most moves 7	mean 2.38
+at most 12 squares, the start corner	starts 2277576	our king on the two outer rings: 1871064, on the third ring: 390824, in the centre: 15688	most moves 15	mean 4.24
+at most 12 squares, the start corner-in-order	starts 2289472	our king on the two outer rings: 1871064, on the third ring: 401384, in the centre: 17024	most moves 12	mean 4.10
+at most 12 squares, the start corner-king	starts 2349416	our king on the two outer rings: 1871064, on the third ring: 457656, in the centre: 20696	most moves 11	mean 4.12
+at most 12 squares, the start corner-king-free	starts 2359272	our king on the two outer rings: 1871064, on the third ring: 467392, in the centre: 20816	most moves 11	mean 4.14
