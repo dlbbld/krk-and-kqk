@@ -1,7 +1,7 @@
 source	9536ac47f55cef86
 change to the corner start	rules	always succeeds	% of all starts	only by the right choice	of the first: only by an early mate	most moves	missed, king on the two outer rings	missed, king on the third ring	missed, king in the centre	other moves permitted
 none	2	2273680	90.82	36480	3232	15	0	79008	75984	0
-the bishop that can reach its long diagonal goes first	4	2283960	91.23	19896	2632	12	0	68848	75864	245736
+the bishop that can reach its long diagonal goes first, then one that can get beside it	4	2283960	91.23	19896	2632	12	0	68848	75864	245736
 both bishops are compared, the best move of all	2	2286768	91.34	8016	2544	11	0	66280	75624	1054656
 the bishop next to Black goes first	3	2273864	90.83	36224	2448	15	0	78824	75984	8360
 next to Black is not mentioned	2	1898584	75.84	277312	3184	11	372808	81752	75528	64128

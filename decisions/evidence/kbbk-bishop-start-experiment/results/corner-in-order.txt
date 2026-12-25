@@ -19,15 +19,15 @@ our king on the third ring	starts on a near pair 264	possible 467392	always succ
 our king in the centre	starts on a near pair 48	possible 19192	always succeeds 4600	most moves 4
 source	9536ac47f55cef86
 failures of the start: corner-in-order
-0	our king on the two outer rings	starts from which a permitted line can end in a drawn position	
-5568	our king on the third ring	starts from which a permitted line can end in a drawn position	6Bk/8/8/8/8/2K5/8/B7 w - - 0 1
-0	our king in the centre	starts from which a permitted line can end in a drawn position	
+0	our king on the two outer rings	starts from which a permitted line can end in a drawn position
+5568	our king on the third ring	starts from which a permitted line can end in a drawn position	fewest bishop moves 1	8/8/8/8/8/k1K5/8/BB6 w - - 0 1
+0	our king in the centre	starts from which a permitted line can end in a drawn position
 96	starts of phase zero, not counted	the start always succeeds in 96
 5936	our king on the two outer rings	impossible, a bishop shut in the corner behind our king	8/8/8/8/8/8/1K6/BB1k4 w - - 0 1
 68848	our king on the third ring	possible, but the start fails	8/8/8/8/8/2K5/8/BBk5 w - - 0 1
 68904	our king in the centre	impossible with bishops alone	8/8/8/8/3K4/k7/8/BB6 w - - 0 1
 75864	our king in the centre	possible, but the start fails	8/8/8/8/3K4/8/8/BBk5 w - - 0 1
-causes, with the number of starts whose first failing line leads there, and the line: 7078
+causes, with the number of starts whose first failing line leads there, and the line: 7054
 12568	our king on the third ring	goes round in a circle	8/8/8/8/4B3/2K5/1B6/3k4 w - - 0 1	Be4-d5 Ke1 Bd5-e4 Kd1
 9828	our king on the third ring	goes round in a circle	8/8/8/8/4B3/2K5/1B6/4k3 w - - 0 1	Be4-d5 Kd1 Bd5-e4 Ke1
 8152	our king on the third ring	no rule applies	8/8/8/3B4/8/2K1k3/1B6/8 w - - 0 1	

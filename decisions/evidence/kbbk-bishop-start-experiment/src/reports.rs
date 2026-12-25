@@ -113,7 +113,8 @@ pub fn far(boards: &[Board], start: &Start) {
 }
 
 /// A failing line: the positions with White to move, the bishop moves, and for
-/// a circle the number of the position that comes back.
+/// a circle the number of the position that comes back. A line into a drawn
+/// position ends with that position.
 struct Failure {
     kind: &'static str,
     path: Vec<usize>,
@@ -121,8 +122,8 @@ struct Failure {
     back: Option<usize>,
 }
 
-/// Follow permitted moves and failing replies until a position comes back, no
-/// rule applies, or bishops alone can no longer do it.
+/// Follow permitted moves and failing replies until the position is drawn, a
+/// position comes back, no rule applies, or bishops alone can no longer do it.
 fn follow(b: &Board, mask: &[u32], every: &[u8], start: usize) -> Failure {
     let (mut path, mut moves) = (vec![start], vec![]);
     loop {
@@ -130,6 +131,12 @@ fn follow(b: &Board, mask: &[u32], every: &[u8], start: usize) -> Failure {
         let options: Vec<Move> = b.steps(i, mask[i]).collect();
         if options.is_empty() {
             return Failure { kind: "no rule applies", path, moves, back: None };
+        }
+        let drawn = |&&r: &&u16| b.position(r as usize).drawn();
+        if let Some((m, r)) = options.iter().find_map(|m| b.replies(m).iter().find(drawn).map(|&r| (*m, r as usize))) {
+            moves.push(m);
+            path.push(r);
+            return Failure { kind: "the position is drawn", path, moves, back: None };
         }
         if let Some(m) = options.iter().find(|m| b.replies(m).iter().any(|&r| b.free[r as usize] == NEVER)) {
             moves.push(*m);
@@ -165,19 +172,20 @@ impl Failure {
     }
 }
 
-/// Positions from which some permitted line reaches a drawn position.
-fn can_draw(b: &Board, mask: &[u32]) -> Vec<bool> {
-    let mut reach: Vec<bool> = (0..SIZE).map(|i| b.white[i] && b.position(i).drawn()).collect();
-    loop {
+/// The fewest bishop moves of a permitted line into a drawn position, or NEVER.
+fn to_draw(b: &Board, mask: &[u32]) -> Vec<u8> {
+    let mut left: Vec<u8> = (0..SIZE).map(|i| if b.white[i] && b.position(i).drawn() { 0 } else { NEVER }).collect();
+    for round in 1.. {
         let more: Vec<usize> = (0..SIZE)
-            .filter(|&i| b.white[i] && !b.goal[i] && !reach[i])
-            .filter(|&i| b.steps(i, mask[i]).any(|m| b.replies(&m).iter().any(|&r| reach[r as usize])))
+            .filter(|&i| b.white[i] && !b.goal[i] && left[i] == NEVER)
+            .filter(|&i| b.steps(i, mask[i]).any(|m| b.replies(&m).iter().any(|&r| left[r as usize] != NEVER)))
             .collect();
         if more.is_empty() {
-            return reach;
+            break;
         }
-        more.into_iter().for_each(|i| reach[i] = true);
+        more.into_iter().for_each(|i| left[i] = round);
     }
+    left
 }
 
 /// Starts that fail, by reason, and the most frequent causes.
@@ -185,11 +193,11 @@ pub fn failures(boards: &[Board], start: &Start, limit: usize) {
     let rows = parallel(boards, |b| {
         let (mask, _) = permitted(b, &start.rules);
         let every = b.every(&b.goal, &mask, true);
-        let draw = can_draw(b, &mask);
-        let mut lost = (0, String::new());
-        for i in (0..SIZE).filter(|&i| b.start[i] && draw[i]) {
-            lost = (lost.0 + b.weight, b.position(i).fen(Turn::White));
-        }
+        let draw = to_draw(b, &mask);
+        let lost: Vec<usize> = (0..SIZE).filter(|&i| b.start[i] && draw[i] != NEVER).collect();
+        let nearest = lost.iter().min_by_key(|&&i| draw[i]);
+        let nearest = nearest.map(|&i| (draw[i], b.position(i).fen(Turn::White)));
+        let lost = (lost.len() as u64 * b.weight, nearest);
         let zero: Vec<usize> = (0..SIZE).filter(|&i| b.zero[i]).collect();
         let solved = zero.iter().filter(|&&i| every[i] != NEVER).count() as u64 * b.weight;
         let zero = (zero.len() as u64 * b.weight, solved);
@@ -219,10 +227,11 @@ pub fn failures(boards: &[Board], start: &Start, limit: usize) {
     });
     println!("failures of the start: {}", start.name);
     for (z, name) in ZONES.iter().enumerate() {
-        let of_zone = rows.iter().filter(|r| zone(r.0) == z);
-        let (n, fen) =
-            of_zone.fold((0, String::new()), |a, r| (a.0 + r.3.0, if a.0 > 0 { a.1 } else { r.3.1.clone() }));
-        println!("{n}\tour king {name}\tstarts from which a permitted line can end in a drawn position\t{fen}");
+        let of_zone = || rows.iter().filter(|r| zone(r.0) == z);
+        let n: u64 = of_zone().map(|r| r.3.0).sum();
+        let nearest = of_zone().filter_map(|r| r.3.1.clone()).min();
+        let nearest = nearest.map_or(String::new(), |(moves, fen)| format!("\tfewest bishop moves {moves}\t{fen}"));
+        println!("{n}\tour king {name}\tstarts from which a permitted line can end in a drawn position{nearest}");
     }
     let (all, solved) = rows.iter().fold((0, 0), |a, r| (a.0 + r.4.0, a.1 + r.4.1));
     println!("{all}\tstarts of phase zero, not counted\tthe start always succeeds in {solved}");
@@ -282,6 +291,23 @@ pub fn draft(boards: &[Board]) {
         "present phase one with its king moves\tstarts {starts}\talways succeeds {starts}\tmost White moves {top}\tmean {:.2}\t{fen}",
         total as f64 / starts as f64
     );
+    let first = parallel(boards, |b| {
+        let mut n: BTreeMap<&str, u64> = BTreeMap::new();
+        for i in (0..SIZE).filter(|&i| b.start[i] && b.free[i] == NEVER) {
+            *n.entry(choices(b.position(i), State::default())[0].rule.number()).or_default() += b.weight;
+        }
+        n
+    });
+    let mut rules: BTreeMap<&str, u64> = BTreeMap::new();
+    for (rule, n) in first.into_iter().flatten() {
+        *rules.entry(rule).or_default() += n;
+    }
+    let list: Vec<String> = rules.iter().map(|(rule, n)| format!("{rule}: {n}")).collect();
+    println!(
+        "starts impossible with bishops alone\t{}\tfirst rule of the present phase one there\t{}",
+        rules.values().sum::<u64>(),
+        list.join(", ")
+    );
     // A control against the project's own audit: all winning starts, phase zero included.
     let games = parallel(boards, |b| {
         let (mut audit, mut games) = (Audit::default(), Games::default());
@@ -295,6 +321,7 @@ pub fn draft(boards: &[Board]) {
 
 /// Side experiment, another first target: the bishops side by side on a rank or
 /// file, neither at its end, and Black shut in front of them, wherever that is.
+/// They may stand on the edge, for example on c1 and d1.
 /// Black's king walks over all squares that are on no bishop line; it must never
 /// come next to a bishop. Our king neither blocks nor guards.
 fn shut_in(p: &Position) -> Option<u32> {

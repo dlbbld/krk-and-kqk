@@ -98,6 +98,8 @@ fn main() {
         "game" => return reports::game(&start(), arg(2)),
         "moves" => return reports::moves(&start(), arg(2)),
         "rules" => {
+            println!("Words");
+            WORDS.iter().for_each(|w| println!("  {w}"));
             for s in starts() {
                 println!("{}: {}", s.name, s.about);
                 s.rules.iter().enumerate().for_each(|(i, r)| println!("  {}. {}", i + 1, r.text));

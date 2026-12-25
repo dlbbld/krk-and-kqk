@@ -1,0 +1,19 @@
+Closing words of the AI reader who chose moves in 20 positions from FINAL.md before its
+last two clarifications, unchanged.
+
+The two rules: yes, a beginner could play them from memory. They come down to 'bishop off its long
+diagonal or next to Black: far corner; otherwise: centre square farthest from Black'. What must be
+learned besides is the order long diagonal, beside it, anywhere; the safety check including
+stalemate; and the table of correct pairs with the six squares, which is the hardest part to
+remember. Three things surprised me although the text is clear: a bishop next to Black may have to
+go to the wrong end of its long diagonal (c3-a1 in the third position); a guarded bishop next to
+Black still has to move; and in 6k1/6B1/6K1/8/8/5B2/8/8 w - - 0 1 the rules demand g7-a1 although
+f3-d5 is checkmate, which a beginner would want to play and the Aim counts as success. Near and far
+by eye was mostly easy; the closest calls were d5 against e5 seen from f1, and the exact tie of b3
+and f7 seen from h1. The five rules: hard to play from memory. 'Shut in', the two conditions of rule
+3 and the look one move ahead need the text at hand, and 'Free a shut-in bishop' is a misleading
+title when the bishop is still shut in after a1-b2. Tool use: python-chess drew the boards and
+listed the legal bishop moves with whether Black could capture or was stalemated or mated; I applied
+the rules by hand and worked out the close distances by counting files and ranks, not only by eye.
+Not checked: whether either set of rules always succeeds, how many moves it takes, whether the
+correct-pair table is true, any position other than these 20, and any answer file.

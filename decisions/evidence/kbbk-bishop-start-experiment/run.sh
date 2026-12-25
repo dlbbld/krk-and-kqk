@@ -19,6 +19,7 @@ game() { run game "$2" "$3" | "$PYTHON" -B pgn.py > games/$1.pgn; }
 game short corner "8/8/8/8/4k3/8/8/2B1KB2 w - - 0 1"
 game longest-start corner "8/8/8/8/8/5k2/3K4/1B2B3 w - - 0 1"
 game with-our-king-in-mind corner-king-free "8/8/8/8/8/2K5/8/BB1k4 w - - 0 1"
+game fails-king-c3-draw corner "8/8/8/8/4B3/2K5/8/B1k5 w - - 0 1"
 game fails-king-c3 corner "8/8/8/8/4B3/2K5/1B6/3k4 w - - 0 1"
 game fails-king-d3 corner "8/8/3k4/8/2B5/3K4/8/B7 w - - 0 1"
 game fails-king-d4 corner "8/8/8/8/3K4/8/8/BBk5 w - - 0 1"

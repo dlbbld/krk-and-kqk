@@ -156,6 +156,17 @@ const MOST_CENTRE: Rule = Rule::new(
     |p, m| loose(p, m.from).then(|| 1000 * central_squares(&m.after) + to_far_corner(m.to, p.bk)),
 );
 
+/// The words the rule texts use.
+pub const WORDS: &[&str] = &[
+    "Near and far: judged by eye, in a straight line, unless king steps are named.",
+    "Far corner: the end of a bishop's long diagonal that is farther from Black. If both are equally far, both count.",
+    "Beside it: the two diagonals of the same colour next to the long diagonal.",
+    "In place: on its long diagonal, and our king does not shut the bishop off from the centre there.",
+    "Entry square: the empty square of its long diagonal that a bishop off it could go to next, if it would be in place there.",
+    "Points: three for a bishop on a central square, two for a bishop in place elsewhere, one for a bishop that looks at a central square from elsewhere.",
+    "Looks at: only our king can be in the way. A central square our king stands on does not count.",
+];
+
 pub fn starts() -> Vec<Start> {
     let start = |name, about, rules: &[Rule]| Start { name, about, rules: rules.to_vec() };
     vec![

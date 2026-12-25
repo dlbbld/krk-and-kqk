@@ -46,7 +46,7 @@ pub fn corner() -> Vec<Change> {
     vec![
         ("none", CORNER_START.to_vec()),
         (
-            "the bishop that can reach its long diagonal goes first",
+            "the bishop that can reach its long diagonal goes first, then one that can get beside it",
             vec![
                 new(|p, m| (loose(p, m.from) && line(m.to) == 2).then(|| to_far_corner(m.to, p.bk))).each(),
                 new(|p, m| (loose(p, m.from) && line(m.to) == 1).then(|| to_far_corner(m.to, p.bk))).each(),
